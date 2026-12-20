@@ -1,0 +1,1788 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2fPv7uiJenncry14jCaYnhF/HKu1YYg8SXriKtl3z0E=' 'sha256-JeVzSYJFA2OruUwHrYFEpnq/Y3J8gz4341ifO39DbPY='; style-src 'sha256-4bfO6ql0Or5wJYZP8yTmEhxjFkm6HljoS2/eL+EGsZs='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Absolute Shtukas over Spec ℤ: Which Data Determine the Object? · Reader Lab</title>
+<style>:root {
+  --paper:#faf8f3; --ink:#202737; --blue:#244d88; --plum:#71426e;
+  --rule:#d6d3cd; --mute:#555b68; --white:#fffefb; --serif:Georgia,"Liberation Serif",serif;
+  color:var(--ink); background:var(--paper); font:16px/1.55 system-ui,sans-serif;
+}
+* { box-sizing:border-box }
+body, h1,h2,h3,p,dl,dd { margin:0 }
+.frame { width:min(1140px,91vw); margin:auto }
+a { color:var(--blue); text-underline-offset:4px }
+button,select {
+  font:inherit; color:inherit; background:transparent; cursor:pointer; min-height:44px;
+  padding:7px 14px; border:1px solid #90919c; border-radius:4px
+}
+button:hover,select:hover { background:#f1eef5 }
+button[aria-pressed=true] { color:white; background:var(--blue); border-color:var(--blue) }
+button[data-z][aria-pressed=true]::before { content:"✓ "; font-size:.85em }
+button[aria-pressed=true]:hover { background:#1a3660 }
+select { max-width:100%; background:var(--white); font-size:.91rem }
+:focus-visible { outline:3px solid #973f20; outline-offset:4px }
+section:focus { outline:none }
+section:focus-visible > :is(h1,h2),section:focus-visible > :is(.intro,.section-title) > :is(h1,h2),#cut:focus-visible #cut-title { text-decoration:underline; text-underline-offset:5px }
+.skip { position:absolute; left:1em; top:-10em; padding:1em; background:white }
+.skip:focus { top:0 }
+.visually { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+html:not(.ready) .live { display:none!important }
+h1,h2,h3 { font:normal 2rem/1.12 var(--serif); letter-spacing:-.024em; text-wrap:balance }
+.mast,.brand,.mast nav,.section-title,.slider-line,.result-heading,
+.choices,.selects,.predict,.lane>div,.readings div { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+.mast,.section-title,.slider-line,.result-heading,.predict,.lane>div,.readings div { justify-content:space-between }
+.mast { border-bottom:1px solid var(--ink); padding:19px 0 17px }
+.brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+.brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+.mast nav { font-size:.87rem; gap:18px }
+.kicker,th,.slider-line label,.result-heading,.predict b,.selects label {
+  font:650 .74rem/1.4 system-ui,sans-serif; text-transform:uppercase; letter-spacing:.12em; color:var(--plum)
+}
+h1 { font-size:clamp(2.15rem,4.2vw,3.65rem); margin:.24em 0 .28em; max-width:32ch }
+.standfirst,.lead { font:normal clamp(1.17rem,1.7vw,1.44rem)/1.38 var(--serif); max-width:79ch; color:#38404f }
+section { scroll-margin-top:18px; margin:18px 0 40px }
+.legend { display:flex; gap:6px 19px; flex-wrap:wrap; font-size:.85rem; color:var(--mute); margin-top:13px }
+.legend strong { color:var(--plum) }
+.legend span::before { content:"· "; color:var(--blue) }
+[hidden] { display:none!important }
+section+section { border-top:1px solid var(--rule); padding-top:26px }
+.section-title { margin-bottom:12px; gap:8px }
+.section-title h2 { font-size:clamp(1.75rem,3.1vw,2.55rem) }
+h1 span,h2 span { color:var(--plum); margin-right:8px; font-style:italic }
+h3 { font-size:1.52rem; margin:.3em 0 .46em }
+.surface {
+  display:grid; grid-template-columns:1.53fr 1fr; background:var(--white);
+  border-top:2px solid var(--ink); border-bottom:1px solid #aaa8a5; margin-top:24px
+}
+.surface>div { min-width:0; padding:22px clamp(16px,2.2vw,34px) }
+.surface>div+div { border-left:1px solid var(--rule) }
+.plot .section-title { margin:0 0 2px }
+.reset { border:0; color:var(--blue); padding:4px; font-size:.9rem; text-decoration:underline; text-underline-offset:4px }
+#cut-title { font:560 1.02rem/1.38 system-ui,sans-serif; letter-spacing:normal; text-wrap:pretty }
+#curve { display:block; width:100%; height:auto;  margin:6px auto 0; overflow:visible }
+svg text { font:18px system-ui,sans-serif; fill:var(--ink); text-anchor:middle }
+#area-label { font:italic 26px var(--serif); fill:var(--blue) }
+.axis text { fill:var(--mute); font-size:16px }
+.slider-line { margin-top:10px }
+.slider-line strong { color:var(--blue); font:600 1.08rem system-ui,sans-serif; font-variant-numeric:tabular-nums }
+input[type=range] { accent-color:var(--blue); cursor:pointer; margin:0; display:block; width:100%; height:40px }
+.choices { gap:8px }
+.choices button { font-size:.91rem; min-width:56px }
+#z { width:calc(66.4615% + 15px); margin-left:calc(18.46154% - 7.5px) }
+.caption,.unit { font-size:.91rem; line-height:1.48; color:var(--mute); margin-top:12px }
+.result-heading label { display:flex; align-items:center; gap:8px; letter-spacing:.06em; color:var(--mute) }
+.result-heading select { font-weight:500; color:var(--ink) }
+.number { font:normal clamp(2.55rem,4vw,3.35rem)/1.1 var(--serif); color:var(--blue); margin:.12em 0 0; font-variant-numeric:tabular-nums }
+.unit { color:var(--blue); margin-top:2px }
+#meaning { line-height:1.48; margin:12px 0 }
+.readings { margin-top:16px; font-size:.94rem; font-variant-numeric:tabular-nums }
+.readings div { border-bottom:1px solid var(--rule); padding:7px 0; gap:4px }
+.readings dd { color:var(--blue); font-weight:630 }
+.math,.formula { font:italic 1.23rem/1.35 var(--serif); font-variant-numeric:tabular-nums }
+#b-value { margin-top:12px }
+.result .caption { border-top:1px solid var(--rule); padding-top:14px; margin-top:15px }
+.predict { border-bottom:1px solid var(--rule); padding:14px 0 }
+.predict b { margin-right:10px }
+.predict p { flex-basis:100%; color:var(--blue); font-weight:560; max-width:80ch }
+.predict p:empty { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.story,.intro-pair { display:grid; grid-template-columns:1fr 1fr; column-gap:5%; row-gap:14px; margin:22px 0 }
+details { border-top:1px solid var(--rule); padding:8px 0; margin-top:18px; max-width:100% }
+summary { font-weight:600; color:var(--blue); padding:11px 0; cursor:pointer }
+summary:hover { text-decoration:underline; text-underline-offset:4px }
+details p,details table,footer>p { max-width:83ch }
+details p+p, .plot p+p,.plot a,.plot .choices+p { margin-top:12px }
+table { font-size:.93rem; font-variant-numeric:tabular-nums; width:100%; border-collapse:collapse; margin:14px 0 }
+th,td { padding:7px 5px; text-align:left; border-bottom:1px solid #dededf; overflow-wrap:anywhere }
+th { font-size:.72rem; color:var(--mute); letter-spacing:.055em; vertical-align:bottom }
+th[scope=row] { font-size:inherit; color:var(--ink); text-transform:none }
+caption { font-size:.87rem; font-weight:620; text-align:left; margin-bottom:3px }
+.balance { display:flex; margin:19px 0; color:white; font:1.32rem var(--serif) }
+.balance span { width:50%; text-align:center; background:var(--blue); padding:12px 0 }
+.balance span+span { background:var(--plum); border-left:2px solid white }
+.formula { color:var(--blue); font-size:clamp(1.06rem,2vw,1.47rem) }
+.plot a { display:inline-block; font-size:.93rem }
+.selects { margin:22px 0 15px }
+.selects label { flex:1; min-width:70px; letter-spacing:.06em }
+.selects select { display:block; margin-top:6px; width:100%; color:var(--ink); font:1.28rem var(--serif) }
+label i,#generator { text-transform:none }
+#generator { font:italic 1.32rem var(--serif); margin-left:8px }
+.lane { border-bottom:1px solid var(--rule); padding:17px 0 }
+.lane b { font:1.16rem var(--serif); margin-left:6px }
+.lane>div { margin-top:5px; color:var(--blue); gap:5px }
+.lane.after>div { color:var(--plum) }
+#interpretation { margin-top:15px }
+footer { border-top:1px solid var(--ink); padding:25px 0 42px }
+footer h2 { margin:12px 0 }
+footer p+p { margin-top:16px }
+@media(max-width:1090px) {
+  .surface { grid-template-columns:1.32fr 1fr }
+}
+@media(max-width:790px) {
+  .surface,.story,.intro-pair { grid-template-columns:1fr }
+  .surface>div+div { border:0; border-top:1px solid var(--rule) }
+  .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+  section { margin:22px 0 36px }
+  .lead { font-size:1.18rem }
+  .legend { font-size:.81rem; gap:3px 10px }
+}
+@media(max-width:540px) {
+  .frame { width:92vw }
+  .mast { padding:14px 0 9px; gap:6px }
+  .brand { font-size:1.22rem }
+  .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+  .kicker { font-size:.67rem; letter-spacing:.08em }
+  .surface>div { padding:15px 14px }
+  .choices button { min-width:44px; padding:6px 10px }
+  .axis text { font-size:23px }
+  #area-label { font-size:28px }
+  #area-name { font-size:23px }
+  .section-title { gap:2px }
+  .selects { gap:6px }
+  .selects select { padding:6px }
+  .readings div { font-size:.9rem }
+  #b-value { font-size:1.1rem }
+  th { font-size:.66rem; letter-spacing:0 }
+  td,th { padding:6px 3px }
+}
+@media(forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+  #curve { forced-color-adjust:none; background:#fffefb }
+}
+@media print {
+  section[hidden] { display:block!important }
+  :root { color:black; background:white; font-size:9.7pt }
+  .frame { width:100% }
+  .mast { padding:7px 0 }
+  .mast nav,.skip,.reset,.predict,input,.choices,.result-heading label { display:none!important }
+  .brand { font-size:14pt }
+  h1 { font-size:25pt }
+  .standfirst,.lead { font-size:12pt }
+  section { margin:10px 0 14px }
+  section+section { border-top:0; padding:0 }
+  .surface,.story,.intro-pair { grid-template-columns:1fr 1fr; margin:10px 0; break-inside:avoid }
+  .surface>div { padding:10px }
+  .surface>div+div { border:0; border-left:1px solid var(--rule) }
+  .section-title h2 { font-size:19pt }
+  #curve { max-height:180px }
+  .number { font-size:22pt }
+  .readings div { padding:3px 0 }
+  .balance,meter,#curve { print-color-adjust:exact }
+  table,footer,summary { break-inside:avoid }
+  a { color:inherit }
+  summary { padding:3px 0 }
+}
+
+.intro { margin-top:34px }
+.story p+p,.result>p+p { margin-top:13px }
+#object th[scope=row] { font-weight:570; letter-spacing:0 }
+#object p:not(.lead,.standfirst,.kicker,.atlas-caption),#insight p { line-height:1.57 }
+.origins h2 { font-size:clamp(1.5rem,2.35vw,2.05rem); margin:0 0 .5em }
+.rank-question { border-top:1px solid var(--rule); margin:22px 0; padding-top:22px }
+.rank-question p { margin-top:12px }
+@media print { .rank-question { break-inside:avoid } }
+.rank-question h2,#insight h2 { font-size:clamp(1.75rem,3.1vw,2.55rem) }
+#main:focus,footer:focus { outline:none }
+@media(max-width:700px) { .intro { margin-top:21px } }
+@media print { .intro { margin-top:10px } .legend { margin:7px 0 } section { break-inside:auto } }
+.paths { display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule) }
+.paths>div { padding:16px 8px; text-align:center; color:var(--blue) }
+.paths>div+div { border-left:1px solid var(--rule); color:var(--plum) }
+.paths span { font:1.3rem var(--serif) }
+.paths p { padding:10px 0 4px; font-variant-numeric:tabular-nums; font-size:.95rem }
+.paths small { color:var(--mute); display:block; line-height:1.25 }
+.paths strong { display:block; margin-top:9px; font:2.6rem var(--serif) }
+#gap .selects label { flex:0 1 128px; min-width:96px }
+#gap-sum { font-size:1.65rem }
+@media(max-width:550px) {
+  .paths { grid-template-columns:1fr }
+  .paths>div+div { border-left:0; border-top:1px solid var(--rule) }
+  .paths strong { font-size:1.9rem }
+}
+
+.statusbar { display:flex; align-items:center; gap:8px; justify-content:space-between; color:var(--mute); font-size:.87rem }
+.statusbar button { white-space:nowrap }
+@media print {
+ .statusbar { display:none }
+ h2,h3,.section-title,.lead,.intro-pair { break-after:avoid }
+ details, .story, .intro-pair, .surface, .plot, .result, .paths { break-inside:avoid }
+ details,footer { margin-top:10px; padding:5px 0 }
+ .surface { margin:9px 0 }
+ .caption,.result .caption { margin-top:6px; padding-top:6px }
+}
+
+.cost-test { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 15px; padding:12px 0; border-block:1px solid var(--rule); font-size:.92rem }
+.cost-test span:first-child { flex:1 0 100%; font-weight:600 }
+.cost-test strong { font:1.45rem/1.2 var(--serif); color:var(--plum) }
+
+.measures { margin:16px 0 }
+.measures label { display:flex; gap:4px; flex-wrap:wrap; justify-content:space-between; font-size:.92rem; font-variant-numeric:tabular-nums }
+.measures b { color:var(--blue) }
+.measures meter { display:block; appearance:none; width:100%; border:0; height:14px; margin:5px 0 14px; background:#e7e6e1 }
+.measures meter::-webkit-meter-bar { background:#e7e6e1; border:none; border-radius:0; height:14px }
+.measures meter::-webkit-meter-optimum-value { background:var(--bar,var(--blue)) }
+.measures meter::-moz-meter-bar { background:var(--bar,var(--blue)) }
+#at-three,#common-bar { --bar:var(--plum) }
+#sum-result,#intersection-rule { margin:12px 0 5px }
+#column-formula { margin:12px 0 }
+#column-name { color:var(--plum); font-weight:500 }
+.proof-path { max-width:85ch; padding-left:1.6em }
+.proof-path li { padding:4px 0 10px 8px }
+.proof-path li::marker { font:italic 1.25rem var(--serif); color:var(--plum) }
+#insight>h3 { margin-top:22px }
+#overlap select { font-size:1.03rem; text-transform:none; letter-spacing:0 }
+main { overflow-wrap:anywhere }
+@media (max-width:1050px) {
+}
+@media print {
+ .proof-path li { break-inside:avoid }
+}
+
+#rules { margin-block: 2.1rem 0; border-top: 1px solid var(--rule); padding-top: 1.3rem; scroll-margin-top: 1.4rem }
+#rules h3 { font-size: clamp(1.35rem, 2.1vw, 1.85rem); line-height: 1.24 }
+.law-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:0; list-style:none; gap:1rem 2.5rem; margin:1.3rem 0 }
+.law-list li { padding-top:.7rem; border-block-start:1px solid var(--rule); line-height:1.55 }
+.law-list strong { display:block; margin-bottom:.25rem; color:var(--blue) }
+@media(max-width:780px) { .law-list { grid-template-columns:1fr; gap:.65rem } }
+@media print { .law-list { display:block } .law-list li { break-inside:avoid } }
+
+.orbit-demo,.joint-test { padding-block:24px; border-top:1px solid var(--ink); margin-top:24px }
+.orbit-demo { display:grid; grid-template-columns:minmax(0,1.26fr) minmax(0,1fr); gap:5% }
+.orbit-demo p,.joint-test p { margin-block:12px }
+.orbit-row { display:grid; grid-template-columns:repeat(7,1fr); margin-block:18px; text-align:center }
+.orbit-row span { color:var(--mute); font: .88rem system-ui }
+.orbit-row b { color:var(--blue); font:1.26rem/2.2 var(--serif); display:block; border:1px solid var(--rule); background:var(--white) }
+.orbit-row b.active { background:var(--plum); color:white }
+.orbit-controls { display:flex; gap:6px; flex-wrap:wrap }
+.orbit-controls button:disabled { color:#62606c; border-style:dashed; cursor:default }
+#orbit-value,#span-reading { color:var(--blue); font-weight:600 }
+.joint-test svg { display:block; width:min(100%,510px); margin:14px auto }
+.joint-test select { max-width:100%; font-size: .96rem }
+@media(max-width:860px) { .orbit-demo { grid-template-columns:1fr; gap:18px } }
+@media print { .orbit-demo,.joint-test { break-inside:avoid } .orbit-controls { display:none } }
+
+/* The switches and the local prescriptions use separate models. */
+.family-lab { display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,54px);padding:26px 0;margin:24px 0;border-block:1px solid var(--rule) }
+.family-lab>div { min-width:0 }
+.family-lab h3,.family-lab .kicker { margin:0 0 14px }
+.family-lab p { margin:10px 0;max-width:50ch }
+.primes { display:grid;grid-template-columns:repeat(auto-fit,minmax(57px,1fr));gap:6px;margin:18px 0 }
+.primes button { padding:7px 1px;font:1.55rem var(--serif);font-variant-numeric:tabular-nums }
+.primes button small { display:block;font:600 .73rem/1.6 system-ui,sans-serif }
+#profiles .primes small { font-size:1rem }
+#profile-size { display:block;width:100%;margin:14px 0;accent-color:var(--plum) }
+.measure-row { display:flex;justify-content:space-between;align-items:baseline;gap:4px;margin-top:16px }
+.measure-row b,#request { color:var(--blue);font:1.85rem var(--serif) }
+#width-bar { --bar:var(--plum) }
+.strip { display:grid;grid-template-columns:2.1fr 1fr 1fr;align-items:center;gap:4px;margin:7px 0 }
+.strip i { font:1.8rem/1.65 var(--serif);text-align:center;color:var(--blue);background:#e1ebf6 }
+.strip.extra i { color:var(--plum);background:#efe4ee }
+.single .extra,.single i:last-child { display:none }
+.single .strip { grid-template-columns:1fr 1fr }
+#swap:disabled { color:var(--mute);border-style:dashed;cursor:default }
+#mask-state { font-weight:520;color:var(--blue) }
+@media(max-width:980px){ .family-lab { grid-template-columns:1fr } }
+@media print { .family-lab { break-inside:avoid } .primes { display:none } }
+
+/* Each scene reads the existing prime, multiplier and family controls. */
+.atlas { display:grid; grid-template-columns:1.2fr 1fr; border-block:1px solid var(--ink); margin:24px 0 12px; background:var(--white) }
+.atlas-plate,.atlas-notes { min-width:0; padding:clamp(14px,2vw,30px) }
+.atlas-plate { background:#eef1ee; display:flex; flex-direction:column; justify-content:space-between }
+.atlas-tools,.atlas label,.atlas-switch,.atlas-tools div { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:.9rem }
+.atlas-tools { justify-content:space-between; gap:10px }
+.atlas-tools input[type=range] { width:clamp(78px,7vw,112px) }
+.atlas button,.atlas select { padding:6px 10px; min-width:44px }
+.atlas-notes input[type=range] { width:min(46%,180px) }
+.atlas-notes label,.atlas-notes p,.atlas-switch,#atlas-double { margin-bottom:14px }
+.atlas h2,.walk h2 { font-size:clamp(1.55rem,2.4vw,2.15rem); margin-bottom:12px }
+.atlas-notes p:last-child { margin:0 }
+#structure { width:100%; display:block; max-width:530px; margin:auto }
+#structure text { text-anchor:start; font-size:20px }
+#structure .atlas-label { fill:var(--blue); font-weight:650; font-size:21px }
+.atlas-caption { font:1.1rem/1.4 var(--serif); min-height:4.2em; color:var(--blue); border-top:1px solid #b6c6c7; padding-top:10px }
+.atlas-key { font-size:.88rem; color:var(--mute) }
+.walk { padding:25px 0 6px; margin:22px 0 13px; border-block:1px solid var(--rule) }
+.walk ol { margin:18px 0 0; columns:2; column-gap:3em; padding-left:1.7em }
+.walk li { break-inside:avoid; margin:0 0 1em; padding-left:.25em }
+.walk li::marker { color:var(--plum); font:italic 1.25em var(--serif) }
+.walk strong { color:var(--blue) }
+@media screen and (max-width:1030px) {
+ .atlas { grid-template-columns:1fr }
+ .walk ol { columns:1 }
+ .atlas-plate,.atlas-notes { padding:16px }
+ .atlas-caption { min-height:0 }
+}
+@media screen and (max-width:530px) {
+ .atlas-plate { padding:10px 4px }
+ .atlas-tools,.atlas-caption { padding-inline:8px }
+ .atlas-switch { gap:4px }
+ .atlas-switch button { padding:6px; font-size:.84rem }
+ #structure text { font-size:23px }
+}
+@media print {
+ .atlas { break-inside:avoid; font-size:9pt }
+ .atlas-plate,.atlas-notes { padding:9pt }
+ .atlas-caption,.walk { font-size:10pt }
+}
+
+html.ready .only-static { display:none }
+
+.construction-index { margin:28px 0 24px; scroll-margin-top:16px }
+.construction-index dl { margin-top:14px; border-bottom:1px solid var(--rule); display:grid; grid-template-columns:29% 1fr }
+.construction-index dt,.construction-index dd { border-top:1px solid var(--rule); padding:10px 0 }
+.construction-index dt { padding-right:16px; font:1.18rem/1.25 var(--serif); color:var(--blue) }
+.construction-index dd b { color:#14645d }
+.construction-index dd:nth-last-child(-n+4) b { color:var(--plum) }
+@media(max-width:800px) {
+ .construction-index dl { display:block }
+ .construction-index dt { padding:14px 0 3px }
+ .construction-index dd { padding:2px 0 14px; border:0 }
+}
+@media print { .construction-index { break-inside:avoid; font-size:10pt } }
+
+/* The paper opens with an example on the full local module. */
+:root { --blue:#184e70; --plum:#943d2b; --ink:#192b36; --mute:#4d5b65; --paper:#fbfaf6 }
+.lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+.lab-opening h1 { font-size:clamp(2.25rem,4.5vw,4.15rem); line-height:1.02; letter-spacing:-.038em; text-wrap:pretty }
+.opening-copy .standfirst { font-size:clamp(1.16rem,1.55vw,1.46rem) }
+.guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+.paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+.paths-in a { padding:5px 0 }
+.paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+.notebooks {
+ --paperline:#466171; background:#112f40; color:#fcfaf4;
+ padding:clamp(20px,2.2vw,32px); border-top:4px solid #56b39d;
+}
+.book-head { display:flex; align-items:baseline; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:17px }
+.book-head span:first-child { font:1.8rem/1.15 var(--serif); letter-spacing:-.02em }
+.book-head span:last-child { font-size:.72rem; color:#a4d4ce; text-transform:uppercase; letter-spacing:.12em; font-weight:650 }
+.book-action,.resolutions { display:flex; flex-wrap:wrap; gap:6px }
+.book-action button,.resolutions button { flex:1; font-variant-numeric:tabular-nums; padding:6px 3px; min-width:44px }
+.book-action { margin-bottom:10px }
+.book-action button { font-size:1.05rem; border-color:#7c96a5; color:inherit; border-radius:2px }
+.book-action button:hover { background:#27495c }
+.book-action button[aria-pressed=true] { border-color:#fbfaf6; color:#112f40; background:#fbfaf6; font-weight:660 }
+.book-action button:focus-visible { outline-color:#ffd69f; outline-offset:2px }
+.book-row { display:grid; align-items:center; grid-template-columns:4.4rem 1fr 1.7rem; gap:10px; border-bottom:1px solid var(--paperline); padding:13px 0 }
+.book-label { font:1.35rem var(--serif) }
+.book-label small { display:block; font:500 .78rem/1.6 system-ui,sans-serif; color:#d2e1e9 }
+.book-bars { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px }
+.book-a { color:#94dfcf }
+.book-b { color:#ffbc8c }
+.book-row strong { font:2.18rem var(--serif); font-variant-numeric:lining-nums; text-align:right }
+.book-bars i { display:block; height:39px; border:1px solid currentColor }
+.book-bars i.filled { background-color:currentColor }
+.book-note { margin-top:17px; min-height:6.9em }
+#book-answer { font:1.3rem/1.24 var(--serif); letter-spacing:-.01em }
+#book-reason { font-size:.92rem; color:#d2e1e9; margin-top:5px }
+#insight .lead { margin:14px 0 }
+.weights { margin:12px 0 }
+.weights label { font-size:.95rem; font-weight:550; display:flex; justify-content:space-between }
+.weights output { color:var(--blue); font-size:1.12rem; font-weight:660 }
+#grid-table { table-layout:fixed; margin:17px 0 9px; text-align:center }
+#grid-table caption { text-align:left; font-size:.84rem; color:var(--mute); padding-bottom:.7em }
+#grid-table :is(th,td) { text-align:center; padding:4px 0; letter-spacing:0; font-weight:600; text-transform:none }
+#grid-table th { font-size:.83rem }
+#grid-table tr > :first-child { width:1.5em; text-align:left }
+#grid-table td { font-size:1.19rem }
+#answers-a { color:var(--blue) }
+#answers-b { color:var(--plum) }
+#grid-table .diff,.key-grid span { background:#fae3d2; color:var(--plum) }
+.key-grid { color:var(--mute); font-size:.85rem }
+.key-grid span { padding:2px 5px; display:inline-block }
+#verdict { font-size:1.8rem; line-height:1.14; margin:16px 0 }
+#grid-next { color:var(--blue); margin-top:14px; font-weight:550 }
+.threshold-lab>div:first-child { container-type:inline-size }
+@container (max-width: 623px) {
+ #grid-table[data-level="4"] th span { display:inline-block; writing-mode:vertical-rl; transform:rotate(180deg); line-height:1 }
+ #grid-table[data-level="4"] td { font-size:clamp(.62rem,3.9cqi,1.12rem) }
+ #grid-table[data-level="4"] th { overflow-wrap:normal; white-space:nowrap; font-size:clamp(.60rem,3cqi,.82rem) }
+}
+@container (max-width: 322px) {
+ #grid-table[data-level="3"] th span { display:inline-block; writing-mode:vertical-rl; transform:rotate(180deg); line-height:1 }
+ #grid-table th { font-size:.75rem }
+}
+@media (max-width:1110px) { .lab-opening { grid-template-columns:1fr; gap:20px } .book-note { min-height:0 } }
+@media (max-width:520px) {
+ .notebooks { padding:16px 13px }
+ .book-row { grid-template-columns:3.6rem minmax(0,1fr) 1.35rem; gap:5px }
+ .book-bars { gap:3px }
+ .book-bars i { height:30px }
+ .book-action button { min-width:35px; font-size:.9rem }
+ .book-label small { font-size:.7rem }
+ .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+ .opening-copy .kicker { letter-spacing:.075em }
+ .book-head span:first-child { font-size:1.52rem }
+ .mast { gap:9px }
+}
+@media (forced-colors:active) {
+ .book-bars i.filled { background:Highlight; forced-color-adjust:none }
+ .book-action button[aria-pressed=true],.resolutions button[aria-pressed=true] { outline:2px solid Highlight }
+ #grid-table .diff { border-inline:1px solid Highlight }
+}
+@media print {
+ .lab-opening { display:block; margin:8px 0; padding:0 }
+ .notebooks { margin:10px 0; color:var(--ink); background:transparent; padding:9px; break-inside:avoid; border-top:1px solid }
+ .book-head,.book-row { padding:3px 0; margin:0 }
+ .book-a,.book-b,.book-label small,.book-head span:last-child,#book-reason { color:var(--ink) }
+ .book-note { min-height:0; margin-top:8px }
+ .book-bars i { height:20px; print-color-adjust:exact }
+ #grid-table[data-level="4"] th span { writing-mode:vertical-rl; transform:rotate(180deg); line-height:1; display:inline-block }
+}
+/* Reserve the right edge, including at high zoom. The numbered rail stays
+   in the viewport when the article, the exercises or the glossary move. */
+@media screen {
+  :root {
+    --rail:clamp(182px,16vw,226px);
+    --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+  }
+  body { width:auto; margin:0 }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  .rail {
+    position:fixed; right:var(--margin); top:28px; width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100dvh - 48px);
+    overflow-y:auto; overscroll-behavior:contain; padding:0 3px 8px;
+  }
+  .rail-title {
+    color:var(--plum); display:block; text-transform:uppercase; font:690 .72rem/1.4 system-ui,sans-serif;
+    letter-spacing:.13em; margin:0; padding:0 0 22px 12px; border-bottom:1px solid var(--ink)
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); font-weight:680 }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail button { display:none }
+  .rail a b { font-weight:inherit }
+  [id] { scroll-margin-top:18px }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+  .surface { grid-template-columns:1.26fr 1fr }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  .surface,.story,.intro-pair,body.catalogue .panel { grid-template-columns:1fr }
+  .surface>div+div,body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; font-size:.81rem }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter) }
+  .rail {
+    right:3px; top:10px; width:var(--rail); max-height:calc(100dvh - 18px); padding:0 2px 4px;
+    border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 9px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font-size:.7rem; margin-top:6px }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:420px) {
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+  .surface>div { padding:13px 10px }
+  .choices button { padding:6px 8px }
+  .slider-line label { letter-spacing:.055em; font-size:.67rem }
+  .result-heading { gap:4px }
+  .selects { gap:4px }
+  .selects label { min-width:54px }
+  .selects select { font-size:1rem }
+  .kicker { font-size:.65rem; letter-spacing:.055em; margin:0 }
+  #curve { margin-top:14px }
+  .legend { font-size:.8rem }
+  #mass { font-size:2rem }
+  .readings div { font-size:.86rem }
+  h1 { font-size:clamp(1.67rem,8.35vw,2.15rem) }
+  h2 { font-size:1.62rem }
+  table { table-layout:fixed; font-size:.83rem }
+  .standfirst { font-size:1.14rem }
+}
+@media screen and (max-height:420px) {
+  .rail { top:6px; max-height:calc(100dvh - 10px) }
+  .rail-title { padding-bottom:4px }
+  .rail a { min-height:32px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the article</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#object"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="absolute-shtuka-companion.pdf">Companion <span>PDF</span></a>
+   <a href="absolute-shtuka.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <a href="#object" title="What is a shtuka?"><span aria-hidden="true">01</span><b>What is a shtuka?</b></a>
+ <a href="#cut" title="Move the cut"><span aria-hidden="true">02</span><b>Move the cut</b></a>
+ <a href="#overlap" title="Intersect two cuts"><span aria-hidden="true">03</span><b>Intersect two cuts</b></a>
+ <a href="#gap" title="Reverse the order"><span aria-hidden="true">04</span><b>Reverse the order</b></a>
+ <a href="#budget" title="Share a bound"><span aria-hidden="true">05</span><b>Share a bound</b></a>
+ <a href="#field" title="Square a row"><span aria-hidden="true">06</span><b>Square a row</b></a>
+ <a href="#motion" title="Follow a vector"><span aria-hidden="true">07</span><b>Follow a vector</b></a>
+ <a href="#families" title="Double a fibre"><span aria-hidden="true">08</span><b>Double a fibre</b></a>
+ <a href="#profiles" title="Set local sizes"><span aria-hidden="true">09</span><b>Set local sizes</b></a>
+ <a href="#depth" title="Test a tower"><span aria-hidden="true">10</span><b>Test a tower</b></a>
+ <a href="#insight" title="Recognition"><span aria-hidden="true">11</span><b>Recognition</b></a>
+ <a href="#further" title="Read further"><span aria-hidden="true">12</span><b>Read further</b></a>
+ <button type="button" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+</nav>
+<main class="frame" id="main" tabindex="-1">
+ <section id="object" tabindex="-1" aria-labelledby="object-title">
+<div class="intro lab-opening">
+   <div class="opening-copy">
+    <p class="kicker">What is a shtuka?</p>
+    <h1 id="object-title">Which data determine the object?</h1>
+    <p class="standfirst">Over a finite field, a classical shtuka compares a bundle on a curve with a copy transformed by Frobenius. Here a numerical absolute shtuka over the integers links one rational system to two spaces at every prime. One keeps track of depth. The other records remainders.</p>
+    <p>Two such systems agree on every matrix rank measured after reduction. At the prime 3, a single test on the full local module tells them apart.</p>
+    <p class="guide-note">A kernel contains all the vectors sent to zero. Its measured size is the number of filled layers in this example. Choose a multiplier. When do the readings first disagree?</p>
+    <div class="paths-in"><a href="#depth">Why ranks miss a continuum</a><a href="#insight">Which tests suffice?</a></div>
+   </div>
+   <div class="notebooks" role="group" aria-label="Compare depths two and four at the prime three">
+    <div class="book-head"><span>Two notebooks</span><span>Prime 3</span></div>
+    <div class="book-action live" role="group" aria-label="Multiply by a power of three">
+     <button data-power="1" aria-pressed="false">×3</button>
+     <button data-power="2" aria-pressed="true">×9</button>
+     <button data-power="3" aria-pressed="false">×27</button>
+     <button data-power="4" aria-pressed="false">×81</button>
+     <button data-power="5" aria-pressed="false">×243</button>
+    </div>
+    <div class="book-row book-a">
+     <span class="book-label">A <small>Depth 2</small></span>
+     <span class="book-bars" aria-hidden="true"><i class="filled"></i><i class="filled"></i></span>
+     <strong id="read-a" aria-label="A, kernel size 2">2</strong>
+    </div>
+    <div class="book-row book-b">
+     <span class="book-label">B <small>Depth 4</small></span>
+     <span class="book-bars" aria-hidden="true"><i class="filled"></i><i class="filled"></i><i></i><i></i></span>
+     <strong id="read-b" aria-label="B, kernel size 2">2</strong>
+    </div>
+    <div class="book-note" role="status" aria-atomic="true">
+     <p id="book-answer">At ×9 both kernels measure 2.</p>
+     <p id="book-reason">Two factors of 3 reach the last layer in A.</p>
+    </div>
+    <p id="static-book" class="only-static">Static view. At ×27 the first kernel measures 2 and the second measures 3.</p>
+   </div>
+  </div>
+  <p class="paper-route"><a href="absolute-shtuka-companion.pdf#page=2">Start with the two notebooks</a> · <a href="absolute-shtuka.pdf#page=3">Read the three main results</a> · <a href="#results">See the scope of each result</a></p>
+  <div class="story origins">
+   <div><h2>What is a shtuka?</h2>
+    <p>A classical shtuka compares a family of vector spaces with a copy transformed by Frobenius. The comparison is reversible away from a few marked points.</p>
+    <p>Imagine a line of possible values at every point of a curve. A vector bundle tells us how these lines fit together. Over a field with <i>q</i> elements, Frobenius raises coefficients on the parameter side to the <i>q</i>th power. A shtuka supplies the comparison with this changed bundle.</p>
+    <p>For a simple comparison on the projective line, multiply by the coordinate <i>t</i>. At a nonzero finite point you can divide by <i>t</i> to reverse it. At zero every value collapses. At infinity the multiplier has a pole. These are the two marked points.</p></div>
+   <div><h2>Why “absolute”?</h2>
+    <p>Each prime gives its own arithmetic. We want to ask the same question at every prime and understand how the answers fit together.</p>
+    <p>In this paper a <strong>numerical absolute shtuka</strong> starts with one rational space. At each prime, a chosen subspace has two readings. Its local specialization records depth. Its reduction shows what survives in characteristic <i>p</i>. One bound links the losses across primes, and a Frobenius test preserves the measured sizes of specified images.</p>
+    <p><a href="#rules">See the six arithmetic rules and the Frobenius test</a>. The <a href="#further">geometric question</a> remains open.</p></div>
+  </div>
+  <div class="rank-question">
+   <h2>What can every rank miss?</h2>
+   <p class="lead">A matrix is a list of linear instructions. Its image consists of all the outputs it can produce from a given input. We call the measured size of that image its <em>rank</em>. Even if you know every prescribed rank, a continuum of different absolute shtukas can give those answers.</p>
+   <p>Start with a part of measured size ½. <a href="#atlas">Compare its two readings</a> or <a href="#cut">choose a different size</a>.</p>
+  </div>
+ <div class="atlas" id="atlas" role="group" aria-label="Explore the construction">
+  <div class="atlas-plate">
+   <div class="atlas-tools live">
+    <label>Prime <select id="atlas-prime"><option>2</option><option selected>3</option><option>5</option><option>7</option><option>11</option></select></label>
+    <div role="group" aria-label="Projection"><button data-view="flat" aria-pressed="false">2D</button><button data-view="space" aria-pressed="true">3D</button></div>
+    <label id="turn-label">Turn <input id="turn" type="range" min="-55" max="55" value="28" step="1"></label>
+   </div>
+   <svg id="structure" viewBox="0 0 460 316" role="img" aria-labelledby="structure-title structure-desc">
+    <title id="structure-title">One rational input, two ways to examine it</title>
+    <desc id="structure-desc">At three, tripling a half crosses one local layer and kills the reduced half.</desc>
+    <g id="plates">
+     <g fill="#faf8f3" stroke-width="2">
+      <rect x="20" y="31" width="180" height="48" stroke="#244d88"/>
+      <rect x="20" y="134" width="180" height="48" stroke="#166b65"/>
+      <rect x="20" y="235" width="180" height="48" stroke="#784571"/>
+     </g>
+     <g class="static-plates">
+      <rect x="20" y="31" width="90" height="48" fill="#244d88"/>
+      <rect x="20" y="134" width="90" height="48" fill="#166b65"/>
+      <rect x="20" y="235" width="0" height="48" fill="#784571"/>
+     </g>
+     <text x="221" y="48" class="atlas-label">Rational input</text><text x="221" y="76">One marked half</text>
+     <text x="221" y="151" class="atlas-label">Local cost at 3</text><text x="221" y="179">One layer, cost ½</text>
+     <text x="221" y="252" class="atlas-label">Reduce first</text><text x="221" y="280">Then ×3 gives 0</text>
+    </g>
+   </svg>
+   <p class="atlas-caption" id="atlas-reading" aria-live="polite" aria-atomic="true">The same half gives a local cost of ½ and a reduced image of size 0 at three.</p>
+  </div>
+  <div class="atlas-notes">
+   <p class="kicker">One construction &nbsp; / &nbsp; Three questions</p>
+   <div class="live atlas-switch" role="group" aria-label="What to explore"><button data-scene="loss" aria-pressed="true">Measure</button><button data-scene="mask" aria-pressed="false">Double</button><button data-scene="profile" aria-pressed="false">Prescribe</button></div>
+   <div id="scene-loss">
+    <h2>Where did the half go?</h2>
+    <p>Mark half of the rational space. Multiplication by a nonzero integer leaves that space unchanged. Now reduce first. At three, both 3 and 9 erase the half because the remainder is zero. The lattice counts how many times the chosen prime divides the multiplier.</p>
+    <label class="live">Multiply by <select id="atlas-factor"><option value="p">p</option><option value="square">p²</option><option value="three">3</option><option value="one">1</option></select></label>
+    <p>Try the square of the prime. Can the reduced image shrink again? <a href="#gap">Trace both orders</a>.</p>
+   </div>
+   <div id="scene-mask" hidden>
+    <h2>Can you detect a copy?</h2>
+    <p>Duplicate the reduced space at one prime. A matrix acts on the same mark in both copies. The average size stays the same for every prescribed matrix test on reductions.</p>
+    <button class="live" id="atlas-double" aria-pressed="true">Double at this prime</button>
+    <p>Swapping copies fixes the marks and everything they generate. It moves a subspace living in just one copy. That extra subspace cannot be generated. <a href="#families">Try the swap</a>.</p>
+   </div>
+   <div id="scene-profile" hidden>
+    <h2>Choose what the prime kills</h2>
+    <p>Keep the reduced space fixed. Choose the measured size of the part killed by multiplication by the prime in the entire local module. The theorem allows every real value from zero to one.</p>
+    <label class="live">Kernel size <input type="range" id="atlas-size" min="0" max="4" step="1" value="2"><output id="atlas-request" for="atlas-size">½</output></label>
+    <p>Generation, internal minimality and a semilinear Frobenius survive. A comparison preserving the full local operations and sizes must preserve this number. <a href="#profiles">Try a second prescription</a>.</p>
+   </div>
+  </div>
+ </div>
+ <p class="atlas-key">A full plate represents one unit. The coloured part of its face shows the measurement. The marked half stays fixed as a reference. In Prescribe, the kernel belongs to the entire local module.</p>
+ <div class="walk">
+  <h2>From one object to a continuum</h2>
+  <p><a href="#results">What is built, what is proved and what remains open</a> · <a href="absolute-shtuka.pdf#page=4">Two comparisons</a></p>
+  <ol>
+   <li><strong>Choose once.</strong> A <a href="#cut">single cut</a> selects a part of the same measured rational space for every prime.</li>
+   <li><strong>Build the spaces.</strong> Test finite arrays, take two limits and represent the measurements by subspaces. At each prime specialize subspaces to local submodules, lift filtrations to lattices and extend the reduced coefficients. <a href="absolute-shtuka.pdf#page=26">Follow the construction</a>.</li>
+   <li><strong>Check the laws together.</strong> One <a href="#budget">weighted bound</a> covers adjoining columns across primes. A separate local bound controls the change of order. The <a href="#field">Frobenius test</a> changes matrix entries to their prime powers and preserves the answer on the same marked input. <a href="#rules">Read all six laws</a>.</li>
+   <li><strong>Make a family.</strong> Choose one or two copies independently at every prime. The primes where generation fails recover the entire pattern. There are as many patterns as real numbers. <a href="#families">Pick yours</a>.</li>
+   <li><strong>Find what ranks hide.</strong> All prescribed ranks see only marked inputs. A different family changes the local module around those inputs. <a href="#profiles">Set a real size</a> without changing any prescribed matrix rank on reductions.</li>
+   <li><strong>Ask what is minimal.</strong> Generation excludes redundant copies. Internal minimality prevents trimming the chosen system of submodules further. Neither fixes the ambient module. <a href="absolute-shtuka.pdf#page=20">What determines the marks?</a></li>
+   <li><strong>Compare richer observations.</strong> At a fixed prime <a href="#depth">try higher powers</a>. To recover the whole marked system, ask <a href="#insight">strict threshold questions</a> for every nested pair produced by the rules, including limits.</li>
+  </ol>
+ </div>
+  <div class="surface">
+   <div class="plot">
+    <p class="kicker">One input · Three questions</p>
+    <h3>Follow a single subspace <i>U</i></h3>
+    <p>We call the subspaces the system singles out for measurement <em>distinguished</em>. Choose one such subspace <i>U</i> of size ½. Specialization and reduction both start from <i>U</i>.</p>
+    <table><caption>What each operation returns for the central cut</caption>
+     <thead><tr><th scope="col">Operation</th><th scope="col">Output</th><th scope="col">Size</th></tr></thead>
+     <tbody><tr><th scope="row">Choose U</th><td>Rational subspace</td><td>1/2</td></tr>
+     <tr><th scope="row">Specialize</th><td>Local submodule with its rank</td><td>1/2</td></tr>
+     <tr><th scope="row">Reduce</th><td>Subspace in characteristic p</td><td>1/2</td></tr></tbody>
+    </table>
+    <p>The whole family of cuts in the rational space is a filtration. Its lift at <i>p</i> returns one lattice. An isolated cut cannot tell you how long each level lasts. The <a href="absolute-shtuka.pdf#page=9">precise conditions</a> also specify how limits of these families behave.</p>
+   </div>
+   <div class="result">
+    <p class="kicker">Analogy · The lift</p>
+    <h3>What can one level miss?</h3>
+    <p>Take two filtrations of a line. Both give the full line at level zero. The first drops to zero just after level 0, the second just after level 1.</p>
+    <p>In the integer-step lattice picture, take a reference lattice <i>O</i>. A last full level <i>k</i> gives <i>p</i><sup>−k</sup><i>O</i>. The outputs here are <i>O</i> and <i>p</i><sup>−1</sup><i>O</i>. The second permits one extra factor of <i>p</i> in a denominator.</p>
+    <p class="caption">The numerical lift uses real shifts. For a finite-step filtration take the least upper bound of all shifted specializations. <a href="absolute-shtuka-companion.pdf#page=3">Keep the three spaces apart</a>.</p>
+   </div>
+  </div>
+<div id="results" class="construction-index">
+   <h3>What can be recovered?</h3>
+   <p>The comparison changes as we allow ourselves to ask more questions. <a href="absolute-shtuka.pdf#page=4">See the two comparisons side by side</a>.</p>
+   <dl>
+    <dt>Different realizations</dt><dd>A continuum survives all ranks on reductions, the measured closed local pieces and any finite extra list of nonzero multipliers at each prime. See <a href="absolute-shtuka.pdf#page=3">Theorem 1.2</a>.</dd>
+    <dt>Unique comparison</dt><dd>For verified systems, <a href="#insight">all the paired one-coordinate tests</a> recover a unique marked isomorphism. This includes limits and all three sorts. See <a href="absolute-shtuka.pdf#page=3">Theorem 1.3</a>.</dd>
+    <dt>Vector carriers</dt><dd>Even with full agreement, the number of underlying special vectors can differ at every prime. <a href="absolute-shtuka.pdf#page=3">Theorem 1.4</a> rules out even a surjection in one direction.</dd>
+    <dt>Prescribed depths</dt><dd>In the <a href="#depth">depth family</a>, at power n ask if the kernel size is strictly less than n. The first yes gives the depth as n − 1.</dd>
+    <dt>The common input</dt><dd>ULAM.AI reported numerical existence. The paper assembles a witness using earlier results of Alpöge, Anonymous and Claude. See <a href="absolute-shtuka.pdf#page=2">Theorem 1.1</a>.</dd>
+    <dt>The construction Ω</dt><dd>Sequences realize Frobenius on vectors. Restricting the local systems restores <a href="absolute-shtuka.pdf#page=14">internal minimality</a>.</dd>
+    <dt>A measured half</dt><dd>One <a href="#cut">central cut</a> has weight ½ at every prime, with infinitely many independent directions.</dd>
+    <dt>Two local readings</dt><dd>A specialization remembers depth. Reduction keeps the measured size and can forget the depth. <a href="#gap">Try 3 and 9</a>.</dd>
+    <dt>Internal carrier</dt><dd>The union of closed pieces carries a unique rational vector space structure. Full scalar tests <a href="absolute-shtuka.pdf#page=23">lose their distinction on this union</a>. Rebuilding Ωᵤ requires further choices and proofs.</dd>
+    <dt>Coefficient action</dt><dd>Finite matrix queries have <a href="absolute-shtuka.pdf#page=24">finite Frobenius orbits</a>. A vector can have an infinite orbit.</dd>
+    <dt>Motivic gluing</dt><dd><b>Open direction.</b> The <a href="absolute-shtuka.pdf#page=24">additive obstruction</a> has explicit hypotheses. Applying it to geometric objects requires additional work.</dd>
+   </dl>
+  </div>
+  <div id="rules" tabindex="-1" role="region" aria-labelledby="rules-title"><h3 id="rules-title">What are the six rules, and what does Frobenius add?</h3>
+   <p>The names A1 to A6 are labels in <a href="absolute-shtuka.pdf#page=8">the arithmetic definition</a>. Here is what each one asks us to check.</p>
+   <ol class="law-list">
+    <li><strong>Measure the starting space (A1).</strong> Work with rational coefficients. Give the whole space size one. The bell curve gives the sizes of the nested cuts in this experiment.</li>
+    <li><strong>Test independent choices (A2).</strong> Build row and column conditions from disjoint sets of labels. The size of the array satisfying both is the product of their sizes. <a href="#overlap">Two cuts</a> show the smallest case.</li>
+    <li><strong>Reach all the inputs (A3).</strong> Starting with cuts and zero, use finite sums, intersections, matrix images and inverse images. The resulting pieces can approximate every distinguished rational subspace as closely as desired in the prescribed distance.</li>
+    <li><strong>Keep track of depth (A4).</strong> At each prime, convert a rational subspace into a local object of the same rank. This is specialization. The system also lifts a whole nested family of subspaces to one lattice, with a rule for passing to limits.</li>
+    <li><strong>Limit the total loss (A5).</strong> Add integer columns to starting cuts until the space is full. Compare adding each column before and after specialization. Weight the gaps by the logarithms of their primes. One table distributes the missing share of each row among the columns. Its allowance must cover all primes together for that sequence.</li>
+    <li><strong>Compare the two routes (A6).</strong> Reduction moves the input to arithmetic in characteristic <i>p</i> and preserves its measured size. Applying an integer matrix before or after reduction can give different image sizes. <a href="#gap">The local layers bound the difference.</a></li>
+   </ol>
+   <p><strong>The extra Frobenius test.</strong> Hold a reduced input fixed. Raise each matrix entry to the <i>p</i>th power. For every finite rectangular matrix over the algebraic closure of the field with <i>p</i> elements, the size of the image must stay the same. An <a href="#field">arbitrary line</a> can fail. This is why it matters which inputs the system supplies.</p>
+   <p>This guide gives the purpose of each rule. See <a href="absolute-shtuka.pdf#page=8">the full conditions in Section 5</a> for the actions, distances and compatibility requirements. <a href="#budget">Go to the shared bound experiment</a>.</p>
+  </div>
+ </section>
+ <p class="legend"><strong>Reading key</strong> <span>½ &nbsp; exact</span> <span>≈ &nbsp; rounded</span> <span>Equal readings follow from the theorem</span> <span>Bars show measured shares</span></p>
+ <div class="statusbar live"><p>The cut, order, doubling, size and depth controls share one prime. The cut also sets the first input for the overlap.</p><button class="reset" id="reset-all">Reset all</button></div>
+ <p class="only-static">Static view. The diagrams, calculations and tables work without scripts. The controls appear when the interactive lab starts.</p>
+ <section tabindex="-1" id="cut" aria-labelledby="cut-title">
+  <div class="surface">
+   <div class="plot">
+    <div class="section-title"><span class="kicker">02 &nbsp; / &nbsp; Standard normal tail</span><button class="live reset" id="reset-cut">Reset cut</button></div>
+    <h2 id="cut-title">Move the cut. What fraction lies to its right?</h2>
+    <svg id="curve" viewBox="0 0 650 294" role="img" aria-labelledby="chart-title chart-description">
+     <title id="chart-title">A cut through a normal curve</title>
+     <desc id="chart-description">At zero the shaded area to the right is exactly one half.</desc>
+     <defs>
+       <path id="shape" d="M48 248L48.00 247.93 49.80 247.92 51.60 247.92 53.40 247.91 55.20 247.90 57.00 247.89 58.80 247.87 60.60 247.86 62.40 247.85 64.20 247.83 66.00 247.82 67.80 247.80 69.60 247.78 71.40 247.76 73.20 247.73 75.00 247.71 76.80 247.68 78.60 247.65 80.40 247.62 82.20 247.58 84.00 247.55 85.80 247.50 87.60 247.46 89.40 247.41 91.20 247.36 93.00 247.30 94.80 247.24 96.60 247.18 98.40 247.10 100.20 247.03 102.00 246.94 103.80 246.86 105.60 246.76 107.40 246.66 109.20 246.55 111.00 246.43 112.80 246.30 114.60 246.16 116.40 246.02 118.20 245.86 120.00 245.70 121.80 245.52 123.60 245.33 125.40 245.12 127.20 244.90 129.00 244.67 130.80 244.43 132.60 244.16 134.40 243.88 136.20 243.59 138.00 243.27 139.80 242.94 141.60 242.58 143.40 242.20 145.20 241.81 147.00 241.38 148.80 240.94 150.60 240.46 152.40 239.97 154.20 239.44 156.00 238.89 157.80 238.30 159.60 237.68 161.40 237.04 163.20 236.35 165.00 235.64 166.80 234.89 168.60 234.10 170.40 233.27 172.20 232.40 174.00 231.50 175.80 230.55 177.60 229.55 179.40 228.52 181.20 227.43 183.00 226.31 184.80 225.13 186.60 223.90 188.40 222.63 190.20 221.30 192.00 219.92 193.80 218.49 195.60 217.01 197.40 215.47 199.20 213.88 201.00 212.23 202.80 210.53 204.60 208.76 206.40 206.95 208.20 205.07 210.00 203.14 211.80 201.14 213.60 199.09 215.40 196.99 217.20 194.82 219.00 192.60 220.80 190.32 222.60 187.99 224.40 185.60 226.20 183.15 228.00 180.65 229.80 178.10 231.60 175.50 233.40 172.84 235.20 170.14 237.00 167.39 238.80 164.60 240.60 161.76 242.40 158.89 244.20 155.97 246.00 153.02 247.80 150.04 249.60 147.02 251.40 143.98 253.20 140.91 255.00 137.82 256.80 134.72 258.60 131.59 260.40 128.46 262.20 125.32 264.00 122.18 265.80 119.03 267.60 115.89 269.40 112.76 271.20 109.64 273.00 106.53 274.80 103.45 276.60 100.39 278.40 97.36 280.20 94.37 282.00 91.41 283.80 88.49 285.60 85.63 287.40 82.81 289.20 80.05 291.00 77.36 292.80 74.72 294.60 72.16 296.40 69.67 298.20 67.26 300.00 64.93 301.80 62.68 303.60 60.53 305.40 58.46 307.20 56.50 309.00 54.64 310.80 52.88 312.60 51.22 314.40 49.68 316.20 48.25 318.00 46.93 319.80 45.74 321.60 44.66 323.40 43.70 325.20 42.87 327.00 42.16 328.80 41.58 330.60 41.13 332.40 40.81 334.20 40.61 336.00 40.55 337.80 40.61 339.60 40.81 341.40 41.13 343.20 41.58 345.00 42.16 346.80 42.87 348.60 43.70 350.40 44.66 352.20 45.74 354.00 46.93 355.80 48.25 357.60 49.68 359.40 51.22 361.20 52.88 363.00 54.64 364.80 56.50 366.60 58.46 368.40 60.53 370.20 62.68 372.00 64.93 373.80 67.26 375.60 69.67 377.40 72.16 379.20 74.72 381.00 77.36 382.80 80.05 384.60 82.81 386.40 85.63 388.20 88.49 390.00 91.41 391.80 94.37 393.60 97.36 395.40 100.39 397.20 103.45 399.00 106.53 400.80 109.64 402.60 112.76 404.40 115.89 406.20 119.03 408.00 122.18 409.80 125.32 411.60 128.46 413.40 131.59 415.20 134.72 417.00 137.82 418.80 140.91 420.60 143.98 422.40 147.02 424.20 150.04 426.00 153.02 427.80 155.97 429.60 158.89 431.40 161.76 433.20 164.60 435.00 167.39 436.80 170.14 438.60 172.84 440.40 175.50 442.20 178.10 444.00 180.65 445.80 183.15 447.60 185.60 449.40 187.99 451.20 190.32 453.00 192.60 454.80 194.82 456.60 196.99 458.40 199.09 460.20 201.14 462.00 203.14 463.80 205.07 465.60 206.95 467.40 208.76 469.20 210.53 471.00 212.23 472.80 213.88 474.60 215.47 476.40 217.01 478.20 218.49 480.00 219.92 481.80 221.30 483.60 222.63 485.40 223.90 487.20 225.13 489.00 226.31 490.80 227.43 492.60 228.52 494.40 229.55 496.20 230.55 498.00 231.50 499.80 232.40 501.60 233.27 503.40 234.10 505.20 234.89 507.00 235.64 508.80 236.35 510.60 237.04 512.40 237.68 514.20 238.30 516.00 238.89 517.80 239.44 519.60 239.97 521.40 240.46 523.20 240.94 525.00 241.38 526.80 241.81 528.60 242.20 530.40 242.58 532.20 242.94 534.00 243.27 535.80 243.59 537.60 243.88 539.40 244.16 541.20 244.43 543.00 244.67 544.80 244.90 546.60 245.12 548.40 245.33 550.20 245.52 552.00 245.70 553.80 245.86 555.60 246.02 557.40 246.16 559.20 246.30 561.00 246.43 562.80 246.55 564.60 246.66 566.40 246.76 568.20 246.86 570.00 246.94 571.80 247.03 573.60 247.10 575.40 247.18 577.20 247.24 579.00 247.30 580.80 247.36 582.60 247.41 584.40 247.46 586.20 247.50 588.00 247.55 589.80 247.58 591.60 247.62 593.40 247.65 595.20 247.68 597.00 247.71 598.80 247.73 600.60 247.76 602.40 247.78 604.20 247.80 606.00 247.82 607.80 247.83 609.60 247.85 611.40 247.86 613.20 247.87 615.00 247.89 616.80 247.90 618.60 247.91 620.40 247.92 622.20 247.92 624.00 247.93L624 248"/>
+       <clipPath id="clipping"><rect id="area" x="336" y="0" width="288" height="248"/></clipPath>
+     </defs>
+     <g fill="none" stroke="#e4e1de"><path d="M48 40H624M48 144H624" stroke-dasharray="3 5"/><path d="M48 248H624" stroke="#202737"/></g>
+     <use href="#shape" clip-path="url(#clipping)" fill="#e1e9f6"/>
+     <use href="#shape" stroke="#244d88" stroke-width="3" fill="none"/>
+     <line id="cutline" x1="336" x2="336" y1="25" y2="248" stroke="#71426e" stroke-width="2.8" stroke-dasharray="6 4"/>
+     <circle id="cutpoint" cx="336" cy="41" r="6" fill="#71426e" stroke="white" stroke-width="2"/>
+     <g aria-hidden="true" id="tail-label"><text x="541" y="80" id="area-label">1/2</text>
+     <text x="541" y="110" id="area-name">tail mass</text></g>
+     <g class="axis"><text x="23" y="46">0.4</text><text x="23" y="150">0.2</text><text x="23" y="253">0</text>
+     <text x="120" y="277">−3</text><text x="192" y="277">−2</text><text x="264" y="277">−1</text>
+     <text x="336" y="277">0</text><text x="408" y="277">1</text><text x="480" y="277">2</text><text x="552" y="277">3</text></g>
+    </svg>
+    <div class="slider-line"><label for="z">Cut in standard deviations <i>z</i></label><strong id="z-value">0.00</strong></div>
+    <div class="live"><input type="range" id="z" min="-300" max="300" step="1" value="0" aria-describedby="z-help">
+    <div class="choices"><button data-z="-100">−1</button><button data-z="0">Centre</button><button data-z="100">+1</button><button data-z="300">+3</button></div></div>
+    <p class="caption" id="z-help">The curve shows density. The shaded area measures the subspace. The graph ends at ±4, but the value includes the full tail. <span class="live">Arrow keys move the cut by 0.01.</span></p>
+   </div>
+   <div class="result">
+    <div class="result-heading"><span>One step, three readings</span><label class="live">Shared prime <select id="prime"><option>2</option><option selected>3</option><option>5</option><option>7</option><option>11</option></select></label></div>
+    <div id="reading">
+     <span role="status" class="visually" id="cut-status"></span>
+     <p class="number" id="mass">½</p>
+     <p class="unit" id="precision">Exact measured dimension</p>
+     <p id="meaning">Symmetry places half the mass on each side. The point at the cut has mass zero.</p>
+     <dl class="readings">
+       <div><dt>Measured over ℚ</dt><dd id="rational">1/2</dd></div>
+       <div><dt>Local rank at <span class="p">3</span></dt><dd id="local">1/2</dd></div>
+       <div><dt>Reduced dimension in<br>characteristic <span class="p">3</span></dt><dd id="reduced">1/2</dd></div>
+     </dl>
+     <p class="math" id="b-value">b = z √(log 2) = 0</p>
+    </div>
+    <p class="caption">Choosing another prime changes the field. One Gaussian tail supplies all three numbers. Their equality follows from the theorem. One bound must still cover the sum of losses <a href="#budget">across all primes</a>.</p>
+   </div>
+  </div>
+  <div class="predict live">
+   <div><b>Predict</b> Move from zero to +1. How many readings decrease?</div>
+   <div class="choices"><button data-guess="cut" data-answer="1">One</button><button data-guess="cut" data-answer="2">Two</button><button data-guess="cut" data-answer="3">All three</button></div>
+   <p role="status" id="answer-cut"></p>
+  </div>
+  <div class="story">
+   <div><h3>Why a bell curve?</h3>
+    <p>A choice between two equally likely outcomes carries −2 × ½ log(½) = log 2 units of information. Keep that distinction for one time unit. For this label the Gaussian law assigns variance log 2. A cut at height <i>b</i> therefore measures the upper tail at <i>z</i> = <i>b</i> / √(log 2). Symmetry at zero gives exactly one half. For every weight strictly between zero and one, a single threshold works across all these systems and primes.</p></div>
+   <div><h3>Why infinitely many directions?</h3>
+    <p>The cuts are nested. Inside the half there are cuts of weights ¼, ⅛, 1/16 and so on. Every strict drop in weight forces a proper inclusion. A finite basis would run out of directions. Reduction preserves the order and all those weights.</p></div>
+  </div>
+  <div class="predict">
+   <div><b>Find ¼</b> The tail drops from ≈ 0.251429 to ≈ 0.248252 between two adjacent settings. The exact quarter lies between them.</div>
+   <div class="choices live"><button data-z="67">z = 0.67</button><button data-z="68">z = 0.68</button></div>
+  </div>
+  <details><summary>Inspect the numbers and their precision</summary>
+   <p>Probabilities and thresholds are rounded independently to six decimals from the exact input <i>z</i>. Rounding <i>b</i> first can change the last digit. Each approximation differs from the exact value by less than 0.0000005.</p>
+   <table><caption>Standard normal readings</caption><thead><tr><th scope="col">z</th><th scope="col">Threshold b</th><th scope="col">Upper tail</th></tr></thead>
+    <tbody><tr><th scope="row">−1</th><td>≈ −0.832555</td><td>≈ 0.841345</td></tr><tr><th scope="row">0</th><td>0</td><td>1/2</td></tr><tr><th scope="row">+1</th><td>≈ 0.832555</td><td>≈ 0.158655</td></tr><tr><th scope="row">+3</th><td>≈ 2.497664</td><td>≈ 0.001350</td></tr></tbody>
+   </table><p><a href="visualizations/tails.csv">All 601 readings and independent overlaps</a> · <a href="src/python/README.md">Rational bounds</a> · <a href="absolute-shtuka.pdf#page=10">Equation 6.2</a></p>
+  </details>
+ </section>
+ <section id="overlap" tabindex="-1" aria-labelledby="overlap-title">
+  <div class="section-title"><h2 id="overlap-title"><span>03</span> How much do two halves share?</h2><button id="reset-overlap" class="live reset">Reset both cuts</button></div>
+  <p class="lead">Measure two subspaces over the rationals. You know their individual sizes. Can you predict the size of their intersection?</p>
+  <div class="surface">
+   <div class="plot">
+    <p class="kicker">Exact laws · Rational subspaces</p>
+    <h3>Change the second label</h3>
+    <p>The first cut follows the slider above. The second is always a half. Repeat the same binary coordinate or give the second half its own coordinate.</p>
+    <div class="selects live"><label>Second half<select id="support"><option value="same">Same label (0, 0)</option><option value="fresh" selected>Independent (0, 1)</option></select></label></div>
+    <div class="choices live"><button data-overlap-z="0">Use two halves</button><button data-overlap-z="100">Move first cut to +1</button></div>
+    <p class="caption"><a href="#cut">Move the shared cut</a> to any other position. The bars compare weights. Horizontal position carries no information about individual vectors.</p>
+   </div>
+   <div class="result">
+    <p class="kicker">Intersection · One label or two?</p>
+    <div class="measures">
+     <label for="left-bar">First cut <b id="left-size">1/2</b></label><meter id="left-bar" value="0.5"></meter>
+     <label for="right-bar">Second cut <b>1/2</b></label><meter id="right-bar" value="0.5"></meter>
+     <label for="common-bar">In both <b id="common-size">1/4</b></label><meter id="common-bar" value="0.25"></meter>
+    </div>
+    <div role="status"><p class="formula" id="intersection-rule">1/2 × 1/2 = 1/4</p>
+     <p id="intersection-reason">The two labels use disjoint coordinates. The product rule for one row and one column gives their intersection.</p></div>
+   </div>
+  </div>
+  <div class="predict live">
+   <div><b>Predict</b> Use the identical central cut twice. What lies in both?</div>
+   <div class="choices"><button data-guess="overlap" data-answer="quarter">One quarter</button><button data-guess="overlap" data-answer="half">One half</button></div>
+   <p role="status" id="answer-overlap"></p>
+  </div>
+  <details><summary>Why the two answers are exact</summary>
+   <p>Write <i>r</i> for the size of the first cut. For the same label, nesting makes the intersection the smaller of <i>r</i> and ½. For cuts using separate coordinates, consider a one-by-one array. Its only entry must pass both the row test and the column test. This is precisely an intersection, of size <i>r</i>/2. At the centre the answers are ½ and ¼.</p>
+   <p>Here we measure the intersection in the rational space. We have made no assumption that reducing two subspaces preserves their intersection. The independent overlap uses half the original probability before rounding. Its seven displayed decimals have error below 0.00000005.</p>
+   <p><a href="absolute-shtuka-companion.pdf#page=4">The two cards</a> · <a href="absolute-shtuka.pdf#page=10">Two halves</a> · <a href="src/lean/AbsoluteShtuka/Realization/Interaction.lean">Lean proof for any threshold</a></p>
+  </details>
+ </section>
+ <section id="gap" aria-labelledby="gap-title" tabindex="-1">
+  <div class="section-title"><h2 id="gap-title"><span>04</span> Can the same half disappear?</h2><button class="live reset" id="reset-gap">Reset multiplier</button></div>
+  <p class="lead">Start with the central cut of size ½. Multiply the subspace by an integer and reduce it at a prime. What happens if you reverse these two operations?</p>
+  <div class="surface">
+   <div class="plot">
+    <p class="kicker">Exact example · The same input U</p>
+    <div class="selects live">
+     <label for="place">Shared prime <i>p</i><select id="place"><option>2</option><option selected>3</option><option>5</option><option>7</option><option>11</option></select></label>
+     <label for="multiplier">Multiply by<select id="multiplier"><option value="p" selected>p</option><option value="square">p²</option><option value="three">3</option><option value="one">1</option></select></label>
+    </div>
+    <div class="paths">
+     <div><span>Multiply first</span><p id="upper-route">3U = U over ℚ</p><small>Reduce the image</small><strong id="first-mass">½</strong></div>
+     <div><span>Reduce first</span><p id="lower-route">3 ≡ 0 (mod 3)</p><small>Multiply the reduction</small><strong id="last-mass">0</strong></div>
+    </div>
+    <p class="caption">Each route starts afresh with the half at zero, whatever the setting of the first experiment. Compare <i>p</i> with <i>p</i>². Then hold the multiplier at 3 and change the prime to 5. Which observation distinguishes all three cases?</p>
+   </div>
+   <div class="result">
+    <p class="kicker">Local cost · Counting layers</p>
+    <h3 id="loss-title">Exactly half a unit</h3>
+    <p id="loss-reason">Division by 3 recovers every rational vector. In characteristic 3, tripling kills every vector. The local lattice records exactly the half that vanished.</p>
+    <p class="formula" id="gap-sum" role="status">1/2 − 0 = 1/2</p>
+    <div class="cost-test" role="status" aria-atomic="true">
+     <span>Reduction loss vs. local cost</span>
+     <strong id="cost-test">1/2 = 1/2</strong>
+     <span id="depth-count">1 layer</span>
+    </div>
+    <p class="caption">The number of layers counts how often the prime divides the multiplier. Multiply that count by ½ to get the local cost. Reduction detects only whether the first layer is lost.</p>
+   </div>
+  </div>
+  <div class="predict live">
+   <div><b>Predict</b> Multiply by the selected prime. Which order loses the half?</div>
+   <div class="choices"><button data-guess="gap" data-answer="first">Multiply first</button><button data-guess="gap" data-answer="last">Reduce first</button></div>
+   <p role="status" id="answer-gap"></p>
+  </div>
+  <details><summary>Calculate with the remainders</summary>
+   <table><caption id="mod-caption">A finite illustration modulo 3</caption>
+    <thead><tr><th scope="col">Input</th><th scope="col">Product</th><th scope="col">Remainder</th></tr></thead>
+    <tbody id="mod-rows"><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>3</td><td>0</td></tr><tr><td>2</td><td>6</td><td>0</td></tr></tbody>
+   </table>
+   <p>The table shows scalar arithmetic. The half comes from the Gaussian cut. At 3 both 3 and 9 erase the reduced image. Their local costs are ½ and 1. At 5 multiplication by 3 costs zero. The next experiment adds a column to the space.</p>
+   <p><a href="absolute-shtuka-companion.pdf#page=4">Follow both routes on paper</a> · <a href="absolute-shtuka.pdf#page=9">The two-route inequality (A6)</a> · <a href="absolute-shtuka.pdf#page=10">Proposition 6.4</a> · <a href="absolute-shtuka.pdf#page=11">The scalar law</a> · <a href="src/lean/AbsoluteShtuka/Results/ImageGap.lean">First layer in Lean</a> · <a href="src/lean/AbsoluteShtuka/Realization/ScalarComparison.lean">All powers in Lean</a></p>
+  </details>
+ </section>
+ <section tabindex="-1" id="budget" aria-labelledby="budget-title">
+  <div class="section-title"><h2 id="budget-title"><span>05</span> Does each prime get the full allowance?</h2><button class="live reset" id="reset-budget">Reset column</button></div>
+  <div class="intro-pair">
+   <p>Start with one rational cut in each row. A column sends the same new vector to each row, multiplied by that row’s entry. For example, [6] sends a vector to six times itself in a single row. Add the resulting vectors to what is already there. Repeat with new columns until the rational space is full.</p>
+   <p>Adding a column before specialization can give a larger result than adding it afterwards. Multiply each local gap by log <i>p</i>, the natural logarithm of its prime. Add these costs. For this sequence of columns, one table of weights must give an allowance large enough for the entire sum. This is <a href="#rules">rule A5</a>.</p>
+  </div>
+  <p class="lead">Who sets the weights? Each row must receive exactly its missing share. Each column must supply exactly the increase in rational size it caused. A zero entry cannot carry any weight. In our one-row example the weights are forced.</p>
+  <div class="surface">
+   <div class="plot">
+    <p class="kicker">Exact example · One shared allowance</p>
+    <h3>Start at the half. Add <strong id="column-name">[6]</strong>.</h3>
+    <div class="balance" role="img" aria-label="Initial share one half, added weight one half, total one"><span>½ initial</span><span>½ added</span></div>
+    <p>Every nonzero column fills this one rational row. Its weight is the missing ½. Build a column from powers of 2 and 3 to see where the local loss appears.</p>
+    <div class="slider-line"><label for="first">Power of 2</label><strong id="first-value">1</strong></div>
+    <input type="range" class="live" id="first" min="0" max="2" step="1" value="1">
+    <div class="slider-line"><label for="second">Power of 3</label><strong id="second-value">1</strong></div>
+    <input type="range" class="live" id="second" min="0" max="2" step="1" value="1">
+    <p class="formula" id="column-formula">2¹ × 3¹ = 6</p>
+    <div class="choices live"><button data-column="1">[1]</button><button data-column="2">[2]</button><button data-column="3">[3]</button><button data-column="6">[6]</button><button data-column="9">[9]</button></div>
+   </div>
+   <div class="result">
+    <p class="kicker">All primes together</p>
+    <h3>Which places contribute?</h3>
+    <div class="measures">
+     <label for="at-two">Cost at 2 <b id="share-two">1/2</b></label><meter id="at-two" value="0.5"></meter>
+     <label for="at-three">Cost at 3 <b id="share-three">1/2</b></label><meter id="at-three" value="0.5"></meter>
+    </div>
+    <p>All other primes contribute zero. Each local layer costs ½. Weight each loss by the logarithm of its prime.</p>
+    <div role="status"><p class="formula" id="sum-result">½ log 2 + ½ log 3 = ½ log 6</p>
+     <p id="bound-result">Bound = log 2 + ½ log 6</p></div>
+    <p class="caption">The gap below the bound is always log 2. The first log 2 comes from the two equal shares. The column adds ½ log of its value. This sum includes every prime, independently of the selector in the order test.</p>
+   </div>
+  </div>
+  <div class="predict live">
+   <div><b>Predict</b> With [6], do both 2 and 3 contribute?</div>
+   <div class="choices"><button data-guess="budget" data-answer="yes">Yes</button><button data-guess="budget" data-answer="no">No</button></div>
+   <p role="status" id="answer-budget"></p>
+  </div>
+  <details><summary>Check the sum by hand</summary>
+   <table><caption>Exact sums for one added column</caption><thead><tr><th>Column</th><th>Cost at 2</th><th>Cost at 3</th><th>Weighted sum</th></tr></thead>
+    <tbody><tr><td>[1]</td><td>0</td><td>0</td><td>0</td></tr><tr><td>[2]</td><td>½</td><td>0</td><td>½ log 2</td></tr><tr><td>[3]</td><td>0</td><td>½</td><td>½ log 3</td></tr><tr><td>[6]</td><td>½</td><td>½</td><td>½ log 6</td></tr><tr><td>[9]</td><td>0</td><td>1</td><td>log 3</td></tr></tbody>
+   </table>
+   <p>For [1], adding the column supplies the entire reference lattice, leaving no gap. For [6], the lattice moves down one layer at 2 and at 3. The initial subspace already covers half that layer. The remaining half at each prime costs ½. Here the starting space and the added column are combined. In the earlier order experiment the matrix acts on the starting space itself.</p>
+   <p><a href="absolute-shtuka.pdf#page=30">The common bound</a> · <a href="absolute-shtuka.pdf#page=11">Adding a column</a> · <a href="absolute-shtuka-companion.pdf#page=5">Calculate with 12</a> · <a href="src/lean/AbsoluteShtuka/All.lean">The full sum in Lean</a></p>
+  </details>
+ </section>
+ <section tabindex="-1" id="field" aria-labelledby="field-title">
+  <div class="section-title"><h2 id="field-title"><span>06</span> Can squaring a row bring a line back?</h2><button class="live reset" id="reset-field">Reset line</button></div>
+  <p class="lead">A row (a, b) acts on the line generated by (1, s). If a + bs vanishes, the entire line maps to zero. Square only the row entries. Keep the same line.</p>
+  <div class="surface">
+   <div class="plot">
+    <p class="kicker">Exact arithmetic · Four elements</p>
+    <h3>Choose the line and the row</h3>
+    <div class="selects live">
+     <label for="slope">Slope <i>s</i><select id="slope"><option>0</option><option>1</option><option selected>θ</option><option>θ²</option></select></label>
+     <label for="a">Entry <i>a</i><select id="a"><option>0</option><option>1</option><option selected>θ</option><option>θ²</option></select></label>
+     <label for="b">Entry <i>b</i><select id="b"><option>0</option><option selected>1</option><option>θ</option><option>θ²</option></select></label>
+    </div>
+    <div class="live choices"><button id="fixed">Try slope 1</button><button id="zero">Zero row</button></div>
+    <p>This field has elements 0, 1, θ and θ² = θ + 1. Identical terms cancel in pairs. Squaring fixes 0 and 1, and exchanges θ with θ². This operation is Frobenius.</p>
+    <p class="caption">Here rank counts independent directions in a finite vector space. A single nonzero value gives rank one.</p>
+   </div>
+   <div class="result field-readout" aria-live="polite" aria-atomic="true">
+    <p class="kicker">Same generator <strong id="generator">(1, θ)</strong></p>
+    <div class="lane"><span>Original row <b id="row">(θ, 1)</b></span><div><span class="math" id="calc">θ + 1 × θ = 0</span><strong id="rank">Rank 0</strong></div></div>
+    <div class="lane after"><span>Squared row <b id="twist">(θ², 1)</b></span><div><span class="math" id="squared">θ² + 1 × θ = 1</span><strong id="rank-t">Rank 1</strong></div></div>
+    <p id="interpretation">The image grows from zero to a line. This slope fails the test.</p>
+   </div>
+  </div>
+  <div class="predict live">
+   <div><b>Predict</b> For slope 1 and row (θ, 1), does the rank change?</div>
+   <div class="choices"><button data-guess="field" data-answer="change">It changes</button><button data-guess="field" data-answer="same">It stays 1</button></div>
+   <p role="status" id="answer-field"></p>
+  </div>
+  <div class="story">
+   <div><h3>Where the prediction fails</h3>
+   <p>On slope θ, the row (θ, 1) gives θ + θ = 0. The squared row gives θ² + θ = 1. This disproves a claim about arbitrary lines. The theorem concerns reductions of distinguished rational subspaces. This example shows why that restriction matters.</p></div>
+   <div><h3>Why the construction works</h3>
+   <p>For a reduction built first over the prime field, one can write the coefficients of a matrix in a common finite extension. Changing the recording basis by Frobenius at the same time as the coefficients leaves the multiplication matrices unchanged. The measured rank survives.</p></div>
+  </div>
+  <p class="route">Square the original row twice. Every coefficient returns. The same two steps exchange the graphs of <i>x</i> ↦ θ<i>x</i> and <i>x</i> ↦ θ²<i>x</i> on the full special space at 2. These graphs are distinguished outputs of queries. The <a href="absolute-shtuka.pdf#page=24">fixed reductions and the two-cycle</a> play different roles.</p>
+  <details><summary>Inspect both lines and the exact field tables</summary>
+   <table><caption>Row (θ, 1) and its square (θ², 1)</caption><thead><tr><th>Slope</th><th>Before</th><th>After</th><th>Ranks</th></tr></thead>
+    <tbody><tr><th scope="row">θ</th><td>0</td><td>1</td><td>0 → 1</td></tr><tr><th scope="row">1</th><td>θ²</td><td>θ</td><td>1 → 1</td></tr></tbody></table>
+   <p>To see why a change of basis helps, multiply by θ in the basis (1, θ). The products are θ and 1 + θ. Multiply by θ² in the basis (1, θ²). The products are θ² and 1 + θ². Both multiplication matrices have columns (0, 1) and (1, 1). <a href="absolute-shtuka.pdf#page=30">Lemma C.6</a> uses this calculation for every coefficient of a matrix at once.</p>
+   <p>There are 12 rank changes in the 64 combinations in this activity. The separate calculation with two rows and seven domains gives 60 in 1,792 cases. The counts describe different experiments. The example follows <a href="absolute-shtuka.pdf#page=10">Example 6.3 and its source</a>.</p>
+   <p><a href="visualizations/operations.csv">All field operations</a> · <a href="visualizations/lines.csv">64 line tests</a> · <a href="src/cpp-reference/finite/data/extension.csv">1,792 matrix tests</a></p>
+   <p>CSV codes 0, 1, 2, 3 mean 0, 1, θ, θ². The matrix test’s line convention is (k, 1). See <a href="src/cpp-reference/README.md">the domain key</a>.</p>
+  </details>
+ </section>
+ <section id="motion" tabindex="-1" aria-labelledby="motion-title">
+  <h2 id="motion-title"><span>07</span> What moves inside a fixed subspace?</h2>
+  <div class="orbit-demo">
+   <div><p class="kicker">A two-sided sequence</p>
+    <p>In a second realization, put a nonzero vector at position zero. A step of Frobenius shifts every entry left. Follow the dot. The visible boxes are a window into a sequence that extends forever in both directions.</p>
+    <div class="orbit-row" aria-hidden="true"><div><span>-5</span><b>0</b></div><div><span>-4</span><b>0</b></div><div><span>-3</span><b>0</b></div><div><span>-2</span><b>0</b></div><div><span>-1</span><b>0</b></div><div><span>0</span><b>●</b></div><div><span>1</span><b>0</b></div></div>
+    <div class="orbit-controls live"><button id="back-shift" disabled>Step back</button><button id="next-shift">Shift left</button><button class="reset" id="reset-shift">Reset shift</button></div>
+    <p id="orbit-value" role="status">Start at 0. The reduction stays fixed as a subspace.</p>
+   </div>
+   <div><h3>Why the rank survives</h3>
+    <p>Moving right one box replaces the scalar <i>a</i> by <i>a</i><sup>p</sup>. After a shift to the left, multiplying first by <i>a</i> has the same effect as shifting first and then multiplying by <i>a</i><sup>p</sup>.</p>
+    <p>When you shift a matrix image, the input shifts too. The coefficients become their <i>p</i>th powers and the measured size stays the same. Each specified reduction shifts onto itself. That is why the rank test can use the very same input for both matrices.</p>
+    <p><a href="absolute-shtuka-companion.pdf#page=6">Picture the shift</a> · <a href="absolute-shtuka.pdf#page=13">Read the proof</a> · <a href="src/lean/AbsoluteShtuka/Realization/Determination.lean">Check the orbit in Lean</a></p>
+   </div>
+  </div>
+  <div class="joint-test">
+   <h3>Can every pair agree while the whole differs?</h3>
+   <p>Take three lines through the origin. Fix the first two along the <i>x</i> and <i>y</i> axes. Move the third direction out of their plane. Every pair still spans a plane.</p>
+   <div class="live"><label for="third-line">Third direction &nbsp;</label><select id="third-line"><option value="plane">Diagonal in the plane</option><option value="space">Vertical axis</option></select></div>
+   <svg viewBox="0 0 410 135" aria-hidden="true">
+    <path fill="#e9e7f2" stroke="#71426e" d="M14 90L147 56L282 89L148 123Z"/>
+    <path stroke="#244d88" stroke-width="2" d="M44 115L250 62M39 62L254 115"/>
+    <path id="third-direction" d="M31 89L264 89" stroke="#842f42" stroke-width="3.5"/>
+    <circle cx="148" cy="89" r="4" fill="#202737"/>
+    <g fill="#202737" font-size="14"><text x="349" y="47">Pair ranks</text><text x="349" y="66">2, 2, 2</text><text x="349" y="94">Joint rank</text><text id="span-count" x="349" y="115" font-weight="700">2</text></g>
+   </svg>
+   <p id="span-reading" role="status">The diagonal adds no direction. The three lines span a plane of dimension 2.</p>
+   <p>Pairwise measurements can miss a relation involving three inputs. The copy law asks that replacing paths by normalized copies on disjoint labels preserve the measured size of the whole column sum. <a href="src/lean/AbsoluteShtuka/All.lean">See both calculations in Lean</a>.</p>
+  </div>
+ </section>
+ <section id="families" tabindex="-1" aria-labelledby="families-title">
+  <div class="section-title"><h2 id="families-title"><span>08</span> Can all ranks agree?</h2><button class="live reset" id="reset-mask">Use originals</button></div>
+  <p class="lead">You may choose every prime, every marked rational input and every matrix. I can change the object without changing any of your answers. Try doubling the special space at just one prime.</p>
+  <div class="family-lab">
+   <div>
+    <h3>One switch per prime</h3>
+    <p>Press a prime to double its fibre or return to the original. The most recent prime is shared with the other experiments.</p>
+    <div class="primes live" role="group" aria-label="Double the fibre at a prime">
+     <button data-double="2" aria-pressed="false">2<small>Single</small></button>
+     <button data-double="3" aria-pressed="true">3<small>Double</small></button>
+     <button data-double="5" aria-pressed="false">5<small>Single</small></button>
+     <button data-double="7" aria-pressed="false">7<small>Single</small></button>
+     <button data-double="11" aria-pressed="false">11<small>Single</small></button>
+    </div>
+    <p class="caption">Five independent switches give 32 systems. Here every other prime stays original.</p>
+    <p id="mask-state" role="status">Only 3 is doubled. Its special space is no longer generated by the marks.</p>
+   </div>
+   <div>
+    <p class="kicker">At <span class="p">3</span> · one fixed half</p>
+    <div id="copies">
+     <div class="strip"><span>Marked</span><i>½</i><i>½</i></div>
+     <div class="strip extra"><span id="piece">Left alone</span><i id="piece-a">1</i><i id="piece-b">0</i></div>
+    </div>
+    <p class="formula" id="mean">(½ + ½) / 2 = ½</p>
+    <button class="live" id="swap" aria-pressed="false">Exchange the sides</button>
+    <p id="swap-result" role="status">The marked half stays fixed. The left side alone has the same size, yet exchanging sides moves it.</p>
+   </div>
+  </div>
+  <p class="route"><strong>Why this works.</strong> A matrix acts separately on the two copies. Every old rank <i>x</i> becomes the average of <i>x</i> and <i>x</i>. Every marked expression stays fixed under exchange, even after taking limits. The left side alone moves, so those expressions cannot generate the whole collection. A map respecting the operations and marks cannot carry the original collection onto this one.</p>
+  <p class="route"><strong>Why a continuum?</strong> Give every prime a switch. Each subset of the primes gives one setting. Two settings that disagree anywhere fail the test of mutual covering there. Only the all-original setting is generated everywhere in this family.</p>
+  <h3>What does generation buy us?</h3>
+  <p>Fix the rational and local data of the minimal stream construction. Require compatible special fibres with the rank law and every labelled step equal to the reduction of its rational step. There is then exactly one rank-preserving comparison matching the generating marks. Its image is the generated part. It reaches every distinguished subspace precisely when the target is generated.</p>
+  <p class="route"><strong id="onto-result">At 3 the comparison misses the one-sided summands.</strong> The swap fixes every generated subspace but moves a one-sided summand. <a href="absolute-shtuka.pdf#page=15">What generation forces · Proposition 8.4</a>.</p>
+  <p><a href="absolute-shtuka.pdf#page=12">Theorem 7.1</a> · <a href="absolute-shtuka-companion.pdf#page=8">Why no list can contain them all</a></p>
+ </section>
+ <section id="profiles" tabindex="-1" aria-labelledby="profiles-title">
+  <div class="section-title"><h2 id="profiles-title"><span>09</span> What can we prescribe?</h2><button class="live reset" id="reset-profiles">Reset sizes</button></div>
+  <p class="lead">Start again with generated special spaces. Keep them and their Frobenius operators fixed. Change the full local module one prime at a time. The same request produces two different objects.</p>
+  <div class="family-lab">
+   <div>
+    <h3>Choose a size at each prime</h3>
+    <div class="primes live" role="group" aria-label="Choose the shared prime to edit">
+     <button data-edit="2" aria-pressed="false">2<small>0</small></button>
+     <button data-edit="3" aria-pressed="true">3<small>½</small></button>
+     <button data-edit="5" aria-pressed="false">5<small>0</small></button>
+     <button data-edit="7" aria-pressed="false">7<small>0</small></button>
+     <button data-edit="11" aria-pressed="false">11<small>0</small></button>
+    </div>
+    <label for="profile-size">Request at <span class="p">3</span> &nbsp; <b id="request">½</b></label>
+    <input class="live" id="profile-size" autocomplete="off" type="range" min="0" max="4" step="1" value="2" aria-describedby="size-help">
+    <p class="caption" id="size-help">The slider samples quarters. The theorem accepts any real size from 0 through 1 independently at every prime. Unlisted primes have request zero here.</p>
+   </div>
+   <div class="measures" role="status">
+    <p class="kicker">Two separate realizations at <span class="p">3</span></p>
+    <div class="measure-row"><label for="kernel-bar">B · Kernel size</label><b id="kernel-size">½</b></div>
+    <meter id="kernel-bar" min="0" max="2" value="0.5"></meter>
+    <p>Multiplication by <span class="p">3</span> kills an extra layer of the requested size.</p>
+    <div class="measure-row"><label for="width-bar">C · Image width</label><b id="width-size">1½</b></div>
+    <meter id="width-bar" min="0" max="2" value="1.5"></meter>
+    <p>Here the kernel is zero. Multiplication misses one unit plus the requested size. Both scales run from 0 to 2.</p>
+   </div>
+  </div>
+  <p class="route"><strong>What survives?</strong> Both objects pass the stronger checks called <i>Verified</i>. These include generation, minimality inside each chosen system and a bijective semilinear Frobenius. All marked matrix ranks still agree. A comparison preserving measurements, the whole module and matrix operations must preserve the kernel and width. Change the request at one prime and that comparison fails there within each family.</p>
+  <h3>Could a third system bridge the gap?</h3>
+  <p>Even the entire ordered system of closed submodules can agree, including lattice membership, distances, scaling and restricted matrix operations. A full inverse image can reach outside it. Every measured full map preserves kernel size and image width, whichever way the arrow points. So does any finite chain. A common source or target would give a chain of length two.</p>
+  <p class="route" id="bridge-result">At 3 the torsion-free widths 1 and 1½ rule out every chain.</p>
+  <h3>Can a ring remember the primes after we erase the labels?</h3>
+  <p>Use the kernel family above. Keep each displayed prime whose kernel size strictly exceeds the threshold. Multiply the corresponding prime fields together as a product ring. A prime survives exactly when it has no inverse in that ring. Its own coordinate makes it zero there.</p>
+  <div class="family-lab">
+   <div><label for="ring-cut">Threshold <b id="ring-value">¼</b></label>
+    <input class="live" id="ring-cut" type="range" min="0" max="4" step="1" value="1" autocomplete="off">
+    <p>Try equality with the requested size, then move one step lower.</p></div>
+   <div class="measures"><strong id="ring-product">𝔽₃</strong><p id="ring-test" role="status">3 has no inverse. Its factor is present.</p></div>
+  </div>
+  <p>For all primes, a unital map from the product on S to the product on T exists exactly when T is contained in S. It is the unique projection. Keeping the ring at every named rational threshold recovers the complete profile. A single threshold of zero already recovers any profile of zeros and ones.</p>
+  <p><a href="absolute-shtuka.pdf#page=18">Why every chain fails</a> · <a href="absolute-shtuka.pdf#page=32">How the unit remembers each prime</a></p>
+  <p><a href="absolute-shtuka.pdf#page=16">Theorem 9.2</a> · <a href="absolute-shtuka-companion.pdf#page=8">Build a kernel</a> · <a href="absolute-shtuka-companion.pdf#page=8">Why injectivity leaves room</a></p>
+ </section>
+ <section id="depth" tabindex="-1" aria-labelledby="depth-title">
+  <div class="section-title"><h2 id="depth-title"><span>10</span> Can a deeper layer hide?</h2><button id="reset-depth" class="reset live">Reset depth</button></div>
+  <p class="lead">Keep the same prime. This third family adds a finite tower of layers. Compare two towers by multiplying the entire module by powers of <span class="p">3</span>. When do the kernels first disagree?</p>
+  <div class="family-lab">
+   <div>
+    <label for="depth-prime" class="live">Shared prime <select id="depth-prime"><option>2</option><option selected>3</option><option>5</option><option>7</option><option>11</option></select></label>
+    <p><label for="layers">Depths <b id="depth-pair">1 and 2</b></label></p>
+    <input class="live" id="layers" type="range" min="1" max="4" value="1">
+    <p><label for="power">Multiplier <b id="factor-power">3¹ = 3</b></label></p>
+    <input class="live" id="power" type="range" min="1" max="5" value="1">
+   </div>
+   <div class="measures">
+    <div class="measure-row"><label for="d-bar">Shorter tower · kernel</label><b id="d-amount">1</b></div><meter min="0" max="5" value="1" id="d-bar"></meter>
+    <div class="measure-row"><label for="e-bar">Taller tower · kernel</label><b id="e-amount">1</b></div><meter min="0" max="5" value="1" id="e-bar"></meter>
+    <p id="depth-result" role="status">Both kernels have size 1. Multiply by 9 to expose the next layer.</p>
+   </div>
+  </div>
+  <p class="route">The kernel size is the smaller of the exponent and the depth. The full image index adds the exponent to that size. Seven layers or seven million, any nonempty finite list of nonzero integer multipliers has a largest tested exponent. You can hide the first difference one layer deeper. The sliders show the first five layers.</p>
+  <h3>What would settle the depth?</h3>
+  <p class="route" id="depth-proof">The first power cannot certify depth 1. Test the second power.</p>
+  <p>Two unequal depths agree on a list exactly when no exponent exceeds the smaller depth. To certify one profile, cross its depth at each prime. To distinguish every profile, the tested exponents must be unbounded at every prime.</p>
+  <p>Fix a positive depth profile. At a prime where no test crosses the depth, you can keep increasing it. One such prime leaves countably many possible profiles if every other prime is settled. Infinitely many such primes leave a continuum of possibilities. This includes an empty set of tests everywhere. <a href="absolute-shtuka.pdf#page=19">Count the profiles in Proposition 10.3</a>.</p>
+  <p>Even the complete threshold rings for both readings at the prime itself always report kernel 1 and width 2 in this family. Beyond each finite list choose one of two successive depths independently at every prime. This gives a continuum of realizations with the same readings. A higher power separates any two at a place where they differ, excluding every chain of measured full maps. <a href="absolute-shtuka.pdf#page=19">Read the exact test</a>.</p>
+  <p><a href="absolute-shtuka.pdf#page=19">Theorem 10.1</a> · <a href="absolute-shtuka-companion.pdf#page=7">What happens at 27</a> · <a href="src/python/observations.py">Compare your own multipliers in Python</a></p>
+ </section>
+ <section id="insight" tabindex="-1" aria-labelledby="insight-title">
+<h2 id="insight-title"><span>11</span> Can yes-or-no questions recover a measurement?</h2>
+  <p class="lead">Choose two kernel weights. At every tick ask whether each weight is strictly smaller than the threshold. A filled circle means yes. Equality leaves the circle open.</p>
+  <div class="surface threshold-lab">
+   <div>
+    <div class="slider-line"><span class="kicker">Nested pair · kernel over zero</span><button id="reset-grid" class="reset live">Reset grid</button></div>
+    <p class="only-static" id="grid-example">Here A = 1/2 and B = 5/8. Both give the same answers at quarter steps. At the new threshold 5/8 only A is smaller. B equals the threshold, so its light stays off.</p>
+    <div class="weights live">
+     <label for="weight-a">Weight A <output id="value-a" for="weight-a">1/2</output></label>
+     <input id="weight-a" type="range" min="0" max="16" value="8" step="1">
+     <label for="weight-b">Weight B <output id="value-b" for="weight-b">5/8</output></label>
+     <input id="weight-b" type="range" min="0" max="16" value="10" step="1">
+    </div>
+    <div class="resolutions live" role="group" aria-label="Spacing of threshold tests">
+     <button data-level="1" aria-pressed="false">1/2</button>
+     <button data-level="2" aria-pressed="true">1/4</button>
+     <button data-level="3" aria-pressed="false">1/8</button>
+     <button data-level="4" aria-pressed="false">1/16</button>
+    </div>
+    <table id="grid-table">
+     <caption>Each column is one threshold q</caption>
+     <thead><tr id="ticks"><th scope="col">q</th><th scope="col">0</th><th scope="col">1/4</th><th scope="col">1/2</th><th scope="col">3/4</th><th scope="col">1</th></tr></thead>
+     <tbody>
+      <tr id="answers-a"><th scope="row">A</th><td>○</td><td>○</td><td>○</td><td>●</td><td>●</td></tr>
+      <tr id="answers-b"><th scope="row">B</th><td>○</td><td>○</td><td>○</td><td>●</td><td>●</td></tr>
+     </tbody>
+    </table>
+    <p class="key-grid">○ &nbsp;no &nbsp; &nbsp; ● &nbsp;yes &nbsp; &nbsp; <span>Different answers</span></p>
+   </div>
+   <div class="result">
+    <p class="kicker">What the grid reveals</p>
+    <div role="status" aria-atomic="true">
+     <h3 id="verdict">All 5 answers agree.</h3>
+     <p id="grid-reading">Both weights lie in [1/2, 3/4). Their difference is less than 1/4.</p>
+     <p id="grid-next">Try 1/8. The threshold 5/8 separates them.</p>
+    </div>
+    <p class="caption">The left endpoint belongs to a band. The right endpoint starts the next band. The weight 1 has a band of its own.</p>
+   </div>
+  </div>
+  <div class="story">
+   <div><h3>From one reading to every arity</h3>
+    <p>Any two different weights separate on a fine enough grid. Allow thresholds beyond 1 for larger measurements. An infinite reading always answers no.</p>
+    <p>Now pair the same labelled operations in two systems, including limits. Compare nested pieces in one output coordinate. Intersections handle non-nested pieces. Projection splits the index into a reading on one coordinate and a smaller problem in the kernel.</p>
+    <p>With the paper’s generation, minimality, Frobenius and rigidity hypotheses, matching every such answer determines a <a href="absolute-shtuka.pdf#page=3">unique marked isomorphism</a>. The finite experiment here compares just one reading.</p></div>
+   <div><h3>Where the recovery ends</h3>
+    <p>In a special space W, replace a vector by a function from W to W. For every distinguished subspace U require all entries to belong to U. The entries vary independently inside U. Retain only these repeated conditions and their original measures.</p>
+    <p>We can read back the old conditions using constant functions. All the observations agree. A <a href="absolute-shtuka-companion.pdf#page=11">diagonal argument</a> rules out even a surjection from the old vectors onto the new ones. Allowing different conditions in different positions, as in <a href="#families">the doubling experiment</a>, would change the answer.</p></div>
+  </div>
+  <p class="route"><a href="absolute-shtuka.pdf#page=21">The grid bound</a> · <a href="absolute-shtuka-companion.pdf#page=9">Why strictness matters</a> · <a href="src/lean/AbsoluteShtuka/Recognition/Thresholds.lean">Recognition in Lean</a></p>
+  <h3>How do we know all these rules can hold at once?</h3>
+  <ol class="proof-path">
+   <li><strong><a href="absolute-shtuka.pdf#page=26">Build the common input.</a></strong> Start from the formal results of Alpöge, Anonymous and Claude. Carry rational measurements and all local tests together through two limits. A representation theorem turns the numbers into subspaces. The cuts and their finite combinations approximate every distinguished rational input.</li>
+   <li><strong><a href="absolute-shtuka.pdf#page=29">Attach every prime.</a></strong> Choose the local layers and the lift for each prime before choosing reductions. For a fixed chain, maximize the permitted bound once. This also controls the sum over all primes.</li>
+   <li><strong><a href="absolute-shtuka.pdf#page=30">Keep the reductions.</a></strong> Extend the coefficients from the prime field. Twisting the basis preserves all tested image sizes. The same rational data, local maps and chosen reductions now meet both requirements.</li>
+   <li><strong><a href="absolute-shtuka.pdf#page=26">Check both descriptions.</a></strong> Start with a list of spaces and maps satisfying the rules. Packaging them as one mathematical object and unpacking gives back the supplied data. One can transfer the calibration without changing the maps.</li>
+  </ol>
+  <p class="caption">The finite calculations illustrate consequences of the laws. The existence and recognition proofs also require infinite constructions.</p>
+ </section>
+ <footer id="further" tabindex="-1">
+  <p class="kicker">12 &nbsp; / &nbsp; Read further</p>
+  <h2>What would a geometric answer add?</h2>
+  <p>The <a href="absolute-shtuka.pdf#page=23">union of closed local pieces</a> supports a unique rational vector space structure. On that smaller carrier, multiplication by 27 has zero kernel and reaches every vector in both notebooks. Building the full object Ωᵤ on these carriers is a separate step. Do independently built minimal models have the same marked core? This remains open. The <a href="src/lean/AbsoluteShtuka/Realization/Inside.lean">uniqueness proof</a> concerns rational multiplication on each fixed carrier.</p>
+  <p>The paper proves <a href="absolute-shtuka.pdf#page=24">finite Frobenius orbits of matrix queries</a> and a <a href="absolute-shtuka.pdf#page=24">conditional additive result</a>. An application to <a href="absolute-shtuka-companion.pdf#page=12">motivic gluing</a> would require a geometric comparison and proofs of its hypotheses.</p>
+  <p>ULAM.AI reported the numerical existence conclusion in Theorem 5.6(iii) of <cite>Shtukas over Spec ℤ</cite>. The paper reconstructs the witness from earlier results, proves the correspondence of two numerical formulations in both directions and transfers the common calibration to the separate data. The families above separate systems with identical ranks. They also give a test for any proposed geometric interpretation. What would it retain of the kernels and widths? In Scholze’s proposed picture, scales 2 then 3 should compose to scale 6. Our two operators act on different spaces. <a href="absolute-shtuka.pdf#page=24">The geometric comparison</a> remains open here.</p>
+  <p><a href="absolute-shtuka.pdf#page=2">Read the construction theorem</a> · <a href="absolute-shtuka.pdf#page=25">Conclusions</a> · <a href="absolute-shtuka.pdf#page=34">References</a> · <a href="absolute-shtuka-companion.pdf#page=3">Three spaces</a> · <a href="src/lean/results.csv">Trace the proofs</a> · <a href="src/lean/AbsoluteShtuka/Realization/NumericalBridge.lean">Compare realizations in Lean</a></p>
+  <p class="caption">Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · 20 December 2026</p>
+ </footer>
+</main>
+<script>// Generated by src/python/reference.py. See the CSV files for units.
+window.shtukaData = {"operations":[[0,0,0,0],[0,1,1,0],[0,2,2,0],[0,3,3,0],[1,0,1,0],[1,1,0,1],[1,2,3,2],[1,3,2,3],[2,0,2,0],[2,1,3,2],[2,2,0,3],[2,3,1,1],[3,0,3,0],[3,1,2,3],[3,2,1,1],[3,3,0,2]],"lines":[[0,0,0,0,0,0,0],[0,0,1,0,0,0,0],[0,0,2,0,0,0,0],[0,0,3,0,0,0,0],[0,1,0,1,1,1,1],[0,1,1,1,1,1,1],[0,1,2,1,1,1,1],[0,1,3,1,1,1,1],[0,2,0,2,3,1,1],[0,2,1,2,3,1,1],[0,2,2,2,3,1,1],[0,2,3,2,3,1,1],[0,3,0,3,2,1,1],[0,3,1,3,2,1,1],[0,3,2,3,2,1,1],[0,3,3,3,2,1,1],[1,0,0,0,0,0,0],[1,0,1,1,1,1,1],[1,0,2,2,3,1,1],[1,0,3,3,2,1,1],[1,1,0,1,1,1,1],[1,1,1,0,0,0,0],[1,1,2,3,2,1,1],[1,1,3,2,3,1,1],[1,2,0,2,3,1,1],[1,2,1,3,2,1,1],[1,2,2,0,0,0,0],[1,2,3,1,1,1,1],[1,3,0,3,2,1,1],[1,3,1,2,3,1,1],[1,3,2,1,1,1,1],[1,3,3,0,0,0,0],[2,0,0,0,0,0,0],[2,0,1,2,2,1,1],[2,0,2,3,1,1,1],[2,0,3,1,3,1,1],[2,1,0,1,1,1,1],[2,1,1,3,3,1,1],[2,1,2,2,0,1,0],[2,1,3,0,2,0,1],[2,2,0,2,3,1,1],[2,2,1,0,1,0,1],[2,2,2,1,2,1,1],[2,2,3,3,0,1,0],[2,3,0,3,2,1,1],[2,3,1,1,0,1,0],[2,3,2,0,3,0,1],[2,3,3,2,1,1,1],[3,0,0,0,0,0,0],[3,0,1,3,3,1,1],[3,0,2,1,2,1,1],[3,0,3,2,1,1,1],[3,1,0,1,1,1,1],[3,1,1,2,2,1,1],[3,1,2,0,3,0,1],[3,1,3,3,0,1,0],[3,2,0,2,3,1,1],[3,2,1,1,0,1,0],[3,2,2,3,1,1,1],[3,2,3,0,2,0,1],[3,3,0,3,2,1,1],[3,3,1,0,1,0,1],[3,3,2,2,0,1,0],[3,3,3,1,3,1,1]],"tails":[[-300,998650,-2497664,4993251],[-299,998605,-2489338,4993026],[-298,998559,-2481013,4992794],[-297,998511,-2472687,4992555],[-296,998462,-2464362,4992309],[-295,998411,-2456036,4992056],[-294,998359,-2447711,4991795],[-293,998305,-2439385,4991526],[-292,998250,-2431059,4991249],[-291,998193,-2422734,4990964],[-290,998134,-2414408,4990671],[-289,998074,-2406083,4990369],[-288,998012,-2397757,4990058],[-287,997948,-2389432,4989738],[-286,997882,-2381106,4989409],[-285,997814,-2372781,4989070],[-284,997744,-2364455,4988722],[-283,997673,-2356130,4988363],[-282,997599,-2347804,4987994],[-281,997523,-2339478,4987615],[-280,997445,-2331153,4987224],[-279,997365,-2322827,4986823],[-278,997282,-2314502,4986410],[-277,997197,-2306176,4985986],[-276,997110,-2297851,4985550],[-275,997020,-2289525,4985101],[-274,996928,-2281200,4984640],[-273,996833,-2272874,4984166],[-272,996736,-2264549,4983680],[-271,996636,-2256223,4983179],[-270,996533,-2247897,4982665],[-269,996427,-2239572,4982137],[-268,996319,-2231246,4981594],[-267,996207,-2222921,4981037],[-266,996093,-2214595,4980465],[-265,995975,-2206270,4979877],[-264,995855,-2197944,4979273],[-263,995731,-2189619,4978654],[-262,995604,-2181293,4978018],[-261,995473,-2172968,4977364],[-260,995339,-2164642,4976694],[-259,995201,-2156316,4976006],[-258,995060,-2147991,4975300],[-257,994915,-2139665,4974575],[-256,994766,-2131340,4973832],[-255,994614,-2123014,4973069],[-254,994457,-2114689,4972287],[-253,994297,-2106363,4971484],[-252,994132,-2098038,4970661],[-251,993963,-2089712,4969817],[-250,993790,-2081387,4968952],[-249,993613,-2073061,4968064],[-248,993431,-2064735,4967154],[-247,993244,-2056410,4966222],[-246,993053,-2048084,4965266],[-245,992857,-2039759,4964286],[-244,992656,-2031433,4963282],[-243,992451,-2023108,4962253],[-242,992240,-2014782,4961199],[-241,992024,-2006457,4960119],[-240,991802,-1998131,4959012],[-239,991576,-1989806,4957879],[-238,991344,-1981480,4956718],[-237,991106,-1973154,4955530],[-236,990863,-1964829,4954313],[-235,990613,-1956503,4953066],[-234,990358,-1948178,4951791],[-233,990097,-1939852,4950485],[-232,989830,-1931527,4949148],[-231,989556,-1923201,4947780],[-230,989276,-1914876,4946379],[-229,988989,-1906550,4944947],[-228,988696,-1898225,4943481],[-227,988396,-1889899,4941981],[-226,988089,-1881573,4940447],[-225,987776,-1873248,4938878],[-224,987455,-1864922,4937273],[-223,987126,-1856597,4935631],[-222,986791,-1848271,4933953],[-221,986447,-1839946,4932237],[-220,986097,-1831620,4930483],[-219,985738,-1823295,4928689],[-218,985371,-1814969,4926856],[-217,984997,-1806644,4924983],[-216,984614,-1798318,4923068],[-215,984222,-1789992,4921112],[-214,983823,-1781667,4919113],[-213,983414,-1773341,4917071],[-212,982997,-1765016,4914985],[-211,982571,-1756690,4912854],[-210,982136,-1748365,4910678],[-209,981691,-1740039,4908456],[-208,981237,-1731714,4906186],[-207,980774,-1723388,4903869],[-206,980301,-1715062,4901504],[-205,979818,-1706737,4899089],[-204,979325,-1698411,4896624],[-203,978822,-1690086,4894109],[-202,978308,-1681760,4891542],[-201,977784,-1673435,4888922],[-200,977250,-1665109,4886249],[-199,976705,-1656784,4883523],[-198,976148,-1648458,4880741],[-197,975581,-1640133,4877904],[-196,975002,-1631807,4875011],[-195,974412,-1623481,4872060],[-194,973810,-1615156,4869051],[-193,973197,-1606830,4865983],[-192,972571,-1598505,4862855],[-191,971933,-1590179,4859667],[-190,971283,-1581854,4856417],[-189,970621,-1573528,4853105],[-188,969946,-1565203,4849730],[-187,969258,-1556877,4846290],[-186,968557,-1548552,4842786],[-185,967843,-1540226,4839216],[-184,967116,-1531900,4835579],[-183,966375,-1523575,4831875],[-182,965620,-1515249,4828102],[-181,964852,-1506924,4824261],[-180,964070,-1498598,4820348],[-179,963273,-1490273,4816365],[-178,962462,-1481947,4812310],[-177,961636,-1473622,4808182],[-176,960796,-1465296,4803980],[-175,959941,-1456971,4799704],[-174,959070,-1448645,4795352],[-173,958185,-1440319,4790924],[-172,957284,-1431994,4786419],[-171,956367,-1423668,4781835],[-170,955435,-1415343,4777173],[-169,954486,-1407017,4772430],[-168,953521,-1398692,4767607],[-167,952540,-1390366,4762702],[-166,951543,-1382041,4757714],[-165,950529,-1373715,4752643],[-164,949497,-1365390,4747487],[-163,948449,-1357064,4742246],[-162,947384,-1348738,4736919],[-161,946301,-1340413,4731505],[-160,945201,-1332087,4726004],[-159,944083,-1323762,4720413],[-158,942947,-1315436,4714733],[-157,941792,-1307111,4708962],[-156,940620,-1298785,4703100],[-155,939429,-1290460,4697146],[-154,938220,-1282134,4691099],[-153,936992,-1273809,4684958],[-152,935745,-1265483,4678723],[-151,934478,-1257157,4672391],[-150,933193,-1248832,4665964],[-149,931888,-1240506,4659439],[-148,930563,-1232181,4652817],[-147,929219,-1223855,4646096],[-146,927855,-1215530,4639275],[-145,926471,-1207204,4632354],[-144,925066,-1198879,4625332],[-143,923641,-1190553,4618207],[-142,922196,-1182228,4610981],[-141,920730,-1173902,4603651],[-140,919243,-1165576,4596217],[-139,917736,-1157251,4588678],[-138,916207,-1148925,4581033],[-137,914657,-1140600,4573283],[-136,913085,-1132274,4565425],[-135,911492,-1123949,4557460],[-134,909877,-1115623,4549387],[-133,908241,-1107298,4541204],[-132,906582,-1098972,4532912],[-131,904902,-1090647,4524510],[-130,903200,-1082321,4515998],[-129,901475,-1073995,4507373],[-128,899727,-1065670,4498637],[-127,897958,-1057344,4489788],[-126,896165,-1049019,4480827],[-125,894350,-1040693,4471751],[-124,892512,-1032368,4462562],[-123,890651,-1024042,4453257],[-122,888768,-1015717,4443838],[-121,886861,-1007391,4434303],[-120,884930,-999066,4424652],[-119,882977,-990740,4414884],[-118,881000,-982414,4404999],[-117,879000,-974089,4394998],[-116,876976,-965763,4384878],[-115,874928,-957438,4374640],[-114,872857,-949112,4364284],[-113,870762,-940787,4353809],[-112,868643,-932461,4343216],[-111,866500,-924136,4332502],[-110,864334,-915810,4321670],[-109,862143,-907485,4310717],[-108,859929,-899159,4299645],[-107,857690,-890833,4288452],[-106,855428,-882508,4277139],[-105,853141,-874182,4265705],[-104,850830,-865857,4254150],[-103,848495,-857531,4242475],[-102,846136,-849206,4230679],[-101,843752,-840880,4218762],[-100,841345,-832555,4206724],[-99,838913,-824229,4194565],[-98,836457,-815904,4182285],[-97,833977,-807578,4169884],[-96,831472,-799252,4157362],[-95,828944,-790927,4144719],[-94,826391,-782601,4131956],[-93,823814,-774276,4119072],[-92,821214,-765950,4106068],[-91,818589,-757625,4092944],[-90,815940,-749299,4079699],[-89,813267,-740974,4066335],[-88,810570,-732648,4052852],[-87,807850,-724323,4039249],[-86,805105,-715997,4025527],[-85,802337,-707671,4011687],[-84,799546,-699346,3997729],[-83,796731,-691020,3983653],[-82,793892,-682695,3969460],[-81,791030,-674369,3955150],[-80,788145,-666044,3940723],[-79,785236,-657718,3926181],[-78,782305,-649393,3911523],[-77,779350,-641067,3896750],[-76,776373,-632742,3881864],[-75,773373,-624416,3866863],[-74,770350,-616090,3851750],[-73,767305,-607765,3836525],[-72,764238,-599439,3821188],[-71,761148,-591114,3805740],[-70,758036,-582788,3790182],[-69,754903,-574463,3774515],[-68,751748,-566137,3758739],[-67,748571,-557812,3742856],[-66,745373,-549486,3726865],[-65,742154,-541160,3710769],[-64,738914,-532835,3694569],[-63,735653,-524509,3678264],[-62,732371,-516184,3661856],[-61,729069,-507858,3645345],[-60,725747,-499533,3628734],[-59,722405,-491207,3612023],[-58,719043,-482882,3595213],[-57,715661,-474556,3578306],[-56,712260,-466231,3561301],[-55,708840,-457905,3544202],[-54,705401,-449579,3527007],[-53,701944,-441254,3509720],[-52,698468,-432928,3492341],[-51,694974,-424603,3474871],[-50,691462,-416277,3457312],[-49,687933,-407952,3439665],[-48,684386,-399626,3421932],[-47,680822,-391301,3404112],[-46,677242,-382975,3386209],[-45,673645,-374650,3368224],[-44,670031,-366324,3350157],[-43,666402,-357998,3332011],[-42,662757,-349673,3313786],[-41,659097,-341347,3295485],[-40,655422,-333022,3277109],[-39,651732,-324696,3258659],[-38,648027,-316371,3240136],[-37,644309,-308045,3221544],[-36,640576,-299720,3202882],[-35,636831,-291394,3184153],[-34,633072,-283069,3165359],[-33,629300,-274743,3146500],[-32,625516,-266417,3127579],[-31,621720,-258092,3108598],[-30,617911,-249766,3089557],[-29,614092,-241441,3070459],[-28,610261,-233115,3051306],[-27,606420,-224790,3032099],[-26,602568,-216464,3012841],[-25,598706,-208139,2993532],[-24,594835,-199813,2974174],[-23,590954,-191488,2954771],[-22,587064,-183162,2935322],[-21,583166,-174836,2915831],[-20,579260,-166511,2896299],[-19,575345,-158185,2876727],[-18,571424,-149860,2857119],[-17,567495,-141534,2837475],[-16,563559,-133209,2817797],[-15,559618,-124883,2798088],[-14,555670,-116558,2778350],[-13,551717,-108232,2758584],[-12,547758,-99907,2738792],[-11,543795,-91581,2718977],[-10,539828,-83255,2699139],[-9,535856,-74930,2679282],[-8,531881,-66604,2659407],[-7,527903,-58279,2639516],[-6,523922,-49953,2619611],[-5,519939,-41628,2599694],[-4,515953,-33302,2579767],[-3,511966,-24977,2559832],[-2,507978,-16651,2539892],[-1,503989,-8326,2519947],[0,500000,0,2500000],[1,496011,8326,2480053],[2,492022,16651,2460108],[3,488034,24977,2440168],[4,484047,33302,2420233],[5,480061,41628,2400306],[6,476078,49953,2380389],[7,472097,58279,2360484],[8,468119,66604,2340593],[9,464144,74930,2320718],[10,460172,83255,2300861],[11,456205,91581,2281023],[12,452242,99907,2261208],[13,448283,108232,2241416],[14,444330,116558,2221650],[15,440382,124883,2201912],[16,436441,133209,2182203],[17,432505,141534,2162525],[18,428576,149860,2142881],[19,424655,158185,2123273],[20,420740,166511,2103701],[21,416834,174836,2084169],[22,412936,183162,2064678],[23,409046,191488,2045229],[24,405165,199813,2025826],[25,401294,208139,2006468],[26,397432,216464,1987159],[27,393580,224790,1967901],[28,389739,233115,1948694],[29,385908,241441,1929541],[30,382089,249766,1910443],[31,378280,258092,1891402],[32,374484,266417,1872421],[33,370700,274743,1853500],[34,366928,283069,1834641],[35,363169,291394,1815847],[36,359424,299720,1797118],[37,355691,308045,1778456],[38,351973,316371,1759864],[39,348268,324696,1741341],[40,344578,333022,1722891],[41,340903,341347,1704515],[42,337243,349673,1686214],[43,333598,357998,1667989],[44,329969,366324,1649843],[45,326355,374650,1631776],[46,322758,382975,1613791],[47,319178,391301,1595888],[48,315614,399626,1578068],[49,312067,407952,1560335],[50,308538,416277,1542688],[51,305026,424603,1525129],[52,301532,432928,1507659],[53,298056,441254,1490280],[54,294599,449579,1472993],[55,291160,457905,1455798],[56,287740,466231,1438699],[57,284339,474556,1421694],[58,280957,482882,1404787],[59,277595,491207,1387977],[60,274253,499533,1371266],[61,270931,507858,1354655],[62,267629,516184,1338144],[63,264347,524509,1321736],[64,261086,532835,1305431],[65,257846,541160,1289231],[66,254627,549486,1273135],[67,251429,557812,1257144],[68,248252,566137,1241261],[69,245097,574463,1225485],[70,241964,582788,1209818],[71,238852,591114,1194260],[72,235762,599439,1178812],[73,232695,607765,1163475],[74,229650,616090,1148250],[75,226627,624416,1133137],[76,223627,632742,1118136],[77,220650,641067,1103250],[78,217695,649393,1088477],[79,214764,657718,1073819],[80,211855,666044,1059277],[81,208970,674369,1044850],[82,206108,682695,1030540],[83,203269,691020,1016347],[84,200454,699346,1002271],[85,197663,707671,988313],[86,194895,715997,974473],[87,192150,724323,960751],[88,189430,732648,947148],[89,186733,740974,933665],[90,184060,749299,920301],[91,181411,757625,907056],[92,178786,765950,893932],[93,176186,774276,880928],[94,173609,782601,868044],[95,171056,790927,855281],[96,168528,799252,842638],[97,166023,807578,830116],[98,163543,815904,817715],[99,161087,824229,805435],[100,158655,832555,793276],[101,156248,840880,781238],[102,153864,849206,769321],[103,151505,857531,757525],[104,149170,865857,745850],[105,146859,874182,734295],[106,144572,882508,722861],[107,142310,890833,711548],[108,140071,899159,700355],[109,137857,907485,689283],[110,135666,915810,678330],[111,133500,924136,667498],[112,131357,932461,656784],[113,129238,940787,646191],[114,127143,949112,635716],[115,125072,957438,625360],[116,123024,965763,615122],[117,121000,974089,605002],[118,119000,982414,595001],[119,117023,990740,585116],[120,115070,999066,575348],[121,113139,1007391,565697],[122,111232,1015717,556162],[123,109349,1024042,546743],[124,107488,1032368,537438],[125,105650,1040693,528249],[126,103835,1049019,519173],[127,102042,1057344,510212],[128,100273,1065670,501363],[129,98525,1073995,492627],[130,96800,1082321,484002],[131,95098,1090647,475490],[132,93418,1098972,467088],[133,91759,1107298,458796],[134,90123,1115623,450613],[135,88508,1123949,442540],[136,86915,1132274,434575],[137,85343,1140600,426717],[138,83793,1148925,418967],[139,82264,1157251,411322],[140,80757,1165576,403783],[141,79270,1173902,396349],[142,77804,1182228,389019],[143,76359,1190553,381793],[144,74934,1198879,374668],[145,73529,1207204,367646],[146,72145,1215530,360725],[147,70781,1223855,353904],[148,69437,1232181,347183],[149,68112,1240506,340561],[150,66807,1248832,334036],[151,65522,1257157,327609],[152,64255,1265483,321277],[153,63008,1273809,315042],[154,61780,1282134,308901],[155,60571,1290460,302854],[156,59380,1298785,296900],[157,58208,1307111,291038],[158,57053,1315436,285267],[159,55917,1323762,279587],[160,54799,1332087,273996],[161,53699,1340413,268495],[162,52616,1348738,263081],[163,51551,1357064,257754],[164,50503,1365390,252513],[165,49471,1373715,247357],[166,48457,1382041,242286],[167,47460,1390366,237298],[168,46479,1398692,232393],[169,45514,1407017,227570],[170,44565,1415343,222827],[171,43633,1423668,218165],[172,42716,1431994,213581],[173,41815,1440319,209076],[174,40930,1448645,204648],[175,40059,1456971,200296],[176,39204,1465296,196020],[177,38364,1473622,191818],[178,37538,1481947,187690],[179,36727,1490273,183635],[180,35930,1498598,179652],[181,35148,1506924,175739],[182,34380,1515249,171898],[183,33625,1523575,168125],[184,32884,1531900,164421],[185,32157,1540226,160784],[186,31443,1548552,157214],[187,30742,1556877,153710],[188,30054,1565203,150270],[189,29379,1573528,146895],[190,28717,1581854,143583],[191,28067,1590179,140333],[192,27429,1598505,137145],[193,26803,1606830,134017],[194,26190,1615156,130949],[195,25588,1623481,127940],[196,24998,1631807,124989],[197,24419,1640133,122096],[198,23852,1648458,119259],[199,23295,1656784,116477],[200,22750,1665109,113751],[201,22216,1673435,111078],[202,21692,1681760,108458],[203,21178,1690086,105891],[204,20675,1698411,103376],[205,20182,1706737,100911],[206,19699,1715062,98496],[207,19226,1723388,96131],[208,18763,1731714,93814],[209,18309,1740039,91544],[210,17864,1748365,89322],[211,17429,1756690,87146],[212,17003,1765016,85015],[213,16586,1773341,82929],[214,16177,1781667,80887],[215,15778,1789992,78888],[216,15386,1798318,76932],[217,15003,1806644,75017],[218,14629,1814969,73144],[219,14262,1823295,71311],[220,13903,1831620,69517],[221,13553,1839946,67763],[222,13209,1848271,66047],[223,12874,1856597,64369],[224,12545,1864922,62727],[225,12224,1873248,61122],[226,11911,1881573,59553],[227,11604,1889899,58019],[228,11304,1898225,56519],[229,11011,1906550,55053],[230,10724,1914876,53621],[231,10444,1923201,52220],[232,10170,1931527,50852],[233,9903,1939852,49515],[234,9642,1948178,48209],[235,9387,1956503,46934],[236,9137,1964829,45687],[237,8894,1973154,44470],[238,8656,1981480,43282],[239,8424,1989806,42121],[240,8198,1998131,40988],[241,7976,2006457,39881],[242,7760,2014782,38801],[243,7549,2023108,37747],[244,7344,2031433,36718],[245,7143,2039759,35714],[246,6947,2048084,34734],[247,6756,2056410,33778],[248,6569,2064735,32846],[249,6387,2073061,31936],[250,6210,2081387,31048],[251,6037,2089712,30183],[252,5868,2098038,29339],[253,5703,2106363,28516],[254,5543,2114689,27713],[255,5386,2123014,26931],[256,5234,2131340,26168],[257,5085,2139665,25425],[258,4940,2147991,24700],[259,4799,2156316,23994],[260,4661,2164642,23306],[261,4527,2172968,22636],[262,4396,2181293,21982],[263,4269,2189619,21346],[264,4145,2197944,20727],[265,4025,2206270,20123],[266,3907,2214595,19535],[267,3793,2222921,18963],[268,3681,2231246,18406],[269,3573,2239572,17863],[270,3467,2247897,17335],[271,3364,2256223,16821],[272,3264,2264549,16320],[273,3167,2272874,15834],[274,3072,2281200,15360],[275,2980,2289525,14899],[276,2890,2297851,14450],[277,2803,2306176,14014],[278,2718,2314502,13590],[279,2635,2322827,13177],[280,2555,2331153,12776],[281,2477,2339478,12385],[282,2401,2347804,12006],[283,2327,2356130,11637],[284,2256,2364455,11278],[285,2186,2372781,10930],[286,2118,2381106,10591],[287,2052,2389432,10262],[288,1988,2397757,9942],[289,1926,2406083,9631],[290,1866,2414408,9329],[291,1807,2422734,9036],[292,1750,2431059,8751],[293,1695,2439385,8474],[294,1641,2447711,8205],[295,1589,2456036,7944],[296,1538,2464362,7691],[297,1489,2472687,7445],[298,1441,2481013,7206],[299,1395,2489338,6974],[300,1350,2497664,6749]]};
+</script>
+<script>"use strict";
+(() => {
+  const byId = id => document.getElementById(id);
+  const all = selector => Array.from(document.querySelectorAll(selector));
+  const write = (id, value) => { byId(id).textContent = value; };
+  const {operations, lines, tails} = window.shtukaData;
+  const sign = value => value.replace("-", "−");
+  const decimal = millionths => sign((millionths / 1e6).toFixed(6));
+  const elements = ["0", "1", "θ", "θ²"];
+  const square = x => operations[4 * x + x][3];
+  const row = (a, b) => "(" + elements[a] + ", " + elements[b] + ")";
+
+  function clear(name) {
+    write("answer-" + name, "");
+    for (const button of all('[data-guess="' + name + '"]')) button.setAttribute("aria-pressed", "false");
+  }
+
+  let announce;
+  function cut(j, prime) {
+    byId("prime").value = prime;
+    clear("cut");
+    byId("z").value = j;
+    const [, prob, threshold] = tails[j + 300];
+    const z = j / 100;
+    const zText = (j > 0 ? "+" : "") + sign(z.toFixed(2));
+    const measure = j === 0 ? "1/2" : "≈ " + decimal(prob);
+    const x = 336 + 72 * z;
+    const y = 248 - 520 * Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI);
+    byId("area").setAttribute("x", x);
+    byId("area").setAttribute("width", 624 - x);
+    byId("cutline").setAttribute("x1", x);
+    byId("cutline").setAttribute("x2", x);
+    byId("cutpoint").setAttribute("cx", x);
+    byId("cutpoint").setAttribute("cy", y);
+    for (const text of all("#tail-label text")) text.setAttribute("x", z > 0 ? 150 : 525);
+    write("area-label", measure);
+    write("chart-description", "Cut at " + zText + ". Area to its right " + measure + ".");
+    write("z-value", zText);
+    byId("z").setAttribute("aria-valuetext", zText + " standard deviations");
+    for (const button of all("[data-z]")) button.setAttribute("aria-pressed", Number(button.dataset.z) === j);
+    for (const button of all("[data-overlap-z]")) button.setAttribute("aria-pressed", Number(button.dataset.overlapZ) === j);
+    write("mass", j === 0 ? "½" : measure);
+    write("precision", j === 0 ? "Exact measured dimension" : "Measured dimension, rounded to six decimals");
+    write("meaning", j === 0 ? "Symmetry places half the mass on each side. The point at the cut has mass zero."
+      : (j > 0 ? "Moving right from zero removes area. Less than half remains." :
+          "Moving left from zero adds area. More than half remains."));
+    for (const id of ["rational", "local", "reduced"]) write(id, measure);
+    write("b-value", "b = z √(log 2) " + (j === 0 ? "= 0" : "≈ " + decimal(threshold)));
+    for (const p of all(".p")) p.textContent = prime;
+    clearTimeout(announce);
+    announce = setTimeout(() => {
+      write("cut-status", "At prime " + prime + ", all three readings are " +
+        (j === 0 ? "exactly one half." : "approximately " + decimal(prob) + "."));
+    }, 200);
+  }
+
+  function scalar(p, mode) {
+    const k = {p, square:p*p, three:3, one:1}[mode];
+    let unit = k, depth = 0;
+    while (unit % p === 0) {
+      unit /= p;
+      ++depth;
+    }
+    return {k, depth};
+  }
+
+  function gap(prime, mode) {
+    clear("gap");
+    byId("place").value = prime;
+    byId("multiplier").value = mode;
+    const p = Number(prime);
+    const {k, depth} = scalar(p, mode);
+    const lost = depth > 0;
+    const localCost = ["0", "1/2", "1"][depth];
+    write("upper-route", k + "U = U over ℚ");
+    write("lower-route", k + " ≡ " + (k % p) + " (mod " + p + ")");
+    write("last-mass", lost ? "0" : "½");
+    write("loss-title", ["Both routes agree", "Exactly half a unit", "One half hidden from reduction"][depth]);
+    write("loss-reason", depth === 2 ?
+      "The first multiplication by " + p + " already sends the reduced space to zero. A second multiplication cannot lower zero. The lattice records both steps, each of size 1/2." :
+      lost ? "Division by " + k + " recovers every rational vector. In characteristic " + p +
+        ", multiplying by " + k + " kills every vector. The local lattice records exactly the half that vanished." :
+      k === 1 ? "Multiplication by one leaves the input and the local lattice unchanged." :
+        k + " is invertible modulo " + p + ". Multiplication preserves both images. The lattice records no shift.");
+    write("cost-test", (lost ? "1/2" : "0") + (depth === 2 ? " < " : " = ") + localCost);
+    write("depth-count", depth + (depth === 1 ? " layer" : " layers"));
+    write("gap-sum", lost ? "1/2 − 0 = 1/2" : "1/2 − 1/2 = 0");
+    write("mod-caption", "A finite illustration modulo " + p);
+    const rows = byId("mod-rows");
+    rows.replaceChildren();
+    for (let i = 0; i < p; ++i) {
+      const row = rows.insertRow();
+      for (const value of [i, k*i, (k*i)%p]) row.insertCell().textContent = value;
+    }
+  }
+
+  function overlap(j, support) {
+    clear("overlap");
+    byId("support").value = support;
+    const [, r, , half] = tails[j + 300];
+    const same = support === "same";
+    const first = j === 0 ? "1/2" : "≈ " + decimal(r);
+    const result = same ? (j <= 0 ? "1/2" : first) :
+      (j === 0 ? "1/4" : "≈ " + (half / 1e7).toFixed(7));
+    write("left-size", first);
+    write("common-size", result);
+    byId("left-bar").value = r / 1e6;
+    byId("common-bar").value = same ? Math.min(r, 500000) / 1e6 : half / 1e7;
+    const rule = j === 0 ? (same ? "min(1/2, 1/2) = 1/2" : "1/2 × 1/2 = 1/4")
+      : (same ? "min(r, 1/2) " + (j < 0 ? "= " : "") : "r / 2 ") + result;
+    write("intersection-rule", rule);
+    write("intersection-reason", same ?
+      "Both cuts lie in one nested family. The smaller one is the intersection." :
+      "The two labels use disjoint coordinates. The product rule for one row and one column gives their intersection.");
+  }
+
+  function budget(a, b) {
+    clear("budget");
+    for (const [id, q] of [["first", a], ["second", b]]) {
+      byId(id).value = q;
+      write(id + "-value", q);
+    }
+    const column = 2 ** a * 3 ** b;
+    const power = ["⁰", "¹", "²"];
+    write("column-formula", "2" + power[a] + " × 3" + power[b] + " = " + column);
+    write("column-name", "[" + column + "]");
+    for (const button of all("[data-column]"))
+      button.setAttribute("aria-pressed", Number(button.dataset.column) === column);
+    for (const [place, n] of [["two", a], ["three", b]]) {
+      write("share-" + place, ["0", "1/2", "1"][n]);
+      byId("at-" + place).value = n / 2;
+    }
+    const piece = (n, p) => ["0", "½ log " + p, "log " + p][n];
+    const total = column === 1 ? "0" : "½ log " + column;
+    write("sum-result", piece(a, 2) + " + " + piece(b, 3) + " = " + total);
+    write("bound-result", "Bound = log 2" + (column === 1 ? "" : " + " + total));
+  }
+
+  function field(s, a, b) {
+    clear("field");
+    byId("slope").selectedIndex = s;
+    byId("a").selectedIndex = a;
+    byId("b").selectedIndex = b;
+    const [, , , y, z, rank, twistedRank] = lines[16 * s + 4 * a + b];
+    const equation = (u, v, result) => elements[u] + " + " + elements[v] + " × " + elements[s] + " = " + elements[result];
+    write("generator", row(1, s));
+    write("row", row(a, b));
+    write("twist", row(square(a), square(b)));
+    write("calc", equation(a, b, y));
+    write("squared", equation(square(a), square(b), z));
+    write("rank", "Rank " + rank);
+    write("rank-t", "Rank " + twistedRank);
+    let reason;
+    if (rank !== twistedRank) {
+      reason = (rank ? "The image shrinks from a line to zero." : "The image grows from zero to a line.") +
+        " This slope fails the test.";
+    } else if (a === 0 && b === 0) {
+      reason = "The zero row always gives zero. It cannot distinguish slopes.";
+    } else if (s <= 1) {
+      reason = "Squaring fixes this slope. The new value is the square of the first. Both vanish or both survive.";
+    } else {
+      reason = "This row keeps its rank. Another row may detect a change on the same line.";
+    }
+    write("interpretation", reason);
+  }
+
+  // All prime controls are views of one value. The order experiment always
+  // uses the central half, independently of the moving cut. A local reset
+  // changes only the inputs named on that button.
+  const defaults = Object.freeze({notebook:2, wa:8, wb:10, level:2, scene:"loss",view:"space",turn:28,layers:1, power:1, mask:2, swapped:false, ringCut:1, sizes:Object.freeze([0,2,0,0,0]), shift:0, third:"plane", prime:"3", z:0, multiplier:"p", support:"fresh", first:1, second:1, slope:2, a:2, b:1});
+  let state = {...defaults};
+  const primes = all("[data-double]").map(button => button.dataset.double);
+  const fractions = ["0", "¼", "½", "¾", "1", "1¼", "1½", "1¾", "2"];
+
+  // Orthographic projection of a unit rectangle at each reading.
+  // Its coloured area is always the stated fraction, at every camera angle.
+  function drawStructure() {
+    const {scene, view, prime, turn, mask, sizes, multiplier} = state;
+    const i = primes.indexOf(prime);
+    const double = Boolean(mask & (1 << i)), q = sizes[i];
+    const {k, depth} = scalar(Number(prime), multiplier);
+    const spatial = view === "space";
+    const angle = turn * Math.PI / 180;
+    const sin = Math.sin(angle), cos = Math.cos(angle);
+    const root = byId("plates");
+    root.replaceChildren();
+    const draw = (tag, attrs, value) => {
+      const el = document.createElementNS("http://www.w3.org/2000/svg",tag);
+      for (const [key,v] of Object.entries(attrs)) el.setAttribute(key,v);
+      if (value !== undefined) el.textContent = value;
+      root.appendChild(el);
+    };
+    function plate(level, share, color, title, text, copies=1) {
+      const cy = 54 + level * 104;
+      for (let j = 0; j < copies; ++j) {
+        const y = cy + (j - (copies - 1)/2) * (spatial ? 25 : 33);
+        const point = (u,v) => {
+          const x = (u - 0.5)*178, z = (v - 0.5)*81;
+          return spatial ? [116 + x*cos - z*sin, y + (x*sin + z*cos)*0.33] :
+            [116 + x, y + (v - 0.5)*(copies === 1 ? 50 : 26)];
+        };
+        const corners = (start,end) => [point(start,0),point(end,0),point(end,1),point(start,1)].join(" ");
+        draw("polygon", {points:corners(0,1), fill:"#f5f3ed",stroke:color,"stroke-width":1.6});
+        if (share) draw("polygon",{points:corners(0,share),fill:color});
+        if (spatial) {
+          const edge = turn >= 0 ? 1 : 0;
+          const a = point(1,1), b = point(0,1), d = point(edge,0), e = point(edge,1);
+          const down = xy => [xy[0], xy[1]+5];
+          for (const [l,r] of [[a,b],[d,e]]) draw("polygon",
+            {points:[l,r,down(r),down(l)].join(" "),fill:color,opacity:0.7});
+        }
+      }
+      draw("text",{x:237,y:cy-6,class:"atlas-label",fill:color},title);
+      draw("text",{x:237,y:cy+21},text);
+    }
+    plate(0,0.5,"#244d88","Rational input","One marked half");
+    let summary;
+    if (scene === "loss") {
+      plate(1,depth/2,"#176c64","Cost at " + prime,depth + (depth === 1 ? " layer" : " layers") + "  →  " + fractions[depth*2]);
+      plate(2,depth ? 0 : 0.5,"#814974","Reduce first","Then × " + k + "  →  " + (depth ? "0" : "½"));
+      summary = "At " + prime + ", multiplying by " + k + " first gives ½ after reduction. " +
+        (depth ? "Reversing the order gives 0. The gap is ½ and the local cost is " + fractions[depth*2] + "." :
+         "Both orders agree. No local layer is lost.");
+    } else if (scene === "mask") {
+      plate(1,0.5,"#176c64","Local at " + prime,"Unchanged half");
+      plate(2,0.5,"#814974",double ? "Two copies" : "One copy",double ? "(½ + ½) / 2 = ½" : "Marked size ½",double ? 2 : 1);
+      summary = double ? "At " + prime + ", two copies give the same rank. The marks cannot generate a subspace in just one copy." :
+        "At " + prime + ", the original marks generate the entire special system. The measured half stays a half.";
+    } else {
+      plate(1,q/4,"#176c64","Kernel at " + prime,"Size killed  " + fractions[q]);
+      plate(2,0.5,"#814974","Fixed reduction","Marked size ½");
+      summary = "At " + prime + ", the whole local module has kernel size " + fractions[q] +
+        " for multiplication by " + prime + ". The prescribed reduced ranks stay fixed. This is a separate family.";
+    }
+    write("structure-title", scene === "profile" ? "A local kernel and the fixed marked half" :
+      scene === "mask" ? "Doubling a fibre preserves the marked half" : "One rational input, two ways to examine it");
+    write("structure-desc",summary);
+    if (byId("atlas-reading").textContent !== summary) write("atlas-reading",summary);
+    byId("atlas-prime").value = prime;
+    byId("atlas-factor").value = multiplier;
+    byId("atlas-size").value = q;
+    byId("atlas-size").setAttribute("aria-valuetext",fractions[q]);
+    write("atlas-request",fractions[q]);
+    byId("atlas-double").setAttribute("aria-pressed",double);
+    byId("turn-label").hidden = !spatial;
+    byId("turn").value = turn;
+    byId("turn").setAttribute("aria-valuetext",turn + " degrees");
+    for (const b of all("[data-view]")) b.setAttribute("aria-pressed",view === b.dataset.view);
+    for (const b of all("[data-scene]")) {
+      const selected = scene === b.dataset.scene;
+      b.setAttribute("aria-pressed",selected);
+      byId("scene-" + b.dataset.scene).hidden = !selected;
+    }
+  }
+
+  function families() {
+    const {prime, mask, swapped, sizes} = state;
+    const index = primes.indexOf(prime);
+    const doubled = i => Boolean(mask & (1 << i));
+    const on = doubled(index);
+    const selected = primes.filter((_,i) => doubled(i));
+    all("[data-double]").forEach((button,i) => {
+      button.setAttribute("aria-pressed", String(doubled(i)));
+      button.querySelector("small").textContent = doubled(i) ? "Double" : "Single";
+    });
+    all("[data-edit]").forEach((button,i) => {
+      button.setAttribute("aria-pressed", String(i === index));
+      button.querySelector("small").textContent = fractions[sizes[i]];
+    });
+    const status = !mask ? "All fibres are original. Generation holds everywhere." :
+      (selected.length === 1 ? "Only " + selected[0] + " is doubled." : "Doubled at " + selected.join(", ") + ".") +
+      " Generation fails exactly at the doubled primes.";
+    write("mask-state", status);
+    write("onto-result", "At " + prime + (on ?
+      " the comparison misses the one-sided summands." :
+      " the comparison reaches every distinguished subspace."));
+    const active = primes.filter((_,i) => sizes[i] > state.ringCut);
+    byId("ring-cut").value = state.ringCut;
+    write("ring-value", fractions[state.ringCut]);
+    byId("ring-cut").setAttribute("aria-valuetext", fractions[state.ringCut]);
+    write("ring-product", active.length ? active.map(p => "F(" + p + ")").join(" × ") : "One-element ring");
+    write("ring-test", prime + (active.includes(prime) ?
+      " has no inverse. Its factor is present." : " is a unit. Its factor is absent."));
+    const diff = sizes.findIndex(x => x > 0);
+    const witness = sizes[index] ? index : diff;
+    write("bridge-result", witness < 0 ? "The profile agrees with the all-zero baseline at every displayed prime." :
+      "At " + primes[witness] + " the torsion-free widths 1 and " + fractions[4 + sizes[witness]] +
+      " rule out every chain to the all-zero profile.");
+    byId("copies").classList.toggle("single", !on);
+    byId("swap").disabled = !on;
+    byId("swap").setAttribute("aria-pressed", String(swapped));
+    write("piece", swapped ? "Right alone" : "Left alone");
+    write("piece-a", swapped ? "0" : "1");
+    write("piece-b", swapped ? "1" : "0");
+    write("mean", on ? "(½ + ½) / 2 = ½" : "Original rank = ½");
+    write("swap-result", !on ? "One copy at " + prime + ". The marks generate every distinguished subspace here." :
+      swapped ? "The left summand has moved to the right. The marked half is unchanged." :
+        "The marked half stays fixed. The left side alone has the same size, yet exchanging sides moves it.");
+    const k = sizes[index];
+    byId("profile-size").value = k;
+    byId("profile-size").setAttribute("aria-valuetext", fractions[k]);
+    write("request", fractions[k]);
+    write("kernel-size", fractions[k]);
+    write("width-size", fractions[4 + k]);
+    byId("kernel-bar").value = k / 4;
+    byId("width-bar").value = 1 + k / 4;
+  }
+
+// Fixed example at p=3. The editable consecutive depths below are independent.
+  function notebooks(n) {
+    const a = Math.min(2, n), b = Math.min(4, n);
+    for (const button of all("[data-power]"))
+      button.setAttribute("aria-pressed", Number(button.dataset.power) === n);
+    for (const [lab, size] of [["a",a],["b",b]]) {
+      all(".book-" + lab + " .book-bars i").forEach((node,i) => node.classList.toggle("filled",i < size));
+      write("read-" + lab, size);
+      byId("read-" + lab).setAttribute("aria-label", lab.toUpperCase() + ", kernel size " + size);
+    }
+    write("book-answer", "At ×" + 3**n + (a === b ? " both kernels measure " + a + "." :
+        " the readings split, " + a + " and " + b + "."));
+    write("book-reason", [
+      "Only one layer is tested. Try adding another factor of 3.",
+      "Two factors of 3 reach the last layer in A. Try ×27 to see if B has another layer.",
+      "This is the first difference. Three factors of 3 expose an extra layer in B.",
+      "B has now used all four layers. One more factor will confirm its depth.",
+      "Neither kernel can grow further. The two depths are now certified."
+    ][n - 1]);
+  }
+
+  // Inputs and all thresholds share the same exact denominator, 16.
+  function fraction(i) {
+    let d = 16;
+    while (d > 1 && i % 2 === 0) { i /= 2; d /= 2; }
+    return d === 1 ? String(i) : i + "/" + d;
+  }
+
+  function measureGrid() {
+    const {wa,wb,level} = state;
+    const step = 16 >> level;
+    const rows = ["ticks","answers-a","answers-b"].map(byId);
+    for (const row of rows) row.replaceChildren(row.firstElementChild);
+    for (const [lab,w] of [["a",wa],["b",wb]]) {
+      const control = byId("weight-" + lab);
+      control.value = w;
+      control.setAttribute("aria-valuetext",fraction(w));
+      write("value-" + lab, fraction(w));
+    }
+    for (const b of all("button[data-level]"))
+      b.setAttribute("aria-pressed",Number(b.dataset.level) === level);
+    let first;
+    byId("grid-table").dataset.level = level;
+    for (let q=0; q<=16; q+=step) {
+      const diff = (wa < q) !== (wb < q);
+      if (diff && first === undefined) first = q;
+      const tick = document.createElement("th");
+      tick.scope = "col";
+      const value = document.createElement("span");
+      value.textContent = fraction(q);
+      tick.append(value);
+      if (diff) tick.classList.add("diff");
+      rows[0].append(tick);
+      for (const [row,w] of [[rows[1],wa],[rows[2],wb]]) {
+        const cell = row.insertCell();
+        cell.textContent = w < q ? "●" : "○";
+        cell.setAttribute("aria-label",w < q ? "yes" : "no");
+        cell.title = fraction(w) + (w < q ? " < " : " ≥ ") + fraction(q);
+        if (diff) cell.className = "diff";
+      }
+    }
+    const band = w => {
+      const lo = w - w % step;
+      return lo === 16 ? "{1}" : "[" + fraction(lo) + ", " + fraction(lo+step) + ")";
+    };
+    if (first !== undefined) {
+      write("verdict","First difference at " + fraction(first) + ".");
+      write("grid-reading", (wa < wb ? "A" : "B") + " is below this threshold. " +
+        (wa < wb ? "B" : "A") + (Math.max(wa,wb) === first ? " is equal to it." : " is above it."));
+      write("grid-next","The answers locate A in " + band(wa) + " and B in " + band(wb) + ".");
+    } else {
+      write("verdict","All " + (1 + 16/step) + " answers agree.");
+      write("grid-reading", wa === 16 ? "Both weights must equal 1. The final answer is no." :
+        "Both weights lie in " + band(wa) + ". Their difference is less than " + fraction(step) + ".");
+      if (wa === wb) write("grid-next","The two inputs are equal. No finer threshold can separate them.");
+      else {
+        let finer = step / 2;
+        const small = Math.min(wa,wb);
+        while (Math.floor(small/finer) === Math.floor(Math.max(wa,wb)/finer)) finer /= 2;
+        write("grid-next","Try " + fraction(finer) + ". The threshold " +
+          fraction(small - small%finer + finer) + " separates them.");
+      }
+    }
+  }
+
+  function update(changes) {
+    if (Object.hasOwn(changes, "prime") && changes.prime !== state.prime && !Object.hasOwn(changes, "swapped"))
+      changes = {...changes, swapped:false};
+    state = {...state, ...changes};
+    const changed = (...names) => names.some(name => Object.hasOwn(changes, name));
+    if (changed("notebook")) notebooks(state.notebook);
+    if (changed("wa","wb","level")) measureGrid();
+    if (changed("scene","view","turn","prime","mask","sizes","multiplier")) drawStructure();
+    if (changed("prime","layers","power")) {
+      const {prime, layers, power} = state;
+      byId("depth-prime").value = prime;
+      byId("layers").value = layers;
+      byId("power").value = power;
+      write("depth-pair", layers + " and " + (layers + 1));
+      write("factor-power", prime + "⁰¹²³⁴⁵"[power] + " = " + Number(prime) ** power);
+      const a = Math.min(layers, power), b = Math.min(layers + 1, power);
+      write("d-amount", a);
+      write("e-amount", b);
+      byId("d-bar").value = a;
+      byId("e-bar").value = b;
+      write("depth-proof", power <= layers ?
+        "Both depths fit. The first separating multiplier is " + Number(prime) ** (layers + 1) + "." :
+        "The smaller depth is certified as " + layers + ". " + (power > layers + 1 ?
+          "The larger depth is also certified as " + (layers + 1) + "." :
+          "The second kernel still fits every depth of at least " + (layers + 1) + "."));
+      write("depth-result", a === b ?
+        "Both kernels have size " + a + ". Multiply by " + Number(prime) ** (layers+1) + " to expose the next layer." :
+        "The kernels differ by one. The full image indices are " + (a+power) + " and " + (b+power) + ".");
+    }
+    if (changed("ringCut","mask","swapped","sizes","prime")) families();
+    if (changed("shift")) {
+      const n = state.shift;
+      all(".orbit-row b").forEach((cell,i) => {
+        cell.textContent = i === 5 - n ? "●" : "0";
+        cell.classList.toggle("active", i === 5 - n);
+      });
+      byId("back-shift").disabled = n === 0;
+      byId("next-shift").disabled = n === 5;
+      write("orbit-value", (n ? "After " + n + (n === 1 ? " shift" : " shifts") + " the vector is at −" + n + "." : "Start at 0.") +
+        " The reduction stays fixed as a subspace." + (n === 5 ? " The orbit continues beyond this window." : ""));
+    }
+    if (changed("third")) {
+      const vertical = state.third === "space";
+      byId("third-line").value = state.third;
+      byId("third-direction").setAttribute("d",vertical ? "M148 9L148 129" : "M31 89L264 89");
+      write("span-count",vertical ? "3" : "2");
+      write("span-reading",vertical ? "The vertical axis adds a direction. The three lines span a space of dimension 3." :
+        "The diagonal adds no direction. The three lines span a plane of dimension 2.");
+    }
+    if (changed("prime", "z")) cut(state.z, state.prime);
+    if (changed("prime", "multiplier")) gap(state.prime, state.multiplier);
+    if (changed("support", "z")) overlap(state.z, state.support);
+    if (changed("first", "second")) budget(state.first, state.second);
+    if (changed("slope", "a", "b")) field(state.slope, state.a, state.b);
+  }
+
+  const predictions = {
+    cut: ["3", {z:100}, "All three decrease. The same smaller tail appears in each reading."],
+    gap: ["last", {multiplier:"p"}, "Reduce first and multiplication by the prime kills every vector. Multiply first over the rationals and the image is still U."],
+    overlap: ["half", {z:0, support:"same"}, "Intersecting a subspace with itself returns it. Change the label to see a quarter."],
+    budget: ["yes", {first:1, second:1}, "Both primes contribute one half before weighting. Their weighted sum is ½ log 6."],
+    field: ["same", {slope:1, a:2, b:1}, "The values are θ² and θ. Both are nonzero, so both ranks are one."]
+  };
+  for (const button of all("[data-guess]")) {
+    button.onclick = () => {
+      const {guess, answer} = button.dataset;
+      const [correct, changes, why] = predictions[guess];
+      update(changes);
+      button.setAttribute("aria-pressed", "true");
+      write("answer-" + guess, (answer === correct ? "Correct. " : "Incorrect. ") + why);
+    };
+  }
+  for (const button of all("[data-z]")) button.onclick = () => update({z:Number(button.dataset.z)});
+  for (const button of all("[data-overlap-z]")) button.onclick = () => update({z:Number(button.dataset.overlapZ)});
+  for (const key of ["z","first","second","layers","power"]) {
+    byId(key).oninput = () => update({[key]:byId(key).valueAsNumber});
+  }
+  for (const b of all("[data-scene]")) b.onclick = () => update({scene:b.dataset.scene});
+  for (const b of all("[data-view]")) b.onclick = () => update({view:b.dataset.view});
+  byId("turn").oninput = e => update({turn:e.target.valueAsNumber});
+  byId("atlas-factor").onchange = e => update({multiplier:e.target.value});
+  byId("atlas-double").onclick = () => toggleCopy(state.prime);
+  for (const key of ["prime","place","depth-prime","atlas-prime"]) byId(key).onchange = () => update({prime:byId(key).value});
+  byId("multiplier").onchange = () => update({multiplier:byId("multiplier").value});
+  for (const key of ["slope","a","b"]) byId(key).onchange = () => update({[key]:byId(key).selectedIndex});
+  byId("support").onchange = () => update({support:byId("support").value});
+  byId("reset-overlap").onclick = () => update({z:defaults.z,support:defaults.support});
+  for (const button of all("[data-column]")) button.onclick = () => {
+    const n = Number(button.dataset.column);
+    update({first:Number(n % 2 === 0),second:n === 9 ? 2 : Number(n % 3 === 0)});
+  };
+  byId("reset-cut").onclick = () => update({z:defaults.z});
+  byId("reset-gap").onclick = () => update({multiplier:defaults.multiplier});
+  byId("reset-budget").onclick = () => update({first:defaults.first,second:defaults.second});
+  byId("fixed").onclick = () => update({slope:1});
+  byId("zero").onclick = () => update({a:0,b:0});
+  byId("reset-field").onclick = () => update({slope:defaults.slope,a:defaults.a,b:defaults.b});
+  byId("next-shift").onclick = () => update({shift:Math.min(5,state.shift+1)});
+  byId("back-shift").onclick = () => update({shift:Math.max(0,state.shift-1)});
+  byId("reset-shift").onclick = () => update({shift:0});
+  byId("third-line").onchange = () => update({third:byId("third-line").value});
+  for (const button of all("[data-double]")) button.onclick = () => toggleCopy(button.dataset.double);
+  function toggleCopy(prime) {
+    update({prime, mask:state.mask ^ (1 << primes.indexOf(prime)), swapped:false});
+  };
+  for (const button of all("[data-edit]")) button.onclick = () => update({prime:button.dataset.edit});
+  byId("swap").onclick = () => update({swapped:!state.swapped});
+  byId("profile-size").oninput = byId("atlas-size").oninput = event => {
+    const sizes = [...state.sizes];
+    sizes[primes.indexOf(state.prime)] = event.currentTarget.valueAsNumber;
+    update({sizes});
+  };
+  byId("reset-depth").onclick = () => update({layers:1,power:1});
+  byId("reset-mask").onclick = () => update({mask:0,swapped:false});
+  byId("ring-cut").oninput = event => update({ringCut:event.currentTarget.valueAsNumber});
+  byId("reset-profiles").onclick = () => update({sizes:defaults.sizes,ringCut:defaults.ringCut});
+  for (const button of all("[data-power]"))
+    button.onclick = () => update({notebook:Number(button.dataset.power)});
+  for (const button of all("button[data-level]"))
+    button.onclick = () => update({level:Number(button.dataset.level)});
+  byId("weight-a").oninput = event => update({wa:event.currentTarget.valueAsNumber});
+  byId("weight-b").oninput = event => update({wb:event.currentTarget.valueAsNumber});
+  byId("reset-grid").onclick = () => update({wa:defaults.wa,wb:defaults.wb,level:defaults.level});
+  byId("reset-all").onclick = () => update(defaults);
+
+  // Fragment navigation keeps one live experiment. On leaving the document,
+  // retain its full state, including the five profiles and the doubling mask.
+  window.addEventListener("pagehide", () => {
+    history.replaceState({...history.state, shtukaData:state}, "");
+  });
+  window.addEventListener("pageshow", () => {
+    // The browser may restore only native inputs after the first layout.
+    // Redraw all values together, even when the page came from the back cache.
+    const saved = history.state?.shtukaData ?? state;
+    update(saved);
+    requestAnimationFrame(() => update(state));
+  });
+
+  let collapsed = [];
+  window.addEventListener("beforeprint", () => {
+    collapsed = all("details:not([open])");
+    for (const node of collapsed) node.open = true;
+  });
+  window.addEventListener("afterprint", () => {
+    for (const node of collapsed) node.open = false;
+  });
+  update(history.state?.shtukaData ?? defaults);
+  document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector("button");
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+
+// A guide link can be reached by scrolling from a URL with no fragment.
+// Restore the corresponding keyboard position on Back. Leave scroll to the browser.
+(() => {
+  const entries = Array.from(document.querySelectorAll('a[href="#rules"]'));
+  entries.forEach((link, index) => link.addEventListener("click", event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (location.hash === "#rules") return;
+    history.replaceState({...history.state, ruleOrigin:index}, "");
+  }));
+  addEventListener("hashchange", event => {
+    if (location.hash === "#rules") {
+      document.getElementById("rules")?.focus({preventScroll:true});
+      return;
+    }
+    if (new URL(event.oldURL).hash !== "#rules") return;
+    const origin = entries[history.state?.ruleOrigin];
+    if (origin) origin.focus({preventScroll:true});
+  });
+})();
+</script>
+</body>
+</html>

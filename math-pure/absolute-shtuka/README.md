@@ -1,0 +1,102 @@
+# [Absolute Shtukas over Spec ℤ: Which Data Determine the Object?](absolute-shtuka.pdf)
+
+Vadim Moldavsky & Codex GPT-6.3 Astra Max · [vajsa34@gmail.com](mailto:vajsa34@gmail.com) · [ORCID 0009-0003-6223-4785](https://orcid.org/0009-0003-6223-4785)
+
+[Research paper](absolute-shtuka.pdf) · [Illustrated companion](absolute-shtuka-companion.pdf) · [Offline experiments](dashboard.html) · [Proof index](src/lean/results.csv) · [Build instructions](tests/README.md)
+
+Two systems agree on the ranks of every matrix tested on every prescribed reduction at every prime. At the prime $3$, multiply by $3$ or $9$ on the full local module and their kernel measurements still agree. What happens at $27$?
+
+| Multiplier | Kernel in A | Kernel in B | Image codimension in A | Image codimension in B |
+|---:|---:|---:|---:|---:|
+| 3 | 1 | 1 | 2 | 2 |
+| 9 | 2 | 2 | 4 | 4 |
+| **27** | **2** | **3** | **5** | **6** |
+| 81 | 2 | 4 | 6 | 8 |
+
+The two tests start in different places. A rank is read on a subspace already selected by reduction. Taking the full inverse image of zero asks which vectors of the *whole local module* a multiplier can kill. The hidden depths of A and B are two and four.
+
+## What determines what?
+
+**The negative result.** Fix a presentation satisfying the conditions in §8.1. Choose any finite list of extra nonzero integer multipliers at each prime, with no common size bound. The list may even be different at every prime. A continuum of realizations still agree on these readings, on all prime multipliers and on all the reduction ranks. Their closed local systems are isomorphic. Different realizations in this family cannot be joined by a finite chain of measured full local maps. See [Theorem 1.2](absolute-shtuka.pdf#page=3).
+
+For a multiplier $a\ne0$, count the factors of $p$ in it, calling the count $v$. At depth $h(p)$ the two readings are
+
+$$K=\min(v,h(p)),\qquad I=v+K.$$
+
+At each prime start at $1$ and increase to the largest valuation on the list if it exceeds $1$. Call the result $b_p$. This rule also covers an empty list. Either depth $b_p$ or $b_p+1$ fits all the readings. Allowing an independent binary choice at each of the infinitely many primes gives the continuum. The next power $p^{b_p+1}$ reveals the choice.
+
+**How much ambiguity remains?** Now keep a positive depth profile fixed. A prime is unresolved if no tested valuation exceeds the depth there. With no unresolved primes the profile is unique. With a nonempty finite set of them, even just one prime, there are countably infinitely many matching profiles. With infinitely many there is a continuum. [Proposition 10.3](absolute-shtuka.pdf#page=19) counts profiles in this family. The order of choices matters. A single carefully chosen power at each prime can pin down the given profile.
+
+**The positive result.** Pair corresponding constructions in two presentations, keeping the labels and including the stipulated limits. For nested submodules $Y\subseteq X$ in one output coordinate, ask if the directed index of $X$ over $Y$ is strictly smaller than $m/2^n$. Under the generation, internal minimality, Frobenius and rigidity hypotheses of §8.1, agreement on *every* such test in all three systems is equivalent to a unique marked isomorphism on distinguished submodules of every finite arity. [Theorem 1.3](absolute-shtuka.pdf#page=3) is a comparison criterion. Inputs can involve real parameters and limits. The theorem does not assert that any finite experiment classifies presentations.
+
+**The boundary.** A marked submodule system need not determine how many individual vectors there are. Replace the special carrier $W$ by all functions $W\to W$, and impose each old subspace condition at every input. All marked observations survive. Cantor’s argument rules out even a surjection from the old carrier onto the new one at any prime. See [Theorem 1.4](absolute-shtuka.pdf#page=3) and [its proof](absolute-shtuka.pdf#page=22).
+
+## Why an absolute shtuka matters
+
+At a single prime it is easy to imagine a stack of layers hidden below a reduction. The mathematical cost is keeping **one** rational system and its specializations at **every** prime, the Frobenius rank law and the shared weighted bound when the stack is inserted. Every prescribed reduction is kept. The readings on the new full modules agree **among the new systems** for the chosen tests. They need not agree with the old full-module readings.
+
+A one-column calculation shows the coupling. Adjoin the column 6 to a marked half. It costs half a layer at 2 and half a layer at 3. Weighted by the natural logarithms of the primes this gives $\frac12\log 6$. Using 12 adds only $\frac12\log 2$. A single allocation has to control the entire sum.
+
+## A route through the paper
+
+| To understand… | Read | Try |
+|---|---|---|
+| The rational, local and special systems | §§1–5 | [Two notebooks](dashboard.html#object) |
+| A dimension of exactly one half | §6, Theorem 6.1 | [Move the cut](dashboard.html#cut) and [compare overlaps](dashboard.html#overlap) |
+| Why the reduction test fixes the input | §§6–8 | [Square a row](dashboard.html#field) |
+| Why a continuum remains after imposing minimality | §§9–10 | [Vary the depth](dashboard.html#depth) |
+| How one coordinate suffices | §§11–12 | [Separate 1/2 from 5/8](dashboard.html#insight) |
+| What remains on the intrinsic carrier | §§13–14 | [Trace and division in Lean](src/lean/AbsoluteShtuka/Realization/Inside.lean) |
+| How one witness works simultaneously at all primes | Appendices A–C | [Construction](src/lean/AbsoluteShtuka/Construction/Assembly.lean) |
+
+The numerical definition and prior existence result come from [ULAM.AI, Definitions 5.2–5.3 and Theorem 5.6(iii)](https://www.ulam.ai/archive/shtukas-over-spec-z.pdf). The construction of $\Omega_0$ uses [earlier formal results of Alpöge, Anonymous and Claude](https://math.mit.edu/~drew/alpoge-anon-claude/). A stream construction and restriction give $\Omega$, the starting presentation for the inverse problem. The half is a measured dimension of an infinite-dimensional space.
+
+**Relation to earlier results.** [Rodgers, Appendix A210, pp. 3347–3350](https://www.everythingequation.com/publications/research-editions/common-arithmetic-integers.pdf#page=3347) studies integral tests on marked inputs at every positive integer depth. Different ambient groups are allowed. In Theorem 1.2 the difference is on the full module. The [closed submodules and their measured operations](absolute-shtuka.pdf#page=18) still match. [The order-based inverse problem in §11.2](https://www.everythingequation.com/publications/research-editions/common-integral-images.pdf#page=26) and the [finite prime-power formulation](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/021f35d104066a2a38cf4b67dd5aedc7244d8f27/research/intrinsic-comparison/geometry-from-prime-power-tests.md) use different observation sets. Our positive statement uses the full synchronized closure. It does not claim the fewest possible tests. The [bibliography](absolute-shtuka.pdf#page=34) lists further precedents, including doubling and enlargement by powers.
+
+The union $U_p$ of the closed unary local submodules carries a unique compatible rational vector space structure. Restricting to it preserves the order of closed pieces and loses the two ambient scalar readings. This supplies a first step toward $\Omega_u$. Whether independently constructed minimal realizations have isomorphic marked cores remains open. Full reconstruction and a motivic gluing theorem lie beyond this paper. Proposition 14.2 proves an additive result under explicit assumptions.
+
+## Technical abstract
+
+All matrix image ranks on all prescribed reductions can agree for a continuum of different numerical absolute shtukas. They measure what happens inside selected subspaces and can miss the kernel of multiplication on the whole local module.
+
+Fix any presentation satisfying the stated generation, minimality, Frobenius and rigidity hypotheses. Prescribe finitely many nonzero integer multipliers at each prime. We keep its rational and special data and preserve its measured closed local systems up to isomorphism. The new systems agree with one another on both full kernel and image indices for the listed multipliers and all prime multipliers. Distinct members admit no finite zigzag of measured full local maps.
+
+For any two presentations satisfying the hypotheses, synchronize marked expressions, including their limits. Agreement of strict dyadic threshold tests on nested pairs in one output coordinate in all three sorts is equivalent to a unique marked isomorphism of the submodule systems in all finite powers. Special vector carriers can still differ in cardinality at every prime. We reconstruct a witness to the numerical definition of ULAM.AI using prior Lean proofs of Alpöge, Anonymous and Claude.
+
+## Reproduce the example
+
+Extract the entire archive. Open `dashboard.html` in a browser for the experiments. GitHub’s source preview cannot run the controls. Keep the two PDFs beside the HTML file for the reading links. A PDF viewer may ask before opening a second file, so the companion also prints the page numbers.
+
+With Python 3.12, run the following from the extracted directory. The second command picks two depths that fit your list, then gives the first separating power. Both commands print CSV.
+
+```bash
+python3 -IB src/python/observations.py --prime 3 --depths 2 4 3 9 27 81
+python3 -IB src/python/observations.py --prime 3 12 45 81
+```
+
+## Verify the results
+
+Start with the [requirements and resource estimates](tests/README.md). The first command checks the calculations, the offline experiments and the Lean source inventory. The second also compiles the proofs and checks both imports with Lean’s kernel. Choose one.
+
+```bash
+bash src/build_and_publish.sh --quick
+bash src/build_and_publish.sh
+```
+
+To inspect a particular result, find its number in the [proof index](src/lean/results.csv). The row gives the page, the declaration and the exact line of source. For Theorem 1.3, open [Thresholds.lean](src/lean/AbsoluteShtuka/Recognition/Thresholds.lean) and compare the observation predicate with the theorem in print. The [Lean guide](src/lean/README.md) explains which hypotheses enter each argument.
+
+## Citation
+
+Both PDFs share the title below. When referring to an illustration in the companion, identify it as the reader’s companion and give its page.
+
+```bibtex
+@misc{Moldavsky2026AbsoluteShtuka,
+  author = {Moldavsky, Vadim and {Codex GPT-6.3 Astra Max}},
+  title = {Absolute Shtukas over {Spec} {$\mathbb{Z}$}: Which Data Determine the Object?},
+  year = {2026},
+  orcid = {https://orcid.org/0009-0003-6223-4785},
+  note = {Research preprint, 20 December 2026. Codex is credited for AI assistance}
+}
+```
+
+Vadim Moldavsky is the corresponding author. Codex provided AI assistance with the exposition, formalization, computations and preparation of the paper. Send corrections to [Vadim Moldavsky](mailto:vajsa34@gmail.com) with the relevant page, theorem, Lean declaration or reproducible input. Original credits are recorded in the [bibliography](absolute-shtuka.pdf#page=34), [notice](src/lean/Foundations/NOTICE), [licence](src/lean/Foundations/LICENSE) and [computational notes](src/cpp-reference/README.md).

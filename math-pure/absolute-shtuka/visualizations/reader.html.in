@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Absolute Shtukas over Spec ℤ: Which Data Determine the Object? · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the article</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#object"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="absolute-shtuka-companion.pdf">Companion <span>PDF</span></a>
+   <a href="absolute-shtuka.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <a href="#object" title="What is a shtuka?"><span aria-hidden="true">01</span><b>What is a shtuka?</b></a>
+ <a href="#cut" title="Move the cut"><span aria-hidden="true">02</span><b>Move the cut</b></a>
+ <a href="#overlap" title="Intersect two cuts"><span aria-hidden="true">03</span><b>Intersect two cuts</b></a>
+ <a href="#gap" title="Reverse the order"><span aria-hidden="true">04</span><b>Reverse the order</b></a>
+ <a href="#budget" title="Share a bound"><span aria-hidden="true">05</span><b>Share a bound</b></a>
+ <a href="#field" title="Square a row"><span aria-hidden="true">06</span><b>Square a row</b></a>
+ <a href="#motion" title="Follow a vector"><span aria-hidden="true">07</span><b>Follow a vector</b></a>
+ <a href="#families" title="Double a fibre"><span aria-hidden="true">08</span><b>Double a fibre</b></a>
+ <a href="#profiles" title="Set local sizes"><span aria-hidden="true">09</span><b>Set local sizes</b></a>
+ <a href="#depth" title="Test a tower"><span aria-hidden="true">10</span><b>Test a tower</b></a>
+ <a href="#insight" title="Recognition"><span aria-hidden="true">11</span><b>Recognition</b></a>
+ <a href="#further" title="Read further"><span aria-hidden="true">12</span><b>Read further</b></a>
+ <button type="button" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+</nav>
+<main class="frame" id="main" tabindex="-1">
+ <section id="object" tabindex="-1" aria-labelledby="object-title">
+<div class="intro lab-opening">
+   <div class="opening-copy">
+    <p class="kicker">What is a shtuka?</p>
+    <h1 id="object-title">Which data determine the object?</h1>
+    <p class="standfirst">Over a finite field, a classical shtuka compares a bundle on a curve with a copy transformed by Frobenius. Here a numerical absolute shtuka over the integers links one rational system to two spaces at every prime. One keeps track of depth. The other records remainders.</p>
+    <p>Two such systems agree on every matrix rank measured after reduction. At the prime 3, a single test on the full local module tells them apart.</p>
+    <p class="guide-note">A kernel contains all the vectors sent to zero. Its measured size is the number of filled layers in this example. Choose a multiplier. When do the readings first disagree?</p>
+    <div class="paths-in"><a href="#depth">Why ranks miss a continuum</a><a href="#insight">Which tests suffice?</a></div>
+   </div>
+   <div class="notebooks" role="group" aria-label="Compare depths two and four at the prime three">
+    <div class="book-head"><span>Two notebooks</span><span>Prime 3</span></div>
+    <div class="book-action live" role="group" aria-label="Multiply by a power of three">
+     <button data-power="1" aria-pressed="false">×3</button>
+     <button data-power="2" aria-pressed="true">×9</button>
+     <button data-power="3" aria-pressed="false">×27</button>
+     <button data-power="4" aria-pressed="false">×81</button>
+     <button data-power="5" aria-pressed="false">×243</button>
+    </div>
+    <div class="book-row book-a">
+     <span class="book-label">A <small>Depth 2</small></span>
+     <span class="book-bars" aria-hidden="true"><i class="filled"></i><i class="filled"></i></span>
+     <strong id="read-a" aria-label="A, kernel size 2">2</strong>
+    </div>
+    <div class="book-row book-b">
+     <span class="book-label">B <small>Depth 4</small></span>
+     <span class="book-bars" aria-hidden="true"><i class="filled"></i><i class="filled"></i><i></i><i></i></span>
+     <strong id="read-b" aria-label="B, kernel size 2">2</strong>
+    </div>
+    <div class="book-note" role="status" aria-atomic="true">
+     <p id="book-answer">At ×9 both kernels measure 2.</p>
+     <p id="book-reason">Two factors of 3 reach the last layer in A.</p>
+    </div>
+    <p id="static-book" class="only-static">Static view. At ×27 the first kernel measures 2 and the second measures 3.</p>
+   </div>
+  </div>
+  <p class="paper-route"><a href="absolute-shtuka-companion.pdf#page=2">Start with the two notebooks</a> · <a href="absolute-shtuka.pdf#page=3">Read the three main results</a> · <a href="#results">See the scope of each result</a></p>
+  <div class="story origins">
+   <div><h2>What is a shtuka?</h2>
+    <p>A classical shtuka compares a family of vector spaces with a copy transformed by Frobenius. The comparison is reversible away from a few marked points.</p>
+    <p>Imagine a line of possible values at every point of a curve. A vector bundle tells us how these lines fit together. Over a field with <i>q</i> elements, Frobenius raises coefficients on the parameter side to the <i>q</i>th power. A shtuka supplies the comparison with this changed bundle.</p>
+    <p>For a simple comparison on the projective line, multiply by the coordinate <i>t</i>. At a nonzero finite point you can divide by <i>t</i> to reverse it. At zero every value collapses. At infinity the multiplier has a pole. These are the two marked points.</p></div>
+   <div><h2>Why “absolute”?</h2>
+    <p>Each prime gives its own arithmetic. We want to ask the same question at every prime and understand how the answers fit together.</p>
+    <p>In this paper a <strong>numerical absolute shtuka</strong> starts with one rational space. At each prime, a chosen subspace has two readings. Its local specialization records depth. Its reduction shows what survives in characteristic <i>p</i>. One bound links the losses across primes, and a Frobenius test preserves the measured sizes of specified images.</p>
+    <p><a href="#rules">See the six arithmetic rules and the Frobenius test</a>. The <a href="#further">geometric question</a> remains open.</p></div>
+  </div>
+  <div class="rank-question">
+   <h2>What can every rank miss?</h2>
+   <p class="lead">A matrix is a list of linear instructions. Its image consists of all the outputs it can produce from a given input. We call the measured size of that image its <em>rank</em>. Even if you know every prescribed rank, a continuum of different absolute shtukas can give those answers.</p>
+   <p>Start with a part of measured size ½. <a href="#atlas">Compare its two readings</a> or <a href="#cut">choose a different size</a>.</p>
+  </div>
+ <div class="atlas" id="atlas" role="group" aria-label="Explore the construction">
+  <div class="atlas-plate">
+   <div class="atlas-tools live">
+    <label>Prime <select id="atlas-prime"><option>2</option><option selected>3</option><option>5</option><option>7</option><option>11</option></select></label>
+    <div role="group" aria-label="Projection"><button data-view="flat" aria-pressed="false">2D</button><button data-view="space" aria-pressed="true">3D</button></div>
+    <label id="turn-label">Turn <input id="turn" type="range" min="-55" max="55" value="28" step="1"></label>
+   </div>
+   <svg id="structure" viewBox="0 0 460 316" role="img" aria-labelledby="structure-title structure-desc">
+    <title id="structure-title">One rational input, two ways to examine it</title>
+    <desc id="structure-desc">At three, tripling a half crosses one local layer and kills the reduced half.</desc>
+    <g id="plates">
+     <g fill="#faf8f3" stroke-width="2">
+      <rect x="20" y="31" width="180" height="48" stroke="#244d88"/>
+      <rect x="20" y="134" width="180" height="48" stroke="#166b65"/>
+      <rect x="20" y="235" width="180" height="48" stroke="#784571"/>
+     </g>
+     <g class="static-plates">
+      <rect x="20" y="31" width="90" height="48" fill="#244d88"/>
+      <rect x="20" y="134" width="90" height="48" fill="#166b65"/>
+      <rect x="20" y="235" width="0" height="48" fill="#784571"/>
+     </g>
+     <text x="221" y="48" class="atlas-label">Rational input</text><text x="221" y="76">One marked half</text>
+     <text x="221" y="151" class="atlas-label">Local cost at 3</text><text x="221" y="179">One layer, cost ½</text>
+     <text x="221" y="252" class="atlas-label">Reduce first</text><text x="221" y="280">Then ×3 gives 0</text>
+    </g>
+   </svg>
+   <p class="atlas-caption" id="atlas-reading" aria-live="polite" aria-atomic="true">The same half gives a local cost of ½ and a reduced image of size 0 at three.</p>
+  </div>
+  <div class="atlas-notes">
+   <p class="kicker">One construction &nbsp; / &nbsp; Three questions</p>
+   <div class="live atlas-switch" role="group" aria-label="What to explore"><button data-scene="loss" aria-pressed="true">Measure</button><button data-scene="mask" aria-pressed="false">Double</button><button data-scene="profile" aria-pressed="false">Prescribe</button></div>
+   <div id="scene-loss">
+    <h2>Where did the half go?</h2>
+    <p>Mark half of the rational space. Multiplication by a nonzero integer leaves that space unchanged. Now reduce first. At three, both 3 and 9 erase the half because the remainder is zero. The lattice counts how many times the chosen prime divides the multiplier.</p>
+    <label class="live">Multiply by <select id="atlas-factor"><option value="p">p</option><option value="square">p²</option><option value="three">3</option><option value="one">1</option></select></label>
+    <p>Try the square of the prime. Can the reduced image shrink again? <a href="#gap">Trace both orders</a>.</p>
+   </div>
+   <div id="scene-mask" hidden>
+    <h2>Can you detect a copy?</h2>
+    <p>Duplicate the reduced space at one prime. A matrix acts on the same mark in both copies. The average size stays the same for every prescribed matrix test on reductions.</p>
+    <button class="live" id="atlas-double" aria-pressed="true">Double at this prime</button>
+    <p>Swapping copies fixes the marks and everything they generate. It moves a subspace living in just one copy. That extra subspace cannot be generated. <a href="#families">Try the swap</a>.</p>
+   </div>
+   <div id="scene-profile" hidden>
+    <h2>Choose what the prime kills</h2>
+    <p>Keep the reduced space fixed. Choose the measured size of the part killed by multiplication by the prime in the entire local module. The theorem allows every real value from zero to one.</p>
+    <label class="live">Kernel size <input type="range" id="atlas-size" min="0" max="4" step="1" value="2"><output id="atlas-request" for="atlas-size">½</output></label>
+    <p>Generation, internal minimality and a semilinear Frobenius survive. A comparison preserving the full local operations and sizes must preserve this number. <a href="#profiles">Try a second prescription</a>.</p>
+   </div>
+  </div>
+ </div>
+ <p class="atlas-key">A full plate represents one unit. The coloured part of its face shows the measurement. The marked half stays fixed as a reference. In Prescribe, the kernel belongs to the entire local module.</p>
+ <div class="walk">
+  <h2>From one object to a continuum</h2>
+  <p><a href="#results">What is built, what is proved and what remains open</a> · <a href="absolute-shtuka.pdf#page=4">Two comparisons</a></p>
+  <ol>
+   <li><strong>Choose once.</strong> A <a href="#cut">single cut</a> selects a part of the same measured rational space for every prime.</li>
+   <li><strong>Build the spaces.</strong> Test finite arrays, take two limits and represent the measurements by subspaces. At each prime specialize subspaces to local submodules, lift filtrations to lattices and extend the reduced coefficients. <a href="absolute-shtuka.pdf#page=26">Follow the construction</a>.</li>
+   <li><strong>Check the laws together.</strong> One <a href="#budget">weighted bound</a> covers adjoining columns across primes. A separate local bound controls the change of order. The <a href="#field">Frobenius test</a> changes matrix entries to their prime powers and preserves the answer on the same marked input. <a href="#rules">Read all six laws</a>.</li>
+   <li><strong>Make a family.</strong> Choose one or two copies independently at every prime. The primes where generation fails recover the entire pattern. There are as many patterns as real numbers. <a href="#families">Pick yours</a>.</li>
+   <li><strong>Find what ranks hide.</strong> All prescribed ranks see only marked inputs. A different family changes the local module around those inputs. <a href="#profiles">Set a real size</a> without changing any prescribed matrix rank on reductions.</li>
+   <li><strong>Ask what is minimal.</strong> Generation excludes redundant copies. Internal minimality prevents trimming the chosen system of submodules further. Neither fixes the ambient module. <a href="absolute-shtuka.pdf#page=20">What determines the marks?</a></li>
+   <li><strong>Compare richer observations.</strong> At a fixed prime <a href="#depth">try higher powers</a>. To recover the whole marked system, ask <a href="#insight">strict threshold questions</a> for every nested pair produced by the rules, including limits.</li>
+  </ol>
+ </div>
+  <div class="surface">
+   <div class="plot">
+    <p class="kicker">One input · Three questions</p>
+    <h3>Follow a single subspace <i>U</i></h3>
+    <p>We call the subspaces the system singles out for measurement <em>distinguished</em>. Choose one such subspace <i>U</i> of size ½. Specialization and reduction both start from <i>U</i>.</p>
+    <table><caption>What each operation returns for the central cut</caption>
+     <thead><tr><th scope="col">Operation</th><th scope="col">Output</th><th scope="col">Size</th></tr></thead>
+     <tbody><tr><th scope="row">Choose U</th><td>Rational subspace</td><td>1/2</td></tr>
+     <tr><th scope="row">Specialize</th><td>Local submodule with its rank</td><td>1/2</td></tr>
+     <tr><th scope="row">Reduce</th><td>Subspace in characteristic p</td><td>1/2</td></tr></tbody>
+    </table>
+    <p>The whole family of cuts in the rational space is a filtration. Its lift at <i>p</i> returns one lattice. An isolated cut cannot tell you how long each level lasts. The <a href="absolute-shtuka.pdf#page=9">precise conditions</a> also specify how limits of these families behave.</p>
+   </div>
+   <div class="result">
+    <p class="kicker">Analogy · The lift</p>
+    <h3>What can one level miss?</h3>
+    <p>Take two filtrations of a line. Both give the full line at level zero. The first drops to zero just after level 0, the second just after level 1.</p>
+    <p>In the integer-step lattice picture, take a reference lattice <i>O</i>. A last full level <i>k</i> gives <i>p</i><sup>−k</sup><i>O</i>. The outputs here are <i>O</i> and <i>p</i><sup>−1</sup><i>O</i>. The second permits one extra factor of <i>p</i> in a denominator.</p>
+    <p class="caption">The numerical lift uses real shifts. For a finite-step filtration take the least upper bound of all shifted specializations. <a href="absolute-shtuka-companion.pdf#page=3">Keep the three spaces apart</a>.</p>
+   </div>
+  </div>
+<div id="results" class="construction-index">
+   <h3>What can be recovered?</h3>
+   <p>The comparison changes as we allow ourselves to ask more questions. <a href="absolute-shtuka.pdf#page=4">See the two comparisons side by side</a>.</p>
+   <dl>
+    <dt>Different realizations</dt><dd>A continuum survives all ranks on reductions, the measured closed local pieces and any finite extra list of nonzero multipliers at each prime. See <a href="absolute-shtuka.pdf#page=3">Theorem 1.2</a>.</dd>
+    <dt>Unique comparison</dt><dd>For verified systems, <a href="#insight">all the paired one-coordinate tests</a> recover a unique marked isomorphism. This includes limits and all three sorts. See <a href="absolute-shtuka.pdf#page=3">Theorem 1.3</a>.</dd>
+    <dt>Vector carriers</dt><dd>Even with full agreement, the number of underlying special vectors can differ at every prime. <a href="absolute-shtuka.pdf#page=3">Theorem 1.4</a> rules out even a surjection in one direction.</dd>
+    <dt>Prescribed depths</dt><dd>In the <a href="#depth">depth family</a>, at power n ask if the kernel size is strictly less than n. The first yes gives the depth as n − 1.</dd>
+    <dt>The common input</dt><dd>ULAM.AI reported numerical existence. The paper assembles a witness using earlier results of Alpöge, Anonymous and Claude. See <a href="absolute-shtuka.pdf#page=2">Theorem 1.1</a>.</dd>
+    <dt>The construction Ω</dt><dd>Sequences realize Frobenius on vectors. Restricting the local systems restores <a href="absolute-shtuka.pdf#page=14">internal minimality</a>.</dd>
+    <dt>A measured half</dt><dd>One <a href="#cut">central cut</a> has weight ½ at every prime, with infinitely many independent directions.</dd>
+    <dt>Two local readings</dt><dd>A specialization remembers depth. Reduction keeps the measured size and can forget the depth. <a href="#gap">Try 3 and 9</a>.</dd>
+    <dt>Internal carrier</dt><dd>The union of closed pieces carries a unique rational vector space structure. Full scalar tests <a href="absolute-shtuka.pdf#page=23">lose their distinction on this union</a>. Rebuilding Ωᵤ requires further choices and proofs.</dd>
+    <dt>Coefficient action</dt><dd>Finite matrix queries have <a href="absolute-shtuka.pdf#page=24">finite Frobenius orbits</a>. A vector can have an infinite orbit.</dd>
+    <dt>Motivic gluing</dt><dd><b>Open direction.</b> The <a href="absolute-shtuka.pdf#page=24">additive obstruction</a> has explicit hypotheses. Applying it to geometric objects requires additional work.</dd>
+   </dl>
+  </div>
+  <div id="rules" tabindex="-1" role="region" aria-labelledby="rules-title"><h3 id="rules-title">What are the six rules, and what does Frobenius add?</h3>
+   <p>The names A1 to A6 are labels in <a href="absolute-shtuka.pdf#page=8">the arithmetic definition</a>. Here is what each one asks us to check.</p>
+   <ol class="law-list">
+    <li><strong>Measure the starting space (A1).</strong> Work with rational coefficients. Give the whole space size one. The bell curve gives the sizes of the nested cuts in this experiment.</li>
+    <li><strong>Test independent choices (A2).</strong> Build row and column conditions from disjoint sets of labels. The size of the array satisfying both is the product of their sizes. <a href="#overlap">Two cuts</a> show the smallest case.</li>
+    <li><strong>Reach all the inputs (A3).</strong> Starting with cuts and zero, use finite sums, intersections, matrix images and inverse images. The resulting pieces can approximate every distinguished rational subspace as closely as desired in the prescribed distance.</li>
+    <li><strong>Keep track of depth (A4).</strong> At each prime, convert a rational subspace into a local object of the same rank. This is specialization. The system also lifts a whole nested family of subspaces to one lattice, with a rule for passing to limits.</li>
+    <li><strong>Limit the total loss (A5).</strong> Add integer columns to starting cuts until the space is full. Compare adding each column before and after specialization. Weight the gaps by the logarithms of their primes. One table distributes the missing share of each row among the columns. Its allowance must cover all primes together for that sequence.</li>
+    <li><strong>Compare the two routes (A6).</strong> Reduction moves the input to arithmetic in characteristic <i>p</i> and preserves its measured size. Applying an integer matrix before or after reduction can give different image sizes. <a href="#gap">The local layers bound the difference.</a></li>
+   </ol>
+   <p><strong>The extra Frobenius test.</strong> Hold a reduced input fixed. Raise each matrix entry to the <i>p</i>th power. For every finite rectangular matrix over the algebraic closure of the field with <i>p</i> elements, the size of the image must stay the same. An <a href="#field">arbitrary line</a> can fail. This is why it matters which inputs the system supplies.</p>
+   <p>This guide gives the purpose of each rule. See <a href="absolute-shtuka.pdf#page=8">the full conditions in Section 5</a> for the actions, distances and compatibility requirements. <a href="#budget">Go to the shared bound experiment</a>.</p>
+  </div>
+ </section>
+ <p class="legend"><strong>Reading key</strong> <span>½ &nbsp; exact</span> <span>≈ &nbsp; rounded</span> <span>Equal readings follow from the theorem</span> <span>Bars show measured shares</span></p>
+ <div class="statusbar live"><p>The cut, order, doubling, size and depth controls share one prime. The cut also sets the first input for the overlap.</p><button class="reset" id="reset-all">Reset all</button></div>
+ <p class="only-static">Static view. The diagrams, calculations and tables work without scripts. The controls appear when the interactive lab starts.</p>
+ <section tabindex="-1" id="cut" aria-labelledby="cut-title">
+  <div class="surface">
+   <div class="plot">
+    <div class="section-title"><span class="kicker">02 &nbsp; / &nbsp; Standard normal tail</span><button class="live reset" id="reset-cut">Reset cut</button></div>
+    <h2 id="cut-title">Move the cut. What fraction lies to its right?</h2>
+    <svg id="curve" viewBox="0 0 650 294" role="img" aria-labelledby="chart-title chart-description">
+     <title id="chart-title">A cut through a normal curve</title>
+     <desc id="chart-description">At zero the shaded area to the right is exactly one half.</desc>
+     <defs>
+       <path id="shape" d="NORMAL_CURVE"/>
+       <clipPath id="clipping"><rect id="area" x="336" y="0" width="288" height="248"/></clipPath>
+     </defs>
+     <g fill="none" stroke="#e4e1de"><path d="M48 40H624M48 144H624" stroke-dasharray="3 5"/><path d="M48 248H624" stroke="#202737"/></g>
+     <use href="#shape" clip-path="url(#clipping)" fill="#e1e9f6"/>
+     <use href="#shape" stroke="#244d88" stroke-width="3" fill="none"/>
+     <line id="cutline" x1="336" x2="336" y1="25" y2="248" stroke="#71426e" stroke-width="2.8" stroke-dasharray="6 4"/>
+     <circle id="cutpoint" cx="336" cy="41" r="6" fill="#71426e" stroke="white" stroke-width="2"/>
+     <g aria-hidden="true" id="tail-label"><text x="541" y="80" id="area-label">1/2</text>
+     <text x="541" y="110" id="area-name">tail mass</text></g>
+     <g class="axis"><text x="23" y="46">0.4</text><text x="23" y="150">0.2</text><text x="23" y="253">0</text>
+     <text x="120" y="277">−3</text><text x="192" y="277">−2</text><text x="264" y="277">−1</text>
+     <text x="336" y="277">0</text><text x="408" y="277">1</text><text x="480" y="277">2</text><text x="552" y="277">3</text></g>
+    </svg>
+    <div class="slider-line"><label for="z">Cut in standard deviations <i>z</i></label><strong id="z-value">0.00</strong></div>
+    <div class="live"><input type="range" id="z" min="-300" max="300" step="1" value="0" aria-describedby="z-help">
+    <div class="choices"><button data-z="-100">−1</button><button data-z="0">Centre</button><button data-z="100">+1</button><button data-z="300">+3</button></div></div>
+    <p class="caption" id="z-help">The curve shows density. The shaded area measures the subspace. The graph ends at ±4, but the value includes the full tail. <span class="live">Arrow keys move the cut by 0.01.</span></p>
+   </div>
+   <div class="result">
+    <div class="result-heading"><span>One step, three readings</span><label class="live">Shared prime <select id="prime"><option>2</option><option selected>3</option><option>5</option><option>7</option><option>11</option></select></label></div>
+    <div id="reading">
+     <span role="status" class="visually" id="cut-status"></span>
+     <p class="number" id="mass">½</p>
+     <p class="unit" id="precision">Exact measured dimension</p>
+     <p id="meaning">Symmetry places half the mass on each side. The point at the cut has mass zero.</p>
+     <dl class="readings">
+       <div><dt>Measured over ℚ</dt><dd id="rational">1/2</dd></div>
+       <div><dt>Local rank at <span class="p">3</span></dt><dd id="local">1/2</dd></div>
+       <div><dt>Reduced dimension in<br>characteristic <span class="p">3</span></dt><dd id="reduced">1/2</dd></div>
+     </dl>
+     <p class="math" id="b-value">b = z √(log 2) = 0</p>
+    </div>
+    <p class="caption">Choosing another prime changes the field. One Gaussian tail supplies all three numbers. Their equality follows from the theorem. One bound must still cover the sum of losses <a href="#budget">across all primes</a>.</p>
+   </div>
+  </div>
+  <div class="predict live">
+   <div><b>Predict</b> Move from zero to +1. How many readings decrease?</div>
+   <div class="choices"><button data-guess="cut" data-answer="1">One</button><button data-guess="cut" data-answer="2">Two</button><button data-guess="cut" data-answer="3">All three</button></div>
+   <p role="status" id="answer-cut"></p>
+  </div>
+  <div class="story">
+   <div><h3>Why a bell curve?</h3>
+    <p>A choice between two equally likely outcomes carries −2 × ½ log(½) = log 2 units of information. Keep that distinction for one time unit. For this label the Gaussian law assigns variance log 2. A cut at height <i>b</i> therefore measures the upper tail at <i>z</i> = <i>b</i> / √(log 2). Symmetry at zero gives exactly one half. For every weight strictly between zero and one, a single threshold works across all these systems and primes.</p></div>
+   <div><h3>Why infinitely many directions?</h3>
+    <p>The cuts are nested. Inside the half there are cuts of weights ¼, ⅛, 1/16 and so on. Every strict drop in weight forces a proper inclusion. A finite basis would run out of directions. Reduction preserves the order and all those weights.</p></div>
+  </div>
+  <div class="predict">
+   <div><b>Find ¼</b> The tail drops from ≈ 0.251429 to ≈ 0.248252 between two adjacent settings. The exact quarter lies between them.</div>
+   <div class="choices live"><button data-z="67">z = 0.67</button><button data-z="68">z = 0.68</button></div>
+  </div>
+  <details><summary>Inspect the numbers and their precision</summary>
+   <p>Probabilities and thresholds are rounded independently to six decimals from the exact input <i>z</i>. Rounding <i>b</i> first can change the last digit. Each approximation differs from the exact value by less than 0.0000005.</p>
+   <table><caption>Standard normal readings</caption><thead><tr><th scope="col">z</th><th scope="col">Threshold b</th><th scope="col">Upper tail</th></tr></thead>
+    <tbody><tr><th scope="row">−1</th><td>≈ −0.832555</td><td>≈ 0.841345</td></tr><tr><th scope="row">0</th><td>0</td><td>1/2</td></tr><tr><th scope="row">+1</th><td>≈ 0.832555</td><td>≈ 0.158655</td></tr><tr><th scope="row">+3</th><td>≈ 2.497664</td><td>≈ 0.001350</td></tr></tbody>
+   </table><p><a href="visualizations/tails.csv">All 601 readings and independent overlaps</a> · <a href="src/python/README.md">Rational bounds</a> · <a href="absolute-shtuka.pdf#page=10">Equation 6.2</a></p>
+  </details>
+ </section>
+ <section id="overlap" tabindex="-1" aria-labelledby="overlap-title">
+  <div class="section-title"><h2 id="overlap-title"><span>03</span> How much do two halves share?</h2><button id="reset-overlap" class="live reset">Reset both cuts</button></div>
+  <p class="lead">Measure two subspaces over the rationals. You know their individual sizes. Can you predict the size of their intersection?</p>
+  <div class="surface">
+   <div class="plot">
+    <p class="kicker">Exact laws · Rational subspaces</p>
+    <h3>Change the second label</h3>
+    <p>The first cut follows the slider above. The second is always a half. Repeat the same binary coordinate or give the second half its own coordinate.</p>
+    <div class="selects live"><label>Second half<select id="support"><option value="same">Same label (0, 0)</option><option value="fresh" selected>Independent (0, 1)</option></select></label></div>
+    <div class="choices live"><button data-overlap-z="0">Use two halves</button><button data-overlap-z="100">Move first cut to +1</button></div>
+    <p class="caption"><a href="#cut">Move the shared cut</a> to any other position. The bars compare weights. Horizontal position carries no information about individual vectors.</p>
+   </div>
+   <div class="result">
+    <p class="kicker">Intersection · One label or two?</p>
+    <div class="measures">
+     <label for="left-bar">First cut <b id="left-size">1/2</b></label><meter id="left-bar" value="0.5"></meter>
+     <label for="right-bar">Second cut <b>1/2</b></label><meter id="right-bar" value="0.5"></meter>
+     <label for="common-bar">In both <b id="common-size">1/4</b></label><meter id="common-bar" value="0.25"></meter>
+    </div>
+    <div role="status"><p class="formula" id="intersection-rule">1/2 × 1/2 = 1/4</p>
+     <p id="intersection-reason">The two labels use disjoint coordinates. The product rule for one row and one column gives their intersection.</p></div>
+   </div>
+  </div>
+  <div class="predict live">
+   <div><b>Predict</b> Use the identical central cut twice. What lies in both?</div>
+   <div class="choices"><button data-guess="overlap" data-answer="quarter">One quarter</button><button data-guess="overlap" data-answer="half">One half</button></div>
+   <p role="status" id="answer-overlap"></p>
+  </div>
+  <details><summary>Why the two answers are exact</summary>
+   <p>Write <i>r</i> for the size of the first cut. For the same label, nesting makes the intersection the smaller of <i>r</i> and ½. For cuts using separate coordinates, consider a one-by-one array. Its only entry must pass both the row test and the column test. This is precisely an intersection, of size <i>r</i>/2. At the centre the answers are ½ and ¼.</p>
+   <p>Here we measure the intersection in the rational space. We have made no assumption that reducing two subspaces preserves their intersection. The independent overlap uses half the original probability before rounding. Its seven displayed decimals have error below 0.00000005.</p>
+   <p><a href="absolute-shtuka-companion.pdf#page=4">The two cards</a> · <a href="absolute-shtuka.pdf#page=10">Two halves</a> · <a href="src/lean/AbsoluteShtuka/Realization/Interaction.lean">Lean proof for any threshold</a></p>
+  </details>
+ </section>
+ <section id="gap" aria-labelledby="gap-title" tabindex="-1">
+  <div class="section-title"><h2 id="gap-title"><span>04</span> Can the same half disappear?</h2><button class="live reset" id="reset-gap">Reset multiplier</button></div>
+  <p class="lead">Start with the central cut of size ½. Multiply the subspace by an integer and reduce it at a prime. What happens if you reverse these two operations?</p>
+  <div class="surface">
+   <div class="plot">
+    <p class="kicker">Exact example · The same input U</p>
+    <div class="selects live">
+     <label for="place">Shared prime <i>p</i><select id="place"><option>2</option><option selected>3</option><option>5</option><option>7</option><option>11</option></select></label>
+     <label for="multiplier">Multiply by<select id="multiplier"><option value="p" selected>p</option><option value="square">p²</option><option value="three">3</option><option value="one">1</option></select></label>
+    </div>
+    <div class="paths">
+     <div><span>Multiply first</span><p id="upper-route">3U = U over ℚ</p><small>Reduce the image</small><strong id="first-mass">½</strong></div>
+     <div><span>Reduce first</span><p id="lower-route">3 ≡ 0 (mod 3)</p><small>Multiply the reduction</small><strong id="last-mass">0</strong></div>
+    </div>
+    <p class="caption">Each route starts afresh with the half at zero, whatever the setting of the first experiment. Compare <i>p</i> with <i>p</i>². Then hold the multiplier at 3 and change the prime to 5. Which observation distinguishes all three cases?</p>
+   </div>
+   <div class="result">
+    <p class="kicker">Local cost · Counting layers</p>
+    <h3 id="loss-title">Exactly half a unit</h3>
+    <p id="loss-reason">Division by 3 recovers every rational vector. In characteristic 3, tripling kills every vector. The local lattice records exactly the half that vanished.</p>
+    <p class="formula" id="gap-sum" role="status">1/2 − 0 = 1/2</p>
+    <div class="cost-test" role="status" aria-atomic="true">
+     <span>Reduction loss vs. local cost</span>
+     <strong id="cost-test">1/2 = 1/2</strong>
+     <span id="depth-count">1 layer</span>
+    </div>
+    <p class="caption">The number of layers counts how often the prime divides the multiplier. Multiply that count by ½ to get the local cost. Reduction detects only whether the first layer is lost.</p>
+   </div>
+  </div>
+  <div class="predict live">
+   <div><b>Predict</b> Multiply by the selected prime. Which order loses the half?</div>
+   <div class="choices"><button data-guess="gap" data-answer="first">Multiply first</button><button data-guess="gap" data-answer="last">Reduce first</button></div>
+   <p role="status" id="answer-gap"></p>
+  </div>
+  <details><summary>Calculate with the remainders</summary>
+   <table><caption id="mod-caption">A finite illustration modulo 3</caption>
+    <thead><tr><th scope="col">Input</th><th scope="col">Product</th><th scope="col">Remainder</th></tr></thead>
+    <tbody id="mod-rows"><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>3</td><td>0</td></tr><tr><td>2</td><td>6</td><td>0</td></tr></tbody>
+   </table>
+   <p>The table shows scalar arithmetic. The half comes from the Gaussian cut. At 3 both 3 and 9 erase the reduced image. Their local costs are ½ and 1. At 5 multiplication by 3 costs zero. The next experiment adds a column to the space.</p>
+   <p><a href="absolute-shtuka-companion.pdf#page=4">Follow both routes on paper</a> · <a href="absolute-shtuka.pdf#page=9">The two-route inequality (A6)</a> · <a href="absolute-shtuka.pdf#page=10">Proposition 6.4</a> · <a href="absolute-shtuka.pdf#page=11">The scalar law</a> · <a href="src/lean/AbsoluteShtuka/Results/ImageGap.lean">First layer in Lean</a> · <a href="src/lean/AbsoluteShtuka/Realization/ScalarComparison.lean">All powers in Lean</a></p>
+  </details>
+ </section>
+ <section tabindex="-1" id="budget" aria-labelledby="budget-title">
+  <div class="section-title"><h2 id="budget-title"><span>05</span> Does each prime get the full allowance?</h2><button class="live reset" id="reset-budget">Reset column</button></div>
+  <div class="intro-pair">
+   <p>Start with one rational cut in each row. A column sends the same new vector to each row, multiplied by that row’s entry. For example, [6] sends a vector to six times itself in a single row. Add the resulting vectors to what is already there. Repeat with new columns until the rational space is full.</p>
+   <p>Adding a column before specialization can give a larger result than adding it afterwards. Multiply each local gap by log <i>p</i>, the natural logarithm of its prime. Add these costs. For this sequence of columns, one table of weights must give an allowance large enough for the entire sum. This is <a href="#rules">rule A5</a>.</p>
+  </div>
+  <p class="lead">Who sets the weights? Each row must receive exactly its missing share. Each column must supply exactly the increase in rational size it caused. A zero entry cannot carry any weight. In our one-row example the weights are forced.</p>
+  <div class="surface">
+   <div class="plot">
+    <p class="kicker">Exact example · One shared allowance</p>
+    <h3>Start at the half. Add <strong id="column-name">[6]</strong>.</h3>
+    <div class="balance" role="img" aria-label="Initial share one half, added weight one half, total one"><span>½ initial</span><span>½ added</span></div>
+    <p>Every nonzero column fills this one rational row. Its weight is the missing ½. Build a column from powers of 2 and 3 to see where the local loss appears.</p>
+    <div class="slider-line"><label for="first">Power of 2</label><strong id="first-value">1</strong></div>
+    <input type="range" class="live" id="first" min="0" max="2" step="1" value="1">
+    <div class="slider-line"><label for="second">Power of 3</label><strong id="second-value">1</strong></div>
+    <input type="range" class="live" id="second" min="0" max="2" step="1" value="1">
+    <p class="formula" id="column-formula">2¹ × 3¹ = 6</p>
+    <div class="choices live"><button data-column="1">[1]</button><button data-column="2">[2]</button><button data-column="3">[3]</button><button data-column="6">[6]</button><button data-column="9">[9]</button></div>
+   </div>
+   <div class="result">
+    <p class="kicker">All primes together</p>
+    <h3>Which places contribute?</h3>
+    <div class="measures">
+     <label for="at-two">Cost at 2 <b id="share-two">1/2</b></label><meter id="at-two" value="0.5"></meter>
+     <label for="at-three">Cost at 3 <b id="share-three">1/2</b></label><meter id="at-three" value="0.5"></meter>
+    </div>
+    <p>All other primes contribute zero. Each local layer costs ½. Weight each loss by the logarithm of its prime.</p>
+    <div role="status"><p class="formula" id="sum-result">½ log 2 + ½ log 3 = ½ log 6</p>
+     <p id="bound-result">Bound = log 2 + ½ log 6</p></div>
+    <p class="caption">The gap below the bound is always log 2. The first log 2 comes from the two equal shares. The column adds ½ log of its value. This sum includes every prime, independently of the selector in the order test.</p>
+   </div>
+  </div>
+  <div class="predict live">
+   <div><b>Predict</b> With [6], do both 2 and 3 contribute?</div>
+   <div class="choices"><button data-guess="budget" data-answer="yes">Yes</button><button data-guess="budget" data-answer="no">No</button></div>
+   <p role="status" id="answer-budget"></p>
+  </div>
+  <details><summary>Check the sum by hand</summary>
+   <table><caption>Exact sums for one added column</caption><thead><tr><th>Column</th><th>Cost at 2</th><th>Cost at 3</th><th>Weighted sum</th></tr></thead>
+    <tbody><tr><td>[1]</td><td>0</td><td>0</td><td>0</td></tr><tr><td>[2]</td><td>½</td><td>0</td><td>½ log 2</td></tr><tr><td>[3]</td><td>0</td><td>½</td><td>½ log 3</td></tr><tr><td>[6]</td><td>½</td><td>½</td><td>½ log 6</td></tr><tr><td>[9]</td><td>0</td><td>1</td><td>log 3</td></tr></tbody>
+   </table>
+   <p>For [1], adding the column supplies the entire reference lattice, leaving no gap. For [6], the lattice moves down one layer at 2 and at 3. The initial subspace already covers half that layer. The remaining half at each prime costs ½. Here the starting space and the added column are combined. In the earlier order experiment the matrix acts on the starting space itself.</p>
+   <p><a href="absolute-shtuka.pdf#page=30">The common bound</a> · <a href="absolute-shtuka.pdf#page=11">Adding a column</a> · <a href="absolute-shtuka-companion.pdf#page=5">Calculate with 12</a> · <a href="src/lean/AbsoluteShtuka/All.lean">The full sum in Lean</a></p>
+  </details>
+ </section>
+ <section tabindex="-1" id="field" aria-labelledby="field-title">
+  <div class="section-title"><h2 id="field-title"><span>06</span> Can squaring a row bring a line back?</h2><button class="live reset" id="reset-field">Reset line</button></div>
+  <p class="lead">A row (a, b) acts on the line generated by (1, s). If a + bs vanishes, the entire line maps to zero. Square only the row entries. Keep the same line.</p>
+  <div class="surface">
+   <div class="plot">
+    <p class="kicker">Exact arithmetic · Four elements</p>
+    <h3>Choose the line and the row</h3>
+    <div class="selects live">
+     <label for="slope">Slope <i>s</i><select id="slope"><option>0</option><option>1</option><option selected>θ</option><option>θ²</option></select></label>
+     <label for="a">Entry <i>a</i><select id="a"><option>0</option><option>1</option><option selected>θ</option><option>θ²</option></select></label>
+     <label for="b">Entry <i>b</i><select id="b"><option>0</option><option selected>1</option><option>θ</option><option>θ²</option></select></label>
+    </div>
+    <div class="live choices"><button id="fixed">Try slope 1</button><button id="zero">Zero row</button></div>
+    <p>This field has elements 0, 1, θ and θ² = θ + 1. Identical terms cancel in pairs. Squaring fixes 0 and 1, and exchanges θ with θ². This operation is Frobenius.</p>
+    <p class="caption">Here rank counts independent directions in a finite vector space. A single nonzero value gives rank one.</p>
+   </div>
+   <div class="result field-readout" aria-live="polite" aria-atomic="true">
+    <p class="kicker">Same generator <strong id="generator">(1, θ)</strong></p>
+    <div class="lane"><span>Original row <b id="row">(θ, 1)</b></span><div><span class="math" id="calc">θ + 1 × θ = 0</span><strong id="rank">Rank 0</strong></div></div>
+    <div class="lane after"><span>Squared row <b id="twist">(θ², 1)</b></span><div><span class="math" id="squared">θ² + 1 × θ = 1</span><strong id="rank-t">Rank 1</strong></div></div>
+    <p id="interpretation">The image grows from zero to a line. This slope fails the test.</p>
+   </div>
+  </div>
+  <div class="predict live">
+   <div><b>Predict</b> For slope 1 and row (θ, 1), does the rank change?</div>
+   <div class="choices"><button data-guess="field" data-answer="change">It changes</button><button data-guess="field" data-answer="same">It stays 1</button></div>
+   <p role="status" id="answer-field"></p>
+  </div>
+  <div class="story">
+   <div><h3>Where the prediction fails</h3>
+   <p>On slope θ, the row (θ, 1) gives θ + θ = 0. The squared row gives θ² + θ = 1. This disproves a claim about arbitrary lines. The theorem concerns reductions of distinguished rational subspaces. This example shows why that restriction matters.</p></div>
+   <div><h3>Why the construction works</h3>
+   <p>For a reduction built first over the prime field, one can write the coefficients of a matrix in a common finite extension. Changing the recording basis by Frobenius at the same time as the coefficients leaves the multiplication matrices unchanged. The measured rank survives.</p></div>
+  </div>
+  <p class="route">Square the original row twice. Every coefficient returns. The same two steps exchange the graphs of <i>x</i> ↦ θ<i>x</i> and <i>x</i> ↦ θ²<i>x</i> on the full special space at 2. These graphs are distinguished outputs of queries. The <a href="absolute-shtuka.pdf#page=24">fixed reductions and the two-cycle</a> play different roles.</p>
+  <details><summary>Inspect both lines and the exact field tables</summary>
+   <table><caption>Row (θ, 1) and its square (θ², 1)</caption><thead><tr><th>Slope</th><th>Before</th><th>After</th><th>Ranks</th></tr></thead>
+    <tbody><tr><th scope="row">θ</th><td>0</td><td>1</td><td>0 → 1</td></tr><tr><th scope="row">1</th><td>θ²</td><td>θ</td><td>1 → 1</td></tr></tbody></table>
+   <p>To see why a change of basis helps, multiply by θ in the basis (1, θ). The products are θ and 1 + θ. Multiply by θ² in the basis (1, θ²). The products are θ² and 1 + θ². Both multiplication matrices have columns (0, 1) and (1, 1). <a href="absolute-shtuka.pdf#page=30">Lemma C.6</a> uses this calculation for every coefficient of a matrix at once.</p>
+   <p>There are 12 rank changes in the 64 combinations in this activity. The separate calculation with two rows and seven domains gives 60 in 1,792 cases. The counts describe different experiments. The example follows <a href="absolute-shtuka.pdf#page=10">Example 6.3 and its source</a>.</p>
+   <p><a href="visualizations/operations.csv">All field operations</a> · <a href="visualizations/lines.csv">64 line tests</a> · <a href="src/cpp-reference/finite/data/extension.csv">1,792 matrix tests</a></p>
+   <p>CSV codes 0, 1, 2, 3 mean 0, 1, θ, θ². The matrix test’s line convention is (k, 1). See <a href="src/cpp-reference/README.md">the domain key</a>.</p>
+  </details>
+ </section>
+ <section id="motion" tabindex="-1" aria-labelledby="motion-title">
+  <h2 id="motion-title"><span>07</span> What moves inside a fixed subspace?</h2>
+  <div class="orbit-demo">
+   <div><p class="kicker">A two-sided sequence</p>
+    <p>In a second realization, put a nonzero vector at position zero. A step of Frobenius shifts every entry left. Follow the dot. The visible boxes are a window into a sequence that extends forever in both directions.</p>
+    <div class="orbit-row" aria-hidden="true"><div><span>-5</span><b>0</b></div><div><span>-4</span><b>0</b></div><div><span>-3</span><b>0</b></div><div><span>-2</span><b>0</b></div><div><span>-1</span><b>0</b></div><div><span>0</span><b>●</b></div><div><span>1</span><b>0</b></div></div>
+    <div class="orbit-controls live"><button id="back-shift" disabled>Step back</button><button id="next-shift">Shift left</button><button class="reset" id="reset-shift">Reset shift</button></div>
+    <p id="orbit-value" role="status">Start at 0. The reduction stays fixed as a subspace.</p>
+   </div>
+   <div><h3>Why the rank survives</h3>
+    <p>Moving right one box replaces the scalar <i>a</i> by <i>a</i><sup>p</sup>. After a shift to the left, multiplying first by <i>a</i> has the same effect as shifting first and then multiplying by <i>a</i><sup>p</sup>.</p>
+    <p>When you shift a matrix image, the input shifts too. The coefficients become their <i>p</i>th powers and the measured size stays the same. Each specified reduction shifts onto itself. That is why the rank test can use the very same input for both matrices.</p>
+    <p><a href="absolute-shtuka-companion.pdf#page=6">Picture the shift</a> · <a href="absolute-shtuka.pdf#page=13">Read the proof</a> · <a href="src/lean/AbsoluteShtuka/Realization/Determination.lean">Check the orbit in Lean</a></p>
+   </div>
+  </div>
+  <div class="joint-test">
+   <h3>Can every pair agree while the whole differs?</h3>
+   <p>Take three lines through the origin. Fix the first two along the <i>x</i> and <i>y</i> axes. Move the third direction out of their plane. Every pair still spans a plane.</p>
+   <div class="live"><label for="third-line">Third direction &nbsp;</label><select id="third-line"><option value="plane">Diagonal in the plane</option><option value="space">Vertical axis</option></select></div>
+   <svg viewBox="0 0 410 135" aria-hidden="true">
+    <path fill="#e9e7f2" stroke="#71426e" d="M14 90L147 56L282 89L148 123Z"/>
+    <path stroke="#244d88" stroke-width="2" d="M44 115L250 62M39 62L254 115"/>
+    <path id="third-direction" d="M31 89L264 89" stroke="#842f42" stroke-width="3.5"/>
+    <circle cx="148" cy="89" r="4" fill="#202737"/>
+    <g fill="#202737" font-size="14"><text x="349" y="47">Pair ranks</text><text x="349" y="66">2, 2, 2</text><text x="349" y="94">Joint rank</text><text id="span-count" x="349" y="115" font-weight="700">2</text></g>
+   </svg>
+   <p id="span-reading" role="status">The diagonal adds no direction. The three lines span a plane of dimension 2.</p>
+   <p>Pairwise measurements can miss a relation involving three inputs. The copy law asks that replacing paths by normalized copies on disjoint labels preserve the measured size of the whole column sum. <a href="src/lean/AbsoluteShtuka/All.lean">See both calculations in Lean</a>.</p>
+  </div>
+ </section>
+ <section id="families" tabindex="-1" aria-labelledby="families-title">
+  <div class="section-title"><h2 id="families-title"><span>08</span> Can all ranks agree?</h2><button class="live reset" id="reset-mask">Use originals</button></div>
+  <p class="lead">You may choose every prime, every marked rational input and every matrix. I can change the object without changing any of your answers. Try doubling the special space at just one prime.</p>
+  <div class="family-lab">
+   <div>
+    <h3>One switch per prime</h3>
+    <p>Press a prime to double its fibre or return to the original. The most recent prime is shared with the other experiments.</p>
+    <div class="primes live" role="group" aria-label="Double the fibre at a prime">
+     <button data-double="2" aria-pressed="false">2<small>Single</small></button>
+     <button data-double="3" aria-pressed="true">3<small>Double</small></button>
+     <button data-double="5" aria-pressed="false">5<small>Single</small></button>
+     <button data-double="7" aria-pressed="false">7<small>Single</small></button>
+     <button data-double="11" aria-pressed="false">11<small>Single</small></button>
+    </div>
+    <p class="caption">Five independent switches give 32 systems. Here every other prime stays original.</p>
+    <p id="mask-state" role="status">Only 3 is doubled. Its special space is no longer generated by the marks.</p>
+   </div>
+   <div>
+    <p class="kicker">At <span class="p">3</span> · one fixed half</p>
+    <div id="copies">
+     <div class="strip"><span>Marked</span><i>½</i><i>½</i></div>
+     <div class="strip extra"><span id="piece">Left alone</span><i id="piece-a">1</i><i id="piece-b">0</i></div>
+    </div>
+    <p class="formula" id="mean">(½ + ½) / 2 = ½</p>
+    <button class="live" id="swap" aria-pressed="false">Exchange the sides</button>
+    <p id="swap-result" role="status">The marked half stays fixed. The left side alone has the same size, yet exchanging sides moves it.</p>
+   </div>
+  </div>
+  <p class="route"><strong>Why this works.</strong> A matrix acts separately on the two copies. Every old rank <i>x</i> becomes the average of <i>x</i> and <i>x</i>. Every marked expression stays fixed under exchange, even after taking limits. The left side alone moves, so those expressions cannot generate the whole collection. A map respecting the operations and marks cannot carry the original collection onto this one.</p>
+  <p class="route"><strong>Why a continuum?</strong> Give every prime a switch. Each subset of the primes gives one setting. Two settings that disagree anywhere fail the test of mutual covering there. Only the all-original setting is generated everywhere in this family.</p>
+  <h3>What does generation buy us?</h3>
+  <p>Fix the rational and local data of the minimal stream construction. Require compatible special fibres with the rank law and every labelled step equal to the reduction of its rational step. There is then exactly one rank-preserving comparison matching the generating marks. Its image is the generated part. It reaches every distinguished subspace precisely when the target is generated.</p>
+  <p class="route"><strong id="onto-result">At 3 the comparison misses the one-sided summands.</strong> The swap fixes every generated subspace but moves a one-sided summand. <a href="absolute-shtuka.pdf#page=15">What generation forces · Proposition 8.4</a>.</p>
+  <p><a href="absolute-shtuka.pdf#page=12">Theorem 7.1</a> · <a href="absolute-shtuka-companion.pdf#page=8">Why no list can contain them all</a></p>
+ </section>
+ <section id="profiles" tabindex="-1" aria-labelledby="profiles-title">
+  <div class="section-title"><h2 id="profiles-title"><span>09</span> What can we prescribe?</h2><button class="live reset" id="reset-profiles">Reset sizes</button></div>
+  <p class="lead">Start again with generated special spaces. Keep them and their Frobenius operators fixed. Change the full local module one prime at a time. The same request produces two different objects.</p>
+  <div class="family-lab">
+   <div>
+    <h3>Choose a size at each prime</h3>
+    <div class="primes live" role="group" aria-label="Choose the shared prime to edit">
+     <button data-edit="2" aria-pressed="false">2<small>0</small></button>
+     <button data-edit="3" aria-pressed="true">3<small>½</small></button>
+     <button data-edit="5" aria-pressed="false">5<small>0</small></button>
+     <button data-edit="7" aria-pressed="false">7<small>0</small></button>
+     <button data-edit="11" aria-pressed="false">11<small>0</small></button>
+    </div>
+    <label for="profile-size">Request at <span class="p">3</span> &nbsp; <b id="request">½</b></label>
+    <input class="live" id="profile-size" autocomplete="off" type="range" min="0" max="4" step="1" value="2" aria-describedby="size-help">
+    <p class="caption" id="size-help">The slider samples quarters. The theorem accepts any real size from 0 through 1 independently at every prime. Unlisted primes have request zero here.</p>
+   </div>
+   <div class="measures" role="status">
+    <p class="kicker">Two separate realizations at <span class="p">3</span></p>
+    <div class="measure-row"><label for="kernel-bar">B · Kernel size</label><b id="kernel-size">½</b></div>
+    <meter id="kernel-bar" min="0" max="2" value="0.5"></meter>
+    <p>Multiplication by <span class="p">3</span> kills an extra layer of the requested size.</p>
+    <div class="measure-row"><label for="width-bar">C · Image width</label><b id="width-size">1½</b></div>
+    <meter id="width-bar" min="0" max="2" value="1.5"></meter>
+    <p>Here the kernel is zero. Multiplication misses one unit plus the requested size. Both scales run from 0 to 2.</p>
+   </div>
+  </div>
+  <p class="route"><strong>What survives?</strong> Both objects pass the stronger checks called <i>Verified</i>. These include generation, minimality inside each chosen system and a bijective semilinear Frobenius. All marked matrix ranks still agree. A comparison preserving measurements, the whole module and matrix operations must preserve the kernel and width. Change the request at one prime and that comparison fails there within each family.</p>
+  <h3>Could a third system bridge the gap?</h3>
+  <p>Even the entire ordered system of closed submodules can agree, including lattice membership, distances, scaling and restricted matrix operations. A full inverse image can reach outside it. Every measured full map preserves kernel size and image width, whichever way the arrow points. So does any finite chain. A common source or target would give a chain of length two.</p>
+  <p class="route" id="bridge-result">At 3 the torsion-free widths 1 and 1½ rule out every chain.</p>
+  <h3>Can a ring remember the primes after we erase the labels?</h3>
+  <p>Use the kernel family above. Keep each displayed prime whose kernel size strictly exceeds the threshold. Multiply the corresponding prime fields together as a product ring. A prime survives exactly when it has no inverse in that ring. Its own coordinate makes it zero there.</p>
+  <div class="family-lab">
+   <div><label for="ring-cut">Threshold <b id="ring-value">¼</b></label>
+    <input class="live" id="ring-cut" type="range" min="0" max="4" step="1" value="1" autocomplete="off">
+    <p>Try equality with the requested size, then move one step lower.</p></div>
+   <div class="measures"><strong id="ring-product">𝔽₃</strong><p id="ring-test" role="status">3 has no inverse. Its factor is present.</p></div>
+  </div>
+  <p>For all primes, a unital map from the product on S to the product on T exists exactly when T is contained in S. It is the unique projection. Keeping the ring at every named rational threshold recovers the complete profile. A single threshold of zero already recovers any profile of zeros and ones.</p>
+  <p><a href="absolute-shtuka.pdf#page=18">Why every chain fails</a> · <a href="absolute-shtuka.pdf#page=32">How the unit remembers each prime</a></p>
+  <p><a href="absolute-shtuka.pdf#page=16">Theorem 9.2</a> · <a href="absolute-shtuka-companion.pdf#page=8">Build a kernel</a> · <a href="absolute-shtuka-companion.pdf#page=8">Why injectivity leaves room</a></p>
+ </section>
+ <section id="depth" tabindex="-1" aria-labelledby="depth-title">
+  <div class="section-title"><h2 id="depth-title"><span>10</span> Can a deeper layer hide?</h2><button id="reset-depth" class="reset live">Reset depth</button></div>
+  <p class="lead">Keep the same prime. This third family adds a finite tower of layers. Compare two towers by multiplying the entire module by powers of <span class="p">3</span>. When do the kernels first disagree?</p>
+  <div class="family-lab">
+   <div>
+    <label for="depth-prime" class="live">Shared prime <select id="depth-prime"><option>2</option><option selected>3</option><option>5</option><option>7</option><option>11</option></select></label>
+    <p><label for="layers">Depths <b id="depth-pair">1 and 2</b></label></p>
+    <input class="live" id="layers" type="range" min="1" max="4" value="1">
+    <p><label for="power">Multiplier <b id="factor-power">3¹ = 3</b></label></p>
+    <input class="live" id="power" type="range" min="1" max="5" value="1">
+   </div>
+   <div class="measures">
+    <div class="measure-row"><label for="d-bar">Shorter tower · kernel</label><b id="d-amount">1</b></div><meter min="0" max="5" value="1" id="d-bar"></meter>
+    <div class="measure-row"><label for="e-bar">Taller tower · kernel</label><b id="e-amount">1</b></div><meter min="0" max="5" value="1" id="e-bar"></meter>
+    <p id="depth-result" role="status">Both kernels have size 1. Multiply by 9 to expose the next layer.</p>
+   </div>
+  </div>
+  <p class="route">The kernel size is the smaller of the exponent and the depth. The full image index adds the exponent to that size. Seven layers or seven million, any nonempty finite list of nonzero integer multipliers has a largest tested exponent. You can hide the first difference one layer deeper. The sliders show the first five layers.</p>
+  <h3>What would settle the depth?</h3>
+  <p class="route" id="depth-proof">The first power cannot certify depth 1. Test the second power.</p>
+  <p>Two unequal depths agree on a list exactly when no exponent exceeds the smaller depth. To certify one profile, cross its depth at each prime. To distinguish every profile, the tested exponents must be unbounded at every prime.</p>
+  <p>Fix a positive depth profile. At a prime where no test crosses the depth, you can keep increasing it. One such prime leaves countably many possible profiles if every other prime is settled. Infinitely many such primes leave a continuum of possibilities. This includes an empty set of tests everywhere. <a href="absolute-shtuka.pdf#page=19">Count the profiles in Proposition 10.3</a>.</p>
+  <p>Even the complete threshold rings for both readings at the prime itself always report kernel 1 and width 2 in this family. Beyond each finite list choose one of two successive depths independently at every prime. This gives a continuum of realizations with the same readings. A higher power separates any two at a place where they differ, excluding every chain of measured full maps. <a href="absolute-shtuka.pdf#page=19">Read the exact test</a>.</p>
+  <p><a href="absolute-shtuka.pdf#page=19">Theorem 10.1</a> · <a href="absolute-shtuka-companion.pdf#page=7">What happens at 27</a> · <a href="src/python/observations.py">Compare your own multipliers in Python</a></p>
+ </section>
+ <section id="insight" tabindex="-1" aria-labelledby="insight-title">
+<h2 id="insight-title"><span>11</span> Can yes-or-no questions recover a measurement?</h2>
+  <p class="lead">Choose two kernel weights. At every tick ask whether each weight is strictly smaller than the threshold. A filled circle means yes. Equality leaves the circle open.</p>
+  <div class="surface threshold-lab">
+   <div>
+    <div class="slider-line"><span class="kicker">Nested pair · kernel over zero</span><button id="reset-grid" class="reset live">Reset grid</button></div>
+    <p class="only-static" id="grid-example">Here A = 1/2 and B = 5/8. Both give the same answers at quarter steps. At the new threshold 5/8 only A is smaller. B equals the threshold, so its light stays off.</p>
+    <div class="weights live">
+     <label for="weight-a">Weight A <output id="value-a" for="weight-a">1/2</output></label>
+     <input id="weight-a" type="range" min="0" max="16" value="8" step="1">
+     <label for="weight-b">Weight B <output id="value-b" for="weight-b">5/8</output></label>
+     <input id="weight-b" type="range" min="0" max="16" value="10" step="1">
+    </div>
+    <div class="resolutions live" role="group" aria-label="Spacing of threshold tests">
+     <button data-level="1" aria-pressed="false">1/2</button>
+     <button data-level="2" aria-pressed="true">1/4</button>
+     <button data-level="3" aria-pressed="false">1/8</button>
+     <button data-level="4" aria-pressed="false">1/16</button>
+    </div>
+    <table id="grid-table">
+     <caption>Each column is one threshold q</caption>
+     <thead><tr id="ticks"><th scope="col">q</th><th scope="col">0</th><th scope="col">1/4</th><th scope="col">1/2</th><th scope="col">3/4</th><th scope="col">1</th></tr></thead>
+     <tbody>
+      <tr id="answers-a"><th scope="row">A</th><td>○</td><td>○</td><td>○</td><td>●</td><td>●</td></tr>
+      <tr id="answers-b"><th scope="row">B</th><td>○</td><td>○</td><td>○</td><td>●</td><td>●</td></tr>
+     </tbody>
+    </table>
+    <p class="key-grid">○ &nbsp;no &nbsp; &nbsp; ● &nbsp;yes &nbsp; &nbsp; <span>Different answers</span></p>
+   </div>
+   <div class="result">
+    <p class="kicker">What the grid reveals</p>
+    <div role="status" aria-atomic="true">
+     <h3 id="verdict">All 5 answers agree.</h3>
+     <p id="grid-reading">Both weights lie in [1/2, 3/4). Their difference is less than 1/4.</p>
+     <p id="grid-next">Try 1/8. The threshold 5/8 separates them.</p>
+    </div>
+    <p class="caption">The left endpoint belongs to a band. The right endpoint starts the next band. The weight 1 has a band of its own.</p>
+   </div>
+  </div>
+  <div class="story">
+   <div><h3>From one reading to every arity</h3>
+    <p>Any two different weights separate on a fine enough grid. Allow thresholds beyond 1 for larger measurements. An infinite reading always answers no.</p>
+    <p>Now pair the same labelled operations in two systems, including limits. Compare nested pieces in one output coordinate. Intersections handle non-nested pieces. Projection splits the index into a reading on one coordinate and a smaller problem in the kernel.</p>
+    <p>With the paper’s generation, minimality, Frobenius and rigidity hypotheses, matching every such answer determines a <a href="absolute-shtuka.pdf#page=3">unique marked isomorphism</a>. The finite experiment here compares just one reading.</p></div>
+   <div><h3>Where the recovery ends</h3>
+    <p>In a special space W, replace a vector by a function from W to W. For every distinguished subspace U require all entries to belong to U. The entries vary independently inside U. Retain only these repeated conditions and their original measures.</p>
+    <p>We can read back the old conditions using constant functions. All the observations agree. A <a href="absolute-shtuka-companion.pdf#page=11">diagonal argument</a> rules out even a surjection from the old vectors onto the new ones. Allowing different conditions in different positions, as in <a href="#families">the doubling experiment</a>, would change the answer.</p></div>
+  </div>
+  <p class="route"><a href="absolute-shtuka.pdf#page=21">The grid bound</a> · <a href="absolute-shtuka-companion.pdf#page=9">Why strictness matters</a> · <a href="src/lean/AbsoluteShtuka/Recognition/Thresholds.lean">Recognition in Lean</a></p>
+  <h3>How do we know all these rules can hold at once?</h3>
+  <ol class="proof-path">
+   <li><strong><a href="absolute-shtuka.pdf#page=26">Build the common input.</a></strong> Start from the formal results of Alpöge, Anonymous and Claude. Carry rational measurements and all local tests together through two limits. A representation theorem turns the numbers into subspaces. The cuts and their finite combinations approximate every distinguished rational input.</li>
+   <li><strong><a href="absolute-shtuka.pdf#page=29">Attach every prime.</a></strong> Choose the local layers and the lift for each prime before choosing reductions. For a fixed chain, maximize the permitted bound once. This also controls the sum over all primes.</li>
+   <li><strong><a href="absolute-shtuka.pdf#page=30">Keep the reductions.</a></strong> Extend the coefficients from the prime field. Twisting the basis preserves all tested image sizes. The same rational data, local maps and chosen reductions now meet both requirements.</li>
+   <li><strong><a href="absolute-shtuka.pdf#page=26">Check both descriptions.</a></strong> Start with a list of spaces and maps satisfying the rules. Packaging them as one mathematical object and unpacking gives back the supplied data. One can transfer the calibration without changing the maps.</li>
+  </ol>
+  <p class="caption">The finite calculations illustrate consequences of the laws. The existence and recognition proofs also require infinite constructions.</p>
+ </section>
+ <footer id="further" tabindex="-1">
+  <p class="kicker">12 &nbsp; / &nbsp; Read further</p>
+  <h2>What would a geometric answer add?</h2>
+  <p>The <a href="absolute-shtuka.pdf#page=23">union of closed local pieces</a> supports a unique rational vector space structure. On that smaller carrier, multiplication by 27 has zero kernel and reaches every vector in both notebooks. Building the full object Ωᵤ on these carriers is a separate step. Do independently built minimal models have the same marked core? This remains open. The <a href="src/lean/AbsoluteShtuka/Realization/Inside.lean">uniqueness proof</a> concerns rational multiplication on each fixed carrier.</p>
+  <p>The paper proves <a href="absolute-shtuka.pdf#page=24">finite Frobenius orbits of matrix queries</a> and a <a href="absolute-shtuka.pdf#page=24">conditional additive result</a>. An application to <a href="absolute-shtuka-companion.pdf#page=12">motivic gluing</a> would require a geometric comparison and proofs of its hypotheses.</p>
+  <p>ULAM.AI reported the numerical existence conclusion in Theorem 5.6(iii) of <cite>Shtukas over Spec ℤ</cite>. The paper reconstructs the witness from earlier results, proves the correspondence of two numerical formulations in both directions and transfers the common calibration to the separate data. The families above separate systems with identical ranks. They also give a test for any proposed geometric interpretation. What would it retain of the kernels and widths? In Scholze’s proposed picture, scales 2 then 3 should compose to scale 6. Our two operators act on different spaces. <a href="absolute-shtuka.pdf#page=24">The geometric comparison</a> remains open here.</p>
+  <p><a href="absolute-shtuka.pdf#page=2">Read the construction theorem</a> · <a href="absolute-shtuka.pdf#page=25">Conclusions</a> · <a href="absolute-shtuka.pdf#page=34">References</a> · <a href="absolute-shtuka-companion.pdf#page=3">Three spaces</a> · <a href="src/lean/results.csv">Trace the proofs</a> · <a href="src/lean/AbsoluteShtuka/Realization/NumericalBridge.lean">Compare realizations in Lean</a></p>
+  <p class="caption">Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · 20 December 2026</p>
+ </footer>
+</main>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>
