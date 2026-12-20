@@ -106,12 +106,12 @@ research_label,page,role,lean_declaration,kind,source,line,audit_target
 6.3,10,Ordinary lines over the four-element field,AbsoluteShtuka.FieldControl.moving_line,theorem,src/lean/AbsoluteShtuka/Results/FieldControl.lean,51,AbsoluteShtuka
 6.3,10,Ordinary lines over the four-element field,AbsoluteShtuka.FieldControl.exists_slope,theorem,src/lean/AbsoluteShtuka/Results/FieldControl.lean,61,AbsoluteShtuka
 6.3,10,Ordinary lines over the four-element field,AbsoluteShtuka.FieldControl.four_element_control,theorem,src/lean/AbsoluteShtuka/Results/FieldControl.lean,82,AbsoluteShtuka
-6.4,10,The variable scalar p costs the whole half in both directed indices,AbsoluteShtuka.ImageGap.matrix,definition,src/lean/AbsoluteShtuka/Results/ImageGap.lean,19,AbsoluteShtuka
-6.4,10,The variable scalar p costs the whole half in both directed indices,AbsoluteShtuka.ImageGap.over_rationals,theorem,src/lean/AbsoluteShtuka/Results/ImageGap.lean,21,AbsoluteShtuka
-6.4,10,The variable scalar p costs the whole half in both directed indices,AbsoluteShtuka.ImageGap.over_residue,theorem,src/lean/AbsoluteShtuka/Results/ImageGap.lean,37,AbsoluteShtuka
-6.4,10,The variable scalar p costs the whole half in both directed indices,AbsoluteShtuka.ImageGap.full_gap,theorem,src/lean/AbsoluteShtuka/Results/ImageGap.lean,47,AbsoluteShtuka
-6.4,10,The variable scalar p costs the whole half in both directed indices,AbsoluteShtuka.ImageGap.half_gap,theorem,src/lean/AbsoluteShtuka/Results/ImageGap.lean,61,AbsoluteShtuka
-6.4,10,The variable scalar p costs the whole half in both directed indices,AbsoluteShtuka.ImageGap.sharp,theorem,src/lean/AbsoluteShtuka/Results/ImageGap.lean,80,AbsoluteShtuka
+6.4,11,The variable scalar p costs the whole half in both directed indices,AbsoluteShtuka.ImageGap.matrix,definition,src/lean/AbsoluteShtuka/Results/ImageGap.lean,19,AbsoluteShtuka
+6.4,11,The variable scalar p costs the whole half in both directed indices,AbsoluteShtuka.ImageGap.over_rationals,theorem,src/lean/AbsoluteShtuka/Results/ImageGap.lean,21,AbsoluteShtuka
+6.4,11,The variable scalar p costs the whole half in both directed indices,AbsoluteShtuka.ImageGap.over_residue,theorem,src/lean/AbsoluteShtuka/Results/ImageGap.lean,37,AbsoluteShtuka
+6.4,11,The variable scalar p costs the whole half in both directed indices,AbsoluteShtuka.ImageGap.full_gap,theorem,src/lean/AbsoluteShtuka/Results/ImageGap.lean,47,AbsoluteShtuka
+6.4,11,The variable scalar p costs the whole half in both directed indices,AbsoluteShtuka.ImageGap.half_gap,theorem,src/lean/AbsoluteShtuka/Results/ImageGap.lean,61,AbsoluteShtuka
+6.4,11,The variable scalar p costs the whole half in both directed indices,AbsoluteShtuka.ImageGap.sharp,theorem,src/lean/AbsoluteShtuka/Results/ImageGap.lean,80,AbsoluteShtuka
 6.5,11,Scalar casts and image over the rational field,AbsoluteShtuka.Ranks.scalar_cast,theorem,src/lean/AbsoluteShtuka/Realization/Product.lean,21,AbsoluteShtuka.All
 6.5,11,Scalar casts and image over the rational field,AbsoluteShtuka.Ranks.rational_image,theorem,src/lean/AbsoluteShtuka/Realization/Product.lean,26,AbsoluteShtuka.All
 6.5,11,Earlier real scalar formulas in the same source types,AbsoluteShtuka.Ranks.scalar_local,theorem,src/lean/AbsoluteShtuka/Realization/Product.lean,30,AbsoluteShtuka.All
@@ -201,18 +201,18 @@ research_label,page,role,lean_declaration,kind,source,line,audit_target
 8.3,15,Two opposing bounds on the integral image and passage to a finite coefficient field,AbsoluteShtuka.Realization.integer_rank,theorem,src/lean/AbsoluteShtuka/Realization/FirstLayer.lean,107,AbsoluteShtuka.All
 8.3,15,Two opposing bounds on the integral image and passage to a finite coefficient field,AbsoluteShtuka.Realization.restriction_rank,theorem,src/lean/AbsoluteShtuka/Realization/GaloisRank.lean,54,AbsoluteShtuka.All
 8.3,15,Two opposing bounds on the integral image and passage to a finite coefficient field,AbsoluteShtuka.Realization.integral_presentation,theorem,src/lean/AbsoluteShtuka/Realization/GaloisRank.lean,70,AbsoluteShtuka.All
-8.4,15,Extension over the fixed base with normalized filtration marks,AbsoluteShtuka.Profiles.generated_iff,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,184,AbsoluteShtuka.All
-8.4,15,Extension over the fixed base with normalized filtration marks,AbsoluteShtuka.Construction.model,definition,src/lean/AbsoluteShtuka/Realization/Classification.lean,15,AbsoluteShtuka.All
-8.4,15,Extension over the fixed base with normalized filtration marks,AbsoluteShtuka.Construction.send_rank,theorem,src/lean/AbsoluteShtuka/Realization/Classification.lean,38,AbsoluteShtuka.All
-8.4,15,Extension over the fixed base with normalized filtration marks,AbsoluteShtuka.Construction.send_distance,theorem,src/lean/AbsoluteShtuka/Realization/Classification.lean,45,AbsoluteShtuka.All
-8.4,15,Extension over the fixed base with normalized filtration marks,AbsoluteShtuka.Realization.unique_finite,theorem,src/lean/AbsoluteShtuka/Realization/FiniteMarks.lean,60,AbsoluteShtuka.All
-8.4,15,Extension over the fixed base with normalized filtration marks,AbsoluteShtuka.Realization.automatic,theorem,src/lean/AbsoluteShtuka/Realization/FiniteMarks.lean,67,AbsoluteShtuka.All
-8.4,15,Extension over the fixed base with normalized filtration marks,AbsoluteShtuka.Realization.forced,theorem,src/lean/AbsoluteShtuka/Realization/Forced.lean,15,AbsoluteShtuka.All
-8.4,15,Extension over the fixed base with normalized filtration marks,AbsoluteShtuka.Realization.initial,theorem,src/lean/AbsoluteShtuka/Realization/Forced.lean,54,AbsoluteShtuka.All
-8.4,15,Extension over the fixed base with normalized filtration marks,AbsoluteShtuka.Realization.onto_iff,theorem,src/lean/AbsoluteShtuka/Realization/Forced.lean,70,AbsoluteShtuka.All
-8.4,15,Unique marked comparison over the fixed base for extensions satisfying the rank test,AbsoluteShtuka.Realization.minimal_absolute,theorem,src/lean/AbsoluteShtuka/Realization/OmegaPrime.lean,34,AbsoluteShtuka.All
-8.4,15,Extension over the fixed base with normalized filtration marks,AbsoluteShtuka.Realization.universal,theorem,src/lean/AbsoluteShtuka/Realization/Universal.lean,48,AbsoluteShtuka.All
-8.4,15,Extension over the fixed base with normalized filtration marks,AbsoluteShtuka.Realization.all_primes,theorem,src/lean/AbsoluteShtuka/Realization/Universal.lean,75,AbsoluteShtuka.All
+8.4,16,Extension over the fixed base with normalized filtration marks,AbsoluteShtuka.Profiles.generated_iff,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,184,AbsoluteShtuka.All
+8.4,16,Extension over the fixed base with normalized filtration marks,AbsoluteShtuka.Construction.model,definition,src/lean/AbsoluteShtuka/Realization/Classification.lean,15,AbsoluteShtuka.All
+8.4,16,Extension over the fixed base with normalized filtration marks,AbsoluteShtuka.Construction.send_rank,theorem,src/lean/AbsoluteShtuka/Realization/Classification.lean,38,AbsoluteShtuka.All
+8.4,16,Extension over the fixed base with normalized filtration marks,AbsoluteShtuka.Construction.send_distance,theorem,src/lean/AbsoluteShtuka/Realization/Classification.lean,45,AbsoluteShtuka.All
+8.4,16,Extension over the fixed base with normalized filtration marks,AbsoluteShtuka.Realization.unique_finite,theorem,src/lean/AbsoluteShtuka/Realization/FiniteMarks.lean,60,AbsoluteShtuka.All
+8.4,16,Extension over the fixed base with normalized filtration marks,AbsoluteShtuka.Realization.automatic,theorem,src/lean/AbsoluteShtuka/Realization/FiniteMarks.lean,67,AbsoluteShtuka.All
+8.4,16,Extension over the fixed base with normalized filtration marks,AbsoluteShtuka.Realization.forced,theorem,src/lean/AbsoluteShtuka/Realization/Forced.lean,15,AbsoluteShtuka.All
+8.4,16,Extension over the fixed base with normalized filtration marks,AbsoluteShtuka.Realization.initial,theorem,src/lean/AbsoluteShtuka/Realization/Forced.lean,54,AbsoluteShtuka.All
+8.4,16,Extension over the fixed base with normalized filtration marks,AbsoluteShtuka.Realization.onto_iff,theorem,src/lean/AbsoluteShtuka/Realization/Forced.lean,70,AbsoluteShtuka.All
+8.4,16,Unique marked comparison over the fixed base for extensions satisfying the rank test,AbsoluteShtuka.Realization.minimal_absolute,theorem,src/lean/AbsoluteShtuka/Realization/OmegaPrime.lean,34,AbsoluteShtuka.All
+8.4,16,Extension over the fixed base with normalized filtration marks,AbsoluteShtuka.Realization.universal,theorem,src/lean/AbsoluteShtuka/Realization/Universal.lean,48,AbsoluteShtuka.All
+8.4,16,Extension over the fixed base with normalized filtration marks,AbsoluteShtuka.Realization.all_primes,theorem,src/lean/AbsoluteShtuka/Realization/Universal.lean,75,AbsoluteShtuka.All
 9.1,16,A nonzero kernel lies outside the closed class,AbsoluteShtuka.Profiles.outside,theorem,src/lean/AbsoluteShtuka/Profiles/Boundary.lean,61,AbsoluteShtuka.All
 9.1,16,Nonzero scalar kernels on closed pieces,AbsoluteShtuka.Profiles.clean_scalar,theorem,src/lean/AbsoluteShtuka/Profiles/Bounds.lean,20,AbsoluteShtuka.All
 9.1,16,Trivial intersection of closed pieces with the prime kernel,AbsoluteShtuka.Profiles.no_inner_kernel,theorem,src/lean/AbsoluteShtuka/Profiles/Bounds.lean,32,AbsoluteShtuka.All
@@ -226,8 +226,8 @@ research_label,page,role,lean_declaration,kind,source,line,audit_target
 9.2,16,A measured map cannot equate distinct kernel profiles,AbsoluteShtuka.Profiles.distinct,theorem,src/lean/AbsoluteShtuka/Profiles/Separation.lean,58,AbsoluteShtuka.All
 9.2,16,A common prime obstructs both directions for both families,AbsoluteShtuka.Recognition.separate_both,theorem,src/lean/AbsoluteShtuka/Recognition/Multiplicity.lean,27,AbsoluteShtuka.All
 9.2,16,Each prescribed family has continuum cardinality,AbsoluteShtuka.Recognition.profile_continuum,theorem,src/lean/AbsoluteShtuka/Recognition/Multiplicity.lean,48,AbsoluteShtuka.All
-9.3,17,Zero and unit profiles at every prime,AbsoluteShtuka.Profiles.counterexample,theorem,src/lean/AbsoluteShtuka/Profiles/Boundary.lean,23,AbsoluteShtuka.All
-9.3,17,Failure of universal full local equivalence under the stated injectivity hypothesis,AbsoluteShtuka.Profiles.not_strong,theorem,src/lean/AbsoluteShtuka/Profiles/Boundary.lean,43,AbsoluteShtuka.All
+9.3,18,Zero and unit profiles at every prime,AbsoluteShtuka.Profiles.counterexample,theorem,src/lean/AbsoluteShtuka/Profiles/Boundary.lean,23,AbsoluteShtuka.All
+9.3,18,Failure of universal full local equivalence under the stated injectivity hypothesis,AbsoluteShtuka.Profiles.not_strong,theorem,src/lean/AbsoluteShtuka/Profiles/Boundary.lean,43,AbsoluteShtuka.All
 9.4,18,Apply the opposite profile to the constructed system,AbsoluteShtuka.Profiles.against_original,theorem,src/lean/AbsoluteShtuka/Profiles/Boundary.lean,34,AbsoluteShtuka.All
 9.4,18,An opposite profile for any verified input,AbsoluteShtuka.Profiles.alternative,theorem,src/lean/AbsoluteShtuka/Profiles/Separation.lean,70,AbsoluteShtuka.All
 9.5,18,"Closed submodules, operations and their measured order",AbsoluteShtuka.Profiles.Family.same,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,81,AbsoluteShtuka.All
@@ -255,9 +255,9 @@ research_label,page,role,lean_declaration,kind,source,line,audit_target
 10.1,19,Exact scalar indices for any nonzero integer,AbsoluteShtuka.Profiles.depth_formula,theorem,src/lean/AbsoluteShtuka/Profiles/Depth.lean,116,AbsoluteShtuka.All
 10.1,19,A prime power detects unequal depths in either direction,AbsoluteShtuka.Profiles.depth_separates,theorem,src/lean/AbsoluteShtuka/Profiles/Depth.lean,138,AbsoluteShtuka.All
 10.2,19,The first two depths at the prime and its square,AbsoluteShtuka.Recognition.depth_example,theorem,src/lean/AbsoluteShtuka/Recognition/Thresholds.lean,190,AbsoluteShtuka.All
-10.3,19,Necessary and sufficient depth of the selected tests,AbsoluteShtuka.Profiles.DepthTest.agree_iff,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,271,AbsoluteShtuka.All
-10.3,19,Necessary and sufficient depth of the selected tests,AbsoluteShtuka.Profiles.DepthTest.unique_iff,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,289,AbsoluteShtuka.All
-10.3,19,Necessary and sufficient depth of the selected tests,AbsoluteShtuka.Profiles.DepthTest.determines_all_iff,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,316,AbsoluteShtuka.All
+10.3,20,Necessary and sufficient depth of the selected tests,AbsoluteShtuka.Profiles.DepthTest.agree_iff,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,271,AbsoluteShtuka.All
+10.3,20,Necessary and sufficient depth of the selected tests,AbsoluteShtuka.Profiles.DepthTest.unique_iff,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,289,AbsoluteShtuka.All
+10.3,20,Necessary and sufficient depth of the selected tests,AbsoluteShtuka.Profiles.DepthTest.determines_all_iff,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,316,AbsoluteShtuka.All
 10.4,20,A single strict question per exponent and the worked examples,AbsoluteShtuka.Recognition.read_power,theorem,src/lean/AbsoluteShtuka/Recognition/Thresholds.lean,167,AbsoluteShtuka.All
 10.4,20,A single strict question per exponent and the worked examples,AbsoluteShtuka.Recognition.at_exponent,theorem,src/lean/AbsoluteShtuka/Recognition/Thresholds.lean,177,AbsoluteShtuka.All
 10.4,20,A single strict question per exponent and the worked examples,AbsoluteShtuka.Recognition.kernel_test,theorem,src/lean/AbsoluteShtuka/Recognition/Thresholds.lean,183,AbsoluteShtuka.All
@@ -267,8 +267,8 @@ research_label,page,role,lean_declaration,kind,source,line,audit_target
 11.1,21,Dyadic thresholds determine extended values and give an error bound on a fixed grid,AbsoluteShtuka.Recognition.recover_number,theorem,src/lean/AbsoluteShtuka/Recognition/Thresholds.lean,34,AbsoluteShtuka.All
 11.1,21,Dyadic thresholds determine extended values and give an error bound on a fixed grid,AbsoluteShtuka.Recognition.resolution,theorem,src/lean/AbsoluteShtuka/Recognition/Thresholds.lean,44,AbsoluteShtuka.All
 11.1,21,Dyadic thresholds determine extended values and give an error bound on a fixed grid,AbsoluteShtuka.Recognition.grid_example,theorem,src/lean/AbsoluteShtuka/Recognition/Thresholds.lean,67,AbsoluteShtuka.All
-11.1,21,Coordinate projection followed by restriction to its kernel,AbsoluteShtuka.Recognition.divide,theorem,src/lean/AbsoluteShtuka/Recognition/Unary.lean,31,AbsoluteShtuka.All
-11.1,21,Coordinate projection followed by restriction to its kernel,AbsoluteShtuka.Recognition.drop,theorem,src/lean/AbsoluteShtuka/Recognition/Unary.lean,52,AbsoluteShtuka.All
+11.1,22,Coordinate projection followed by restriction to its kernel,AbsoluteShtuka.Recognition.divide,theorem,src/lean/AbsoluteShtuka/Recognition/Unary.lean,31,AbsoluteShtuka.All
+11.1,22,Coordinate projection followed by restriction to its kernel,AbsoluteShtuka.Recognition.drop,theorem,src/lean/AbsoluteShtuka/Recognition/Unary.lean,52,AbsoluteShtuka.All
 11.3,22,Closure and coverage in the three sorts,AbsoluteShtuka.Recognition.Pair.closed,theorem,src/lean/AbsoluteShtuka/Recognition/Close.lean,52,AbsoluteShtuka.All
 11.3,22,Closure and coverage in the three sorts,AbsoluteShtuka.Recognition.Sync.covers,theorem,src/lean/AbsoluteShtuka/Recognition/Local.lean,94,AbsoluteShtuka.All
 11.3,22,Closure and coverage in the three sorts,AbsoluteShtuka.Recognition.Sync.entire,theorem,src/lean/AbsoluteShtuka/Recognition/Local.lean,98,AbsoluteShtuka.All
@@ -285,25 +285,25 @@ research_label,page,role,lean_declaration,kind,source,line,audit_target
 13.1,23,"Smallest carrier supporting closed inputs, divisibility and the rational structure",AbsoluteShtuka.Inside.nonzero,theorem,src/lean/AbsoluteShtuka/Realization/Inside.lean,52,AbsoluteShtuka.All
 13.1,23,"Smallest carrier supporting closed inputs, divisibility and the rational structure",AbsoluteShtuka.Inside.division,theorem,src/lean/AbsoluteShtuka/Realization/Inside.lean,72,AbsoluteShtuka.All
 13.1,23,"Smallest carrier supporting closed inputs, divisibility and the rational structure",AbsoluteShtuka.Inside.rational,theorem,src/lean/AbsoluteShtuka/Realization/Inside.lean,103,AbsoluteShtuka.All
-13.2,23,Both full scalar terms lose their information after restriction,AbsoluteShtuka.Inside.trace_kernel,theorem,src/lean/AbsoluteShtuka/Realization/Inside.lean,115,AbsoluteShtuka.All
-13.2,23,Both full scalar terms lose their information after restriction,AbsoluteShtuka.Inside.trace_image,theorem,src/lean/AbsoluteShtuka/Realization/Inside.lean,130,AbsoluteShtuka.All
+13.2,24,Both full scalar terms lose their information after restriction,AbsoluteShtuka.Inside.trace_kernel,theorem,src/lean/AbsoluteShtuka/Realization/Inside.lean,115,AbsoluteShtuka.All
+13.2,24,Both full scalar terms lose their information after restriction,AbsoluteShtuka.Inside.trace_image,theorem,src/lean/AbsoluteShtuka/Realization/Inside.lean,130,AbsoluteShtuka.All
 14.1,24,Finite Frobenius periods on query values,AbsoluteShtuka.Coefficients.periodic,theorem,src/lean/AbsoluteShtuka/Realization/Coefficients.lean,48,AbsoluteShtuka.All
 14.1,24,Unique isometric extension of coefficient automorphisms,AbsoluteShtuka.Coefficients.extend,theorem,src/lean/AbsoluteShtuka/Realization/Coefficients.lean,120,AbsoluteShtuka.All
 14.1,24,Composition of extended actions,AbsoluteShtuka.Coefficients.mul,theorem,src/lean/AbsoluteShtuka/Realization/Coefficients.lean,135,AbsoluteShtuka.All
 14.1,24,Identity action,AbsoluteShtuka.Coefficients.unit,theorem,src/lean/AbsoluteShtuka/Realization/Coefficients.lean,140,AbsoluteShtuka.All
 14.1,24,Action of Frobenius on the completed subspaces,AbsoluteShtuka.Coefficients.frob,theorem,src/lean/AbsoluteShtuka/Realization/Coefficients.lean,145,AbsoluteShtuka.All
 14.1,24,Continuity in the finite coefficient topology,AbsoluteShtuka.Coefficients.continuity,theorem,src/lean/AbsoluteShtuka/Realization/Coefficients.lean,166,AbsoluteShtuka.All
-14.2,24,Finite support criterion under explicit additive hypotheses,AbsoluteShtuka.Realization.Gluing.zero_iff,theorem,src/lean/AbsoluteShtuka/Realization/FiniteSupport.lean,57,AbsoluteShtuka.All
-14.2,24,Comparison modulo finite support under the same hypotheses,AbsoluteShtuka.Realization.Gluing.same,theorem,src/lean/AbsoluteShtuka/Realization/FiniteSupport.lean,66,AbsoluteShtuka.All
-14.2,24,Injection of binary streams under the additive hypotheses,AbsoluteShtuka.Realization.Gluing.continuum,theorem,src/lean/AbsoluteShtuka/Realization/FiniteSupport.lean,69,AbsoluteShtuka.All
-A.1,25,"The covariance factorization, including the singular case",AbsoluteShtuka.Laws.factor,theorem,src/lean/AbsoluteShtuka/Construction/GaussianLaws.lean,42,AbsoluteShtuka
-A.1,25,"The covariance factorization, including the singular case",ArithmeticProofFramework.law_linear_combination_eq,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/CentralLimitModels/PowEqMatrix.lean,14,AbsoluteShtuka
-A.2,25,Delete the forced block and recover the exact input table,AbsoluteShtuka.Laws.remove_identity,theorem,src/lean/AbsoluteShtuka/Construction/EntropyLaw.lean,22,AbsoluteShtuka
-A.2,25,Reinsert the canonical identity block with its original cost,AbsoluteShtuka.Correspondence.restore_identity,theorem,src/lean/AbsoluteShtuka/Results/Correspondence.lean,45,AbsoluteShtuka
-A.2,25,Boundary cases of the transport table,AbsoluteShtuka.Transport.empty_column,theorem,src/lean/AbsoluteShtuka/Results/Measurements.lean,63,AbsoluteShtuka
-A.2,25,Boundary cases of the transport table,AbsoluteShtuka.Transport.full_row,theorem,src/lean/AbsoluteShtuka/Results/Measurements.lean,69,AbsoluteShtuka
-A.2,25,Boundary cases of the transport table,AbsoluteShtuka.Transport.no_columns,theorem,src/lean/AbsoluteShtuka/Results/Measurements.lean,77,AbsoluteShtuka
-A.2,25,Boundary cases of the transport table,AbsoluteShtuka.Transport.zero_entropy,theorem,src/lean/AbsoluteShtuka/Results/Measurements.lean,82,AbsoluteShtuka
+14.2,25,Finite support criterion under explicit additive hypotheses,AbsoluteShtuka.Realization.Gluing.zero_iff,theorem,src/lean/AbsoluteShtuka/Realization/FiniteSupport.lean,57,AbsoluteShtuka.All
+14.2,25,Comparison modulo finite support under the same hypotheses,AbsoluteShtuka.Realization.Gluing.same,theorem,src/lean/AbsoluteShtuka/Realization/FiniteSupport.lean,66,AbsoluteShtuka.All
+14.2,25,Injection of binary streams under the additive hypotheses,AbsoluteShtuka.Realization.Gluing.continuum,theorem,src/lean/AbsoluteShtuka/Realization/FiniteSupport.lean,69,AbsoluteShtuka.All
+A.1,26,"The covariance factorization, including the singular case",AbsoluteShtuka.Laws.factor,theorem,src/lean/AbsoluteShtuka/Construction/GaussianLaws.lean,42,AbsoluteShtuka
+A.1,26,"The covariance factorization, including the singular case",ArithmeticProofFramework.law_linear_combination_eq,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/CentralLimitModels/PowEqMatrix.lean,14,AbsoluteShtuka
+A.2,26,Delete the forced block and recover the exact input table,AbsoluteShtuka.Laws.remove_identity,theorem,src/lean/AbsoluteShtuka/Construction/EntropyLaw.lean,22,AbsoluteShtuka
+A.2,26,Reinsert the canonical identity block with its original cost,AbsoluteShtuka.Correspondence.restore_identity,theorem,src/lean/AbsoluteShtuka/Results/Correspondence.lean,45,AbsoluteShtuka
+A.2,26,Boundary cases of the transport table,AbsoluteShtuka.Transport.empty_column,theorem,src/lean/AbsoluteShtuka/Results/Measurements.lean,63,AbsoluteShtuka
+A.2,26,Boundary cases of the transport table,AbsoluteShtuka.Transport.full_row,theorem,src/lean/AbsoluteShtuka/Results/Measurements.lean,69,AbsoluteShtuka
+A.2,26,Boundary cases of the transport table,AbsoluteShtuka.Transport.no_columns,theorem,src/lean/AbsoluteShtuka/Results/Measurements.lean,77,AbsoluteShtuka
+A.2,26,Boundary cases of the transport table,AbsoluteShtuka.Transport.zero_entropy,theorem,src/lean/AbsoluteShtuka/Results/Measurements.lean,82,AbsoluteShtuka
 A.3,26,Recovery of the original data and marked equivalence,AbsoluteShtuka.Correspondence.field,definition,src/lean/AbsoluteShtuka/Results/Correspondence.lean,22,AbsoluteShtuka
 A.3,26,Recovery of the original data and marked equivalence,AbsoluteShtuka.Correspondence.place,definition,src/lean/AbsoluteShtuka/Results/Correspondence.lean,104,AbsoluteShtuka
 A.3,26,Recovery of the original data and marked equivalence,AbsoluteShtuka.Correspondence.pack,definition,src/lean/AbsoluteShtuka/Results/Correspondence.lean,118,AbsoluteShtuka
@@ -311,37 +311,37 @@ A.3,26,Recovery of the original data and marked equivalence,AbsoluteShtuka.Corre
 A.3,26,Recovery of the original data and marked equivalence,AbsoluteShtuka.Correspondence.correspondence,theorem,src/lean/AbsoluteShtuka/Results/Correspondence.lean,169,AbsoluteShtuka
 A.3,26,Recovery of the original data and marked equivalence,AbsoluteShtuka.Correspondence.ImageTest,definition,src/lean/AbsoluteShtuka/Results/Correspondence.lean,179,AbsoluteShtuka
 A.3,26,Recovery of the original data and marked equivalence,AbsoluteShtuka.Correspondence.marked_correspondence,theorem,src/lean/AbsoluteShtuka/Results/Correspondence.lean,185,AbsoluteShtuka
-B.1,27,Binary model and local tests,AbsoluteShtuka.Construction.coordinates,definition,src/lean/AbsoluteShtuka/Construction/Seed.lean,22,AbsoluteShtuka
-B.1,27,Binary model and local tests,AbsoluteShtuka.Construction.initial,definition,src/lean/AbsoluteShtuka/Construction/Seed.lean,24,AbsoluteShtuka
-B.1,27,Binary model and local tests,ArithmeticProofFramework.FlatRealization.exists_prime_functionals_of_flat_realization,theorem,src/lean/Foundations/ArithmeticFoundation/FlatPrimeFunctionals/UltrafilterLimits/ExistsPrimeFunctionalsOfFlatRealization.lean,17,AbsoluteShtuka
-B.1,27,Binary model and local tests,ArithmeticProofFramework.FlatRealization.FlatMassMoveMoveData,inductive,src/lean/Foundations/ArithmeticFoundation/GaussianModelRealization/FlatEvaluations/Local.lean,49,AbsoluteShtuka
-B.1,27,Binary model and local tests,ArithmeticProofFramework.FlatRealization.move_hcols_matrix,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModelRealization/FlatEvaluations/MoveHcolsMatrix.lean,18,AbsoluteShtuka
-B.1,27,Binary model and local tests,ArithmeticProofFramework.DyadicCycleBound.dyadic_cycle_lower_bound,theorem,src/lean/Foundations/ArithmeticFoundation/TensorValuations/DyadicCycleApproximation/DyadicCycleLowerBound.lean,11,AbsoluteShtuka
-B.1,27,Binary model and local tests,ArithmeticProofFramework.LiouvilleFlatCertificate,inductive,src/lean/Foundations/ArithmeticFoundation/TensorValuations/LabelSpaceGeometry/FlatAndLiouvilleCertificate.lean,41,AbsoluteShtuka
-B.1,27,Binary model and local tests,ArithmeticProofFramework.DyadicCycleLowerBound.nonempty_liouville_flat_certificate,theorem,src/lean/Foundations/ArithmeticFoundation/TensorValuations/LiouvilleFlats/NonemptyLiouvilleFlatCertificate.lean,14,AbsoluteShtuka
-B.2,27,Change of alphabet and simultaneous approximation,AbsoluteShtuka.Construction.expand,definition,src/lean/AbsoluteShtuka/Construction/Seed.lean,31,AbsoluteShtuka
-B.2,27,Change of alphabet and simultaneous approximation,ArithmeticProofFramework.MixedAlphabetIndex.approx,definition,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/ApproxDivLeDivRight.lean,42,AbsoluteShtuka
-B.2,27,Change of alphabet and simultaneous approximation,ArithmeticProofFramework.CongrDistLimUnderTheory.hx_law,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/IsHomogeneousSubalgebraCondition.lean,136,AbsoluteShtuka
-B.2,27,Change of alphabet and simultaneous approximation,ArithmeticProofFramework.CongrDistLimUnderTheory.step_pull,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/IsHomogeneousSubalgebraCondition.lean,165,AbsoluteShtuka
-B.2,27,Change of alphabet and simultaneous approximation,ArithmeticProofFramework.CongrDistLimUnderTheory.lim_prime_gt,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/LimValid.lean,111,AbsoluteShtuka
-B.2,27,Change of alphabet and simultaneous approximation,ArithmeticProofFramework.GaussianSeedModel.cauchy_seq_gt_pull,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/TendstoGtDist.lean,53,AbsoluteShtuka
-B.5,28,Simultaneous arrays used in replication,ArithmeticProofFramework.PosMoveAddData,inductive,src/lean/Foundations/ArithmeticFoundation/GaussianModelRealization/PartitionPaths/BlockCopies.lean,289,AbsoluteShtuka
+B.1,28,Binary model and local tests,AbsoluteShtuka.Construction.coordinates,definition,src/lean/AbsoluteShtuka/Construction/Seed.lean,22,AbsoluteShtuka
+B.1,28,Binary model and local tests,AbsoluteShtuka.Construction.initial,definition,src/lean/AbsoluteShtuka/Construction/Seed.lean,24,AbsoluteShtuka
+B.1,28,Binary model and local tests,ArithmeticProofFramework.FlatRealization.exists_prime_functionals_of_flat_realization,theorem,src/lean/Foundations/ArithmeticFoundation/FlatPrimeFunctionals/UltrafilterLimits/ExistsPrimeFunctionalsOfFlatRealization.lean,17,AbsoluteShtuka
+B.1,28,Binary model and local tests,ArithmeticProofFramework.FlatRealization.FlatMassMoveMoveData,inductive,src/lean/Foundations/ArithmeticFoundation/GaussianModelRealization/FlatEvaluations/Local.lean,49,AbsoluteShtuka
+B.1,28,Binary model and local tests,ArithmeticProofFramework.FlatRealization.move_hcols_matrix,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModelRealization/FlatEvaluations/MoveHcolsMatrix.lean,18,AbsoluteShtuka
+B.1,28,Binary model and local tests,ArithmeticProofFramework.DyadicCycleBound.dyadic_cycle_lower_bound,theorem,src/lean/Foundations/ArithmeticFoundation/TensorValuations/DyadicCycleApproximation/DyadicCycleLowerBound.lean,11,AbsoluteShtuka
+B.1,28,Binary model and local tests,ArithmeticProofFramework.LiouvilleFlatCertificate,inductive,src/lean/Foundations/ArithmeticFoundation/TensorValuations/LabelSpaceGeometry/FlatAndLiouvilleCertificate.lean,41,AbsoluteShtuka
+B.1,28,Binary model and local tests,ArithmeticProofFramework.DyadicCycleLowerBound.nonempty_liouville_flat_certificate,theorem,src/lean/Foundations/ArithmeticFoundation/TensorValuations/LiouvilleFlats/NonemptyLiouvilleFlatCertificate.lean,14,AbsoluteShtuka
+B.2,28,Change of alphabet and simultaneous approximation,AbsoluteShtuka.Construction.expand,definition,src/lean/AbsoluteShtuka/Construction/Seed.lean,31,AbsoluteShtuka
+B.2,28,Change of alphabet and simultaneous approximation,ArithmeticProofFramework.MixedAlphabetIndex.approx,definition,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/ApproxDivLeDivRight.lean,42,AbsoluteShtuka
+B.2,28,Change of alphabet and simultaneous approximation,ArithmeticProofFramework.CongrDistLimUnderTheory.hx_law,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/IsHomogeneousSubalgebraCondition.lean,136,AbsoluteShtuka
+B.2,28,Change of alphabet and simultaneous approximation,ArithmeticProofFramework.CongrDistLimUnderTheory.step_pull,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/IsHomogeneousSubalgebraCondition.lean,165,AbsoluteShtuka
+B.2,28,Change of alphabet and simultaneous approximation,ArithmeticProofFramework.CongrDistLimUnderTheory.lim_prime_gt,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/LimValid.lean,111,AbsoluteShtuka
+B.2,28,Change of alphabet and simultaneous approximation,ArithmeticProofFramework.GaussianSeedModel.cauchy_seq_gt_pull,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/TendstoGtDist.lean,53,AbsoluteShtuka
+B.5,29,Simultaneous arrays used in replication,ArithmeticProofFramework.PosMoveAddData,inductive,src/lean/Foundations/ArithmeticFoundation/GaussianModelRealization/PartitionPaths/BlockCopies.lean,289,AbsoluteShtuka
 B.3,28,Representation and the data for replication,ArithmeticProofFramework.ClosedSubUZeroData.exists_integral_model,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/IdealBound.lean,85,AbsoluteShtuka
 B.3,28,Representation and the data for replication,ArithmeticProofFramework.GaussianFunctionalAxioms.exists_integral_model,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/IdealBound.lean,103,AbsoluteShtuka
 B.4,28,First limit and lifting the origin,AbsoluteShtuka.Construction.liftLimit,definition,src/lean/AbsoluteShtuka/Construction/Seed.lean,42,AbsoluteShtuka
 B.4,28,First limit and lifting the origin,ArithmeticProofFramework.GaussianSeedModel.IsAdmissibleSubringCondition.inl_mem_inr,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/InlMemInr.lean,21,AbsoluteShtuka
 B.4,28,First limit and lifting the origin,ArithmeticProofFramework.GaussianSeedModel.IsAdmissibleSubringCondition.lift,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/UpTopStart.lean,118,AbsoluteShtuka
-B.5,28,Normalized copies in a common limit,AbsoluteShtuka.Construction.normalLimit,definition,src/lean/AbsoluteShtuka/Construction/Seed.lean,54,AbsoluteShtuka
-B.5,28,Normalized copies in a common limit,ArithmeticProofFramework.RepresentedGaussianModel.IsAdmissibleTendstoCondition.inl_mem_inr,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/CentralLimitModels/DoubleModel.lean,129,AbsoluteShtuka
-B.5,28,Normalized copies in a common limit,ArithmeticProofFramework.exists_ultrafilter_filter,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/CentralLimitModels/ExistsUltrafilterFilter.lean,125,AbsoluteShtuka
-B.5,28,Normalized copies in a common limit,ArithmeticProofFramework.MatrixOfFnCondition,definition,src/lean/Foundations/ArithmeticFoundation/GaussianModels/CentralLimitModels/PowerInvariantGaussianModel.lean,17,AbsoluteShtuka
-B.6,28,The common rational model and Gaussian laws,AbsoluteShtuka.Construction.seed,definition,src/lean/AbsoluteShtuka/Construction/Seed.lean,73,AbsoluteShtuka
-B.6,28,The common rational model and Gaussian laws,AbsoluteShtuka.Construction.gaussian,definition,src/lean/AbsoluteShtuka/Construction/Seed.lean,74,AbsoluteShtuka
-B.6,28,The common rational model and Gaussian laws,ArithmeticProofFramework.BlockCopies.norm_eq_of_fn,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModelRealization/PartitionPaths/PartitionPathNorm.lean,140,AbsoluteShtuka
-B.6,28,The common rational model and Gaussian laws,ArithmeticProofFramework.PowerInvariantGaussianModel.massRep,definition,src/lean/Foundations/ArithmeticFoundation/GaussianModels/CentralLimitModels/MassRep.lean,47,AbsoluteShtuka
-B.6,28,From equality of degrees to equality of rational matrix measurements,ArithmeticProofFramework.RepresentsColumnFunctional.submodule_system_sub_sub_eq_app,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/SubEqApp.lean,138,AbsoluteShtuka
-B.6,28,The common rational model and Gaussian laws,ArithmeticProofFramework.RepresentsColumnFunctional.app_identity_finite_mass_systems,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/SubEqApp.lean,146,AbsoluteShtuka
-B.6,28,Dimension-preserving action in a generated representation,ArithmeticProofFramework.RepresentsColumnFunctional.sub_eq_app,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/SubEqApp.lean,168,AbsoluteShtuka
+B.5,29,Normalized copies in a common limit,AbsoluteShtuka.Construction.normalLimit,definition,src/lean/AbsoluteShtuka/Construction/Seed.lean,54,AbsoluteShtuka
+B.5,29,Normalized copies in a common limit,ArithmeticProofFramework.RepresentedGaussianModel.IsAdmissibleTendstoCondition.inl_mem_inr,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/CentralLimitModels/DoubleModel.lean,129,AbsoluteShtuka
+B.5,29,Normalized copies in a common limit,ArithmeticProofFramework.exists_ultrafilter_filter,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/CentralLimitModels/ExistsUltrafilterFilter.lean,125,AbsoluteShtuka
+B.5,29,Normalized copies in a common limit,ArithmeticProofFramework.MatrixOfFnCondition,definition,src/lean/Foundations/ArithmeticFoundation/GaussianModels/CentralLimitModels/PowerInvariantGaussianModel.lean,17,AbsoluteShtuka
+B.6,29,The common rational model and Gaussian laws,AbsoluteShtuka.Construction.seed,definition,src/lean/AbsoluteShtuka/Construction/Seed.lean,73,AbsoluteShtuka
+B.6,29,The common rational model and Gaussian laws,AbsoluteShtuka.Construction.gaussian,definition,src/lean/AbsoluteShtuka/Construction/Seed.lean,74,AbsoluteShtuka
+B.6,29,The common rational model and Gaussian laws,ArithmeticProofFramework.BlockCopies.norm_eq_of_fn,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModelRealization/PartitionPaths/PartitionPathNorm.lean,140,AbsoluteShtuka
+B.6,29,The common rational model and Gaussian laws,ArithmeticProofFramework.PowerInvariantGaussianModel.massRep,definition,src/lean/Foundations/ArithmeticFoundation/GaussianModels/CentralLimitModels/MassRep.lean,47,AbsoluteShtuka
+B.6,29,From equality of degrees to equality of rational matrix measurements,ArithmeticProofFramework.RepresentsColumnFunctional.submodule_system_sub_sub_eq_app,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/SubEqApp.lean,138,AbsoluteShtuka
+B.6,29,The common rational model and Gaussian laws,ArithmeticProofFramework.RepresentsColumnFunctional.app_identity_finite_mass_systems,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/SubEqApp.lean,146,AbsoluteShtuka
+B.6,29,Dimension-preserving action in a generated representation,ArithmeticProofFramework.RepresentsColumnFunctional.sub_eq_app,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/SubEqApp.lean,168,AbsoluteShtuka
 C.1,29,"Chart, shift, lift and integral matrices",AbsoluteShtuka.Construction.chart,definition,src/lean/AbsoluteShtuka/Construction/Descent.lean,17,AbsoluteShtuka
 C.1,29,"Chart, shift, lift and integral matrices",AbsoluteShtuka.Construction.place,definition,src/lean/AbsoluteShtuka/Construction/Descent.lean,20,AbsoluteShtuka
 C.1,29,Scaling relation for the supremum over levels,ArithmeticProofFramework.ClosedSubUZeroData.range_gt_antitone_scaling,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/AntitoneScaling.lean,74,AbsoluteShtuka
@@ -351,56 +351,56 @@ C.1,29,"Chart, shift, lift and integral matrices",ArithmeticProofFramework.Close
 C.1,29,"Chart, shift, lift and integral matrices",ArithmeticProofFramework.ClosedSubUZeroData.subSubUZero,definition,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/SubUZero.lean,47,AbsoluteShtuka
 C.1,29,"Chart, shift, lift and integral matrices",ArithmeticProofFramework.intMatrixCast,definition,src/lean/Foundations/ArithmeticFoundation/SubmoduleSystems/LatticeSystemsAndDegrees/GeneralPosition.lean,19,AbsoluteShtuka
 C.1,29,Generation condition for the lattices in a chart,ArithmeticProofFramework.LatticeSystem.GeneralPositionImpl,definition,src/lean/Foundations/ArithmeticFoundation/SubmoduleSystems/LatticeSystemsAndDegrees/GeneralPosition.lean,246,AbsoluteShtuka
-C.2,29,Convergence of the truncated local sum,ArithmeticProofFramework.SupCommLeSupOfLeLeftTheory.tendsto_gt_hpure_pure,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/HpurePure.lean,67,AbsoluteShtuka
-C.2,29,Finite estimate and passage to the limit,ArithmeticProofFramework.SupCommLeSupOfLeLeftTheory.e_nn_real_bound_step_rank_integrals,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/HpurePure.lean,131,AbsoluteShtuka
-C.2,29,Finite estimate and passage to the limit,ArithmeticProofFramework.SupCommLeSupOfLeLeftTheory.e_nn_real_bound_matrix,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/Matrix.lean,53,AbsoluteShtuka
+C.2,30,Convergence of the truncated local sum,ArithmeticProofFramework.SupCommLeSupOfLeLeftTheory.tendsto_gt_hpure_pure,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/HpurePure.lean,67,AbsoluteShtuka
+C.2,30,Finite estimate and passage to the limit,ArithmeticProofFramework.SupCommLeSupOfLeLeftTheory.e_nn_real_bound_step_rank_integrals,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/HpurePure.lean,131,AbsoluteShtuka
+C.2,30,Finite estimate and passage to the limit,ArithmeticProofFramework.SupCommLeSupOfLeLeftTheory.e_nn_real_bound_matrix,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/Matrix.lean,53,AbsoluteShtuka
 C.3,30,The all-prime estimate before the choice of special fibres,AbsoluteShtuka.Construction.assemble,definition,src/lean/AbsoluteShtuka/Construction/Assembly.lean,17,AbsoluteShtuka
 C.3,30,The all-prime estimate before the choice of special fibres,ArithmeticProofFramework.PowerInvariantGaussianModel.matrix_le_enn_real,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/MatrixLeENNReal.lean,18,AbsoluteShtuka
-C.4,30,Prime-field realization,AbsoluteShtuka.Construction.primeModel,definition,src/lean/AbsoluteShtuka/Construction/Descent.lean,57,AbsoluteShtuka
-C.4,30,Prime-field realization,ArithmeticProofFramework.ClosedSubmoduleSystem.DepSubalgebraEndDegreeDepData.rel_identity_dep_subalgebra_end_degree_dep_data,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/DepSubalgebraEndDegreeDepData.lean,84,AbsoluteShtuka
-C.4,30,Prime-field realization,ArithmeticProofFramework.PowerInvariantGaussianModel.LocalImpl.nonempty_residue_data_zmod,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/IntCastSurjectiveAct.lean,81,AbsoluteShtuka
-C.5,30,Measured extension of scalars,AbsoluteShtuka.Construction.extend,definition,src/lean/AbsoluteShtuka/Construction/Descent.lean,29,AbsoluteShtuka
-C.5,30,Measured extension of scalars,AbsoluteShtuka.Construction.change,definition,src/lean/AbsoluteShtuka/Construction/Descent.lean,59,AbsoluteShtuka
-C.5,30,Measured extension of scalars,AbsoluteShtuka.Construction.geometric,definition,src/lean/AbsoluteShtuka/Construction/Descent.lean,62,AbsoluteShtuka
-C.5,30,Measured extension of scalars,Arithmetic.AllDegreesForm.app_card,theorem,src/lean/Foundations/ArithmeticFoundation/GaloisGaussianGeometry/BaseGeometryExistence/BaseChangeHom.lean,359,AbsoluteShtuka
-C.5,30,Measured extension of scalars,ArithmeticProofFramework.GaussianGeometry.SubSubgroupEquivTopPairData,inductive,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/FiltrationStepCardinality.lean,43,AbsoluteShtuka
-C.5,30,Measured extension structure including regular representation,ArithmeticProofFramework.FiniteMassSubmoduleSystem.BaseChange,inductive,src/lean/Foundations/ArithmeticFoundation/SubmoduleSystems/FiniteMassSystems/BaseChange.lean,17,AbsoluteShtuka
-C.5,30,Existence of measured extension to an algebraic field extension,ArithmeticProofFramework.FiniteMassSubmoduleSystem.exists_base_change,theorem,src/lean/Foundations/ArithmeticFoundation/SubmoduleSystems/FiniteMassSystems/BaseChange.lean,31,AbsoluteShtuka
-C.5,30,Measured extension of scalars,ArithmeticProofFramework.FiniteMassSubmoduleSystem.BaseChange.app_identity_base_change,theorem,src/lean/Foundations/ArithmeticFoundation/SubmoduleSystems/FiniteMassSystems/BaseChange.lean,94,AbsoluteShtuka
-C.6,30,Basis change and the Frobenius rank law,AbsoluteShtuka.Construction.rank_extension,theorem,src/lean/AbsoluteShtuka/Construction/Descent.lean,46,AbsoluteShtuka
-C.6,30,Basis change and the Frobenius rank law,AbsoluteShtuka.Construction.prime_frobenius,theorem,src/lean/AbsoluteShtuka/Construction/Descent.lean,65,AbsoluteShtuka
-C.4,31,"Assemble, normalize and restrict without changing image ranks",AbsoluteShtuka.Construction.base,definition,src/lean/AbsoluteShtuka/Construction/Assembly.lean,42,AbsoluteShtuka
-C.4,31,"Assemble, normalize and restrict without changing image ranks",AbsoluteShtuka.Construction.raw,definition,src/lean/AbsoluteShtuka/Construction/Assembly.lean,43,AbsoluteShtuka
-C.4,31,"Assemble, normalize and restrict without changing image ranks",AbsoluteShtuka.Construction.raw_frobenius,theorem,src/lean/AbsoluteShtuka/Construction/Assembly.lean,44,AbsoluteShtuka
-C.4,31,"Assemble, normalize and restrict without changing image ranks",AbsoluteShtuka.Construction.omega,definition,src/lean/AbsoluteShtuka/Construction/Assembly.lean,46,AbsoluteShtuka
-C.4,31,"Assemble, normalize and restrict without changing image ranks",AbsoluteShtuka.Construction.frobenius,theorem,src/lean/AbsoluteShtuka/Construction/Assembly.lean,47,AbsoluteShtuka
-C.4,31,"Assemble, normalize and restrict without changing image ranks",AbsoluteShtuka.Ranks.Hull.minimal,definition,src/lean/AbsoluteShtuka/Construction/Generation.lean,27,AbsoluteShtuka
-C.4,31,"Assemble, normalize and restrict without changing image ranks",AbsoluteShtuka.Ranks.Hull.profile,theorem,src/lean/AbsoluteShtuka/Construction/Generation.lean,57,AbsoluteShtuka
-C.4,31,"Assemble, normalize and restrict without changing image ranks",AbsoluteShtuka.Ranks.Hull.minimal_frob,theorem,src/lean/AbsoluteShtuka/Construction/Generation.lean,64,AbsoluteShtuka
-C.4,31,"Assemble, normalize and restrict without changing image ranks",AbsoluteShtuka.Construction.normalize,definition,src/lean/AbsoluteShtuka/Construction/Normalization.lean,43,AbsoluteShtuka
-D.1,31,Finite-step density forces the entire continuous lift,AbsoluteShtuka.Recognition.lift_unique,theorem,src/lean/AbsoluteShtuka/Recognition/Multiplicity.lean,12,AbsoluteShtuka.All
-D.2,31,A countable dense family of cuts,AbsoluteShtuka.Approximation.count_cuts,theorem,src/lean/AbsoluteShtuka/Approximation/CountCuts.lean,34,AbsoluteShtuka.All
-D.2,31,Countable approximation in each rational arity,AbsoluteShtuka.Approximation.dense_terms,theorem,src/lean/AbsoluteShtuka/Approximation/FiniteTerms.lean,119,AbsoluteShtuka.All
-D.2,31,Countably many chart labels,AbsoluteShtuka.Approximation.count_charts,theorem,src/lean/AbsoluteShtuka/Approximation/LocalFlat.lean,19,AbsoluteShtuka.All
-D.2,31,Separability of admissible filtrations,AbsoluteShtuka.Approximation.marked_separable,theorem,src/lean/AbsoluteShtuka/Approximation/QuantileSpace.lean,53,AbsoluteShtuka.All
-D.2,31,Coordinate renaming commutes with reduction,AbsoluteShtuka.Approximation.red_rename,theorem,src/lean/AbsoluteShtuka/Approximation/SpecialTerms.lean,23,AbsoluteShtuka.All
-D.2,31,Countable approximation under special minimality,AbsoluteShtuka.Approximation.special_dense,theorem,src/lean/AbsoluteShtuka/Approximation/SpecialTerms.lean,46,AbsoluteShtuka.All
-D.2,31,Countable approximation for every verified special fibre,AbsoluteShtuka.Approximation.verified_dense,theorem,src/lean/AbsoluteShtuka/Approximation/SpecialTerms.lean,78,AbsoluteShtuka.All
-E.1,32,"Support, morphisms and exact recovery by lower cuts",AbsoluteShtuka.Profiles.Threshold.detects,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,406,AbsoluteShtuka.All
-E.1,32,"Support, morphisms and exact recovery by lower cuts",AbsoluteShtuka.Profiles.Threshold.supports,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,421,AbsoluteShtuka.All
-E.1,32,"Support, morphisms and exact recovery by lower cuts",AbsoluteShtuka.Profiles.Threshold.divisible,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,430,AbsoluteShtuka.All
-E.1,32,"Support, morphisms and exact recovery by lower cuts",AbsoluteShtuka.Profiles.Threshold.unique,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,443,AbsoluteShtuka.All
-E.1,32,"Support, morphisms and exact recovery by lower cuts",AbsoluteShtuka.Profiles.Threshold.maps_iff,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,459,AbsoluteShtuka.All
-E.1,32,"Support, morphisms and exact recovery by lower cuts",AbsoluteShtuka.Profiles.Threshold.iso_iff,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,462,AbsoluteShtuka.All
-E.1,32,"Support, morphisms and exact recovery by lower cuts",AbsoluteShtuka.Profiles.Threshold.order,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,474,AbsoluteShtuka.All
-E.1,32,"Support, morphisms and exact recovery by lower cuts",AbsoluteShtuka.Profiles.Threshold.reconstruct,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,483,AbsoluteShtuka.All
-E.1,32,"Support, morphisms and exact recovery by lower cuts",AbsoluteShtuka.Profiles.Threshold.realizes,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,494,AbsoluteShtuka.All
-E.1,32,"Support, morphisms and exact recovery by lower cuts",AbsoluteShtuka.Profiles.Threshold.distinguishes,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,502,AbsoluteShtuka.All
-E.1,32,"Support, morphisms and exact recovery by lower cuts",AbsoluteShtuka.Profiles.Threshold.insufficient,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,509,AbsoluteShtuka.All
-E.1,32,Exact supports at all four thresholds in the diagram,AbsoluteShtuka.Profiles.Threshold.diagram,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,530,AbsoluteShtuka.All
-9.3,17,Value of the empty profile at each prime,AbsoluteShtuka.Profiles.empty_case,theorem,src/lean/AbsoluteShtuka/Profiles/Separation.lean,49,AbsoluteShtuka.All
-9.3,17,Value of the full profile at each prime,AbsoluteShtuka.Profiles.unit_case,theorem,src/lean/AbsoluteShtuka/Profiles/Separation.lean,51,AbsoluteShtuka.All
-9.3,17,Direction of the obstruction under injectivity on unary submodules,AbsoluteShtuka.Profiles.no_morphism,theorem,src/lean/AbsoluteShtuka/Profiles/Separation.lean,54,AbsoluteShtuka.All
+Input C.4,30,Prime-field realization,AbsoluteShtuka.Construction.primeModel,definition,src/lean/AbsoluteShtuka/Construction/Descent.lean,57,AbsoluteShtuka
+Input C.4,30,Prime-field realization,ArithmeticProofFramework.ClosedSubmoduleSystem.DepSubalgebraEndDegreeDepData.rel_identity_dep_subalgebra_end_degree_dep_data,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/DepSubalgebraEndDegreeDepData.lean,84,AbsoluteShtuka
+Input C.4,30,Prime-field realization,ArithmeticProofFramework.PowerInvariantGaussianModel.LocalImpl.nonempty_residue_data_zmod,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/IntCastSurjectiveAct.lean,81,AbsoluteShtuka
+C.5,31,Measured extension of scalars,AbsoluteShtuka.Construction.extend,definition,src/lean/AbsoluteShtuka/Construction/Descent.lean,29,AbsoluteShtuka
+C.5,31,Measured extension of scalars,AbsoluteShtuka.Construction.change,definition,src/lean/AbsoluteShtuka/Construction/Descent.lean,59,AbsoluteShtuka
+C.5,31,Measured extension of scalars,AbsoluteShtuka.Construction.geometric,definition,src/lean/AbsoluteShtuka/Construction/Descent.lean,62,AbsoluteShtuka
+C.5,31,Measured extension of scalars,Arithmetic.AllDegreesForm.app_card,theorem,src/lean/Foundations/ArithmeticFoundation/GaloisGaussianGeometry/BaseGeometryExistence/BaseChangeHom.lean,359,AbsoluteShtuka
+C.5,31,Measured extension of scalars,ArithmeticProofFramework.GaussianGeometry.SubSubgroupEquivTopPairData,inductive,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/FiltrationStepCardinality.lean,43,AbsoluteShtuka
+C.5,31,Measured extension structure including regular representation,ArithmeticProofFramework.FiniteMassSubmoduleSystem.BaseChange,inductive,src/lean/Foundations/ArithmeticFoundation/SubmoduleSystems/FiniteMassSystems/BaseChange.lean,17,AbsoluteShtuka
+C.5,31,Existence of measured extension to an algebraic field extension,ArithmeticProofFramework.FiniteMassSubmoduleSystem.exists_base_change,theorem,src/lean/Foundations/ArithmeticFoundation/SubmoduleSystems/FiniteMassSystems/BaseChange.lean,31,AbsoluteShtuka
+C.5,31,Measured extension of scalars,ArithmeticProofFramework.FiniteMassSubmoduleSystem.BaseChange.app_identity_base_change,theorem,src/lean/Foundations/ArithmeticFoundation/SubmoduleSystems/FiniteMassSystems/BaseChange.lean,94,AbsoluteShtuka
+C.6,31,Basis change and the Frobenius rank law,AbsoluteShtuka.Construction.rank_extension,theorem,src/lean/AbsoluteShtuka/Construction/Descent.lean,46,AbsoluteShtuka
+C.6,31,Basis change and the Frobenius rank law,AbsoluteShtuka.Construction.prime_frobenius,theorem,src/lean/AbsoluteShtuka/Construction/Descent.lean,65,AbsoluteShtuka
+§C.4,32,"Assemble, normalize and restrict without changing image ranks",AbsoluteShtuka.Construction.base,definition,src/lean/AbsoluteShtuka/Construction/Assembly.lean,42,AbsoluteShtuka
+§C.4,32,"Assemble, normalize and restrict without changing image ranks",AbsoluteShtuka.Construction.raw,definition,src/lean/AbsoluteShtuka/Construction/Assembly.lean,43,AbsoluteShtuka
+§C.4,32,"Assemble, normalize and restrict without changing image ranks",AbsoluteShtuka.Construction.raw_frobenius,theorem,src/lean/AbsoluteShtuka/Construction/Assembly.lean,44,AbsoluteShtuka
+§C.4,32,"Assemble, normalize and restrict without changing image ranks",AbsoluteShtuka.Construction.omega,definition,src/lean/AbsoluteShtuka/Construction/Assembly.lean,46,AbsoluteShtuka
+§C.4,32,"Assemble, normalize and restrict without changing image ranks",AbsoluteShtuka.Construction.frobenius,theorem,src/lean/AbsoluteShtuka/Construction/Assembly.lean,47,AbsoluteShtuka
+§C.4,32,"Assemble, normalize and restrict without changing image ranks",AbsoluteShtuka.Ranks.Hull.minimal,definition,src/lean/AbsoluteShtuka/Construction/Generation.lean,27,AbsoluteShtuka
+§C.4,32,"Assemble, normalize and restrict without changing image ranks",AbsoluteShtuka.Ranks.Hull.profile,theorem,src/lean/AbsoluteShtuka/Construction/Generation.lean,57,AbsoluteShtuka
+§C.4,32,"Assemble, normalize and restrict without changing image ranks",AbsoluteShtuka.Ranks.Hull.minimal_frob,theorem,src/lean/AbsoluteShtuka/Construction/Generation.lean,64,AbsoluteShtuka
+§C.4,32,"Assemble, normalize and restrict without changing image ranks",AbsoluteShtuka.Construction.normalize,definition,src/lean/AbsoluteShtuka/Construction/Normalization.lean,43,AbsoluteShtuka
+D.1,32,Finite-step density forces the entire continuous lift,AbsoluteShtuka.Recognition.lift_unique,theorem,src/lean/AbsoluteShtuka/Recognition/Multiplicity.lean,12,AbsoluteShtuka.All
+D.2,32,A countable dense family of cuts,AbsoluteShtuka.Approximation.count_cuts,theorem,src/lean/AbsoluteShtuka/Approximation/CountCuts.lean,34,AbsoluteShtuka.All
+D.2,32,Countable approximation in each rational arity,AbsoluteShtuka.Approximation.dense_terms,theorem,src/lean/AbsoluteShtuka/Approximation/FiniteTerms.lean,119,AbsoluteShtuka.All
+D.2,32,Countably many chart labels,AbsoluteShtuka.Approximation.count_charts,theorem,src/lean/AbsoluteShtuka/Approximation/LocalFlat.lean,19,AbsoluteShtuka.All
+D.2,32,Separability of admissible filtrations,AbsoluteShtuka.Approximation.marked_separable,theorem,src/lean/AbsoluteShtuka/Approximation/QuantileSpace.lean,53,AbsoluteShtuka.All
+D.2,32,Coordinate renaming commutes with reduction,AbsoluteShtuka.Approximation.red_rename,theorem,src/lean/AbsoluteShtuka/Approximation/SpecialTerms.lean,23,AbsoluteShtuka.All
+D.2,32,Countable approximation under special minimality,AbsoluteShtuka.Approximation.special_dense,theorem,src/lean/AbsoluteShtuka/Approximation/SpecialTerms.lean,46,AbsoluteShtuka.All
+D.2,32,Countable approximation for every verified special fibre,AbsoluteShtuka.Approximation.verified_dense,theorem,src/lean/AbsoluteShtuka/Approximation/SpecialTerms.lean,78,AbsoluteShtuka.All
+E.1,33,"Support, morphisms and exact recovery by lower cuts",AbsoluteShtuka.Profiles.Threshold.detects,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,406,AbsoluteShtuka.All
+E.1,33,"Support, morphisms and exact recovery by lower cuts",AbsoluteShtuka.Profiles.Threshold.supports,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,421,AbsoluteShtuka.All
+E.1,33,"Support, morphisms and exact recovery by lower cuts",AbsoluteShtuka.Profiles.Threshold.divisible,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,430,AbsoluteShtuka.All
+E.1,33,"Support, morphisms and exact recovery by lower cuts",AbsoluteShtuka.Profiles.Threshold.unique,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,443,AbsoluteShtuka.All
+E.1,33,"Support, morphisms and exact recovery by lower cuts",AbsoluteShtuka.Profiles.Threshold.maps_iff,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,459,AbsoluteShtuka.All
+E.1,33,"Support, morphisms and exact recovery by lower cuts",AbsoluteShtuka.Profiles.Threshold.iso_iff,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,462,AbsoluteShtuka.All
+E.1,33,"Support, morphisms and exact recovery by lower cuts",AbsoluteShtuka.Profiles.Threshold.order,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,474,AbsoluteShtuka.All
+E.1,33,"Support, morphisms and exact recovery by lower cuts",AbsoluteShtuka.Profiles.Threshold.reconstruct,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,483,AbsoluteShtuka.All
+E.1,33,"Support, morphisms and exact recovery by lower cuts",AbsoluteShtuka.Profiles.Threshold.realizes,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,494,AbsoluteShtuka.All
+E.1,33,"Support, morphisms and exact recovery by lower cuts",AbsoluteShtuka.Profiles.Threshold.distinguishes,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,502,AbsoluteShtuka.All
+E.1,33,"Support, morphisms and exact recovery by lower cuts",AbsoluteShtuka.Profiles.Threshold.insufficient,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,509,AbsoluteShtuka.All
+E.1,33,Exact supports at all four thresholds in the diagram,AbsoluteShtuka.Profiles.Threshold.diagram,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,530,AbsoluteShtuka.All
+9.3,18,Value of the empty profile at each prime,AbsoluteShtuka.Profiles.empty_case,theorem,src/lean/AbsoluteShtuka/Profiles/Separation.lean,49,AbsoluteShtuka.All
+9.3,18,Value of the full profile at each prime,AbsoluteShtuka.Profiles.unit_case,theorem,src/lean/AbsoluteShtuka/Profiles/Separation.lean,51,AbsoluteShtuka.All
+9.3,18,Direction of the obstruction under injectivity on unary submodules,AbsoluteShtuka.Profiles.no_morphism,theorem,src/lean/AbsoluteShtuka/Profiles/Separation.lean,54,AbsoluteShtuka.All
 9.4,18,Preservation of the rational and special data,AbsoluteShtuka.Profiles.retained,theorem,src/lean/AbsoluteShtuka/Profiles/Boundary.lean,19,AbsoluteShtuka.All
 9.4,18,Unchanged reductions give identical ranks,AbsoluteShtuka.Recognition.same_ranks,theorem,src/lean/AbsoluteShtuka/Recognition/Thresholds.lean,138,AbsoluteShtuka.All
 B.3,28,Operations on admissible finite paths,ArithmeticProofFramework.PlusAevalIffScaleMoveAddData,inductive,src/lean/Foundations/ArithmeticFoundation/GaussianModelRealization/PartitionPaths/BlockCopies.lean,208,AbsoluteShtuka
@@ -408,16 +408,16 @@ B.3,28,Operations required by the representation input,ArithmeticProofFramework.
 B.4,28,The common limit as the time origin tends to infinity,ArithmeticProofFramework.GaussianSeedModel.exists_at_top_tendsto,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/UpTopStart.lean,20,AbsoluteShtuka
 B.4,28,Distance after lifting the origin,ArithmeticProofFramework.GaussianSeedModel.IsAdmissibleSubringCondition.distance_of_lift,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/UpTopStart.lean,80,AbsoluteShtuka
 B.4,28,Addition under the admissibility assumptions,ArithmeticProofFramework.GaussianSeedModel.IsAdmissibleSubringCondition.add,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/UpTopStart.lean,106,AbsoluteShtuka
-B.5,28,Common array realization and its test limits,ArithmeticProofFramework.RepresentedGaussianModel.exists_matrix_model,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/CentralLimitModels/DoubleModel.lean,28,AbsoluteShtuka
-B.5,28,Gaussian law after replication,ArithmeticProofFramework.RepresentedGaussianModel.IsAdmissibleTendstoCondition.uniform_mordell_count_sharp_iff_root,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/CentralLimitModels/DoubleModel.lean,86,AbsoluteShtuka
-B.5,28,Compatibility with the generated submodule system,ArithmeticProofFramework.RepresentedGaussianModel.IsAdmissibleTendstoCondition.sub_eq_submodule_system,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/CentralLimitModels/DoubleModel.lean,125,AbsoluteShtuka
-B.5,28,Addition in the replicated model,ArithmeticProofFramework.RepresentedGaussianModel.IsAdmissibleTendstoCondition.add,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/CentralLimitModels/DoubleModel.lean,155,AbsoluteShtuka
-B.5,28,Lifting in the replicated model,ArithmeticProofFramework.RepresentedGaussianModel.IsAdmissibleTendstoCondition.lift,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/CentralLimitModels/DoubleModel.lean,158,AbsoluteShtuka
-B.5,28,Distance after lifting in the replicated model,ArithmeticProofFramework.RepresentedGaussianModel.IsAdmissibleTendstoCondition.distance_of_lift,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/CentralLimitModels/DoubleModel.lean,166,AbsoluteShtuka
+B.5,29,Common array realization and its test limits,ArithmeticProofFramework.RepresentedGaussianModel.exists_matrix_model,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/CentralLimitModels/DoubleModel.lean,28,AbsoluteShtuka
+B.5,29,Gaussian law after replication,ArithmeticProofFramework.RepresentedGaussianModel.IsAdmissibleTendstoCondition.uniform_mordell_count_sharp_iff_root,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/CentralLimitModels/DoubleModel.lean,86,AbsoluteShtuka
+B.5,29,Compatibility with the generated submodule system,ArithmeticProofFramework.RepresentedGaussianModel.IsAdmissibleTendstoCondition.sub_eq_submodule_system,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/CentralLimitModels/DoubleModel.lean,125,AbsoluteShtuka
+B.5,29,Addition in the replicated model,ArithmeticProofFramework.RepresentedGaussianModel.IsAdmissibleTendstoCondition.add,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/CentralLimitModels/DoubleModel.lean,155,AbsoluteShtuka
+B.5,29,Lifting in the replicated model,ArithmeticProofFramework.RepresentedGaussianModel.IsAdmissibleTendstoCondition.lift,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/CentralLimitModels/DoubleModel.lean,158,AbsoluteShtuka
+B.5,29,Distance after lifting in the replicated model,ArithmeticProofFramework.RepresentedGaussianModel.IsAdmissibleTendstoCondition.distance_of_lift,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/CentralLimitModels/DoubleModel.lean,166,AbsoluteShtuka
 C.1,29,Subgroups indexed by the level of a chart,ArithmeticProofFramework.ClosedSubUZeroData.subGrpOver,definition,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/SubUZero.lean,44,AbsoluteShtuka
 C.1,29,Decreasing dependence on the level,ArithmeticProofFramework.ClosedSubUZeroData.antitone_in_proof_step_rank_integrals,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/AntitoneScaling.lean,33,AbsoluteShtuka
 C.1,29,Comparison of the directed indices in the range,ArithmeticProofFramework.ClosedSubmoduleSystem.range_gt_rel,theorem,src/lean/Foundations/ArithmeticFoundation/GaussianModels/StepRankIntegrals/RangeGtRel.lean,169,AbsoluteShtuka
-A.1,25,Application of the two Gaussian descriptions in the converse direction,AbsoluteShtuka.Correspondence.field,definition,src/lean/AbsoluteShtuka/Results/Correspondence.lean,22,AbsoluteShtuka
+A.1,26,Application of the two Gaussian descriptions in the converse direction,AbsoluteShtuka.Correspondence.field,definition,src/lean/AbsoluteShtuka/Results/Correspondence.lean,22,AbsoluteShtuka
 14.1,24,The labelled reductions remain fixed while the graph moves,AbsoluteShtuka.Realization.fixes_reductions,theorem,src/lean/AbsoluteShtuka/Realization/Conclusion.lean,26,AbsoluteShtuka.All
 14.1,24,Recovery of a reduction from the identity-output query,AbsoluteShtuka.Realization.label_value,theorem,src/lean/AbsoluteShtuka/Realization/Concrete.lean,40,AbsoluteShtuka.All
 14.1,24,The label query itself is fixed under the coefficient twist,AbsoluteShtuka.Realization.label_fixed,theorem,src/lean/AbsoluteShtuka/Realization/Concrete.lean,45,AbsoluteShtuka.All
@@ -433,8 +433,8 @@ A.1,25,Application of the two Gaussian descriptions in the converse direction,Ab
 6.2,11,Local exponents in the two one-column calculations,AbsoluteShtuka.Reader.budget_exponents,theorem,src/lean/AbsoluteShtuka/All.lean,149,AbsoluteShtuka.All
 10.2,19,"Prime exponents for 12, 45, 81 and 243",AbsoluteShtuka.Reader.panel_exponents,theorem,src/lean/AbsoluteShtuka/All.lean,155,AbsoluteShtuka.All
 10.2,19,Two actual depth realizations with identical listed answers and different answers at 243,AbsoluteShtuka.Reader.panel_readings,theorem,src/lean/AbsoluteShtuka/All.lean,170,AbsoluteShtuka.All
-A.2,25,Cost-preserving equivalence of the two allocation types including empty index sets,AbsoluteShtuka.Correspondence.table_equivalence,theorem,src/lean/AbsoluteShtuka/Results/Correspondence.lean,87,AbsoluteShtuka
-D.1,31,Integral formula for the squared distance to the rounded filtration,ArithmeticProofFramework.IntegrableSqMeasureTheory.inl_bound_eq_integral,theorem,src/lean/Foundations/ArithmeticFoundation/SubmoduleSystems/L2Filtrations/NormLePow.lean,82,AbsoluteShtuka
-D.1,31,Mean-square convergence with step 1/(n+1) and clipping to the interval from -n to n,ArithmeticProofFramework.IntegrableSqMeasureTheory.tendsto_gt_at_top_norm_le_pow,theorem,src/lean/Foundations/ArithmeticFoundation/SubmoduleSystems/L2Filtrations/NormLePow.lean,60,AbsoluteShtuka
-D.1,31,Density of filtrations with finite range,ArithmeticProofFramework.L2Filtration.dense_range_in_proof,theorem,src/lean/Foundations/ArithmeticFoundation/ArakelovDegreeBounds/BoundedStepFiltrations/OfApply.lean,146,AbsoluteShtuka
-10.3,19,Exact cardinality of the positive profiles consistent with a prescribed panel at a fixed starting profile,AbsoluteShtuka.Profiles.DepthTest.fibre_cardinal,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,348,AbsoluteShtuka.All
+A.2,26,Cost-preserving equivalence of the two allocation types including empty index sets,AbsoluteShtuka.Correspondence.table_equivalence,theorem,src/lean/AbsoluteShtuka/Results/Correspondence.lean,87,AbsoluteShtuka
+D.1,32,Integral formula for the squared distance to the rounded filtration,ArithmeticProofFramework.IntegrableSqMeasureTheory.inl_bound_eq_integral,theorem,src/lean/Foundations/ArithmeticFoundation/SubmoduleSystems/L2Filtrations/NormLePow.lean,82,AbsoluteShtuka
+D.1,32,Mean-square convergence with step 1/(n+1) and clipping to the interval from -n to n,ArithmeticProofFramework.IntegrableSqMeasureTheory.tendsto_gt_at_top_norm_le_pow,theorem,src/lean/Foundations/ArithmeticFoundation/SubmoduleSystems/L2Filtrations/NormLePow.lean,60,AbsoluteShtuka
+D.1,32,Density of filtrations with finite range,ArithmeticProofFramework.L2Filtration.dense_range_in_proof,theorem,src/lean/Foundations/ArithmeticFoundation/ArakelovDegreeBounds/BoundedStepFiltrations/OfApply.lean,146,AbsoluteShtuka
+10.3,20,Exact cardinality of the positive profiles consistent with a prescribed panel at a fixed starting profile,AbsoluteShtuka.Profiles.DepthTest.fibre_cardinal,theorem,src/lean/AbsoluteShtuka/Profiles/Comparisons.lean,348,AbsoluteShtuka.All

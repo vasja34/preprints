@@ -268,7 +268,11 @@ def test_no_script(browser, tmp_path):
         assert page.locator(".rail a").first.get_attribute("href") == "#object"
         assert page.locator("#object-title").is_visible()
         assert not page.locator(".live:visible").count()
-        assert page.locator("details").count() == 5
+        assert page.locator("section details").count() == 5
+        page.locator("#figure-guide summary").press("Enter")
+        assert page.locator("#figure-guide p:visible").count() == 9
+        assert "They first differ at 27" in page.inner_text("#figure-guide")
+        assert page.locator('#figure-guide a[href^="absolute-shtuka-companion.pdf#page="]').count() == 9
         assert page.inner_text("#mass") == "½"
         assert page.inner_text("#gap-sum") == "1/2 − 0 = 1/2"
         assert page.inner_text("#rank-t") == "Rank 1"
