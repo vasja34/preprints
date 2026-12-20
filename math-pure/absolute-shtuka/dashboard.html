@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2fPv7uiJenncry14jCaYnhF/HKu1YYg8SXriKtl3z0E=' 'sha256-JeVzSYJFA2OruUwHrYFEpnq/Y3J8gz4341ifO39DbPY='; style-src 'sha256-4bfO6ql0Or5wJYZP8yTmEhxjFkm6HljoS2/eL+EGsZs='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2fPv7uiJenncry14jCaYnhF/HKu1YYg8SXriKtl3z0E=' 'sha256-93VkPgz7Coo5NOivIpbm6JXhWIBUXXg4Oe2J8Z9Wq34='; style-src 'sha256-4bfO6ql0Or5wJYZP8yTmEhxjFkm6HljoS2/eL+EGsZs='; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
 <title>Absolute Shtukas over Spec ℤ: Which Data Determine the Object? · Reader Lab</title>
 <style>:root {
@@ -601,7 +601,7 @@ html.ready .only-static { display:none }
     <p id="static-book" class="only-static">Static view. At ×27 the first kernel measures 2 and the second measures 3.</p>
    </div>
   </div>
-  <p class="paper-route"><a href="absolute-shtuka-companion.pdf#page=2">Start with the two notebooks</a> · <a href="absolute-shtuka.pdf#page=3">Read the three main results</a> · <a href="#results">See the scope of each result</a></p>
+  <p class="paper-route"><a href="absolute-shtuka-companion.pdf#page=2">Start with the two notebooks</a> · <a href="#build-omega">Build Ω in six steps</a> · <a href="absolute-shtuka.pdf#page=3">Read the three main results</a> · <a href="#results">See the scope of each result</a></p>
   <div class="story origins">
    <div><h2>What is a shtuka?</h2>
     <p>A classical shtuka compares a family of vector spaces with a copy transformed by Frobenius. The comparison is reversible away from a few marked points.</p>
@@ -669,6 +669,41 @@ html.ready .only-static { display:none }
   </div>
  </div>
  <p class="atlas-key">A full plate represents one unit. The coloured part of its face shows the measurement. The marked half stays fixed as a reference. In Prescribe, the kernel belongs to the entire local module.</p>
+<div id="build-omega" class="walk" role="region" aria-labelledby="omega-title" tabindex="-1">
+  <h2 id="omega-title">How to build Ω, step by step</h2>
+  <p>Follow the same half through <a href="absolute-shtuka-companion.pdf#page=6">Chapter 5 of the companion</a>. Each step below opens its illustrated page. The experiments let you check individual calculations. The passage to a single system at every prime also uses infinite limits.</p>
+  <ol>
+   <li><strong><a href="absolute-shtuka-companion.pdf#page=6">Add two halves.</a></strong> Their sum weighs ½ or ¾. <a href="#overlap">Change the overlap</a> to see why.</li>
+   <li><strong><a href="absolute-shtuka-companion.pdf#page=7">Build a three-letter card.</a></strong> Give each card its own bits. Keep the same bits when you refine the test. Try the ruler below.</li>
+   <li><strong><a href="absolute-shtuka-companion.pdf#page=8">Realize the readings.</a></strong> Use scaled copies to control joint measurements. The second representation gives the common rational space. <a href="#cut">Find its central cut.</a></li>
+   <li><strong><a href="absolute-shtuka-companion.pdf#page=9">Visit every prime.</a></strong> At 3 the local half loses another half of output per layer. The reduced half vanishes when tripled. <a href="#gap">Compare the two routes.</a></li>
+   <li><strong><a href="absolute-shtuka-companion.pdf#page=10">Move a vector.</a></strong> Start from Ω₀. Put entries in a sequence and <a href="#motion">shift left</a>. Each reduction stays fixed as a subspace.</li>
+   <li><strong><a href="absolute-shtuka-companion.pdf#page=11">Trim twice.</a></strong> Retain the required local lattices and closed pieces, then the family they force in the whole module. This gives Ω. <a href="#depth">Can another module agree?</a></li>
+  </ol>
+  <div class="family-lab" id="thirds">
+   <div>
+    <p class="kicker">Step 2 · From two answers to three</p>
+    <h3>Can every letter get the same share?</h3>
+    <p>Divide the ruler into equal cells, one for each bit string. Assign A, B or C by the third containing the cell’s left edge. The dashed lines mark exact thirds.</p>
+    <label class="live" for="bits">Bits per string · <output id="bit-count" for="bits">2</output></label>
+    <input class="live" type="range" id="bits" min="2" max="8" value="2" step="1">
+    <p class="only-static">With 3 bits the counts are 3, 3, 2. With 4 bits they are 6, 5, 5.</p>
+   </div>
+   <div>
+    <svg viewBox="0 0 480 140" width="100%" aria-hidden="true">
+     <g font-size="20" text-anchor="middle" fill="currentColor"><text x="80" y="23">A</text><text x="240" y="23">B</text><text x="400" y="23">C</text></g>
+     <rect y="44" width="480" height="62" fill="#417265"/>
+     <rect id="letter-a" y="44" width="240" height="62" fill="#244d88"/>
+     <rect id="letter-b" y="44" x="240" width="120" height="62" fill="#71426e"/>
+     <path id="cells" d="M120 44v62M240 44v62M360 44v62" stroke="white" stroke-width="0.9"/>
+     <path d="M160 31v92M320 31v92" stroke="currentColor" stroke-width="5"/>
+     <path d="M160 31v92M320 31v92" stroke="white" stroke-dasharray="5 4" stroke-width="2"/>
+    </svg>
+    <p id="letter-counts" role="status">4 strings · A gets 2, B gets 1, C gets 1.</p>
+    <p>Each extra bit doubles the number of strings. The counts differ by just one. Its share shrinks from <strong id="letter-share">1/4</strong> towards zero. A power of two is never divisible by three.</p>
+   </div>
+  </div>
+ </div>
  <div class="walk">
   <h2>From one object to a continuum</h2>
   <p><a href="#results">What is built, what is proved and what remains open</a> · <a href="absolute-shtuka.pdf#page=4">Two comparisons</a></p>
@@ -983,7 +1018,7 @@ html.ready .only-static { display:none }
    <div><h3>Why the rank survives</h3>
     <p>Moving right one box replaces the scalar <i>a</i> by <i>a</i><sup>p</sup>. After a shift to the left, multiplying first by <i>a</i> has the same effect as shifting first and then multiplying by <i>a</i><sup>p</sup>.</p>
     <p>When you shift a matrix image, the input shifts too. The coefficients become their <i>p</i>th powers and the measured size stays the same. Each specified reduction shifts onto itself. That is why the rank test can use the very same input for both matrices.</p>
-    <p><a href="absolute-shtuka-companion.pdf#page=6">Picture the shift</a> · <a href="absolute-shtuka.pdf#page=13">Read the proof</a> · <a href="src/lean/AbsoluteShtuka/Realization/Determination.lean">Check the orbit in Lean</a></p>
+    <p><a href="absolute-shtuka-companion.pdf#page=10">Picture the shift</a> · <a href="absolute-shtuka.pdf#page=13">Read the proof</a> · <a href="src/lean/AbsoluteShtuka/Realization/Determination.lean">Check the orbit in Lean</a></p>
    </div>
   </div>
   <div class="joint-test">
@@ -1034,7 +1069,7 @@ html.ready .only-static { display:none }
   <h3>What does generation buy us?</h3>
   <p>Fix the rational and local data of the minimal stream construction. Require compatible special fibres with the rank law and every labelled step equal to the reduction of its rational step. There is then exactly one rank-preserving comparison matching the generating marks. Its image is the generated part. It reaches every distinguished subspace precisely when the target is generated.</p>
   <p class="route"><strong id="onto-result">At 3 the comparison misses the one-sided summands.</strong> The swap fixes every generated subspace but moves a one-sided summand. <a href="absolute-shtuka.pdf#page=16">What generation forces · Proposition 8.4</a>.</p>
-  <p><a href="absolute-shtuka.pdf#page=12">Theorem 7.1</a> · <a href="absolute-shtuka-companion.pdf#page=8">Why no list can contain them all</a></p>
+  <p><a href="absolute-shtuka.pdf#page=12">Theorem 7.1</a> · <a href="absolute-shtuka-companion.pdf#page=13">Why no list can contain them all</a></p>
  </section>
  <section id="profiles" tabindex="-1" aria-labelledby="profiles-title">
   <div class="section-title"><h2 id="profiles-title"><span>09</span> What can we prescribe?</h2><button class="live reset" id="reset-profiles">Reset sizes</button></div>
@@ -1077,7 +1112,7 @@ html.ready .only-static { display:none }
   </div>
   <p>For all primes, a unital map from the product on S to the product on T exists exactly when T is contained in S. It is the unique projection. Keeping the ring at every named rational threshold recovers the complete profile. A single threshold of zero already recovers any profile of zeros and ones.</p>
   <p><a href="absolute-shtuka.pdf#page=18">Why every chain fails</a> · <a href="absolute-shtuka.pdf#page=32">How the unit remembers each prime</a></p>
-  <p><a href="absolute-shtuka.pdf#page=16">Theorem 9.2</a> · <a href="absolute-shtuka-companion.pdf#page=8">Build a kernel</a> · <a href="absolute-shtuka-companion.pdf#page=8">Why injectivity leaves room</a></p>
+  <p><a href="absolute-shtuka.pdf#page=16">Theorem 9.2</a> · <a href="absolute-shtuka-companion.pdf#page=13">Build a kernel</a> · <a href="absolute-shtuka-companion.pdf#page=13">Why injectivity leaves room</a></p>
  </section>
  <section id="depth" tabindex="-1" aria-labelledby="depth-title">
   <div class="section-title"><h2 id="depth-title"><span>10</span> Can a deeper layer hide?</h2><button id="reset-depth" class="reset live">Reset depth</button></div>
@@ -1097,13 +1132,13 @@ html.ready .only-static { display:none }
    </div>
   </div>
   <p class="route">The kernel size is the smaller of the exponent and the depth. The full image index adds the exponent to that size. Seven layers or seven million, any nonempty finite list of nonzero integer multipliers has a largest tested exponent. You can hide the first difference one layer deeper. The sliders show the first five layers.</p>
-  <p><strong>Try the puzzle on the last page of the companion.</strong> The <a href="absolute-shtuka-companion.pdf#page=7">original notebooks</a> have depths 2 and 4. Here the sliders compare neighbouring depths. Set the prime to 3 and the depths to 2 and 3. At 27 the two kernel readings are still 2 and 3. Move to 81. Why does the second reading stay at 3 when the original notebook reaches 4?</p>
+  <p><strong>Try the puzzle on the last page of the companion.</strong> The <a href="absolute-shtuka-companion.pdf#page=12">original notebooks</a> have depths 2 and 4. Here the sliders compare neighbouring depths. Set the prime to 3 and the depths to 2 and 3. At 27 the two kernel readings are still 2 and 3. Move to 81. Why does the second reading stay at 3 when the original notebook reaches 4?</p>
   <h3>What would settle the depth?</h3>
   <p class="route" id="depth-proof">The first power cannot certify depth 1. Test the second power.</p>
   <p>Two unequal depths agree on a list exactly when no exponent exceeds the smaller depth. To certify one profile, cross its depth at each prime. To distinguish every profile, the tested exponents must be unbounded at every prime.</p>
   <p>Fix a positive depth profile. At a prime where no test crosses the depth, you can keep increasing it. One such prime leaves countably many possible profiles if every other prime is settled. Infinitely many such primes leave a continuum of possibilities. This includes an empty set of tests everywhere. <a href="absolute-shtuka.pdf#page=20">Count the profiles in Proposition 10.3</a>.</p>
   <p>Even the complete threshold rings for both readings at the prime itself always report kernel 1 and width 2 in this family. Beyond each finite list choose one of two successive depths independently at every prime. This gives a continuum of realizations with the same readings. For each distinct pair, choose a prime where the depths differ. A higher power separates the pair there. Even a chain of measured full maps at that prime cannot connect them. <a href="absolute-shtuka.pdf#page=20">Read the exact test</a>.</p>
-  <p><a href="absolute-shtuka.pdf#page=19">Theorem 10.1</a> · <a href="absolute-shtuka-companion.pdf#page=7">What happens at 27</a> · <a href="src/python/observations.py">Compare your own multipliers in Python</a></p>
+  <p><a href="absolute-shtuka.pdf#page=19">Theorem 10.1</a> · <a href="absolute-shtuka-companion.pdf#page=12">What happens at 27</a> · <a href="src/python/observations.py">Compare your own multipliers in Python</a></p>
  </section>
  <section id="insight" tabindex="-1" aria-labelledby="insight-title">
 <h2 id="insight-title"><span>11</span> Can yes-or-no questions recover a measurement?</h2>
@@ -1152,9 +1187,9 @@ html.ready .only-static { display:none }
     <p>The <a href="absolute-shtuka.pdf#page=14">extra rules in §8.1</a> ensure the instructions reach enough pieces and limit how those pieces can move while the marks stay fixed. Under these rules, matching every answer in all three systems determines a <a href="absolute-shtuka.pdf#page=3">unique marked isomorphism</a>. The finite experiment here compares just one reading.</p></div>
    <div><h3>Where the recovery ends</h3>
     <p>In a special space W, replace a vector by a function from W to W. For every distinguished subspace U require all entries to belong to U. The entries vary independently inside U. Retain only these repeated conditions and their original measures.</p>
-    <p>We can read back the old conditions using constant functions. All the observations agree. A <a href="absolute-shtuka-companion.pdf#page=11">diagonal argument</a> rules out even a surjection from the old vectors onto the new ones. Allowing different conditions in different positions, as in <a href="#families">the doubling experiment</a>, would change the answer.</p></div>
+    <p>We can read back the old conditions using constant functions. All the observations agree. A <a href="absolute-shtuka-companion.pdf#page=16">diagonal argument</a> rules out even a surjection from the old vectors onto the new ones. Allowing different conditions in different positions, as in <a href="#families">the doubling experiment</a>, would change the answer.</p></div>
   </div>
-  <p class="route"><a href="absolute-shtuka.pdf#page=21">The grid bound</a> · <a href="absolute-shtuka-companion.pdf#page=9">Why strictness matters</a> · <a href="src/lean/AbsoluteShtuka/Recognition/Thresholds.lean">Recognition in Lean</a></p>
+  <p class="route"><a href="absolute-shtuka.pdf#page=21">The grid bound</a> · <a href="absolute-shtuka-companion.pdf#page=14">Why strictness matters</a> · <a href="src/lean/AbsoluteShtuka/Recognition/Thresholds.lean">Recognition in Lean</a></p>
   <h3>How do we know all these rules can hold at once?</h3>
   <ol class="proof-path">
    <li><strong><a href="absolute-shtuka.pdf#page=27">Build the common input.</a></strong> Start from the formal results of Alpöge, Anonymous and Claude. Carry rational measurements and all local tests together through two limits. A representation theorem turns the numbers into subspaces. The cuts and their finite combinations approximate every distinguished rational input.</li>
@@ -1168,7 +1203,7 @@ html.ready .only-static { display:none }
   <p class="kicker">12 &nbsp; / &nbsp; Read further</p>
   <h2>What would a geometric answer add?</h2>
   <p>The <a href="absolute-shtuka.pdf#page=23">union of closed local pieces</a> supports a unique rational vector space structure. On that smaller carrier, multiplication by 27 has zero kernel and reaches every vector in both notebooks. Building the full object Ωᵤ on these carriers is a separate step. Do independently built minimal models have the same marked core? This remains open. The <a href="src/lean/AbsoluteShtuka/Realization/Inside.lean">uniqueness proof</a> concerns rational multiplication on each fixed carrier.</p>
-  <p>The paper proves <a href="absolute-shtuka.pdf#page=24">finite Frobenius orbits of matrix queries</a> and a <a href="absolute-shtuka.pdf#page=25">conditional additive result</a>. An application to <a href="absolute-shtuka-companion.pdf#page=12">motivic gluing</a> would require a geometric comparison and proofs of its hypotheses.</p>
+  <p>The paper proves <a href="absolute-shtuka.pdf#page=24">finite Frobenius orbits of matrix queries</a> and a <a href="absolute-shtuka.pdf#page=25">conditional additive result</a>. An application to <a href="absolute-shtuka-companion.pdf#page=17">motivic gluing</a> would require a geometric comparison and proofs of its hypotheses.</p>
   <p>ULAM.AI reported the numerical existence conclusion in Theorem 5.6(iii) of <cite>Shtukas over Spec ℤ</cite>. The paper reconstructs the witness from earlier results, proves the correspondence of two numerical formulations in both directions and transfers the common calibration to the separate data. The families above separate systems with identical ranks. They also give a test for any proposed geometric interpretation. What would it retain of the kernels and widths? In Scholze’s proposed picture, scales 2 then 3 should compose to scale 6. Our two operators act on different spaces. <a href="absolute-shtuka.pdf#page=25">The geometric comparison</a> remains open here.</p>
   <p><a href="absolute-shtuka.pdf#page=2">Read the construction theorem</a> · <a href="absolute-shtuka.pdf#page=25">Conclusions</a> · <a href="absolute-shtuka.pdf#page=35">References</a> · <a href="absolute-shtuka-companion.pdf#page=3">Three spaces</a> · <a href="src/lean/results.csv">Trace the proofs</a> · <a href="src/lean/AbsoluteShtuka/Realization/NumericalBridge.lean">Compare realizations in Lean</a></p>
   <details id="figure-guide"><summary>Read the companion diagrams as text</summary>
@@ -1176,11 +1211,16 @@ html.ready .only-static { display:none }
    <p><strong><a href="absolute-shtuka-companion.pdf#page=3">Figure 1. Moving the cut</a>.</strong> As the cut on the same bell curve moves from 0 to about 0.67 and then 1.15, the area on its right falls from one half to one quarter to one eighth.</p>
    <p><strong><a href="absolute-shtuka-companion.pdf#page=4">Figure 2. Two routes</a>.</strong> Tripling the rational half before reduction at 3 gives weight one half. Reducing first and then tripling gives zero.</p>
    <p><strong><a href="absolute-shtuka-companion.pdf#page=6">Figure 3. Three directions</a>.</strong> East, north and their sum span a plane of rank 2. Replacing the sum by an upward arrow gives rank 3. Every pair has rank 2 in both arrangements.</p>
-   <p><strong><a href="absolute-shtuka-companion.pdf#page=6">Figure 4. A moving entry</a>.</strong> Each shift moves the only nonzero entry one slot to the left, from position zero to minus one to minus two.</p>
-   <p><strong><a href="absolute-shtuka-companion.pdf#page=7">Figure 5. Two depths</a>.</strong> At multipliers 3, 9, 27 and 81, read kernel size and missed output weight in that order. A, depth 2, gives (1,2), (2,4), (2,5), (2,6). B, depth 4, gives (1,2), (2,4), (3,6), (4,8). They first differ at 27.</p>
-   <p><strong><a href="absolute-shtuka-companion.pdf#page=8">Figure 6. Escaping the list</a>.</strong> At primes 2, 3, 5 and 7 the first four diagonal entries are 1, 0, 0, 1. The new row begins 0, 1, 1, 0. Each further row supplies one more entry to reverse.</p>
-   <p><strong><a href="absolute-shtuka-companion.pdf#page=9">Figure 7. Finer thresholds</a>.</strong> On the quarter grid both lights first turn on at three quarters. On the eighth grid only the weight one half lights up at the threshold five eighths. The other weight equals the threshold.</p>
-   <p><strong><a href="absolute-shtuka-companion.pdf#page=11">Figure 8. Swapping entries</a>.</strong> Allowing all of W in the first slot and only zero in the second changes the rule under a swap. Requiring both entries to lie in U survives a swap. The two entries may differ.</p>
+   <p><strong><a href="absolute-shtuka-companion.pdf#page=6">Figure 4. Adding halves</a>.</strong> Each strip has four equal parts. Reusing the card fills the same two quarters twice. With separate cards the halves share one quarter and their sum fills three quarters.</p>
+   <p><strong><a href="absolute-shtuka-companion.pdf#page=7">Figure 5. Three letters from bits</a>.</strong> A ruler is divided into thirds. At two bits the counts for A, B, C are 2, 1, 1. At three bits they are 3, 3, 2. At four bits they are 6, 5, 5. The cells become narrower and the proportions approach thirds.</p>
+   <p><strong><a href="absolute-shtuka-companion.pdf#page=8">Figure 6. Scaling the copies</a>.</strong> A unit square, four squares of side one half and sixteen squares of side one quarter all have total area one. The side lengths illustrate the scales of the copies.</p>
+   <p><strong><a href="absolute-shtuka-companion.pdf#page=9">Figure 7. One half at 3</a>.</strong> The same rational half feeds two tests at 3. Its local specialization has rank one half. The successive layers each contribute one half. Its special reduction weighs one half, but tripling it gives zero.</p>
+   <p><strong><a href="absolute-shtuka-companion.pdf#page=10">Figure 8. A moving entry</a>.</strong> Each shift moves the only nonzero entry one slot to the left, from position zero to minus one to minus two.</p>
+   <p><strong><a href="absolute-shtuka-companion.pdf#page=11">Figure 9. From the half to Omega</a>.</strong> The rational space M supplies local partners and special reductions at every prime. Together with their laws they give Omega zero. The shift on special sequences and two restrictions of local families yield Omega. The original half and its reduction still weigh one half.</p>
+   <p><strong><a href="absolute-shtuka-companion.pdf#page=12">Figure 10. Two depths</a>.</strong> At multipliers 3, 9, 27 and 81, read kernel size and missed output weight in that order. A, depth 2, gives (1,2), (2,4), (2,5), (2,6). B, depth 4, gives (1,2), (2,4), (3,6), (4,8). They first differ at 27.</p>
+   <p><strong><a href="absolute-shtuka-companion.pdf#page=13">Figure 11. Escaping the list</a>.</strong> At primes 2, 3, 5 and 7 the first four diagonal entries are 1, 0, 0, 1. The new row begins 0, 1, 1, 0. Each further row supplies one more entry to reverse.</p>
+   <p><strong><a href="absolute-shtuka-companion.pdf#page=14">Figure 12. Finer thresholds</a>.</strong> On the quarter grid both lights first turn on at three quarters. On the eighth grid only the weight one half lights up at the threshold five eighths. The other weight equals the threshold.</p>
+   <p><strong><a href="absolute-shtuka-companion.pdf#page=16">Figure 13. Swapping entries</a>.</strong> Allowing all of W in the first slot and only zero in the second changes the rule under a swap. Requiring both entries to lie in U survives a swap. The two entries may differ.</p>
   </details>
   <p class="caption">Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · 20 December 2026</p>
  </footer>
@@ -1204,6 +1244,23 @@ window.shtukaData = {"operations":[[0,0,0,0],[0,1,1,0],[0,2,2,0],[0,3,3,0],[1,0,
     write("answer-" + name, "");
     for (const button of all('[data-guess="' + name + '"]')) button.setAttribute("aria-pressed", "false");
   }
+
+  function showThirds() {
+    const bits = byId("bits").valueAsNumber;
+    const n = 2 ** bits;
+    // Count cells whose left endpoint is below each boundary.
+    const a = Math.ceil(n / 3), ab = Math.ceil(2 * n / 3);
+    const cell = 480 / n;
+    write("bit-count", bits);
+    write("letter-counts", n + " strings · A gets " + a + ", B gets " + (ab - a) + ", C gets " + (n - ab) + ".");
+    write("letter-share", "1/" + n);
+    byId("letter-a").setAttribute("width", a * cell);
+    byId("letter-b").setAttribute("x", a * cell);
+    byId("letter-b").setAttribute("width", (ab - a) * cell);
+    byId("cells").setAttribute("d", Array.from({length: n - 1}, (_, i) => "M" + ((i + 1) * cell) + " 44v62").join(""));
+  }
+  byId("bits").oninput = showThirds;
+  showThirds();
 
   let announce;
   function cut(j, prime) {

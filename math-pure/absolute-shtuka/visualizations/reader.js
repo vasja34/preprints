@@ -15,6 +15,23 @@
     for (const button of all('[data-guess="' + name + '"]')) button.setAttribute("aria-pressed", "false");
   }
 
+  function showThirds() {
+    const bits = byId("bits").valueAsNumber;
+    const n = 2 ** bits;
+    // Count cells whose left endpoint is below each boundary.
+    const a = Math.ceil(n / 3), ab = Math.ceil(2 * n / 3);
+    const cell = 480 / n;
+    write("bit-count", bits);
+    write("letter-counts", n + " strings · A gets " + a + ", B gets " + (ab - a) + ", C gets " + (n - ab) + ".");
+    write("letter-share", "1/" + n);
+    byId("letter-a").setAttribute("width", a * cell);
+    byId("letter-b").setAttribute("x", a * cell);
+    byId("letter-b").setAttribute("width", (ab - a) * cell);
+    byId("cells").setAttribute("d", Array.from({length: n - 1}, (_, i) => "M" + ((i + 1) * cell) + " 44v62").join(""));
+  }
+  byId("bits").oninput = showThirds;
+  showThirds();
+
   let announce;
   function cut(j, prime) {
     byId("prime").value = prime;

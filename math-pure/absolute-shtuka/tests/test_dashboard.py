@@ -62,6 +62,23 @@ def test_bundle(page, tmp_path):
     assert page.locator("#chart-description").text_content().endswith("0.158655.")
 
 
+def test_build_omega(page):
+    links = page.locator("#build-omega li strong a")
+    assert [a.get_attribute("href") for a in links.all()] == [
+        f"absolute-shtuka-companion.pdf#page={p}" for p in range(6, 12)]
+    for k in range(2, 9):
+        page.locator("#bits").fill(str(k))
+        n = 2 ** k
+        letters = [3 * i // n for i in range(n)]
+        a, b, c = [letters.count(j) for j in range(3)]
+        assert page.inner_text("#letter-counts") == f"{n} strings · A gets {a}, B gets {b}, C gets {c}."
+        assert page.inner_text("#letter-share") == f"1/{n}"
+        assert float(page.get_attribute("#letter-a", "width")) == 480 * a / n
+        assert float(page.get_attribute("#letter-b", "x")) == 480 * a / n
+        assert float(page.get_attribute("#letter-b", "width")) == 480 * b / n
+        assert page.get_attribute("#cells", "d").count("M") == n - 1
+
+
 def test_cut_grid(page):
     samples = data("tails.csv")
     assert len(samples) == 601
@@ -270,9 +287,10 @@ def test_no_script(browser, tmp_path):
         assert not page.locator(".live:visible").count()
         assert page.locator("section details").count() == 5
         page.locator("#figure-guide summary").press("Enter")
-        assert page.locator("#figure-guide p:visible").count() == 9
+        assert page.locator("#figure-guide p:visible").count() == 14
         assert "They first differ at 27" in page.inner_text("#figure-guide")
-        assert page.locator('#figure-guide a[href^="absolute-shtuka-companion.pdf#page="]').count() == 9
+        assert page.locator('#figure-guide a[href^="absolute-shtuka-companion.pdf#page="]').count() == 14
+        assert "With 3 bits the counts are 3, 3, 2" in page.inner_text("#thirds")
         assert page.inner_text("#mass") == "½"
         assert page.inner_text("#gap-sum") == "1/2 − 0 = 1/2"
         assert page.inner_text("#rank-t") == "Rank 1"

@@ -10,6 +10,10 @@ Open [dashboard.html](../dashboard.html) directly in a browser. All the styles, 
 
 The grid compares strict inequalities with a common denominator of 16. The proof for arbitrary real readings, including unbounded thresholds, is in [Thresholds.lean](../src/lean/AbsoluteShtuka/Recognition/Thresholds.lean). The numerical examples show how to read one measurement. The classification theorem quantifies over every permitted paired input.
 
+## Follow the construction
+
+Open [Build Ω](../dashboard.html#build-omega) for the six illustrated steps in Chapter 5. In [the ruler experiment](../dashboard.html#thirds), choose 2 to 8 bits. For each of the $N=2^k$ bit strings, read its integer value $i$ and take letter number $\lfloor 3i/N\rfloor$ starting at zero. The numbers of strings per letter differ by at most one. Each share tends to one third.
+
 ## Other comparisons
 
 | View | What changes | What stays fixed |

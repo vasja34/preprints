@@ -17,6 +17,21 @@ The two tests start in different places. A rank is read on a subspace already se
 
 **Try a different pair.** Set [Test a tower](dashboard.html#depth) to prime 3 and depths 2 and 3. At 27 the kernel pair is still $(2,3)$. At 81 it stays $(2,3)$ while the original pair reaches $(2,4)$. The third power can empty a tower three layers deep without telling you that it has just run out. The [threshold experiment](dashboard.html#insight) uses two new laboratories with fractional weights $1/2$ and $5/8$.
 
+## How to build Ω, step by step
+
+[Chapter 5 of the companion](absolute-shtuka-companion.pdf#page=6) follows a single piece of weight $1/2$ from a card to a numerical absolute shtuka. [Follow the six steps offline](dashboard.html#build-omega) or start with the question that interests you.
+
+| Step | What to look for |
+|---|---|
+| [1 · Add two halves](absolute-shtuka-companion.pdf#page=6) | Why can two pieces of weight $1/2$ have a sum of weight $3/4$? |
+| [2 · Build a three-letter card](absolute-shtuka-companion.pdf#page=7) | [Refine the ruler](dashboard.html#thirds) to see why exact thirds need a limit. |
+| [3 · Construct one rational space](absolute-shtuka-companion.pdf#page=8) | Why do the copies share their inputs, and why do their squared scales add to one? |
+| [4 · Work at each prime](absolute-shtuka-companion.pdf#page=9) | Tripling the local half misses half a layer. Tripling its reduction gives zero. |
+| [5 · Realize Frobenius](absolute-shtuka-companion.pdf#page=10) | Starting from $\Omega_0$, shift a vector while keeping the entire reduced piece fixed. |
+| [6 · Obtain $\Omega$](absolute-shtuka-companion.pdf#page=11) | Two restrictions keep the required local families. What freedom remains in the surrounding module? |
+
+The finite examples illustrate individual steps. The construction uses existence theorems and infinite limits. The research paper gives the [rational construction](absolute-shtuka.pdf#page=27), [assembly at all primes](absolute-shtuka.pdf#page=29) and [shift and local restrictions](absolute-shtuka.pdf#page=13).
+
 ## What determines what?
 
 **The negative result.** Fix a presentation satisfying the conditions in §8.1. Choose any finite list of extra nonzero integer multipliers at each prime, with no common size bound. The list may even be different at every prime. A continuum of realizations still agree on these readings, on all prime multipliers and on all the reduction ranks. Their closed local systems are isomorphic. For each distinct pair in this family there is a prime where no finite chain of measured full local maps connects them. Each step must preserve zero, the whole module, sums, intersections, matrix images, full inverse images and the one-coordinate indices. See [Theorem 1.2](absolute-shtuka.pdf#page=3).
@@ -69,7 +84,7 @@ For any two presentations satisfying the hypotheses, synchronize marked expressi
 
 ## Reproduce the example
 
-Extract the entire archive. Open `dashboard.html` in a browser for the experiments. [Read further](dashboard.html#further) includes text descriptions of all nine companion diagrams. GitHub’s source preview cannot run the controls. Keep the two PDFs beside the HTML file for the reading links. A PDF viewer may ask before opening a second file, so the companion also prints the page numbers.
+Extract the entire archive. Open `dashboard.html` in a browser for the experiments. [Read further](dashboard.html#further) includes text descriptions of all fourteen companion diagrams. GitHub’s source preview cannot run the controls. Keep the two PDFs beside the HTML file for the reading links. A PDF viewer may ask before opening a second file, so the companion also prints the page numbers.
 
 With Python 3.12, run the following from the extracted directory. The first two commands reproduce the two depth pairs above. The third picks depths that fit your list and gives the first separating power. All three print CSV.
 
