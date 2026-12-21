@@ -184,7 +184,7 @@
   // All prime controls are views of one value. The order experiment always
   // uses the central half, independently of the moving cut. A local reset
   // changes only the inputs named on that button.
-  const defaults = Object.freeze({notebook:2, wa:8, wb:10, level:2, scene:"loss",view:"space",turn:28,layers:1, power:1, mask:2, swapped:false, ringCut:1, sizes:Object.freeze([0,2,0,0,0]), shift:0, third:"plane", prime:"3", z:0, multiplier:"p", support:"fresh", first:1, second:1, slope:2, a:2, b:1});
+  const defaults = Object.freeze({probes:"2 3 18", expose:false, notebook:2, wa:8, wb:10, level:2, scene:"loss",view:"space",turn:28,layers:1, power:1, mask:2, swapped:false, ringCut:1, sizes:Object.freeze([0,2,0,0,0]), shift:0, third:"plane", prime:"3", z:0, multiplier:"p", support:"fresh", first:1, second:1, slope:2, a:2, b:1});
   let state = {...defaults};
   const primes = all("[data-double]").map(button => button.dataset.double);
   const fractions = ["0", "¼", "½", "¾", "1", "1¼", "1½", "1¾", "2"];
@@ -408,11 +408,72 @@
     }
   }
 
+  function showPlan() {
+    const p = Number(state.prime);
+    const raw = state.probes.trim().replaceAll("−", "-");
+    const tokens = raw ? raw.split(/[\s,]+/) : [];
+    const invalid = tokens.length > 12 || tokens.some(t => !/^[+-]?[0-9]+$/.test(t) ||
+                     !Number(t) || Math.abs(Number(t)) > 1e9);
+    byId("probes").value = state.probes;
+    byId("probes").setAttribute("aria-invalid", String(invalid));
+    write("probes-prime", p);
+    byId("probe-result").hidden = invalid;
+    const rows = byId("probe-rows");
+    rows.replaceChildren();
+    if (invalid) {
+      write("probes-explanation", tokens.some(t => /^[+-]?0+$/.test(t)) ?
+        "Zero has no finite factor count. Replace it with a nonzero integer." :
+        "Use nonzero integers separated by spaces, within the limits above.");
+      write("probe-status", "Check the list before choosing depths.");
+      return;
+    }
+    let depth = 1, sample = "", high = -1;
+    const list = tokens.map(t => {
+      const a = Number(t);
+      let left = a, count = 0;
+      while (left % p === 0) {left /= p; count++;}
+      if (count > high) {
+        high = count;
+        sample = count ? [left, ...Array(count).fill(p)].join(" × ") + " = " + a + ". " :
+                         "No test contains a factor of " + p + ". ";
+      }
+      depth = Math.max(depth, count);
+      return [a,count];
+    });
+    const next = p ** (depth+1);
+    write("probes-explanation", sample + "Choose the largest count, at least one, to cover the prime itself. Then add one layer to make the second tower.");
+    write("probe-a","Depth " + depth);
+    write("probe-b","Depth " + (depth+1));
+    if (state.expose) list.push([next,depth+1]);
+    for (const [a,n] of list) {
+      const row = rows.insertRow();
+      const reading = h => {const k = Math.min(n,h); return "(" + k + ", " + (k+n) + ")";};
+      for (const v of [a,n,reading(depth),reading(depth+1)]) row.insertCell().textContent = v;
+      if (n > depth) row.className = "separating";
+    }
+    const add = byId("probes-add");
+    const full = tokens.length >= 12 || next > 1e9 || (raw+" "+next).length > 160;
+    add.hidden = !state.expose || full;
+    write("probe-status", state.expose ?
+      "At " + next + " the shorter tower stops at " + depth + ". The taller one absorbs one more factor." +
+      (full ? " Shorten the list or use smaller tests to rebuild here." : "") :
+      "Depths " + depth + " and " + (depth+1) + " pass every test on the list. Predict the two readings at " + next + ".");
+    write("probes-test",state.expose ? "Hide the extra test" : "3 · Test " + next + " on this pair");
+    add.textContent = "4 · Add " + next + " and rebuild";
+    add.onclick = () => update({probes:(raw+" "+next).trim(),expose:false});
+  }
+
+  byId("probes").oninput = e => update({probes:e.target.value,expose:false});
+  byId("probes-test").onclick = () => update({expose:!state.expose});
+  byId("probes-reset").onclick = () => update({prime:"3",probes:defaults.probes,expose:false});
+
   function update(changes) {
+    if (Object.hasOwn(changes,"prime") && !Object.hasOwn(changes,"expose")) changes = {...changes,expose:false};
     if (Object.hasOwn(changes, "prime") && changes.prime !== state.prime && !Object.hasOwn(changes, "swapped"))
       changes = {...changes, swapped:false};
     state = {...state, ...changes};
     const changed = (...names) => names.some(name => Object.hasOwn(changes, name));
+    if (changed("prime","probes","expose")) showPlan();
     if (changed("notebook")) notebooks(state.notebook);
     if (changed("wa","wb","level")) measureGrid();
     if (changed("scene","view","turn","prime","mask","sizes","multiplier")) drawStructure();
@@ -520,7 +581,7 @@
     sizes[primes.indexOf(state.prime)] = event.currentTarget.valueAsNumber;
     update({sizes});
   };
-  byId("reset-depth").onclick = () => update({layers:1,power:1});
+  byId("reset-depth").onclick = () => update({layers:1,power:1,probes:defaults.probes, expose:false});
   byId("reset-mask").onclick = () => update({mask:0,swapped:false});
   byId("ring-cut").oninput = event => update({ringCut:event.currentTarget.valueAsNumber});
   byId("reset-profiles").onclick = () => update({sizes:defaults.sizes,ringCut:defaults.ringCut});
@@ -556,4 +617,24 @@
   });
   update(history.state?.shtukaData ?? defaults);
   document.documentElement.classList.add("ready");
+})();
+
+// A guide link can be reached by scrolling from a URL with no fragment.
+// Restore the corresponding keyboard position on Back. Leave scroll to the browser.
+(() => {
+  const entries = Array.from(document.querySelectorAll('a[href="#rules"]'));
+  entries.forEach((link, index) => link.addEventListener("click", event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (location.hash === "#rules") return;
+    history.replaceState({...history.state, ruleOrigin:index}, "");
+  }));
+  addEventListener("hashchange", event => {
+    if (location.hash === "#rules") {
+      document.getElementById("rules")?.focus({preventScroll:true});
+      return;
+    }
+    if (new URL(event.oldURL).hash !== "#rules") return;
+    const origin = entries[history.state?.ruleOrigin];
+    if (origin) origin.focus({preventScroll:true});
+  });
 })();

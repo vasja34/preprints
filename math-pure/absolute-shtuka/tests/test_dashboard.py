@@ -9,6 +9,8 @@ import subprocess
 import sys
 from fractions import Fraction
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 import pytest
 from playwright.sync_api import sync_playwright
@@ -21,10 +23,21 @@ PRIMES = (2, 3, 5, 7, 11)
 
 @pytest.fixture(scope="module")
 def browser():
-    with sync_playwright() as api:
-        path = os.getenv("CHROMIUM") or shutil.which("chromium")
-        with api.chromium.launch(executable_path=path) as app:
-            yield app
+    # Chromium creates a Unix socket below its temporary directory. The
+    # per-run report tree can exceed the platform's socket path limit.
+    cache = Path(os.getenv("XDG_CACHE_HOME") or Path.home()/".cache")
+    if len(os.fsencode(cache)) > 45:
+        cache = Path.home()/".cache"
+    cache.mkdir(exist_ok=True, parents=True)
+    with TemporaryDirectory(prefix="lab-", dir=cache) as tmp:
+        paths = dict(TMPDIR=tmp, TMP=tmp, TEMP=tmp)
+        with patch.dict(os.environ, paths), sync_playwright() as pw:
+            machine = os.environ.get("CHROMIUM") or shutil.which("chromium")
+            driver = pw.chromium.launch(executable_path=machine, args=["--disable-background-networking"])
+            try:
+                yield driver
+            finally:
+                driver.close()
 
 
 @pytest.fixture
@@ -665,3 +678,84 @@ def test_dyadic_grids(page):
         assert page.locator("#ticks th span").evaluate_all("""cells => cells.length === 17 &&
           cells.every((node,i) => i===0 ||
             node.getBoundingClientRect().left >= cells[i-1].getBoundingClientRect().right - 1)""")
+
+
+def test_build_new_pair_from_list(page):
+    def rows():
+        return [tr.locator("td").all_text_contents() for tr in page.locator("#probe-rows tr").all()]
+    page.goto(READER.as_uri()+"#probe-list")
+    assert rows() == [["2","0","(0, 0)","(0, 0)"], ["3","1","(1, 2)","(1, 2)"], ["18","2","(2, 4)","(2, 4)"]]
+    page.click("#probes-test")
+    assert rows()[-1] == ["27","3","(2, 5)","(3, 6)"]
+    page.click("#probes-add")
+    assert page.input_value("#probes") == "2 3 18 27"
+    assert rows()[-1] == ["27","3","(3, 6)","(3, 6)"]
+    page.click("#probes-test")
+    assert rows()[-1] == ["81","4","(3, 7)","(4, 8)"]
+    for p in PRIMES:
+        page.select_option("#depth-prime",str(p))
+        page.fill("#probes", f"-1, {-p**3} {p**3 * 2}")
+        n = 4 if p == 2 else 3
+        assert rows()[1] == [str(-p**3),"3","(3, 6)","(3, 6)"]
+        assert page.text_content("#probe-a") == f"Depth {n}"
+        page.click("#probes-test")
+        assert rows()[-1] == [str(p**(n+1)),str(n+1), f"({n}, {2*n+1})",f"({n+1}, {2*n+2})"]
+        page.fill("#probes","")
+        assert page.text_content("#probe-a") == "Depth 1" and rows() == []
+    page.select_option("#depth-prime","5")
+    for entry in ("−125","-125"):
+        page.fill("#probes",entry)
+        assert rows() == [["-125","3","(3, 6)","(3, 6)"]]
+        page.click("#probes-test")
+        assert rows()[-1] == ["625","4","(3, 7)","(4, 8)"]
+    for bad in ("0", "2.5", "abc", "2 3 0", "1000000001", "1 "*13):
+        page.fill("#probes", bad)
+        assert page.is_hidden("#probe-result") and not rows()
+    page.click("#probes-reset")
+    assert page.input_value("#probes") == "2 3 18" and page.input_value("#depth-prime") == "3"
+    page.set_viewport_size({"width":320,"height":720})
+    page.fill("#probes","-999999999 387420489")
+    page.click("#probes-test")
+    assert page.is_hidden("#probes-add")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.click("#reset-depth")
+    assert page.input_value("#probes") == "2 3 18" and len(rows()) == 3
+
+
+# Reader Lab layout checks
+@pytest.mark.parametrize("active", [True, False])
+def test_reader_lab_header_and_index(browser, active):
+    """Exercise the actual masthead and index, including wrapping and no scripts."""
+    sizes = [(1505,882),(1366,768),(1141,768),(1024,768),(900,390),(820,900),(790,880),
+             (768,1024),(761,720),(760,720),(667,375),(611,740),(610,810),(580,720),
+             (541,730),(490,740),(421,830),(420,830),(390,844),(360,795),(320,680),(280,640)]
+    with browser.new_context(offline=True,java_script_enabled=active) as ctx:
+        view=ctx.new_page()
+        view.goto((ROOT/"dashboard.html").as_uri())
+        assert view.locator("header .mast .brand").inner_text().split()==["Absolute","Shtuka","Reader","Lab"]
+        links=view.locator(".mast nav a").evaluate_all("a=>a.map(n=>n.getAttribute('href'))")
+        assert links==[ROOT.name+"-companion.pdf",ROOT.name+".pdf","README.md"]
+        for width,height in sizes:
+            view.set_viewport_size({"width":width,"height":height})
+            if active:
+                view.evaluate("new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))")
+            result=view.evaluate("""() => {
+              const box = s=>document.querySelector(s).getBoundingClientRect();
+              const main=box("main"), rail=box(".rail"), title=box(".rail-title"), mast=box("header .mast");
+              const line = s=>parseFloat(getComputedStyle(document.querySelector(s)).borderBottomWidth);
+              return [Math.abs(mast.bottom-title.bottom),line("header .mast"),line(".rail-title"),
+                      main.right<=rail.left, rail.right<=innerWidth+0.5, rail.bottom<=innerHeight+0.5,
+                      document.documentElement.scrollWidth<=innerWidth, Math.abs(mast.left-main.left)<1];
+            }""")
+            assert result[0] <= .6 and result[1:3]==[1,1] and all(result[3:]), (width,height,active,result)
+            assert view.locator(".rail .labels").is_visible()==(width<=760 and active)
+        if active:
+            view.locator(".rail a").last.click()
+            button=view.locator(".rail .labels")
+            bounds=button.bounding_box()
+            assert 0<=bounds["y"] and bounds["y"]+bounds["height"]<=640
+            button.press("Enter")
+            assert view.locator(".rail.expanded").count()==1
+            view.keyboard.press("Escape")
+            assert button.evaluate("b=>b===document.activeElement && b.getAttribute('aria-expanded')==='false'")
+# End Reader Lab layout checks

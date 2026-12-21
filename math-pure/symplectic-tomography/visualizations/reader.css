@@ -1,0 +1,641 @@
+:root {
+  --ink: #202737;
+  --muted: #505968;
+  --blue: #244d88;
+  --plum: #71426e;
+  --teal: #126965;
+  --alert: #8e3043;
+  --paper: #faf8f3;
+  --surface: #fffefa;
+  --rule: #c9cbc9;
+  --faint: #e6e5e0;
+  --slate: #e9eff6;
+  --lilac: #f1e7f0;
+  --aqua: #e2f1ee;
+  --serif: Georgia, "Liberation Serif", "Times New Roman", serif;
+  --sans: "Helvetica Neue", "Liberation Sans", Arial, sans-serif;
+  --gutter: clamp(22px, 4vw, 82px);
+  --rail: 210px;
+  --width: 1110px;
+}
+* {box-sizing: border-box}
+@media screen {html.enhanced .worksheet {display: none}}
+[hidden], html:not(.enhanced) .live {display: none !important}
+html {scroll-padding-block: 10px; text-size-adjust: 100%}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 1.23rem/1.51 var(--serif);
+  -webkit-font-smoothing: antialiased;
+}
+::selection {color: var(--ink); background: #d9e5f5}
+a {color: var(--blue); text-decoration-thickness: .055em; text-underline-offset: .19em}
+a:hover {color: var(--plum); text-decoration-thickness: .1em}
+:focus-visible {outline: 3px solid #a04322; outline-offset: 4px}
+section:focus {outline: none}
+.skip {position: absolute; top: -100px; padding: 6px 16px; background: white; z-index: 4}
+.skip:focus {top: 8px; left: 12px}
+.capline, .links, .row, .ledger div, .range label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+section {padding: clamp(48px,6.5vw,92px) 0 clamp(36px,5.5vw,76px); border-bottom: 1px solid var(--rule)}
+section:first-child {padding-top: clamp(35px,4.4vw,72px)}
+p {margin: 0 0 1em; max-width: 78ch}
+p:last-child {margin-bottom: 0}
+h1, h2, h3 {text-wrap: balance; font-weight: 400; margin: 0}
+h1 {font-size: clamp(3.3rem,5.45vw,5.23rem); line-height: .98; letter-spacing: -.044em; margin: 23px 0 26px}
+h1 em {color: var(--plum); font-weight: 400}
+h2 {font-size: clamp(2.5rem,4.3vw,4rem); line-height: 1.04; letter-spacing: -.034em; max-width: 26ch; margin: 14px 0 26px}
+h3 {font-size: clamp(1.58rem,2vw,1.94rem); line-height: 1.13; letter-spacing: -.015em; margin: 0 0 .57em}
+.standfirst, .lead {font-size: clamp(1.35rem,1.78vw,1.68rem); line-height: 1.34; max-width: 66ch}
+.standfirst {margin-bottom: .8em}
+.kicker, .capline, .eyebrow {
+  font: 700 .77rem/1.35 var(--sans);
+  letter-spacing: .129em;
+  text-transform: uppercase;
+  color: var(--plum);
+}
+.kicker {margin: 0}
+.eyebrow {color: var(--blue)}
+.spread, .split-notes, .compare {display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px,4vw,68px)}
+.spread > *, .split-notes > *, .compare > * {min-width: 0}
+.spread {align-items: center}
+.cover {grid-template-columns: 1.02fr 1fr; align-items: start}
+.split-notes {margin: 38px 0 28px}
+.cover + .split-notes, #plane .split-notes {padding-top: 34px; border-top: 1px solid var(--rule)}
+.links {gap: .75rem 1.52rem; margin-top: 28px}
+.links, .small, .fine, .reading, footer, summary, figcaption {font: .959rem/1.46 var(--sans)}
+.links {font-weight: 600}
+.fine {display: inline-block; margin-top: 20px}
+.small, footer, figcaption {color: var(--muted)}
+footer {padding-block: 28px 46px}
+footer p {max-width: none}
+footer b {color: var(--ink)}
+.reading {margin: 0; padding: 0; list-style: none}
+.reading li {padding: 11px 0; border-top: 1px solid var(--rule)}
+details {max-width: 83ch; margin: 1em 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule)}
+details p {font-size: 1.09rem; margin-bottom: .89em !important}
+summary {padding: 15px 0; cursor: pointer; color: var(--blue); font-weight: 600}
+summary:hover {color: var(--plum)}
+#read details {border-bottom: 0; margin: 0}
+#read summary {padding: 12px 0}
+.panel, .folio, .instrument {background: var(--surface); border-block: 1.5px solid var(--blue)}
+.panel, .folio {margin: 33px 0; padding: clamp(22px,3vw,44px); border-bottom-color: var(--rule)}
+.panel {grid-template-columns: minmax(0,1.25fr) minmax(295px,1fr)}
+.panel figure {align-self: start}
+figure {margin: 0}
+.instrument {
+  padding: 20px 24px 24px;
+  border-top: 2px solid var(--blue);
+  border-bottom-color: var(--rule);
+  background-image: linear-gradient(90deg,#244d8809 1px,transparent 1px),linear-gradient(#244d8809 1px,transparent 1px);
+  background-size: 24px 24px;
+}
+.capline {justify-content: space-between; color: var(--blue); gap: .3em 1em; margin-bottom: 4px}
+.capline span:last-child {color: var(--plum)}
+figcaption {border-top: 1px solid var(--faint); padding-top: 14px; margin-top: 14px}
+.instrument figcaption {color: var(--ink); border-color: var(--rule)}
+.units {max-width: 850px; margin: 0 auto 25px}
+.row {gap: 8px}
+.row b {margin-right: .6rem; font: 600 1rem/1.3 var(--sans)}
+.row + .row, .row + .range, #decode-result + .row {margin-top: 1em}
+.row.center {justify-content: center}
+.row.guess {margin: 22px 0 14px}
+.worksheet {border-left: 2px solid var(--blue); padding-left: 1em; font: 1.05rem/1.45 var(--serif)}
+.worksheet b {color: var(--blue)}
+button {
+  padding: .64rem .89rem;
+  min-height: 42px;
+  background: var(--surface);
+  color: var(--blue);
+  cursor: pointer;
+  border: 1px solid #899aad;
+  border-radius: 4px;
+  font: 600 .962rem/1.23 var(--sans);
+}
+button:disabled {color: var(--muted); border-color: var(--rule); background: var(--paper); cursor: default}
+button:hover:enabled {background: var(--slate); border-color: var(--blue)}
+button.primary, button[aria-pressed="true"] {background: var(--blue); border-color: var(--blue); color: white}
+button.primary:hover:enabled, button[aria-pressed="true"]:hover {background: #183963}
+.range {max-width: 590px; margin-bottom: 1.14em}
+.range label {gap: .35em; font: 600 1rem/1.45 var(--sans)}
+.range label i {font: italic 1.19rem/1 var(--serif)}
+.range output {color: var(--plum); margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 700}
+input[type=range] {width: 100%; display: block; min-height: 35px; margin: 4px 0; accent-color: var(--blue); cursor: pointer}
+.outcome {display: block; margin: 19px 0 0; padding: .2em 0 .2em 1em; border-left: 3px solid var(--teal); font: 1.08rem/1.47 var(--serif); color: #104f50}
+.outcome.bad {border-color: var(--alert); color: var(--alert)}
+.outcome + p {margin-top: 1.2em}
+.formula {color: var(--blue); font: 1.37rem/1.34 var(--serif); margin: 1em 0 0}
+#walk-equation {border-top: 1px solid var(--rule); padding-top: 20px; text-align: center}
+.ledger {margin: 0; font: 1rem/1.4 var(--sans)}
+.ledger div {padding: .6em 0; border-bottom: 1px solid var(--faint); gap: .2em .8em; justify-content: space-between}
+.ledger dt {color: var(--muted)}
+.ledger dd {margin: 0; font-variant-numeric: tabular-nums; font-weight: 600}
+table {width: 100%; border-collapse: collapse; font: 1.03rem/1.4 var(--sans); color: var(--ink); font-variant-numeric: tabular-nums}
+th, td {padding: .67em .68em; text-align: right; border-bottom: 1px solid var(--faint)}
+th:first-child, td:first-child {text-align: left}
+thead th {color: var(--muted); background: var(--paper); font-size: .93em; border-bottom: 1px solid var(--rule)}
+caption {text-align: left; font: 1.36rem/1.25 var(--serif); margin-bottom: .64em}
+.counts td:nth-child(3), .coordinates .copy {background: var(--slate); color: var(--blue); font-weight: 700}
+.counts :is(td,th):last-child {padding-left: 1.64em; text-align: left}
+.coordinates .variable {background: var(--lilac); color: var(--plum); font-weight: 700}
+tr.selected {background: var(--slate); color: var(--blue)}
+td.collision {background: var(--lilac); color: var(--plum)}
+.construction {margin: 38px 0}
+.fork, .decode-body {margin-top: 32px}
+.pick {margin-top: 20px}
+.pick button {padding-inline: .71rem}
+.compare {grid-template-columns: repeat(3,1fr); gap: 24px; margin-bottom: 22px}
+.compare div {padding: 15px 0; border-block: 1px solid var(--rule)}
+.compare span {display: block; font: 500 .98rem/1.4 var(--sans)}
+.compare b {display: block; color: var(--blue); font: 400 clamp(1.6rem,2.47vw,2.4rem)/1.32 var(--serif); font-variant-numeric: tabular-nums}
+.compare div:last-child b {color: var(--plum)}
+figure svg, #strip {display: block; width: 100%; overflow: visible}
+svg text {fill: var(--ink); text-anchor: middle; font: 500 17px var(--sans)}
+svg text.math {font: 24px var(--serif)}
+svg text.tiny {font: 500 15px var(--sans)}
+svg text.strong {font-weight: 700}
+svg :is(.axes,.guide,.rim,.line,.tick,.hollow,.path,.mesh,.needle) {stroke: #939faa; stroke-width: 1.4; fill: none}
+svg .guide {stroke-dasharray: 6 5; stroke: #8393a5}
+svg .tick {stroke-width: 1.1}
+svg .line {stroke-width: 3.7; stroke-linecap: round; stroke-linejoin: round}
+svg .path {stroke: #b1bfcb; stroke-width: 2}
+svg .mesh {stroke-width: .93; stroke: #8da9bd}
+svg .blue {stroke: var(--blue)}
+svg .plum {stroke: var(--plum)}
+svg .teal {stroke: var(--teal)}
+svg .red {stroke: var(--alert)}
+svg .heavy {stroke-width: 8}
+svg .wash {fill: var(--slate)}
+svg .tint {fill: var(--lilac)}
+svg .sea {fill: var(--aqua)}
+svg .paint-blue {fill: var(--blue)}
+svg .paint-plum {fill: var(--plum)}
+svg .paint-teal {fill: var(--teal)}
+svg .paint-red {fill: var(--alert)}
+svg .paint-white {fill: var(--surface)}
+svg .paint-grey {fill: var(--muted)}
+svg .mark {fill: var(--plum); stroke: var(--surface); stroke-width: 2}
+svg .hollow {fill: var(--surface); stroke: var(--plum); stroke-width: 3}
+svg .needle {stroke-width: 3; stroke: var(--teal)}
+#disk-plot {touch-action: none; cursor: crosshair}
+#disk-plot.drag {cursor: grab}
+#disk-plot.drag:active {cursor: grabbing}
+#camera-row {margin: 0 0 10px}
+#compass {max-height: 490px}
+#matrix {max-height: 350px}
+#strip {margin-block: 8px 5px}
+#matrix .guide {stroke: var(--teal); stroke-width: 2.7; stroke-dasharray: 5 3}
+@media (max-width:1210px) {
+  :root {--rail: 183px; --gutter: 3.4vw}
+  body {font-size: 1.18rem}
+  .spread, .split-notes {gap: 32px}
+  .instrument {padding: 18px}
+  .row button {padding-inline: .77rem}
+}
+@media (max-width:1019px) {
+  :root {--rail: 60px; --gutter: 3.5vw}
+  .spread, .split-notes {gap: 26px}
+  .cover {align-items: center}
+  h1 {font-size: clamp(3.15rem,6vw,3.9rem)}
+  .capline {font-size: .694rem}
+  .panel, .folio {padding: 22px}
+  th, td {padding: .66em .42em}
+  .instrument {padding: 16px}
+  .compare {gap: 14px}
+  .row button {padding-inline: .68rem}
+}
+@media (max-width:800px) {
+  body {font-size: 1.16rem}
+  .spread, .split-notes {grid-template-columns: minmax(0,1fr); gap: 25px}
+  .cover {gap: 30px}
+  .instrument {padding: 18px 22px}
+  .cover .story {max-width: 56ch}
+  .spread figure svg {max-height: 396px}
+  .split-notes {margin: 26px 0 18px}
+  section {padding: 43px 0}
+  h1 {font-size: clamp(2.84rem,8.4vw,4.45rem); max-width: 13ch; margin: 17px 0 21px}
+  h2 {font-size: clamp(2.12rem,6.1vw,3.5rem); margin-bottom: 20px}
+  .standfirst, .lead {font-size: 1.34rem}
+  .links {gap: .89em 1.3em}
+  table {font-size: .958rem}
+  .counts :is(td,th):last-child {padding-left: .7em}
+  .compare {grid-template-columns: 1fr; gap: 0}
+  .compare div {display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .2em .5em; padding: 8px 0; border-top: 0}
+  .compare b {font-size: 1.4rem}
+  .range {margin-bottom: 14px}
+  .row b {font-size: .935rem}
+  #fixed .row b, .controls-top b, #four .row b {flex-basis: 100%}
+}
+@media (max-width:600px) {
+  :root {--rail: 54px; --gutter: 16px}
+  .row, .row button {font-size: .89rem}
+  .panel, .folio, .instrument {padding: 18px 12px; margin-inline: -6px}
+  .row button {padding-inline: .66rem}
+  .row {gap: 7px}
+  .kicker {font-size: .705rem; letter-spacing: .089em}
+  .capline {font-size: .684rem; letter-spacing: .068em}
+  .formula {font-size: 1.13rem}
+  th, td {padding: .65em .33em}
+  .counts {font-size: .85rem}
+  .counts thead th {font-size: .947em}
+  .counts td:nth-child(2) {min-width: 3.3em}
+  .counts td:last-child, .counts th:last-child {max-width: 6.52em}
+  .bounds {font-size: clamp(.78rem,3.2vw,.958rem)}
+  .links {flex-direction: column; align-items: flex-start}
+  .split-notes, .spread {gap: 23px}
+  .small, .fine, figcaption, summary {font-size: .91rem}
+  .working p {font-size: 1.08rem}
+  .working p.eyebrow {font-size: .8rem}
+  .ledger, .range label {font-size: .94rem}
+  .ledger div {gap: .25em}
+  .units svg text {font-size: 23px}
+  .panel figure {margin-bottom: 4px}
+}
+@media (max-width:400px) {
+  :root {--gutter: 13px; --rail: 50px}
+  h1 {font-size: 2.68rem}
+  h2 {font-size: 2rem}
+  .counts {font-size: .795rem}
+  .counts td:last-child, .counts th:last-child {max-width: none}
+  .counts th, .counts td, .bounds td, .bounds th {padding-inline: .15em}
+  .bounds {font-size: .75rem}
+  .panel, .folio, .instrument {padding-inline: 8px}
+  .row, .row button {font-size: .862rem}
+  .row button {padding-inline: .53rem}
+  .range label {font-size: .91rem}
+}
+/* A sector is a whole interval of angles. Two ticks pick out a joint event. */
+#slips {margin-top: 15px; border-top: 1px solid var(--rule); padding-top: 13px}
+#slips p {margin: 0 0 .7em}
+.eighths {display: grid; grid-template-columns: repeat(8,minmax(0,1fr)); gap: clamp(2px,.34vw,6px)}
+.eighths button {padding: 3px 0; border: 1px solid var(--rule)}
+.eighths span, .eighths i {display: block; line-height: 1.41}
+.eighths i {font-style: normal}
+.eighths .yes {background: var(--slate); color: var(--blue)}
+.eighths i:last-of-type.yes {background: var(--lilac); color: var(--plum)}
+.eighths .both {border: 1.5px solid var(--teal)}
+.eighths [aria-pressed="true"] {outline: 2px solid var(--ink); outline-offset: 0}
+.eighths [aria-pressed="true"]:focus-visible {outline-color: #a04322; outline-offset: 2px}
+#slips #sector-reading {margin-top: 12px; color: var(--teal); font-weight: bold}
+svg .sector-pin {stroke: var(--surface); stroke-width: 1.5; fill: var(--ink)}
+svg .paper-rule {stroke: var(--rule); stroke-width: 1; fill: none}
+svg .missing {stroke: var(--blue); stroke-width: 1.8; fill: var(--surface)}
+.pair-plots {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4%; margin: 17px 0 24px}
+.pair-plots figcaption {text-align: center}
+#sheets .row + .small {margin-top: 12px}
+#cancel {margin-bottom: 20px}
+.card-body {margin: 26px 0; align-items: start}
+.card-body table {table-layout: fixed}
+.card-body caption {margin-bottom: 10px}
+#clues td {color: var(--plum)}
+#clues .unasked {font-size: .91em; color: var(--muted)}
+#hidden-table {margin-top: 25px}
+#hidden-table :is(td,th) {text-align: center; padding: .63em .2em}
+#hidden-table th:first-child {text-align: left}
+#hidden-table td {font: 600 1.13em/1.33 var(--sans)}
+#hidden-table .blank {font-weight: 400; color: var(--muted)}
+#hidden-table .target {box-shadow: inset 0 0 0 2px var(--plum); color: var(--plum); background: var(--lilac)}
+#hidden-table .carried {color: var(--teal); background: var(--aqua)}
+#hidden-table .known {color: var(--blue); background: var(--slate)}
+.work .possible {display: grid; grid-template-columns: repeat(4,minmax(0,1fr))}
+.work .possible button {padding-inline: .12em; font-size: 1rem}
+.work .outcome {margin: 16px 0}
+.cards {padding-top: 18px; border-top: 1px solid var(--rule)}
+#lesson {margin-block: 15px 6px}
+#inspect {font: 600 1rem/1.25 var(--sans)}
+@media (max-width:800px) {
+  .workbook .capline {row-gap: 4px}
+  .work {border-top: 1px solid var(--rule); padding-top: 17px}
+  #hidden-table :is(td,th) {padding-block: .37em}
+  #hidden-table {margin-top: 16px}
+}
+@media (max-width:650px) {
+  .pair-plots {grid-template-columns: minmax(0,1fr); gap: 17px}
+  .pair-plots figcaption {font-size: .86rem; margin: 5px 0 0; padding-top: 8px}
+  #sheets .row b {flex-basis: 100%}
+  .eighths button {font-size: .86rem}
+}
+svg .edge {stroke: var(--teal); stroke-width: 2; stroke-dasharray: 5 4; fill: none}
+svg .shadow {stroke-width: 1.9; fill: none}
+svg .fit, svg .reject {stroke: var(--surface); stroke-width: 2; fill: var(--teal)}
+svg .reject {fill: var(--alert)}
+svg .projection {stroke: var(--ink); stroke-width: 2; stroke-dasharray: 4 3}
+.angle-lab .pair-plots {margin-top: 10px}
+.angle-lab svg {max-height: 360px}
+.angle-lab figcaption {text-align: left; margin-top: 0}
+@media (max-width:600px) {.angle-lab .row b {flex-basis: 100%}}
+/* A single original column sees a falling Gaussian tail at every prime. */
+.rank-lab {align-items: start; gap: clamp(26px, 4.5vw, 56px)}
+.rank-controls {min-width: 0}
+.rank-controls .eyebrow {margin: 1.65rem 0 .6rem}
+.rank-controls .outcome {margin: 1rem 0 1.25rem}
+.rank-controls .row + .small {margin-top: .75rem}
+#rank-range {margin: 12px 0 2px}
+#rank-plot .dashed {stroke-dasharray: 8 8}
+#rank-plot .white-label {fill: white}
+#rank-plot .needle {stroke-width: 1.9; stroke-dasharray: 6 3}
+#rank-plot .rank-cell {stroke-width: 1.3; stroke: var(--surface)}
+#rank-meter {color: var(--teal); font-weight: 700}
+#rank-plot {margin: .4em 0 .6em}
+#rank-guesses button {min-width: 3.5em}
+#shtuka .ledger dd {margin-left: 0}
+@media (max-width:800px) {
+  #shtuka .rank-lab {grid-template-columns: 1fr}
+  #rank-plot {max-height: 315px}
+  #shtuka .rank-controls .eyebrow {margin-top: 1.15em}
+}
+@media (max-width:490px) {
+  #rank-plot text {font-size: 19px}
+  #rank-plot .math {font-size: 23px}
+  #shtuka .row {gap: 6px}
+  #shtuka .row b {margin-right: .25rem}
+  #shtuka .ledger dd {font-size: .94rem}
+  #shtuka .rank-controls .row button {padding-inline: .61rem}
+}
+.rank-switch {display: flex; align-items: center; gap: 12px; justify-content: space-between}
+.rank-switch .rank-choices {flex: 1}
+#rank-tip {display: block; width: clamp(95px, 9.4vw, 147px); flex: 0 0 auto}
+.rank-switch .row > b {min-width: 4.1em}
+.rank-switch button {min-width: 42px}
+@media (max-width:1120px) and (min-width:801px), (max-width:453px) {
+ .rank-switch .row > b {flex-basis: 100%; min-width: 0}
+ .rank-switch .row + .row {margin-top: .62em}
+ .rank-switch {gap: 6px}
+ #rank-tip {width: clamp(98px, 29vw, 124px)}
+}
+
+@media print {
+  @page {size: A4; margin: 15mm 17mm}
+  body {background: white; font-size: 11pt; color: black; print-color-adjust: exact; -webkit-print-color-adjust: exact}
+  .mast, .rail, .live, .skip, button, input {display: none !important}
+  .frame {margin: 0; width: 100%}
+  section, section:first-child {padding: 9pt 0; border: none}
+  section + section {break-before: page}
+  body {orphans: 3; widows: 3}
+  .worksheet {font-size: 11pt; margin: 14pt 0}
+  #four .worksheet {font-size: 10pt; margin: 0}
+  #four .folio, .fork {margin: 9pt 0}
+  #four .folio {padding: 7pt 0}
+  #four .construction {margin: 12pt 0}
+  #four .formula {padding: 6pt 0 0; margin: 8pt 0 0}
+  .panel, .folio {padding: 8pt 0}
+  details::details-content {content-visibility: visible}
+  summary {list-style: none}
+  #limits .spread, #limits .split-notes {gap: 12pt}
+  #limits .split-notes {margin: 10pt 0}
+  #limits .folio {padding: 6pt 0; margin: 8pt 0}
+  #limits .compare {margin-bottom: 8pt}
+  #limits .compare div {padding: 6pt 0}
+  #limits .outcome {margin-top: 9pt}
+  #limits .links {margin-top: 4pt}
+  #limits p {margin-bottom: 7pt}
+  .spread, .split-notes {grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16pt}
+  .instrument, .panel, .folio {margin: 12pt 0; padding: 12pt; break-inside: avoid}
+  .cover .instrument {margin-top: 0}
+  table, figure, dl, .links, .outcome, .split-notes, .construction, .cover, .compare, details {break-inside: avoid}
+  .links {flex-direction: row; margin-top: 12pt; gap: 6pt 13pt}
+  .split-notes {margin: 14pt 0}
+  #plane .split-notes {padding-top: 14pt}
+  h1, h2, h3, .kicker, .lead, summary {break-after: avoid}
+  h1 {font-size: 33pt; margin-block: 10pt}
+  h2 {font-size: 23pt; margin: 7pt 0 12pt}
+  h3 {font-size: 15pt}
+  .lead, .standfirst {font-size: 13pt}
+  .capline, .kicker {font-size: 8pt}
+  table, .ledger, .counts, .bounds {font-size: 9pt}
+  .links, .small, .fine, .reading, footer, summary, figcaption {font-size: 8.7pt}
+  .formula, caption {font-size: 12pt}
+  .outcome, .working p, details p {font-size: 10.5pt}
+  .instrument {background: white}
+  .units svg {max-height: 127pt}
+  .units {margin-bottom: 10pt}
+  #fixed .folio {padding-block: 10pt}
+  .fine {display: none}
+  .compare {grid-template-columns: repeat(3,1fr)}
+  .compare b {font-size: 15pt}
+  .compare span {font-size: 10pt}
+  summary {padding: 7pt 0}
+  footer {padding: 10pt 0}
+}
+@media print {
+  #tilt .angle-lab {margin: 12pt 0; padding: 3pt 0 10pt}
+  #tilt svg {max-height: 178pt}
+  #tilt .pair-plots {margin: 0 0 8pt}
+  #tilt .split-notes {margin: 12pt 0 7pt}
+  #tilt .outcome {margin-top: 8pt}
+  #tilt :is(.worksheet, .links) {margin-top: 8pt}
+}
+@media print {
+ #shtuka .rank-lab {margin: 9pt 0; padding: 5pt 0; gap: 14pt}
+ #shtuka .rank-controls .worksheet {margin-block: 1em}
+ #rank-plot {max-height: 145pt}
+ #shtuka .split-notes {margin: 7pt 0 5pt}
+ #shtuka .links, #shtuka details {margin-block: 5pt}
+ #shtuka :is(p, figcaption) {margin-block: 5pt}
+ #shtuka details p {margin-bottom: 5pt !important}
+ #shtuka figcaption {padding-top: 6pt}
+}
+@media print {
+ #shtuka h2 {max-width: none; font-size: 20pt; margin-block: 4pt 6pt}
+ #shtuka .lead {font-size: 12pt}
+ #shtuka p, #shtuka details {max-width: none; line-height: 1.29}
+ #shtuka .split-notes p, #shtuka details p, #shtuka .worksheet {font-size: 10.25pt}
+ #shtuka .links {column-gap: 9pt}
+ #shtuka .ledger div {padding-block: 3pt}
+ #shtuka .rank-controls .worksheet {margin: 6pt 0}
+ #shtuka .rank-lab {margin: 6pt 0 8pt}
+ #shtuka h3, #shtuka .capline {margin-bottom: 4pt}
+ #shtuka .split-notes p {margin: 0}
+ #shtuka summary {padding-block: 5pt}
+}
+/* The ink colours of the vectors have the same meaning in every experiment. */
+@media screen {
+  .instrument, .panel, .folio, .compare {--plum:#71426e; --blue:#244d88}
+  .first-instrument {
+    --blue:#97dbff; --plum:#f3b6e0; --teal:#8fecd7; --ink:#fffefb; --muted:#d2e1eb;
+    --rule:#527082; --faint:#537486; --surface:#112f40; --slate:#244e68; --lilac:#573d60; --aqua:#245556;
+    padding:clamp(20px,2.2vw,32px); border:0
+  }
+  .first-instrument button {color:var(--ink); border-color:#8cabb9}
+  .first-instrument button[aria-pressed=true] {color:var(--surface); background:var(--blue); border-color:var(--blue)}
+  .first-instrument button:hover:enabled {background:#355b72; color:white}
+  .first-instrument button:focus-visible {outline-color:#fff8cc}
+  .first-instrument ::selection {background:#e4f5f2; color:#112f40}
+  #compass {max-height:412px}
+  .first-instrument .capline {font:1.7rem/1.2 var(--serif); text-transform:none; letter-spacing:-.02em; color:var(--ink)}
+  .first-instrument .capline span:last-child {font:650 .74rem/1.38 var(--sans); text-transform:uppercase; letter-spacing:.08em; color:var(--teal)}
+  #plane {padding-top:34px}
+  .story {max-width:65ch}
+  .cover {align-items:start}
+  .opening-copy {padding-block:14px}
+  .opening-copy .standfirst {margin-top:0}
+  .lead {font:normal clamp(1.17rem,1.7vw,1.44rem)/1.38 var(--serif); max-width:79ch; color:#38404f}
+  .kicker {font:700 .725rem/1.42 var(--sans); letter-spacing:.13em}
+  h2 {font:normal clamp(1.88rem,3.1vw,2.55rem)/1.1 var(--serif); margin:.26em 0 .45em; max-width:35ch; letter-spacing:-.028em}
+  h3 {font:normal 1.52rem/1.15 var(--serif); letter-spacing:-.012em}
+  section {padding:clamp(30px,4.3vw,56px) 0 clamp(28px,4vw,52px)}
+  details p {font-size:1rem}
+  button.primary:disabled {background:#efeee8; color:#59656a; border-color:#cdcdc9}
+  .first-instrument svg text {font-family:var(--sans)}
+  .opening-copy .outcome {font-size:1.09rem}
+  .spread svg text {font-family:"Liberation Sans",Arial,sans-serif}
+  .spread svg text.math {font-family:var(--serif)}
+}
+@media screen and (max-width:1110px) {
+  .cover .story {max-width:76ch; padding:0}
+  #compass {max-height:365px}
+}
+@media screen and (max-width:959px) {
+  .spread,.split-notes,.panel {grid-template-columns:minmax(0,1fr); gap:22px}
+  .first-instrument {padding:18px}
+}
+@media screen and (max-width:520px) {
+  #plane {padding-top:18px}
+  .first-instrument {padding:16px 10px; margin:0}
+  .first-instrument .capline {font-size:1.35rem}
+  .first-instrument .capline span:last-child {font-size:.63rem}
+  .row.guess {gap:6px}
+  .row.guess button {padding:.48rem; font-size:.855rem}
+}
+@media print { .guide-note, .paths-in {display:none} }
+/* The reader can compare a prediction with the completed table on the same page. */
+@media screen {
+  .paper-route {border-top:1px solid var(--rule); line-height:2; margin-top:24px; padding-block:14px}
+  .build-reading {padding-top:28px}
+  .build-reading dl {display:grid; grid-template-columns:minmax(195px,27%) 1fr; margin:25px 0}
+  .build-reading dt,.build-reading dd {border-top:1px solid var(--rule); margin:0; padding:16px 9px 16px 0}
+  .build-reading dt {font:1.25rem/1.3 var(--serif); color:var(--blue)}
+  .build-reading dd {max-width:78ch}
+  .build-reading dd a {display:inline-block; font-size:.92em}
+  .screen-lesson {max-width:78ch}
+  .sealed-case #seal-table {max-width:440px; margin-top:18px}
+  .sealed-case .formula {text-align:left; font:normal 1.33rem/1.4 var(--serif)}
+  #rank-inverse {color:var(--teal); margin:10px 0}
+  .third-round {padding:12px 0 22px}
+  #pair-ledger {max-width:640px; margin:17px 0}
+  #pair-ledger tbody tr:last-child {background:var(--slate)}
+  #pair-ledger :is(th,td) {font-size:.95rem; padding:8px 12px}
+  #decoded-full {padding:6px 0 30px}
+  #decoded-full .outcome {margin-bottom:16px}
+  .gram-table {table-layout:fixed}
+  .gram-table :is(td,th) {padding:.45em .3em; text-align:center}
+  .gram-table tr:nth-child(2) td,.gram-table tbody tr:nth-child(2) th {border-bottom:1px solid #8298ad}
+  .gram-table :is(td,th):nth-child(3) {border-right:1px solid #8298ad}
+  .gram-table .diagonal {background:var(--slate); color:var(--blue)}
+  .gram-table .unknown {color:#746578; background:#f6f2f5}
+  .bench-key,.bench-columns {display:grid; grid-template-columns:1fr 1fr; gap:6%; margin:1.5em 0}
+  .bench-key>*,.bench-columns>* {min-width:0}
+  .bench-switches,.bench-head {display:flex; align-items:center; flex-wrap:wrap; gap:10px 22px; justify-content:space-between}
+  .bench-switches .row {margin-top:0}
+  .bench-head {margin-top:20px; border-block:1px solid var(--rule); padding:12px 0; color:var(--blue); font:650 .83rem/1.3 var(--sans); letter-spacing:.045em; text-transform:uppercase}
+  #bench-phase {color:var(--plum)}
+  .receipt {margin:0 0 1.3em; display:grid; grid-template-columns:1fr 1fr; gap:5px 22px; font:1.05rem/1.5 var(--serif)}
+  .receipt>div {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:3px; padding:4px 0; border-bottom:1px solid var(--faint)}
+  .receipt dd {margin:0; font-weight:bold; color:var(--blue); font-variant-numeric:tabular-nums}
+  .receipt>div:nth-child(7) {background:var(--aqua); grid-column:1/-1; padding:4px}
+  .routes {font-size:.93rem; margin:22px 0}
+  .routes :is(th,td) {padding:.48em .28em}
+  .routes tbody tr:first-child {background:var(--lilac)}
+  .routes tbody tr:last-child {background:var(--aqua)}
+  .routes caption {font-size:1.15rem}
+  .squares {display:grid; grid-template-columns:1fr 4fr 1fr; margin:1.3em 0 .25em; color:white}
+  .squares span {text-align:center; padding:12px 0; background:var(--blue); border-right:1px solid var(--surface)}
+  .squares span:nth-child(2) {background:var(--plum)}
+  .squares span:last-child {background:var(--teal)}
+  #bench-reading,#bench-proof p {margin-top:13px}
+  .bench-controls {margin:22px 0 0; padding-top:12px; border-top:1px solid var(--rule)}
+  #bench-retry {font-weight:500; border-color:transparent; text-decoration:underline}
+  .work-table>.small {font-size:.89rem; border-top:1px solid var(--rule); margin-top:24px; padding-top:14px}
+  #bench-action:focus-visible {outline-offset:7px}
+  .work-table :is(button[aria-pressed=true],button.primary:enabled) {border-color:var(--blue); background:var(--blue); color:white}
+  .work-table :is(button[aria-pressed=true],button.primary:enabled):hover {background:#183963}
+}
+@media screen and (max-width:1019px) {
+  .bench-key,.bench-columns {grid-template-columns:1fr; gap:20px}
+  .bench-columns {max-width:650px}
+  .bench-columns>div:first-child {display:grid; grid-template-columns:1fr 1fr; column-gap:20px; row-gap:8px}
+  #bench-reading {grid-column:1/-1; margin:0}
+  .receipt {font-size:1rem; gap:4px 10px}
+  #bench-receipt .receipt {grid-template-columns:1fr; margin:0}
+}
+@media screen and (max-width:660px) {
+  .bench-columns>div:first-child,.build-reading dl {display:block}
+  .build-reading dt {padding:14px 0 4px}
+  .build-reading dd {padding:0 0 14px; border-top:0}
+  #bench-receipt .receipt {grid-template-columns:1fr 1fr; margin:0 0 1em}
+  .bench-switches .row b {flex-basis:100%}
+  #bench-reading {margin-top:12px}
+  .work-table button,.third-round button,.sealed-case button {font-size:.87rem; padding-inline:.55rem}
+  .work-table {margin-inline:0}
+  .bench-key {gap:16px}
+  .receipt>div {align-content:start}
+  .gram-table caption {font-size:1.17rem}
+  #pair-ledger :is(th,td) {font-size:.84rem; padding:6px 4px}
+}
+@media print {
+  .build-reading,.paper-route,.screen-lesson,#rank-inverse {display:none!important}
+  .third-round {margin:7pt 0}
+  .third-round p,.third-round .worksheet, #decode #decoded-bill, #decode #decoded-conversion {margin:5pt 0; font-size:10pt}
+  .third-round h3 {font-size:13pt}
+  #tie .panel,#decode .folio {margin:6pt 0; padding:6pt 0}
+  #decode .decode-body {margin-top:5pt}
+  #shtuka .sealed-case {display:none}
+  #shtuka #rank-plot {max-height:132pt}
+  #shtuka .ledger {font-size:10pt}
+  #decode #matrix {max-height:148pt}
+  #decode #decoded-conversion {display:none}
+  #decode .decode-body figcaption {font-size:9pt; padding-top:5pt}
+  #decode :is(.worksheet,.links,details,summary) {margin-block:5pt; padding-block:3pt}
+  #decode details p {font-size:10pt; margin:4pt 0!important}
+  #decode p {max-width:none}
+  #workbench :is(p,details) {font-size:10.4pt; margin-block:7pt; max-width:none}
+  #workbench .bench-key {display:grid; grid-template-columns:1fr 1fr; gap:16pt; margin-block:10pt}
+  #workbench .lead {font-size:12pt}
+  #workbench h3 {font-size:13pt; margin-bottom:3pt}
+}
+@media screen {
+  .seed-experiment,.tilt-calc {border-top:1px solid var(--rule); margin:26px 0 14px; padding:22px 0 0}
+  .seed-data {display:grid; grid-template-columns:1fr 1fr; gap:6%; align-items:center; padding-block:18px}
+  .seed-data :is(th,td) {padding:.33em .6em}
+  .seed-data tr.first-pair {background:var(--slate); color:#184e70}
+  .seed-data tr.second-pair {background:var(--lilac); color:#71426e}
+  .seed-experiment button {min-width:40px}
+  .seed-data #seed-formula {margin:0 0 14px}
+  .tilt-calc #tilt-square {margin-bottom:13px}
+  .bench-head:focus-visible {outline-offset:5px}
+}
+@media screen and (max-width:920px) {
+  .seed-data {grid-template-columns:1fr; gap:16px}
+}
+@media screen and (max-width:520px) {
+  .seed-experiment .row {gap:5px}
+  .seed-experiment .row b {flex-basis:100%}
+  .seed-experiment button {min-width:30px; padding:5px 8px}
+}
+@media print {
+  .seed-experiment h3,.tilt-calc h3 {font-size:12pt; margin:6pt 0 3pt}
+  .seed-experiment p,.tilt-calc p,#fixed .unit-check p {margin-block:5pt!important; font-size:10pt; line-height:1.32; max-width:none}
+  #fixed .folio {padding-block:6pt; margin-block:6pt}
+  #fixed .units {margin-bottom:5pt}
+  #fixed h2 {max-width:none; font-size:21pt; margin:5pt 0 7pt}
+  #fixed .lead {font-size:12pt; margin-block:5pt}
+  #fixed .units figcaption {padding-top:4pt; margin-top:4pt}
+  #fixed #bound-result {display:none}
+  #fixed .folio+p {margin-block:6pt; font-size:10pt; line-height:1.32}
+  #fixed .bounds :is(td,th) {line-height:1.16}
+  #fixed .bounds caption {margin-bottom:3pt}
+  #fixed #bounds {max-height:100pt}
+  #fixed details {margin-block:5pt}
+  #fixed summary {padding-block:4pt}
+  #fixed .links {margin-top:7pt}
+  #fixed p,#tilt p {max-width:none}
+  #fixed .bounds :is(td,th) {padding-block:4pt}
+  #tilt .split-notes p {font-size:10pt; line-height:1.3}
+  #tilt .angle-lab {margin-block:6pt}
+  #tilt .pair-plots {margin-bottom:3pt}
+  #tilt svg {max-height:147pt}
+}

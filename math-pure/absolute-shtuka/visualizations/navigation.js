@@ -4,7 +4,16 @@
   const links = [...nav.querySelectorAll("a")];
   const sections = links.map(link => document.getElementById(link.hash.slice(1)));
   if (!sections.every(Boolean)) throw Error("Missing reading destination");
-  const toggle = nav.querySelector("button");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
   toggle.hidden = false;
   function expand(isOpen) {
     nav.classList.toggle("expanded", isOpen);
@@ -25,6 +34,7 @@
   nav.addEventListener("focusout", event => {
     if (!nav.contains(event.relatedTarget)) expand(false);
   });
+  let current = -1;
   function mark() {
     const readingLine = Math.min(140, innerHeight * 0.2);
     const requested = sections.findIndex(node => "#" + node.id === location.hash);
@@ -34,6 +44,14 @@
       const target = bounds[requested];
       index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
     }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
     links.forEach((link, i) => {
       if (index === i) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
@@ -43,24 +61,4 @@
   document.addEventListener("toggle", mark, true);
   new ResizeObserver(mark).observe(document.querySelector("main"));
   mark();
-})();
-
-// A guide link can be reached by scrolling from a URL with no fragment.
-// Restore the corresponding keyboard position on Back. Leave scroll to the browser.
-(() => {
-  const entries = Array.from(document.querySelectorAll('a[href="#rules"]'));
-  entries.forEach((link, index) => link.addEventListener("click", event => {
-    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (location.hash === "#rules") return;
-    history.replaceState({...history.state, ruleOrigin:index}, "");
-  }));
-  addEventListener("hashchange", event => {
-    if (location.hash === "#rules") {
-      document.getElementById("rules")?.focus({preventScroll:true});
-      return;
-    }
-    if (new URL(event.oldURL).hash !== "#rules") return;
-    const origin = entries[history.state?.ruleOrigin];
-    if (origin) origin.focus({preventScroll:true});
-  });
 })();

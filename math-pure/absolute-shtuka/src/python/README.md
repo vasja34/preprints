@@ -1,6 +1,6 @@
 # Exact local readings
 
-[observations.py](observations.py) evaluates the power-tower formula of Theorem 10.1. Run it with small primes and nonzero integer multipliers. The last row always names the first separating power, even when it already occurs in the input. The values `width_h` and `width_k` are measured codimensions of the full images. The CSV records one place of the construction. All other primes can be treated independently.
+[observations.py](observations.py) evaluates the power-tower formula of Theorem 12.1. Run it with small primes and nonzero integer multipliers. The last row always names the first separating power, even when it already occurs in the input. The values `width_h` and `width_k` are measured codimensions of the full images. The CSV records one place of the construction. All other primes can be treated independently.
 
 ```bash
 python3 -IB src/python/observations.py --prime 3 12 45 81
@@ -15,7 +15,7 @@ Run `python3 -I -B src/python/reference.py` from the paper directory with Python
 ## What the numbers mean
 
 * `operations.csv` lists the 16 ordered pairs of elements of the field with four elements. Codes 0, 1, 2 and 3 stand for 0, 1, θ and θ + 1. Coefficients are the two bits in increasing degree. Addition uses exclusive or. Multiplication reduces a binary polynomial modulo θ² + θ + 1.
-* `lines.csv` lists the 64 choices of slope s and row (a, b). The last four entries are a + bs, a² + b²s and the two indicators of a nonzero image. At (θ, θ, 1) these columns are 0, 1, 0, 1. The generator (1, s) stays fixed. The [finite checks](../cpp-reference/README.md) also test matrices with two rows.
+* `lines.csv` lists the 64 choices of slope s and row (a, b). The last four entries are a + bs, a² + b²s and the two indicators of a nonzero image. At (θ, θ, 1) these columns are 0, 1, 0, 1. The generator (1, s) stays fixed. The [finite checks](../rust/controls/README.md) also test matrices with two rows.
 * `tails.csv` gives the integer j, the upper tail of a standard normal at z = j/100 in millionths, the threshold b = z √(log 2) in millionths and half the upper tail in ten-millionths. At j = 100 the row is `100,158655,832555,793276`. Only the middle row represents the exact half by symmetry. `tables.js` carries these same signed integers, including the field tables.
 
 ## Error control

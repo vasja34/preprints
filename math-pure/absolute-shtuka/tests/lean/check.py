@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tests/lean"))
 import verify as core
+from progress import measure, preflight
 
 
 def digests():
@@ -32,11 +33,15 @@ def dependencies(work, cache):
     default = local if local.is_dir() else cache / "lean-deps" / sha256(lock.read_bytes()).hexdigest()
     packages = Path(os.environ.get("SHTUKA_PACKAGES", default)).resolve()
     if not packages.is_dir():
+        if "SHTUKA_PACKAGES" in os.environ:
+            raise RuntimeError(f"Missing SHTUKA_PACKAGES directory {packages}")
         if os.environ.get("SHTUKA_OFFLINE") == "1":
             raise RuntimeError(f"Offline mode requires dependency checkouts in {packages}")
         print("No cached dependency checkout. Lake will fetch the locked packages.")
-        return
+        return "Locked packages will be fetched during the build"
     for pkg in pinned["packages"]:
+        if not (packages / pkg["name"]).is_dir():
+            raise RuntimeError(f"Missing dependency {pkg['name']} under {packages}")
         cmd = ["git", "-C", str(packages / pkg["name"])]
         rev = subprocess.check_output(cmd + ["rev-parse", "HEAD"], text=True).strip()
         if rev != pkg["rev"] or subprocess.check_output(cmd + ["status", "--porcelain"]):
@@ -48,8 +53,11 @@ def dependencies(work, cache):
 
 def main(dest, cache):
     dest.mkdir(parents=True)
-    snapshot = digests()
-    (dest / "proof-inputs.sha256").write_text(snapshot)
+    if not (dest.parent / "checks/inventory.json").exists():
+        preflight(dest.parent, core)
+    with measure(dest.parent, 'snapshot') as note:
+        snapshot = digests()
+        (dest / "proof-inputs.sha256").write_text(snapshot)
     for key in ("LEAN_PATH", "LEAN_SRC_PATH", "LEAN_SYSROOT", "ELAN_TOOLCHAIN", "LEAN_OPTS"):
         os.environ.pop(key, None)
     os.environ.setdefault("LEAN_NUM_THREADS", "5")
@@ -58,17 +66,20 @@ def main(dest, cache):
     cache.mkdir(exist_ok=True, parents=True)
     with TemporaryDirectory(prefix="absolute-shtuka-", dir=cache) as tmp:
         work = Path(tmp) / "lean"
-        files = core.source_inventory()
-        shutil.copytree(core.PROJECT, work, ignore=shutil.ignore_patterns(".lake"))
-        dependencies(work, cache)
+        with measure(dest.parent, 'dependencies') as note:
+            files = core.source_inventory()
+            shutil.copytree(core.PROJECT, work, ignore=shutil.ignore_patterns(".lake"))
+            note.append(dependencies(work, cache) or "Pinned checkouts validated")
         core.build(work, dest, files, env)
         with ThreadPoolExecutor(max_workers=workers) as pool:
             jobs = [pool.submit(core.replay, work, dest, files, env, root)
                     for root in ("AbsoluteShtuka", "AbsoluteShtuka.All")]
             for job in jobs:
                 job.result()
-        core.validate_build(work, dest, files)
-    core.require(snapshot == digests(), "Proof inputs changed during the run")
+        with measure(dest.parent, 'final') as note:
+            core.validate_build(work, dest, files)
+    with measure(dest.parent, 'inputs') as note:
+        core.require(snapshot == digests(), "Proof inputs changed during the run")
     print("One clean build, two audits and both fresh kernel replays passed.")
 
 

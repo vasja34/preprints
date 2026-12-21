@@ -21,15 +21,15 @@ The [Lake project](lakefile.toml) has one dependency lock. [Construction](Absolu
 
 [Depth](AbsoluteShtuka/Profiles/Depth.lean) treats finite tests and deeper towers. [Recognition](AbsoluteShtuka/Recognition/Compare.lean) and [VectorGap](AbsoluteShtuka/Recognition/VectorGap.lean) explain what the complete marked observations recover and what they miss. Start the approximation argument at [FiniteTerms](AbsoluteShtuka/Approximation/FiniteTerms.lean) and follow it to [SpecialTerms](AbsoluteShtuka/Approximation/SpecialTerms.lean). The special case requires minimality.
 
-[Coefficients](AbsoluteShtuka/Realization/Coefficients.lean) constructs the continuous action extending the finite coefficient cycles. [FiniteSupport](AbsoluteShtuka/Realization/FiniteSupport.lean) isolates the additive hypotheses in the obstruction. The hypotheses of Proposition 14.2 are formalized here. A motivic application is left open.
+[Coefficients](AbsoluteShtuka/Realization/Coefficients.lean) constructs the continuous action extending the finite coefficient cycles. [FiniteSupport](AbsoluteShtuka/Realization/FiniteSupport.lean) isolates the additive hypotheses in the obstruction. The hypotheses of Proposition 16.2 are formalized here. A motivic application is left open.
 
 ## Exact examples in the full import
 
-[All.lean](AbsoluteShtuka/All.lean) contains the worked calculations. `Reader.clock_kernel` checks every residue of the nine-position example. `Reader.budget_exponents` and `Reader.panel_readings` connect the chosen integers to the scalar laws. `Ranks.exchange_table` computes both masses, the distance and the projections in Example 7.2. `Coefficients.joint_continuity` gives the finite agreement estimate, and `Coefficients.graph_cycle` proves a nonconstant two-cycle on actual distinguished subspaces at 2. These are downstream checks. None is an assumption of the original existence bridge.
+[All.lean](AbsoluteShtuka/All.lean) contains the worked calculations. `Reader.clock_kernel` checks every residue of the nine-position example. `Reader.budget_exponents` and `Reader.panel_readings` connect the chosen integers to the scalar laws. `Ranks.exchange_table` computes both masses, the distance and the projections in Example 9.2. `Coefficients.joint_continuity` gives the finite agreement estimate, and `Coefficients.graph_cycle` proves a nonconstant two-cycle on actual distinguished subspaces at 2. These are downstream checks. None is an assumption of the original existence bridge.
 
 ## Reproduce the checks
 
-From this directory, `lake build +AbsoluteShtuka.All` builds the complete import. For a source-only check from the article directory run `python3 -I -B tests/lean/verify.py --sources`. For the full audit run `bash src/build_and_publish.sh --lean` from the article directory. See [prerequisites and reports](../../tests/README.md).
+From this directory, `lake build +AbsoluteShtuka.All` builds the complete import. For a source-only check from the article directory run `python3 -I -B tests/lean/verify.py --sources`. For the full audit run `bash src/verify_results.sh --lean` from the article directory. See [prerequisites and reports](../../tests/README.md).
 
 The driver rebuilds the distributed sources in an empty project build directory and checks the compiler and pinned dependencies. It runs a [declaration audit](../../tests/lean/Audit.lean), inspects [core](../../tests/lean/Inspect.lean) and [additional](../../tests/lean/InspectReader.lean) statements, and invokes `leanchecker --fresh -v` for each import. The audit follows dependencies through values and types. It reports compiler-generated tag readers and recursive mirrors separately. The only permitted foundations are `propext`, `Classical.choice` and `Quot.sound`.
 

@@ -55,7 +55,7 @@ def test_panel_does_not_print_partial_csv():
 
 
 def test_driver():
-    driver = ROOT / "src/build_and_publish.sh"
+    driver = ROOT / "src/verify_results.sh"
     help_text = subprocess.check_output(["bash", driver, "--help"])
     assert b"--quick" in help_text and b"--lean" in help_text
     for options in (["--unknown"], ["--quick", "--lean"]):
@@ -74,3 +74,30 @@ def test_proof_index():
         assert line > 0
         code = (ROOT / row["source"]).read_text().splitlines()
         assert row["lean_declaration"].split(".")[-1] in code[line - 1]
+
+
+def test_construction_route_and_printed_command():
+    pdf = PdfReader(ROOT / "absolute-shtuka.pdf")
+    outline = {h.title: pdf.get_destination_page_number(h)+1 for h in pdf.outline if not isinstance(h,list)}
+    toc = [" ".join(line.split()) for line in pdf.pages[0].extract_text().splitlines()]
+    headings = list(outline)[:18]
+    assert len(headings) == 18
+    for number, title in enumerate(headings, 1):
+        assert title.startswith(f"{number} ")
+        assert any(line.startswith(title + " ") and line.endswith(" " + str(outline[title])) for line in toc)
+    for title in ("6 Derivation of the construction", "7 Construction Algorithm"):
+        assert outline[title] == 10
+        assert title.replace(" ", ". ", 1) in pdf.pages[9].extract_text()
+    companion = PdfReader(ROOT / "absolute-shtuka-companion.pdf")
+    assert "§10.1" in companion.pages[14].extract_text()
+    assert "12.1" in pdf.pages[21].extract_text()
+    commands = " ".join(pdf.pages[11].extract_text().split())
+    sample = "python3 src/python/observations.py --prime 3 2 3 18"
+    assert sample in commands and "--prime 5 -125" in commands
+    assert any(n.get_object()["/A"].get("/URI")=="dashboard.html#probe-list" for n in pdf.pages[11]["/Annots"])
+    assert 'id="probe-list"' in (ROOT / "dashboard.html").read_text()
+    for args, expected in ((sample.split()[2:], "3,27,3,2,2,5,3,3,6"),
+                           (sample.split()[2:]+["27"], "3,81,4,3,3,7,4,4,8"),
+                           (["--prime","5","-125"], "5,625,4,3,3,7,4,4,8")):
+        output = subprocess.check_output([sys.executable,"-IB","src/python/observations.py",*args], cwd=ROOT, text=True)
+        assert output.splitlines()[-1] == "first_separating_power,"+expected

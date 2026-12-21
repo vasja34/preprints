@@ -11,6 +11,8 @@ import subprocess
 from pathlib import Path
 
 CHECKS = Path(__file__).resolve().parent
+sys.path.insert(0, str(CHECKS))
+from progress import measure, preflight
 PAPER = CHECKS.parents[1]
 PROJECT = PAPER / "src" / "lean"
 EXPECTED = {
@@ -359,7 +361,11 @@ def run(command: list[str], directory: Path, log: Path, env: dict[str, str]) -> 
     # actual process exit and the digest of the corresponding output.
     with (log.parent / "exits.tsv").open("a") as record:
         record.write(f"{log.name}\t{job.returncode}\t{sha(log)}\n")
-    require(job.returncode == 0, f"Command failed. Inspect {log}")
+    if job.returncode:
+        lines = [line.strip() for line in log.read_text(errors="replace").splitlines() if line.strip()]
+        cause = next((s for s in lines if "error:" in s.lower() or "unexpected axiom" in s.lower()),
+                     lines[-1] if lines else "no diagnostic output")
+        raise ValueError(f"{log.parent.name}/{log.name} exit {job.returncode}: {cause}")
     return log.read_text()
 
 
@@ -412,17 +418,26 @@ def diagnostics(text: str) -> str:
 
 def build(work, dest, files, env):
     require(not (work / ".lake/build").exists(), "Project build directory must start empty")
-    version = run(["lean", "--version"], work, dest / "version.log", env)
-    pin = (work / "lean-toolchain").read_text().strip().split(":v")[-1]
-    require(f"version {pin}," in version, "Compiler differs from the pinned toolchain")
-    log = run(["lake", "build", "+AbsoluteShtuka.All"], work, dest / "build.log", env)
-    axiom_check(log)
-    (dest / "diagnostics.tsv").write_text(diagnostics(log))
-    built = set(re.findall(r"\] Built (\S+) \(", log))
-    require(set(files) <= built, f"Missing clean builds: {sorted(set(files) - built)[:5]}")
-    validate_build(work, dest, files)
-    run(["lake", "env", sys.executable, "-B", str(CHECKS / "negative_tests.py")],
-        work, dest / "controls.log", env)
+    with measure(dest.parent, 'version') as note:
+        version = run(["lean", "--version"], work, dest / "version.log", env)
+        pin = (work / "lean-toolchain").read_text().strip().split(":v")[-1]
+        require(f"version {pin}," in version, "Compiler differs from the pinned toolchain")
+        note.append(pin)
+    with measure(dest.parent, 'build') as note:
+        log = run(["lake", "build", "+AbsoluteShtuka.All"], work, dest / "build.log", env)
+        built = set(re.findall(r"\] Built (\S+) \(", log))
+        require(set(files) <= built, f"Missing clean builds: {sorted(set(files) - built)[:5]}")
+        note.append(f"{len(files)} modules")
+    with measure(dest.parent, 'build_axioms') as note:
+        axiom_check(log)
+    with measure(dest.parent, 'diagnostics') as note:
+        (dest / "diagnostics.tsv").write_text(diagnostics(log))
+    with measure(dest.parent, 'objects') as note:
+        validate_build(work, dest, files)
+    with measure(dest.parent, 'controls') as note:
+        controls = run(["lake", "env", sys.executable, "-B", str(CHECKS / "negative_tests.py")],
+            work, dest / "controls.log", env)
+        require("Positive control passed. All bad cases were rejected." in controls, "Missing control completion record")
 
 
 def validate_build(work, dest, files):
@@ -445,41 +460,51 @@ def validate_build(work, dest, files):
 
 
 def replay(work, dest, files, env, root):
-    modules = closure(files, root)
     folder, source, expected = {
         "AbsoluteShtuka": ("core", "Inspect.lean", EXPECTED),
         "AbsoluteShtuka.All": ("reader", "InspectReader.lean", READER),
     }[root]
-    with (PAPER / "src/lean/results.csv").open() as index:
-        indexed = {r["lean_declaration"]: r["kind"] for r in csv.DictReader(index)
-                   if r["audit_target"] == root}
-    names = {name for name, kind in indexed.items() if kind == "theorem"}
-    require(expected <= names, f"Missing primary results in the manuscript index for {root}")
-    require((len(names), len(indexed)) == ((109, 182) if folder == "core" else (232, 248)),
-            f"Wrong proof count for {root}")
+    with measure(dest.parent, folder + "_index") as note:
+        modules = closure(files, root)
+        with (PAPER / "src/lean/results.csv").open() as index:
+            indexed = {r["lean_declaration"]: r["kind"] for r in csv.DictReader(index)
+                       if r["audit_target"] == root}
+        names = {name for name, kind in indexed.items() if kind == "theorem"}
+        require(expected <= names, f"Missing primary results in the manuscript index for {root}")
+        require((len(names), len(indexed)) == ((109, 182) if folder == "core" else (232, 248)),
+                f"Wrong proof count for {root}")
+        note.append(f"{len(indexed)} targets")
     log = dest / folder
     log.mkdir()
     path, table = log / "modules.txt", log / "declarations.tsv"
     path.write_text("\n".join(sorted(modules)) + "\n")
-    report = run(["lake", "env", "lean", "--run", str(CHECKS / "Audit.lean"),
-                  root, str(path), str(table)], work, log / "audit.log", env)
-    validate_report(report, table, modules)
-    with table.open() as data:
-        terms = {(row["declaration"], row["kind"]) for row in csv.DictReader(data, delimiter="\t")}
-    require(indexed.items() <= terms, f"Missing declarations in {root}: {indexed.items() - terms}")
-    types = run(["lake", "env", "lean", str(CHECKS / source)], work, log / "statements.log", env)
-    require(not re.search(r"(?:warning|error):", types), f"Inspection diagnostic in {root}")
-    reports = axiom_reports(types)
-    require([n for n, _ in reports] == sorted(indexed), f"Wrong axiom reports for {root}")
-    (log / "axioms.tsv").write_text("declaration\tkind\taxioms\n" + "".join(
-        f"{name}\t{indexed[name]}\t{axioms}\n" for name, axioms in reports))
-    result = run(["lake", "env", "leanchecker", "--fresh", "-v", root],
-                 work, log / "replay.log", env)
-    require(f"replaying {root} with --fresh" in result, f"Missing fresh replay of {root}")
+    with measure(dest.parent, folder + "_audit") as note:
+        report = run(["lake", "env", "lean", "--run", str(CHECKS / "Audit.lean"),
+                      root, str(path), str(table)], work, log / "audit.log", env)
+        validate_report(report, table, modules)
+        note.append(f"{len(modules)} modules")
+    with measure(dest.parent, folder + "_coverage") as note:
+        with table.open() as data:
+            terms = {(row["declaration"], row["kind"]) for row in csv.DictReader(data, delimiter="\t")}
+        require(indexed.items() <= terms, f"Missing declarations in {root}: {indexed.items() - terms}")
+        note.append(f"{len(indexed)} declarations")
+    with measure(dest.parent, folder + "_axioms") as note:
+        types = run(["lake", "env", "lean", str(CHECKS / source)], work, log / "statements.log", env)
+        require(not re.search(r"(?:warning|error):", types), f"Inspection diagnostic in {root}")
+        reports = axiom_reports(types)
+        require([n for n, _ in reports] == sorted(indexed), f"Wrong axiom reports for {root}")
+        (log / "axioms.tsv").write_text("declaration\tkind\taxioms\n" + "".join(
+            f"{name}\t{indexed[name]}\t{axioms}\n" for name, axioms in reports))
+        note.append(f"{len(reports)} reports")
+    with measure(dest.parent, folder + "_replay") as note:
+        result = run(["lake", "env", "leanchecker", "--fresh", "-v", root],
+                     work, log / "replay.log", env)
+        require(f"replaying {root} with --fresh" in result, f"Missing fresh replay of {root}")
+        note.append(root)
     print(f"{root} · {len(modules)} modules · {len(reports)} targets · fresh kernel exit 0", flush=True)
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] != ["--sources"]:
+    if sys.argv[1:2] != ["--sources"] or len(sys.argv) > 3:
         raise SystemExit("Use --sources here or the article driver under src for the full run.")
-    source_inventory()
+    preflight(Path(sys.argv[2]), sys.modules[__name__]) if len(sys.argv) == 3 else source_inventory()

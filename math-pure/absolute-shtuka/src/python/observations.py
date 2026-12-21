@@ -1,4 +1,4 @@
-"""Compute the two readings of Theorem 10.1 at one prime, as CSV."""
+"""Compute the two readings of Theorem 12.1 at one prime, as CSV."""
 import argparse
 import csv
 from io import StringIO

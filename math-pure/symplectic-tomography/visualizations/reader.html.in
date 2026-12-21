@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Which Way Does the Arrow Lean? · Symplectic Tomography · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#plane">Skip to the first experiment</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#plane"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="symplectic-tomography-companion.pdf">Companion <span>PDF</span></a>
+   <a href="symplectic-tomography.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#plane" title="Two possible tips"><span aria-hidden="true">01</span><b>Two possible tips</b></a>
+ <a href="#budget" title="Count the answers"><span aria-hidden="true">02</span><b>Count the answers</b></a>
+ <a href="#tie" title="Make a tie"><span aria-hidden="true">03</span><b>Make a tie</b></a>
+ <a href="#sheets" title="Cancel two areas"><span aria-hidden="true">04</span><b>Cancel two areas</b></a>
+ <a href="#four" title="One last walk"><span aria-hidden="true">05</span><b>One last walk</b></a>
+ <a href="#decode" title="Restore a column"><span aria-hidden="true">06</span><b>Restore a column</b></a>
+ <a href="#challenge" title="Open the envelope"><span aria-hidden="true">07</span><b>Open the envelope</b></a>
+ <a href="#disk" title="Test two scores"><span aria-hidden="true">08</span><b>Test two scores</b></a>
+ <a href="#tilt" title="Tilt the first arrows"><span aria-hidden="true">09</span><b>Tilt the first arrows</b></a>
+ <a href="#workbench" title="One table, two routes"><span aria-hidden="true">10</span><b>One table, two routes</b></a>
+ <a href="#ruler" title="Put the ruler away"><span aria-hidden="true">11</span><b>Put the ruler away</b></a>
+ <a href="#fixed" title="Change the units"><span aria-hidden="true">12</span><b>Change the units</b></a>
+ <a href="#limits" title="Near the edge"><span aria-hidden="true">13</span><b>Near the edge</b></a>
+ <a href="#shtuka" title="Read a local rank"><span aria-hidden="true">14</span><b>Read a local rank</b></a>
+ <a href="#read" title="Proofs &amp; sources"><span aria-hidden="true">15</span><b>Proofs &amp; sources</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="plane" tabindex="-1" aria-labelledby="opening">
+ <div class="spread cover intro lab-opening">
+  <div class="story opening-copy">
+   <p class="kicker">Ω-rank tomography &nbsp;·&nbsp; Ω′</p>
+   <h1 id="opening">Which way does the arrow lean?</h1>
+   <p class="standfirst">The blue arrow is one step long. Its plum partner slants upwards. Together they span a parallelogram of area one.</p>
+   <p>Each question buys one exact number. The two squared lengths come back as <b>1 and 2</b>. The plum tip must be one step above the line. Which side of the centre can it be on?</p>
+   <p class="guide-note">Choose a side. Then test a sector of the dial to see which arrows accept it.</p>
+   <div class="live row guess" role="group" aria-label="Predict which tips fit the readings">
+    <button data-set="guess" data-v="-1">Only left</button><button data-set="guess" data-v="1">Only right</button><button data-set="guess" data-v="2">Either side</button>
+   </div>
+   <div role="status" id="prediction" class="outcome">Both positions fit. Squaring the horizontal step loses its sign. A different second question can recover it.</div>
+   <div class="paths-in"><a href="#build-reading">Build the rank reading</a><a href="#four">Try two pairs</a></div>
+  </div>
+  <figure class="instrument first-instrument">
+   <div class="capline"><span>One pair</span><span id="plane-tag">Signed area 1</span></div>
+   <svg id="compass" role="img" aria-label="Both possible plum arrows rise one step. Their tips are one step left or right of the centre." viewBox="0 0 460 411">
+     <circle class="rim" cx="230" cy="205" r="173"></circle>
+     <path class="guide" d="M42 205H418M230 18V205M107 100H353"></path>
+     <path class="axes" d="M391 205L403 205"></path>
+     <path class="tick" d="M398.357 190.271L402.342 189.922"></path>
+     <path class="tick" d="M396.433 175.653L400.372 174.959"></path>
+     <path class="tick" d="M393.241 161.26L397.105 160.224"></path>
+     <path class="tick" d="M388.808 147.199L392.567 145.831"></path>
+     <path class="tick" d="M383.166 133.578L386.791 131.887"></path>
+     <path class="tick" d="M376.358 120.5L379.822 118.5"></path>
+     <path class="tick" d="M368.437 108.066L371.713 105.771"></path>
+     <path class="tick" d="M359.462 96.369L362.526 93.798"></path>
+     <path class="axes" d="M343.844 91.156L352.329 82.671"></path>
+     <path class="tick" d="M338.631 75.538L341.202 72.474"></path>
+     <path class="tick" d="M326.934 66.563L329.229 63.287"></path>
+     <path class="tick" d="M314.5 58.642L316.5 55.178"></path>
+     <path class="tick" d="M301.422 51.834L303.113 48.209"></path>
+     <path class="tick" d="M287.801 46.192L289.169 42.433"></path>
+     <path class="tick" d="M273.74 41.759L274.776 37.895"></path>
+     <path class="tick" d="M259.347 38.567L260.041 34.628"></path>
+     <path class="tick" d="M244.729 36.643L245.078 32.658"></path>
+     <path class="axes" d="M230 44L230 32"></path>
+     <path class="tick" d="M215.271 36.643L214.922 32.658"></path>
+     <path class="tick" d="M200.653 38.567L199.959 34.628"></path>
+     <path class="tick" d="M186.26 41.759L185.224 37.895"></path>
+     <path class="tick" d="M172.199 46.192L170.831 42.433"></path>
+     <path class="tick" d="M158.578 51.834L156.887 48.209"></path>
+     <path class="tick" d="M145.5 58.642L143.5 55.178"></path>
+     <path class="tick" d="M133.066 66.563L130.771 63.287"></path>
+     <path class="tick" d="M121.369 75.538L118.798 72.474"></path>
+     <path class="axes" d="M116.156 91.156L107.671 82.671"></path>
+     <path class="tick" d="M100.538 96.369L97.474 93.798"></path>
+     <path class="tick" d="M91.563 108.066L88.287 105.771"></path>
+     <path class="tick" d="M83.642 120.5L80.178 118.5"></path>
+     <path class="tick" d="M76.834 133.578L73.209 131.887"></path>
+     <path class="tick" d="M71.192 147.199L67.433 145.831"></path>
+     <path class="tick" d="M66.759 161.26L62.895 160.224"></path>
+     <path class="tick" d="M63.567 175.653L59.628 174.959"></path>
+     <path class="tick" d="M61.643 190.271L57.658 189.922"></path>
+     <path class="axes" d="M69 205L57 205"></path>
+     <path class="tick" d="M61.643 219.729L57.658 220.078"></path>
+     <path class="tick" d="M63.567 234.347L59.628 235.041"></path>
+     <path class="tick" d="M66.759 248.74L62.895 249.776"></path>
+     <path class="tick" d="M71.192 262.801L67.433 264.169"></path>
+     <path class="tick" d="M76.834 276.422L73.209 278.113"></path>
+     <path class="tick" d="M83.642 289.5L80.178 291.5"></path>
+     <path class="tick" d="M91.563 301.934L88.287 304.229"></path>
+     <path class="tick" d="M100.538 313.631L97.474 316.202"></path>
+     <path class="axes" d="M116.156 318.844L107.671 327.329"></path>
+     <path class="tick" d="M121.369 334.462L118.798 337.526"></path>
+     <path class="tick" d="M133.066 343.437L130.771 346.713"></path>
+     <path class="tick" d="M145.5 351.358L143.5 354.822"></path>
+     <path class="tick" d="M158.578 358.166L156.887 361.791"></path>
+     <path class="tick" d="M172.199 363.808L170.831 367.567"></path>
+     <path class="tick" d="M186.26 368.241L185.224 372.105"></path>
+     <path class="tick" d="M200.653 371.433L199.959 375.372"></path>
+     <path class="tick" d="M215.271 373.357L214.922 377.342"></path>
+     <path class="axes" d="M230 366L230 378"></path>
+     <path class="tick" d="M244.729 373.357L245.078 377.342"></path>
+     <path class="tick" d="M259.347 371.433L260.041 375.372"></path>
+     <path class="tick" d="M273.74 368.241L274.776 372.105"></path>
+     <path class="tick" d="M287.801 363.808L289.169 367.567"></path>
+     <path class="tick" d="M301.422 358.166L303.113 361.791"></path>
+     <path class="tick" d="M314.5 351.358L316.5 354.822"></path>
+     <path class="tick" d="M326.934 343.437L329.229 346.713"></path>
+     <path class="tick" d="M338.631 334.462L341.202 337.526"></path>
+     <path class="axes" d="M343.844 318.844L352.329 327.329"></path>
+     <path class="tick" d="M359.462 313.631L362.526 316.202"></path>
+     <path class="tick" d="M368.437 301.934L371.713 304.229"></path>
+     <path class="tick" d="M376.358 289.5L379.822 291.5"></path>
+     <path class="tick" d="M383.166 276.422L386.791 278.113"></path>
+     <path class="tick" d="M388.808 262.801L392.567 264.169"></path>
+     <path class="tick" d="M393.241 248.74L397.105 249.776"></path>
+     <path class="tick" d="M396.433 234.347L400.372 235.041"></path>
+     <path class="tick" d="M398.357 219.729L402.342 220.078"></path>
+     <path class="guide" d="M125 100V205M335 100V205"></path>
+     <path class="line plum" d="M230 205L132.905 107.905"></path>
+     <path class="paint-plum" d="M125 100L129.964 113.421 138.421 104.964Z"></path>
+     <text x="156" y="81" class="paint-plum strong">Left</text>
+     <path class="line plum" d="M230 205L327.095 107.905"></path>
+     <path class="paint-plum" d="M335 100L321.579 104.964 330.036 113.421Z"></path>
+     <text x="304" y="81" class="paint-plum strong">Right</text>
+     <text x="282" y="232" class="strong paint-blue">1 step</text>
+     <text x="230" y="289" class="">Squared lengths 1 and 2</text>
+     <path class="line blue" d="M230 205L323.82 205"></path>
+     <path class="paint-blue" d="M335 205L322 199.02 322 210.98Z"></path>
+     <circle class="paint-blue" cx="230" cy="205" r="4"></circle>
+   </svg>
+   <div class="live row center" role="group" aria-label="Show one lean" id="side-buttons">
+    <button data-v="-1" data-set="side">Lean left</button><button data-v="1" data-set="side">Lean right</button>
+   </div>
+
+   <div class="live" id="slips">
+    <p class="small">Start at the bottom and go counterclockwise. Pick a box to test that eighth of a turn. A tick means yes. Read blue above plum.</p>
+    <div class="eighths" role="group" aria-label="Inspect a sector of the dial">
+     <button data-set="slot" data-v="0"><span>A</span><i></i><i></i></button>
+     <button data-set="slot" data-v="1"><span>B</span><i></i><i></i></button>
+     <button data-set="slot" data-v="2"><span>C</span><i></i><i></i></button>
+     <button data-set="slot" data-v="3"><span>D</span><i></i><i></i></button>
+     <button data-set="slot" data-v="4"><span>E</span><i></i><i></i></button>
+     <button data-set="slot" data-v="5"><span>F</span><i></i><i></i></button>
+     <button data-set="slot" data-v="6"><span>G</span><i></i><i></i></button>
+     <button data-set="slot" data-v="7"><span>H</span><i></i><i></i></button>
+    </div>
+    <p class="small" id="sector-reading" role="status"></p>
+    <p class="small">Each boundary falls between boxes here. For an angle that cuts through a box, count the part covered. Eight random spins could give a different count.</p>
+   </div>
+   <figcaption id="dial-caption">The common arc covers 1/8 of a turn for the left tip and 3/8 for the right tip.</figcaption>
+  </figure>
+ </div>
+ <noscript><p class="outcome">Static reading. All examples and links below work on paper. Enable JavaScript to change the drawings.</p></noscript>
+ <div class="split-notes">
+  <div><h3>Turn a needle once</h3><p>Each arrow faces the needle for half a turn. That half is a <b>cut at zero</b>. The two individual probabilities of one half tell you nothing about the lean. In the dial experiment a thick outer arc marks where both say yes at the same time.</p></div>
+  <div><h3>Change the second question</h3><p>Keep the blue length. Replace the plum length by the shared fraction. An opening of 135° leaves 45° of overlap. An opening of 45° leaves 135°. Draw the ray for that opening. Where it crosses the line one step above blue, you have found the tip in two answers. With lengths alone the squared length of the sum would take a third answer.</p></div>
+ </div>
+ <p class="worksheet"><b>Try on paper.</b> Draw a radius perpendicular to each arrow and shade the two semicircles facing the tips. Mark the common part. Which lean leaves the longer common arc?</p>
+ <p class="links"><a href="#shtuka">Try this pair inside an absolute shtuka</a><a href="symplectic-tomography-companion.pdf#page=2">Dial on paper · p. 2</a><a href="symplectic-tomography.pdf#page=4">Plane inversion · p. 4</a><a href="src/lean/SymplecticTomography/Plane.lean">Lean · sign_example</a><a href="src/lean/SymplecticTomography/Practice.lean">Lean · dial_slot</a></p>
+<p class="paper-route"><a href="#build-reading">Build a measurement in six steps</a> · <a href="#challenge">Solve a hidden case</a> · <a href="#workbench">Follow two routes to one table</a></p>
+ <div id="build-reading" class="build-reading" tabindex="-1">
+  <p class="kicker">A route through the experiments</p>
+  <h2>Build a measurement in six steps</h2>
+  <p class="lead">A single number can tell us how two objects are related, even when we know everything the device will say about either one on its own.</p>
+  <p>The construction of <i>Absolute Shtuka</i> supplies the measuring space Ω₀. Here we use that same space with marked directions and write Ω′. A label tells the device what to build. It does not reveal the coordinates of the thing it builds.</p>
+  <dl>
+   <dt>1 · Choose two sites</dt><dd>Each site distinguishes two letters. Turn that distinction into a step and choose its opposite. Normalize the two sites separately. Their directions are perpendicular. Call them east and north. <a href="#site-steps">Inspect a step</a></dd>
+   <dt>2 · Hide the arrows</dt><dd>Blue is east. Make plum either east plus north or west plus north. Hand the reader just the two names. Both arrows now use the east site. <a href="#shtuka">Compare their separate records</a></dd>
+   <dt>3 · Buy a scale</dt><dd>Ask how much of blue lies above height one. This local rank is about 0.158655, the familiar upper tail of the unit bell curve. It tells you blue has length one. <a href="#shtuka">Move the cut</a></dd>
+   <dt>4 · Build a common cut</dt><dd>At zero, keep the directions accepted by both arrows. First intersect the two subspaces in the rational system. This step sends no number back. <a href="#plane">Check a sector</a></dd>
+   <dt>5 · Read it at a prime</dt><dd>Take that one subspace to 2, 3 or 5. Compare it with the first layer of the local lattice. You pay for the resulting size. <a href="#shtuka">Change the prime</a></dd>
+   <dt>6 · Predict a new walk</dt><dd>Recover the angle from the shared fraction. Blue has length one and the area rule fixes the rise at one. Find the sideways step. What squared length would the sum have? <a href="#sealed">Try with the tip hidden</a></dd>
+  </dl>
+  <p class="small">The top drawing shows both possible tips to teach the construction. A reader solving the inverse problem sees just the answers. <a href="#budget">See exactly which questions are allowed</a>.</p>
+ </div>
+</section>
+<section id="budget" tabindex="-1" aria-labelledby="cost-title">
+ <p class="kicker">02 &nbsp;·&nbsp; What the device measures</p>
+ <h2 id="cost-title">How many answers buy the whole table?</h2>
+ <div class="split-notes">
+  <div><h3>A known pairing</h3><p>Start with <i>g</i> pairs of named arrows. Each first arrow has signed area one with its own partner and zero with the others. Two first arrows, or two partners, have signed area zero. In more dimensions, add the signed areas in the coordinate planes. These rules make the basis <b>symplectic</b>.</p></div>
+  <div><h3>A hidden Gram matrix</h3><p>The unknown table records every dot product. Its diagonal gives squared lengths. With it we can calculate the squared length of any walk, even when we cannot see the arrows. Their names are the only way to request a measurement. A shared arc costs one answer.</p></div>
+ </div>
+ <div class="folio">
+  <div class="live range"><label for="size">Pairs of arrows <output for="size" id="size-out">2</output></label><input id="size" type="range" min="1" max="8" step="1" value="2" data-range="size"></div>
+  <table class="counts"><caption id="count-title">Exact worst-case budgets for two pairs</caption>
+   <thead><tr><th scope="col">Allowed questions</th><th scope="col">Cost</th><th scope="col">Answers</th><th scope="col">Result</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Squared lengths of walks</th><td>d + 1</td><td id="cost-energy">7</td><td>Full table</td></tr>
+    <tr><th scope="row">Lengths and shared arcs</th><td>d</td><td id="cost-mixed">6</td><td>Full table</td></tr>
+    <tr><th scope="row">Arcs between originals</th><td>g²</td><td id="cost-original">4</td><td>Scales removed</td></tr>
+    <tr><th scope="row">Arcs also using sums</th><td>d</td><td id="cost-sums">6</td><td>Full table</td></tr>
+   </tbody>
+  </table>
+  <p class="outcome" id="count-reading" role="status">With g = 2 pairs, the number of free entries is d = g(g + 1) = 6. Seven length questions suffice even with everything fixed in advance.</p>
+ </div>
+ <p>A walk adds the named arrows with integer step counts of either sign and no size limit. Questions may depend on earlier replies. Even allowing arbitrary real steps cannot beat the full-table lower bounds. The last three rows already work with fixed lists. In the first row it suffices to let just the last question depend on earlier replies.</p>
+ <p class="worksheet"><b>Check the count.</b> Move from two pairs to three. How many answers do you gain by allowing shared arcs alongside lengths? What changes if you only want the table with scales removed?</p>
+ <p class="links"><a href="symplectic-tomography.pdf#page=2">All four counts · p. 2</a><a href="symplectic-tomography-companion.pdf#page=4">Two kinds of table · p. 4</a><a href="src/lean/SymplecticTomography.lean">Lean · budgets</a></p>
+</section>
+<section id="tie" tabindex="-1" aria-labelledby="tie-title">
+ <p class="kicker">03 &nbsp;·&nbsp; The lower bound</p>
+ <h2 id="tie-title">Choose a better second length</h2>
+ <p class="lead">Suppose your first question fixes the blue arrow at length one. You may now choose a walk. Can any second squared length rule out every tie?</p>
+ <div class="spread panel">
+  <figure>
+   <svg id="parabola" viewBox="0 0 480 350" role="img" aria-label="For p = 1, t = 1, both b = −2 and b = 0 give Q = 2.">
+     <path class="axes" d="M31 281H452M42 298V26"></path>
+     <text x="23" y="26" class="math">Q</text>
+     <text x="458" y="304" class="math">b</text>
+     <text x="22" y="287" class="">0</text>
+     <path class="line plum" d="M51 22.359999999999985Q240 417.64 429 22.359999999999985"></path>
+     <path class="guide" d="M240 61L240 281"></path>
+     <path class="guide" d="M42 220L240 220"></path>
+     <text x="23" y="226" class="">1</text>
+     <text x="240" y="309" class="paint-plum">−1</text>
+     <text x="240" y="335" class="tiny paint-plum">reflection centre</text>
+     <text x="23" y="164" class="paint-blue strong">2</text>
+     <path class="line blue" d="M42 159L438 159"></path>
+     <path class="guide" d="M135 159L135 281"></path>
+     <circle class="mark" cx="135" cy="159" r="7"></circle>
+     <text x="135" y="309" class="paint-plum strong">−2</text>
+     <path class="guide" d="M345 159L345 281"></path>
+     <circle class="mark" cx="345" cy="159" r="7"></circle>
+     <text x="345" y="309" class="paint-plum strong">0</text>
+   </svg>
+   <figcaption>The horizontal coordinate <i>b</i> is the sideways step of the plum arrow. Height is the squared length of the chosen walk. The two marked points have the same height.</figcaption>
+  </figure>
+  <div class="controls">
+   <div class="live range"><label for="p">Blue steps <i>p</i> <output for="p" id="p-out">1</output></label><input id="p" data-range="p" type="range" min="-2" max="2" value="1"></div>
+   <div class="live range"><label for="t">Plum steps <i>t</i> <output for="t" id="t-out">1</output></label><input id="t" data-range="t" type="range" min="-2" max="2" value="1"></div>
+   <div class="live row"><button data-preset="plum">Plum alone</button><button data-preset="sum">Sum</button><button data-preset="flat">No plum</button></div>
+   <div class="formula">Q = (p + tb)² + t²</div>
+   <div role="status" id="tie-result" class="outcome">For p = t = 1 both b = −2 and b = 0 give Q = 2.</div>
+   <p id="tie-why">Any nonzero number of plum steps leaves a reflection about b = −p/t. With no plum steps, every lean fits.</p>
+  </div>
+ </div>
+ <div class="third-round">
+  <h3>Hold these two tips still</h3>
+  <p>Try one more walk on those very same tips. Which choice breaks the tie? <span class="live">The sliders above choose the second walk. These buttons choose the third.</span></p>
+  <div class="live row" role="group" aria-label="Choose a third walk on the same two tips">
+   <button data-set="third" data-v="1">Plum alone</button><button data-set="third" data-v="2">Blue + plum</button><button data-set="third" data-v="3">Plum − blue</button>
+  </div>
+  <div class="live" id="pair-ledger"></div>
+  <p class="live outcome" id="third-result" role="status"></p>
+  <p class="worksheet"><b>Keep b = −2 and 0.</b> The sum gives 2 for both. Plum alone gives (−2)² + 1 = 5 and 0² + 1 = 1. Repeating the sum would leave the tie. If the second walk uses no plum, infinitely many tips remain and this test concerns only the two shown.</p>
+ </div>
+ <p><strong>Why this defeats adaptation.</strong> The tied drawings are chosen after you name the second walk. The first answer stays fixed throughout. Any nonzero first recipe can itself serve as a new horizontal axis by choosing an area-preserving partner. A zero recipe gives no information.</p>
+ <details><summary>Why does the extra question persist in higher dimensions?</summary>
+  <p>One can answer the first d − 1 questions so a curve of candidates still passes through every surviving matrix. Include the last direction in the span test. If a direction is missing, a shear fixes every asked vector. Otherwise positivity forces the last energy to have a minimum on the surviving set. A continuous two-sided arc through that minimum, with no repeated points, gives either a tie at the minimum or a repeated value just above it, one on each side. The proof keeps the whole set until the minimizing point is known.</p>
+ </details>
+ <p class="links"><a href="symplectic-tomography-companion.pdf#page=3">Change the recipe · p. 3</a><a href="symplectic-tomography.pdf#page=7">General obstruction · p. 7</a><a href="src/lean/SymplecticTomography/EnergyLower.lean">Lean · energy_lower</a></p>
+</section>
+
+<section id="sheets" tabindex="-1" aria-labelledby="paper-title">
+ <p class="kicker">04 &nbsp;·&nbsp; One vector on two sheets</p>
+ <h2 id="paper-title">Can two areas cancel?</h2>
+ <p class="lead">An arrow can have a tip on each of two sheets. A single pair of partners then draws two parallelograms. One can undo the other.</p>
+ <p>Lay x₁ horizontally on sheet one and x₂ horizontally on sheet two, one unit each. Their partners must rise one unit on their own sheet and stay flat on the other. Suppose the plum step on sheet one is +1. The next experiment will show how a length can tell us this. Can you work out the blue step on sheet two for free?</p>
+ <div class="folio">
+  <div class="capline"><span>Turn from blue y₁ to plum y₂</span><span>One grid interval = 1 step</span></div>
+  <div class="pair-plots">
+   <figure>
+    <svg id="page-1" viewBox="0 0 332 186" role="img" aria-label="Sheet 1. Blue y₁ at (1, 1)   ·   plum y₂ at (1, 0). Signed area −1.">
+     <path class="paper-rule" d="M44 17L44 146">
+     </path>
+     <path class="paper-rule" d="M105 17L105 146">
+     </path>
+     <path class="paper-rule" d="M166 17L166 146">
+     </path>
+     <path class="paper-rule" d="M227 17L227 146">
+     </path>
+     <path class="paper-rule" d="M288 17L288 146">
+     </path>
+     <path class="paper-rule" d="M10 68L322 68">
+     </path>
+     <path class="axes" d="M10 129L322 129">
+     </path>
+     <path class="axes" d="M105 15L105 148">
+     </path>
+     <path class="tint" d="M105 129L166 68 227 68 166 129Z">
+     </path>
+     <path class="guide" d="M166 68L227 68 166 129">
+     </path>
+     <path class="line plum" d="M105 129L154.82 129">
+     </path>
+     <path class="paint-plum" d="M166 129L153 123.02 153 134.98Z">
+     </path>
+     <path class="line blue" d="M105 129L158.095 75.905">
+     </path>
+     <path class="paint-blue" d="M166 68L152.579 72.964 161.036 81.421Z">
+     </path>
+     <circle class="paint-blue" cx="105" cy="129" r="3.7">
+     </circle>
+     <text x="166" y="174" class="strong paint-plum">Sheet 1   ·   signed area −1</text>
+    </svg>
+    <figcaption id="sheet-1">Blue y₁ at (1, 1) · plum y₂ at (1, 0)</figcaption>
+   </figure>
+   <figure>
+    <svg id="page-2" viewBox="0 0 332 186" role="img" aria-label="Sheet 2. Blue y₁ at (0, 0)   ·   plum y₂ at (2, 1). Signed area 0.">
+     <path class="paper-rule" d="M44 17L44 146">
+     </path>
+     <path class="paper-rule" d="M105 17L105 146">
+     </path>
+     <path class="paper-rule" d="M166 17L166 146">
+     </path>
+     <path class="paper-rule" d="M227 17L227 146">
+     </path>
+     <path class="paper-rule" d="M288 17L288 146">
+     </path>
+     <path class="paper-rule" d="M10 68L322 68">
+     </path>
+     <path class="axes" d="M10 129L322 129">
+     </path>
+     <path class="axes" d="M105 15L105 148">
+     </path>
+     <path class="line plum" d="M105 129L217 73">
+     </path>
+     <path class="paint-plum" d="M227 68L212.698 68.465 218.047 79.162Z">
+     </path>
+     <circle class="missing" cx="105" cy="129" r="7">
+     </circle>
+     <circle class="paint-blue" cx="105" cy="129" r="3.7">
+     </circle>
+     <text x="166" y="174" class="strong paint-grey">Sheet 2   ·   signed area 0</text>
+    </svg>
+    <figcaption id="sheet-2">Blue y₁ at (0, 0) · plum y₂ at (2, 1)</figcaption>
+   </figure>
+  </div>
+  <div class="live row" role="group" aria-label="Try a horizontal step on the second sheet">
+   <b>Blue step on sheet two</b><button data-set="trial" data-v="-1">−1 left</button><button data-set="trial" data-v="0">0</button><button data-set="trial" data-v="1">+1 right</button>
+  </div>
+  <p class="outcome" id="cancel" role="status">Starting from zero leaves a total of −1. The partners need zero. Which way should the blue step go?</p>
+  <div class="live row">
+   <button id="flip-s">Reverse the lean on sheet one</button><button id="flip-u">Reverse the lean on sheet two</button>
+  </div>
+  <p class="small live" id="lean-state"></p>
+ </div>
+ <div class="split-notes">
+  <div><h3>Keep the order</h3>
+  <p>On each sheet take the shorter turn from blue to plum. Give a clockwise area a minus sign, a counterclockwise area a plus sign. A collapsed parallelogram contributes zero. Add the two results. For these partners the sum must be zero.</p></div>
+  <div><h3>What stays fixed?</h3>
+  <p>Lean either rising arrow the other way. Its parallelogram keeps the same horizontal base and the same height. That is why this cancellation forces one step yet still leaves two independent sign choices. <a href="#four">Test all four choices</a> with the required cancellation.</p></div>
+ </div>
+ <p class="worksheet"><b>Draw the missing side.</b> Sheet one contributes −1. Try −1 and +1 for the second blue step. The two totals are −2 and 0. Only the rightward step fits.</p>
+ <p class="links"><a href="symplectic-tomography-companion.pdf#page=5">How to draw the sheets · p. 5</a><a href="symplectic-tomography.pdf#page=5">The block rule · p. 5</a><a href="src/lean/SymplecticTomography/Examples.lean">Lean · signed_area</a></p>
+</section>
+
+<section id="four" tabindex="-1" aria-labelledby="last-title">
+ <p class="kicker">05 &nbsp;·&nbsp; Two pairs of arrows</p>
+ <h2 id="last-title">Can one walk tell four tables apart?</h2>
+ <p class="lead">Let x₁ and x₂ be perpendicular unit arrows. The partners y₁ and y₂ each rise one unit in a separate upward direction. Read across the table to find their two horizontal steps.</p>
+ <div class="spread construction">
+  <div>
+   <table class="coordinates">
+    <caption>Steps in the four coordinate directions</caption>
+    <thead><tr><th>Arrow</th><th colspan="2">Horizontal</th><th colspan="2">Upward</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">x₁</th><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+     <tr><th scope="row">x₂</th><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+     <tr><th scope="row">y₁</th><td class="variable">s</td><td class="copy">1</td><td>1</td><td>0</td></tr>
+     <tr><th scope="row">y₂</th><td class="copy">1</td><td class="variable">u</td><td>0</td><td>1</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div>
+   <h3>Why the repeated 1?</h3>
+   <p>The two areas <a href="#sheets">must cancel</a>. Adding x₁ changes only the first horizontal step of y₂, from h to h + 1. The squared length rises by 3, so 2h + 1 = 3 and h = 1. Cancellation fixes the other highlighted step at 1 too. The signs of <i>s</i> and <i>u</i> remain hidden.</p>
+   <p class="small">Ask in order for x₁, x₂, x₁ + x₂, y₁, y₂ and x₁ + y₂. Every number below is a squared length.</p>
+  </div>
+ </div>
+ <div class="folio">
+  <div class="live row controls-top" role="group" aria-label="Choose the six replies"><b>Six replies</b><button data-set="mag" data-v="2">1, 1, 2, 3, 6, 9</button><button data-set="mag" data-v="1">1, 1, 2, 3, 3, 6</button></div>
+  <div class="live row" role="group" aria-label="Choose the final direction"><b>Final walk</b><button data-set="walk" data-v="1">Each arrow once</button><button data-set="walk" data-v="2">Take y₂ twice</button></div>
+  <p class="worksheet" id="printed-prefix">The six squared lengths are 1, 1, 2, 3, 6, 9. The final walk is x₁ + x₂ + y₁ + y₂.</p>
+  <div class="spread fork">
+   <figure>
+    <svg id="forks" viewBox="0 0 495 290" role="img" aria-label="Reading pairs from plus plus to minus minus gives 27, 11, 19, 3. Selected answer 27.">
+     <text x="42" y="90" class="strong">Six</text>
+     <text x="42" y="111" class="strong">replies</text>
+     <text x="157" y="25" class="math paint-plum">s</text>
+     <text x="292" y="25" class="math paint-plum">u</text>
+     <text x="422" y="25" class="strong">Answer</text>
+     <path class="line blue" d="M50 156L132 88"></path>
+     <text x="157" y="94" class="paint-plum strong">+1</text>
+     <path class="path" d="M50 156L132 224"></path>
+     <text x="157" y="230" class="paint-plum strong">−1</text>
+     <path class="line blue" d="M182 88L265 56"></path>
+     <text x="292" y="62" class="paint-plum strong">+2</text>
+     <path class="line blue" d="M319 56L392 56"></path>
+     <circle class="paint-blue" cx="422" cy="56" r="22"></circle>
+     <text x="422" y="62" class="strong paint-white">27</text>
+     <path class="path" d="M182 88L265 120"></path>
+     <text x="292" y="126" class="paint-plum strong">−2</text>
+     <path class="path" d="M319 120L392 120"></path>
+     <circle class="wash" cx="422" cy="120" r="22"></circle>
+     <text x="422" y="126" class="strong">11</text>
+     <path class="path" d="M182 224L265 192"></path>
+     <text x="292" y="198" class="paint-plum strong">+2</text>
+     <path class="path" d="M319 192L392 192"></path>
+     <circle class="wash" cx="422" cy="192" r="22"></circle>
+     <text x="422" y="198" class="strong">19</text>
+     <path class="path" d="M182 224L265 256"></path>
+     <text x="292" y="262" class="paint-plum strong">−2</text>
+     <path class="path" d="M319 256L392 256"></path>
+     <circle class="wash" cx="422" cy="256" r="22"></circle>
+     <text x="422" y="262" class="strong">3</text>
+   </svg>
+    <figcaption>First fork for <i>s</i>, second for <i>u</i>. The final walk takes one of each arrow, with <i>k</i> copies of y₂ in place of one. Distinct values distinguish the tables.</figcaption>
+   </figure>
+   <div>
+    <table id="signs"><caption>Exact outcomes</caption><thead><tr><th>s</th><th>u</th><th>Answer</th><th>Match</th></tr></thead>
+     <tbody><tr><td>1</td><td>2</td><td>27</td><td>Unique</td></tr><tr><td>1</td><td>−2</td><td>11</td><td>Unique</td></tr><tr><td>−1</td><td>2</td><td>19</td><td>Unique</td></tr><tr><td>−1</td><td>−2</td><td>3</td><td>Unique</td></tr></tbody>
+    </table>
+    <div class="live row pick" role="group" aria-label="Choose a hidden pair of signs for this and the following experiment"><b>Hidden signs</b>
+     <button data-set="pair" data-v="0">+ +</button><button data-set="pair" data-v="1">+ −</button><button data-set="pair" data-v="2">− +</button><button data-set="pair" data-v="3">− −</button>
+    </div>
+    <output class="outcome" id="walk-result">With s = 1, u = 2, one of each gives 27. Only this table fits.</output>
+   </div>
+  </div>
+  <p class="formula" id="walk-equation">(1 + s + k)² + (2 + ku)² + 1 + k² &nbsp; with k = 1</p>
+ </div>
+ <p>Try changing the last two of the six replies to 3 and 6. With each arrow used once the two middle answers both become 12. Using y₂ twice gives 37, 21, 25 and 9. The failure belongs to a particular choice of walk. There is also a completely fixed seven-question design for two pairs.</p>
+ <p class="links"><a href="symplectic-tomography-companion.pdf#page=6">Four possibilities · p. 6</a><a href="symplectic-tomography.pdf#page=9">The separating direction · p. 9</a><a href="src/lean/SymplecticTomography/Walks.lean">Lean · changed_fibre</a></p>
+</section>
+<section id="decode" tabindex="-1" aria-labelledby="inverse-title">
+ <p class="kicker">06 &nbsp;·&nbsp; The mixed plan</p>
+ <h2 id="inverse-title">Read the right column first</h2>
+ <p class="lead">Keep the same hidden table. Spend six answers differently. Buy both first lengths, the angle between them and three angles to the partners. The device returns each angle as a shared fraction of a turn.</p>
+ <p>Convert each fraction <i>m</i> to a signed shadow, the cosine of 180° − 360°<i>m</i>. A shadow describes the unit arrow in that direction. We still need to recover its length.</p>
+ <div class="folio">
+  <p class="eyebrow">The six paid readings</p>
+  <p id="decoded-bill">The cuts of x₁ and x₂ at height one each give 1 − Φ(1). Their shared fraction is 1/4. The last three fractions convert to the three shadows below.</p>
+  <p class="small" id="decoded-conversion">For instance, the shadow 1/√6 is the cosine of about 65.9°. The corresponding common part is about 0.317 of a turn.</p>
+  <div class="live row" role="group" aria-label="Reconstruction stage">
+   <button data-set="step" data-v="0">1 · Read</button><button data-set="step" data-v="1">2 · Right</button><button data-set="step" data-v="2">3 · Copy</button><button data-set="step" data-v="3">4 · Left</button>
+  </div>
+  <div class="spread decode-body">
+   <figure>
+    <svg id="matrix" role="img" aria-label="First column 1/√3, ?. Second column 1/√6, 2/√6." viewBox="0 0 410 301">
+     <rect class="tint" x="98" y="49" width="124" height="108"></rect>
+     <text x="160" y="111" class="math paint-plum">1/√3</text>
+     <rect class="tint" x="222" y="49" width="124" height="108"></rect>
+     <text x="284" y="111" class="math paint-plum">1/√6</text>
+     <rect class="paint-white" x="98" y="157" width="124" height="108"></rect>
+     <text x="160" y="219" class="math paint-plum">?</text>
+     <rect class="tint" x="222" y="157" width="124" height="108"></rect>
+     <text x="284" y="219" class="math paint-plum">2/√6</text>
+     <path class="axes" d="M98 49H346V265H98ZM98 157H346M222 49V265"></path>
+     <text x="160" y="32" class="math">y₁</text>
+     <text x="284" y="32" class="math">y₂</text>
+     <text x="58" y="110" class="math">x₁</text>
+     <text x="58" y="218" class="math">x₂</text>
+   </svg>
+    <figcaption>Each column belongs to one partner. Plum cells are signed unit shadows, blue cells are restored steps and the diagonal arrow copies a step fixed by the pairing.</figcaption>
+   </figure>
+   <div class="working">
+    <p class="eyebrow" id="selected-hidden">Selected signs + +</p>
+    <div id="decode-result" role="status"><h3>Recover the two lengths</h3><p>The last shadows use 5/6 of a unit square. Restore the last length √6 and copy its first horizontal step, 1, to the other column. The first length is then √3. The unseen partner dot product is 3.</p></div>
+    <div class="live row"><button id="previous">← Back</button><button id="next" class="primary">Next step →</button></div>
+    <a class="fine" href="#four">Change the signs above</a>
+   </div>
+  </div>
+ </div>
+ <div id="decoded-full" class="spread live" hidden>
+  <div id="decode-table"></div>
+  <div><h3>One check beyond the receipt</h3><p>Add all sixteen entries, counting each off-diagonal product twice. That is the squared length of a walk using each arrow once.</p>
+   <p class="outcome" id="decode-test" role="status"></p>
+   <a href="#workbench">What changes when the first arrows tilt?</a></div>
+ </div>
+ <details><summary>How to do this for any number of pairs</summary>
+  <p>Write the Gram matrix in blocks A, B, Bᵀ, C. First recover A from the first lengths and their pairwise angles. In column j, the first j cross readings give the entries of r = B₁:ⱼ,ⱼ / √Cⱼⱼ. Each cosine must be multiplied by its corresponding first length. Let P be the leading j by j block of A. The remaining steps z of column j of the symmetric matrix S = A⁻¹B are already known from the columns to its right.</p>
+  <p>Take the unique vector W that agrees with z on that tail and for which AW has its first j entries zero. The missing squared length is ((A⁻¹)ⱼⱼ + WᵀAW)/(1 − rᵀP⁻¹r). Take its positive square root τ. Add τP⁻¹r to the first j entries of W. This completes the column of S. Finish with B = AS and C = A⁻¹ + SAS.</p>
+ </details>
+ <p class="worksheet"><b>Check the copy.</b> Take s = 1 and u = 2. The last shadows use 5/6. Restore length √6 and copy its horizontal step 1. Use the 1/3 spent by the first shadow to recover the first length √3. What would go wrong if you copied the shadow 1/√6? To check the whole table, sum its four rows, (1, 0, 1, 1), (0, 1, 1, 2), (1, 1, 3, 3), (1, 2, 3, 6). You should get 27.</p>
+ <p class="links"><a href="symplectic-tomography-companion.pdf#page=8">Copy one step · p. 8</a><a href="symplectic-tomography.pdf#page=10">Analytic inverse · p. 10</a><a href="src/lean/SymplecticTomography/Schur.lean">Lean · schur_column</a></p>
+</section>
+
+<section id="challenge" tabindex="-1" aria-labelledby="sealed-title">
+ <p class="kicker">07 &nbsp;·&nbsp; Work it out</p>
+ <h2 id="sealed-title">What is inside the envelope?</h2>
+ <p class="lead">Predict the squared length of x₁ + x₂ + y₁ + 2y₂. Someone has sealed the answer. You have six readings and no more questions.</p>
+ <p>The first two lengths are one. Their shared arc is a quarter of a turn, so they meet at right angles. That was three answers. Here are the other three, already converted to signed shadows. Start with the last column.</p>
+ <div class="folio workbook">
+  <div class="capline"><span id="card-name">Envelope 1 of 8</span><span id="phase-name">Step 1 of 5</span></div>
+  <div class="spread card-body">
+   <div>
+    <table id="clues">
+     <caption>Shadows of unit arrows</caption>
+     <thead><tr><th scope="col">Along</th><th scope="col">y₁</th><th scope="col">y₂</th></tr></thead>
+     <tbody><tr><th scope="row">x₁</th><td id="clue-a">1/√3</td><td id="clue-b">1/√3</td></tr>
+      <tr><th scope="row">x₂</th><td class="unasked">unasked</td><td id="clue-c">−1/√3</td></tr></tbody>
+    </table>
+    <table id="hidden-table">
+     <caption>Dot products of full arrows</caption>
+     <thead><tr><td></td><th scope="col">x₁</th><th scope="col">x₂</th><th scope="col">y₁</th><th scope="col">y₂</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">x₁</th><td>1</td><td>0</td><td>?</td><td>h</td></tr>
+      <tr><th scope="row">x₂</th><td>0</td><td>1</td><td>h</td><td>?</td></tr>
+      <tr><th scope="row">y₁</th><td>?</td><td>h</td><td>?</td><td>?</td></tr>
+      <tr><th scope="row">y₂</th><td>h</td><td>?</td><td>?</td><td class="target">?</td></tr>
+     </tbody>
+    </table>
+   </div>
+   <div class="live work">
+    <h3 id="problem">How long is the last arrow?</h3>
+    <p id="task"></p>
+    <div class="row possible" role="group" aria-labelledby="problem"><button data-choice="0"></button><button data-choice="1"></button><button data-choice="2"></button><button data-choice="3"></button></div>
+    <p role="status" id="diagnosis" class="outcome"></p>
+    <div class="row work-nav"><button id="step-back">Back one step</button><button id="step-on" class="primary">Continue</button></div>
+    <p class="small" id="lesson" hidden></p>
+    <a id="inspect" href="#four" hidden>Use this table in the walk experiment</a>
+   </div>
+   <div class="worksheet">
+    <b>Predict the sealed number.</b> Find the squared length of y₂. Restore its full steps. Copy the repeated step h and recover y₁. Take the dot product of the two partners. Finally add the arrows, using y₂ twice. The companion opens the first envelope on page 10.
+   </div>
+  </div>
+  <div class="live row cards"><button id="again">Start this one again</button><button id="another">Next envelope</button></div>
+ </div>
+ <p>The two h entries in the upper right of the full table both lie <em>above</em> the main diagonal. Mirroring across that diagonal cannot explain why they match. Their equality comes from the <a href="#sheets">cancelling areas</a> in this perpendicular unit setting.</p>
+ <p>In the first two envelopes only the position of a minus sign changes. Try both. Does the walk that uses each arrow once notice the switch? What about the walk in the envelope?</p>
+ <p class="links"><a href="symplectic-tomography-companion.pdf#page=8">The puzzle on paper · p. 8</a><a href="symplectic-tomography-companion.pdf#page=13">Try three pairs · p. 13</a><a href="symplectic-tomography.pdf#page=10">Column recovery · p. 10</a><a href="src/lean/SymplecticTomography/Practice.lean">Lean · message_iff and envelope</a></p>
+</section>
+
+<section id="disk" tabindex="-1" aria-labelledby="disk-title">
+ <p class="kicker">08 &nbsp;·&nbsp; Compatibility</p>
+ <h2 id="disk-title">Can two legal scores disagree?</h2>
+ <p class="lead">Keep the first two arrows perpendicular and of unit length. Set the earlier score to 1/√3. Now propose the two shadows of the last unit arrow. Each is less than one in magnitude. Is there still room to rise?</p>
+ <div class="spread panel">
+  <figure>
+   <div class="live row center" role="group" aria-label="Geometry view"><button data-set="space" data-v="0">Disk</button><button data-set="space" data-v="1">Hemisphere</button></div>
+   <svg id="disk-plot" role="img" aria-label="Disk at (3/5, 3/5). The remaining 7/25 permits a squared length of 25/7." viewBox="0 0 420 385">
+     <circle class="sea" cx="210" cy="191" r="151"></circle>
+     <circle class="line blue" cx="210" cy="191" r="151"></circle>
+     <circle class="paint-grey" cx="89.2" cy="311.8" r="1.8"></circle>
+     <circle class="hollow" cx="89.2" cy="281.6" r="3.6"></circle>
+     <circle class="paint-teal" cx="89.2" cy="251.4" r="1.8"></circle>
+     <circle class="paint-teal" cx="89.2" cy="221.2" r="1.8"></circle>
+     <circle class="paint-teal" cx="89.2" cy="191" r="1.8"></circle>
+     <circle class="paint-teal" cx="89.2" cy="160.8" r="1.8"></circle>
+     <circle class="paint-teal" cx="89.2" cy="130.6" r="1.8"></circle>
+     <circle class="hollow" cx="89.2" cy="100.4" r="3.6"></circle>
+     <circle class="paint-grey" cx="89.2" cy="70.2" r="1.8"></circle>
+     <circle class="hollow" cx="119.4" cy="311.8" r="3.6"></circle>
+     <circle class="paint-teal" cx="119.4" cy="281.6" r="1.8"></circle>
+     <circle class="paint-teal" cx="119.4" cy="251.4" r="1.8"></circle>
+     <circle class="paint-teal" cx="119.4" cy="221.2" r="1.8"></circle>
+     <circle class="paint-teal" cx="119.4" cy="191" r="1.8"></circle>
+     <circle class="paint-teal" cx="119.4" cy="160.8" r="1.8"></circle>
+     <circle class="paint-teal" cx="119.4" cy="130.6" r="1.8"></circle>
+     <circle class="paint-teal" cx="119.4" cy="100.4" r="1.8"></circle>
+     <circle class="hollow" cx="119.4" cy="70.2" r="3.6"></circle>
+     <circle class="paint-teal" cx="149.6" cy="311.8" r="1.8"></circle>
+     <circle class="paint-teal" cx="149.6" cy="281.6" r="1.8"></circle>
+     <circle class="paint-teal" cx="149.6" cy="251.4" r="1.8"></circle>
+     <circle class="paint-teal" cx="149.6" cy="221.2" r="1.8"></circle>
+     <circle class="paint-teal" cx="149.6" cy="191" r="1.8"></circle>
+     <circle class="paint-teal" cx="149.6" cy="160.8" r="1.8"></circle>
+     <circle class="paint-teal" cx="149.6" cy="130.6" r="1.8"></circle>
+     <circle class="paint-teal" cx="149.6" cy="100.4" r="1.8"></circle>
+     <circle class="paint-teal" cx="149.6" cy="70.2" r="1.8"></circle>
+     <circle class="paint-teal" cx="179.8" cy="311.8" r="1.8"></circle>
+     <circle class="paint-teal" cx="179.8" cy="281.6" r="1.8"></circle>
+     <circle class="paint-teal" cx="179.8" cy="251.4" r="1.8"></circle>
+     <circle class="paint-teal" cx="179.8" cy="221.2" r="1.8"></circle>
+     <circle class="paint-teal" cx="179.8" cy="191" r="1.8"></circle>
+     <circle class="paint-teal" cx="179.8" cy="160.8" r="1.8"></circle>
+     <circle class="paint-teal" cx="179.8" cy="130.6" r="1.8"></circle>
+     <circle class="paint-teal" cx="179.8" cy="100.4" r="1.8"></circle>
+     <circle class="paint-teal" cx="179.8" cy="70.2" r="1.8"></circle>
+     <circle class="paint-teal" cx="210" cy="311.8" r="1.8"></circle>
+     <circle class="paint-teal" cx="210" cy="281.6" r="1.8"></circle>
+     <circle class="paint-teal" cx="210" cy="251.4" r="1.8"></circle>
+     <circle class="paint-teal" cx="210" cy="221.2" r="1.8"></circle>
+     <circle class="paint-teal" cx="210" cy="191" r="1.8"></circle>
+     <circle class="paint-teal" cx="210" cy="160.8" r="1.8"></circle>
+     <circle class="paint-teal" cx="210" cy="130.6" r="1.8"></circle>
+     <circle class="paint-teal" cx="210" cy="100.4" r="1.8"></circle>
+     <circle class="paint-teal" cx="210" cy="70.2" r="1.8"></circle>
+     <circle class="paint-teal" cx="240.2" cy="311.8" r="1.8"></circle>
+     <circle class="paint-teal" cx="240.2" cy="281.6" r="1.8"></circle>
+     <circle class="paint-teal" cx="240.2" cy="251.4" r="1.8"></circle>
+     <circle class="paint-teal" cx="240.2" cy="221.2" r="1.8"></circle>
+     <circle class="paint-teal" cx="240.2" cy="191" r="1.8"></circle>
+     <circle class="paint-teal" cx="240.2" cy="160.8" r="1.8"></circle>
+     <circle class="paint-teal" cx="240.2" cy="130.6" r="1.8"></circle>
+     <circle class="paint-teal" cx="240.2" cy="100.4" r="1.8"></circle>
+     <circle class="paint-teal" cx="240.2" cy="70.2" r="1.8"></circle>
+     <circle class="paint-teal" cx="270.4" cy="311.8" r="1.8"></circle>
+     <circle class="paint-teal" cx="270.4" cy="281.6" r="1.8"></circle>
+     <circle class="paint-teal" cx="270.4" cy="251.4" r="1.8"></circle>
+     <circle class="paint-teal" cx="270.4" cy="221.2" r="1.8"></circle>
+     <circle class="paint-teal" cx="270.4" cy="191" r="1.8"></circle>
+     <circle class="paint-teal" cx="270.4" cy="160.8" r="1.8"></circle>
+     <circle class="paint-teal" cx="270.4" cy="130.6" r="1.8"></circle>
+     <circle class="paint-teal" cx="270.4" cy="100.4" r="1.8"></circle>
+     <circle class="paint-teal" cx="270.4" cy="70.2" r="1.8"></circle>
+     <circle class="hollow" cx="300.6" cy="311.8" r="3.6"></circle>
+     <circle class="paint-teal" cx="300.6" cy="281.6" r="1.8"></circle>
+     <circle class="paint-teal" cx="300.6" cy="251.4" r="1.8"></circle>
+     <circle class="paint-teal" cx="300.6" cy="221.2" r="1.8"></circle>
+     <circle class="paint-teal" cx="300.6" cy="191" r="1.8"></circle>
+     <circle class="paint-teal" cx="300.6" cy="160.8" r="1.8"></circle>
+     <circle class="paint-teal" cx="300.6" cy="130.6" r="1.8"></circle>
+     <circle class="paint-teal" cx="300.6" cy="100.4" r="1.8"></circle>
+     <circle class="hollow" cx="300.6" cy="70.2" r="3.6"></circle>
+     <circle class="paint-grey" cx="330.8" cy="311.8" r="1.8"></circle>
+     <circle class="hollow" cx="330.8" cy="281.6" r="3.6"></circle>
+     <circle class="paint-teal" cx="330.8" cy="251.4" r="1.8"></circle>
+     <circle class="paint-teal" cx="330.8" cy="221.2" r="1.8"></circle>
+     <circle class="paint-teal" cx="330.8" cy="191" r="1.8"></circle>
+     <circle class="paint-teal" cx="330.8" cy="160.8" r="1.8"></circle>
+     <circle class="paint-teal" cx="330.8" cy="130.6" r="1.8"></circle>
+     <circle class="hollow" cx="330.8" cy="100.4" r="3.6"></circle>
+     <circle class="paint-grey" cx="330.8" cy="70.2" r="1.8"></circle>
+     <path class="axes" d="M28 191H392M210 16V362"></path>
+     <text x="386" y="216" class="math">p</text>
+     <text x="188" y="25" class="math">q</text>
+     <text x="372" y="180" class="tiny">1</text>
+     <text x="223" y="29" class="tiny">1</text>
+     <text x="44" y="180" class="tiny">−1</text>
+     <text x="229" y="362" class="tiny">−1</text>
+     <path class="guide plum" d="M210 100.4L300.6 100.4"></path>
+     <path class="guide plum" d="M300.6 191L300.6 100.4"></path>
+     <path class="line plum" d="M210 191L300.6 100.4"></path>
+     <circle class="mark" cx="300.6" cy="100.4" r="8"></circle>
+   </svg>
+   <div class="live small">Use the sliders, tap the disk or drag the hemisphere to rotate.</div>
+   <div class="live range" id="camera-row" hidden><label for="camera">Rotate view <output for="camera" id="camera-out">32°</output></label><input type="range" min="0" max="360" value="32" step="1" id="camera" data-range="camera"></div>
+   <figcaption id="disk-caption">The solid point (3/5, 3/5) is inside. The hollow point (3/5, 4/5) leaves no room for an upward step. The boundary is excluded.</figcaption>
+  </figure>
+  <div class="controls">
+   <div class="live row" role="group" aria-label="Example scores"><button data-preset="inside">Inside</button><button data-preset="rim">On the rim</button><button data-preset="outside">Outside</button></div>
+   <div class="live range"><label for="m">First score <output id="m-out" for="m">3/5</output></label><input id="m" type="range" data-range="m" min="-4" max="4" value="3"></div>
+   <div class="live range"><label for="n">Second score <output id="n-out" for="n">3/5</output></label><input id="n" type="range" data-range="n" min="-4" max="4" value="3"></div>
+   <div class="small">Squared components in twenty-fifths</div>
+   <svg id="strip" viewBox="0 0 340 64" role="img" aria-label="9 plus 9 compared with 25.">
+     <rect class="wash" x="8" y="10" width="250" height="23"></rect>
+     <rect class="paint-blue" x="8" y="10" width="90" height="23"></rect>
+     <rect class="paint-plum" x="98" y="10" width="90" height="23"></rect>
+     <path class="tick" d="M18 34L18 39"></path>
+     <path class="tick" d="M28 34L28 39"></path>
+     <path class="tick" d="M38 34L38 39"></path>
+     <path class="tick" d="M48 34L48 39"></path>
+     <path class="tick" d="M58 34L58 39"></path>
+     <path class="tick" d="M68 34L68 39"></path>
+     <path class="tick" d="M78 34L78 39"></path>
+     <path class="tick" d="M88 34L88 39"></path>
+     <path class="tick" d="M98 34L98 39"></path>
+     <path class="tick" d="M108 34L108 39"></path>
+     <path class="tick" d="M118 34L118 39"></path>
+     <path class="tick" d="M128 34L128 39"></path>
+     <path class="tick" d="M138 34L138 39"></path>
+     <path class="tick" d="M148 34L148 39"></path>
+     <path class="tick" d="M158 34L158 39"></path>
+     <path class="tick" d="M168 34L168 39"></path>
+     <path class="tick" d="M178 34L178 39"></path>
+     <path class="tick" d="M188 34L188 39"></path>
+     <path class="tick" d="M198 34L198 39"></path>
+     <path class="tick" d="M208 34L208 39"></path>
+     <path class="tick" d="M218 34L218 39"></path>
+     <path class="tick" d="M228 34L228 39"></path>
+     <path class="tick" d="M238 34L238 39"></path>
+     <path class="tick" d="M248 34L248 39"></path>
+     <path class="tick" d="M258 34L258 39"></path>
+     <path class="tick" d="M268 34L268 39"></path>
+     <path class="tick" d="M278 34L278 39"></path>
+     <path class="tick" d="M288 34L288 39"></path>
+     <path class="tick" d="M298 34L298 39"></path>
+     <path class="tick" d="M308 34L308 39"></path>
+     <path class="tick" d="M318 34L318 39"></path>
+     <path class="line teal" d="M258 2V44"></path>
+     <text x="258" y="61" class="strong">25</text>
+     <text x="8" y="61" class="">0</text>
+   </svg>
+   <div id="disk-result" role="status" class="outcome">At (3/5, 3/5) the two squares use 18/25. The remaining 7/25 permits a squared length of 25/7.</div>
+   <p>The two horizontal squares and the upward square must add to one. At full length the upward step must be exactly one. Zero remainder is already too little.</p>
+  </div>
+ </div>
+ <p><strong>Exact test.</strong> Here the open unit disk gives the complete answer for the last column. See what happens when you <a href="#tilt">tilt the first arrows</a>. For general first arrows multiply each cosine by the corresponding first length before testing each column against its ellipsoid. Passing every test with a valid first block gives a unique table for those exact readings. It cannot tell you whether the readings were recorded correctly.</p>
+ <p class="worksheet"><b>Find the last admissible point on the grid.</b> Hold the first score at 3/5. Increase the second from zero in steps of 1/5. At what step does the required upward component disappear?</p>
+ <p class="links"><a href="symplectic-tomography-companion.pdf#page=9">The lost remainder · p. 9</a><a href="symplectic-tomography.pdf#page=11">Image and boundary · p. 11</a><a href="src/lean/SymplecticTomography/Lab.lean">Lean · Four.disk</a></p>
+</section>
+<section id="tilt" tabindex="-1" aria-labelledby="tilt-title">
+ <p class="kicker">09 &nbsp;·&nbsp; Two views of the same readings</p>
+ <h2 id="tilt-title">Can changing the axes rescue a pair of scores?</h2>
+ <p class="lead">Keep the first two arrows one unit long and the first partner score at 1/√3. Pick the other two scores. Now change just one answer, the angle between the first arrows.</p>
+ <p>Try two positive scores of 4/5. The <a href="#disk">right-angle test</a> rejects them. Would you trust them if the first arrows were closer together? Try 60°. Then set the scores to 3/5 and −3/5. Predict what will happen before switching the angle again.</p>
+ <div class="folio angle-lab">
+  <div class="live row controls-top" role="group" aria-label="Choose the two shadows for both experiments">
+   <b>Shadow pair</b>
+   <button data-preset="agree">4/5, 4/5</button><button data-preset="opposed">3/5, −3/5</button><button data-preset="edge">3/5, 4/5</button>
+  </div>
+  <div class="live row" role="group" aria-label="Angle between the two unit arrows">
+   <b>First arrows</b><button data-set="tilt" data-v="0">90° apart</button><button data-set="tilt" data-v="1">60° apart</button>
+  </div>
+  <div class="pair-plots">
+   <figure>
+    <svg id="projections" role="img" viewBox="0 0 360 350" aria-label="At 60° the pair (3/5, 3/5) uses 36/75. It fits. The crossing locates the required horizontal endpoint.">
+     <circle class="wash" cx="180" cy="178" r="88">
+     </circle>
+     <circle class="edge" cx="180" cy="178" r="88">
+     </circle>
+     <path class="guide" d="M52.4 178L308.48 178">
+     </path>
+     <path class="guide" d="M118.84 283.932L262.307 35.44">
+     </path>
+     <path class="shadow blue" d="M232.8 323.2L232.8 32.8">
+     </path>
+     <path class="shadow plum" d="M70 53.523L290 180.54">
+     </path>
+     <path class="line blue" d="M180 178L256.82 178">
+     </path>
+     <path class="paint-blue" d="M268 178L255 172.02 255 183.98Z">
+     </path>
+     <path class="line plum" d="M180 178L218.41 111.472">
+     </path>
+     <path class="paint-plum" d="M224 101.79L212.321 110.058 222.679 116.038Z">
+     </path>
+     <circle class="paint-blue" cx="232.8" cy="178" r="5">
+     </circle>
+     <circle class="paint-plum" cx="206.4" cy="132.274" r="5">
+     </circle>
+     <text x="328" y="184" class="math paint-blue">x₁</text>
+     <text x="268.912" y="22" class="math paint-plum">x₂</text>
+     <circle class="paint-grey" cx="180" cy="178" r="3.3">
+     </circle>
+     <path class="projection" d="M180 178L232.8 147.516">
+     </path>
+     <circle class="fit" cx="232.8" cy="147.516" r="7">
+     </circle>
+    </svg>
+    <figcaption>Look down on the drawing. Each coloured line crosses its arrow’s axis at the requested shadow. Their crossing shows where the horizontal part of the unit partner would end. The point must fall <em>inside</em> the circle.</figcaption>
+   </figure>
+   <figure>
+    <svg id="ellipse" role="img" viewBox="0 0 360 350" aria-label="Tilted ellipse. At 60° the pair (3/5, 3/5) uses 36/75. It fits.">
+     <path class="sea" d="M299 118.5L298.928 114.94L298.71 111.456L298.348 108.054L297.842 104.736L297.192 101.508L296.4 98.373L295.465 95.336L294.39 92.399L293.176 89.566L291.823 86.841L290.335 84.227L288.712 81.727L286.956 79.345L285.071 77.082L283.057 74.943L280.918 72.929L278.655 71.044L276.273 69.288L273.773 67.665L271.159 66.177L268.434 64.824L265.601 63.61L262.664 62.535L259.627 61.6L256.492 60.808L253.264 60.158L249.946 59.652L246.544 59.29L243.06 59.072L239.5 59L235.867 59.072L232.166 59.29L228.402 59.652L224.578 60.158L220.7 60.808L216.773 61.6L212.801 62.535L208.789 63.61L204.741 64.824L200.664 66.177L196.562 67.665L192.439 69.288L188.301 71.044L184.153 72.929L180 74.943L175.847 77.082L171.699 79.345L167.561 81.727L163.438 84.227L159.336 86.841L155.259 89.566L151.211 92.399L147.199 95.336L143.227 98.373L139.3 101.508L135.422 104.736L131.598 108.054L127.834 111.456L124.133 114.94L120.5 118.5L116.94 122.133L113.456 125.834L110.054 129.598L106.736 133.422L103.508 137.3L100.373 141.227L97.336 145.199L94.399 149.211L91.566 153.259L88.841 157.336L86.227 161.438L83.727 165.561L81.345 169.699L79.082 173.847L76.943 178L74.929 182.153L73.044 186.301L71.288 190.439L69.665 194.562L68.177 198.664L66.824 202.741L65.61 206.789L64.535 210.801L63.6 214.773L62.808 218.7L62.158 222.578L61.652 226.402L61.29 230.166L61.072 233.867L61 237.5L61.072 241.06L61.29 244.544L61.652 247.946L62.158 251.264L62.808 254.492L63.6 257.627L64.535 260.664L65.61 263.601L66.824 266.434L68.177 269.159L69.665 271.773L71.288 274.273L73.044 276.655L74.929 278.918L76.943 281.057L79.082 283.071L81.345 284.956L83.727 286.712L86.227 288.335L88.841 289.823L91.566 291.176L94.399 292.39L97.336 293.465L100.373 294.4L103.508 295.192L106.736 295.842L110.054 296.348L113.456 296.71L116.94 296.928L120.5 297L124.133 296.928L127.834 296.71L131.598 296.348L135.422 295.842L139.3 295.192L143.227 294.4L147.199 293.465L151.211 292.39L155.259 291.176L159.336 289.823L163.438 288.335L167.561 286.712L171.699 284.956L175.847 283.071L180 281.057L184.153 278.918L188.301 276.655L192.439 274.273L196.562 271.773L200.664 269.159L204.741 266.434L208.789 263.601L212.801 260.664L216.773 257.627L220.7 254.492L224.578 251.264L228.402 247.946L232.166 244.544L235.867 241.06L239.5 237.5L243.06 233.867L246.544 230.166L249.946 226.402L253.264 222.578L256.492 218.7L259.627 214.773L262.664 210.801L265.601 206.789L268.434 202.741L271.159 198.664L273.773 194.562L276.273 190.439L278.655 186.301L280.918 182.153L283.057 178L285.071 173.847L286.956 169.699L288.712 165.561L290.335 161.438L291.823 157.336L293.176 153.259L294.39 149.211L295.465 145.199L296.4 141.227L297.192 137.3L297.842 133.422L298.348 129.598L298.71 125.834L298.928 122.133L299 118.5Z">
+     </path>
+     <path class="axes" d="M35 178L321 178">
+     </path>
+     <path class="axes" d="M180 323L180 33">
+     </path>
+     <path class="edge" d="M299 118.5L298.928 114.94L298.71 111.456L298.348 108.054L297.842 104.736L297.192 101.508L296.4 98.373L295.465 95.336L294.39 92.399L293.176 89.566L291.823 86.841L290.335 84.227L288.712 81.727L286.956 79.345L285.071 77.082L283.057 74.943L280.918 72.929L278.655 71.044L276.273 69.288L273.773 67.665L271.159 66.177L268.434 64.824L265.601 63.61L262.664 62.535L259.627 61.6L256.492 60.808L253.264 60.158L249.946 59.652L246.544 59.29L243.06 59.072L239.5 59L235.867 59.072L232.166 59.29L228.402 59.652L224.578 60.158L220.7 60.808L216.773 61.6L212.801 62.535L208.789 63.61L204.741 64.824L200.664 66.177L196.562 67.665L192.439 69.288L188.301 71.044L184.153 72.929L180 74.943L175.847 77.082L171.699 79.345L167.561 81.727L163.438 84.227L159.336 86.841L155.259 89.566L151.211 92.399L147.199 95.336L143.227 98.373L139.3 101.508L135.422 104.736L131.598 108.054L127.834 111.456L124.133 114.94L120.5 118.5L116.94 122.133L113.456 125.834L110.054 129.598L106.736 133.422L103.508 137.3L100.373 141.227L97.336 145.199L94.399 149.211L91.566 153.259L88.841 157.336L86.227 161.438L83.727 165.561L81.345 169.699L79.082 173.847L76.943 178L74.929 182.153L73.044 186.301L71.288 190.439L69.665 194.562L68.177 198.664L66.824 202.741L65.61 206.789L64.535 210.801L63.6 214.773L62.808 218.7L62.158 222.578L61.652 226.402L61.29 230.166L61.072 233.867L61 237.5L61.072 241.06L61.29 244.544L61.652 247.946L62.158 251.264L62.808 254.492L63.6 257.627L64.535 260.664L65.61 263.601L66.824 266.434L68.177 269.159L69.665 271.773L71.288 274.273L73.044 276.655L74.929 278.918L76.943 281.057L79.082 283.071L81.345 284.956L83.727 286.712L86.227 288.335L88.841 289.823L91.566 291.176L94.399 292.39L97.336 293.465L100.373 294.4L103.508 295.192L106.736 295.842L110.054 296.348L113.456 296.71L116.94 296.928L120.5 297L124.133 296.928L127.834 296.71L131.598 296.348L135.422 295.842L139.3 295.192L143.227 294.4L147.199 293.465L151.211 292.39L155.259 291.176L159.336 289.823L163.438 288.335L167.561 286.712L171.699 284.956L175.847 283.071L180 281.057L184.153 278.918L188.301 276.655L192.439 274.273L196.562 271.773L200.664 269.159L204.741 266.434L208.789 263.601L212.801 260.664L216.773 257.627L220.7 254.492L224.578 251.264L228.402 247.946L232.166 244.544L235.867 241.06L239.5 237.5L243.06 233.867L246.544 230.166L249.946 226.402L253.264 222.578L256.492 218.7L259.627 214.773L262.664 210.801L265.601 206.789L268.434 202.741L271.159 198.664L273.773 194.562L276.273 190.439L278.655 186.301L280.918 182.153L283.057 178L285.071 173.847L286.956 169.699L288.712 165.561L290.335 161.438L291.823 157.336L293.176 153.259L294.39 149.211L295.465 145.199L296.4 141.227L297.192 137.3L297.842 133.422L298.348 129.598L298.71 125.834L298.928 122.133L299 118.5Z">
+     </path>
+     <text x="337" y="184" class="math">p</text>
+     <text x="180" y="22" class="math">q</text>
+     <path class="axes" d="M299 174L299 182">
+     </path>
+     <path class="axes" d="M176 59L184 59">
+     </path>
+     <text x="299" y="201" class="tiny">1</text>
+     <text x="161" y="64" class="tiny">1</text>
+     <path class="guide" d="M180 106.6L251.4 106.6 251.4 178">
+     </path>
+     <circle class="fit" cx="251.4" cy="106.6" r="7">
+     </circle>
+    </svg>
+    <figcaption>Record just the two scores. The shaded area contains the possible pairs. The dashed rim is excluded. Both pictures make the same decision, expressed in different coordinates.</figcaption>
+   </figure>
+  </div>
+  <p id="tilt-reading" class="outcome" role="status">At 60° the pair (3/5, 3/5) uses 36/75. It fits. At 90° the same pair uses 18/25. It fits.</p>
+ </div>
+ <div class="split-notes">
+  <div><h3>Why does the circle change?</h3><p>At 60° a step along the first arrow already contributes half that step to the second shadow. Two large positive shadows may describe part of the same step. With a positive first shadow, getting a negative second one requires undoing that contribution.</p></div>
+  <div><h3>Check the arithmetic</h3><p>Call the scores p and q. The first horizontal component is p. At 60° the second, measured perpendicular to the first, is (2q − p)/√3. Square those two components and add. The answer is 4(p² + q² − pq)/3. It must be strictly below 1.</p></div>
+ </div>
+ <div class="tilt-calc">
+  <h3>Put the length back</h3>
+  <p>The rise of y₂ must have projection zero along the first height direction and one along the second, at the same angle as x₁ and x₂. At 60° a perpendicular step contributes only sin(60°) = √3/2 of its length. The rise must be 2/√3 long. Its square costs 4/3. At 90° it costs just 1.</p>
+  <p class="outcome" role="status" id="tilt-square">At 60° the pair (3/5, 3/5) leaves 39/75 for the rise. The total squared length is (4/3) ÷ (39/75) = 100/39.</p>
+  <p class="small">Try 4/5 and 4/5 at 60°. You should get 100/11. <a href="#workbench">Recover the entire table on a tilted grid</a>.</p>
+ </div>
+ <p class="worksheet"><b>Try the switch.</b> At 60° the pair (4/5, 4/5) spends 64/75. The pair (3/5, −3/5) spends 108/75. At 90° the same scores spend 32/25 and 18/25. The first partner score stays at 1/√3.</p>
+ <p class="links"><a href="#disk">Set another score pair on the grid</a><a href="symplectic-tomography.pdf#page=9">Exact image · p. 9</a><a href="src/lean/SymplecticTomography/Tilt.lean">Lean · tilted and projected</a></p>
+</section>
+
+<section id="workbench" tabindex="-1" aria-labelledby="workbench-title">
+ <p class="kicker">10 &nbsp;·&nbsp; A tilted basis</p>
+ <h2 id="workbench-title">One table, two routes</h2>
+ <p class="lead">What happens if one of your rulers runs along the diagonal of a square? It counts some of the distance your other ruler already counted. Recover four arrows without counting anything twice.</p>
+ <p>On squared paper take x₁ one step east. Let x₂ go one east and one north. You can recover this drawing from the first three answers on either route. For each partner there are also two rises, one on each of the two extra axes. <a href="#sheets">Recall the two sheets</a>.</p>
+ <div class="bench-key">
+  <div><h3>Why the rises change</h3><p>To pair with x₁, read the first rise. To pair with x₂, add both rises. The required pairings are (1, 0) for y₁ and (0, 1) for y₂. So the rises must be <b>(1, −1)</b> and <b>(0, 1)</b>.</p></div>
+  <div><h3>What to transfer</h3><p>Call the northward step of y₁ <i>s</i>. Against the rises (0, 1) this contributes <i>s</i>. The other product uses the (1, −1) rises. To make the two signed areas cancel, set <b><i>s</i> = east of y₂ − north of y₂</b>.</p></div>
+ </div>
+ <div class="live folio work-table">
+  <div class="bench-switches">
+   <div class="row" role="group" aria-label="Choose the sealed table"><b>Hidden table</b><button data-set="desk" data-v="0">A</button><button data-set="desk" data-v="1">B</button></div>
+   <div class="row" role="group" aria-label="Choose the questions"><b>Questions</b><button data-set="route" data-v="0">Lengths</button><button data-set="route" data-v="1">Local ranks</button></div>
+  </div>
+  <div tabindex="-1" class="bench-head"><span id="bench-bill"></span><span id="bench-phase"></span></div>
+  <div class="bench-columns">
+   <div>
+    <div id="bench-receipt"></div>
+    <div id="bench-table"></div>
+    <p id="bench-reading" class="small"></p>
+   </div>
+   <div id="bench-action" tabindex="-1">
+    <h3 id="bench-problem"></h3>
+    <p id="bench-task"></p>
+    <div id="bench-choices" class="row" role="group" aria-labelledby="bench-problem"><button></button><button></button><button></button></div>
+    <p id="bench-feedback" class="outcome" role="status"></p>
+    <div id="bench-proof"></div>
+    <div class="row bench-controls">
+     <button id="bench-back">← Back</button><button id="bench-on" class="primary">Continue</button>
+     <button id="bench-retry">Start over</button>
+    </div>
+   </div>
+  </div>
+  <p class="small">A and B give you two runs to practise on. Your deductions must allow every compatible table. Changing routes starts a fresh measurement of the same table. No reply carries over.</p>
+ </div>
+ <div class="worksheet">
+  <h3>Run both experiments on paper</h3>
+  <p>Ask about x₁, x₂, x₁ + x₂, y₁, y₂, x₁ + y₂. The six squared lengths are 1, 2, 5, 4, 6, 9. Find the eastward step of y₂ by subtracting 1 and 6 from 9 and halving. Why can’t its northward step be −2?</p>
+  <p>Keep your answer covered. Instead take the two positive cuts giving lengths 1 and √2. Buy the shared parts of (x₁, x₂), (x₁, y₁), (x₁, y₂), (x₂, y₂). They are 3/8, 1/3, about 0.317 and 5/12. The third gives a shadow of 1/√6 exactly. Use the other three fractions to find the lean and the two missing lengths.</p>
+  <p><b>First check.</b> Two steps south for y₂ would give y₁ a step of 3, costing 9 of its 4 squares. Two north gives a step of −1. The sum x₁ + y₁ then has squared length 7 or 3. Ask for that sum to tell them apart.</p>
+  <p><b>Second check.</b> On the unit y₂ the diagonal shadow √3/2 gives east plus north equal to 3/√6. Subtract the eastward component. The perpendicular squares now use 5/6. Restore y₂ to length √6. The 1/3 share gives a positive shadow 1/2 for y₁. Its three known squares take three quarters of the total. Its length is 2. You can already predict 7.</p>
+ </div>
+ <details><summary>How to build the list of survivors in any size</summary>
+  <p>The first lengths and sums give the first block A. The partner lengths give its opposite diagonal Cⱼⱼ. Each chosen cross sum gives a dot product Bᵢⱼ for i &lt; j. Work from the last column of S = A⁻¹B back to the first. The lower part of each column is copied from the row of S already completed.</p>
+  <p>Set P to the first j rows and columns of A. Choose W with that lower part and zeros in the first j entries of AW. Put the j − 1 known cross products and an unknown t into a column h. Solve hᵀP⁻¹h = Cⱼⱼ − (A⁻¹)ⱼⱼ − WᵀAW. Keep each distinct real root once. Add P⁻¹h to the first j entries of W to get that column of S.</p>
+  <p>Reassemble each table. Try integer walks on these candidate tables for free until all predicted answers differ. Only then ask the device once. If just one table remains you can stop. The fixed lists in <a href="#fixed">the next comparison</a> use different labels.</p>
+ </details>
+ <p class="links"><a href="symplectic-tomography-companion.pdf#page=15">Draw both walks · p. 15</a><a href="symplectic-tomography-companion.pdf#page=16">Recover the scale · p. 16</a><a href="symplectic-tomography.pdf#page=19">Column algorithm · p. 19</a><a href="symplectic-tomography.pdf#page=20">Two transcripts · p. 20</a><a href="src/python/reconstruction.py">Run the energy decoder</a></p>
+</section>
+
+<section id="ruler" tabindex="-1" aria-labelledby="ruler-title">
+ <p class="kicker">11 &nbsp;·&nbsp; What angles miss</p>
+ <h2 id="ruler-title">Can we put the ruler away?</h2>
+ <p class="lead">Start with the right-leaning pair. Multiply the blue length by <i>a</i> and divide the plum length by <i>a</i>. Both original directions and the area stay fixed. Watch the tip of their sum.</p>
+ <div class="spread panel">
+  <figure>
+   <svg id="scales" role="img" aria-label="Plum tip (1/2, 1/2). Sum slope 1/5." viewBox="0 0 480 284">
+     <path class="axes" d="M25 235H456M44 255V23"></path>
+     <path class="tick" d="M199.6 230L199.6 241"></path>
+     <text x="199.6" y="263" class="">1</text>
+     <path class="tick" d="M355.2 230L355.2 241"></path>
+     <text x="355.2" y="263" class="">2</text>
+     <path class="guide" d="M44 235L433 40.5"></path>
+     <path class="guide plum" d="M355.2 235L433 157.2"></path>
+     <path class="line blue" d="M44 235L344.02 235"></path>
+     <path class="paint-blue" d="M355.2 235L342.2 229.02 342.2 240.98Z"></path>
+     <path class="line plum" d="M44 235L113.895 165.105"></path>
+     <path class="paint-plum" d="M121.8 157.2L108.379 162.164 116.836 170.621Z"></path>
+     <path class="line teal" d="M44 235L422.037 159.393"></path>
+     <path class="paint-teal" d="M433 157.2L419.08 153.886 421.425 165.613Z"></path>
+     <text x="431" y="142.2" class="strong paint-teal">Sum</text>
+     <text x="121.8" y="141.2" class="math paint-plum">y</text>
+     <circle class="paint-blue" cx="44" cy="235" r="4"></circle>
+   </svg>
+   <figcaption>Blue and plum show the original directions. The dashed ray marks the initial sum. The green arrow is the new sum. The axes use the same unit and rescale together to fit the drawing.</figcaption>
+  </figure>
+  <div class="controls">
+   <div class="live range"><label for="stretch">Blue length <i>a</i> <output id="stretch-out" for="stretch">2</output></label><input id="stretch" type="range" data-range="stretch" min="1" max="4" value="2"></div>
+   <dl class="ledger">
+    <div><dt>Original arc</dt><dd>3/8 turn</dd></div>
+    <div><dt>Plum tip</dt><dd id="plum-tip">(1/2, 1/2)</dd></div>
+    <div><dt>Sum tip</dt><dd id="sum-tip">(5/2, 1/2)</dd></div>
+    <div><dt>Sum slope</dt><dd id="slope">1/5</dd></div>
+    <div><dt>Arc with sum</dt><dd id="sum-arc">≈ 0.468584 turn</dd></div>
+   </dl>
+   <output id="stretch-result" class="outcome">A slope of 1/5 forces a² = 4 and a = 2. Only the angle to the sum changed.</output>
+  </div>
+ </div>
+ <p>The slope is the rise 1/a divided by the run a + 1/a, hence 1/(a² + 1). The original angles miss exactly one reciprocal stretch per pair. In each pair the direction of the sum gives the ratio of lengths. The fixed pairing then supplies their absolute scale. Without that rule even every angle between walks would miss a common enlargement.</p>
+ <p class="worksheet"><b>Reverse the experiment.</b> A partner has been rescaled and the new sum has slope 1/10. Recover the stretch. Check by adding the resulting two arrows.</p>
+ <p class="links"><a href="symplectic-tomography-companion.pdf#page=10">No ruler · p. 10</a><a href="symplectic-tomography.pdf#page=12">Length ratio · p. 12</a><a href="src/lean/SymplecticTomography/Sums.lean">Lean · recover_diagonal</a></p>
+</section>
+
+<section id="fixed" tabindex="-1" aria-labelledby="fixed-title">
+ <p class="kicker">12 &nbsp;·&nbsp; Plans fixed in advance</p>
+ <h2 id="fixed-title">The same rays, very different bounds</h2>
+ <p class="lead">For one to four pairs there are fixed optimal lists of integer walks. Changing all the directions to unit length preserves identification. It changes what one unit of error means.</p>
+ <div class="folio">
+  <div class="live row" role="group" aria-label="Select the design to inspect"><b>Pairs in the fixed list</b>
+   <button data-set="fixed" data-v="1">1</button><button data-set="fixed" data-v="2">2</button><button data-set="fixed" data-v="3">3</button><button data-set="fixed" data-v="4">4</button>
+  </div>
+  <figure class="units">
+   <svg id="bounds" viewBox="0 0 680 244" role="img" aria-label="Integer and unit bounds for 4 pairs are 1.096019 and 53873.933950.">
+     <rect class="wash" x="11" y="148" width="658" height="45"></rect>
+     <path class="axes" d="M79 12L79 201"></path>
+     <text x="79" y="231" class="">1</text>
+     <path class="axes" d="M190 12L190 201"></path>
+     <text x="190" y="231" class="">10</text>
+     <path class="axes" d="M301 12L301 201"></path>
+     <text x="301" y="231" class="">100</text>
+     <path class="axes" d="M412 12L412 201"></path>
+     <text x="412" y="231" class="">1k</text>
+     <path class="axes" d="M523 12L523 201"></path>
+     <text x="523" y="231" class="">10k</text>
+     <path class="axes" d="M634 12L634 201"></path>
+     <text x="634" y="231" class="">100k</text>
+     <text x="35" y="37" class="strong">1</text>
+     <path class="line teal" d="M109.196 30L117.793 30"></path>
+     <circle class="paint-blue" cx="109.196" cy="30" r="4"></circle>
+     <rect class="paint-plum" x="113.793" y="26" width="8" height="8"></rect>
+     <text x="35" y="84" class="strong">2</text>
+     <path class="line teal" d="M267.35 77L294.139 77"></path>
+     <circle class="paint-blue" cx="267.35" cy="77" r="7"></circle>
+     <rect class="paint-plum" x="288.139" y="71" width="12" height="12"></rect>
+     <text x="35" y="131" class="strong">3</text>
+     <path class="line teal" d="M110.953 124L420.737 124"></path>
+     <circle class="paint-blue" cx="110.953" cy="124" r="7"></circle>
+     <rect class="paint-plum" x="414.737" y="118" width="12" height="12"></rect>
+     <text x="35" y="178" class="strong">4</text>
+     <path class="line teal" d="M83.42 171L604.183 171"></path>
+     <circle class="paint-blue" cx="83.42" cy="171" r="7"></circle>
+     <rect class="paint-plum" x="598.183" y="165" width="12" height="12"></rect>
+   </svg>
+   <figcaption>Horizontal distance shows a factor of ten per interval. Circles use the given integer directions. Squares use unit directions on the same rays. Positions are approximate. The certified decimal bounds below are exact.</figcaption>
+  </figure>
+  <table class="bounds">
+   <caption>Energy error to matrix error · proven upper bounds</caption>
+   <thead><tr><th>Pairs</th><th>Walks</th><th>Integer</th><th>Unit</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">1</th><td>3</td><td>1.870829</td><td>2.236068</td></tr>
+    <tr><th scope="row">2</th><td>7</td><td>49.755852</td><td>86.734018</td></tr>
+    <tr><th scope="row">3</th><td>13</td><td>1.940297</td><td>1198.702260</td></tr>
+    <tr><th scope="row">4</th><td>21</td><td>1.096019</td><td>53873.933950</td></tr>
+   </tbody>
+  </table>
+  <output id="bound-result" class="outcome">With four pairs the certified bounds are 1.096019 and 53873.933950. A comparison across different direction lengths can be misleading.</output>
+ </div>
+ <p>Take two valid tables and subtract their lists of energy replies. Multiply the Euclidean norm of that difference by the bound. This controls the Frobenius norm of the difference of the tables, counting both copies of each off-diagonal entry. The bound need not be best possible. It does not give an error guarantee in probability units or a rule for fitting corrupted readings.</p>
+<div class="seed-experiment">
+  <h3>How do seven rows become twenty-one?</h3>
+  <p>Four pairs need 21 walks in this fixed design. Start with seven rows. On each row keep positions 1, 2, 5 and 6. Take the entries in positions 3 and 7 as a pair (a, b) and replace them by (−b, a − b). Do the same to positions 4 and 8. Repeat once more.</p>
+  <div class="live">
+   <div class="row" role="group" aria-label="Choose one of the seven starting rows">
+    <b>Starting row</b>
+    <button data-set="seed" data-v="1">1</button><button data-set="seed" data-v="2">2</button><button data-set="seed" data-v="3">3</button><button data-set="seed" data-v="4">4</button><button data-set="seed" data-v="5">5</button><button data-set="seed" data-v="6">6</button><button data-set="seed" data-v="7">7</button>
+   </div>
+   <div class="row" role="group" aria-label="Apply the row rule">
+    <button data-set="spin" data-v="0">Start</button><button data-set="spin" data-v="1">Once</button><button data-set="spin" data-v="2">Twice</button>
+   </div>
+   <div class="seed-data">
+    <div id="seed-values"></div>
+    <div>
+     <p id="seed-formula" role="status" class="outcome"></p>
+     <p class="small" id="seed-norm"></p>
+    </div>
+   </div>
+  </div>
+  <p class="worksheet"><b>Try on paper.</b> In row 1 the pair (86, 73) becomes (−73, 13) in row 8. One more step gives (−13, −86) in row 15. A third step returns to the first pair. Check positions 4 and 8 starting with (180, −9).</p>
+  <p>These operations reproduce the rows. The reason they distinguish <em>every</em> table lies in a separate sign test on the full list. The research article gives that test and its proof.</p>
+ </div>
+ <details class="unit-check"><summary>See one change of units on the tilted table</summary>
+  <p>For the two-pair table whose unasked sum gave 7, try the second fixed label (0, 2, 1, −1). Use 2x₂ + y₁ − y₂. Its steps are (2, −1, 1, −2), giving energy 10. Its <em>label</em> has square 0 + 4 + 1 + 1 = 6. Divide the label by √6 and its measured energy becomes 10/6 = 5/3. You can undo that change exactly when the answers are exact.</p>
+ </details>
+ <p class="links"><a href="symplectic-tomography.pdf#page=13">Stability proof · p. 13</a><a href="symplectic-tomography.pdf#page=23">Fixed list check · p. 23</a><a href="tests/data/designs.json">All 44 directions</a><a href="src/lean/SymplecticTomography/IndexBound.lean">Lean · stable_of_invertible</a></p>
+</section>
+
+<section id="limits" tabindex="-1" aria-labelledby="edge-title">
+ <p class="kicker">13 &nbsp;·&nbsp; Exactness and its limits</p>
+ <h2 id="edge-title">Two almost identical probabilities</h2>
+ <p class="lead">Go back to the unit blue arrow. Compare two plum tips one step apart, at (b, 1) and (b + 1, 1). Both shared arcs tend to half a turn as b grows.</p>
+ <div class="folio">
+  <div class="live range"><label for="near">Sideways step <i>b</i> <output for="near" id="near-out">10</output></label><input type="range" min="1" max="100" value="10" id="near" data-range="near"></div>
+  <div class="compare">
+   <div><span>Arc at b · turns</span><b id="near-a">≈ 0.48413724</b></div>
+   <div><span>Arc at b + 1 · turns</span><b id="near-b">≈ 0.48557103</b></div>
+   <div><span>Energy gap · exact</span><b id="near-gap">21</b></div>
+  </div>
+  <output id="near-result" class="outcome">The difference in the squared lengths is 2b + 1. It grows without bound while the arc difference tends to zero.</output>
+ </div>
+ <p>On this family the shared fraction is 1/4 + arctan(b)/(2π). The inverse works at every finite point, yet a universal accuracy guarantee from a fixed number of decimal places is impossible. A measured fraction from finitely many trials has its own statistical uncertainty.</p>
+ <div class="split-notes">
+  <div><h3>What can a local rank tell us?</h3><p>We can realize every allowed table inside one marked space in Ω′. In this space a single positive cut measures length. Intersecting two zero cuts measures angle. Try the <a href="#shtuka">local rank experiment</a> to see why even a complete list of individual readings may miss one intersection.</p></div>
+  <div><h3>Which questions remain?</h3><p>Five or more pairs leave a gap between the proved bounds for fixed length lists. Can they always match the adaptive count? Separately, an unmarked host would need a way to identify the measuring space and its names. Labelled frequencies equal to 4π² times the energies give the energy upper bound on any promised subclass. A spectrum without those labels is a different input.</p></div>
+ </div>
+ <details><summary>How does a probability encode a length?</summary><p>A <b>positive cut</b> asks for the probability that the dot product of a standard Gaussian vector with the actual arrow is at least one. If the length is ℓ &gt; 0, that probability is 1 − Φ(1/ℓ), where Φ is the standard normal distribution function. It increases strictly with length. A <b>joint zero cut</b> asks for two nonnegative projections of the same random vector. In their plane this is the shared arc. Even allowing two arbitrary thresholds still costs at least d answers for the full table.</p></details>
+ <p class="links"><a href="symplectic-tomography-companion.pdf#page=11">Cost of exactness · p. 11</a><a href="symplectic-tomography.pdf#page=17">Arithmetic realization · p. 17</a><a href="symplectic-tomography.pdf#page=22">One Gaussian space · p. 22</a><a href="src/lean/SymplecticTomography/Ambient.lean">Lean · frame_mass</a></p>
+</section>
+
+<section id="shtuka" tabindex="-1" aria-labelledby="rank-title">
+ <p class="kicker">14 &nbsp;·&nbsp; An absolute shtuka</p>
+ <h2 id="rank-title">Two complete records. Which way does it lean?</h2>
+ <p class="lead">Keep the two possible tips from the <a href="#plane">first drawing</a>. This time you may have every individual reading for free. Can you tell the drawings apart without ever comparing the arrows?</p>
+ <p>Inside one numerical absolute shtuka, Ω′, each arrow names a nested family of subspaces. A height selects one of them, a <b>cut</b>. Its size at a prime is a <b>local rank</b>. It can be a fraction. Try to find a height or a prime that gives the lean away.</p>
+ <div class="spread panel rank-lab">
+  <figure>
+   <div class="capline"><span id="rank-what">Individual ranks</span><span id="rank-case">Right lean · p = 2</span></div>
+   <svg id="rank-plot" viewBox="0 0 464 306" role="img" aria-label="Individual ranks at 1. Blue 1 − Φ(1) ≈ 0.158655. Plum 1 − Φ(1/√2) ≈ 0.239750. Both drawings agree."><path class="axes" d="M54 243L432 243"></path><text x="28" y="249" class="">0</text><path class="guide" d="M54 151L432 151"></path><text x="28" y="157" class="">1/2</text><path class="axes" d="M54 59L432 59"></path><text x="28" y="65" class="">1</text><path class="tick" d="M54 243L54 249"></path><text x="54" y="272" class="">−3</text><path class="tick" d="M117 243L117 249"></path><text x="117" y="272" class="">−2</text><path class="tick" d="M180 243L180 249"></path><text x="180" y="272" class="">−1</text><path class="tick" d="M243 243L243 249"></path><text x="243" y="272" class="">0</text><path class="tick" d="M306 243L306 249"></path><text x="306" y="272" class="">1</text><path class="tick" d="M369 243L369 249"></path><text x="369" y="272" class="">2</text><path class="tick" d="M432 243L432 249"></path><text x="432" y="272" class="">3</text><text x="243" y="299" class="strong">Cut height  t</text><path class="line blue" d="M55 26L93 26"></path><text x="138" y="32" class="strong paint-blue">Blue</text><path class="line plum dashed" d="M257 26L295 26"></path><text x="340" y="32" class="strong paint-plum">Plum</text><path class="line blue" d="M54 59.248 L55.969 59.275 L57.938 59.304 L59.906 59.337 L61.875 59.372 L63.844 59.41 L65.813 59.452 L67.781 59.498 L69.75 59.548 L71.719 59.603 L73.688 59.662 L75.656 59.727 L77.625 59.797 L79.594 59.873 L81.563 59.956 L83.531 60.046 L85.5 60.143 L87.469 60.247 L89.438 60.361 L91.406 60.483 L93.375 60.615 L95.344 60.756 L97.313 60.909 L99.281 61.073 L101.25 61.249 L103.219 61.438 L105.188 61.641 L107.156 61.858 L109.125 62.09 L111.094 62.338 L113.063 62.603 L115.031 62.885 L117 63.186 L118.969 63.506 L120.938 63.847 L122.906 64.209 L124.875 64.593 L126.844 65 L128.813 65.432 L130.781 65.888 L132.75 66.371 L134.719 66.881 L136.688 67.419 L138.656 67.986 L140.625 68.583 L142.594 69.211 L144.563 69.872 L146.531 70.565 L148.5 71.293 L150.469 72.055 L152.438 72.853 L154.406 73.688 L156.375 74.56 L158.344 75.471 L160.313 76.42 L162.281 77.41 L164.25 78.44 L166.219 79.51 L168.188 80.623 L170.156 81.777 L172.125 82.974 L174.094 84.214 L176.063 85.497 L178.031 86.823 L180 88.193 L181.969 89.606 L183.938 91.062 L185.906 92.562 L187.875 94.105 L189.844 95.69 L191.813 97.318 L193.781 98.988 L195.75 100.699 L197.719 102.451 L199.688 104.243 L201.656 106.073 L203.625 107.941 L205.594 109.846 L207.563 111.787 L209.531 113.763 L211.5 115.771 L213.469 117.811 L215.438 119.881 L217.406 121.979 L219.375 124.105 L221.344 126.255 L223.313 128.429 L225.281 130.624 L227.25 132.838 L229.219 135.07 L231.188 137.317 L233.156 139.577 L235.125 141.848 L237.094 144.128 L239.063 146.415 L241.031 148.706 L243 151 L244.969 153.294 L246.938 155.585 L248.906 157.872 L250.875 160.152 L252.844 162.423 L254.813 164.683 L256.781 166.93 L258.75 169.162 L260.719 171.376 L262.688 173.571 L264.656 175.745 L266.625 177.895 L268.594 180.021 L270.563 182.119 L272.531 184.189 L274.5 186.229 L276.469 188.237 L278.438 190.213 L280.406 192.154 L282.375 194.059 L284.344 195.927 L286.313 197.757 L288.281 199.549 L290.25 201.301 L292.219 203.012 L294.188 204.682 L296.156 206.31 L298.125 207.895 L300.094 209.438 L302.063 210.938 L304.031 212.394 L306 213.807 L307.969 215.177 L309.938 216.503 L311.906 217.786 L313.875 219.026 L315.844 220.223 L317.813 221.377 L319.781 222.49 L321.75 223.56 L323.719 224.59 L325.688 225.58 L327.656 226.529 L329.625 227.44 L331.594 228.312 L333.563 229.147 L335.531 229.945 L337.5 230.707 L339.469 231.435 L341.438 232.128 L343.406 232.789 L345.375 233.417 L347.344 234.014 L349.313 234.581 L351.281 235.119 L353.25 235.629 L355.219 236.112 L357.188 236.568 L359.156 237 L361.125 237.407 L363.094 237.791 L365.063 238.153 L367.031 238.494 L369 238.814 L370.969 239.115 L372.938 239.397 L374.906 239.662 L376.875 239.91 L378.844 240.142 L380.813 240.359 L382.781 240.562 L384.75 240.751 L386.719 240.927 L388.688 241.091 L390.656 241.244 L392.625 241.385 L394.594 241.517 L396.563 241.639 L398.531 241.753 L400.5 241.857 L402.469 241.954 L404.438 242.044 L406.406 242.127 L408.375 242.203 L410.344 242.273 L412.313 242.338 L414.281 242.397 L416.25 242.452 L418.219 242.502 L420.188 242.548 L422.156 242.59 L424.125 242.628 L426.094 242.663 L428.063 242.696 L430.031 242.725 L432 242.752"></path><path class="line plum dashed" d="M54 62.118 L55.969 62.293 L57.938 62.477 L59.906 62.669 L61.875 62.869 L63.844 63.08 L65.813 63.299 L67.781 63.529 L69.75 63.768 L71.719 64.019 L73.688 64.28 L75.656 64.552 L77.625 64.836 L79.594 65.131 L81.563 65.439 L83.531 65.76 L85.5 66.093 L87.469 66.44 L89.438 66.8 L91.406 67.175 L93.375 67.563 L95.344 67.967 L97.313 68.385 L99.281 68.819 L101.25 69.268 L103.219 69.734 L105.188 70.216 L107.156 70.715 L109.125 71.231 L111.094 71.764 L113.063 72.315 L115.031 72.884 L117 73.472 L118.969 74.078 L120.938 74.703 L122.906 75.347 L124.875 76.011 L126.844 76.694 L128.813 77.397 L130.781 78.121 L132.75 78.865 L134.719 79.63 L136.688 80.415 L138.656 81.222 L140.625 82.049 L142.594 82.898 L144.563 83.768 L146.531 84.66 L148.5 85.574 L150.469 86.509 L152.438 87.465 L154.406 88.444 L156.375 89.444 L158.344 90.466 L160.313 91.51 L162.281 92.575 L164.25 93.662 L166.219 94.77 L168.188 95.9 L170.156 97.05 L172.125 98.222 L174.094 99.414 L176.063 100.627 L178.031 101.861 L180 103.114 L181.969 104.387 L183.938 105.68 L185.906 106.991 L187.875 108.321 L189.844 109.67 L191.813 111.036 L193.781 112.42 L195.75 113.821 L197.719 115.239 L199.688 116.672 L201.656 118.121 L203.625 119.585 L205.594 121.063 L207.563 122.555 L209.531 124.06 L211.5 125.578 L213.469 127.108 L215.438 128.648 L217.406 130.2 L219.375 131.761 L221.344 133.332 L223.313 134.911 L225.281 136.497 L227.25 138.091 L229.219 139.691 L231.188 141.296 L233.156 142.906 L235.125 144.52 L237.094 146.137 L239.063 147.757 L241.031 149.378 L243 151 L244.969 152.622 L246.938 154.243 L248.906 155.863 L250.875 157.48 L252.844 159.094 L254.813 160.704 L256.781 162.309 L258.75 163.909 L260.719 165.503 L262.688 167.089 L264.656 168.668 L266.625 170.239 L268.594 171.8 L270.563 173.352 L272.531 174.892 L274.5 176.422 L276.469 177.94 L278.438 179.445 L280.406 180.937 L282.375 182.415 L284.344 183.879 L286.313 185.328 L288.281 186.761 L290.25 188.179 L292.219 189.58 L294.188 190.964 L296.156 192.33 L298.125 193.679 L300.094 195.009 L302.063 196.32 L304.031 197.613 L306 198.886 L307.969 200.139 L309.938 201.373 L311.906 202.586 L313.875 203.778 L315.844 204.95 L317.813 206.1 L319.781 207.23 L321.75 208.338 L323.719 209.425 L325.688 210.49 L327.656 211.534 L329.625 212.556 L331.594 213.556 L333.563 214.535 L335.531 215.491 L337.5 216.426 L339.469 217.34 L341.438 218.232 L343.406 219.102 L345.375 219.951 L347.344 220.778 L349.313 221.585 L351.281 222.37 L353.25 223.135 L355.219 223.879 L357.188 224.603 L359.156 225.306 L361.125 225.989 L363.094 226.653 L365.063 227.297 L367.031 227.922 L369 228.528 L370.969 229.116 L372.938 229.685 L374.906 230.236 L376.875 230.769 L378.844 231.285 L380.813 231.784 L382.781 232.266 L384.75 232.732 L386.719 233.181 L388.688 233.615 L390.656 234.033 L392.625 234.437 L394.594 234.825 L396.563 235.2 L398.531 235.56 L400.5 235.907 L402.469 236.24 L404.438 236.561 L406.406 236.869 L408.375 237.164 L410.344 237.448 L412.313 237.72 L414.281 237.981 L416.25 238.232 L418.219 238.471 L420.188 238.701 L422.156 238.92 L424.125 239.131 L426.094 239.331 L428.063 239.523 L430.031 239.707 L432 239.882"></path><path class="needle" d="M306 54L306 248"></path><circle class="paint-blue" cx="306" cy="213.807" r="8"></circle><circle class="paint-plum" cx="306" cy="198.886" r="5"></circle></svg>
+   <div class="live range" id="rank-range">
+    <label for="level">Cut height <i>t</i> <output for="level" id="level-out">1</output></label>
+    <input type="range" min="-3" max="3" step="0.25" value="1" id="level" data-range="level">
+   </div>
+   <dl class="ledger">
+    <div><dt id="rank-l1">Blue at height 1</dt><dd id="rank-a">1 − Φ(1) ≈ 0.158655</dd></div>
+    <div><dt id="rank-l2">Plum at height 1</dt><dd id="rank-b">1 − Φ(1/√2) ≈ 0.239750</dd></div>
+   </dl>
+   <figcaption id="rank-caption">For a fixed height, read the fraction above it on each curve. The solid curve belongs to blue. The dashed curve belongs to plum. Each one stays put when you switch the lean.</figcaption>
+  </figure>
+  <div class="rank-controls">
+   <div class="live rank-switch">
+    <div class="rank-choices">
+   <div class="live row" role="group" aria-label="Choose the drawing for the local measurement">
+    <b>Drawing</b><button data-preset="rankLeft">Left</button><button data-preset="rankRight">Right</button>
+   </div>
+   <div class="live row" role="group" aria-label="Choose a prime for the local measurement">
+    <b>Prime</b><button data-set="prime" data-v="2">2</button><button data-set="prime" data-v="3">3</button><button data-set="prime" data-v="5">5</button>
+   </div>
+    </div>
+    <svg id="rank-tip" viewBox="0 0 152 105" role="img" aria-label="Blue ends at (1, 0). Plum ends at (1, 1)."><path class="guide" d="M13 16L139 16"></path><path class="axes" d="M76 69L76 16"></path><path class="axes" d="M14 69L138 69"></path><path class="guide" d="M129 16L129 69"></path><path class="line blue" d="M76 69L119.54 69"></path><path class="paint-blue" d="M129 69L118 63.94 118 74.06Z"></path><path class="line plum" d="M76 69L122.311 22.689"></path><path class="paint-plum" d="M129 16L117.644 20.2 124.8 27.356Z"></path><circle class="paint-grey" cx="76" cy="69" r="3.2"></circle><text x="76" y="97" class="strong">b = 1</text></svg>
+   </div>
+   <div class="live">
+    <p class="eyebrow" id="rank-phase">Step 1 of 4</p>
+    <h3 id="rank-action">Look for a difference</h3>
+    <p id="rank-task">Move the height. Change the lean. Then change the prime. What moves the two dots?</p>
+    <div class="row rank-guesses" id="rank-guesses" role="group" aria-label="Predict the shared fraction before asking" hidden>
+     <button data-set="forecast" data-v="1">1/8</button><button data-set="forecast" data-v="2">1/4</button><button data-set="forecast" data-v="3">3/8</button>
+    </div>
+    <p id="rank-status" class="outcome" role="status"></p>
+    <div class="row">
+     <button id="rank-back" disabled>Back</button><button id="rank-next" class="primary">Cut both at zero</button>
+    </div>
+    <p class="small live" id="rank-inverse" hidden></p>
+    <p class="small" id="rank-meter">Joint readings through this step · 0</p>
+   </div>
+   <p class="worksheet"><b>On paper.</b> Mark A through D for blue. Mark B through E for the right lean or D through G for the left. At zero each mark covers 4/8. Count only the common boxes. The right lean has B, C, D and the left has D. The joint rank is 3/8 or 1/8 at every prime. Multiplying the halves gives 1/4, which fits neither case. Now predict the sum. A rank of 3/8 means 45° and step +1. Adding blue gives 2² + 1² = 5. A rank of 1/8 gives 135°, step −1 and square 1.</p>
+  </div>
+ </div>
+ <div class="split-notes">
+  <div><h3>How do the arrows get inside?</h3><p>Choose two separate sites with two letters each. At each site take a step and its opposite, scaled to unit length. Different sites give perpendicular directions. Call them east and north. The two drawings use east for blue, then east plus north or west plus north for plum. Twice the midpoint adds arrows within this plane. The device can form a named walk without showing you the drawing.</p></div>
+  <div><h3>What costs one answer?</h3><p>Intersect the two cuts in the rational space. Send the resulting subspace to the chosen local model. Read its size against the first layer of the local lattice. You pay for this one number. The local size agrees with the rational rank, so changing the prime cannot help. The slips and the curves calculate the consequences of the proof. The browser does not build the infinite spaces.</p></div>
+ </div>
+<div id="site-steps" tabindex="-1" class="screen-lesson">
+  <h3>From two letters to an arrow</h3>
+  <p>The step is a rule for grouping samples at a height. Up to height zero the forward rule distinguishes all samples. From just above zero through one, it keeps only the letter at this site. Above one it makes no distinctions. Its opposite makes the transition one interval earlier, keeping the letters <em>outside</em> the site on (−1, 0].</p>
+  <p>The path map turns each such rule into a filtration, a nested family of subspaces. Divide by the length of the step to get a unit direction. Inside the marked plane you can reverse a direction, stretch it or add two directions by doubling their midpoint. A cut of a filtration is now an actual subspace whose size can be read.</p>
+  <p><b>Check the quarter.</b> If plum points straight north, its boxes are C through F. Only C and D meet blue. Here 2/8 = 1/4 because the sites are separate. This control has two unit lengths. Add east or west to north. Plum now shares a site with blue and its length becomes √2. The two individual halves stay at 1/2.</p>
+ </div>
+ <div class="folio sealed-case" id="sealed" tabindex="-1">
+  <p class="kicker">A fresh run · Two paid answers</p>
+  <h3>Can you predict the squared length of the sum?</h3>
+  <p>Hide the drawings. A cut of blue at height one gives 1 − Φ(1), so its length is one. The signed area fixes the rise at one. No plum length is supplied.</p>
+  <div class="live row" role="group" aria-label="Choose a hidden pair"><button data-set="seal" data-v="0">Card A</button><button data-set="seal" data-v="1">Card B</button><button data-set="seal" data-v="2">Card C</button></div>
+  <p id="sealed-rank" class="formula">The joint zero cut gives 3/8 of a turn.</p>
+  <p>Multiply the shared fraction by 360° and subtract that angle from 180°. Draw the ray at that angle and stop one step above blue. Add one blue step. Predict the <b>squared</b> length.</p>
+  <div class="live row" role="group" aria-label="Predict the energy of blue plus plum">
+   <button data-set="sumGuess" data-v="1">1</button><button data-set="sumGuess" data-v="2">2</button><button data-set="sumGuess" data-v="5">5</button>
+  </div>
+  <div class="outcome live" id="seal-reply" role="status"></div>
+  <div id="seal-table" class="live" hidden></div>
+  <p class="worksheet"><b>Fold here.</b> With 3/8, the angle is 180° − 135° = 45°. At height one you land one step east. Add blue and square the two components. You get 2² + 1² = 5. Try 1/8 and 1/4 as well.</p>
+ </div>
+ <details><summary>Why can’t the complete records replace one joint reading?</summary>
+  <p>At height <i>t</i>, an arrow of length ℓ has rank 1 − Φ(t/ℓ). Here Φ gives the fraction to the left of a point on the standard bell curve. The lengths 1 and √2 give the same two curves in either drawing. A shared cut measures the angle between the arrows. The same needle tests both, so multiplying the two probabilities as if they were independent fails.</p>
+  <p>The free records are a thought experiment about the <b>original arrows separately</b>. A length of their sum already distinguishes the two tips. The <a href="#tie">moving tie</a> explains the stronger obstruction for arbitrary walks. For the full problem we charge for every rank, including single cuts.</p>
+ </details>
+ <p class="links"><a href="symplectic-tomography-companion.pdf#page=12">Read the curves · p. 12</a><a href="symplectic-tomography.pdf#page=15">Build the flat · p. 15</a><a href="symplectic-tomography.pdf#page=17">The two records · p. 17</a><a href="src/lean/SymplecticTomography/IndividualRanks.lean">Lean · no_decoder</a></p>
+</section>
+
+<section id="read" tabindex="-1" aria-labelledby="end-title">
+ <p class="kicker">15 &nbsp;·&nbsp; Reading routes</p>
+ <h2 id="end-title">Follow a calculation into the proof</h2>
+ <div class="split-notes">
+  <div><h3>Check your understanding</h3>
+   <details><summary>Why do two halves fail?</summary><p>Each is always half a turn. Only their intersection records whether they face the same way. Try <a href="#plane">changing the lean</a> with both lengths fixed.</p></details>
+   <details><summary>Why is a point on the circle impossible?</summary><p>The entire unit square is spent on the two horizontal shadows. Restoring a rise of one would require an infinite length. Compare <a href="#disk">inside and on the rim</a>.</p></details>
+   <details><summary>Which operation restores scale?</summary><p>Form a sum before taking a cut. Its direction measures the ratio that the paired stretches hide. Check the <a href="#ruler">slope</a>.</p></details>
+  </div>
+  <div><h3>Read and reproduce</h3>
+   <ul class="reading">
+    <li><a href="symplectic-tomography-companion.pdf">Which Way Does the Arrow Lean?</a></li>
+    <li><a href="symplectic-tomography.pdf">Why One More Measurement Is Unavoidable with Lengths Alone. Symplectic Tomography from Local Ranks in an Absolute Shtuka</a></li>
+    <li><a href="symplectic-tomography.pdf#page=21">Conclusions and open questions</a> · <a href="symplectic-tomography.pdf#page=25">References</a></li>
+    <li><a href="src/lean/results.csv">Proof index</a> · <a href="src/lean/README.md">Lean guide</a></li>
+    <li><a href="visualizations/README.md">Inputs and units</a> · <a href="tests/README.md">Reproduction checks</a></li>
+   </ul>
+  </div>
+ </div>
+ <p class="small live">Use Tab to reach any button or slider. Arrow keys change a slider. Back and Forward restore your selection. Reset all returns every experiment to its starting values. All calculations run locally.</p>
+</section>
+</main>
+<footer class="frame">
+ <p><b>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max</b></p>
+ <p>Corresponding author <a href="mailto:vajsa34@gmail.com">Vadim Moldavsky</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p>
+</footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

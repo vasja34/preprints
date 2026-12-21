@@ -14,7 +14,7 @@ PAPER = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PAPER / "src/python"))
 import reference as ref
 
-REFERENCE = PAPER / "src/cpp-reference"
+REFERENCE = PAPER / "src/rust/controls"
 VIS = PAPER / "visualizations"
 RUST = Path(os.environ.get("CARGO_TARGET_DIR", PAPER / "src/rust/target")).resolve()
 BIN = RUST / "release/shtuka-finite"
