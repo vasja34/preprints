@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Split Every Weight in Two. How Close Can You Get? · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="borrowing-entanglement-companion.pdf">Companion <span>PDF</span></a>
+   <a href="borrowing-entanglement.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="The split"><span aria-hidden="true">01</span><b>The split</b></a>
+ <a href="#copies" title="Two or three?"><span aria-hidden="true">02</span><b>Two or three?</b></a>
+ <a href="#match" title="Match by hand"><span aria-hidden="true">03</span><b>Match by hand</b></a>
+ <a href="#allocation" title="Move the mark"><span aria-hidden="true">04</span><b>Move the mark</b></a>
+ <a href="#complete" title="Fill the gaps"><span aria-hidden="true">05</span><b>Fill the gaps</b></a>
+ <a href="#gap" title="Equal entropy"><span aria-hidden="true">06</span><b>Equal entropy</b></a>
+ <a href="#limits" title="What follows?"><span aria-hidden="true">07</span><b>What follows?</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">A pencil experiment · 4 places</p>
+   <h1 id="title">Can you split every square and keep the same list?</h1>
+   <p class="standfirst">Draw four squares with sides of ½. Split each area in two. Match the eight new sides to the four old ones, using zeros to fill the empty places.</p>
+   <p class="guide-note">Only four matches score. Would a million equal squares help? Try giving the first square most of the area instead. Look at what meets the zeros.</p>
+   <div class="paths-in"><a href="#copies">Test a longer list</a><a href="#match">Try your own split</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Four places and two copies">
+   <div class="live choices">
+    <button type="button" data-opening="flat" aria-pressed="true">Equal sides</button>
+    <button type="button" data-opening="sine" aria-pressed="false">Shifted sine</button>
+   </div>
+   <figure>
+    <figcaption id="plot-title">Equal sides · each column is one match</figcaption>
+    <svg viewBox="0 0 340 206" role="img" aria-labelledby="plot-title plot-desc">
+     <desc id="plot-desc">Four sides of one half, four zeros and eight copied sides of 0.353553.</desc>
+     <defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 5L5 0M4 6L6 4" class="new-stroke"/></pattern></defs>
+     <text x="4" y="15" class="before">Initial sides</text>
+     <text x="4" y="201" class="after">Copied sides</text>
+     <path d="M0 89H340M0 117H340" class="baseline"/>
+     <g id="bars">
+      <path class="old-fill" d="M7 89v-35h25v35H7M50 89v-35h25v35H50M93 89v-35h25v35H93M136 89v-35h25v35H136"/>
+      <path class="new-stroke dark-copy" d="M7 117v24.749h25V117H7M50 117v24.749h25V117H50M93 117v24.749h25V117H93M136 117v24.749h25V117H136M179 117v24.749h25V117H179M222 117v24.749h25V117H222M265 117v24.749h25V117H265M308 117v24.749h25V117H308"/>
+      <text x="256" y="78" text-anchor="middle" class="before">4 zeros</text>
+     </g>
+     <g id="ticks" text-anchor="middle"><text y="108" x="19.5 62.5 105.5 148.5 191.5 234.5 277.5 320.5">12345678</text></g>
+    </svg>
+   </figure>
+   <div class="meter" aria-live="polite"><p>Overlap <strong id="opening-f">0.707107</strong></p><p>Distance <strong id="opening-d">0.765367</strong></p></div>
+   <p class="math" id="opening-rule">4 × 0.5 × 0.353553 ≈ 0.707107</p>
+  </div>
+ </div>
+ <p class="paper-route"><a href="borrowing-entanglement-companion.pdf#page=1">Four squares on paper</a> · <a href="borrowing-entanglement.pdf#page=3">Why this measures entanglement</a> · <a href="src/lean/results.csv">Proof index</a></p>
+ <div class="pair">
+  <div><h2>Count what survives</h2>
+   <p>Every new side is 1/√8. Add the four nonzero products. The overlap <i>F</i> is 1/√2. With <i>n</i> equal sides you still get <i>n</i> × 1/√<i>n</i> × 1/√(2<i>n</i>) = 1/√2. The angle is 45°. One sector out of a full circle gives a one-sided bound of 1/8 for a single Gaussian column.</p></div>
+  <div><h2>Make the tail small</h2>
+   <p>With the shifted sine, the tail shrinks. <span class="live">Use the Shifted sine button above.</span> The sides round to 0.905226, 0.399925, 0.143617 and 0. Use full precision to check their norm. The overlap grows to 0.876029. The distance is the square root of the sum of squared differences, zeros included. As both total areas are one, <i>d</i>² = 2 − 2<i>F</i>. Measure overlap before squaring it.</p></div>
+ </div>
+ <p class="static">The worked examples are available throughout this page. Open the complete local HTML file with JavaScript enabled for live calculations.</p>
+</section>
+<section id="copies" tabindex="-1">
+ <p class="kicker">02 · Finite guarantee</p>
+ <h2>Would doubling alone give the right decision?</h2>
+ <p>Choose a list before learning whether each side will be copied twice or three times. In the Gaussian model we want the change in expected normalized image dimension to stay within 0.20 for four columns. This rank can vary continuously. Will 256 places be enough to guarantee that? Check both distances before increasing the budget.</p>
+ <div class="instrument">
+  <div class="live tools">
+   <label>List<select id="shape"><option value="sine">Shifted sine</option><option value="flat">Equal sides</option><option value="harmonic">Inverse square root</option><option value="shell">Dyadic shells</option></select></label>
+   <label>Places<select id="size"><option>4</option><option>16</option><option>64</option><option selected>256</option><option>1024</option><option>4096</option><option>16384</option><option>65536</option></select></label>
+   <label>Columns<select id="columns"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>8</option></select></label>
+   <label>Allowed change<select id="tolerance"><option>0.10</option><option>0.15</option><option selected>0.20</option><option>0.25</option><option>0.30</option></select></label>
+   <button type="button" data-reset="copy">Reset</button>
+  </div>
+  <div class="pair">
+   <figure><figcaption id="copy-title">Shifted sine · 256 places</figcaption>
+    <svg viewBox="0 0 330 145" role="img" aria-labelledby="copy-title distances">
+     <defs><pattern id="light-hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 5L5 0M4 6L6 4" class="new-stroke"/></pattern></defs>
+     <path d="M20 28H310M20 96H310" class="reference"/>
+     <text x="20" y="18">Two copies</text><text x="20" y="86">Three copies</text>
+     <rect id="line2" x="20" y="28" height="16" width="70.696" class="old-fill"/>
+     <rect id="line3" x="20" y="96" height="16" width="109.525" class="new-stroke copied"/>
+     <path id="cut" class="cut" d="M110.732 22V120"/>
+     <text x="20" y="139">0</text><text x="310" y="139" id="max-distance" text-anchor="end">1</text>
+     <text x="310" y="18" text-anchor="end" id="d2">0.243780</text><text x="310" y="86" text-anchor="end" id="d3">0.377674</text>
+    </svg>
+    <p id="distances" class="caption">Distance on a common scale. The dashed line is the allowed maximum 0.312869.</p>
+   </figure>
+   <div class="verdict" aria-live="polite">
+    <p class="eyebrow" id="copy-context">4 columns · tolerance 0.20</p>
+    <p>Upper bound on the change in expected rank <strong id="bound">0.241887</strong></p>
+    <h3 id="decision">Still open</h3>
+    <p id="because">Two copies pass. Three copies keep the larger distance above the threshold.</p>
+   </div>
+  </div>
+  <div class="live choices"><button type="button" id="larger">Test 4,096 places</button><button type="button" id="smaller">Return to 256</button></div>
+ </div>
+ <p id="biased" class="math">Separate list test · shifted sine at 256 places · (¾, ¼) gives distance 0.196335. The Gaussian guarantee covers uniform copies only.</p>
+ <p>Use the larger distance <i>D</i>. For <i>s</i> columns the bound is <i>s</i> × arcsin(<i>D</i>/2)/π. The allowed maximum distance is 2 sin(π × tolerance/<i>s</i>). For the shifted sine at 4,096 places, <i>D</i> ≈ 0.292808 and the four-column bound is 0.187080. Above tolerance the inequality leaves the decision open. Columns with zero variance can stay unchanged for any list.</p>
+ <p>To build the shifted list, compute sin(π(log <i>i</i> + 2)/(log <i>n</i> + 2))/√<i>i</i> for <i>i</i> from 1 to <i>n</i>. Set the last entry to zero, then divide by the square root of the sum of squares. Copy each entry <i>q</i> times and divide each copy by √<i>q</i>. Sort both lists. One matching must serve every column in a group.</p>
+ <p><a href="borrowing-entanglement.pdf#page=18">Gaussian assumptions and the angle</a> · <a href="borrowing-entanglement.pdf#page=24">How shells defeat a doubling test</a> · <a href="src/python/checks/replication.tsv">Finite measurements</a></p>
+</section>
+<section id="match" tabindex="-1">
+ <p class="kicker">03 · Your numbers</p>
+ <h2>Which two products should meet the long sides?</h2>
+ <p>Start with A = 4/5 and B = 3/5. Put three quarters of each area on branch 1. A2 has length 2/5. B1 has length 3√3/10. Before checking, square both lengths. Which one takes second place?</p>
+ <div class="instrument">
+  <div class="live fields">
+   <label>Initial sides <i>w</i><input id="weights" value="4/5, 3/5" maxlength="110" spellcheck="false" aria-describedby="input-guide"></label>
+   <label>Input areas <i>r</i><input id="input-areas" value="1" maxlength="110" spellcheck="false" aria-describedby="input-guide"></label>
+   <label>Target areas <i>p</i><input id="areas" value="3/4, 1/4" maxlength="110" spellcheck="false" aria-describedby="input-guide"></label>
+  </div>
+  <p class="caption live" id="input-guide">Enter 1 to 4 nonnegative decimals or fractions per field, separated by commas. Each area list and the squared sides must sum to one. The smaller list of areas gets zeros on the right. Use 1 for a blank input pair.</p>
+  <div class="live choices"><button type="button" data-match="equal">Equal split</button><button type="button" data-match="tie">Make a tie</button><button type="button" data-match="difficult">Test rounding</button><button type="button" data-match="new">Fresh case</button><button type="button" data-match="bad">Try a negative</button><button type="button" data-reset="match">Reset</button></div>
+  <p class="error" id="match-error" role="alert" hidden></p>
+  <div id="matches">
+   <p class="math" id="match-request">w = (4/5, 3/5) · r = (1) · p = (3/4, 1/4)</p>
+   <p id="order">Target in label order · A1 0.692820, A2 0.400000, B1 0.519615, B2 0.300000</p>
+   <table class="pairs">
+    <caption>Match the sorted products, including zeros</caption>
+    <thead><tr><th>Place</th><th>Input</th><th>Target</th><th>Gap²</th></tr></thead>
+    <tbody id="rows">
+     <tr><td>1</td><td>A1 0.800000</td><td>A1 0.692820</td><td>0.011487</td></tr>
+     <tr><td>2</td><td>B1 0.600000</td><td>B1 0.519615</td><td>0.006462</td></tr>
+     <tr><td>3</td><td>A2 0.000000</td><td>A2 0.400000</td><td>0.160000</td></tr>
+     <tr><td>4</td><td>B2 0.000000</td><td>B2 0.300000</td><td>0.090000</td></tr>
+    </tbody>
+   </table>
+   <p id="swap">B1 moves from third place to second. Its square is 0.27, above 0.16 for A2.</p>
+   <p id="match-answer" class="answer" aria-live="polite">Overlap 0.866025 · distance 0.517638 · squared error 0.267949</p>
+  </div>
+ </div>
+ <p>Select <b>Test rounding</b>. The two middle products are both 168/625. Two floating-point evaluations can disagree in the last bit, so this table compares the squares as exact fractions. The letters name the original positions. Digits name branches. Ties use the earlier letter and then the smaller digit. Correcting a reversed pair gains the product of the two gaps in overlap. In the opening example the last two positions contribute ¼ to the squared error. Try <i>w</i> = (3/5, 4/5), <i>p</i> = (9/10, 1/10). Both winners are again on branch 1 and the overlap is 3/√10.</p>
+ <p><a href="borrowing-entanglement-companion.pdf#page=3">Check the exchange</a> · <a href="borrowing-entanglement.pdf#page=6">Construction Algorithm</a> · <a href="src/python/reference.py">Sorting reference</a></p>
+</section>
+<section id="allocation" tabindex="-1">
+ <p class="kicker">04 · Inside the proof</p>
+ <h2>Move the dividing mark</h2>
+ <p>A fraction <i>p</i> shifts the arch by −log <i>p</i>. When the fractions differ, a fixed division of space pays for the root mean square of those shifts. Can we give both branches the same effective shift? Try moving the mark while the total length stays one.</p>
+ <div class="instrument">
+  <div class="live tools">
+   <label>Second fraction<input id="minor" spellcheck="false" value="1/4" maxlength="30" aria-describedby="minor-hint"></label>
+   <button type="button" id="rare">Try one in a million</button>
+   <button type="button" id="halves">Try equal shares</button>
+   <button type="button" data-reset="alloc">Reset</button>
+  </div>
+  <p id="minor-hint" class="caption live">A separate two-branch trial. Choose a fraction strictly between zero and one. The other gets the rest.</p>
+  <p class="error" id="alloc-error" role="alert" hidden></p>
+  <div id="allocation-output">
+   <p class="math" id="h-values">Shifts 0.287682 and 1.386294 · mean 0.562335 · root mean square 0.736562</p>
+   <div class="pair">
+    <div>
+     <h3>A first attempt</h3>
+     <p>Take an illustrative slope divided by height of <i>R</i> = 0.1. For each shift <i>h</i>, take <i>u</i> = 2<i>R</i>(mean − <i>h</i>). The proposed share is <i>p</i>(1 + <i>u</i>). Predict which side expands.</p>
+     <p id="proposal" class="math">u = (0.054931, −0.164792). Proposed shares 0.791198 and 0.208802.</p>
+     <p id="warning" aria-live="polite">Both effective shifts h + u/(2R) are 0.562335. These shares describe one point only.</p>
+    </div>
+    <figure>
+     <figcaption id="length-title">How much of the length has each branch used?</figcaption>
+     <svg viewBox="0 0 330 175" role="img" aria-labelledby="length-title length-readout">
+      <text x="5" y="17">Original fractions</text><rect x="5" y="26" width="320" height="24" class="track"/>
+      <rect id="original-a" x="5" y="26" width="240" height="24" class="old-fill"/><rect id="original-b" x="245" y="26" width="80" height="24" class="new-stroke copied"/>
+      <text x="5" y="74" id="trial-label">First attempt</text><rect x="5" y="83" width="320" height="24" class="track"/>
+      <rect id="trial-a" x="5" y="83" width="253.183" height="24" class="old-fill"/><rect id="trial-b" x="258.183" y="83" width="66.817" height="24" class="new-stroke copied"/>
+      <text x="5" y="131">Capped rule at the chosen point</text><rect x="5" y="140" width="320" height="24" class="track"/>
+      <rect id="capped-a" x="5" y="140" width="240.809" height="24" class="old-fill"/><rect id="capped-b" x="245.809" y="140" width="79.191" height="24" class="new-stroke copied"/>
+     </svg>
+     <p class="caption" id="length-readout">Solid for branch 1, hatched for branch 2. Initially 0.75 and 0.25. Capped shares 0.752528 and 0.247472.</p>
+    </figure>
+   </div>
+   <h3>A rule that keeps the lengths positive</h3>
+   <p>On a sine arch from −2 to 510, let <i>D</i> be the distance to the nearer end. Cap both shifts at <i>D</i>/64 <em>before</em> taking their new mean. Use the actual slope ratio and taper the correction to zero from <i>D</i> = 2 to 1. Outside that region towards the endpoint, use the original fractions.</p>
+   <div class="live tools">
+    <label class="move">Log position <i>t</i><input id="position" type="range" min="-2" max="510" step="0.25" value="126"></label>
+    <button type="button" id="taper">Inside the taper</button>
+    <button type="button" id="crest">At the crest</button>
+    <button type="button" id="edge">At the end</button>
+   </div>
+   <p class="math" id="cap-rule">t = 126 · D = 128 · cap 2 · R = 0.006136 · capped mean 0.562335</p>
+   <p class="math" id="correction">Capped shifts 0.287682 and 1.386294 · u = (0.003371, −0.010112)</p>
+   <table class="compact">
+    <caption>Cumulative length and the next small piece</caption>
+    <thead><tr><th>Branch</th><th>Used so far</th><th>Next piece</th></tr></thead>
+    <tbody><tr><td>1</td><td id="xa">0.752528</td><td id="da">0.752497</td></tr>
+    <tr><td>2</td><td id="xb">0.247472</td><td id="db">0.247503</td></tr></tbody>
+   </table>
+   <p class="answer" id="cap-check" aria-live="polite">Both columns sum to one. Both local shares lie between half and 1½ times their original fractions.</p>
+  </div>
+ </div>
+ <p>With one part in a million the first attempt assigns a negative share to the rare branch. The capped rule keeps moving forwards. If the length on branch <i>j</i> up to rank <i>s</i> is <i>p</i> × <i>s</i> × (1 + <i>u</i>(log <i>s</i>)), the next piece uses its derivative <i>p</i> × (1 + <i>u</i> + <i>u</i>′). At a corner the display takes a one-sided value. At the crest the correction vanishes. Does its derivative vanish too? Try a second fraction of 0.001 at <i>t</i> = −0.5. Half the correction is switched on. The curve illustrates the proof. The finite algorithm only sorts.</p>
+ <p><a href="borrowing-entanglement-companion.pdf#page=4">Rebuild the two corrections</a> · <a href="borrowing-entanglement.pdf#page=11">The capped rule</a> · <a href="src/python/checks/allocation.py">Independent calculation</a></p>
+</section>
+<section id="complete" tabindex="-1">
+ <p class="kicker">05 · A fractional match</p>
+ <h2>Can you fill the missing lengths?</h2>
+ <p>Each cell may send and receive one unit. Read across each row to see where it went. The empty space represents length matched to a zero tail. Predict which row needs more. Fill each gap with its row deficit times its column deficit divided by the total missing mass.</p>
+ <div class="instrument">
+  <div class="live tools small">
+   <label>Row 1 → 1<input id="m00" value="1/2" maxlength="20"></label><label>Row 1 → 2<input id="m01" value="1/4" maxlength="20"></label>
+   <label>Row 2 → 1<input id="m10" value="0" maxlength="20"></label><label>Row 2 → 2<input id="m11" value="1/2" maxlength="20"></label>
+   <button type="button" id="filled">Already full</button><button type="button" id="excess">Overfill a column</button><button type="button" data-reset="cells">Reset</button>
+  </div>
+  <p class="error" id="cell-error" role="alert" hidden></p>
+  <div id="cell-output">
+   <div class="matrices">
+    <figure><figcaption>Existing mass</figcaption><div class="matrix" id="existing"><span>0.500000</span><span>0.250000</span><span>0</span><span>0.500000</span></div></figure>
+    <span>+</span>
+    <figure><figcaption>Added mass</figcaption><div class="matrix" id="added"><span>0.166667</span><span>0.083333</span><span>0.333333</span><span>0.166667</span></div></figure>
+    <span>=</span>
+    <figure><figcaption>Completed</figcaption><div class="matrix" id="completed"><span>0.666667</span><span>0.333333</span><span>0.333333</span><span>0.666667</span></div></figure>
+   </div>
+   <p class="math" id="deficit">Missing by row (0.25, 0.5) and column (0.5, 0.25). Total 0.75.</p>
+   <p class="answer" id="completion" aria-live="polite">Straight match 0.666667 · crossed match 0.333333. Each row and column now sums to one.</p>
+  </div>
+ </div>
+ <p>Check the top left addition by hand. It is ¼ × ½ ÷ ¾ = ⅙. A full table needs no correction. With nonnegative sides, adding mass cannot reduce the overlap. The better permutation scores at least the average. For longer sorted lists the diagonal wins by the same capacity argument.</p>
+ <p><a href="borrowing-entanglement.pdf#page=10">Proof for unit cells</a> · <a href="borrowing-entanglement.pdf#page=3">Ordered matching</a></p>
+</section>
+<section id="gap" tabindex="-1">
+ <p class="kicker">06 · Beyond borrowing</p>
+ <h2>Can the leading cost vanish while the error survives?</h2>
+ <p>Keep the shifted sine at 256 places. Start with areas (½, ½, 0). Aim for (<i>x</i>, (1 − <i>x</i>)/2, (1 − <i>x</i>)/2). The first entropy is log 2. Find a point where the second agrees and compare the largest products.</p>
+ <div class="instrument">
+  <div class="live tools">
+   <label class="move">Largest area <i>x</i><input id="major" type="range" min="0.5" max="1" step="any" value="0.75"></label>
+   <button type="button" id="balance">Match entropies</button>
+   <button type="button" data-reset="gap">Reset</button>
+  </div>
+  <p id="entropy" class="math">x = 0.750000 · input entropy 0.693147 · target entropy 0.735622</p>
+  <p id="first" class="math">Largest product gap 0.061485</p>
+  <p id="gap-answer" class="answer" aria-live="polite">Leading prediction 0.024064 · measured distance 0.108523</p>
+ </div>
+ <p>At <i>x</i> ≈ 0.772907805 the entropies differ by less than 10<sup>−9</sup>. The leading prediction π times the absolute entropy gap divided by log 256 vanishes at the exact root. The finite distance is about 0.110220. The first product alone prevents perfect agreement. For this common list the remaining error has order (log <i>n</i>)<sup>−3/2</sup>. At the exact root, two distinct three-entry lists have equal means. Their second moments must differ. The optimal power is therefore two.</p>
+ <p><a href="borrowing-entanglement.pdf#page=17">Matched entropies</a> · <a href="borrowing-entanglement.pdf#page=4">Why a relative error fails near a point mass</a></p>
+ <h3 id="orders">Eighteen boxes, two equal means</h3>
+ <p>Compare the cuts (9, 8, 1) and (12, 3, 3) out of 18. Both mean readings are 0.867563. The second moments differ by 0.183114. Guess which list wins at 16 places, then try 4096.</p>
+ <p>For each mark count exp(<i>x</i>)(1 + <i>x</i>(<i>L</i> − <i>x</i>)/(8(<i>L</i> + 8)))⁴, where <i>L</i> = log <i>n</i>. Start with [0, <i>L</i>]. Keep the half containing count <i>i</i>, using the left half on equality. After 55 halvings use the midpoint. Normalize the sides exp(−<i>x</i>/2).</p>
+ <div class="instrument">
+  <div class="live tools">
+   <label>Places for both trials<select id="slots"><option>4</option><option selected>16</option><option>64</option><option>256</option><option>4096</option></select></label>
+   <label>Bias for the second trial<select id="bias"><option>0.01</option><option selected>0.001</option><option>0.0001</option><option>0.00001</option></select></label>
+   <button type="button" data-reset="powers">Reset both</button>
+  </div>
+  <p class="math" id="inverse-step">At i = 2 the first midpoint gives a count above four. Keep the left half.</p>
+  <p class="answer" id="power-answer" aria-live="polite">At n = 16 · sine 0.122521 · inverse 0.109333. The inverse count wins here.</p>
+  <h3>What if we hear the request first?</h3>
+  <p>Start with (½, ½) and move the bias from the second area to the first. Compare the sine with sides in a geometric progression of ratio √(1 − 2 × bias). The smaller copy now fits the next fair copy. Reduce the bias with the size held fixed.</p>
+  <p class="math" id="bias-step">Bias 0.001 · adjacent ratio √0.998. Check that multiplying this ratio by √0.5 gives √0.499.</p>
+  <p class="answer" id="bias-answer" aria-live="polite">At 16 places the sine costs 0.001000 and the tailored list costs 0.000250. The limiting ratio is 4.</p>
+ </div>
+ <p>The ratio compares two explicit lists. The proof also bounds every competing list as the bias goes to zero at fixed size. A finite ratio need not equal its limit.</p>
+ <p><a href="borrowing-entanglement-companion.pdf#page=6">The two strips</a> · <a href="borrowing-entanglement.pdf#page=14">Which power wins?</a> · <a href="borrowing-entanglement.pdf#page=18">Binary limit</a></p>
+</section>
+<section id="limits" tabindex="-1">
+ <p class="kicker">07 · The result</p>
+ <h2>One list first, a matching later</h2>
+ <p>Two laboratories agree on a pure catalyst. Each can change its own basis, with clean local registers. They cannot communicate or discard anything. Judge the catalyst and the requested pair together. This is why an amplitude that meets a zero still counts.</p>
+ <p>For a fixed maximum number of branches the best distance and the shifted list’s distance both equal π times the absolute entropy difference divided by log <i>n</i>, up to a uniform additive error of order (log <i>n</i>)<sup>−3/2</sup>. Use natural logs. Zero areas have zero entropy contribution. The result does not cover a growing number of branches. The rank bound is sharp for aligned event lattices with summed output dimensions. Sharpness under full layer relabelling remains open.</p>
+ <p>These calculators use binary64 arithmetic. They normalize valid entries within 10<sup>−13</sup> of unit total, compare the labelled products by exact rational squares, and use computed amplitudes for the larger arrays. Very small positive values can lose precision. The input and size limits keep the page responsive. They impose no mathematical restriction on the theorem.</p>
+ <div class="paths-in"><a href="borrowing-entanglement.pdf#page=2">Theorem 1.1</a><a href="borrowing-entanglement.pdf#page=7">Lower bound</a><a href="borrowing-entanglement.pdf#page=10">Construction proof</a><a href="tests/README.md">Check the numbers</a><a href="#question">Back to the squares</a></div>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

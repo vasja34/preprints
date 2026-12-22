@@ -1,0 +1,1346 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.regularPoint,definition,src/lean/Borrowing/Adjustment.lean,13,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.Adjustment,inductive,src/lean/Borrowing/Adjustment.lean,16,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.centered_speed,theorem,src/lean/Borrowing/Adjustment.lean,25,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.localShare,definition,src/lean/Borrowing/Adjustment.lean,33,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.share_limits,theorem,src/lean/Borrowing/Adjustment.lean,36,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.share_unit,theorem,src/lean/Borrowing/Adjustment.lean,47,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.measurable_share,theorem,src/lean/Borrowing/Adjustment.lean,53,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.logPosition,definition,src/lean/Borrowing/Adjustment.lean,61,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.log_position_continuous,theorem,src/lean/Borrowing/Adjustment.lean,63,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.log_position_slope,theorem,src/lean/Borrowing/Adjustment.lean,66,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.position_total,theorem,src/lean/Borrowing/Adjustment.lean,73,Borrowing
+Equation 5.8,9,Equality and cancellation in the displacement,Borrowing.weight_compare,theorem,src/lean/Borrowing/Alignment.lean,13,Borrowing
+Equation 5.8,9,Equality and cancellation in the displacement,Borrowing.alignmentBound,definition,src/lean/Borrowing/Alignment.lean,22,Borrowing
+Equation 5.8,9,Equality and cancellation in the displacement,Borrowing.align,theorem,src/lean/Borrowing/Alignment.lean,25,Borrowing
+Equation 5.8,9,Equality and cancellation in the displacement,Borrowing.displacement,definition,src/lean/Borrowing/Alignment.lean,51,Borrowing
+Equation 5.8,9,Equality and cancellation in the displacement,Borrowing.displacement_norm,theorem,src/lean/Borrowing/Alignment.lean,54,Borrowing
+Equation 5.8,9,Equality and cancellation in the displacement,Borrowing.displacement_weight,theorem,src/lean/Borrowing/Alignment.lean,61,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.integrated_exits,theorem,src/lean/Borrowing/Angle.lean,15,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.rotation_bound,theorem,src/lean/Borrowing/Angle.lean,34,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.exit_same,theorem,src/lean/Borrowing/Angle.lean,41,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.gaussian_angle,theorem,src/lean/Borrowing/Angle.lean,47,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.upperStep,definition,src/lean/Borrowing/Angle.lean,63,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.step_difference,theorem,src/lean/Borrowing/Angle.lean,65,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.separated_minus,theorem,src/lean/Borrowing/BinaryLower.lean,13,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.binary_formula,theorem,src/lean/Borrowing/BinaryLower.lean,25,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.binary_entry,theorem,src/lean/Borrowing/BinaryLower.lean,33,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.endpoint_lower,theorem,src/lean/Borrowing/BinaryLower.lean,45,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.binary_lower,theorem,src/lean/Borrowing/BinaryLower.lean,60,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.first_column,theorem,src/lean/Borrowing/BinaryUpper.lean,13,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.second_column,theorem,src/lean/Borrowing/BinaryUpper.lean,29,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.two_ends,theorem,src/lean/Borrowing/BinaryUpper.lean,45,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.mass_bound,theorem,src/lean/Borrowing/BinaryUpper.lean,62,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.binary_upper,theorem,src/lean/Borrowing/BinaryUpper.lean,73,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.halfWidth,definition,src/lean/Borrowing/Bisect.lean,13,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.advanceLower,definition,src/lean/Borrowing/Bisect.lean,15,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.lowerPoint,definition,src/lean/Borrowing/Bisect.lean,19,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.count_decision,theorem,src/lean/Borrowing/Bisect.lean,23,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.bisection_bracket,theorem,src/lean/Borrowing/Bisect.lean,28,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.bisectSteps,definition,src/lean/Borrowing/Bisect.lean,46,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.enough_steps,theorem,src/lean/Borrowing/Bisect.lean,48,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.steps_bound,theorem,src/lean/Borrowing/Bisect.lean,60,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.logApprox,definition,src/lean/Borrowing/Bisect.lean,66,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.ends_exact,theorem,src/lean/Borrowing/Bisect.lean,71,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.log_approximation,theorem,src/lean/Borrowing/Bisect.lean,86,Borrowing
+Equation 6.8,13,Sorted prefixes and counts,Borrowing.slot,definition,src/lean/Borrowing/Brackets.lean,14,Borrowing
+Equation 6.8,13,Sorted prefixes and counts,Borrowing.slot_one,theorem,src/lean/Borrowing/Brackets.lean,16,Borrowing
+Equation 6.8,13,Sorted prefixes and counts,Borrowing.slot_pos,theorem,src/lean/Borrowing/Brackets.lean,17,Borrowing
+Equation 6.8,13,Sorted prefixes and counts,Borrowing.slot_end,theorem,src/lean/Borrowing/Brackets.lean,18,Borrowing
+Equation 6.8,13,Sorted prefixes and counts,Borrowing.share,definition,src/lean/Borrowing/Brackets.lean,20,Borrowing
+Equation 6.8,13,Sorted prefixes and counts,Borrowing.scaled,definition,src/lean/Borrowing/Brackets.lean,22,Borrowing
+Equation 6.8,13,Sorted prefixes and counts,Borrowing.scaled_nonneg,theorem,src/lean/Borrowing/Brackets.lean,24,Borrowing
+Equation 6.8,13,Sorted prefixes and counts,Borrowing.share_nonneg,theorem,src/lean/Borrowing/Brackets.lean,27,Borrowing
+Equation 6.8,13,Sorted prefixes and counts,Borrowing.share_le,theorem,src/lean/Borrowing/Brackets.lean,30,Borrowing
+Equation 6.8,13,Sorted prefixes and counts,Borrowing.share_total,theorem,src/lean/Borrowing/Brackets.lean,35,Borrowing
+Equation 6.8,13,Sorted prefixes and counts,Borrowing.last_bound,theorem,src/lean/Borrowing/Brackets.lean,41,Borrowing
+Equation 6.8,13,Sorted prefixes and counts,Borrowing.testShare,definition,src/lean/Borrowing/Brackets.lean,57,Borrowing
+Equation 6.8,13,Sorted prefixes and counts,Borrowing.test_share_bounds,theorem,src/lean/Borrowing/Brackets.lean,59,Borrowing
+Equation 6.8,13,Sorted prefixes and counts,Borrowing.next_position,theorem,src/lean/Borrowing/Brackets.lean,72,Borrowing
+Equation 6.8,13,Sorted prefixes and counts,Borrowing.next_bound,theorem,src/lean/Borrowing/Brackets.lean,98,Borrowing
+Equation 6.10,13,Errors on individual branches,Borrowing.prediction,definition,src/lean/Borrowing/BranchControl.lean,15,Borrowing
+Equation 6.10,13,Errors on individual branches,Borrowing.prediction_bounds,theorem,src/lean/Borrowing/BranchControl.lean,17,Borrowing
+Equation 6.10,13,Errors on individual branches,Borrowing.weighted_shift,theorem,src/lean/Borrowing/BranchControl.lean,24,Borrowing
+Equation 6.10,13,Errors on individual branches,Borrowing.coarse_shift,theorem,src/lean/Borrowing/BranchControl.lean,48,Borrowing
+Equation 6.10,13,Errors on individual branches,Borrowing.coarse_return,theorem,src/lean/Borrowing/BranchControl.lean,63,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.correction_continuous,theorem,src/lean/Borrowing/CappedFlow.lean,14,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.correction_centered,theorem,src/lean/Borrowing/CappedFlow.lean,25,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.correction_smooth,theorem,src/lean/Borrowing/CappedFlow.lean,30,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.correction_regular,theorem,src/lean/Borrowing/CappedFlow.lean,46,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.cappedAdjustment,definition,src/lean/Borrowing/CappedFlow.lean,55,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.cappedAllocation,definition,src/lean/Borrowing/CappedFlow.lean,62,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.positive_allocation,theorem,src/lean/Borrowing/CappedFlow.lean,64,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.taper,definition,src/lean/Borrowing/Caps.lean,16,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.clipped,definition,src/lean/Borrowing/Caps.lean,17,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.cappedMean,definition,src/lean/Borrowing/Caps.lean,18,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.capDiff,definition,src/lean/Borrowing/Caps.lean,20,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.taper_range,theorem,src/lean/Borrowing/Caps.lean,23,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.taper_off,theorem,src/lean/Borrowing/Caps.lean,26,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.taper_on,theorem,src/lean/Borrowing/Caps.lean,29,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.taper_continuous,theorem,src/lean/Borrowing/Caps.lean,32,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.clipped_continuous,theorem,src/lean/Borrowing/Caps.lean,35,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.cap_diff_continuous,theorem,src/lean/Borrowing/Caps.lean,38,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.edge_regular,theorem,src/lean/Borrowing/Caps.lean,42,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.taper_regular,theorem,src/lean/Borrowing/Caps.lean,56,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.clipped_regular,theorem,src/lean/Borrowing/Caps.lean,74,Borrowing
+Equation A.1,23,Information and log rank,Borrowing.ordered_slot,theorem,src/lean/Borrowing/CellEntropy.lean,15,Borrowing
+Equation A.1,23,Information and log rank,Borrowing.slot_information,theorem,src/lean/Borrowing/CellEntropy.lean,23,Borrowing
+Equation A.1,23,Information and log rank,Borrowing.weighted_slots,theorem,src/lean/Borrowing/CellEntropy.lean,32,Borrowing
+Equation A.1,23,Information and log rank,Borrowing.integrable_cell_log,theorem,src/lean/Borrowing/CellEntropy.lean,51,Borrowing
+Equation A.1,23,Information and log rank,Borrowing.mean_cell_log,theorem,src/lean/Borrowing/CellEntropy.lean,55,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.traffic,definition,src/lean/Borrowing/CellScore.lean,14,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.traffic_finite,theorem,src/lean/Borrowing/CellScore.lean,16,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.row_capacity,theorem,src/lean/Borrowing/CellScore.lean,24,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.traffic_admissible,theorem,src/lean/Borrowing/CellScore.lean,36,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.integrated_score,theorem,src/lean/Borrowing/CellScore.lean,46,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.traffic_score,theorem,src/lean/Borrowing/CellScore.lean,69,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.Capacity,inductive,src/lean/Borrowing/CellWeights.lean,13,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.capacity_le,theorem,src/lean/Borrowing/CellWeights.lean,20,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.slotLabel,definition,src/lean/Borrowing/CellWeights.lean,26,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.arrival,definition,src/lean/Borrowing/CellWeights.lean,28,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.arrival_size,theorem,src/lean/Borrowing/CellWeights.lean,31,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.arrival_one,theorem,src/lean/Borrowing/CellWeights.lean,45,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.occupied,definition,src/lean/Borrowing/CellWeights.lean,52,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.slot_mean,theorem,src/lean/Borrowing/CellWeights.lean,61,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.clipped_range,theorem,src/lean/Borrowing/Centering.lean,13,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.mean_range,theorem,src/lean/Borrowing/Centering.lean,17,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.mean_entropy,theorem,src/lean/Borrowing/Centering.lean,25,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.cap_size,theorem,src/lean/Borrowing/Centering.lean,28,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.cap_information,theorem,src/lean/Borrowing/Centering.lean,34,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.cap_centered,theorem,src/lean/Borrowing/Centering.lean,41,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.cap_regular,theorem,src/lean/Borrowing/Centering.lean,44,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.clip_error,theorem,src/lean/Borrowing/Centering.lean,63,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.capped_tail,theorem,src/lean/Borrowing/Centering.lean,72,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.tiny_mass,theorem,src/lean/Borrowing/Clipping.lean,14,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.clip_loss,theorem,src/lean/Borrowing/Clipping.lean,29,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.weighted_increment,theorem,src/lean/Borrowing/Clipping.lean,52,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.above,definition,src/lean/Borrowing/Cluster.lean,13,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.above_count,theorem,src/lean/Borrowing/Cluster.lean,15,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.separated,theorem,src/lean/Borrowing/Cluster.lean,26,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.peak_mass,theorem,src/lean/Borrowing/Cluster.lean,41,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.two_labels,theorem,src/lean/Borrowing/Cluster.lean,46,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.common_integrable,theorem,src/lean/Borrowing/CommonMass.lean,13,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.common_mass,theorem,src/lean/Borrowing/CommonMass.lean,16,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.common_limit,theorem,src/lean/Borrowing/CommonMass.lean,26,Borrowing
+Corollary 1.2,2,Extrema and inversion of the rank budget,Borrowing.continuous_branch,theorem,src/lean/Borrowing/Compact.lean,41,Borrowing
+Corollary 1.2,2,Extrema and inversion of the rank budget,Borrowing.continuous_cost,theorem,src/lean/Borrowing/Compact.lean,51,Borrowing
+Corollary 1.2,2,Extrema and inversion of the rank budget,Borrowing.minimum_attained,theorem,src/lean/Borrowing/Compact.lean,57,Borrowing
+Corollary 1.2,2,Extrema and inversion of the rank budget,Borrowing.maximum_attained,theorem,src/lean/Borrowing/Compact.lean,65,Borrowing
+Corollary 1.2,2,Extrema and inversion of the rank budget,Borrowing.continuous_maximum,theorem,src/lean/Borrowing/Compact.lean,73,Borrowing
+Corollary 1.2,2,Extrema and inversion of the rank budget,Borrowing.best_attained,theorem,src/lean/Borrowing/Compact.lean,77,Borrowing
+Lemma 5.2,8,Freezing the branch variable,Borrowing.linear_term,theorem,src/lean/Borrowing/Comparison.lean,13,Borrowing
+Lemma 5.2,8,Freezing the branch variable,Borrowing.secant_term,theorem,src/lean/Borrowing/Comparison.lean,24,Borrowing
+Lemma 5.2,8,Freezing the branch variable,Borrowing.mean_freeze,theorem,src/lean/Borrowing/Comparison.lean,36,Borrowing
+Lemma 5.2,8,Freezing the branch variable,Borrowing.freeze,theorem,src/lean/Borrowing/Comparison.lean,64,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.pad_length,theorem,src/lean/Borrowing/CopyStability.lean,13,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.uniform_length,theorem,src/lean/Borrowing/CopyStability.lean,22,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.unit_pad,theorem,src/lean/Borrowing/CopyStability.lean,30,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.unit_product,theorem,src/lean/Borrowing/CopyStability.lean,36,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.raw_lipschitz,theorem,src/lean/Borrowing/CopyStability.lean,41,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.rearrange_close,theorem,src/lean/Borrowing/CopyStability.lean,51,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.copy_deficit,theorem,src/lean/Borrowing/CopyStability.lean,64,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.piecewise_increase,theorem,src/lean/Borrowing/Corners.lean,12,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.cofinite_increase,theorem,src/lean/Borrowing/Corners.lean,42,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.outside_finite,theorem,src/lean/Borrowing/Corners.lean,48,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.cofinite_substitution,theorem,src/lean/Borrowing/Corners.lean,54,Borrowing
+Equation 6.17,16,Threshold rounding and missing branches,Borrowing.missingCost,definition,src/lean/Borrowing/CountComparison.lean,13,Borrowing
+Equation 6.17,16,Threshold rounding and missing branches,Borrowing.cost_missing_nonneg,theorem,src/lean/Borrowing/CountComparison.lean,15,Borrowing
+Equation 6.17,16,Threshold rounding and missing branches,Borrowing.reweight,theorem,src/lean/Borrowing/CountComparison.lean,20,Borrowing
+Equation 6.17,16,Threshold rounding and missing branches,Borrowing.majorize_branch,theorem,src/lean/Borrowing/CountComparison.lean,24,Borrowing
+Equation 6.17,16,Threshold rounding and missing branches,Borrowing.majorize_count,theorem,src/lean/Borrowing/CountComparison.lean,36,Borrowing
+Equation 6.17,16,Threshold rounding and missing branches,Borrowing.stretch_branch,theorem,src/lean/Borrowing/CountComparison.lean,41,Borrowing
+Equation 6.17,16,Threshold rounding and missing branches,Borrowing.stretch_count,theorem,src/lean/Borrowing/CountComparison.lean,65,Borrowing
+Equation 6.18,16,Shifting counts and estimating positions,Borrowing.shiftBudget,definition,src/lean/Borrowing/CountShift.lean,13,Borrowing
+Equation 6.18,16,Shifting counts and estimating positions,Borrowing.adjustment,definition,src/lean/Borrowing/CountShift.lean,14,Borrowing
+Equation 6.18,16,Shifting counts and estimating positions,Borrowing.shift_ge,theorem,src/lean/Borrowing/CountShift.lean,16,Borrowing
+Equation 6.18,16,Shifting counts and estimating positions,Borrowing.shift_pos,theorem,src/lean/Borrowing/CountShift.lean,20,Borrowing
+Equation 6.18,16,Shifting counts and estimating positions,Borrowing.smooth_upper,theorem,src/lean/Borrowing/CountShift.lean,22,Borrowing
+Equation 6.18,16,Shifting counts and estimating positions,Borrowing.smooth_lower,theorem,src/lean/Borrowing/CountShift.lean,33,Borrowing
+Equation 6.18,16,Shifting counts and estimating positions,Borrowing.adjustment_range,theorem,src/lean/Borrowing/CountShift.lean,46,Borrowing
+Equation 6.18,16,Shifting counts and estimating positions,Borrowing.shifted_smoothed,theorem,src/lean/Borrowing/CountShift.lean,58,Borrowing
+Equation 6.18,16,Shifting counts and estimating positions,Borrowing.shifted_count,theorem,src/lean/Borrowing/CountShift.lean,75,Borrowing
+Equation 6.8,13,Sorted prefixes and counts,Borrowing.rankOf,definition,src/lean/Borrowing/Counts.lean,15,Borrowing
+Equation 6.8,13,Sorted prefixes and counts,Borrowing.rank_order,theorem,src/lean/Borrowing/Counts.lean,17,Borrowing
+Equation 6.8,13,Sorted prefixes and counts,Borrowing.label_monotone,theorem,src/lean/Borrowing/Counts.lean,26,Borrowing
+Equation 6.8,13,Sorted prefixes and counts,Borrowing.countIn,definition,src/lean/Borrowing/Counts.lean,31,Borrowing
+Equation 6.8,13,Sorted prefixes and counts,Borrowing.count_iff,theorem,src/lean/Borrowing/Counts.lean,35,Borrowing
+Equation 6.8,13,Sorted prefixes and counts,Borrowing.count_sum,theorem,src/lean/Borrowing/Counts.lean,43,Borrowing
+Equation 6.8,13,Sorted prefixes and counts,Borrowing.count_le,theorem,src/lean/Borrowing/Counts.lean,55,Borrowing
+Equation 6.8,13,Sorted prefixes and counts,Borrowing.count_le_slots,theorem,src/lean/Borrowing/Counts.lean,60,Borrowing
+Equation 6.8,13,Sorted prefixes and counts,Borrowing.last_selected,theorem,src/lean/Borrowing/Counts.lean,66,Borrowing
+Equation 6.8,13,Sorted prefixes and counts,Borrowing.next_unselected,theorem,src/lean/Borrowing/Counts.lean,77,Borrowing
+Equation 6.8,13,Sorted prefixes and counts,Borrowing.full_branch,theorem,src/lean/Borrowing/Counts.lean,86,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.coupled,definition,src/lean/Borrowing/Coupled.lean,13,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.left_mix,theorem,src/lean/Borrowing/Coupled.lean,19,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.right_mix,theorem,src/lean/Borrowing/Coupled.lean,24,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.constant_mix,theorem,src/lean/Borrowing/Coupled.lean,31,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.within_constant,theorem,src/lean/Borrowing/Coupled.lean,37,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.within_left,theorem,src/lean/Borrowing/Coupled.lean,44,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.within_right,theorem,src/lean/Borrowing/Coupled.lean,52,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.mixtureMean,definition,src/lean/Borrowing/Coupled.lean,60,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.mixed_distance,theorem,src/lean/Borrowing/Coupled.lean,62,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.exitFlag,definition,src/lean/Borrowing/Crossings.lean,14,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.turns,definition,src/lean/Borrowing/Crossings.lean,15,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.cross_mark,theorem,src/lean/Borrowing/Crossings.lean,17,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.exit_turns,theorem,src/lean/Borrowing/Crossings.lean,38,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.count_exits,theorem,src/lean/Borrowing/Crossings.lean,56,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.oscillation,definition,src/lean/Borrowing/Crossings.lean,73,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.oscillation_exits,theorem,src/lean/Borrowing/Crossings.lean,75,Borrowing
+Equation 5.8,9,Equality and cancellation in the displacement,Borrowing.remainderRate,definition,src/lean/Borrowing/Defect.lean,13,Borrowing
+Equation 5.8,9,Equality and cancellation in the displacement,Borrowing.defect_estimate,theorem,src/lean/Borrowing/Defect.lean,15,Borrowing
+Equation 5.8,9,Equality and cancellation in the displacement,Borrowing.alignmentError,definition,src/lean/Borrowing/Defect.lean,30,Borrowing
+Equation 5.8,9,Equality and cancellation in the displacement,Borrowing.alignment_error,theorem,src/lean/Borrowing/Defect.lean,33,Borrowing
+Equation 5.8,9,Equality and cancellation in the displacement,Borrowing.margin,definition,src/lean/Borrowing/Defect.lean,48,Borrowing
+Equation 5.8,9,Equality and cancellation in the displacement,Borrowing.margin_sq,theorem,src/lean/Borrowing/Defect.lean,50,Borrowing
+Equation 5.8,9,Equality and cancellation in the displacement,Borrowing.margin_limit,theorem,src/lean/Borrowing/Defect.lean,52,Borrowing
+Equation 5.8,9,Equality and cancellation in the displacement,Borrowing.Sequence,definition,src/lean/Borrowing/Defect.lean,55,Borrowing
+Equation 5.8,9,Equality and cancellation in the displacement,Borrowing.scaledError,definition,src/lean/Borrowing/Defect.lean,57,Borrowing
+Equation 5.8,9,Equality and cancellation in the displacement,Borrowing.optimalAt,definition,src/lean/Borrowing/Defect.lean,60,Borrowing
+Equation 5.8,9,Equality and cancellation in the displacement,Borrowing.remainder_limit,theorem,src/lean/Borrowing/Defect.lean,63,Borrowing
+Equation 5.8,9,Equality and cancellation in the displacement,Borrowing.aligned,theorem,src/lean/Borrowing/Defect.lean,73,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.rowGap,definition,src/lean/Borrowing/Deficits.lean,15,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.colGap,definition,src/lean/Borrowing/Deficits.lean,16,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.deficits,definition,src/lean/Borrowing/Deficits.lean,17,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.completed,definition,src/lean/Borrowing/Deficits.lean,18,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.deficits_eq,theorem,src/lean/Borrowing/Deficits.lean,20,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.completion,theorem,src/lean/Borrowing/Deficits.lean,25,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.smallTable,definition,src/lean/Borrowing/Deficits.lean,54,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.small_table,theorem,src/lean/Borrowing/Deficits.lean,56,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.freq_pos,theorem,src/lean/Borrowing/Design.lean,14,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.freq_end,theorem,src/lean/Borrowing/Design.lean,19,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.argument_le,theorem,src/lean/Borrowing/Design.lean,24,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.sample_nonneg,theorem,src/lean/Borrowing/Design.lean,28,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.raw_nonneg,theorem,src/lean/Borrowing/Design.lean,31,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.raw_antitone,theorem,src/lean/Borrowing/Design.lean,34,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.raw_final,theorem,src/lean/Borrowing/Design.lean,39,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.energy,definition,src/lean/Borrowing/Design.lean,43,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.energy_pos,theorem,src/lean/Borrowing/Design.lean,45,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.first,definition,src/lean/Borrowing/Design.lean,53,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.sine,definition,src/lean/Borrowing/Design.lean,57,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.sine_value,theorem,src/lean/Borrowing/Design.lean,67,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.sine_single,theorem,src/lean/Borrowing/Design.lean,72,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.sine_antitone,theorem,src/lean/Borrowing/Design.lean,78,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.sine_final,theorem,src/lean/Borrowing/Design.lean,83,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.mixture,definition,src/lean/Borrowing/Design.lean,87,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.mixture_pair,theorem,src/lean/Borrowing/Design.lean,90,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.mixture_nonneg,theorem,src/lean/Borrowing/Design.lean,94,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.sorted_mixture,theorem,src/lean/Borrowing/Design.lean,98,Borrowing
+Equation 5.7,9,Detecting entropy by a scalar test,Borrowing.detect_drift,theorem,src/lean/Borrowing/Detection.lean,15,Borrowing
+Equation 5.7,9,Detecting entropy by a scalar test,Borrowing.detect_cost,theorem,src/lean/Borrowing/Detection.lean,37,Borrowing
+Equation 5.7,9,Detecting entropy by a scalar test,Borrowing.control_weight,theorem,src/lean/Borrowing/Detection.lean,44,Borrowing
+Proposition 7.2,19,Sharp bounds in an aligned event lattice,Borrowing.weightedDimension,definition,src/lean/Borrowing/DirectSum.lean,14,Borrowing
+Proposition 7.2,19,Sharp bounds in an aligned event lattice,Borrowing.weighted_columns,theorem,src/lean/Borrowing/DirectSum.lean,23,Borrowing
+Proposition 7.2,19,Sharp bounds in an aligned event lattice,Borrowing.maskColumn,definition,src/lean/Borrowing/DirectSum.lean,36,Borrowing
+Proposition 7.2,19,Sharp bounds in an aligned event lattice,Borrowing.totalDimension,definition,src/lean/Borrowing/DirectSum.lean,38,Borrowing
+Proposition 7.2,19,Sharp bounds in an aligned event lattice,Borrowing.mask_size,theorem,src/lean/Borrowing/DirectSum.lean,41,Borrowing
+Proposition 7.2,19,Sharp bounds in an aligned event lattice,Borrowing.mask_columns,theorem,src/lean/Borrowing/DirectSum.lean,49,Borrowing
+Proposition 7.2,19,Sharp bounds in an aligned event lattice,Borrowing.mask_total,theorem,src/lean/Borrowing/DirectSum.lean,61,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.dyadic,definition,src/lean/Borrowing/DyadicLimits.lean,13,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.dyadic_rank_limit,theorem,src/lean/Borrowing/DyadicLimits.lean,15,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.dyadic_upper,theorem,src/lean/Borrowing/DyadicLimits.lean,18,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.dyadic_double,theorem,src/lean/Borrowing/DyadicLimits.lean,30,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.shell_limits,theorem,src/lean/Borrowing/DyadicLimits.lean,44,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.lag_limits,theorem,src/lean/Borrowing/DyadicLimits.lean,54,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.dyadic_overlap,theorem,src/lean/Borrowing/DyadicLimits.lean,74,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.thirdLimit,definition,src/lean/Borrowing/DyadicLimits.lean,92,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.third_limit_pos,theorem,src/lean/Borrowing/DyadicLimits.lean,94,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.dyadic_third,theorem,src/lean/Borrowing/DyadicLimits.lean,101,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.dyadic_obstruction,theorem,src/lean/Borrowing/DyadicLimits.lean,113,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.edge,definition,src/lean/Borrowing/Edge.lean,14,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.ratio,definition,src/lean/Borrowing/Edge.lean,15,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.edge_continuous,theorem,src/lean/Borrowing/Edge.lean,17,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.edge_avoid,theorem,src/lean/Borrowing/Edge.lean,20,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.edge_sine,theorem,src/lean/Borrowing/Edge.lean,29,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.edge_half,theorem,src/lean/Borrowing/Edge.lean,40,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.edge_value,theorem,src/lean/Borrowing/Edge.lean,46,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.wave_inside,theorem,src/lean/Borrowing/Edge.lean,57,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.cosine_distance,theorem,src/lean/Borrowing/Edge.lean,60,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.ratio_size,theorem,src/lean/Borrowing/Edge.lean,69,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.wave_slope,theorem,src/lean/Borrowing/Edge.lean,77,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.ratio_slope,theorem,src/lean/Borrowing/Edge.lean,83,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.lastSlot,definition,src/lean/Borrowing/EndLabels.lean,13,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.neighborLoss,definition,src/lean/Borrowing/EndLabels.lean,16,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.chord_half,theorem,src/lean/Borrowing/Endpoints.lean,13,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.endpoint_chord,theorem,src/lean/Borrowing/Endpoints.lean,17,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.reciprocal_step,theorem,src/lean/Borrowing/Endpoints.lean,35,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.leftPotential,definition,src/lean/Borrowing/Endpoints.lean,43,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.rightPotential,definition,src/lean/Borrowing/Endpoints.lean,44,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.edgeMass,definition,src/lean/Borrowing/Endpoints.lean,45,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.edge_step,theorem,src/lean/Borrowing/Endpoints.lean,47,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.edge_sum,theorem,src/lean/Borrowing/Endpoints.lean,75,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.derivativeEnergy,definition,src/lean/Borrowing/Energy.lean,12,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.energy_sum,theorem,src/lean/Borrowing/Energy.lean,15,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.cosine_energy,theorem,src/lean/Borrowing/Energy.lean,23,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.total_energy,theorem,src/lean/Borrowing/Energy.lean,34,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.energy_scale,theorem,src/lean/Borrowing/Energy.lean,46,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.sqrt_scale,theorem,src/lean/Borrowing/Energy.lean,57,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.derivative_scale,theorem,src/lean/Borrowing/Energy.lean,65,Borrowing
+Equation 6.14,15,Size of the inverse count list,Borrowing.cosine_both,theorem,src/lean/Borrowing/EnergyBounds.lean,13,Borrowing
+Equation 6.14,15,Size of the inverse count list,Borrowing.total_both,theorem,src/lean/Borrowing/EnergyBounds.lean,25,Borrowing
+Equation 6.14,15,Size of the inverse count list,Borrowing.sine_energy_upper,theorem,src/lean/Borrowing/EnergyBounds.lean,39,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.groupDistance,definition,src/lean/Borrowing/Envelope.lean,14,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.copies_le_group,theorem,src/lean/Borrowing/Envelope.lean,16,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.group_range,theorem,src/lean/Borrowing/Envelope.lean,19,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.correlation_floor,theorem,src/lean/Borrowing/Envelope.lean,25,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.chord_angle,theorem,src/lean/Borrowing/Envelope.lean,40,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.correlation_angle,theorem,src/lean/Borrowing/Envelope.lean,49,Borrowing
+Proposition 6.8,17,Exact entropy equality and the top entry,Borrowing.threeLeft,definition,src/lean/Borrowing/EqualEntropy.lean,15,Borrowing
+Proposition 6.8,17,Exact entropy equality and the top entry,Borrowing.threeRight,definition,src/lean/Borrowing/EqualEntropy.lean,18,Borrowing
+Proposition 6.8,17,Exact entropy equality and the top entry,Borrowing.left_moments,theorem,src/lean/Borrowing/EqualEntropy.lean,21,Borrowing
+Proposition 6.8,17,Exact entropy equality and the top entry,Borrowing.right_moments,theorem,src/lean/Borrowing/EqualEntropy.lean,33,Borrowing
+Proposition 6.8,17,Exact entropy equality and the top entry,Borrowing.exact_entropy,theorem,src/lean/Borrowing/EqualEntropy.lean,42,Borrowing
+Proposition 6.8,17,Exact entropy equality and the top entry,Borrowing.exact_second,theorem,src/lean/Borrowing/EqualEntropy.lean,47,Borrowing
+Proposition 6.8,17,Exact entropy equality and the top entry,Borrowing.exact_order_two,theorem,src/lean/Borrowing/EqualEntropy.lean,57,Borrowing
+Proposition 6.8,17,Exact entropy equality and the top entry,Borrowing.exact_pair,theorem,src/lean/Borrowing/EqualEntropy.lean,63,Borrowing
+Equation 2.1,4,"Zero cost, support and relative error",Borrowing.ordered_ext,theorem,src/lean/Borrowing/Equality.lean,13,Borrowing
+Equation 2.1,4,"Zero cost, support and relative error",Borrowing.Catalyst.peak,theorem,src/lean/Borrowing/Equality.lean,31,Borrowing
+Equation 2.1,4,"Zero cost, support and relative error",Borrowing.ordered_product_sum,theorem,src/lean/Borrowing/Equality.lean,37,Borrowing
+Equation 2.1,4,"Zero cost, support and relative error",Borrowing.first_difference,theorem,src/lean/Borrowing/Equality.lean,42,Borrowing
+Equation 2.1,4,"Zero cost, support and relative error",Borrowing.branch_injective,theorem,src/lean/Borrowing/Equality.lean,65,Borrowing
+Equation 2.1,4,"Zero cost, support and relative error",Borrowing.cost_zero_iff,theorem,src/lean/Borrowing/Equality.lean,79,Borrowing
+Equation 2.1,4,"Zero cost, support and relative error",Borrowing.best_zero_iff,theorem,src/lean/Borrowing/Equality.lean,85,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.lengthOf,definition,src/lean/Borrowing/Euclidean.lean,13,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.length_nonneg,theorem,src/lean/Borrowing/Euclidean.lean,15,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.length_sq,theorem,src/lean/Borrowing/Euclidean.lean,16,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.length_scale,theorem,src/lean/Borrowing/Euclidean.lean,19,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.length_neg,theorem,src/lean/Borrowing/Euclidean.lean,25,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.length_add,theorem,src/lean/Borrowing/Euclidean.lean,28,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.length_sub,theorem,src/lean/Borrowing/Euclidean.lean,36,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.length_cauchy,theorem,src/lean/Borrowing/Euclidean.lean,40,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.length_bound,theorem,src/lean/Borrowing/Euclidean.lean,47,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.common_height,theorem,src/lean/Borrowing/Euclidean.lean,51,Borrowing
+Proposition 7.2,19,Sharp bounds in an aligned event lattice,Borrowing.Events,definition,src/lean/Borrowing/Events.lean,14,Borrowing
+Proposition 7.2,19,Sharp bounds in an aligned event lattice,Borrowing.eventDimension,definition,src/lean/Borrowing/Events.lean,23,Borrowing
+Proposition 7.2,19,Sharp bounds in an aligned event lattice,Borrowing.stepEvent,definition,src/lean/Borrowing/Events.lean,31,Borrowing
+Proposition 7.2,19,Sharp bounds in an aligned event lattice,Borrowing.event_presentation,theorem,src/lean/Borrowing/Events.lean,39,Borrowing
+Proposition 7.2,19,Sharp bounds in an aligned event lattice,Borrowing.event_loss,theorem,src/lean/Borrowing/Events.lean,44,Borrowing
+Equation 6.20,17,Reciprocal probabilities at all orders,Borrowing.reciprocalList,definition,src/lean/Borrowing/EveryPower.lean,14,Borrowing
+Equation 6.20,17,Reciprocal probabilities at all orders,Borrowing.reciprocal_positive,theorem,src/lean/Borrowing/EveryPower.lean,16,Borrowing
+Equation 6.20,17,Reciprocal probabilities at all orders,Borrowing.raise_reciprocal,theorem,src/lean/Borrowing/EveryPower.lean,21,Borrowing
+Equation 6.20,17,Reciprocal probabilities at all orders,Borrowing.sixList,definition,src/lean/Borrowing/EveryPower.lean,38,Borrowing
+Equation 6.20,17,Reciprocal probabilities at all orders,Borrowing.six_reciprocal,theorem,src/lean/Borrowing/EveryPower.lean,42,Borrowing
+Equation 6.20,17,Reciprocal probabilities at all orders,Borrowing.six_gap,theorem,src/lean/Borrowing/EveryPower.lean,49,Borrowing
+Equation 6.20,17,Reciprocal probabilities at all orders,Borrowing.rationalGap,definition,src/lean/Borrowing/EveryPower.lean,59,Borrowing
+Equation 6.20,17,Reciprocal probabilities at all orders,Borrowing.gap_succ,theorem,src/lean/Borrowing/EveryPower.lean,61,Borrowing
+Equation 6.20,17,Reciprocal probabilities at all orders,Borrowing.every_moment,theorem,src/lean/Borrowing/EveryPower.lean,69,Borrowing
+Equation 6.20,17,Reciprocal probabilities at all orders,Borrowing.rational_gap_ne,theorem,src/lean/Borrowing/EveryPower.lean,84,Borrowing
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.flat,definition,src/lean/Borrowing/Exercises.lean,14,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.flat_overlap,theorem,src/lean/Borrowing/Exercises.lean,21,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.flat_double,theorem,src/lean/Borrowing/Exercises.lean,31,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.reversedHand,definition,src/lean/Borrowing/Exercises.lean,46,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.nineTenths,definition,src/lean/Borrowing/Exercises.lean,49,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.reversed_sorted,theorem,src/lean/Borrowing/Exercises.lean,52,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.reversed_score,theorem,src/lean/Borrowing/Exercises.lean,62,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.negative_rejected,theorem,src/lean/Borrowing/Exercises.lean,84,Borrowing.All
+Equation 5.3,8,Testing a product law,Borrowing.info,definition,src/lean/Borrowing/Expectations.lean,13,Borrowing
+Equation 5.3,8,Testing a product law,Borrowing.mean,definition,src/lean/Borrowing/Expectations.lean,14,Borrowing
+Equation 5.3,8,Testing a product law,Borrowing.weight,definition,src/lean/Borrowing/Expectations.lean,15,Borrowing
+Equation 5.3,8,Testing a product law,Borrowing.info_pos,theorem,src/lean/Borrowing/Expectations.lean,17,Borrowing
+Equation 5.3,8,Testing a product law,Borrowing.weight_identity,theorem,src/lean/Borrowing/Expectations.lean,22,Borrowing
+Equation 5.3,8,Testing a product law,Borrowing.weight_ge_one,theorem,src/lean/Borrowing/Expectations.lean,30,Borrowing
+Equation 5.3,8,Testing a product law,Borrowing.mean_branch,theorem,src/lean/Borrowing/Expectations.lean,35,Borrowing
+Equation 5.3,8,Testing a product law,Borrowing.mean_diff,theorem,src/lean/Borrowing/Expectations.lean,47,Borrowing
+Equation 5.3,8,Testing a product law,Borrowing.product_drift,theorem,src/lean/Borrowing/Expectations.lean,53,Borrowing
+Equation 1.4,2,Overlap and squared fidelity,Borrowing.bestOverlap,definition,src/lean/Borrowing/Fidelity.lean,13,Borrowing
+Equation 1.4,2,Overlap and squared fidelity,Borrowing.overlap_maximum,theorem,src/lean/Borrowing/Fidelity.lean,15,Borrowing
+Equation 1.4,2,Overlap and squared fidelity,Borrowing.overlap_limits,theorem,src/lean/Borrowing/Fidelity.lean,25,Borrowing
+Equation 1.4,2,Overlap and squared fidelity,Borrowing.optimal_loss,theorem,src/lean/Borrowing/Fidelity.lean,53,Borrowing
+Equation 1.4,2,Overlap and squared fidelity,Borrowing.sine_loss,theorem,src/lean/Borrowing/Fidelity.lean,60,Borrowing
+Equation 1.4,2,Overlap and squared fidelity,Borrowing.matched_entropy_loss,theorem,src/lean/Borrowing/Fidelity.lean,67,Borrowing
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.turnList,definition,src/lean/Borrowing/FiniteExample.lean,12,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.sine_two,theorem,src/lean/Borrowing/FiniteExample.lean,21,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.three_quarters_order,theorem,src/lean/Borrowing/FiniteExample.lean,27,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.sine_value_two,theorem,src/lean/Borrowing/FiniteExample.lean,29,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.turn_inequality,theorem,src/lean/Borrowing/FiniteExample.lean,36,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.turn_score,theorem,src/lean/Borrowing/FiniteExample.lean,42,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.finite_strict,theorem,src/lean/Borrowing/FiniteExample.lean,55,Borrowing.All
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.Allocation,inductive,src/lean/Borrowing/Flow.lean,13,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.inactive,theorem,src/lean/Borrowing/Flow.lean,24,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.counted_pullback,theorem,src/lean/Borrowing/Flow.lean,27,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.pull,definition,src/lean/Borrowing/Flow.lean,36,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.pull_measurable,theorem,src/lean/Borrowing/Flow.lean,38,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.pull_energy,theorem,src/lean/Borrowing/Flow.lean,41,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.pull_within,theorem,src/lean/Borrowing/Flow.lean,55,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.step_energy,theorem,src/lean/Borrowing/Flow.lean,60,Borrowing
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.sorted_four,theorem,src/lean/Borrowing/FourSlots.lean,14,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.four_products,theorem,src/lean/Borrowing/FourSlots.lean,19,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.four_overlap,theorem,src/lean/Borrowing/FourSlots.lean,40,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.same_branch,theorem,src/lean/Borrowing/FourSlots.lean,49,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.same_position,theorem,src/lean/Borrowing/FourSlots.lean,57,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.handList,definition,src/lean/Borrowing/FourSlots.lean,63,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.threeQuarters,definition,src/lean/Borrowing/FourSlots.lean,66,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.quarter_roots,theorem,src/lean/Borrowing/FourSlots.lean,69,Borrowing.All
+Lemma 5.2,8,Freezing the branch variable,Borrowing.nearby_log,theorem,src/lean/Borrowing/Freezing.lean,14,Borrowing
+Lemma 5.2,8,Freezing the branch variable,Borrowing.nearby_info,theorem,src/lean/Borrowing/Freezing.lean,28,Borrowing
+Lemma 5.2,8,Freezing the branch variable,Borrowing.frozen_move,theorem,src/lean/Borrowing/Freezing.lean,41,Borrowing
+Lemma 5.2,8,Freezing the branch variable,Borrowing.frozen_cell,theorem,src/lean/Borrowing/Freezing.lean,59,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.projectionPair,definition,src/lean/Borrowing/Gaussian.lean,16,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.joint,definition,src/lean/Borrowing/Gaussian.lean,18,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.measurable_projectionPair,theorem,src/lean/Borrowing/Gaussian.lean,21,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.projection_character,theorem,src/lean/Borrowing/Gaussian.lean,28,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.gram_law,theorem,src/lean/Borrowing/Gaussian.lean,42,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.sector,definition,src/lean/Borrowing/Gaussian.lean,53,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.exitMass,definition,src/lean/Borrowing/Gaussian.lean,54,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.measurable_sector,theorem,src/lean/Borrowing/Gaussian.lean,56,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.exit_indicator,theorem,src/lean/Borrowing/Gaussian.lean,61,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.integrable_exit,theorem,src/lean/Borrowing/Gaussian.lean,69,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.exit_integral,theorem,src/lean/Borrowing/Gaussian.lean,75,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.geometricMass,definition,src/lean/Borrowing/Geometric.lean,13,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.geometric_positive,theorem,src/lean/Borrowing/Geometric.lean,15,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.geometric,definition,src/lean/Borrowing/Geometric.lean,20,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.geometric_charge,theorem,src/lean/Borrowing/Geometric.lean,28,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.ground,definition,src/lean/Borrowing/Ground.lean,13,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.groundDensity,definition,src/lean/Borrowing/Ground.lean,14,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.ground_nonneg,theorem,src/lean/Borrowing/Ground.lean,16,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.ground_measurable,theorem,src/lean/Borrowing/Ground.lean,23,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.ground_sq,theorem,src/lean/Borrowing/Ground.lean,27,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.ground_integrable,theorem,src/lean/Borrowing/Ground.lean,34,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.ground_total,theorem,src/lean/Borrowing/Ground.lean,37,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.ground_test,theorem,src/lean/Borrowing/Ground.lean,42,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.density_change,theorem,src/lean/Borrowing/Ground.lean,49,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.constrain,definition,src/lean/Borrowing/Ground.lean,58,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.constrain_lip,theorem,src/lean/Borrowing/Ground.lean,60,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.ground_value,theorem,src/lean/Borrowing/Ground.lean,66,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.ground_shift,theorem,src/lean/Borrowing/Ground.lean,79,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.Layers,definition,src/lean/Borrowing/Groups.lean,16,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.coefficientVector,definition,src/lean/Borrowing/Groups.lean,18,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.before,definition,src/lean/Borrowing/Groups.lean,21,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.after,definition,src/lean/Borrowing/Groups.lean,23,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.copiesCost,definition,src/lean/Borrowing/Groups.lean,26,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.lossSum,definition,src/lean/Borrowing/Groups.lean,27,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.correlation,definition,src/lean/Borrowing/Groups.lean,28,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.vector_overlap,theorem,src/lean/Borrowing/Groups.lean,32,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.vector_variance,theorem,src/lean/Borrowing/Groups.lean,44,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.weighted_loss,theorem,src/lean/Borrowing/Groups.lean,54,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.loss_limits,theorem,src/lean/Borrowing/Groups.lean,62,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.grouped_gram,theorem,src/lean/Borrowing/Groups.lean,71,Borrowing
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.hand_order,theorem,src/lean/Borrowing/HandCheck.lean,12,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.hand_win,theorem,src/lean/Borrowing/HandCheck.lean,14,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.hand_sorted,theorem,src/lean/Borrowing/HandCheck.lean,19,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.hand_scores,theorem,src/lean/Borrowing/HandCheck.lean,26,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.row_score,theorem,src/lean/Borrowing/HandCheck.lean,36,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.fair_score,theorem,src/lean/Borrowing/HandCheck.lean,44,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.tieSplit,definition,src/lean/Borrowing/HandCheck.lean,50,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.middle_tie,theorem,src/lean/Borrowing/HandCheck.lean,53,Borrowing.All
+Example 2.3,4,Small labelled products and finite counterexamples,Borrowing.tied_positions,theorem,src/lean/Borrowing/HandCheck.lean,62,Borrowing.All
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.rankX,definition,src/lean/Borrowing/Harmonic.lean,12,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.rankT,definition,src/lean/Borrowing/Harmonic.lean,13,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.rank_one,theorem,src/lean/Borrowing/Harmonic.lean,15,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.rank_pos,theorem,src/lean/Borrowing/Harmonic.lean,16,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.rank_next,theorem,src/lean/Borrowing/Harmonic.lean,17,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.rank_log_nonneg,theorem,src/lean/Borrowing/Harmonic.lean,18,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.rank_log_zero,theorem,src/lean/Borrowing/Harmonic.lean,19,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.log_increment,theorem,src/lean/Borrowing/Harmonic.lean,21,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.log_step,theorem,src/lean/Borrowing/Harmonic.lean,33,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.squared_step,theorem,src/lean/Borrowing/Harmonic.lean,46,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.harmonic_lower,theorem,src/lean/Borrowing/Harmonic.lean,54,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.freq_le,theorem,src/lean/Borrowing/Harmonic.lean,63,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.cosine_increment,theorem,src/lean/Borrowing/Harmonic.lean,68,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.cosine_sum,theorem,src/lean/Borrowing/Harmonic.lean,88,Borrowing
+Equation 6.14,15,Size of the inverse count list,Borrowing.harmonic_upper,theorem,src/lean/Borrowing/HarmonicUpper.lean,12,Borrowing
+Equation 6.14,15,Size of the inverse count list,Borrowing.neg_cosine_increment,theorem,src/lean/Borrowing/HarmonicUpper.lean,22,Borrowing
+Equation 6.14,15,Size of the inverse count list,Borrowing.cosine_sum_lower,theorem,src/lean/Borrowing/HarmonicUpper.lean,43,Borrowing
+Theorem 6.5,14,Optimal orders and simultaneous approximation,Borrowing.momentBudget,definition,src/lean/Borrowing/Hierarchy.lean,15,Borrowing
+Theorem 6.5,14,Optimal orders and simultaneous approximation,Borrowing.moment_budget_pos,theorem,src/lean/Borrowing/Hierarchy.lean,18,Borrowing
+Theorem 6.5,14,Optimal orders and simultaneous approximation,Borrowing.log_size,theorem,src/lean/Borrowing/Hierarchy.lean,25,Borrowing
+Theorem 6.5,14,Optimal orders and simultaneous approximation,Borrowing.moment_total,theorem,src/lean/Borrowing/Hierarchy.lean,30,Borrowing
+Theorem 6.5,14,Optimal orders and simultaneous approximation,Borrowing.moment_accuracy,theorem,src/lean/Borrowing/Hierarchy.lean,46,Borrowing
+Theorem 6.5,14,Optimal orders and simultaneous approximation,Borrowing.moment_upper,theorem,src/lean/Borrowing/Hierarchy.lean,68,Borrowing
+Theorem 6.5,14,Optimal orders and simultaneous approximation,Borrowing.converseBudget,definition,src/lean/Borrowing/Hierarchy.lean,73,Borrowing
+Theorem 6.5,14,Optimal orders and simultaneous approximation,Borrowing.converse_budget_pos,theorem,src/lean/Borrowing/Hierarchy.lean,75,Borrowing
+Theorem 6.5,14,Optimal orders and simultaneous approximation,Borrowing.hierarchy,theorem,src/lean/Borrowing/Hierarchy.lean,80,Borrowing
+Theorem 6.5,14,Optimal orders and simultaneous approximation,Borrowing.sharp_order,theorem,src/lean/Borrowing/Hierarchy.lean,96,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.clip_stretch,theorem,src/lean/Borrowing/Increment.lean,14,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.test_unclipped_error,theorem,src/lean/Borrowing/Increment.lean,20,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.test_increment,theorem,src/lean/Borrowing/Increment.lean,56,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.test_square_increment,theorem,src/lean/Borrowing/Increment.lean,75,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.moment,definition,src/lean/Borrowing/Information.lean,13,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.agrees,definition,src/lean/Borrowing/Information.lean,14,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.listMoment,definition,src/lean/Borrowing/Information.lean,15,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.moment_zero,theorem,src/lean/Borrowing/Information.lean,17,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.moment_one,theorem,src/lean/Borrowing/Information.lean,19,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.agrees_one,theorem,src/lean/Borrowing/Information.lean,21,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.agrees_two,theorem,src/lean/Borrowing/Information.lean,25,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.shifted_moment,theorem,src/lean/Borrowing/Information.lean,33,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.cancel_shift,theorem,src/lean/Borrowing/Information.lean,41,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.cancel_product,theorem,src/lean/Borrowing/Information.lean,50,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.power_increment,theorem,src/lean/Borrowing/Information.lean,60,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.momentMajorant,definition,src/lean/Borrowing/InformationSize.lean,13,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.bump,definition,src/lean/Borrowing/InformationSize.lean,14,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.bump_pos,theorem,src/lean/Borrowing/InformationSize.lean,16,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.tiny_bump,theorem,src/lean/Borrowing/InformationSize.lean,20,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.information_magnitude,theorem,src/lean/Borrowing/InformationSize.lean,40,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.length_bump,theorem,src/lean/Borrowing/InformationSize.lean,61,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.log_above_one,theorem,src/lean/Borrowing/InverseCount.lean,13,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.log_census,theorem,src/lean/Borrowing/InverseCount.lean,22,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.log_count_change,theorem,src/lean/Borrowing/InverseCount.lean,29,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.count_stretch,theorem,src/lean/Borrowing/InverseCount.lean,42,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.census_strict,theorem,src/lean/Borrowing/InverseCount.lean,51,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.inverse_exists,theorem,src/lean/Borrowing/InverseCount.lean,58,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.massLog,definition,src/lean/Borrowing/InverseCount.lean,66,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.mass_log_range,theorem,src/lean/Borrowing/InverseCount.lean,68,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.mass_count,theorem,src/lean/Borrowing/InverseCount.lean,71,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.locate_mass,theorem,src/lean/Borrowing/InverseCount.lean,74,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.mass_location,theorem,src/lean/Borrowing/InverseCount.lean,79,Borrowing
+Corollary 1.2,2,Extrema and inversion of the rank budget,Borrowing.leastSlot,definition,src/lean/Borrowing/Inversion.lean,14,Borrowing
+Corollary 1.2,2,Extrema and inversion of the rank budget,Borrowing.rank_feasible,theorem,src/lean/Borrowing/Inversion.lean,16,Borrowing
+Corollary 1.2,2,Extrema and inversion of the rank budget,Borrowing.first_feasible,theorem,src/lean/Borrowing/Inversion.lean,25,Borrowing
+Corollary 1.2,2,Extrema and inversion of the rank budget,Borrowing.slot_limit,theorem,src/lean/Borrowing/Inversion.lean,29,Borrowing
+Corollary 1.2,2,Extrema and inversion of the rank budget,Borrowing.slot_log_step,theorem,src/lean/Borrowing/Inversion.lean,40,Borrowing
+Corollary 1.2,2,Extrema and inversion of the rank budget,Borrowing.invert_cost,theorem,src/lean/Borrowing/Inversion.lean,47,Borrowing
+Corollary 1.2,2,Extrema and inversion of the rank budget,Borrowing.positive_borrow,theorem,src/lean/Borrowing/Inversion.lean,73,Borrowing
+Corollary 1.2,2,Extrema and inversion of the rank budget,Borrowing.requiredRank,definition,src/lean/Borrowing/Inversion.lean,86,Borrowing
+Corollary 1.2,2,Extrema and inversion of the rank budget,Borrowing.rank_prescription,theorem,src/lean/Borrowing/Inversion.lean,88,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.allocated,definition,src/lean/Borrowing/Jacobian.lean,13,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.allocation_rate,theorem,src/lean/Borrowing/Jacobian.lean,34,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.allocation_value,theorem,src/lean/Borrowing/Jacobian.lean,38,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.allocation_unit,theorem,src/lean/Borrowing/Jacobian.lean,43,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.allocation_derivative,theorem,src/lean/Borrowing/Jacobian.lean,46,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.allocation_increasing,theorem,src/lean/Borrowing/Jacobian.lean,62,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.allocation_bijection,theorem,src/lean/Borrowing/Jacobian.lean,66,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.allocation_increments,theorem,src/lean/Borrowing/Jacobian.lean,79,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.ray,definition,src/lean/Borrowing/Lengths.lean,12,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.Shares,inductive,src/lean/Borrowing/Lengths.lean,14,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.squareMix,definition,src/lean/Borrowing/Lengths.lean,22,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.mix_nonneg,theorem,src/lean/Borrowing/Lengths.lean,25,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.mix_measurable,theorem,src/lean/Borrowing/Lengths.lean,28,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.Within,inductive,src/lean/Borrowing/Lengths.lean,32,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.square_add_bound,theorem,src/lean/Borrowing/Lengths.lean,38,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.Within.enlarge,theorem,src/lean/Borrowing/Lengths.lean,45,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.Within.add_pos,theorem,src/lean/Borrowing/Lengths.lean,48,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.Within.add,theorem,src/lean/Borrowing/Lengths.lean,72,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.Within.neg,theorem,src/lean/Borrowing/Lengths.lean,87,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.Within.sub,theorem,src/lean/Borrowing/Lengths.lean,93,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.Within.scale,theorem,src/lean/Borrowing/Lengths.lean,97,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.raw_congr,theorem,src/lean/Borrowing/LevelMaximum.lean,15,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.treeVector,definition,src/lean/Borrowing/LevelMaximum.lean,24,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.treeVector_entry,theorem,src/lean/Borrowing/LevelMaximum.lean,29,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.treeVector_raw,theorem,src/lean/Borrowing/LevelMaximum.lean,35,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.treeOpt,definition,src/lean/Borrowing/LevelMaximum.lean,40,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.level_upper,theorem,src/lean/Borrowing/LevelMaximum.lean,43,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.level_maximum,theorem,src/lean/Borrowing/LevelMaximum.lean,55,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.tree_distance,theorem,src/lean/Borrowing/LevelMaximum.lean,71,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.treeLevel,definition,src/lean/Borrowing/Levels.lean,14,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.depth,definition,src/lean/Borrowing/Levels.lean,18,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.depth_level,theorem,src/lean/Borrowing/Levels.lean,20,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.level_depth,theorem,src/lean/Borrowing/Levels.lean,34,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.level_range,theorem,src/lean/Borrowing/Levels.lean,40,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.depth_bound,theorem,src/lean/Borrowing/Levels.lean,45,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.parent_level,theorem,src/lean/Borrowing/Levels.lean,53,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.sum_levels,theorem,src/lean/Borrowing/Levels.lean,63,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.level_size,theorem,src/lean/Borrowing/Levels.lean,71,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.size_pos,theorem,src/lean/Borrowing/Levels.lean,75,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.children,definition,src/lean/Borrowing/Levels.lean,80,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.child_count,theorem,src/lean/Borrowing/Levels.lean,82,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.sum_parents,theorem,src/lean/Borrowing/Levels.lean,88,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.sum_parent_level,theorem,src/lean/Borrowing/Levels.lean,98,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.linearDimension,definition,src/lean/Borrowing/LinearColumns.lean,14,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.image_nullity,theorem,src/lean/Borrowing/LinearColumns.lean,21,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.linear_columns,theorem,src/lean/Borrowing/LinearColumns.lean,28,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.Catalyst,definition,src/lean/Borrowing/Lists.lean,14,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.Spectrum,definition,src/lean/Borrowing/Lists.lean,17,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.Catalyst.nonneg,theorem,src/lean/Borrowing/Lists.lean,24,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.Catalyst.unit,theorem,src/lean/Borrowing/Lists.lean,25,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.Spectrum.nonneg,theorem,src/lean/Borrowing/Lists.lean,26,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.Spectrum.unit,theorem,src/lean/Borrowing/Lists.lean,27,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.Catalyst.le_one,theorem,src/lean/Borrowing/Lists.lean,29,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.Spectrum.le_one,theorem,src/lean/Borrowing/Lists.lean,34,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.purePair,definition,src/lean/Borrowing/Lists.lean,38,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.entropy,definition,src/lean/Borrowing/Lists.lean,42,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.entropy_nonneg,theorem,src/lean/Borrowing/Lists.lean,44,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.pure_entropy,theorem,src/lean/Borrowing/Lists.lean,48,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.product,definition,src/lean/Borrowing/Lists.lean,55,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.sorted,definition,src/lean/Borrowing/Lists.lean,59,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.branch,definition,src/lean/Borrowing/Lists.lean,61,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.overlap,definition,src/lean/Borrowing/Lists.lean,64,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.cost,definition,src/lean/Borrowing/Lists.lean,67,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.best,definition,src/lean/Borrowing/Lists.lean,70,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.sum_sorted,theorem,src/lean/Borrowing/Lists.lean,72,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.sum_branch,theorem,src/lean/Borrowing/Lists.lean,77,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.product_nonneg,theorem,src/lean/Borrowing/Lists.lean,84,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.branch_nonneg,theorem,src/lean/Borrowing/Lists.lean,87,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.branch_ordered,theorem,src/lean/Borrowing/Lists.lean,90,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.branch_unit,theorem,src/lean/Borrowing/Lists.lean,93,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.branch_mass,theorem,src/lean/Borrowing/Lists.lean,98,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.squared_cost,theorem,src/lean/Borrowing/Lists.lean,103,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.cost_nonneg,theorem,src/lean/Borrowing/Lists.lean,107,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.cost_self,theorem,src/lean/Borrowing/Lists.lean,110,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.overlap_cost,theorem,src/lean/Borrowing/Lists.lean,114,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.overlap_nonneg,theorem,src/lean/Borrowing/Lists.lean,121,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.overlap_le_one,theorem,src/lean/Borrowing/Lists.lean,124,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.best_le,theorem,src/lean/Borrowing/Lists.lean,127,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.cost_symm,theorem,src/lean/Borrowing/Lists.lean,130,Borrowing
+Theorem 6.9,18,Binary perturbations and local limits,Borrowing.nearby,definition,src/lean/Borrowing/LocalLaw.lean,13,Borrowing
+Theorem 6.9,18,Binary perturbations and local limits,Borrowing.nearby_value,theorem,src/lean/Borrowing/LocalLaw.lean,15,Borrowing
+Theorem 6.9,18,Binary perturbations and local limits,Borrowing.binary_squeeze,theorem,src/lean/Borrowing/LocalLaw.lean,18,Borrowing
+Theorem 6.9,18,Binary perturbations and local limits,Borrowing.multiplicative_failure,theorem,src/lean/Borrowing/LocalLaw.lean,25,Borrowing
+Theorem 6.9,18,Binary perturbations and local limits,Borrowing.reciprocalSum,definition,src/lean/Borrowing/LocalLaw.lean,43,Borrowing
+Theorem 6.9,18,Binary perturbations and local limits,Borrowing.charge_identity,theorem,src/lean/Borrowing/LocalLaw.lean,45,Borrowing
+Theorem 6.9,18,Binary perturbations and local limits,Borrowing.charge_limit,theorem,src/lean/Borrowing/LocalLaw.lean,59,Borrowing
+Theorem 6.9,18,Binary perturbations and local limits,Borrowing.optimized_local,theorem,src/lean/Borrowing/LocalLimits.lean,13,Borrowing
+Theorem 6.9,18,Binary perturbations and local limits,Borrowing.binary_derivative,theorem,src/lean/Borrowing/LocalLimits.lean,44,Borrowing
+Theorem 6.9,18,Binary perturbations and local limits,Borrowing.frozen_derivative,theorem,src/lean/Borrowing/LocalLimits.lean,56,Borrowing
+Theorem 6.9,18,Binary perturbations and local limits,Borrowing.local_ratio,theorem,src/lean/Borrowing/LocalLimits.lean,70,Borrowing
+Equation 5.7,9,Detecting entropy by a scalar test,Borrowing.lowerBudget,definition,src/lean/Borrowing/Lower.lean,13,Borrowing
+Equation 5.7,9,Detecting entropy by a scalar test,Borrowing.lower_budget_nonneg,theorem,src/lean/Borrowing/Lower.lean,15,Borrowing
+Equation 5.7,9,Detecting entropy by a scalar test,Borrowing.detect_scaled,theorem,src/lean/Borrowing/Lower.lean,17,Borrowing
+Equation 5.7,9,Detecting entropy by a scalar test,Borrowing.detect_pi,theorem,src/lean/Borrowing/Lower.lean,27,Borrowing
+Equation 5.7,9,Detecting entropy by a scalar test,Borrowing.entropy_lower,theorem,src/lean/Borrowing/Lower.lean,45,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.stable_numbering,theorem,src/lean/Borrowing/MatchLoop.lean,13,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.row_major,theorem,src/lean/Borrowing/MatchLoop.lean,20,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.label_ties,theorem,src/lean/Borrowing/MatchLoop.lean,30,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.pairing,definition,src/lean/Borrowing/MatchLoop.lean,38,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.pairing_at,theorem,src/lean/Borrowing/MatchLoop.lean,41,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.pairing_exact,theorem,src/lean/Borrowing/MatchLoop.lean,44,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.least_pairing,theorem,src/lean/Borrowing/MatchLoop.lean,52,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.accumulate,definition,src/lean/Borrowing/MatchLoop.lean,61,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.accumulator_prefix,theorem,src/lean/Borrowing/MatchLoop.lean,65,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.accumulator_full,theorem,src/lean/Borrowing/MatchLoop.lean,71,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.two_scores,theorem,src/lean/Borrowing/MatchLoop.lean,76,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.mergeCalls,definition,src/lean/Borrowing/MergeCost.lean,14,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.merge_bound,theorem,src/lean/Borrowing/MergeCost.lean,20,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.mergeTree,definition,src/lean/Borrowing/MergeCost.lean,33,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.tiny_merge,theorem,src/lean/Borrowing/MergeCost.lean,42,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.merge_tree_cost,theorem,src/lean/Borrowing/MergeCost.lean,49,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.sortSlots,definition,src/lean/Borrowing/MergeCost.lean,76,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.sort_space,theorem,src/lean/Borrowing/MergeCost.lean,81,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.sorted_budget,theorem,src/lean/Borrowing/MergeCost.lean,90,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.precedes,definition,src/lean/Borrowing/MergeLabels.lean,13,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.precedes_trans,theorem,src/lean/Borrowing/MergeLabels.lean,16,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.precedes_total,theorem,src/lean/Borrowing/MergeLabels.lean,25,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.precedes_antisymm,theorem,src/lean/Borrowing/MergeLabels.lean,35,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.merge_labels,theorem,src/lean/Borrowing/MergeLabels.lean,40,Borrowing
+Equation 6.14,15,Size of the inverse count list,Borrowing.slice,definition,src/lean/Borrowing/MiddleRanks.lean,14,Borrowing
+Equation 6.14,15,Size of the inverse count list,Borrowing.increment,definition,src/lean/Borrowing/MiddleRanks.lean,15,Borrowing
+Equation 6.14,15,Size of the inverse count list,Borrowing.increment_le,theorem,src/lean/Borrowing/MiddleRanks.lean,17,Borrowing
+Equation 6.14,15,Size of the inverse count list,Borrowing.increment_middle,theorem,src/lean/Borrowing/MiddleRanks.lean,24,Borrowing
+Equation 6.14,15,Size of the inverse count list,Borrowing.slice_mass,theorem,src/lean/Borrowing/MiddleRanks.lean,31,Borrowing
+Equation 6.14,15,Size of the inverse count list,Borrowing.middle_height,theorem,src/lean/Borrowing/MiddleRanks.lean,41,Borrowing
+Equation 6.14,15,Size of the inverse count list,Borrowing.weighted_entry,theorem,src/lean/Borrowing/MiddleRanks.lean,54,Borrowing
+Equation 6.14,15,Size of the inverse count list,Borrowing.mass_energy_scale,theorem,src/lean/Borrowing/MiddleRanks.lean,71,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.positive_neighborhood,theorem,src/lean/Borrowing/MinimalAlphabet.lean,13,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.vary_moment,theorem,src/lean/Borrowing/MinimalAlphabet.lean,19,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.simple_example,theorem,src/lean/Borrowing/MinimalAlphabet.lean,59,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.minimal_examples,theorem,src/lean/Borrowing/MinimalAlphabet.lean,74,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.slots_necessary,theorem,src/lean/Borrowing/MinimalAlphabet.lean,83,Borrowing
+Corollary 1.2,2,Extrema and inversion of the rank budget,Borrowing.worst,definition,src/lean/Borrowing/Minimax.lean,13,Borrowing
+Corollary 1.2,2,Extrema and inversion of the rank budget,Borrowing.game,definition,src/lean/Borrowing/Minimax.lean,14,Borrowing
+Corollary 1.2,2,Extrema and inversion of the rank budget,Borrowing.borrowGame,definition,src/lean/Borrowing/Minimax.lean,15,Borrowing
+Corollary 1.2,2,Extrema and inversion of the rank budget,Borrowing.exchangeGame,definition,src/lean/Borrowing/Minimax.lean,16,Borrowing
+Corollary 1.2,2,Extrema and inversion of the rank budget,Borrowing.cost_le_two,theorem,src/lean/Borrowing/Minimax.lean,18,Borrowing
+Corollary 1.2,2,Extrema and inversion of the rank budget,Borrowing.cost_le_worst,theorem,src/lean/Borrowing/Minimax.lean,21,Borrowing
+Corollary 1.2,2,Extrema and inversion of the rank budget,Borrowing.game_le,theorem,src/lean/Borrowing/Minimax.lean,27,Borrowing
+Corollary 1.2,2,Extrema and inversion of the rank budget,Borrowing.game_extrema,theorem,src/lean/Borrowing/Minimax.lean,34,Borrowing
+Corollary 1.2,2,Extrema and inversion of the rank budget,Borrowing.game_estimate,theorem,src/lean/Borrowing/Minimax.lean,45,Borrowing
+Corollary 1.2,2,Extrema and inversion of the rank budget,Borrowing.minimax,theorem,src/lean/Borrowing/Minimax.lean,63,Borrowing
+Corollary 1.2,2,Extrema and inversion of the rank budget,Borrowing.minimax_limits,theorem,src/lean/Borrowing/Minimax.lean,72,Borrowing
+Equation 6.17,16,Threshold rounding and missing branches,Borrowing.missingBound,definition,src/lean/Borrowing/Missing.lean,14,Borrowing
+Equation 6.17,16,Threshold rounding and missing branches,Borrowing.missing_one,theorem,src/lean/Borrowing/Missing.lean,16,Borrowing
+Equation 6.17,16,Threshold rounding and missing branches,Borrowing.missing_weight,theorem,src/lean/Borrowing/Missing.lean,20,Borrowing
+Equation 6.17,16,Threshold rounding and missing branches,Borrowing.missing_height,theorem,src/lean/Borrowing/Missing.lean,31,Borrowing
+Equation 6.17,16,Threshold rounding and missing branches,Borrowing.missing_term,theorem,src/lean/Borrowing/Missing.lean,48,Borrowing
+Equation 6.17,16,Threshold rounding and missing branches,Borrowing.all_beyond,theorem,src/lean/Borrowing/Missing.lean,57,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.Dimension,inductive,src/lean/Borrowing/Modular.lean,12,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.ColumnMaps,definition,src/lean/Borrowing/Modular.lean,19,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.sup_increment,theorem,src/lean/Borrowing/Modular.lean,23,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.sup_increments,theorem,src/lean/Borrowing/Modular.lean,29,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.imageRank,definition,src/lean/Borrowing/Modular.lean,40,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.one_sided_images,theorem,src/lean/Borrowing/Modular.lean,43,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.rank_by_column,theorem,src/lean/Borrowing/Modular.lean,54,Borrowing
+Equation 6.15,15,Polynomial expansion and cancellation,Borrowing.quadratic_triangle,theorem,src/lean/Borrowing/MomentCancellation.lean,13,Borrowing
+Equation 6.15,15,Polynomial expansion and cancellation,Borrowing.accuracy,definition,src/lean/Borrowing/MomentCancellation.lean,21,Borrowing
+Equation 6.15,15,Polynomial expansion and cancellation,Borrowing.accuracy_symm,theorem,src/lean/Borrowing/MomentCancellation.lean,26,Borrowing
+Equation 6.15,15,Polynomial expansion and cancellation,Borrowing.exact_accuracy,theorem,src/lean/Borrowing/MomentCancellation.lean,29,Borrowing
+Equation 6.15,15,Polynomial expansion and cancellation,Borrowing.difference_size,theorem,src/lean/Borrowing/MomentCancellation.lean,32,Borrowing
+Equation 6.15,15,Polynomial expansion and cancellation,Borrowing.matched_sum,theorem,src/lean/Borrowing/MomentCancellation.lean,37,Borrowing
+Equation 6.15,15,Polynomial expansion and cancellation,Borrowing.smoothed,definition,src/lean/Borrowing/MomentCancellation.lean,82,Borrowing
+Equation 6.15,15,Polynomial expansion and cancellation,Borrowing.matched_polynomial,theorem,src/lean/Borrowing/MomentCancellation.lean,84,Borrowing
+Equation 6.15,15,Polynomial expansion and cancellation,Borrowing.smooth_point,theorem,src/lean/Borrowing/MomentCancellation.lean,95,Borrowing
+Equation 6.15,15,Polynomial expansion and cancellation,Borrowing.polynomial_leading,theorem,src/lean/Borrowing/MomentCancellation.lean,106,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.momentMap,definition,src/lean/Borrowing/MomentChart.lean,15,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.momentSlope,definition,src/lean/Borrowing/MomentChart.lean,17,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.atom_strict,theorem,src/lean/Borrowing/MomentChart.lean,19,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.momentJacobian,definition,src/lean/Borrowing/MomentChart.lean,28,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.strict_momentMap,theorem,src/lean/Borrowing/MomentChart.lean,32,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.jacobian_apply,theorem,src/lean/Borrowing/MomentChart.lean,43,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.jacobian_powers,theorem,src/lean/Borrowing/MomentChart.lean,47,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.vandermonde_kernel,theorem,src/lean/Borrowing/MomentChart.lean,60,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.moment_local,theorem,src/lean/Borrowing/MomentChart.lean,70,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.product_expansion,theorem,src/lean/Borrowing/MomentConverse.lean,13,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.moment_power_bound,theorem,src/lean/Borrowing/MomentConverse.lean,33,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.momentModulus,definition,src/lean/Borrowing/MomentConverse.lean,50,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.modulus_pos,theorem,src/lean/Borrowing/MomentConverse.lean,56,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.modulus_step,theorem,src/lean/Borrowing/MomentConverse.lean,69,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.abs_le_of_add_left,theorem,src/lean/Borrowing/MomentConverse.lean,76,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.unconditional_moments,theorem,src/lean/Borrowing/MomentConverse.lean,80,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.smaller_log,theorem,src/lean/Borrowing/MomentDistance.lean,13,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.single_moment_increment,theorem,src/lean/Borrowing/MomentDistance.lean,22,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.moment_increment,theorem,src/lean/Borrowing/MomentDistance.lean,50,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.momentFactor,definition,src/lean/Borrowing/MomentDistance.lean,59,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.moment_lipschitz,theorem,src/lean/Borrowing/MomentDistance.lean,61,Borrowing
+Equation 6.12,15,Recovering moments from product distances,Borrowing.moment_lower,theorem,src/lean/Borrowing/MomentDistance.lean,86,Borrowing
+Theorem 6.5,14,Optimal orders and simultaneous approximation,Borrowing.finite_interpolation,theorem,src/lean/Borrowing/MomentIdentity.lean,14,Borrowing
+Theorem 6.5,14,Optimal orders and simultaneous approximation,Borrowing.information_identity,theorem,src/lean/Borrowing/MomentIdentity.lean,53,Borrowing
+Theorem 6.5,14,Optimal orders and simultaneous approximation,Borrowing.first_mismatch,theorem,src/lean/Borrowing/MomentIdentity.lean,82,Borrowing
+Equation 5.1,7,Uniform information moments,Borrowing.info_nonneg,theorem,src/lean/Borrowing/Moments.lean,13,Borrowing
+Equation 5.1,7,Uniform information moments,Borrowing.info_moment,theorem,src/lean/Borrowing/Moments.lean,16,Borrowing
+Equation 5.1,7,Uniform information moments,Borrowing.info_weight,theorem,src/lean/Borrowing/Moments.lean,25,Borrowing
+Equation 5.1,7,Uniform information moments,Borrowing.info_square,theorem,src/lean/Borrowing/Moments.lean,28,Borrowing
+Equation 5.1,7,Uniform information moments,Borrowing.info_cushion,theorem,src/lean/Borrowing/Moments.lean,31,Borrowing
+Equation 5.1,7,Uniform information moments,Borrowing.entropy_le_card,theorem,src/lean/Borrowing/Moments.lean,34,Borrowing
+Equation 5.1,7,Uniform information moments,Borrowing.log_product_bound,theorem,src/lean/Borrowing/Moments.lean,38,Borrowing
+Equation 5.1,7,Uniform information moments,Borrowing.entropy_le_log,theorem,src/lean/Borrowing/Moments.lean,48,Borrowing
+Equation 5.1,7,Uniform information moments,Borrowing.uniform,definition,src/lean/Borrowing/Moments.lean,55,Borrowing
+Equation 5.1,7,Uniform information moments,Borrowing.uniform_entropy,theorem,src/lean/Borrowing/Moments.lean,60,Borrowing
+Equation 5.1,7,Uniform information moments,Borrowing.ratio_log,theorem,src/lean/Borrowing/Moments.lean,68,Borrowing
+Equation 5.1,7,Uniform information moments,Borrowing.log_cut,theorem,src/lean/Borrowing/Moments.lean,80,Borrowing
+Proposition 6.6,15,Moving spectra and an additive comparison,Borrowing.compareTerm,definition,src/lean/Borrowing/MovingPairs.lean,13,Borrowing
+Proposition 6.6,15,Moving spectra and an additive comparison,Borrowing.compareBudget,definition,src/lean/Borrowing/MovingPairs.lean,16,Borrowing
+Proposition 6.6,15,Moving spectra and an additive comparison,Borrowing.term_positive,theorem,src/lean/Borrowing/MovingPairs.lean,18,Borrowing
+Proposition 6.6,15,Moving spectra and an additive comparison,Borrowing.compare_nonneg,theorem,src/lean/Borrowing/MovingPairs.lean,24,Borrowing
+Proposition 6.6,15,Moving spectra and an additive comparison,Borrowing.detect_discrepancy,theorem,src/lean/Borrowing/MovingPairs.lean,27,Borrowing
+Proposition 6.6,15,Moving spectra and an additive comparison,Borrowing.compare_best,theorem,src/lean/Borrowing/MovingPairs.lean,48,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.neighbor,definition,src/lean/Borrowing/Neighbors.lean,13,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.neighbor_twice,theorem,src/lean/Borrowing/Neighbors.lean,19,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.adjacent,definition,src/lean/Borrowing/Neighbors.lean,28,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.upperRatio,definition,src/lean/Borrowing/Neighbors.lean,31,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.lowerRatio,definition,src/lean/Borrowing/Neighbors.lean,32,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.upper_spec,theorem,src/lean/Borrowing/Neighbors.lean,34,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.lower_spec,theorem,src/lean/Borrowing/Neighbors.lean,40,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.joint_spec,theorem,src/lean/Borrowing/Neighbors.lean,47,Borrowing
+Equation 6.22,18,Neighbouring products and finite two-sided control,Borrowing.binary_roots,theorem,src/lean/Borrowing/Neighbors.lean,58,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.length_delta,theorem,src/lean/Borrowing/Normalize.lean,13,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.length_unit,theorem,src/lean/Borrowing/Normalize.lean,21,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.normalization_stable,theorem,src/lean/Borrowing/Normalize.lean,24,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.normalizeList,definition,src/lean/Borrowing/Normalize.lean,37,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.normalized_entry,theorem,src/lean/Borrowing/Normalize.lean,43,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.sineInput,definition,src/lean/Borrowing/Normalize.lean,47,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.sine_input,theorem,src/lean/Borrowing/Normalize.lean,50,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.sine_length,theorem,src/lean/Borrowing/Normalize.lean,58,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.sine_input_pos,theorem,src/lean/Borrowing/Normalize.lean,62,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.sine_input_nonneg,theorem,src/lean/Borrowing/Normalize.lean,66,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.generated_sine,theorem,src/lean/Borrowing/Normalize.lean,70,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.sine_accumulation,theorem,src/lean/Borrowing/Normalize.lean,78,Borrowing
+Lemma 2.1,3,Optimality against fractional matches,Borrowing.weighted_prefix,theorem,src/lean/Borrowing/Ordered.lean,22,Borrowing
+Lemma 2.1,3,Optimality against fractional matches,Borrowing.Admissible,definition,src/lean/Borrowing/Ordered.lean,50,Borrowing
+Lemma 2.1,3,Optimality against fractional matches,Borrowing.rectangle_bound,theorem,src/lean/Borrowing/Ordered.lean,56,Borrowing
+Lemma 2.1,3,Optimality against fractional matches,Borrowing.ordered_matching,theorem,src/lean/Borrowing/Ordered.lean,77,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.oscillation_nonnegative,theorem,src/lean/Borrowing/Oscillation.lean,13,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.oscillation_zero,theorem,src/lean/Borrowing/Oscillation.lean,16,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.oscillation_even,theorem,src/lean/Borrowing/Oscillation.lean,18,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.oscillation_subadditive,theorem,src/lean/Borrowing/Oscillation.lean,25,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.oscillation_nat,theorem,src/lean/Borrowing/Oscillation.lean,37,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.shift_lower,theorem,src/lean/Borrowing/Oscillation.lean,45,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.oscillation_positive,theorem,src/lean/Borrowing/Oscillation.lean,54,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.oscillation_uniform,theorem,src/lean/Borrowing/Oscillation.lean,74,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.near_translation,theorem,src/lean/Borrowing/Oscillation.lean,81,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.allShells,definition,src/lean/Borrowing/OtherRanks.lean,13,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.on_powers,theorem,src/lean/Borrowing/OtherRanks.lean,18,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.all_ordered,theorem,src/lean/Borrowing/OtherRanks.lean,27,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.all_double,theorem,src/lean/Borrowing/OtherRanks.lean,35,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.all_obstruction,theorem,src/lean/Borrowing/OtherRanks.lean,60,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.extended_nonneg,theorem,src/lean/Borrowing/Padding.lean,13,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.extendSpectrum,definition,src/lean/Borrowing/Padding.lean,20,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.extended_branch,theorem,src/lean/Borrowing/Padding.lean,24,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.extended_difference,theorem,src/lean/Borrowing/Padding.lean,36,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.padding_cost,theorem,src/lean/Borrowing/Padding.lean,41,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.padding_overlap,theorem,src/lean/Borrowing/Padding.lean,49,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.padding_moment,theorem,src/lean/Borrowing/Padding.lean,55,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.only_entry,theorem,src/lean/Borrowing/Padding.lean,61,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.single_branch,theorem,src/lean/Borrowing/Padding.lean,66,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.rank_one_overlap,theorem,src/lean/Borrowing/Padding.lean,77,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.productEntry,definition,src/lean/Borrowing/Pairings.lean,13,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.label,definition,src/lean/Borrowing/Pairings.lean,16,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.branch_label,theorem,src/lean/Borrowing/Pairings.lean,19,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.sorted_by,theorem,src/lean/Borrowing/Pairings.lean,22,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.pairing_le,theorem,src/lean/Borrowing/Pairings.lean,31,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.closest_entry,theorem,src/lean/Borrowing/Pairings.lean,43,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.location,definition,src/lean/Borrowing/PhaseLocation.lean,13,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.location_range,theorem,src/lean/Borrowing/PhaseLocation.lean,15,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.location_eq,theorem,src/lean/Borrowing/PhaseLocation.lean,24,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.location_near,theorem,src/lean/Borrowing/PhaseLocation.lean,33,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.cell_estimate,theorem,src/lean/Borrowing/PhaseLocation.lean,41,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.PhaseProbe,inductive,src/lean/Borrowing/PhaseTests.lean,13,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.coordinate,definition,src/lean/Borrowing/PhaseTests.lean,20,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.probe,definition,src/lean/Borrowing/PhaseTests.lean,21,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.speed,definition,src/lean/Borrowing/PhaseTests.lean,22,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.coord_bound,theorem,src/lean/Borrowing/PhaseTests.lean,25,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.coord_change,theorem,src/lean/Borrowing/PhaseTests.lean,28,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.mass_factor,theorem,src/lean/Borrowing/PhaseTests.lean,32,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.trig_residual,theorem,src/lean/Borrowing/PhaseTests.lean,36,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.coord_quadratic,theorem,src/lean/Borrowing/PhaseTests.lean,42,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.cosine_probe,theorem,src/lean/Borrowing/PhaseTests.lean,53,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.step_probe,theorem,src/lean/Borrowing/PhaseTests.lean,65,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.speed_succ,theorem,src/lean/Borrowing/PhaseTests.lean,95,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.phase_probes,theorem,src/lean/Borrowing/PhaseTests.lean,108,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.probe_test,theorem,src/lean/Borrowing/PhaseTests.lean,123,Borrowing
+Proposition 2.2,3,Local isometries in Schmidt frames,Borrowing.product_registers,theorem,src/lean/Borrowing/Physics.lean,20,Borrowing
+Proposition 2.2,3,Local isometries in Schmidt frames,Borrowing.product_frame,theorem,src/lean/Borrowing/Physics.lean,32,Borrowing
+Proposition 2.2,3,Local isometries in Schmidt frames,Borrowing.output,definition,src/lean/Borrowing/Physics.lean,38,Borrowing
+Proposition 2.2,3,Local isometries in Schmidt frames,Borrowing.target,definition,src/lean/Borrowing/Physics.lean,44,Borrowing
+Proposition 2.2,3,Local isometries in Schmidt frames,Borrowing.output_coordinates,theorem,src/lean/Borrowing/Physics.lean,51,Borrowing
+Proposition 2.2,3,Local isometries in Schmidt frames,Borrowing.output_unit,theorem,src/lean/Borrowing/Physics.lean,59,Borrowing
+Proposition 2.2,3,Local isometries in Schmidt frames,Borrowing.realize_target,theorem,src/lean/Borrowing/Physics.lean,66,Borrowing
+Proposition 2.2,3,Local isometries in Schmidt frames,Borrowing.aligned_value,theorem,src/lean/Borrowing/Physics.lean,77,Borrowing
+Proposition 2.2,3,Local isometries in Schmidt frames,Borrowing.physical_overlap,theorem,src/lean/Borrowing/Physics.lean,82,Borrowing
+Proposition 2.2,3,Local isometries in Schmidt frames,Borrowing.phase_norm,theorem,src/lean/Borrowing/Physics.lean,97,Borrowing
+Proposition 2.2,3,Local isometries in Schmidt frames,Borrowing.physical_error,theorem,src/lean/Borrowing/Physics.lean,103,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.width,definition,src/lean/Borrowing/PolynomialHeight.lean,12,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.curve,definition,src/lean/Borrowing/PolynomialHeight.lean,13,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.height,definition,src/lean/Borrowing/PolynomialHeight.lean,14,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.census,definition,src/lean/Borrowing/PolynomialHeight.lean,15,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.width_ge,theorem,src/lean/Borrowing/PolynomialHeight.lean,18,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.width_pos,theorem,src/lean/Borrowing/PolynomialHeight.lean,23,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.curve_pos,theorem,src/lean/Borrowing/PolynomialHeight.lean,25,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.curve_scale,theorem,src/lean/Borrowing/PolynomialHeight.lean,30,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.curve_shallow,theorem,src/lean/Borrowing/PolynomialHeight.lean,36,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.height_base,theorem,src/lean/Borrowing/PolynomialHeight.lean,43,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.height_change,theorem,src/lean/Borrowing/PolynomialHeight.lean,48,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.height_left,theorem,src/lean/Borrowing/PolynomialHeight.lean,61,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.height_right,theorem,src/lean/Borrowing/PolynomialHeight.lean,68,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.height_curve,theorem,src/lean/Borrowing/PolynomialHeight.lean,75,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.census_ends,theorem,src/lean/Borrowing/PolynomialHeight.lean,80,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.census_positive,theorem,src/lean/Borrowing/PolynomialHeight.lean,83,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.radial,definition,src/lean/Borrowing/PolynomialLaw.lean,14,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.phasePolynomial,definition,src/lean/Borrowing/PolynomialLaw.lean,16,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.radial_continuous,theorem,src/lean/Borrowing/PolynomialLaw.lean,18,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.near_radial,theorem,src/lean/Borrowing/PolynomialLaw.lean,21,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.continuous_integrand,theorem,src/lean/Borrowing/PolynomialLaw.lean,33,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.integral_law_add,theorem,src/lean/Borrowing/PolynomialLaw.lean,36,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.polynomial_limits,theorem,src/lean/Borrowing/PolynomialLaw.lean,42,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.integral_law_bound,theorem,src/lean/Borrowing/PolynomialLaw.lean,61,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.level,definition,src/lean/Borrowing/PolynomialList.lean,13,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.entry,definition,src/lean/Borrowing/PolynomialList.lean,14,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.massEnergy,definition,src/lean/Borrowing/PolynomialList.lean,15,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.level_positive,theorem,src/lean/Borrowing/PolynomialList.lean,17,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.level_sq,theorem,src/lean/Borrowing/PolynomialList.lean,19,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.level_le,theorem,src/lean/Borrowing/PolynomialList.lean,22,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.level_le_one,theorem,src/lean/Borrowing/PolynomialList.lean,26,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.level_product,theorem,src/lean/Borrowing/PolynomialList.lean,30,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.entry_sq,theorem,src/lean/Borrowing/PolynomialList.lean,39,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.mass_energy_positive,theorem,src/lean/Borrowing/PolynomialList.lean,45,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.profile,definition,src/lean/Borrowing/PolynomialList.lean,48,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.profile_value,theorem,src/lean/Borrowing/PolynomialList.lean,55,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.profile_antitone,theorem,src/lean/Borrowing/PolynomialList.lean,58,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.heightsAt,definition,src/lean/Borrowing/PolynomialList.lean,66,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.heights_ordered,theorem,src/lean/Borrowing/PolynomialList.lean,69,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.heights_nonneg,theorem,src/lean/Borrowing/PolynomialList.lean,73,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.heights_sum,theorem,src/lean/Borrowing/PolynomialList.lean,77,Borrowing
+Equation 3.3,6,Inverse of the polynomial count profile,Borrowing.heights_le_one,theorem,src/lean/Borrowing/PolynomialList.lean,85,Borrowing
+Equation 6.15,15,Polynomial expansion and cancellation,Borrowing.linearShift,definition,src/lean/Borrowing/PolynomialSums.lean,13,Borrowing
+Equation 6.15,15,Polynomial expansion and cancellation,Borrowing.shiftedSum,definition,src/lean/Borrowing/PolynomialSums.lean,15,Borrowing
+Equation 6.15,15,Polynomial expansion and cancellation,Borrowing.polyBound,definition,src/lean/Borrowing/PolynomialSums.lean,18,Borrowing
+Equation 6.15,15,Polynomial expansion and cancellation,Borrowing.poly_nonneg,theorem,src/lean/Borrowing/PolynomialSums.lean,22,Borrowing
+Equation 6.15,15,Polynomial expansion and cancellation,Borrowing.linear_bound,theorem,src/lean/Borrowing/PolynomialSums.lean,27,Borrowing
+Equation 6.15,15,Polynomial expansion and cancellation,Borrowing.quadratic_shift,theorem,src/lean/Borrowing/PolynomialSums.lean,34,Borrowing
+Equation 6.15,15,Polynomial expansion and cancellation,Borrowing.shifted_zero,theorem,src/lean/Borrowing/PolynomialSums.lean,39,Borrowing
+Equation 6.15,15,Polynomial expansion and cancellation,Borrowing.shifted_succ,theorem,src/lean/Borrowing/PolynomialSums.lean,42,Borrowing
+Equation 6.15,15,Polynomial expansion and cancellation,Borrowing.moment_nonneg,theorem,src/lean/Borrowing/PolynomialSums.lean,53,Borrowing
+Equation 6.15,15,Polynomial expansion and cancellation,Borrowing.moment_size,theorem,src/lean/Borrowing/PolynomialSums.lean,57,Borrowing
+Equation 6.15,15,Polynomial expansion and cancellation,Borrowing.shifted_difference,theorem,src/lean/Borrowing/PolynomialSums.lean,62,Borrowing
+Equation 6.18,16,Shifting counts and estimating positions,Borrowing.positionBudget,definition,src/lean/Borrowing/PositionDistance.lean,13,Borrowing
+Equation 6.18,16,Shifting counts and estimating positions,Borrowing.position_budget_pos,theorem,src/lean/Borrowing/PositionDistance.lean,15,Borrowing
+Equation 6.18,16,Shifting counts and estimating positions,Borrowing.shift_cubic,theorem,src/lean/Borrowing/PositionDistance.lean,20,Borrowing
+Equation 6.18,16,Shifting counts and estimating positions,Borrowing.level_decay,theorem,src/lean/Borrowing/PositionDistance.lean,27,Borrowing
+Equation 6.18,16,Shifting counts and estimating positions,Borrowing.back_to_mass,theorem,src/lean/Borrowing/PositionDistance.lean,34,Borrowing
+Equation 6.18,16,Shifting counts and estimating positions,Borrowing.high_position,theorem,src/lean/Borrowing/PositionDistance.lean,39,Borrowing
+Equation 6.18,16,Shifting counts and estimating positions,Borrowing.larger_position,theorem,src/lean/Borrowing/PositionDistance.lean,59,Borrowing
+Equation 6.18,16,Shifting counts and estimating positions,Borrowing.moment_position,theorem,src/lean/Borrowing/PositionDistance.lean,100,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.position_secant,theorem,src/lean/Borrowing/Positions.lean,13,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.position_strict,theorem,src/lean/Borrowing/Positions.lean,31,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.position_bounds,theorem,src/lean/Borrowing/Positions.lean,36,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.position_range,theorem,src/lean/Borrowing/Positions.lean,44,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.log_marginal,theorem,src/lean/Borrowing/Positions.lean,66,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.branch_isometry,theorem,src/lean/Borrowing/Precision.lean,14,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.branch_contraction,theorem,src/lean/Borrowing/Precision.lean,21,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.cost_lipschitz,theorem,src/lean/Borrowing/Precision.lean,26,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.relative_level,theorem,src/lean/Borrowing/Precision.lean,37,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.roundedProfile,definition,src/lean/Borrowing/Precision.lean,56,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.approximation_length,theorem,src/lean/Borrowing/Precision.lean,60,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.rounded_cost,theorem,src/lean/Borrowing/Precision.lean,71,Borrowing
+Proposition 4.1,6,"Padding, matching, stable labels, cost and precision",Borrowing.bisection_cost,theorem,src/lean/Borrowing/Precision.lean,83,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.atomMoment,definition,src/lean/Borrowing/Primitives.lean,13,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.atom_derivative,theorem,src/lean/Borrowing/Primitives.lean,15,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.atom_zero_bound,theorem,src/lean/Borrowing/Primitives.lean,24,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.atom_continuous,theorem,src/lean/Borrowing/Primitives.lean,30,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.infoPrimitive,definition,src/lean/Borrowing/Primitives.lean,45,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.primitive_continuous,theorem,src/lean/Borrowing/Primitives.lean,49,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.primitive_derivative,theorem,src/lean/Borrowing/Primitives.lean,54,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.sameAtoms,definition,src/lean/Borrowing/Primitives.lean,64,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.primitive_sum,theorem,src/lean/Borrowing/Primitives.lean,67,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.cutProduct,definition,src/lean/Borrowing/Primitives.lean,75,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.cut_primitive,theorem,src/lean/Borrowing/Primitives.lean,79,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.trigMoment,definition,src/lean/Borrowing/ProbeEquation.lean,13,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.probe_displacement,theorem,src/lean/Borrowing/ProbeEquation.lean,16,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.coordinate_power,theorem,src/lean/Borrowing/ProbeEquation.lean,42,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.trig_product,theorem,src/lean/Borrowing/ProbeEquation.lean,55,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.smooth_drift,theorem,src/lean/Borrowing/ProbeEquation.lean,79,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.trig_speed,theorem,src/lean/Borrowing/ProbeEquation.lean,91,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.probeBound,definition,src/lean/Borrowing/ProbeEquation.lean,98,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.stein,definition,src/lean/Borrowing/ProbeEquation.lean,101,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.stein_estimate,theorem,src/lean/Borrowing/ProbeEquation.lean,104,Borrowing
+Equation 5.3,8,Testing a product law,Borrowing.atom_drift,theorem,src/lean/Borrowing/ProductTest.lean,13,Borrowing
+Equation 5.3,8,Testing a product law,Borrowing.product_test,theorem,src/lean/Borrowing/ProductTest.lean,30,Borrowing
+Equation 5.3,8,Testing a product law,Borrowing.atom_square,theorem,src/lean/Borrowing/ProductTest.lean,49,Borrowing
+Equation 5.3,8,Testing a product law,Borrowing.product_square_test,theorem,src/lean/Borrowing/ProductTest.lean,59,Borrowing
+Theorem 6.4,13,Rankwise estimates and the product tail,Borrowing.rankConstant,definition,src/lean/Borrowing/Quantile.lean,15,Borrowing
+Theorem 6.4,13,Rankwise estimates and the product tail,Borrowing.rank_constant_pos,theorem,src/lean/Borrowing/Quantile.lean,17,Borrowing
+Theorem 6.4,13,Rankwise estimates and the product tail,Borrowing.predicted_total,theorem,src/lean/Borrowing/Quantile.lean,21,Borrowing
+Theorem 6.4,13,Rankwise estimates and the product tail,Borrowing.predicted_error,theorem,src/lean/Borrowing/Quantile.lean,30,Borrowing
+Theorem 6.4,13,Rankwise estimates and the product tail,Borrowing.root_error,theorem,src/lean/Borrowing/Quantile.lean,69,Borrowing
+Theorem 6.4,13,Rankwise estimates and the product tail,Borrowing.sorted_position,theorem,src/lean/Borrowing/Quantile.lean,98,Borrowing
+Equation 6.20,17,Reciprocal probabilities at all orders,Borrowing.tripleRow,definition,src/lean/Borrowing/RaiseOrder.lean,15,Borrowing
+Equation 6.20,17,Reciprocal probabilities at all orders,Borrowing.raiseSpectrum,definition,src/lean/Borrowing/RaiseOrder.lean,18,Borrowing
+Equation 6.20,17,Reciprocal probabilities at all orders,Borrowing.raise_positive,theorem,src/lean/Borrowing/RaiseOrder.lean,31,Borrowing
+Equation 6.20,17,Reciprocal probabilities at all orders,Borrowing.shiftedInfo,definition,src/lean/Borrowing/RaiseOrder.lean,39,Borrowing
+Equation 6.20,17,Reciprocal probabilities at all orders,Borrowing.shifted_entry,theorem,src/lean/Borrowing/RaiseOrder.lean,42,Borrowing
+Equation 6.20,17,Reciprocal probabilities at all orders,Borrowing.raise_moment,theorem,src/lean/Borrowing/RaiseOrder.lean,49,Borrowing
+Equation 6.20,17,Reciprocal probabilities at all orders,Borrowing.raise_agrees,theorem,src/lean/Borrowing/RaiseOrder.lean,63,Borrowing
+Equation 6.20,17,Reciprocal probabilities at all orders,Borrowing.next_shift,theorem,src/lean/Borrowing/RaiseOrder.lean,70,Borrowing
+Equation 6.20,17,Reciprocal probabilities at all orders,Borrowing.raise_gap,theorem,src/lean/Borrowing/RaiseOrder.lean,82,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.Presented,definition,src/lean/Borrowing/Rank.lean,20,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.presented_loss,theorem,src/lean/Borrowing/Rank.lean,28,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.rank_angle,theorem,src/lean/Borrowing/Rank.lean,37,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.zero_variance_rank,theorem,src/lean/Borrowing/Rank.lean,48,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.certificate,definition,src/lean/Borrowing/Rank.lean,57,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.rank_certificate,theorem,src/lean/Borrowing/Rank.lean,59,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.decision_iff,theorem,src/lean/Borrowing/Rank.lean,66,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.cellIndex,definition,src/lean/Borrowing/RankCells.lean,14,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.rankCell,definition,src/lean/Borrowing/RankCells.lean,15,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.cellStep,definition,src/lean/Borrowing/RankCells.lean,16,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.index_spec,theorem,src/lean/Borrowing/RankCells.lean,19,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.index_eq,theorem,src/lean/Borrowing/RankCells.lean,26,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.index_div,theorem,src/lean/Borrowing/RankCells.lean,34,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.step_at,theorem,src/lean/Borrowing/RankCells.lean,47,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.step_sub,theorem,src/lean/Borrowing/RankCells.lean,52,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.step_apply,theorem,src/lean/Borrowing/RankCells.lean,57,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.cell_expand,theorem,src/lean/Borrowing/RankCells.lean,62,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.step_nonneg,theorem,src/lean/Borrowing/RankCells.lean,82,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.step_antitone,theorem,src/lean/Borrowing/RankCells.lean,86,Borrowing
+Equation 7.1,19,Equal weights and the all-one multiplicity,Borrowing.identity_distance,theorem,src/lean/Borrowing/RankExercises.lean,14,Borrowing.All
+Equation 7.1,19,Equal weights and the all-one multiplicity,Borrowing.identity_rank,theorem,src/lean/Borrowing/RankExercises.lean,28,Borrowing.All
+Equation 7.1,19,Equal weights and the all-one multiplicity,Borrowing.flat_certificate,theorem,src/lean/Borrowing/RankExercises.lean,37,Borrowing.All
+Equation 7.1,19,Equal weights and the all-one multiplicity,Borrowing.flat_test_maximum,theorem,src/lean/Borrowing/RankExercises.lean,56,Borrowing.All
+Equation 7.2,20,Limit of simultaneous rank bounds,Borrowing.copies_limit,theorem,src/lean/Borrowing/RankLimits.lean,13,Borrowing
+Equation 7.2,20,Limit of simultaneous rank bounds,Borrowing.group_limit,theorem,src/lean/Borrowing/RankLimits.lean,20,Borrowing
+Equation 7.2,20,Limit of simultaneous rank bounds,Borrowing.distance_limit,theorem,src/lean/Borrowing/RankLimits.lean,41,Borrowing
+Equation 7.2,20,Limit of simultaneous rank bounds,Borrowing.arcsin_sinc,theorem,src/lean/Borrowing/RankLimits.lean,47,Borrowing
+Equation 7.2,20,Limit of simultaneous rank bounds,Borrowing.certificate_limit,theorem,src/lean/Borrowing/RankLimits.lean,60,Borrowing
+Equation 7.2,20,Limit of simultaneous rank bounds,Borrowing.rank_limsup,theorem,src/lean/Borrowing/RankLimits.lean,76,Borrowing
+Equation 7.2,20,Limit of simultaneous rank bounds,Borrowing.growing_columns,theorem,src/lean/Borrowing/RankLimits.lean,85,Borrowing
+Proposition 7.2,19,Sharp bounds in an aligned event lattice,Borrowing.EventLists,definition,src/lean/Borrowing/RankSharp.lean,16,Borrowing
+Proposition 7.2,19,Sharp bounds in an aligned event lattice,Borrowing.stepDimension,definition,src/lean/Borrowing/RankSharp.lean,18,Borrowing
+Proposition 7.2,19,Sharp bounds in an aligned event lattice,Borrowing.attainableRank,definition,src/lean/Borrowing/RankSharp.lean,21,Borrowing
+Proposition 7.2,19,Sharp bounds in an aligned event lattice,Borrowing.rank_angular_maximum,theorem,src/lean/Borrowing/RankSharp.lean,27,Borrowing
+Proposition 7.2,19,Sharp bounds in an aligned event lattice,Borrowing.rank_exact_test,theorem,src/lean/Borrowing/RankSharp.lean,51,Borrowing
+Equation A.1,23,Information and log rank,Borrowing.rank_test_cell,theorem,src/lean/Borrowing/RankTests.lean,14,Borrowing
+Equation A.1,23,Information and log rank,Borrowing.rank_test_bound,theorem,src/lean/Borrowing/RankTests.lean,51,Borrowing
+Equation A.1,23,Information and log rank,Borrowing.tiny_log,theorem,src/lean/Borrowing/RankTests.lean,63,Borrowing
+Equation A.1,23,Information and log rank,Borrowing.rank_test_limit,theorem,src/lean/Borrowing/RankTests.lean,75,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.ratio_curvature,theorem,src/lean/Borrowing/RateBound.lean,13,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.ratio_factor,theorem,src/lean/Borrowing/RateBound.lean,22,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.correction_slope,theorem,src/lean/Borrowing/RateBound.lean,25,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.correction,definition,src/lean/Borrowing/RateBound.lean,47,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.correction_off,theorem,src/lean/Borrowing/RateBound.lean,50,Borrowing
+Lemma 6.2,12,"Rates, positivity, secants and change of variable",Borrowing.correction_size,theorem,src/lean/Borrowing/RateBound.lean,53,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.rearrange,definition,src/lean/Borrowing/RawCopies.lean,13,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.rearrange_ordered,theorem,src/lean/Borrowing/RawCopies.lean,16,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.rearrange_branch,theorem,src/lean/Borrowing/RawCopies.lean,19,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.rearrange_copy,theorem,src/lean/Borrowing/RawCopies.lean,26,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.pad,definition,src/lean/Borrowing/RawCopies.lean,30,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.pad_sorted,theorem,src/lean/Borrowing/RawCopies.lean,32,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.rawCopy,definition,src/lean/Borrowing/RawCopies.lean,46,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.uniform_entry,theorem,src/lean/Borrowing/RawCopies.lean,49,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.raw_copy_sum,theorem,src/lean/Borrowing/RawCopies.lean,56,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.raw_le_overlap,theorem,src/lean/Borrowing/RawCopies.lean,66,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.raw_of_ordered,theorem,src/lean/Borrowing/RawCopies.lean,78,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.raw_rearranged,theorem,src/lean/Borrowing/RawCopies.lean,87,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.treePair,definition,src/lean/Borrowing/Rayleigh.lean,13,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.tree_diagonal,theorem,src/lean/Borrowing/Rayleigh.lean,17,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.tree_expansion,theorem,src/lean/Borrowing/Rayleigh.lean,22,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.tree_rescale,theorem,src/lean/Borrowing/Rayleigh.lean,32,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.tree_unrestricted,theorem,src/lean/Borrowing/Rayleigh.lean,40,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.linear_zero,theorem,src/lean/Borrowing/Rayleigh.lean,60,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.treeEigen,definition,src/lean/Borrowing/Rayleigh.lean,70,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.largest_tree_eigenvalue,theorem,src/lean/Borrowing/Rayleigh.lean,74,Borrowing
+Equation 2.1,4,"Zero cost, support and relative error",Borrowing.binary,definition,src/lean/Borrowing/Relative.lean,13,Borrowing
+Equation 2.1,4,"Zero cost, support and relative error",Borrowing.fourth_le,theorem,src/lean/Borrowing/Relative.lean,18,Borrowing
+Equation 2.1,4,"Zero cost, support and relative error",Borrowing.rare,definition,src/lean/Borrowing/Relative.lean,22,Borrowing
+Equation 2.1,4,"Zero cost, support and relative error",Borrowing.rare_entropy,theorem,src/lean/Borrowing/Relative.lean,24,Borrowing
+Equation 2.1,4,"Zero cost, support and relative error",Borrowing.rare_gap,theorem,src/lean/Borrowing/Relative.lean,43,Borrowing
+Equation 2.1,4,"Zero cost, support and relative error",Borrowing.no_relative_bound,theorem,src/lean/Borrowing/Relative.lean,57,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.padded,definition,src/lean/Borrowing/Residual.lean,17,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.centerLine,definition,src/lean/Borrowing/Residual.lean,20,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.tangentLine,definition,src/lean/Borrowing/Residual.lean,23,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.residue,definition,src/lean/Borrowing/Residual.lean,26,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.sum_padded,theorem,src/lean/Borrowing/Residual.lean,29,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.length_tangent,theorem,src/lean/Borrowing/Residual.lean,42,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.residue_inside,theorem,src/lean/Borrowing/Residual.lean,49,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.residue_outside,theorem,src/lean/Borrowing/Residual.lean,72,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.outside_weight,theorem,src/lean/Borrowing/Residual.lean,82,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.errorBudget,definition,src/lean/Borrowing/Residual.lean,94,Borrowing
+Section 6.5,13,Summable residuals and energy estimates,Borrowing.residue_bound,theorem,src/lean/Borrowing/Residual.lean,96,Borrowing
+Equation 6.10,13,Errors on individual branches,Borrowing.return_error,theorem,src/lean/Borrowing/Return.lean,15,Borrowing
+Equation 6.10,13,Errors on individual branches,Borrowing.lower_share,theorem,src/lean/Borrowing/Return.lean,57,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.smoothed_limits,theorem,src/lean/Borrowing/Rigidity.lean,13,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.smooth_law,theorem,src/lean/Borrowing/Rigidity.lean,24,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.variation_law,theorem,src/lean/Borrowing/Rigidity.lean,37,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.square_root_bound,theorem,src/lean/Borrowing/Rigidity.lean,61,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.strong_integrable,theorem,src/lean/Borrowing/Rigidity.lean,67,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.two_scale_rigidity,theorem,src/lean/Borrowing/Rigidity.lean,75,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.spin,definition,src/lean/Borrowing/Rotation.lean,14,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.spin_gram,theorem,src/lean/Borrowing/Rotation.lean,16,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.spin_self,theorem,src/lean/Borrowing/Rotation.lean,22,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.spin_representation,theorem,src/lean/Borrowing/Rotation.lean,26,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.projection_spin,theorem,src/lean/Borrowing/Rotation.lean,37,Borrowing
+Theorem 7.1,19,Conditional Gaussian presentation and column maps,Borrowing.rotated_exit,theorem,src/lean/Borrowing/Rotation.lean,43,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.amplitude,definition,src/lean/Borrowing/ScaledRank.lean,14,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.scaledRank,definition,src/lean/Borrowing/ScaledRank.lean,15,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.amplitude_nonneg,theorem,src/lean/Borrowing/ScaledRank.lean,17,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.amplitude_measurable,theorem,src/lean/Borrowing/ScaledRank.lean,20,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.scaled_at,theorem,src/lean/Borrowing/ScaledRank.lean,23,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.scaled_integrable,theorem,src/lean/Borrowing/ScaledRank.lean,28,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.rescale_integral,theorem,src/lean/Borrowing/ScaledRank.lean,34,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.scaled_total,theorem,src/lean/Borrowing/ScaledRank.lean,39,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.scaled_oscillation,theorem,src/lean/Borrowing/ScaledRank.lean,43,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.scaled_shifts,theorem,src/lean/Borrowing/ScaledRank.lean,50,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.signed_pos,theorem,src/lean/Borrowing/Semicircle.lean,13,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.stein_limit,theorem,src/lean/Borrowing/Semicircle.lean,16,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.trig_limit,theorem,src/lean/Borrowing/Semicircle.lean,36,Borrowing
+Proposition 7.2,19,Sharp bounds in an aligned event lattice,Borrowing.null_projection,theorem,src/lean/Borrowing/Semiplane.lean,16,Borrowing
+Proposition 7.2,19,Sharp bounds in an aligned event lattice,Borrowing.exit_opposite,theorem,src/lean/Borrowing/Semiplane.lean,32,Borrowing
+Proposition 7.2,19,Sharp bounds in an aligned event lattice,Borrowing.exit_triangle,theorem,src/lean/Borrowing/Semiplane.lean,49,Borrowing
+Proposition 7.2,19,Sharp bounds in an aligned event lattice,Borrowing.zero_angle,theorem,src/lean/Borrowing/Semiplane.lean,59,Borrowing
+Equation 6.10,13,Errors on individual branches,Borrowing.surplus,theorem,src/lean/Borrowing/Shares.lean,14,Borrowing
+Equation 6.10,13,Errors on individual branches,Borrowing.small_share,theorem,src/lean/Borrowing/Shares.lean,32,Borrowing
+Equation 6.10,13,Errors on individual branches,Borrowing.upper_share,theorem,src/lean/Borrowing/Shares.lean,53,Borrowing
+Equation 6.10,13,Errors on individual branches,Borrowing.rank_rounding,theorem,src/lean/Borrowing/Shares.lean,70,Borrowing
+Equation 6.10,13,Errors on individual branches,Borrowing.inflated_bound,theorem,src/lean/Borrowing/Shares.lean,84,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.flat_cell,theorem,src/lean/Borrowing/ShellError.lean,13,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.flat_length,theorem,src/lean/Borrowing/ShellError.lean,36,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.sorted_third,theorem,src/lean/Borrowing/ShellError.lean,59,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.lagOne,definition,src/lean/Borrowing/ShellLags.lean,13,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.lagTwo,definition,src/lean/Borrowing/ShellLags.lean,14,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.first_lag,theorem,src/lean/Borrowing/ShellLags.lean,16,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.second_lag,theorem,src/lean/Borrowing/ShellLags.lean,34,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.raw_double,theorem,src/lean/Borrowing/ShellLags.lean,49,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.double_distance,theorem,src/lean/Borrowing/ShellLags.lean,63,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.shellValue,definition,src/lean/Borrowing/ShellOrder.lean,14,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.shell_value_nonneg,theorem,src/lean/Borrowing/ShellOrder.lean,16,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.shell_scale_pos,theorem,src/lean/Borrowing/ShellOrder.lean,19,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.shell_value_bound,theorem,src/lean/Borrowing/ShellOrder.lean,21,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.shell_ratio,theorem,src/lean/Borrowing/ShellOrder.lean,32,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.shell_step,theorem,src/lean/Borrowing/ShellOrder.lean,51,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.shell_decreases,theorem,src/lean/Borrowing/ShellOrder.lean,60,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.depth_ordered,theorem,src/lean/Borrowing/ShellOrder.lean,66,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.flattened,definition,src/lean/Borrowing/ShellOrder.lean,74,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.flat_depth,theorem,src/lean/Borrowing/ShellOrder.lean,76,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.flattened_nonneg,theorem,src/lean/Borrowing/ShellOrder.lean,79,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.flattened_order,theorem,src/lean/Borrowing/ShellOrder.lean,82,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.shellAngle,definition,src/lean/Borrowing/ShellWave.lean,13,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.shellScale,definition,src/lean/Borrowing/ShellWave.lean,14,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.shellWave,definition,src/lean/Borrowing/ShellWave.lean,15,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.shell_angle_pos,theorem,src/lean/Borrowing/ShellWave.lean,17,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.shell_angle_end,theorem,src/lean/Borrowing/ShellWave.lean,19,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.shell_angle_lt,theorem,src/lean/Borrowing/ShellWave.lean,23,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.shell_phase_le,theorem,src/lean/Borrowing/ShellWave.lean,27,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.shell_nonneg,theorem,src/lean/Borrowing/ShellWave.lean,31,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.shell_zero,theorem,src/lean/Borrowing/ShellWave.lean,35,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.shell_end,theorem,src/lean/Borrowing/ShellWave.lean,37,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.shell_symmetry,theorem,src/lean/Borrowing/ShellWave.lean,40,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.shell_recurrence,theorem,src/lean/Borrowing/ShellWave.lean,44,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.sine_sum_sq,theorem,src/lean/Borrowing/ShellWave.lean,52,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.shell_unit,theorem,src/lean/Borrowing/ShellWave.lean,73,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.shells,definition,src/lean/Borrowing/ShellWave.lean,78,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.copyError,definition,src/lean/Borrowing/Shift.lean,14,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.lift_pure,theorem,src/lean/Borrowing/Shift.lean,17,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.lift_uniform,theorem,src/lean/Borrowing/Shift.lean,22,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.copy_shift,theorem,src/lean/Borrowing/Shift.lean,32,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.square_distance,theorem,src/lean/Borrowing/Shift.lean,46,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.shiftVariation,definition,src/lean/Borrowing/Shift.lean,62,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.rankDensity,definition,src/lean/Borrowing/Shift.lean,64,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.lift_difference,theorem,src/lean/Borrowing/Shift.lean,66,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.oscillation_copy,theorem,src/lean/Borrowing/Shift.lean,77,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.signed_increment,theorem,src/lean/Borrowing/ShortIdentity.lean,14,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.ordered_moment_identity,theorem,src/lean/Borrowing/ShortIdentity.lean,31,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.short_identity,theorem,src/lean/Borrowing/ShortIdentity.lean,54,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.short_mismatch,theorem,src/lean/Borrowing/ShortIdentity.lean,60,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.short_universal_order,theorem,src/lean/Borrowing/ShortIdentity.lean,67,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.same_direction,theorem,src/lean/Borrowing/SignCuts.lean,13,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.opposite_gap,theorem,src/lean/Borrowing/SignCuts.lean,21,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.intervalSigns,definition,src/lean/Borrowing/SignCuts.lean,26,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.firstSign,definition,src/lean/Borrowing/SignCuts.lean,30,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.signs_prepend,theorem,src/lean/Borrowing/SignCuts.lean,33,Borrowing
+Proposition 6.7,16,"Minimal number of entries, determination and local construction",Borrowing.cuts_exist,theorem,src/lean/Borrowing/SignCuts.lean,41,Borrowing
+Theorem 6.5,14,Optimal orders and simultaneous approximation,Borrowing.depthCost,definition,src/lean/Borrowing/Simultaneous.lean,14,Borrowing
+Theorem 6.5,14,Optimal orders and simultaneous approximation,Borrowing.allOrdersBudget,definition,src/lean/Borrowing/Simultaneous.lean,15,Borrowing
+Theorem 6.5,14,Optimal orders and simultaneous approximation,Borrowing.depth_ge,theorem,src/lean/Borrowing/Simultaneous.lean,17,Borrowing
+Theorem 6.5,14,Optimal orders and simultaneous approximation,Borrowing.depth_accuracy,theorem,src/lean/Borrowing/Simultaneous.lean,20,Borrowing
+Theorem 6.5,14,Optimal orders and simultaneous approximation,Borrowing.simultaneous,theorem,src/lean/Borrowing/Simultaneous.lean,37,Borrowing
+Theorem 6.5,14,Optimal orders and simultaneous approximation,Borrowing.fullDepth,definition,src/lean/Borrowing/Simultaneous.lean,55,Borrowing
+Theorem 6.5,14,Optimal orders and simultaneous approximation,Borrowing.universal_order,theorem,src/lean/Borrowing/Simultaneous.lean,57,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.density,definition,src/lean/Borrowing/SineLaw.lean,13,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.integralLaw,definition,src/lean/Borrowing/SineLaw.lean,14,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.cosineMoment,definition,src/lean/Borrowing/SineLaw.lean,15,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.continuous_density,theorem,src/lean/Borrowing/SineLaw.lean,17,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.total_density,theorem,src/lean/Borrowing/SineLaw.lean,19,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.cosine_zero,theorem,src/lean/Borrowing/SineLaw.lean,26,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.polynomial_trig,theorem,src/lean/Borrowing/SineLaw.lean,29,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.primitive_density,theorem,src/lean/Borrowing/SineLaw.lean,38,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.cosine_recurrence,theorem,src/lean/Borrowing/SineLaw.lean,49,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.cosine_limits,theorem,src/lean/Borrowing/SineLaw.lean,63,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.count_steps,theorem,src/lean/Borrowing/SmallShifts.lean,13,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.short_steps,theorem,src/lean/Borrowing/SmallShifts.lean,28,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.long_steps,theorem,src/lean/Borrowing/SmallShifts.lean,43,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.phase_change,theorem,src/lean/Borrowing/SmoothFreezing.lean,13,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.smooth_cell,theorem,src/lean/Borrowing/SmoothFreezing.lean,24,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.smooth_freeze,theorem,src/lean/Borrowing/SmoothFreezing.lean,52,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.smooth_clip,theorem,src/lean/Borrowing/SmoothIncrement.lean,13,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.slope_comparison,theorem,src/lean/Borrowing/SmoothIncrement.lean,33,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.phase_square,theorem,src/lean/Borrowing/SmoothIncrement.lean,50,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.smooth_increment,theorem,src/lean/Borrowing/SmoothIncrement.lean,66,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.smooth_atom,theorem,src/lean/Borrowing/SmoothProduct.lean,13,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.smooth_product,theorem,src/lean/Borrowing/SmoothProduct.lean,28,Borrowing
+Equation 5.10,9,Smooth tests and the limiting equation,Borrowing.smooth_difference,theorem,src/lean/Borrowing/SmoothProduct.lean,54,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.variation,definition,src/lean/Borrowing/Smoothing.lean,13,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.smoothRank,definition,src/lean/Borrowing/Smoothing.lean,14,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.variation_nonneg,theorem,src/lean/Borrowing/Smoothing.lean,17,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.variation_symm,theorem,src/lean/Borrowing/Smoothing.lean,18,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.variation_triangle,theorem,src/lean/Borrowing/Smoothing.lean,22,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.smooth_integrable,theorem,src/lean/Borrowing/Smoothing.lean,30,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.smooth_total,theorem,src/lean/Borrowing/Smoothing.lean,33,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.smooth_nonneg,theorem,src/lean/Borrowing/Smoothing.lean,39,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.smooth_flip,theorem,src/lean/Borrowing/Smoothing.lean,42,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.pointwise_smoothed,theorem,src/lean/Borrowing/Smoothing.lean,47,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.smoothing_bound,theorem,src/lean/Borrowing/Smoothing.lean,58,Borrowing
+Lemma 2.1,3,Optimality against fractional matches,Borrowing.permutation_overlap,theorem,src/lean/Borrowing/Sorting.lean,13,Borrowing
+Lemma 2.1,3,Optimality against fractional matches,Borrowing.sorting_overlap,theorem,src/lean/Borrowing/Sorting.lean,23,Borrowing
+Lemma 2.1,3,Optimality against fractional matches,Borrowing.sorting_contraction,theorem,src/lean/Borrowing/Sorting.lean,32,Borrowing
+Lemma 2.1,3,Optimality against fractional matches,Borrowing.continuous_sorted,theorem,src/lean/Borrowing/Sorting.lean,38,Borrowing
+Theorem 6.9,18,Binary perturbations and local limits,Borrowing.twoProb,definition,src/lean/Borrowing/Split.lean,15,Borrowing
+Theorem 6.9,18,Binary perturbations and local limits,Borrowing.fair,definition,src/lean/Borrowing/Split.lean,16,Borrowing
+Theorem 6.9,18,Binary perturbations and local limits,Borrowing.splitPair,definition,src/lean/Borrowing/Split.lean,18,Borrowing
+Theorem 6.9,18,Binary perturbations and local limits,Borrowing.fair_value,theorem,src/lean/Borrowing/Split.lean,22,Borrowing
+Theorem 6.9,18,Binary perturbations and local limits,Borrowing.twin,definition,src/lean/Borrowing/Split.lean,24,Borrowing
+Theorem 6.9,18,Binary perturbations and local limits,Borrowing.continuous_twin,theorem,src/lean/Borrowing/Split.lean,27,Borrowing
+Theorem 6.9,18,Binary perturbations and local limits,Borrowing.fixed_block,theorem,src/lean/Borrowing/Split.lean,34,Borrowing
+Theorem 6.9,18,Binary perturbations and local limits,Borrowing.binaryCharge,definition,src/lean/Borrowing/Split.lean,46,Borrowing
+Theorem 6.9,18,Binary perturbations and local limits,Borrowing.fixed_charge,theorem,src/lean/Borrowing/Split.lean,49,Borrowing
+Theorem 6.9,18,Binary perturbations and local limits,Borrowing.charged,theorem,src/lean/Borrowing/Split.lean,60,Borrowing
+Theorem 6.9,18,Binary perturbations and local limits,Borrowing.charge_lower,theorem,src/lean/Borrowing/Split.lean,71,Borrowing
+Theorem 6.9,18,Binary perturbations and local limits,Borrowing.split_positive,theorem,src/lean/Borrowing/Split.lean,83,Borrowing
+Proposition 2.2,3,Local isometries in Schmidt frames,Borrowing.schmidt,definition,src/lean/Borrowing/State.lean,20,Borrowing
+Proposition 2.2,3,Local isometries in Schmidt frames,Borrowing.inner_scaled,theorem,src/lean/Borrowing/State.lean,23,Borrowing
+Proposition 2.2,3,Local isometries in Schmidt frames,Borrowing.inner_schmidt,theorem,src/lean/Borrowing/State.lean,29,Borrowing
+Proposition 2.2,3,Local isometries in Schmidt frames,Borrowing.inner_aligned,theorem,src/lean/Borrowing/State.lean,42,Borrowing
+Proposition 2.2,3,Local isometries in Schmidt frames,Borrowing.schmidt_unit,theorem,src/lean/Borrowing/State.lean,49,Borrowing
+Proposition 2.2,3,Local isometries in Schmidt frames,Borrowing.capacity,definition,src/lean/Borrowing/State.lean,56,Borrowing
+Proposition 2.2,3,Local isometries in Schmidt frames,Borrowing.capacity_admissible,theorem,src/lean/Borrowing/State.lean,61,Borrowing
+Proposition 2.2,3,Local isometries in Schmidt frames,Borrowing.schmidt_bound,theorem,src/lean/Borrowing/State.lean,82,Borrowing
+Proposition 2.2,3,Local isometries in Schmidt frames,Borrowing.realize_frame,theorem,src/lean/Borrowing/State.lean,98,Borrowing
+Proposition 2.2,3,Local isometries in Schmidt frames,Borrowing.sorted_frame,theorem,src/lean/Borrowing/State.lean,108,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.volume_cell,theorem,src/lean/Borrowing/StepIntegral.lean,13,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.cell_measurable,theorem,src/lean/Borrowing/StepIntegral.lean,16,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.cell_integrable,theorem,src/lean/Borrowing/StepIntegral.lean,18,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.step_integrable,theorem,src/lean/Borrowing/StepIntegral.lean,24,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.step_measurable,theorem,src/lean/Borrowing/StepIntegral.lean,28,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.step_total,theorem,src/lean/Borrowing/StepIntegral.lean,32,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.step_positive_total,theorem,src/lean/Borrowing/StepIntegral.lean,37,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.logLift,definition,src/lean/Borrowing/StepIntegral.lean,43,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.lift_measurable,theorem,src/lean/Borrowing/StepIntegral.lean,45,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.lift_sq,theorem,src/lean/Borrowing/StepIntegral.lean,48,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.lift_integrable,theorem,src/lean/Borrowing/StepIntegral.lean,53,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.lift_total,theorem,src/lean/Borrowing/StepIntegral.lean,57,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.lift_sub,theorem,src/lean/Borrowing/StepIntegral.lean,62,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.scaled_copy,theorem,src/lean/Borrowing/StrongConverse.lean,13,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.profileLoss,definition,src/lean/Borrowing/StrongConverse.lean,26,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.three_losses,theorem,src/lean/Borrowing/StrongConverse.lean,28,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.strong_shift_estimate,theorem,src/lean/Borrowing/StrongConverse.lean,33,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.copies_of_strong,theorem,src/lean/Borrowing/StrongConverse.lean,58,Borrowing
+Equation 2.1,4,"Zero cost, support and relative error",Borrowing.suppSize,definition,src/lean/Borrowing/Support.lean,13,Borrowing
+Equation 2.1,4,"Zero cost, support and relative error",Borrowing.rootSum,definition,src/lean/Borrowing/Support.lean,14,Borrowing
+Equation 2.1,4,"Zero cost, support and relative error",Borrowing.flag,definition,src/lean/Borrowing/Support.lean,15,Borrowing
+Equation 2.1,4,"Zero cost, support and relative error",Borrowing.rootSum_pure,theorem,src/lean/Borrowing/Support.lean,17,Borrowing
+Equation 2.1,4,"Zero cost, support and relative error",Borrowing.rootSum_ge_one,theorem,src/lean/Borrowing/Support.lean,21,Borrowing
+Equation 2.1,4,"Zero cost, support and relative error",Borrowing.Catalyst.mass,theorem,src/lean/Borrowing/Support.lean,28,Borrowing
+Equation 2.1,4,"Zero cost, support and relative error",Borrowing.support_bound,theorem,src/lean/Borrowing/Support.lean,32,Borrowing
+Equation 2.1,4,"Zero cost, support and relative error",Borrowing.borrowing_obstruction,theorem,src/lean/Borrowing/Support.lean,51,Borrowing
+Equation 2.1,4,"Zero cost, support and relative error",Borrowing.optimal_obstruction,theorem,src/lean/Borrowing/Support.lean,74,Borrowing
+Equation B.3,27,Area identities and the strict expectation implication,Borrowing.surfaceArea,definition,src/lean/Borrowing/Surface.lean,11,Borrowing
+Equation B.3,27,Area identities and the strict expectation implication,Borrowing.fiber_reduction,theorem,src/lean/Borrowing/Surface.lean,12,Borrowing
+Equation B.3,27,Area identities and the strict expectation implication,Borrowing.graph_reduction,theorem,src/lean/Borrowing/Surface.lean,14,Borrowing
+Equation B.3,27,Area identities and the strict expectation implication,Borrowing.nef_after,theorem,src/lean/Borrowing/Surface.lean,17,Borrowing
+Equation B.3,27,Area identities and the strict expectation implication,Borrowing.kernel_comparison,theorem,src/lean/Borrowing/Surface.lean,26,Borrowing
+Equation B.3,27,Area identities and the strict expectation implication,Borrowing.area_witness,theorem,src/lean/Borrowing/Surface.lean,38,Borrowing
+Equation B.3,27,Area identities and the strict expectation implication,Borrowing.baseArea,definition,src/lean/Borrowing/Surface.lean,42,Borrowing
+Equation B.3,27,Area identities and the strict expectation implication,Borrowing.equalArea,definition,src/lean/Borrowing/Surface.lean,43,Borrowing
+Equation B.3,27,Area identities and the strict expectation implication,Borrowing.mixedArea,definition,src/lean/Borrowing/Surface.lean,46,Borrowing
+Equation B.3,27,Area identities and the strict expectation implication,Borrowing.area_order,theorem,src/lean/Borrowing/Surface.lean,50,Borrowing
+Equation B.3,27,Area identities and the strict expectation implication,Borrowing.rankExcess,definition,src/lean/Borrowing/Surface.lean,73,Borrowing
+Equation B.3,27,Area identities and the strict expectation implication,Borrowing.excess_positive_box,theorem,src/lean/Borrowing/Surface.lean,75,Borrowing
+Equation B.3,27,Area identities and the strict expectation implication,Borrowing.excess_example,theorem,src/lean/Borrowing/Surface.lean,86,Borrowing
+Equation B.3,27,Area identities and the strict expectation implication,Borrowing.expected_strict,theorem,src/lean/Borrowing/Surface.lean,90,Borrowing
+Equation 7.2,20,Limit of simultaneous rank bounds,Borrowing.table_cluster,theorem,src/lean/Borrowing/Tables.lean,13,Borrowing
+Equation 7.2,20,Limit of simultaneous rank bounds,Borrowing.cluster_equality,theorem,src/lean/Borrowing/Tables.lean,18,Borrowing
+Equation 7.2,20,Limit of simultaneous rank bounds,Borrowing.cluster_replication,theorem,src/lean/Borrowing/Tables.lean,24,Borrowing
+Theorem 6.4,13,Rankwise estimates and the product tail,Borrowing.populated_branch,theorem,src/lean/Borrowing/Tail.lean,13,Borrowing
+Theorem 6.4,13,Rankwise estimates and the product tail,Borrowing.sorted_tail,theorem,src/lean/Borrowing/Tail.lean,22,Borrowing
+Theorem 6.4,13,Rankwise estimates and the product tail,Borrowing.tail_le_card,theorem,src/lean/Borrowing/Tail.lean,65,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.rate,definition,src/lean/Borrowing/Tangent.lean,12,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.coefficient,definition,src/lean/Borrowing/Tangent.lean,13,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.clip,definition,src/lean/Borrowing/Tangent.lean,14,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.phase,definition,src/lean/Borrowing/Tangent.lean,15,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.test,definition,src/lean/Borrowing/Tangent.lean,16,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.secant,definition,src/lean/Borrowing/Tangent.lean,17,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.rate_pos,theorem,src/lean/Borrowing/Tangent.lean,21,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.rate_pi,theorem,src/lean/Borrowing/Tangent.lean,26,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.coefficient_pos,theorem,src/lean/Borrowing/Tangent.lean,30,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.coefficient_bound,theorem,src/lean/Borrowing/Tangent.lean,34,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.coefficient_loss,theorem,src/lean/Borrowing/Tangent.lean,39,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.phase_bound,theorem,src/lean/Borrowing/Tangent.lean,45,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.cos_margin,theorem,src/lean/Borrowing/Tangent.lean,56,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.cos_phase_pos,theorem,src/lean/Borrowing/Tangent.lean,74,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.secant_bounds,theorem,src/lean/Borrowing/Tangent.lean,77,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.secant_pos,theorem,src/lean/Borrowing/Tangent.lean,84,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.test_bounds,theorem,src/lean/Borrowing/Tangent.lean,87,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.secant_identity,theorem,src/lean/Borrowing/Tangent.lean,92,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.phase_sub,theorem,src/lean/Borrowing/Tangent.lean,99,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.phase_lipschitz,theorem,src/lean/Borrowing/Tangent.lean,102,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.test_difference,theorem,src/lean/Borrowing/Tangent.lean,115,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.secant_difference,theorem,src/lean/Borrowing/Tangent.lean,122,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.difference_bound,theorem,src/lean/Borrowing/Tangent.lean,130,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.test_lipschitz,theorem,src/lean/Borrowing/Tangent.lean,145,Borrowing
+Lemma 5.1,8,Tangent test and its increments,Borrowing.secant_lipschitz,theorem,src/lean/Borrowing/Tangent.lean,150,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.tent,definition,src/lean/Borrowing/Tent.lean,14,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.tentArea,definition,src/lean/Borrowing/Tent.lean,15,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.tentKernel,definition,src/lean/Borrowing/Tent.lean,16,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.tent_continuous,theorem,src/lean/Borrowing/Tent.lean,18,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.tent_nonneg,theorem,src/lean/Borrowing/Tent.lean,20,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.tent_zero,theorem,src/lean/Borrowing/Tent.lean,22,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.tent_compact,theorem,src/lean/Borrowing/Tent.lean,24,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.integrable_tent,theorem,src/lean/Borrowing/Tent.lean,29,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.tent_positive,theorem,src/lean/Borrowing/Tent.lean,32,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.kernel_nonnegative,theorem,src/lean/Borrowing/Tent.lean,36,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.kernel_off,theorem,src/lean/Borrowing/Tent.lean,39,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.kernel_continuous,theorem,src/lean/Borrowing/Tent.lean,42,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.kernel_integrable,theorem,src/lean/Borrowing/Tent.lean,45,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.kernel_unit,theorem,src/lean/Borrowing/Tent.lean,48,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.kernel_bound,theorem,src/lean/Borrowing/Tent.lean,53,Borrowing
+Theorem A.1,23,Smoothing and strong convergence,Borrowing.kernel_movement,theorem,src/lean/Borrowing/Tent.lean,58,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.lower_half,theorem,src/lean/Borrowing/Thirds.lean,13,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.upper_half,theorem,src/lean/Borrowing/Thirds.lean,27,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.binary_level,theorem,src/lean/Borrowing/Thirds.lean,33,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.lower_total,theorem,src/lean/Borrowing/Thirds.lean,36,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.upper_total,theorem,src/lean/Borrowing/Thirds.lean,55,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.third_level,theorem,src/lean/Borrowing/Thirds.lean,71,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.third_first,theorem,src/lean/Borrowing/Thirds.lean,78,Borrowing
+Equation A.4,24,Dyadic shell construction and tripling obstruction,Borrowing.raw_third,theorem,src/lean/Borrowing/Thirds.lean,85,Borrowing
+Equation 6.17,16,Threshold rounding and missing branches,Borrowing.hits,definition,src/lean/Borrowing/Thresholds.lean,13,Borrowing
+Equation 6.17,16,Threshold rounding and missing branches,Borrowing.hits_card,theorem,src/lean/Borrowing/Thresholds.lean,15,Borrowing
+Equation 6.17,16,Threshold rounding and missing branches,Borrowing.hits_rank,theorem,src/lean/Borrowing/Thresholds.lean,19,Borrowing
+Equation 6.17,16,Threshold rounding and missing branches,Borrowing.floor_count,theorem,src/lean/Borrowing/Thresholds.lean,39,Borrowing
+Equation 6.17,16,Threshold rounding and missing branches,Borrowing.branchCount,definition,src/lean/Borrowing/Thresholds.lean,51,Borrowing
+Equation 6.17,16,Threshold rounding and missing branches,Borrowing.if_active,theorem,src/lean/Borrowing/Thresholds.lean,53,Borrowing
+Equation 6.17,16,Threshold rounding and missing branches,Borrowing.if_absent,theorem,src/lean/Borrowing/Thresholds.lean,64,Borrowing
+Equation 6.17,16,Threshold rounding and missing branches,Borrowing.if_zero,theorem,src/lean/Borrowing/Thresholds.lean,73,Borrowing
+Equation 6.17,16,Threshold rounding and missing branches,Borrowing.count_nonneg,theorem,src/lean/Borrowing/Thresholds.lean,76,Borrowing
+Equation 6.17,16,Threshold rounding and missing branches,Borrowing.count_le_size,theorem,src/lean/Borrowing/Thresholds.lean,80,Borrowing
+Equation 6.17,16,Threshold rounding and missing branches,Borrowing.productCount,definition,src/lean/Borrowing/Thresholds.lean,84,Borrowing
+Equation 6.17,16,Threshold rounding and missing branches,Borrowing.count_rank,theorem,src/lean/Borrowing/Thresholds.lean,86,Borrowing
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.forced_shift,theorem,src/lean/Borrowing/Tiny.lean,14,Borrowing.All
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.directChange,definition,src/lean/Borrowing/Tiny.lean,25,Borrowing.All
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.uncapped_shift,theorem,src/lean/Borrowing/Tiny.lean,27,Borrowing.All
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.tinySplit,definition,src/lean/Borrowing/Tiny.lean,40,Borrowing.All
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.tiny_shift,theorem,src/lean/Borrowing/Tiny.lean,45,Borrowing.All
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.tiny_entropy,theorem,src/lean/Borrowing/Tiny.lean,62,Borrowing.All
+Equation 6.4,11,"Clipping before centering, including a failed uncapped input",Borrowing.tiny_failure,theorem,src/lean/Borrowing/Tiny.lean,74,Borrowing.All
+Proposition 6.8,17,Exact entropy equality and the top entry,Borrowing.branch_peak,theorem,src/lean/Borrowing/TopEntry.lean,13,Borrowing
+Proposition 6.8,17,Exact entropy equality and the top entry,Borrowing.cell_lower,theorem,src/lean/Borrowing/TopEntry.lean,24,Borrowing
+Proposition 6.8,17,Exact entropy equality and the top entry,Borrowing.high_origin,theorem,src/lean/Borrowing/TopEntry.lean,30,Borrowing
+Proposition 6.8,17,Exact entropy equality and the top entry,Borrowing.sine_origin,theorem,src/lean/Borrowing/TopEntry.lean,42,Borrowing
+Proposition 6.8,17,Exact entropy equality and the top entry,Borrowing.sine_slower,theorem,src/lean/Borrowing/TopEntry.lean,55,Borrowing
+Proposition 6.8,17,Exact entropy equality and the top entry,Borrowing.exact_sine_pair,theorem,src/lean/Borrowing/TopEntry.lean,75,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.coupledDifference,definition,src/lean/Borrowing/Transport.lean,14,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.interval_matching,theorem,src/lean/Borrowing/Transport.lean,17,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.cells_bound,theorem,src/lean/Borrowing/Transport.lean,45,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.replacement,theorem,src/lean/Borrowing/Transport.lean,50,Borrowing
+Lemma 6.1,10,"Finite cells, completion and the replacement bound",Borrowing.finite_transport,theorem,src/lean/Borrowing/Transport.lean,64,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.treeForm,definition,src/lean/Borrowing/TreeForm.lean,13,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.levelRadius,definition,src/lean/Borrowing/TreeForm.lean,16,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.level_radius_sq,theorem,src/lean/Borrowing/TreeForm.lean,19,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.unit_range,theorem,src/lean/Borrowing/TreeForm.lean,23,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.level_radius_unit,theorem,src/lean/Borrowing/TreeForm.lean,27,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.raw_to_levels,theorem,src/lean/Borrowing/TreeForm.lean,33,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.tree_abs,theorem,src/lean/Borrowing/TreeForm.lean,48,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.levelList,definition,src/lean/Borrowing/TreeForm.lean,58,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.radial_at,theorem,src/lean/Borrowing/TreeForm.lean,61,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.radial_root,theorem,src/lean/Borrowing/TreeForm.lean,65,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.radial_mass,theorem,src/lean/Borrowing/TreeForm.lean,68,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.radial_unit,theorem,src/lean/Borrowing/TreeForm.lean,76,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.radial_edge,theorem,src/lean/Borrowing/TreeForm.lean,82,Borrowing
+Proposition A.2,24,Tree optimum and maximal eigenvalue,Borrowing.radial_form,theorem,src/lean/Borrowing/TreeForm.lean,97,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.logarithm_independence,theorem,src/lean/Borrowing/TwoLogs.lean,14,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.real_generator,theorem,src/lean/Borrowing/TwoLogs.lean,24,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.two_logs_dense,theorem,src/lean/Borrowing/TwoLogs.lean,36,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.stableShifts,definition,src/lean/Borrowing/TwoLogs.lean,48,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.stable_copy,theorem,src/lean/Borrowing/TwoLogs.lean,63,Borrowing
+Equation A.2,23,Translation continuity from two scales,Borrowing.vanishing_copy,theorem,src/lean/Borrowing/TwoLogs.lean,70,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.budget,definition,src/lean/Borrowing/Uniform.lean,16,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.budget_nonneg,theorem,src/lean/Borrowing/Uniform.lean,18,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.best_nonneg,theorem,src/lean/Borrowing/Uniform.lean,21,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.optimal_lower,theorem,src/lean/Borrowing/Uniform.lean,24,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.uniform_entropy_estimate,theorem,src/lean/Borrowing/Uniform.lean,31,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.borrowing_estimate,theorem,src/lean/Borrowing/Uniform.lean,43,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.log_rank_limit,theorem,src/lean/Borrowing/Uniform.lean,49,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.error_limit,theorem,src/lean/Borrowing/Uniform.lean,52,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.from_bounds,theorem,src/lean/Borrowing/Uniform.lean,56,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.entropy_limits,theorem,src/lean/Borrowing/Uniform.lean,68,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.borrowing_limits,theorem,src/lean/Borrowing/Uniform.lean,77,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.extended,definition,src/lean/Borrowing/UniformCopy.lean,13,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.extended_at,theorem,src/lean/Borrowing/UniformCopy.lean,15,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.extended_off,theorem,src/lean/Borrowing/UniformCopy.lean,18,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.extended_monotone,theorem,src/lean/Borrowing/UniformCopy.lean,21,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.extended_sum,theorem,src/lean/Borrowing/UniformCopy.lean,31,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.branch_pure,theorem,src/lean/Borrowing/UniformCopy.lean,40,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.branch_uniform,theorem,src/lean/Borrowing/UniformCopy.lean,58,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.expanded_uniform,theorem,src/lean/Borrowing/UniformCopy.lean,72,Borrowing
+Equation 3.1,5,Replication as translation on the log axis,Borrowing.expanded_pure,theorem,src/lean/Borrowing/UniformCopy.lean,81,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.gap,definition,src/lean/Borrowing/Upper.lean,14,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.gap_nonneg,theorem,src/lean/Borrowing/Upper.lean,16,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.gap_le_card,theorem,src/lean/Borrowing/Upper.lean,18,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.gap_le_log,theorem,src/lean/Borrowing/Upper.lean,22,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.gap_pure,theorem,src/lean/Borrowing/Upper.lean,26,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.difference_length,theorem,src/lean/Borrowing/Upper.lean,29,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.upper_before_scaling,theorem,src/lean/Borrowing/Upper.lean,39,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.upperBudget,definition,src/lean/Borrowing/Upper.lean,50,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.upper_budget_nonneg,theorem,src/lean/Borrowing/Upper.lean,52,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.large_rank,theorem,src/lean/Borrowing/Upper.lean,56,Borrowing
+Theorem 1.1,2,"Distance, entropy gap and uniform bounds",Borrowing.entropy_upper,theorem,src/lean/Borrowing/Upper.lean,61,Borrowing
+Equation 5.8,9,Equality and cancellation in the displacement,Borrowing.signedRate,definition,src/lean/Borrowing/Velocity.lean,13,Borrowing
+Equation 5.8,9,Equality and cancellation in the displacement,Borrowing.abs_signed,theorem,src/lean/Borrowing/Velocity.lean,15,Borrowing
+Equation 5.8,9,Equality and cancellation in the displacement,Borrowing.drift,definition,src/lean/Borrowing/Velocity.lean,18,Borrowing
+Equation 5.8,9,Equality and cancellation in the displacement,Borrowing.drift_freeze,theorem,src/lean/Borrowing/Velocity.lean,21,Borrowing
+Equation 5.8,9,Equality and cancellation in the displacement,Borrowing.signed_product,theorem,src/lean/Borrowing/Velocity.lean,47,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.wave,definition,src/lean/Borrowing/Wave.lean,15,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.slope,definition,src/lean/Borrowing/Wave.lean,16,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.sample,definition,src/lean/Borrowing/Wave.lean,17,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.frequency,definition,src/lean/Borrowing/Wave.lean,18,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.raw,definition,src/lean/Borrowing/Wave.lean,19,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.wave_diff,theorem,src/lean/Borrowing/Wave.lean,23,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.wave_nonneg,theorem,src/lean/Borrowing/Wave.lean,31,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.wave_left,theorem,src/lean/Borrowing/Wave.lean,35,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.wave_right,theorem,src/lean/Borrowing/Wave.lean,39,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.slope_bound,theorem,src/lean/Borrowing/Wave.lean,45,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.sin_remainder,theorem,src/lean/Borrowing/Wave.lean,47,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.cos_remainder,theorem,src/lean/Borrowing/Wave.lean,58,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.translated_wave,theorem,src/lean/Borrowing/Wave.lean,62,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.translated_square,theorem,src/lean/Borrowing/Wave.lean,80,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.sin_chord,theorem,src/lean/Borrowing/Wave.lean,98,Borrowing
+Equation 1.1,2,"Shifted half-wave, ordered samples and normalization",Borrowing.sample_antitone,theorem,src/lean/Borrowing/Wave.lean,110,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.logMassAverage,definition,src/lean/Borrowing/WeakLaw.lean,13,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.move_location,theorem,src/lean/Borrowing/WeakLaw.lean,16,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.approximate_location,theorem,src/lean/Borrowing/WeakLaw.lean,30,Borrowing
+Theorem 5.3,9,Weak law of scaled information,Borrowing.weak_log_mass,theorem,src/lean/Borrowing/WeakLaw.lean,41,Borrowing
+Equation A.1,23,Information and log rank,Borrowing.weighted_step,theorem,src/lean/Borrowing/WeightedStep.lean,13,Borrowing
+Equation A.1,23,Information and log rank,Borrowing.cell_test_integrable,theorem,src/lean/Borrowing/WeightedStep.lean,29,Borrowing
+Equation A.1,23,Information and log rank,Borrowing.weighted_rank,theorem,src/lean/Borrowing/WeightedStep.lean,37,Borrowing
