@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Where Did the Other Points Go? · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="cubic-lifts-companion.pdf">Companion <span>PDF</span></a>
+   <a href="cubic-lifts.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Five lines"><span aria-hidden="true">01</span><b>Five lines</b></a>
+ <a href="#tilt" title="Choose a tilt"><span aria-hidden="true">02</span><b>Choose a tilt</b></a>
+ <a href="#read" title="Find the heights"><span aria-hidden="true">03</span><b>Find the heights</b></a>
+ <a href="#recover" title="Recover the digits"><span aria-hidden="true">04</span><b>Recover the digits</b></a>
+ <a href="#zero" title="Two zeros"><span aria-hidden="true">05</span><b>Two zeros</b></a>
+ <a href="#obstruction" title="Why 37 fails"><span aria-hidden="true">06</span><b>Why 37 fails</b></a>
+ <a href="#count" title="How many tilts?"><span aria-hidden="true">07</span><b>How many tilts?</b></a>
+ <a href="#price" title="Cost and limits"><span aria-hidden="true">08</span><b>Cost and limits</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Cubic equations · A puzzle with ten counters</p>
+   <h1 id="title">Where did the five points land?</h1>
+   <p class="standfirst">Two hidden numbers place dots on a grid. Choose one tilt. Each dot gives an arrow set by its line. Can a single exact sum of those arrows reveal both numbers?</p>
+   <p class="guide-note">First try a clue from the sum. Five lines have a dot each. Five more dots land together on one line. Compare the first four counts with the count on line 21. All four differences are −5. Which line got the group? Is any line empty?</p>
+   <div class="paths-in"><a href="#tilt">Choose a tilt</a><a href="#obstruction">Try the obstruction</a><a href="cubic-lifts-companion.pdf#page=1">Use paper counters</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Five labelled strips">
+   <p class="cap">Which line got five more?</p>
+   <div id="counterView"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 196" role="img" aria-label="Five labelled lines and four negative comparisons"><title>Five labelled lines and four negative comparisons</title><desc>One dot is known on each strip. Each comparison with line 21 is minus five.</desc><rect width="460" height="196" rx="5" fill="#112f40"/><g font-family="system-ui,sans-serif" font-size="18" text-anchor="middle" fill="#fcfaf4"><g transform="translate(0,0)"><text x="230" y="28" fill="#a8dcff" font-weight="600">Before the reveal</text><rect x="14" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="50" y="69">1</text><circle cx="31" cy="94" r="5" fill="#eee8dd"/><text x="50" y="169" fill="#fff9ef">−5</text><rect x="104" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="140" y="69">6</text><circle cx="121" cy="94" r="5" fill="#eee8dd"/><text x="140" y="169" fill="#fff9ef">−5</text><rect x="194" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="230" y="69">11</text><circle cx="211" cy="94" r="5" fill="#eee8dd"/><text x="230" y="169" fill="#fff9ef">−5</text><rect x="284" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="320" y="69">16</text><circle cx="301" cy="94" r="5" fill="#eee8dd"/><text x="320" y="169" fill="#fff9ef">−5</text><rect x="374" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#97dbff" stroke-width="2"/><text x="410" y="69">21</text><circle cx="391" cy="94" r="5" fill="#eee8dd"/><text x="410" y="169" fill="#97dbff">Ref.</text></g></g></svg></div>
+   <p class="key">Solid dot · one guaranteed point &nbsp; Ring · one extra<br>Ref. · the last count is subtracted from each of the others.</p>
+   <div class="live">
+    <div class="buttons choices" id="guesses" aria-label="Predict the landing line" role="group">
+     <button type="button">1</button><button type="button">6</button><button type="button">11</button><button type="button">16</button><button type="button">21</button>
+    </div>
+    <p id="answer" aria-live="polite">Choose a label to reveal the counts.</p>
+    <div class="buttons"><button type="button" id="move" disabled>Move the five to 11</button>
+    <button type="button" id="again">Cover again</button></div>
+   </div>
+  </div>
+ </div>
+ <div class="paper-route" id="offline">Paper route · The exercises below include all the starting data and checks. If the controls do not appear, continue with the paper route.</div>
+ <div class="explain" id="reveal">
+  <h2>Why four negative readings?</h2>
+  <div class="spread">
+   <div><p>The counts must be 1, 1, 1, 1, 6. No strip is empty. Lines 1, 6, 11, 16 missed the group. Move it to 11 and the record becomes 0, 0, 5, 0. Just two counts moved, but all four comparisons changed.</p>
+    <p>Put an arrow at each label on a 25-step dial. The five arrows one fifth-turn apart sum to zero. Replacing arrow 21 by the negative of the other four turns its count into a subtraction. The exact answer is supplied as signed integer weights on the remaining ticks.</p></div>
+   <figure class="paperFigure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 380" role="img" aria-label="The five points land on line 21, then on line 11"><title>The five points land on line 21, then on line 11</title><desc>The counts are 1, 1, 1, 1, 6 and then 1, 1, 6, 1, 1. The four comparisons go from four negatives to a single plus five at 11.</desc><rect width="460" height="380" rx="5" fill="#112f40"/><g font-family="system-ui,sans-serif" font-size="18" text-anchor="middle" fill="#fcfaf4"><g transform="translate(0,0)"><text x="230" y="28" fill="#a8dcff" font-weight="600">Group on line 21</text><rect x="14" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="50" y="69">1</text><circle cx="31" cy="94" r="5" fill="#eee8dd"/><text x="50" y="169" fill="#fff9ef">−5</text><rect x="104" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="140" y="69">6</text><circle cx="121" cy="94" r="5" fill="#eee8dd"/><text x="140" y="169" fill="#fff9ef">−5</text><rect x="194" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="230" y="69">11</text><circle cx="211" cy="94" r="5" fill="#eee8dd"/><text x="230" y="169" fill="#fff9ef">−5</text><rect x="284" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="320" y="69">16</text><circle cx="301" cy="94" r="5" fill="#eee8dd"/><text x="320" y="169" fill="#fff9ef">−5</text><rect x="374" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#97dbff" stroke-width="2"/><text x="410" y="69">21</text><circle cx="391" cy="94" r="5" fill="#eee8dd"/><text x="410" y="169" fill="#97dbff">Ref.</text><circle cx="410" cy="94" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="429" cy="94" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="391" cy="118" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="410" cy="118" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="429" cy="118" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/></g><g transform="translate(0,184)"><text x="230" y="28" fill="#a8dcff" font-weight="600">Group on line 11</text><rect x="14" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="50" y="69">1</text><circle cx="31" cy="94" r="5" fill="#eee8dd"/><text x="50" y="169" fill="#fff9ef">0</text><rect x="104" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="140" y="69">6</text><circle cx="121" cy="94" r="5" fill="#eee8dd"/><text x="140" y="169" fill="#fff9ef">0</text><rect x="194" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="230" y="69">11</text><circle cx="211" cy="94" r="5" fill="#eee8dd"/><text x="230" y="169" fill="#fff9ef">+5</text><circle cx="230" cy="94" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="249" cy="94" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="211" cy="118" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="230" cy="118" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="249" cy="118" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><rect x="284" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="320" y="69">16</text><circle cx="301" cy="94" r="5" fill="#eee8dd"/><text x="320" y="169" fill="#fff9ef">0</text><rect x="374" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#97dbff" stroke-width="2"/><text x="410" y="69">21</text><circle cx="391" cy="94" r="5" fill="#eee8dd"/><text x="410" y="169" fill="#97dbff">Ref.</text></g></g></svg><figcaption>Each blue ring is one extra point. The two rows use the same reference.</figcaption></figure>
+  </div>
+  <p>At a useful tilt two groups each give one equation for the hidden digits. The hard step is keeping them apart. The dial alone proves neither that such a tilt exists nor that a rounded picture can be read exactly. <a href="cubic-lifts.pdf#page=4">See why the weights are unique</a>.</p>
+ </div>
+</section>
+<section id="tilt" tabindex="-1">
+ <p class="kicker">02 · A decision before the observation</p>
+ <h2>Find two different horizontal coordinates</h2>
+ <p>Mark all dots satisfying <b>y² = x³ + ax + b</b> modulo the prime p. On the larger grid the rule uses A, B modulo q = p<sup>e</sup>. Only their remainders a, b are known. Project onto the label <b>y − Mx</b>. Which tilt will make two groups move together on separate lines?</p>
+ <div class="live">
+  <div class="controls">
+   <h3>Guided runs</h3>
+   <div class="buttons" id="presets">
+    <button type="button" data-preset="first">41 · I</button>
+    <button type="button" data-preset="second">41 · II</button>
+    <button type="button" data-preset="last">5 · Last slot</button>
+    <button type="button" data-preset="odd">5 · Odd depth</button>
+    <button type="button" data-preset="broken">5 · Forged record</button>
+    <button type="button" data-preset="blocked">37 · No pair</button>
+    <button type="button" data-preset="sharp">43 · Two tilts</button>
+   </div>
+   <h3>Build a free instance</h3>
+   <p id="domain">Enter a prime from 5 to 499, depth at least 2 and two residues. Use <b>auto</b> or a whole slope M. This calculator limits q to 250,000. The theorem has no depth cap.</p>
+   <form id="design">
+    <div class="fields">
+     <label>Prime p<input inputmode="numeric" id="prime" value="41"></label>
+     <label>Depth e<input inputmode="numeric" id="depth" value="2"></label>
+     <label>Residue a<input inputmode="numeric" id="coeffA" value="1"></label>
+     <label>Residue b<input inputmode="numeric" id="coeffB" value="1"></label>
+     <label>Slope M<input id="slope" value="auto" spellcheck="false"></label>
+    </div>
+    <div class="buttons"><button type="submit" class="action">Test this reduction</button><button type="button" id="restore">Restore 41 · I</button></div>
+   </form>
+   <p id="designStatus" class="note" role="status"></p>
+  </div>
+  <div id="choice" class="spread">
+   <div>
+    <p class="kicker" id="chosen"></p>
+    <p id="smallClue"></p>
+    <form id="predict" class="buttons">
+     <label>Predict a slope<input id="prediction" inputmode="numeric" autocomplete="off" placeholder="Optional"></label>
+     <button class="action" type="submit">Find contacts</button>
+    </form>
+    <div id="chosenRows" aria-live="polite"></div>
+   </div>
+   <figure id="gridBox">
+    <div id="grid"></div>
+    <figcaption>Each dot is a reduced solution. After selection blue rings are the two ordinary points used. Plum triangles flag flexes. Axes show least residues, with y increasing upwards.</figcaption>
+   </figure>
+  </div>
+  <div id="markList"></div>
+ </div>
+ <div class="paper">
+ <h3>On paper · First repeated tilt at 41</h3>
+ <p>Take a = b = 1. At x = 0, 3, 5, 6 the smaller of the two opposite slopes is 20, 13, 18, 13 respectively. Skip empty ordinates, zero slopes and flexes. The first repetition is 13. For the points (3, 20), (6, 31), check 2y · 13 = 3x² + 1 modulo 41. The labels are 22 and 35. The two rows are (3, 1) and (6, 1), with determinant −3.</p>
+ </div>
+ <p>The contact test is 3x² + a = 2my and the ordinary test is 3x − m² ≠ 0 modulo p. At depth two a move x → x + ps on a fixed line changes the equation by ps(3x² + a − 2my) modulo p². At a contact all p moves work on one line. Different x give different clues. <a href="cubic-lifts-companion.pdf#page=3">Make the small grid</a> · <a href="cubic-lifts.pdf#page=6">Search rule</a> · <a href="cubic-lifts.pdf#page=7">A flex can be replaced</a>.</p>
+</section>
+<section id="read" tabindex="-1">
+ <p class="kicker">03 · One exact harmonic</p>
+ <h2>Read the answer with the digits hidden</h2>
+ <p>One dot contributes the arrow at its line label. Think of the sum as a list of exact integer coefficients. The notation <b>145=41</b> gives exponent 145 coefficient 41. All unlisted coefficients are zero. This input can have (p − 1)p<sup>e−1</sup> entries.</p>
+ <div class="live">
+  <p id="needPair" class="note"></p>
+  <div id="source" class="controls">
+   <h3 id="sourceLabel">Choose a record</h3>
+   <div class="buttons">
+    <button type="button" id="exercise" class="action">Request guided record</button>
+    <button type="button" id="random">Make a fresh hidden lift</button>
+   </div>
+   <details id="make"><summary>Enter your own lift and hide it</summary>
+    <form class="buttons" id="makeForm">
+     <label>A<input id="liftA" inputmode="numeric" autocomplete="off"></label>
+     <label>B<input id="liftB" inputmode="numeric" autocomplete="off"></label>
+     <button type="submit">Build and cover</button>
+    </form>
+   </details>
+   <details id="manual"><summary>Supply an exact record or change a term</summary>
+    <form id="manualForm">
+     <label for="custom">Space-separated exponent=coefficient pairs</label>
+     <textarea id="custom" rows="3" spellcheck="false"></textarea>
+     <div class="buttons"><button type="submit">Use supplied record</button><button id="copy" type="button">Load current terms</button></div>
+    </form>
+   </details>
+  </div>
+  <p id="acquisitionError" role="alert"></p>
+  <div id="recordBox">
+   <h3>Available to the decoder</h3>
+   <p id="recordTitle" class="note"></p>
+   <pre id="record" tabindex="0" aria-label="All nonzero power coefficients"></pre>
+   <div class="buttons"><button id="tamper" type="button">Add 1 to a spare term</button><button id="undoTamper" type="button">Undo that edit</button></div>
+   <p id="clue"></p>
+   <form id="locate" class="buttons">
+    <label>Predict the first height<input id="heightGuess" inputmode="numeric" autocomplete="off" placeholder="Optional"></label>
+    <button type="submit" class="action">Read both heights</button>
+   </form>
+   <p id="heightStatus" role="status"></p>
+   <div id="readings"></div>
+  </div>
+ </div>
+ <div class="paper">
+  <h3>On paper · Cover the answer</h3>
+  <p>For 41 at depth two try <b>158=41 350=41</b>. Sort by remainder, keeping bases 22 and 35 in that order. The heights are 350 = 22 + 41 × 8 and 158 = 35 + 41 × 3. Change the reply to <b>145=41 814=41</b>. Now the heights are 145 and 814, at slots 3 and 19.</p>
+ </div>
+ <h3>Why does the rule change?</h3>
+ <p>With h = q/p, compare labels l, l+h, …, l+(p−1)h. Append zero at the reference position. A marked residue has one varying block. At even depth choose the unique maximum. At odd depth choose the unique entry equal to the mean. A second reading uses only odd comparisons. In the special block a single odd entry marks its slot, while p−1 odd entries point to the reference.</p>
+ <p>Try the separate depth-three example at 5 with a = b = M = 1. On lines 6, 31, 56, 81, 106 the counts are 11, 1, 1, 11, 6. The comparisons are 5, −5, −5, 5, 0. Both maxima are wrong. The mean is zero, at 106. <a href="cubic-lifts.pdf#page=5">Square counts</a> · <a href="cubic-lifts-companion.pdf#page=7">Why the tie happens</a>.</p>
+</section>
+<section id="recover" tabindex="-1">
+ <p class="kicker">04 · Check all coordinates</p>
+ <h2>Recover two new digits at a time</h2>
+ <p>For the first step write A = a + pu and B = b + pv. At the old horizontal coordinate x use the measured label T. Form <b>((Mx + T)² − (x³ + ax + b))/p</b> and reduce modulo p. It must equal xu + v. Subtract the two clues to find u, then substitute for v.</p>
+ <div class="live">
+  <p class="note" id="needRead"></p>
+  <div id="trialBox">
+   <div id="equations"></div>
+   <p>Predict the digits, then compare the complete regenerated input. Only a successful comparison uncovers the coefficients.</p>
+   <button type="button" class="action" id="verify">Solve and verify</button>
+  </div>
+  <div id="checked" aria-live="polite"></div>
+ </div>
+ <div class="paper">
+  <h3>On paper · Try both records</h3>
+  <p>For the first record the quotients are 3690 and 1353, both multiples of 41. For the second they are 825 and 19401. The new clues 3u + v = 5 and 6u + v = 8 give u = 1, v = 2 modulo 41. Check (42, 83) by recovering the two nonzero entries at 145 and 814. A spare term 0=1 spoils the check. A fresh pair of slots i, j from 0 to 39 gives a new puzzle with exponents 22 + 41i and 35 + 41j.</p>
+ </div>
+ <p>For all depths use the discriminant of x³ − M²x² + (A − 2MT)x + B − T². It vanishes on the lifted tangent. Divide each residual by the current place value and then by 4(3x − m²)³ modulo p. The resulting right sides use the same two rows at every step.</p>
+ <p>Two clues can survive a forged reply. At 5 with M = 1, a = b = 1 the terms <b>3=5 11=5 12=5</b> look plausible. The third group must be at 17 instead. <a href="cubic-lifts-companion.pdf#page=5">Check the third group</a> · <a href="cubic-lifts.pdf#page=6">Construction Algorithm</a> · <a href="cubic-lifts.pdf#page=14">Both 41 calculations</a>.</p>
+</section>
+
+<section id="zero" tabindex="-1">
+ <p class="kicker">05 · Control experiment</p>
+ <h2>Did a zero come from an empty line?</h2>
+ <div class="spread">
+  <div><p>Project onto x at 5². On x = 1 the first equation below requires y² = 3 modulo 25, impossible already modulo 5. On each line x = 0, 5, 10, 15, 20 there are two points. Their ten arrows cancel in two complete sets of five directions.</p>
+   <p>Now change the reduction. Predict whether the same zero sum still requires line 1 to be empty.</p></div>
+  <div class="controls">
+   <div class="live">
+    <label>Equation<select id="zeroChoice"><option value="1">y² = x³ + x + 1</option><option value="4">y² = x³ + x + 4</option></select></label>
+    <label>Inspect line x<input type="number" min="0" max="24" step="1" id="line" value="1"></label>
+    <div id="zeroPlot"></div><p id="zeroAnswer" aria-live="polite"></p>
+   </div>
+   <div class="paper"><p>At (1, 1) the repeated counts are 2, 0, 2, 2, 2. At (1, 4) they are 2, 2, 2, 2, 0. Line 1 now has y = 9 and 16. Both full sums vanish.</p></div>
+  </div>
+ </div>
+ <h3>What if we had asked only for x?</h3>
+ <p>For a fixed reduction, the x harmonic and the whole x profile leave exactly the same candidates. Count the roots of x³ + ax + b modulo p. Zero roots leave every pair possible, one root leaves p<sup>e−1</sup> pairs and two or more leave just one. At (41, 1, 1) and depth two all 1,681 lifts tie.</p>
+ <div class="live">
+  <p id="horizontal" class="note"></p>
+  <button type="button" id="compareX">Compare the verified lift with a one-digit change</button>
+  <p id="compareResult" role="status"></p>
+ </div>
+ <p><a href="cubic-lifts.pdf#page=15">Two causes for a zero</a> · <a href="cubic-lifts.pdf#page=8">Exact count of survivors</a>.</p>
+</section>
+<section id="obstruction" tabindex="-1">
+ <p class="kicker">06 · Failure in every direction</p>
+ <h2>At 37 the tie depends on the question</h2>
+ <p>Use y² = x³ + 9 modulo 37. Each finite slope has at most one contact abscissa r. Choose r = 0 if there is none. Move (A, B) by 37(1, −r) at depth two. The change vanishes over every contact, and simple points still give one lift per eligible line.</p>
+ <div class="live controls">
+  <label>Direction at depth two<select id="directions"></select></label>
+  <p id="collision" role="status"></p>
+  <div id="crosscheck"></div>
+  <details><summary>Inspect both count lists</summary><pre id="lists" tabindex="0"></pre></details>
+ </div>
+ <p>At slope 1, r = 8. Try (0, 9) and (37, 1082). All 1,369 counts agree. At slope 3 the row uses r = 30 and separates that pair. Taken together, slopes 1 and 3 work at every depth. This rules out a single pair tied for every question.</p>
+ <p>If the coefficient of y is a multiple of 37 and the other coefficient is a unit, a contact would require x³ = −9 modulo 37. That is impossible since (−9)¹² leaves 26. This covers the other chart as well. <a href="cubic-lifts.pdf#page=11">Read the proof</a> · <a href="cubic-lifts-companion.pdf#page=9">Try the two clues</a>.</p>
+</section>
+<section id="count" tabindex="-1">
+ <p class="kicker">07 · How much freedom is there?</p>
+ <h2>Count the successful tilts</h2>
+ <p>A nonzero reduced slope counts if its contacts have two different horizontal coordinates. Count both signs. For every smooth short cubic over a prime p ≥ 41 at least 2p/43 slopes work. The chosen slope works for all depths and all its extensions, before any lifted digit is known.</p>
+ <div class="live">
+  <h3>Your reduction from step 2</h3>
+  <p id="useful" class="note"></p>
+  <h3>Independent census · Choose a field</h3>
+  <div class="controls">
+   <label>Prime in the finite proof<select id="fieldChoice"></select></label>
+   <p id="fieldCounts" role="status"></p>
+  </div>
+ </div>
+ <p>At p = 43, a = 20, b = 40 only 15 and 28 work. The points at 15 are (18, 13) and (25, 13). So 43 × 2 = 2 × 43. This is sharp. Some smaller primes work too. The failure at 37 concerns a particular equation.</p>
+ <div class="table">
+ <table><caption>83 primes from 41 to 499</caption>
+ <thead><tr><th>Count</th><th>What was counted?</th></tr></thead>
+ <tbody><tr><td>7,008,920</td><td>All smooth ordered coefficient pairs</td></tr>
+ <tr><td>42,916</td><td>Orbits under (a, b) → (s⁴a, s⁶b), s nonzero</td></tr>
+ <tr><td>43,508</td><td>Certificate slots, including duplicates and 332 singular slots</td></tr>
+ <tr><td>353,212</td><td>Checked triples of one slope and two abscissae</td></tr></tbody></table></div>
+ <p>For p ≥ 503 a separate proof bounds how often a slope can occur only once. It uses a cubic and an eighth-degree polynomial. The finite table by itself gives no infinite guarantee. <a href="cubic-lifts.pdf#page=9">Character estimate</a> · <a href="cubic-lifts.pdf#page=10">Certificate</a> · <a href="tests/data/coverage.csv">All field totals</a>.</p>
+</section>
+<section id="price" tabindex="-1">
+ <p class="kicker">08 · Information and cost</p>
+ <h2>What did one answer buy?</h2>
+ <p>The reduction and the coordinate labels were supplied. The fast search uses a table of squares and a scan over p possible abscissae. Acquisition and full verification can each scan a grid using square-root lists in order q word operations. The two crucial strips each use q/p positions.</p>
+ <div class="live"><p id="budget" class="note"></p></div>
+ <h3>Keeping two short labels</h3>
+ <p>At 41² keep two six-bit labels. For each marked strip number the positions 0 to 40. Add 40 to each position in binary without carries. Add the resulting words at odd entries in the same way. At slot 3 this gives 000011 XOR 101000 = 101011, or 43. The full block of labels sums to zero, so omitting the final label still lets us find it. The mask changes with depth. The fixed linear record uses at most three bits beyond the counting bound after exact acquisition.</p>
+ <h3>What disappears with phase?</h3>
+ <p>The 41 exercise has exactly two contacts. Both are ordinary and at different x. Moving both heights by the same multiple of 41 preserves the length of the sum. Exactly 41 pairs share each length at depth two. More contacts can change this rule. Three shifted intensities using a calibrated reference are three extra observations.</p>
+ <div class="live">
+  <button id="rotate" type="button">Shift both 41 labels one place</button>
+  <p id="turned" role="status"></p>
+ </div>
+ <h3>Can a small measurement error change the answer?</h3>
+ <p>Compare the 41 records with heights (883, 35) and (924, 76). Both labels advance by 41. The two arrows in each record almost cancel. These two replies are as close as possible for this direction. Their complex distance is about 0.175960. Find a point on the segment that fits both if the allowed error is half that distance.</p>
+ <div class="live controls">
+  <label for="sample">Position from the first reply to the second, in percent</label>
+  <input id="sample" type="range" min="0" max="100" step="1" value="20">
+  <div id="segment"></div>
+  <div class="buttons"><button type="button" id="half">Try the midpoint</button><button type="button" id="inside">Move one step back</button></div>
+  <p id="distances" role="status"></p>
+ </div>
+ <div class="paper"><p>The midpoint gives two distances of about 0.087980. A strictly smaller error cannot allow two answers.</p></div>
+ <p>Suppose there are exactly two reduced contacts in all, both ordinary and at different horizontal coordinates. Let D be the shorter distance from zero to twice the difference of their reduced labels modulo p. In the specified embedding the closest replies are separated by 4√q sin(πp/q) sin(πD/(2q)). This assumes the full complex sample. A label change may alter the distance. At 5 in the last-slot exercise there is a third contact, a flex. The formula for two contacts does not apply. <a href="cubic-lifts.pdf#page=14">Separation and the midpoint tie</a>.</p>
+ <p>This is recovery of an ordered coefficient pair in fixed coordinates. The experiment uses the exact algebraic response. It does not supply an intrinsic construction of a measuring instrument.</p>
+ <details>
+  <summary>Can one sum recover five coefficients?</summary>
+  <p>At 11, use y² = x⁵ + x³ + 2x + 5 plus unknown multiples of 11 on 1, x, x², x³, x⁴. Slope 9 has contacts with x = 1, 2, 5, 7, 9 and labels 5, 8, 7, 6, 0 respectively. Five evaluations determine a polynomial of degree at most four. The rank test needs nonvanishing transverse and second derivatives and one contact per intercept. Each missing hypothesis has a counterexample in the <a href="cubic-lifts.pdf#page=17">rank appendix</a>.</p>
+ </details>
+ <p><a href="cubic-lifts.pdf#page=12">Bit bound</a> · <a href="cubic-lifts.pdf#page=12">Modulus</a> · <a href="cubic-lifts.pdf#page=17">Open questions</a> · <a href="cubic-lifts.pdf#page=16">Verification</a> · <a href="src/lean/results.csv">Proof index</a>.</p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

@@ -1,0 +1,1219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NF+WKsigGZoKWqiEzB6AqDTH6pvU6UP36jMHi7vMiTQ=' 'sha256-s4om/MzI4oBrNfwhq7JZqBPUtxz26LpcuV8JcGXlaSk='; style-src 'sha256-DClGLfahbvZirTqENqe5r1ABAZgc24z3WY17QSDcJGo='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Where Did the Other Points Go? · Reader Lab</title>
+<style>* {box-sizing:border-box}
+[hidden],html:not(.ready) .live,html.ready .paper,html.ready #offline,html.ready.covered #reveal {display:none!important}
+html {--primary:#244d88;--secondary:#71426e;--teal:#17605e;--faint:#e9eff5;--ink:#192b36;--rule:#d6d3cd;--serif:Georgia,serif;--white:#fffefb}
+body,h1,h2,h3,p,figure,pre {margin:0}
+body {font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+.skip {position:absolute;left:12px;top:-99px;background:white}
+.skip:focus {top:8px}
+:focus-visible {outline:3px solid #973f20;outline-offset:4px}
+section {padding:clamp(26px,3.3vw,50px) 0;border-bottom:1px solid var(--rule)}
+section:focus {outline:none}
+h2,.cap {font:normal clamp(1.8rem,3.3vw,2.55rem)/1.1 var(--serif);letter-spacing:-.022em;max-width:31ch}
+h3 {font:normal 1.42rem/1.25 var(--serif);margin:24px 0 10px;letter-spacing:-.01em}
+p {max-width:76ch;margin:12px 0}
+b,strong {font-weight:650}
+.kicker {font-size:.75rem;color:var(--plum);font-weight:720;letter-spacing:.084em;text-transform:uppercase}
+.first-instrument {padding:clamp(15px,2vw,32px);min-width:0}
+.cap {font-size:clamp(1.42rem,2.2vw,1.85rem);margin:0 0 6px}
+.first-instrument svg,.paperFigure svg,figure svg,#zeroPlot svg {width:100%;display:block}
+.first-instrument svg {max-width:520px;margin:0 auto}
+.first-instrument :focus-visible {outline-color:#fff8cc}
+.first-instrument button {border-color:#8cabb9;color:#fcfaf4}
+.first-instrument button:hover,.first-instrument button[aria-pressed=true] {background:#355b72}
+.first-instrument button[aria-pressed=true] {border-color:#97dbff;outline:2px solid #97dbff;outline-offset:-3px}
+.key {font-size:.875rem;color:#cae0e9;margin:7px 0 16px}
+#answer {font-variant-numeric:tabular-nums;font-size:.96rem}
+.buttons,.fields {display:flex;align-items:flex-end;gap:8px 12px;flex-wrap:wrap;margin:12px 0}
+.choices {max-width:480px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.choices button {padding:6px}
+button,input,select,textarea {min-height:44px;min-width:0;max-width:100%;font:inherit;line-height:1.4}
+label {font-weight:620;display:block;font-size:.89rem;max-width:100%}
+label input,label select,textarea {display:block;background:white;border:1px solid #8293a2;color:var(--ink);font:400 1rem/1.4 system-ui,sans-serif;border-radius:3px;padding:8px 11px;margin:4px 0 0}
+textarea {width:100%;font:400 1rem/1.4 ui-monospace,monospace;resize:vertical}
+input {width:9em;font-variant-numeric:tabular-nums}
+select {width:auto;text-overflow:ellipsis}
+.fields label {flex:1 1 6.1rem}
+.fields input {width:100%}
+button,summary,select {cursor:pointer}
+button {background:transparent;color:var(--primary);border:1px solid #71879d;font-size:.92rem;font-weight:550;padding:8px 14px;border-radius:3px}
+button.action {color:white;border-color:var(--primary);background:var(--primary)}
+button:disabled {opacity:.58;cursor:default}
+button:hover:enabled {background:var(--faint);color:var(--primary)}
+button.action:hover:enabled {color:white;background:#16385c}
+button[aria-pressed=true]:enabled {border-color:var(--primary);background:#e4eaf4;box-shadow:inset 0 -3px var(--primary)}
+.controls {border-top:2px solid var(--primary);background:var(--white);padding:clamp(12px,2.4vw,28px);margin:22px 0;max-width:900px}
+.controls h3:first-child {margin-top:0}
+.controls label+label {margin-top:10px}
+.controls .buttons label,.fields label {margin:0!important}
+.controls .buttons:last-child {margin-bottom:0}
+.spread {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.89fr);gap:clamp(1rem,4vw,65px);margin:18px 0 20px;align-items:start}
+.spread .controls,.spread figure {margin:0}
+figure,details,.controls,.live,.spread>div {min-width:0}
+figure {max-width:530px}
+figcaption,.fine {font-size:.9rem;color:var(--mute);margin:8px 0 0;max-width:74ch}
+#grid svg {max-height:440px}
+.note,.success,.reject,[role=alert]:not(:empty) {font-size:.98rem;padding:12px 16px;border-left:3px solid var(--primary);background:var(--faint);max-width:86ch}
+.success {border-left-color:var(--teal);background:#e2f0ed;color:#124846}
+.reject,[role=alert]:not(:empty) {border-left-color:#842f42;color:#772539;background:#fbe9ed}
+p:empty {display:none}
+.table,pre {overflow:auto;max-width:100%;margin:16px 0}
+.table:focus-visible,pre:focus-visible {outline-offset:1px}
+table {border-collapse:collapse;min-width:min(100%,520px);font-size:.9375rem;text-align:left;font-variant-numeric:tabular-nums}
+caption {font:normal 1.19rem/1.35 var(--serif);text-align:left;margin-bottom:8px}
+th,td {padding:8px 14px;border-bottom:1px solid var(--rule);vertical-align:top;overflow-wrap:normal}
+th {font-weight:630}
+thead th {border-top:1px solid var(--ink);border-bottom-color:var(--ink)}
+.matrix {min-width:100%;width:max-content}
+.matrix td,.matrix th {padding:8px 11px;text-align:right;white-space:nowrap}
+.matrix th {position:sticky;left:0;background:var(--paper);text-align:left;border-right:1px solid var(--rule)}
+.matrix .hot {color:var(--primary);font-weight:750;background:#e4eaf4;box-shadow:inset 0 -2px var(--primary)}
+.matrix .tied {color:var(--secondary);background:#f5ecf4}
+pre {background:#f0efe9;padding:14px;font:500 1rem/1.6 ui-monospace,monospace;max-height:14em;white-space:pre-wrap;overflow-wrap:anywhere}
+details {margin:16px 0;max-width:880px}
+summary {color:var(--primary);font-weight:580;padding:10px 0}
+#verify {margin:.25em 0}
+#checked .result {font:normal 1.8rem/1.3 var(--serif);color:var(--teal)}
+#zeroPlot {max-width:415px}
+#sample,#segment {display:block;width:100%;max-width:575px;accent-color:#17605e}
+#segment svg {display:block;width:100%}
+#zero .controls,#obstruction .controls {padding-block:16px}
+#fieldCounts {max-width:69ch}
+#obstruction select {width:min(100%,25rem)}
+#horizontal,#useful {overflow-wrap:anywhere}
+footer {padding:24px 0 56px}
+footer p {font-size:.88rem;max-width:90ch}
+@media screen and (max-width:1050px) {
+  .spread {grid-template-columns:1fr;gap:16px}
+  .spread figure {max-width:470px}
+}
+@media screen and (max-width:540px) {
+  h3 {font-size:1.22rem}
+  .buttons {gap:7px}
+  .table table {font-size:.86rem}
+  th,td {padding:6px 8px}
+  button {font-size:.87rem;padding:8px 10px}
+  #answer {font-size:.89rem}
+  .controls {padding-inline:10px}
+  .cap {font-size:1.3rem}
+  .inputs input {font-size:16px}
+  #gridBox {width:100%}
+}
+@media print {
+  @page {size:A4;margin:15mm 17mm}
+  header,.live,.rail,.skip,.paths-in,#offline {display:none!important}
+  html.ready .paper,html.ready.covered #reveal {display:block!important}
+  #counterView,.key {display:none}
+  .cap {display:none}
+  :root {--ink:#192b36;--plum:#71426e;--mute:#455361;--rule:#b2b7c2}
+  body {font:11pt/1.35 Georgia,serif;color:var(--ink);background:white}
+  h1 {font-size:24pt}
+  h2 {font-size:18pt;max-width:none}
+  h3 {font-size:14pt}
+  h1,h2,h3,.kicker,caption {break-after:avoid}
+  p {max-width:none;margin:7pt 0;widows:2;orphans:2}
+  a {color:var(--primary)}
+  figure,.table,.paper,.controls {break-inside:avoid}
+  .paperFigure svg {max-width:255px;print-color-adjust:exact}
+  .spread {display:block;margin:0}
+  .controls {margin:6pt 0;padding:0;border:0}
+  .first-instrument {padding:0}
+  section {padding:10pt 0}
+  th,td {padding:4pt}
+  .table {overflow:visible}
+  details::details-content {display:block;content-visibility:visible}
+  footer {padding:10pt 0}
+}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="cubic-lifts-companion.pdf">Companion <span>PDF</span></a>
+   <a href="cubic-lifts.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Five lines"><span aria-hidden="true">01</span><b>Five lines</b></a>
+ <a href="#tilt" title="Choose a tilt"><span aria-hidden="true">02</span><b>Choose a tilt</b></a>
+ <a href="#read" title="Find the heights"><span aria-hidden="true">03</span><b>Find the heights</b></a>
+ <a href="#recover" title="Recover the digits"><span aria-hidden="true">04</span><b>Recover the digits</b></a>
+ <a href="#zero" title="Two zeros"><span aria-hidden="true">05</span><b>Two zeros</b></a>
+ <a href="#obstruction" title="Why 37 fails"><span aria-hidden="true">06</span><b>Why 37 fails</b></a>
+ <a href="#count" title="How many tilts?"><span aria-hidden="true">07</span><b>How many tilts?</b></a>
+ <a href="#price" title="Cost and limits"><span aria-hidden="true">08</span><b>Cost and limits</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Cubic equations · A puzzle with ten counters</p>
+   <h1 id="title">Where did the five points land?</h1>
+   <p class="standfirst">Two hidden numbers place dots on a grid. Choose one tilt. Each dot gives an arrow set by its line. Can a single exact sum of those arrows reveal both numbers?</p>
+   <p class="guide-note">First try a clue from the sum. Five lines have a dot each. Five more dots land together on one line. Compare the first four counts with the count on line 21. All four differences are −5. Which line got the group? Is any line empty?</p>
+   <div class="paths-in"><a href="#tilt">Choose a tilt</a><a href="#obstruction">Try the obstruction</a><a href="cubic-lifts-companion.pdf#page=1">Use paper counters</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Five labelled strips">
+   <p class="cap">Which line got five more?</p>
+   <div id="counterView"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 196" role="img" aria-label="Five labelled lines and four negative comparisons"><title>Five labelled lines and four negative comparisons</title><desc>One dot is known on each strip. Each comparison with line 21 is minus five.</desc><rect width="460" height="196" rx="5" fill="#112f40"/><g font-family="system-ui,sans-serif" font-size="18" text-anchor="middle" fill="#fcfaf4"><g transform="translate(0,0)"><text x="230" y="28" fill="#a8dcff" font-weight="600">Before the reveal</text><rect x="14" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="50" y="69">1</text><circle cx="31" cy="94" r="5" fill="#eee8dd"/><text x="50" y="169" fill="#fff9ef">−5</text><rect x="104" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="140" y="69">6</text><circle cx="121" cy="94" r="5" fill="#eee8dd"/><text x="140" y="169" fill="#fff9ef">−5</text><rect x="194" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="230" y="69">11</text><circle cx="211" cy="94" r="5" fill="#eee8dd"/><text x="230" y="169" fill="#fff9ef">−5</text><rect x="284" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="320" y="69">16</text><circle cx="301" cy="94" r="5" fill="#eee8dd"/><text x="320" y="169" fill="#fff9ef">−5</text><rect x="374" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#97dbff" stroke-width="2"/><text x="410" y="69">21</text><circle cx="391" cy="94" r="5" fill="#eee8dd"/><text x="410" y="169" fill="#97dbff">Ref.</text></g></g></svg></div>
+   <p class="key">Solid dot · one guaranteed point &nbsp; Ring · one extra<br>Ref. · the last count is subtracted from each of the others.</p>
+   <div class="live">
+    <div class="buttons choices" id="guesses" aria-label="Predict the landing line" role="group">
+     <button type="button">1</button><button type="button">6</button><button type="button">11</button><button type="button">16</button><button type="button">21</button>
+    </div>
+    <p id="answer" aria-live="polite">Choose a label to reveal the counts.</p>
+    <div class="buttons"><button type="button" id="move" disabled>Move the five to 11</button>
+    <button type="button" id="again">Cover again</button></div>
+   </div>
+  </div>
+ </div>
+ <div class="paper-route" id="offline">Paper route · The exercises below include all the starting data and checks. If the controls do not appear, continue with the paper route.</div>
+ <div class="explain" id="reveal">
+  <h2>Why four negative readings?</h2>
+  <div class="spread">
+   <div><p>The counts must be 1, 1, 1, 1, 6. No strip is empty. Lines 1, 6, 11, 16 missed the group. Move it to 11 and the record becomes 0, 0, 5, 0. Just two counts moved, but all four comparisons changed.</p>
+    <p>Put an arrow at each label on a 25-step dial. The five arrows one fifth-turn apart sum to zero. Replacing arrow 21 by the negative of the other four turns its count into a subtraction. The exact answer is supplied as signed integer weights on the remaining ticks.</p></div>
+   <figure class="paperFigure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 380" role="img" aria-label="The five points land on line 21, then on line 11"><title>The five points land on line 21, then on line 11</title><desc>The counts are 1, 1, 1, 1, 6 and then 1, 1, 6, 1, 1. The four comparisons go from four negatives to a single plus five at 11.</desc><rect width="460" height="380" rx="5" fill="#112f40"/><g font-family="system-ui,sans-serif" font-size="18" text-anchor="middle" fill="#fcfaf4"><g transform="translate(0,0)"><text x="230" y="28" fill="#a8dcff" font-weight="600">Group on line 21</text><rect x="14" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="50" y="69">1</text><circle cx="31" cy="94" r="5" fill="#eee8dd"/><text x="50" y="169" fill="#fff9ef">−5</text><rect x="104" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="140" y="69">6</text><circle cx="121" cy="94" r="5" fill="#eee8dd"/><text x="140" y="169" fill="#fff9ef">−5</text><rect x="194" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="230" y="69">11</text><circle cx="211" cy="94" r="5" fill="#eee8dd"/><text x="230" y="169" fill="#fff9ef">−5</text><rect x="284" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="320" y="69">16</text><circle cx="301" cy="94" r="5" fill="#eee8dd"/><text x="320" y="169" fill="#fff9ef">−5</text><rect x="374" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#97dbff" stroke-width="2"/><text x="410" y="69">21</text><circle cx="391" cy="94" r="5" fill="#eee8dd"/><text x="410" y="169" fill="#97dbff">Ref.</text><circle cx="410" cy="94" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="429" cy="94" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="391" cy="118" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="410" cy="118" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="429" cy="118" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/></g><g transform="translate(0,184)"><text x="230" y="28" fill="#a8dcff" font-weight="600">Group on line 11</text><rect x="14" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="50" y="69">1</text><circle cx="31" cy="94" r="5" fill="#eee8dd"/><text x="50" y="169" fill="#fff9ef">0</text><rect x="104" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="140" y="69">6</text><circle cx="121" cy="94" r="5" fill="#eee8dd"/><text x="140" y="169" fill="#fff9ef">0</text><rect x="194" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="230" y="69">11</text><circle cx="211" cy="94" r="5" fill="#eee8dd"/><text x="230" y="169" fill="#fff9ef">+5</text><circle cx="230" cy="94" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="249" cy="94" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="211" cy="118" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="230" cy="118" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="249" cy="118" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><rect x="284" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="320" y="69">16</text><circle cx="301" cy="94" r="5" fill="#eee8dd"/><text x="320" y="169" fill="#fff9ef">0</text><rect x="374" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#97dbff" stroke-width="2"/><text x="410" y="69">21</text><circle cx="391" cy="94" r="5" fill="#eee8dd"/><text x="410" y="169" fill="#97dbff">Ref.</text></g></g></svg><figcaption>Each blue ring is one extra point. The two rows use the same reference.</figcaption></figure>
+  </div>
+  <p>At a useful tilt two groups each give one equation for the hidden digits. The hard step is keeping them apart. The dial alone proves neither that such a tilt exists nor that a rounded picture can be read exactly. <a href="cubic-lifts.pdf#page=4">See why the weights are unique</a>.</p>
+ </div>
+</section>
+<section id="tilt" tabindex="-1">
+ <p class="kicker">02 · A decision before the observation</p>
+ <h2>Find two different horizontal coordinates</h2>
+ <p>Mark all dots satisfying <b>y² = x³ + ax + b</b> modulo the prime p. On the larger grid the rule uses A, B modulo q = p<sup>e</sup>. Only their remainders a, b are known. Project onto the label <b>y − Mx</b>. Which tilt will make two groups move together on separate lines?</p>
+ <div class="live">
+  <div class="controls">
+   <h3>Guided runs</h3>
+   <div class="buttons" id="presets">
+    <button type="button" data-preset="first">41 · I</button>
+    <button type="button" data-preset="second">41 · II</button>
+    <button type="button" data-preset="last">5 · Last slot</button>
+    <button type="button" data-preset="odd">5 · Odd depth</button>
+    <button type="button" data-preset="broken">5 · Forged record</button>
+    <button type="button" data-preset="blocked">37 · No pair</button>
+    <button type="button" data-preset="sharp">43 · Two tilts</button>
+   </div>
+   <h3>Build a free instance</h3>
+   <p id="domain">Enter a prime from 5 to 499, depth at least 2 and two residues. Use <b>auto</b> or a whole slope M. This calculator limits q to 250,000. The theorem has no depth cap.</p>
+   <form id="design">
+    <div class="fields">
+     <label>Prime p<input inputmode="numeric" id="prime" value="41"></label>
+     <label>Depth e<input inputmode="numeric" id="depth" value="2"></label>
+     <label>Residue a<input inputmode="numeric" id="coeffA" value="1"></label>
+     <label>Residue b<input inputmode="numeric" id="coeffB" value="1"></label>
+     <label>Slope M<input id="slope" value="auto" spellcheck="false"></label>
+    </div>
+    <div class="buttons"><button type="submit" class="action">Test this reduction</button><button type="button" id="restore">Restore 41 · I</button></div>
+   </form>
+   <p id="designStatus" class="note" role="status"></p>
+  </div>
+  <div id="choice" class="spread">
+   <div>
+    <p class="kicker" id="chosen"></p>
+    <p id="smallClue"></p>
+    <form id="predict" class="buttons">
+     <label>Predict a slope<input id="prediction" inputmode="numeric" autocomplete="off" placeholder="Optional"></label>
+     <button class="action" type="submit">Find contacts</button>
+    </form>
+    <div id="chosenRows" aria-live="polite"></div>
+   </div>
+   <figure id="gridBox">
+    <div id="grid"></div>
+    <figcaption>Each dot is a reduced solution. After selection blue rings are the two ordinary points used. Plum triangles flag flexes. Axes show least residues, with y increasing upwards.</figcaption>
+   </figure>
+  </div>
+  <div id="markList"></div>
+ </div>
+ <div class="paper">
+ <h3>On paper · First repeated tilt at 41</h3>
+ <p>Take a = b = 1. At x = 0, 3, 5, 6 the smaller of the two opposite slopes is 20, 13, 18, 13 respectively. Skip empty ordinates, zero slopes and flexes. The first repetition is 13. For the points (3, 20), (6, 31), check 2y · 13 = 3x² + 1 modulo 41. The labels are 22 and 35. The two rows are (3, 1) and (6, 1), with determinant −3.</p>
+ </div>
+ <p>The contact test is 3x² + a = 2my and the ordinary test is 3x − m² ≠ 0 modulo p. At depth two a move x → x + ps on a fixed line changes the equation by ps(3x² + a − 2my) modulo p². At a contact all p moves work on one line. Different x give different clues. <a href="cubic-lifts-companion.pdf#page=3">Make the small grid</a> · <a href="cubic-lifts.pdf#page=6">Search rule</a> · <a href="cubic-lifts.pdf#page=7">A flex can be replaced</a>.</p>
+</section>
+<section id="read" tabindex="-1">
+ <p class="kicker">03 · One exact harmonic</p>
+ <h2>Read the answer with the digits hidden</h2>
+ <p>One dot contributes the arrow at its line label. Think of the sum as a list of exact integer coefficients. The notation <b>145=41</b> gives exponent 145 coefficient 41. All unlisted coefficients are zero. This input can have (p − 1)p<sup>e−1</sup> entries.</p>
+ <div class="live">
+  <p id="needPair" class="note"></p>
+  <div id="source" class="controls">
+   <h3 id="sourceLabel">Choose a record</h3>
+   <div class="buttons">
+    <button type="button" id="exercise" class="action">Request guided record</button>
+    <button type="button" id="random">Make a fresh hidden lift</button>
+   </div>
+   <details id="make"><summary>Enter your own lift and hide it</summary>
+    <form class="buttons" id="makeForm">
+     <label>A<input id="liftA" inputmode="numeric" autocomplete="off"></label>
+     <label>B<input id="liftB" inputmode="numeric" autocomplete="off"></label>
+     <button type="submit">Build and cover</button>
+    </form>
+   </details>
+   <details id="manual"><summary>Supply an exact record or change a term</summary>
+    <form id="manualForm">
+     <label for="custom">Space-separated exponent=coefficient pairs</label>
+     <textarea id="custom" rows="3" spellcheck="false"></textarea>
+     <div class="buttons"><button type="submit">Use supplied record</button><button id="copy" type="button">Load current terms</button></div>
+    </form>
+   </details>
+  </div>
+  <p id="acquisitionError" role="alert"></p>
+  <div id="recordBox">
+   <h3>Available to the decoder</h3>
+   <p id="recordTitle" class="note"></p>
+   <pre id="record" tabindex="0" aria-label="All nonzero power coefficients"></pre>
+   <div class="buttons"><button id="tamper" type="button">Add 1 to a spare term</button><button id="undoTamper" type="button">Undo that edit</button></div>
+   <p id="clue"></p>
+   <form id="locate" class="buttons">
+    <label>Predict the first height<input id="heightGuess" inputmode="numeric" autocomplete="off" placeholder="Optional"></label>
+    <button type="submit" class="action">Read both heights</button>
+   </form>
+   <p id="heightStatus" role="status"></p>
+   <div id="readings"></div>
+  </div>
+ </div>
+ <div class="paper">
+  <h3>On paper · Cover the answer</h3>
+  <p>For 41 at depth two try <b>158=41 350=41</b>. Sort by remainder, keeping bases 22 and 35 in that order. The heights are 350 = 22 + 41 × 8 and 158 = 35 + 41 × 3. Change the reply to <b>145=41 814=41</b>. Now the heights are 145 and 814, at slots 3 and 19.</p>
+ </div>
+ <h3>Why does the rule change?</h3>
+ <p>With h = q/p, compare labels l, l+h, …, l+(p−1)h. Append zero at the reference position. A marked residue has one varying block. At even depth choose the unique maximum. At odd depth choose the unique entry equal to the mean. A second reading uses only odd comparisons. In the special block a single odd entry marks its slot, while p−1 odd entries point to the reference.</p>
+ <p>Try the separate depth-three example at 5 with a = b = M = 1. On lines 6, 31, 56, 81, 106 the counts are 11, 1, 1, 11, 6. The comparisons are 5, −5, −5, 5, 0. Both maxima are wrong. The mean is zero, at 106. <a href="cubic-lifts.pdf#page=5">Square counts</a> · <a href="cubic-lifts-companion.pdf#page=7">Why the tie happens</a>.</p>
+</section>
+<section id="recover" tabindex="-1">
+ <p class="kicker">04 · Check all coordinates</p>
+ <h2>Recover two new digits at a time</h2>
+ <p>For the first step write A = a + pu and B = b + pv. At the old horizontal coordinate x use the measured label T. Form <b>((Mx + T)² − (x³ + ax + b))/p</b> and reduce modulo p. It must equal xu + v. Subtract the two clues to find u, then substitute for v.</p>
+ <div class="live">
+  <p class="note" id="needRead"></p>
+  <div id="trialBox">
+   <div id="equations"></div>
+   <p>Predict the digits, then compare the complete regenerated input. Only a successful comparison uncovers the coefficients.</p>
+   <button type="button" class="action" id="verify">Solve and verify</button>
+  </div>
+  <div id="checked" aria-live="polite"></div>
+ </div>
+ <div class="paper">
+  <h3>On paper · Try both records</h3>
+  <p>For the first record the quotients are 3690 and 1353, both multiples of 41. For the second they are 825 and 19401. The new clues 3u + v = 5 and 6u + v = 8 give u = 1, v = 2 modulo 41. Check (42, 83) by recovering the two nonzero entries at 145 and 814. A spare term 0=1 spoils the check. A fresh pair of slots i, j from 0 to 39 gives a new puzzle with exponents 22 + 41i and 35 + 41j.</p>
+ </div>
+ <p>For all depths use the discriminant of x³ − M²x² + (A − 2MT)x + B − T². It vanishes on the lifted tangent. Divide each residual by the current place value and then by 4(3x − m²)³ modulo p. The resulting right sides use the same two rows at every step.</p>
+ <p>Two clues can survive a forged reply. At 5 with M = 1, a = b = 1 the terms <b>3=5 11=5 12=5</b> look plausible. The third group must be at 17 instead. <a href="cubic-lifts-companion.pdf#page=5">Check the third group</a> · <a href="cubic-lifts.pdf#page=6">Construction Algorithm</a> · <a href="cubic-lifts.pdf#page=14">Both 41 calculations</a>.</p>
+</section>
+
+<section id="zero" tabindex="-1">
+ <p class="kicker">05 · Control experiment</p>
+ <h2>Did a zero come from an empty line?</h2>
+ <div class="spread">
+  <div><p>Project onto x at 5². On x = 1 the first equation below requires y² = 3 modulo 25, impossible already modulo 5. On each line x = 0, 5, 10, 15, 20 there are two points. Their ten arrows cancel in two complete sets of five directions.</p>
+   <p>Now change the reduction. Predict whether the same zero sum still requires line 1 to be empty.</p></div>
+  <div class="controls">
+   <div class="live">
+    <label>Equation<select id="zeroChoice"><option value="1">y² = x³ + x + 1</option><option value="4">y² = x³ + x + 4</option></select></label>
+    <label>Inspect line x<input type="number" min="0" max="24" step="1" id="line" value="1"></label>
+    <div id="zeroPlot"></div><p id="zeroAnswer" aria-live="polite"></p>
+   </div>
+   <div class="paper"><p>At (1, 1) the repeated counts are 2, 0, 2, 2, 2. At (1, 4) they are 2, 2, 2, 2, 0. Line 1 now has y = 9 and 16. Both full sums vanish.</p></div>
+  </div>
+ </div>
+ <h3>What if we had asked only for x?</h3>
+ <p>For a fixed reduction, the x harmonic and the whole x profile leave exactly the same candidates. Count the roots of x³ + ax + b modulo p. Zero roots leave every pair possible, one root leaves p<sup>e−1</sup> pairs and two or more leave just one. At (41, 1, 1) and depth two all 1,681 lifts tie.</p>
+ <div class="live">
+  <p id="horizontal" class="note"></p>
+  <button type="button" id="compareX">Compare the verified lift with a one-digit change</button>
+  <p id="compareResult" role="status"></p>
+ </div>
+ <p><a href="cubic-lifts.pdf#page=15">Two causes for a zero</a> · <a href="cubic-lifts.pdf#page=8">Exact count of survivors</a>.</p>
+</section>
+<section id="obstruction" tabindex="-1">
+ <p class="kicker">06 · Failure in every direction</p>
+ <h2>At 37 the tie depends on the question</h2>
+ <p>Use y² = x³ + 9 modulo 37. Each finite slope has at most one contact abscissa r. Choose r = 0 if there is none. Move (A, B) by 37(1, −r) at depth two. The change vanishes over every contact, and simple points still give one lift per eligible line.</p>
+ <div class="live controls">
+  <label>Direction at depth two<select id="directions"></select></label>
+  <p id="collision" role="status"></p>
+  <div id="crosscheck"></div>
+  <details><summary>Inspect both count lists</summary><pre id="lists" tabindex="0"></pre></details>
+ </div>
+ <p>At slope 1, r = 8. Try (0, 9) and (37, 1082). All 1,369 counts agree. At slope 3 the row uses r = 30 and separates that pair. Taken together, slopes 1 and 3 work at every depth. This rules out a single pair tied for every question.</p>
+ <p>If the coefficient of y is a multiple of 37 and the other coefficient is a unit, a contact would require x³ = −9 modulo 37. That is impossible since (−9)¹² leaves 26. This covers the other chart as well. <a href="cubic-lifts.pdf#page=11">Read the proof</a> · <a href="cubic-lifts-companion.pdf#page=9">Try the two clues</a>.</p>
+</section>
+<section id="count" tabindex="-1">
+ <p class="kicker">07 · How much freedom is there?</p>
+ <h2>Count the successful tilts</h2>
+ <p>A nonzero reduced slope counts if its contacts have two different horizontal coordinates. Count both signs. For every smooth short cubic over a prime p ≥ 41 at least 2p/43 slopes work. The chosen slope works for all depths and all its extensions, before any lifted digit is known.</p>
+ <div class="live">
+  <h3>Your reduction from step 2</h3>
+  <p id="useful" class="note"></p>
+  <h3>Independent census · Choose a field</h3>
+  <div class="controls">
+   <label>Prime in the finite proof<select id="fieldChoice"></select></label>
+   <p id="fieldCounts" role="status"></p>
+  </div>
+ </div>
+ <p>At p = 43, a = 20, b = 40 only 15 and 28 work. The points at 15 are (18, 13) and (25, 13). So 43 × 2 = 2 × 43. This is sharp. Some smaller primes work too. The failure at 37 concerns a particular equation.</p>
+ <div class="table">
+ <table><caption>83 primes from 41 to 499</caption>
+ <thead><tr><th>Count</th><th>What was counted?</th></tr></thead>
+ <tbody><tr><td>7,008,920</td><td>All smooth ordered coefficient pairs</td></tr>
+ <tr><td>42,916</td><td>Orbits under (a, b) → (s⁴a, s⁶b), s nonzero</td></tr>
+ <tr><td>43,508</td><td>Certificate slots, including duplicates and 332 singular slots</td></tr>
+ <tr><td>353,212</td><td>Checked triples of one slope and two abscissae</td></tr></tbody></table></div>
+ <p>For p ≥ 503 a separate proof bounds how often a slope can occur only once. It uses a cubic and an eighth-degree polynomial. The finite table by itself gives no infinite guarantee. <a href="cubic-lifts.pdf#page=9">Character estimate</a> · <a href="cubic-lifts.pdf#page=10">Certificate</a> · <a href="tests/data/coverage.csv">All field totals</a>.</p>
+</section>
+<section id="price" tabindex="-1">
+ <p class="kicker">08 · Information and cost</p>
+ <h2>What did one answer buy?</h2>
+ <p>The reduction and the coordinate labels were supplied. The fast search uses a table of squares and a scan over p possible abscissae. Acquisition and full verification can each scan a grid using square-root lists in order q word operations. The two crucial strips each use q/p positions.</p>
+ <div class="live"><p id="budget" class="note"></p></div>
+ <h3>Keeping two short labels</h3>
+ <p>At 41² keep two six-bit labels. For each marked strip number the positions 0 to 40. Add 40 to each position in binary without carries. Add the resulting words at odd entries in the same way. At slot 3 this gives 000011 XOR 101000 = 101011, or 43. The full block of labels sums to zero, so omitting the final label still lets us find it. The mask changes with depth. The fixed linear record uses at most three bits beyond the counting bound after exact acquisition.</p>
+ <h3>What disappears with phase?</h3>
+ <p>The 41 exercise has exactly two contacts. Both are ordinary and at different x. Moving both heights by the same multiple of 41 preserves the length of the sum. Exactly 41 pairs share each length at depth two. More contacts can change this rule. Three shifted intensities using a calibrated reference are three extra observations.</p>
+ <div class="live">
+  <button id="rotate" type="button">Shift both 41 labels one place</button>
+  <p id="turned" role="status"></p>
+ </div>
+ <h3>Can a small measurement error change the answer?</h3>
+ <p>Compare the 41 records with heights (883, 35) and (924, 76). Both labels advance by 41. The two arrows in each record almost cancel. These two replies are as close as possible for this direction. Their complex distance is about 0.175960. Find a point on the segment that fits both if the allowed error is half that distance.</p>
+ <div class="live controls">
+  <label for="sample">Position from the first reply to the second, in percent</label>
+  <input id="sample" type="range" min="0" max="100" step="1" value="20">
+  <div id="segment"></div>
+  <div class="buttons"><button type="button" id="half">Try the midpoint</button><button type="button" id="inside">Move one step back</button></div>
+  <p id="distances" role="status"></p>
+ </div>
+ <div class="paper"><p>The midpoint gives two distances of about 0.087980. A strictly smaller error cannot allow two answers.</p></div>
+ <p>Suppose there are exactly two reduced contacts in all, both ordinary and at different horizontal coordinates. Let D be the shorter distance from zero to twice the difference of their reduced labels modulo p. In the specified embedding the closest replies are separated by 4√q sin(πp/q) sin(πD/(2q)). This assumes the full complex sample. A label change may alter the distance. At 5 in the last-slot exercise there is a third contact, a flex. The formula for two contacts does not apply. <a href="cubic-lifts.pdf#page=14">Separation and the midpoint tie</a>.</p>
+ <p>This is recovery of an ordered coefficient pair in fixed coordinates. The experiment uses the exact algebraic response. It does not supply an intrinsic construction of a measuring instrument.</p>
+ <details>
+  <summary>Can one sum recover five coefficients?</summary>
+  <p>At 11, use y² = x⁵ + x³ + 2x + 5 plus unknown multiples of 11 on 1, x, x², x³, x⁴. Slope 9 has contacts with x = 1, 2, 5, 7, 9 and labels 5, 8, 7, 6, 0 respectively. Five evaluations determine a polynomial of degree at most four. The rank test needs nonvanishing transverse and second derivatives and one contact per intercept. Each missing hypothesis has a counterexample in the <a href="cubic-lifts.pdf#page=17">rank appendix</a>.</p>
+ </details>
+ <p><a href="cubic-lifts.pdf#page=12">Bit bound</a> · <a href="cubic-lifts.pdf#page=12">Modulus</a> · <a href="cubic-lifts.pdf#page=17">Open questions</a> · <a href="cubic-lifts.pdf#page=16">Verification</a> · <a href="src/lean/results.csv">Proof index</a>.</p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>"use strict";
+// Exhaustive integer counts, cross-checked against tests/data.
+const density={"5":{"minimum":0,"attained":14,"sum":12,"failures":14},"7":{"minimum":0,"attained":23,"sum":48,"failures":23},"11":{"minimum":0,"attained":35,"sum":250,"failures":35},"13":{"minimum":0,"attained":30,"sum":444,"failures":30},"17":{"minimum":0,"attained":28,"sum":1088,"failures":28},"19":{"minimum":0,"attained":21,"sum":1566,"failures":21},"23":{"minimum":2,"attained":66,"sum":2904,"failures":0},"29":{"minimum":4,"attained":126,"sum":6076,"failures":0},"31":{"minimum":0,"attained":5,"sum":7500,"failures":5},"37":{"minimum":0,"attained":6,"sum":13068,"failures":6},"41":{"minimum":4,"attained":80,"sum":18000,"failures":0},"43":{"minimum":2,"attained":21,"sum":20874,"failures":0},"47":{"minimum":6,"attained":92,"sum":27508,"failures":0},"53":{"minimum":8,"attained":195,"sum":39884,"failures":0},"59":{"minimum":8,"attained":58,"sum":55506,"failures":0},"61":{"minimum":6,"attained":70,"sum":61500,"failures":0},"67":{"minimum":6,"attained":33,"sum":82038,"failures":0},"71":{"minimum":12,"attained":245,"sum":98000,"failures":0},"73":{"minimum":10,"attained":36,"sum":106704,"failures":0},"79":{"minimum":10,"attained":39,"sum":135876,"failures":0},"83":{"minimum":14,"attained":164,"sum":158014,"failures":0},"89":{"minimum":12,"attained":22,"sum":195536,"failures":0},"97":{"minimum":14,"attained":48,"sum":254208,"failures":0},"101":{"minimum":16,"attained":125,"sum":287500,"failures":0},"103":{"minimum":16,"attained":51,"sum":305184,"failures":0},"107":{"minimum":18,"attained":106,"sum":342698,"failures":0},"109":{"minimum":20,"attained":756,"sum":362556,"failures":0},"113":{"minimum":20,"attained":112,"sum":404544,"failures":0},"127":{"minimum":22,"attained":63,"sum":576828,"failures":0},"131":{"minimum":24,"attained":130,"sum":633750,"failures":0},"137":{"minimum":26,"attained":68,"sum":725968,"failures":0},"139":{"minimum":22,"attained":69,"sum":758586,"failures":0},"149":{"minimum":28,"attained":148,"sum":936396,"failures":0},"151":{"minimum":26,"attained":150,"sum":975000,"failures":0},"157":{"minimum":30,"attained":234,"sum":1097148,"failures":0},"163":{"minimum":26,"attained":81,"sum":1229094,"failures":0},"167":{"minimum":32,"attained":249,"sum":1322688,"failures":0},"173":{"minimum":32,"attained":86,"sum":1471804,"failures":0},"179":{"minimum":32,"attained":89,"sum":1631726,"failures":0},"181":{"minimum":30,"attained":30,"sum":1687500,"failures":0},"191":{"minimum":40,"attained":475,"sum":1985500,"failures":0},"193":{"minimum":32,"attained":96,"sum":2049024,"failures":0},"197":{"minimum":32,"attained":49,"sum":2180108,"failures":0},"199":{"minimum":36,"attained":99,"sum":2247696,"failures":0},"211":{"minimum":42,"attained":105,"sum":2682750,"failures":0},"223":{"minimum":40,"attained":111,"sum":3170604,"failures":0},"227":{"minimum":42,"attained":113,"sum":3345478,"failures":0},"229":{"minimum":48,"attained":665,"sum":3435276,"failures":0},"233":{"minimum":46,"attained":232,"sum":3619664,"failures":0},"239":{"minimum":46,"attained":119,"sum":3908436,"failures":0},"241":{"minimum":46,"attained":120,"sum":4008000,"failures":0},"251":{"minimum":50,"attained":125,"sum":4531250,"failures":0},"257":{"minimum":54,"attained":128,"sum":4866048,"failures":0},"263":{"minimum":58,"attained":262,"sum":5216944,"failures":0},"269":{"minimum":58,"attained":134,"sum":5584316,"failures":0},"271":{"minimum":54,"attained":135,"sum":5710500,"failures":0},"277":{"minimum":54,"attained":138,"sum":6100428,"failures":0},"281":{"minimum":58,"attained":140,"sum":6370000,"failures":0},"283":{"minimum":58,"attained":423,"sum":6507714,"failures":0},"293":{"minimum":66,"attained":584,"sum":7226124,"failures":0},"307":{"minimum":60,"attained":51,"sum":8317998,"failures":0},"311":{"minimum":68,"attained":310,"sum":8649000,"failures":0},"313":{"minimum":66,"attained":364,"sum":8817744,"failures":0},"317":{"minimum":68,"attained":158,"sum":9161788,"failures":0},"331":{"minimum":68,"attained":165,"sum":10436250,"failures":0},"337":{"minimum":70,"attained":168,"sum":11016768,"failures":0},"347":{"minimum":78,"attained":173,"sum":12031458,"failures":0},"349":{"minimum":68,"attained":174,"sum":12241596,"failures":0},"353":{"minimum":76,"attained":176,"sum":12669184,"failures":0},"359":{"minimum":74,"attained":179,"sum":13329056,"failures":0},"367":{"minimum":80,"attained":549,"sum":14243988,"failures":0},"373":{"minimum":78,"attained":62,"sum":14957004,"failures":0},"379":{"minimum":82,"attained":189,"sum":15693426,"failures":0},"383":{"minimum":88,"attained":382,"sum":16197564,"failures":0},"389":{"minimum":86,"attained":194,"sum":16973836,"failures":0},"397":{"minimum":78,"attained":198,"sum":18046908,"failures":0},"401":{"minimum":92,"attained":400,"sum":18600000,"failures":0},"409":{"minimum":86,"attained":204,"sum":19739856,"failures":0},"419":{"minimum":94,"attained":418,"sum":21228966,"failures":0},"421":{"minimum":88,"attained":210,"sum":21535500,"failures":0},"431":{"minimum":96,"attained":215,"sum":23112500,"failures":0},"433":{"minimum":90,"attained":216,"sum":23436864,"failures":0},"439":{"minimum":90,"attained":73,"sum":24428136,"failures":0},"443":{"minimum":98,"attained":221,"sum":25104274,"failures":0},"449":{"minimum":102,"attained":224,"sum":26141696,"failures":0},"457":{"minimum":100,"attained":456,"sum":27568848,"failures":0},"461":{"minimum":106,"attained":460,"sum":28301500,"failures":0},"463":{"minimum":96,"attained":231,"sum":28672644,"failures":0},"467":{"minimum":108,"attained":466,"sum":29424638,"failures":0},"479":{"minimum":108,"attained":239,"sum":31759276,"failures":0},"487":{"minimum":110,"attained":486,"sum":33382368,"failures":0},"491":{"minimum":112,"attained":245,"sum":34214250,"failures":0},"499":{"minimum":110,"attained":249,"sum":35919246,"failures":0}};
+const coverage={"41":{"orbits":84,"models":1640,"slots":92,"triples":88},"43":{"orbits":90,"models":1806,"slots":96,"triples":92},"47":{"orbits":94,"models":2162,"slots":104,"triples":200},"53":{"orbits":108,"models":2756,"slots":116,"triples":224},"59":{"orbits":118,"models":3422,"slots":128,"triples":248},"61":{"orbits":128,"models":3660,"slots":132,"triples":256},"67":{"orbits":138,"models":4422,"slots":144,"triples":280},"71":{"orbits":142,"models":4970,"slots":152,"triples":296},"73":{"orbits":152,"models":5256,"slots":156,"triples":304},"79":{"orbits":162,"models":6162,"slots":168,"triples":328},"83":{"orbits":166,"models":6806,"slots":176,"triples":344},"89":{"orbits":180,"models":7832,"slots":188,"triples":552},"97":{"orbits":200,"models":9312,"slots":204,"triples":600},"101":{"orbits":204,"models":10100,"slots":212,"triples":624},"103":{"orbits":210,"models":10506,"slots":216,"triples":636},"107":{"orbits":214,"models":11342,"slots":224,"triples":660},"109":{"orbits":224,"models":11772,"slots":228,"triples":672},"113":{"orbits":228,"models":12656,"slots":236,"triples":696},"127":{"orbits":258,"models":16002,"slots":264,"triples":780},"131":{"orbits":262,"models":17030,"slots":272,"triples":1072},"137":{"orbits":276,"models":18632,"slots":284,"triples":1120},"139":{"orbits":282,"models":19182,"slots":288,"triples":1136},"149":{"orbits":300,"models":22052,"slots":308,"triples":1216},"151":{"orbits":306,"models":22650,"slots":312,"triples":1232},"157":{"orbits":320,"models":24492,"slots":324,"triples":1280},"163":{"orbits":330,"models":26406,"slots":336,"triples":1328},"167":{"orbits":334,"models":27722,"slots":344,"triples":1360},"173":{"orbits":348,"models":29756,"slots":356,"triples":1760},"179":{"orbits":358,"models":31862,"slots":368,"triples":1820},"181":{"orbits":368,"models":32580,"slots":372,"triples":1840},"191":{"orbits":382,"models":36290,"slots":392,"triples":1940},"193":{"orbits":392,"models":37056,"slots":396,"triples":1960},"197":{"orbits":396,"models":38612,"slots":404,"triples":2000},"199":{"orbits":402,"models":39402,"slots":408,"triples":2020},"211":{"orbits":426,"models":44310,"slots":432,"triples":2140},"223":{"orbits":450,"models":49506,"slots":456,"triples":2712},"227":{"orbits":454,"models":51302,"slots":464,"triples":2760},"229":{"orbits":464,"models":52212,"slots":468,"triples":2784},"233":{"orbits":468,"models":54056,"slots":476,"triples":2832},"239":{"orbits":478,"models":56882,"slots":488,"triples":2904},"241":{"orbits":488,"models":57840,"slots":492,"triples":2928},"251":{"orbits":502,"models":62750,"slots":512,"triples":3048},"257":{"orbits":516,"models":65792,"slots":524,"triples":3120},"263":{"orbits":526,"models":68906,"slots":536,"triples":3724},"269":{"orbits":540,"models":72092,"slots":548,"triples":3808},"271":{"orbits":546,"models":73170,"slots":552,"triples":3836},"277":{"orbits":560,"models":76452,"slots":564,"triples":3920},"281":{"orbits":564,"models":78680,"slots":572,"triples":3976},"283":{"orbits":570,"models":79806,"slots":576,"triples":4004},"293":{"orbits":588,"models":85556,"slots":596,"triples":4144},"307":{"orbits":618,"models":93942,"slots":624,"triples":4960},"311":{"orbits":622,"models":96410,"slots":632,"triples":5024},"313":{"orbits":632,"models":97656,"slots":636,"triples":5056},"317":{"orbits":636,"models":100172,"slots":644,"triples":5120},"331":{"orbits":666,"models":109230,"slots":672,"triples":5344},"337":{"orbits":680,"models":113232,"slots":684,"triples":5440},"347":{"orbits":694,"models":120062,"slots":704,"triples":6300},"349":{"orbits":704,"models":121452,"slots":708,"triples":6336},"353":{"orbits":708,"models":124256,"slots":716,"triples":6408},"359":{"orbits":718,"models":128522,"slots":728,"triples":6516},"367":{"orbits":738,"models":134322,"slots":744,"triples":6660},"373":{"orbits":752,"models":138756,"slots":756,"triples":6768},"379":{"orbits":762,"models":143262,"slots":768,"triples":6876},"383":{"orbits":766,"models":146306,"slots":776,"triples":6948},"389":{"orbits":780,"models":150932,"slots":788,"triples":7840},"397":{"orbits":800,"models":157212,"slots":804,"triples":8000},"401":{"orbits":804,"models":160400,"slots":812,"triples":8080},"409":{"orbits":824,"models":166872,"slots":828,"triples":8240},"419":{"orbits":838,"models":175142,"slots":848,"triples":8440},"421":{"orbits":848,"models":176820,"slots":852,"triples":8480},"431":{"orbits":862,"models":185330,"slots":872,"triples":9548},"433":{"orbits":872,"models":187056,"slots":876,"triples":9592},"439":{"orbits":882,"models":192282,"slots":888,"triples":9724},"443":{"orbits":886,"models":195806,"slots":896,"triples":9812},"449":{"orbits":900,"models":201152,"slots":908,"triples":9944},"457":{"orbits":920,"models":208392,"slots":924,"triples":10120},"461":{"orbits":924,"models":212060,"slots":932,"triples":10208},"463":{"orbits":930,"models":213906,"slots":936,"triples":10252},"467":{"orbits":934,"models":217622,"slots":944,"triples":10340},"479":{"orbits":958,"models":228962,"slots":968,"triples":11568},"487":{"orbits":978,"models":236682,"slots":984,"triples":11760},"491":{"orbits":982,"models":240590,"slots":992,"triples":11856},"499":{"orbits":1002,"models":248502,"slots":1008,"triples":12048}};
+</script>
+<script>"use strict";
+// Every product in a grid scan is below 3q². Use BigInt for the discriminant.
+const Cubic = (() => {
+  const cap = 250000;
+  const mod = (a, p) => ((a % p) + p) % p;
+  const range = n => Array.from({length:n}, (_, i) => i);
+  const polynomial = (x, a, b, p) => ((x*x % p + a)*x + b) % p;
+  function integer(z, name) {
+    if (!/^-?\d+$/.test(String(z).trim()) || !Number.isSafeInteger(Number(z)))
+      throw Error("Use a whole number for " + name + ".");
+    return Number(z);
+  }
+  function field(p, a, b) {
+    if (p < 5 || p > 499) throw Error("Lab range • use a prime from 5 to 499.");
+    for (let i=2; i*i<=p; i++) if (!(p%i)) throw Error("The modulus base must be prime.");
+    if (Math.min(a,b)<0 || Math.max(a,b)>=p) throw Error("Use residues between 0 and p − 1.");
+    if (!(mod(4*a**3+27*b*b,p))) throw Error("Singular reduction. The smooth cubic test does not apply.");
+  }
+  function inverse(x,p) {
+    x=mod(x,p);
+    for (let j=1;j<p;j++) if (x*j%p===1) return j;
+    throw Error("A required inverse is missing.");
+  }
+  function geometry(p,a,b) {
+    field(p,a,b);
+    const points=[], byM=range(p).map(()=>[]), roots=[];
+    const squares=range(p).map(()=>[]);
+    for (let y=0;y<p;y++) squares[y*y%p].push(y);
+    const inv=range(p).map(i=>i?inverse(2*i,p):0);
+    for (let x=0;x<p;x++) {
+      for (const y of squares[polynomial(x,a,b,p)]) {
+        points.push({x,y});
+        if (!y) { roots.push(x); continue; }
+        const m = ((3*x*x+a)*inv[y])%p;
+        byM[m].push({x,y,base:mod(y-m*x,p),bend:mod(3*x-m*m,p)});
+      }
+    }
+    const useful=[], choices=[];
+    for (let m=1;m<p;m++) {
+      const rows=byM[m].filter(P=>P.bend);
+      if (rows.length>=2) {
+        useful.push(m);
+        choices.push([rows[1].x,rows[0].x,m]);
+      }
+    }
+    choices.sort((r,s)=>r[0]-s[0] || r[1]-s[1] || r[2]-s[2]);
+    return {points,byM,roots,useful,choice:choices[0] || null};
+  }
+  function design(spec) {
+    const [p,e,a,b]=["p","e","a","b"].map(k=>integer(spec[k],k));
+    field(p,a,b);
+    if (e<2) throw Error("Depth must be at least two.");
+    const q=p**e, h=q/p;
+    if (q>cap) throw Error("Lab limit • p to the power e must be at most 250000. The theorem has no depth cap.");
+    const plan=geometry(p,a,b);
+    const auto=String(spec.m).trim().toLowerCase()==="auto";
+    const m=auto?(plan.choice?.[2]??null):mod(integer(spec.m,"slope"),q);
+    const contacts=m==null?[]:plan.byM[m%p];
+    const marks=new Map();
+    for (const w of contacts) if (w.bend && !marks.has(w.x)) marks.set(w.x,w);
+    const pair=Array.from(marks.values()).slice(0,2);
+    return {p,e,a,b,q,h,auto,m,plan,contacts,pair};
+  }
+  function profile(q,A,B,u,v) {
+    const head=new Int32Array(q).fill(-1), link=new Int32Array(q);
+    for(let y=0;y<q;y++) {
+      const t=y*y%q;
+      link[y]=head[t]; head[t]=y;
+    }
+    const counts=new Int32Array(q);
+    for(let x=0;x<q;x++) {
+      for(let y=head[polynomial(x,A,B,q)]; y>=0; y=link[y])
+        counts[mod(u*x+v*y,q)]++;
+    }
+    return counts;
+  }
+  function basis(counts,h) {
+    const end=counts.length-h;
+    const w=new Int32Array(end);
+    for(let i=0;i<end;i++) w[i]=counts[i]-counts[end+i%h];
+    return w;
+  }
+  function observe(D,A,B) {
+    if (A<0 || B<0 || A>=D.q || B>=D.q || A%D.p!==D.a || B%D.p!==D.b)
+      throw Error("The supplied lift must be in range and reduce to the given pair.");
+    return basis(profile(D.q,A,B,-D.m,1),D.h);
+  }
+  function sparse(D, str) {
+    const w=new Int32Array(D.q-D.h);
+    const seen=new Set();
+    if (!str.trim()) return w;
+    for (const entry of str.trim().split(/\s+/)) {
+      if (!/^\d+=-?\d+$/.test(entry)) throw Error("Use terms like 3=5 or 6=-5, separated by spaces.");
+      const [j,c]=entry.split("=").map(s=>integer(s,"the record"));
+      if(j>=w.length || seen.has(j)) throw Error("Repeated or out-of-range exponent.");
+      if(Math.abs(c)>2*D.q) throw Error("The coefficient exceeds the point bound of 2q.");
+      w[j]=c; seen.add(j);
+    }
+    return w;
+  }
+  function entries(w) {
+    const values=[];
+    w.forEach((z,i)=>{if (z) values.push(i+"="+z);});
+    return values;
+  }
+  const width = n => n === 1 ? 0 : 32-Math.clz32(n-1);
+  function label(D,i,j) {
+    const l=width(D.h/D.p);
+    const rotated = l===0 ? 0 : ((i>>>1) | (((i^(i>>>1))&1) << (l-1)));
+    const tag=j===0?rotated:(j===1?rotated^i:i);
+    return (tag<<width(D.p)) | (j^(D.p%4===1 ? D.p-1 : D.p));
+  }
+  function read(D,w,r) {
+    let line=null, word=0;
+    for(let base=r,i=0;base<D.h;base+=D.p,i++) {
+      const row=range(D.p).map(j=>j===D.p-1?0:w[base+j*D.h]);
+      if(!row.some(Boolean)) continue;
+      if(line) throw Error("Several blocks vary above base "+r+".");
+      row.forEach((v,j)=>{if (v%2) word^=label(D,i,j);});
+      const total=row.reduce((a,b)=>a+b);
+      const top=Math.max(...row);
+      const hit=range(D.p).filter(j=>D.e%2 ? D.p*row[j]===total : row[j]===top);
+      if(hit.length!==1) throw Error("No unique "+(D.e%2?"mean":"maximum")+" above base "+r+".");
+      const j=hit[0];
+      if(label(D,i,j)!==word) throw Error("Parity and counts disagree above base "+r+".");
+      line={base,row,word,i,j,total,top,height:base+D.h*j};
+    }
+    if(!line) throw Error("No varying block above base "+r+".");
+    return line;
+  }
+  function residual(A,B,M,T,step,p) {
+    const [a,b,m,t,s]=[A,B,M,T,step].map(BigInt);
+    const l=-m*m, j=a-2n*m*t, f=b-t*t;
+    const delta=l*l*j*j-4n*j**3n-4n*l**3n*f-27n*f*f+18n*l*j*f;
+    if(delta%s) throw Error("A lower digit is inconsistent.");
+    return mod(Number((delta/s)%BigInt(p)),p);
+  }
+  // This function can access only the public design and the supplied array.
+  function solve(D,w) {
+    if (D.pair.length!==2) throw Error("No two ordinary abscissae.");
+    const {p,e,a,b,pair,m}=D;
+    const strips=pair.map(P=>read(D,w,P.base)), history=[];
+    const weight=pair.map(P=>mod(-4*P.bend**3,p));
+    let A=a,B=b;
+    for(let i=1;i<e;i++) {
+      const step=p**i;
+      const z=strips.map(r=>residual(A,B,m,r.height,step,p));
+      const rhs=z.map((v,j)=>mod(-v*inverse(weight[j],p),p));
+      const da=mod((rhs[0]-rhs[1])*inverse(pair[0].x-pair[1].x,p),p);
+      const db=mod(rhs[0]-pair[0].x*da,p);
+      history.push({step,z,rhs,da,db});
+      A+=step*da; B+=step*db;
+    }
+    const forward=observe(D,A,B);
+    const mismatch=forward.findIndex((v,i)=>v!==w[i]);
+    return {strips,weight,history,mismatch,pair:mismatch===-1?[A,B]:null};
+  }
+  return {range,mod,field,geometry,integer,design,profile,basis,observe,sparse,entries,read,solve,width,label};
+})();
+"use strict";
+// Only the observation step sees a supplied lift. Store the exact reply in
+// history, so back and forward work even for a randomly drawn exercise.
+(() => {
+  const Q = id => document.getElementById(id);
+  const put = (id,t) => { Q(id).textContent=t; };
+  const show = (id,on) => { Q(id).hidden=!on; };
+  const count = n => n.toLocaleString("en-US");
+  const el = (tag,text="",name="") => {
+    const node=document.createElement(tag);
+    node.textContent=text;
+    if(name) node.className=name;
+    return node;
+  };
+  const say = (id,txt,style="note") => { put(id,txt); Q(id).className=style; };
+  const fieldIds={p:"prime",e:"depth",a:"coeffA",b:"coeffB",m:"slope"};
+  const presets={
+    first:[41,2,1,1,"auto",1,1], second:[41,2,1,1,"auto",42,83],
+    last:[5,2,1,1,1,11,16], odd:[5,3,1,1,1,31,61],
+    broken:[5,2,1,1,1,"3=5 11=5 12=5"], blocked:[37,2,0,9,"auto"],
+    sharp:[43,2,20,40,"auto",63,169]
+  };
+  function trial(name="first",spec=null) {
+    const [p,e,a,b,m]=presets[name]||[];
+    return {name,spec:spec||{p,e,a,b,m},stage:0,prediction:"",heightGuess:"",
+      terms:null,edit:null,error:"",compare:false,dirty:false};
+  }
+  function start() {
+    return {type:"cubic1",guess:null,landing:21,lab:trial(),zero:"1",line:"1",
+      direction:"1",field:"43",turn:0,sample:20};
+  }
+  let s=start();
+  const cover=Q("counterView").innerHTML;
+  const digits=[1,6,11,16,21];
+  function renderCover() {
+    const seen=s.guess!==null;
+    document.documentElement.classList.toggle("covered",!seen);
+    Q("counterView").innerHTML=cover;
+    const panel=Q("counterView").querySelector("svg");
+    Q("move").disabled=!seen;
+    const next=s.landing===21?11:21;
+    put("move","Move the five to "+next);
+    Array.from(Q("guesses").children).forEach((b,i)=>{
+      b.setAttribute("aria-pressed",s.guess===digits[i]);
+      b.disabled=seen;
+    });
+    if(!seen) { put("answer","Choose a label to reveal the counts."); return; }
+    const ref=s.landing===21?6:1;
+    const rows=digits.map(x=>x===s.landing?6:1);
+    const clue=rows.slice(0,4).map(x=>x-ref);
+    panel.setAttribute("aria-label","Counts "+rows.join(", ")+". Comparisons "+clue.join(", ")+".");
+    panel.querySelector("title").textContent="Group on line "+s.landing;
+    panel.querySelector("desc").textContent=panel.getAttribute("aria-label");
+    const labels=panel.querySelectorAll("text");
+    labels[0].textContent=panel.querySelector("title").textContent;
+    clue.forEach((v,i)=>{labels[2+2*i].textContent=String(v).replace("-","−");});
+    for(let j=1;j<=5;j++) {
+      const dot=panel.querySelector("circle").cloneNode(false);
+      dot.setAttribute("cx",31+90*digits.indexOf(s.landing)+19*(j%3));
+      dot.setAttribute("cy",94+21*Math.floor(j/3));
+      dot.setAttribute("fill","none");
+      dot.setAttribute("stroke","#a8dcff");
+      dot.setAttribute("stroke-width","2");
+      panel.append(dot);
+    }
+    put("answer",(s.landing===21?(s.guess===21?"Right. ":"You chose "+s.guess+". Only 21 makes every comparison negative. "):
+      "Now the reference has just one point. ")+"Counts "+rows.join(", ")+". No empty line.");
+  }
+  function makeTable(id,title,headers,rows) {
+    const box=el("div","","table"), table=el("table");
+    box.tabIndex=0; box.setAttribute("role","region"); box.setAttribute("aria-label",title);
+    const head=table.createTHead().insertRow();
+    table.createCaption().textContent=title;
+    for(const t of headers) head.append(el("th",t));
+    const body=table.createTBody();
+    for(const row of rows) {
+      const r=body.insertRow();
+      for(const x of row) r.append(el("td",x));
+    }
+    box.append(table); Q(id).append(box);
+  }
+  function grid(D,marked) {
+    const {p,plan}=D, step=350/(p-1);
+    const X=x=>38+x*step, Y=y=>364-y*step;
+    const r=Math.max(1.22,Math.min(6,step*.32));
+    const line=(x,y,a,b)=>'<path d="M'+x+' '+y+'L'+a+' '+b+'" stroke="#d0d9dc"/>';
+    const circle=({x,y},radius,style)=>'<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="'+radius+'" '+style+'/>';
+    const tick=(x,y,n)=>'<text x="'+x+'" y="'+y+'">'+n+'</text>';
+    const ticks=Cubic.range(5).map(i=>Math.round(i*(p-1)/4));
+    let drawing='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 404" role="img" aria-label="'+
+      plan.points.length+' dots modulo '+p+'. '+(marked?"Contact coordinates in the table.":"No contacts marked yet.")+
+      '"><g text-anchor="middle" font-family="system-ui" font-size="15" fill="#314758">';
+    for(const i of ticks)
+      drawing+=line(X(i),14,X(i),364)+line(38,Y(i),388,Y(i))+tick(X(i),389,i)+tick(15,Y(i)+5,i);
+    drawing+=tick(405,367,"x")+tick(32,11,"y");
+    for(const P of plan.points) drawing+=circle(P,r,'fill="#243844"');
+    if(marked) for(const P of D.contacts) {
+      if(!P.bend) drawing+='<path d="M'+X(P.x)+' '+(Y(P.y)-9)+'l8 15h-16Z" fill="none" stroke="#814978" stroke-width="2.5"/>';
+      else if(D.pair.includes(P)) drawing+=circle(P,r+5,'fill="none" stroke="#245898" stroke-width="3"');
+    }
+    Q("grid").innerHTML=drawing+"</g></svg>";
+  }
+  const parameters = D => "p = "+D.p+" · q = "+count(D.q)+" · (a, b) = ("+D.a+", "+D.b+")";
+  function reduction(D,l) {
+    const {p,m,plan,contacts,pair}=D, known=l.stage>0;
+    put("chosen",parameters(D));
+    put("smallClue",plan.points.length+" dots. "+(D.auto?
+      "Scan x in increasing order. Ignore y = 0, flexes and slope zero. Keep the first repeated slope, choosing the smaller residue if two repeat together.":
+      "Test the requested slope M = "+m+" including its higher digits. A flex can supply information, but this decoder needs two ordinary points."));
+    grid(D,known);
+    put("chosenRows",""); put("markList","");
+    Q("prediction").setCustomValidity("");
+    Q("prediction").value=l.prediction;
+    if(!known) return;
+    const guess=l.prediction.trim();
+    if(m===null) {
+      Q("chosenRows").append(el("p","No nonzero slope with two ordinary abscissae. This scan alone leaves the other directions undecided.","reject"));
+    } else {
+      const msg=guess===""?"":(Cubic.mod(Number(guess),p)===m%p?"Your prediction agrees modulo "+p+". ":"Your prediction was "+guess+". ");
+      Q("chosenRows").append(el("p",msg+"M = "+m+", m = "+m%p+". "+
+        (pair.length===2?"Use x = "+pair[0].x+" and "+pair[1].x+". Determinant "+(pair[0].x-pair[1].x)+" is nonzero modulo "+p+".":
+        "Fewer than two ordinary abscissae. Try another slope or auto."),pair.length===2?"success":"reject"));
+      makeTable("chosenRows","Contacts at the selected slope",["x","y","Base","3x − m²","Role"],
+        contacts.map(P=>[P.x,P.y,P.base,P.bend,!P.bend?"Flex":pair.includes(P)?"Use":"Other"]));
+    }
+    const details=el("details");
+    details.append(el("summary","Check the scan across all "+p+" slopes"));
+    const list=el("div"); list.id="scanList";details.append(list);Q("markList").append(details);
+    makeTable("scanList","Distinct x per slope. An asterisk marks a flex.",["Slope","All x","Ordinary pair"],
+      plan.byM.map((row,i)=>[i,Array.from(new Set(row.map(P=>P.x+(P.bend?"":"*")))).join(", ")||"–",
+        new Set(row.filter(P=>P.bend).map(P=>P.x)).size>=2?"Yes":"–"]));
+  }
+  function matrix(D,P,z) {
+    const name="Base "+P.base+" · block "+z.base+" · height "+z.height;
+    Q("readings").append(el("h3",name));
+    const box=el("div","","table"), table=el("table","","matrix");
+    box.tabIndex=0; box.setAttribute("role","region");box.setAttribute("aria-label",name);
+    const row=(label,items)=>{
+      const tr=table.insertRow();
+      const h=el("th",label);h.scope="row";tr.append(h);
+      items.forEach((n,j)=>tr.append(el("td",n,j===z.j?"hot":D.e%2 && z.row[j]===z.top?"tied":"")));
+    };
+    row("Slot",Cubic.range(D.p)); row("Line",z.row.map((_,j)=>z.base+D.h*j));
+    row("Difference",z.row.map((x,j)=>j===D.p-1?"0 (ref.)":x));
+    row("Odd?",z.row.map(x=>x%2?"Yes":"–"));
+    box.append(table); Q("readings").append(box);
+    const method=D.e%2?"The sum "+z.total+" divided by "+D.p+" gives "+(z.total/D.p)+". Take the unique mean.":
+      "Take the unique maximum "+z.top+".";
+    Q("readings").append(el("p",method+" Slot "+z.j+" gives "+z.base+" + "+z.j+" × "+D.h+" = "+z.height+
+      ". The odd comparisons give binary label "+z.word.toString(2).padStart(Cubic.width(D.p)+Cubic.width(D.h/D.p),"0")+" ("+z.word+")."));
+    const cell=table.querySelector(".hot");
+    if(cell) box.scrollLeft=Math.max(0,cell.offsetLeft-table.rows[0].cells[0].offsetLeft-box.clientWidth*.55);
+  }
+  function getRecord(D,l) {
+    const w=Cubic.sparse(D,l.terms);
+    if(l.edit!==null) w[l.edit]++;
+    return w;
+  }
+  function recovery(D,l) {
+    const active=D && l.stage>=1 && D.pair.length===2;
+    const got=active && l.terms!==null;
+    show("source",active);
+    show("exercise",active && l.name!=="free");
+    Q("copy").disabled=!got;
+    put("needPair",active?"":l.stage<1?"First find the contacts in step 2.":"The current choice does not give this decoder two rows.");
+    put("needRead",got?"Read both heights in step 3.":"Waiting for a record in step 3.");
+    put("acquisitionError",l.error);show("recordBox",got);
+    show("trialBox",false);
+    for(const id of ["readings","heightStatus","equations","checked","record","recordTitle","clue"]) put(id,"");
+    Q("heightGuess").setCustomValidity("");
+    Q("heightGuess").value=l.heightGuess;
+    if(!got) return null;
+    const w=getRecord(D,l), terms=Cubic.entries(w);
+    const {p,q,a,b,e,m,pair}=D;
+    put("recordTitle",parameters(D)+" · M = "+m+". "+terms.length+" nonzero coefficients of "+count(w.length)+"."+
+      (l.edit===null?"":" Changed exponent "+l.edit+"."));
+    put("record",terms.join(" ")||"0 (all entries vanish)");
+    show("tamper",l.edit===null);show("undoTamper",l.edit!==null);
+    put("clue","Keep the bases "+pair.map(P=>P.base).join(" and ")+". The spacing is "+D.h+
+      ". Append zero. Look for "+(e%2?"the mean. Are the largest entries tied?":"the maximum. Can the appended zero win?"));
+    if(l.stage<3) return null;
+    let result;
+    try { result=Cubic.solve(D,w); }
+    catch(err) {
+      say("heightStatus","Rejected. "+err.message,"reject");
+      put("needRead","The marked rows did not pass the height test.");
+      return null;
+    }
+    const first=result.strips[0].height;
+    const feedback=l.heightGuess.trim()===""?"":Number(l.heightGuess)===first?"You found the first height. ":"You predicted "+l.heightGuess+". ";
+    say("heightStatus",feedback+"Heights "+result.strips.map(z=>z.height).join(" and ")+". The last slot carries the reference zero. Scroll each row to see its neighbours.");
+    result.strips.forEach((z,j)=>matrix(D,pair[j],z));
+    show("trialBox",true);put("needRead","");
+    makeTable("equations","First digit · divide before reducing modulo "+p,["x","T","Mx + T","Quotient","Clue"],
+      pair.map(({x},j)=>{
+        const T=result.strips[j].height, Y=m*x+T;
+        const numerator=BigInt(Y)**2n-BigInt(x**3+a*x+b);
+        const val=numerator/BigInt(p), rhs=Cubic.mod(Number(val%BigInt(p)),p);
+        return [x,T,Y,String(val),x+"u + v ≡ "+rhs];
+      }));
+    if(l.stage<4) return null;
+    if(result.mismatch>=0) {
+      say("checked","Rejected. The regenerated record first differs at exponent "+result.mismatch+". No lift is returned.","reject");
+      return null;
+    }
+    Q("checked").className="";
+    makeTable("checked","Residuals of the discriminant after division by the place",["Place","Residuals","Clues","u","v"],
+      result.history.map(r=>[r.step,r.z.join(", "),r.rhs.join(", "),r.da,r.db]));
+    Q("checked").append(el("p","(A, B) = ("+result.pair.join(", ")+")","result"),
+      el("p","Verified all "+count(w.length)+" coefficients by counting the points again, including every zero.","success"));
+    return result.pair;
+  }
+  function zeros() {
+    Q("zeroChoice").value=s.zero;Q("line").value=s.line;
+    const B=+s.zero, x=Number(s.line);
+    put("zeroPlot","");
+    if(s.line==="" || !Number.isInteger(x) || x<0 || x>=25) {
+      say("zeroAnswer","Use a whole label between 0 and 24.","reject");return;
+    }
+    const profile=Cubic.profile(25,1,B,1,0);
+    const row=Cubic.range(5).map(j=>x%5+5*j);
+    const ys=Cubic.range(25).filter(y=>(y*y-x**3-x-B)%25===0);
+    let drawing='<svg viewBox="0 0 320 110" role="img" aria-label="Counts '+row.map(i=>profile[i]).join(", ")+'">';
+    row.forEach((i,j)=>{
+      const w=10+61*j, height=profile[i]*26;
+      drawing+='<rect x="'+w+'" y="'+(76-height)+'" width="49" height="'+height+
+        '" fill="'+(x===i?"#244d88":"#8facc0")+'"/><g fill="#263947" font-size="15" text-anchor="middle">'+
+        '<text x="'+(w+24)+'" y="'+(69-height)+'">'+profile[i]+'</text><text x="'+(w+24)+'" y="99">'+(x===i?"[ "+i+" ]":i)+'</text></g>';
+    });
+    Q("zeroPlot").innerHTML=drawing+"</svg>";
+    say("zeroAnswer","On line "+x+(ys.length?" we find y = "+ys.join(" and ")+".":" there is no point.")+
+      " Counts "+row.map(i=>profile[i]).join(", ")+". "+Cubic.entries(Cubic.basis(profile,5)).length+" nonzero coefficients in the entire sum.");
+  }
+  function compare(D,answer) {
+    Q("compareX").disabled=!answer;
+    put("compareResult","");
+    if(!D) {put("horizontal","Complete step 2 for the horizontal comparison.");return;}
+    const {q,p,plan,h}=D;
+    const roots=plan.roots;
+    const survivors=roots.length===0?h*h:roots.length===1?h:1;
+    put("horizontal",parameters(D)+". Roots "+(roots.join(", ")||"none")+". "+
+      count(survivors)+" possible "+(survivors===1?"lift.":"lifts.")+(answer?"":" Verify a lift in step 4 to compare."));
+    if(!answer||!s.lab.compare) return;
+    const [A,B]=answer, other=(A+h)%q;
+    const one=Cubic.profile(q,A,B,1,0),two=Cubic.profile(q,other,B,1,0);
+    const index=one.findIndex((v,i)=>v!==two[i]);
+    say("compareResult","Change A from "+A+" to "+other+", keeping B = "+B+". "+
+      (index<0?"All "+count(q)+" x counts agree.":"First change at x = "+index+", from "+one[index]+" to "+two[index]+"."));
+  }
+  const chart=Cubic.geometry(37,0,9);
+  function obstruction() {
+    const raw=+s.direction;
+    Q("directions").value=s.direction;
+    const [u,v]=raw<1369?[-raw,1]:[1,37*(raw-1369)];
+    const r=raw<1369?chart.byM[raw%37][0]?.x:undefined;
+    const B=Cubic.mod(9-37*(r??0),1369);
+    const P=Cubic.profile(1369,0,9,u,v),R=Cubic.profile(1369,37,B,u,v);
+    const changes=P.reduce((n,x,i)=>n+(x!==R[i]),0);
+    say("collision",(r===undefined?"No contact. Set r = 0.":"The contact has x = "+r+".")+
+      " Compare (0, 9) with (37, "+B+"). Out of 1,369 positions, "+changes+" counts differ.",changes?"reject":"success");
+    put("lists","(0, 9)\n"+P.join(" ")+"\n\n(37, "+B+")\n"+R.join(" "));
+    const slope=r===8?3:1;
+    const U=Cubic.profile(1369,0,9,-slope,1),V=Cubic.profile(1369,37,B,-slope,1);
+    const j=U.findIndex((t,i)=>V[i]!==t);
+    put("crosscheck","Hold both lifts fixed. At slope "+slope+", line "+j+" has "+U[j]+" and "+V[j]+" points respectively. The tie breaks.");
+  }
+  function census(D,l) {
+    const p=+s.field,t=density[p], c=coverage[p];
+    Q("fieldChoice").value=s.field;
+    const n=p*(p-1);
+    put("fieldCounts","Among "+count(n)+" smooth pairs the minimum is "+t.minimum+
+      " successful slopes. "+count(t.attained)+" pairs attain it. "+count(t.failures)+" pairs have none. "+
+      (c?count(c.orbits)+" orbits. The proof uses "+count(c.slots)+" slots with "+count(c.triples)+" triples.":
+      "This field is below the proved uniform range."));
+    put("useful",!D || l.stage===0?"Find contacts in step 2 to see the count.":
+      parameters(D)+". "+D.plan.useful.length+" nonzero slopes with two ordinary abscissae. "+
+      (D.plan.useful.join(", ")||"None.")+" When a nonzero slope has a flex and another contact abscissa, the ordinary contacts supply a pair.");
+    put("budget",D?parameters(D)+". Full input length "+count(D.q-D.h)+
+      ". Two strips of "+count(D.h)+" positions. With a selected pair, two labels use "+
+      2*(Cubic.width(D.h/D.p)+Cubic.width(D.p))+" bits. The counting lower bound is "+
+      Cubic.width(D.h*D.h)+" bits. A shortened answer does not certify an untrusted record.":"Choose a valid reduction in step 2.");
+  }
+  function rotate() {
+    const a=(350+41*s.turn)%1681,b=(158+41*s.turn)%1681;
+    const magnitude=82*Math.abs(Math.cos(Math.PI*(a-b)/1681));
+    put("turned","Shift "+s.turn+" of 41. Heights "+a+" and "+b+
+      ". Difference "+Cubic.mod(a-b,1681)+" modulo 1,681. Length ≈ "+magnitude.toFixed(6)+
+      ". All 41 shifts have distinct exact answers.");
+  }
+  function segment() {
+    // Display decimal distances only. The tie test compares the exact
+    // segment parameter with 1/2, independently of displayed rounding.
+    const n=s.sample, x=40+n*4;
+    const delta=164*Math.sin(Math.PI/41)*Math.sin(15*Math.PI/3362);
+    Q("sample").value=n;
+    Q("segment").innerHTML='<svg viewBox="0 0 480 97" role="img" aria-label="Sample at '+n+
+      ' percent of the shortest segment."><g font-size="16" text-anchor="middle" fill="#192b36">'+
+      '<path d="M40 55H440" fill="none" stroke="#617788" stroke-width="2"/>'+
+      '<path d="M240 34V76" stroke="#617788" stroke-dasharray="4 4"/>'+
+      '<circle cx="40" cy="55" r="7" fill="#244d88"/><rect x="433" y="48" width="14" height="14" fill="#71426e"/>'+
+      '<text x="40" y="88">First</text><text x="440" y="88">Second</text>'+
+      '<path d="M'+x+' 29v16l-5 -6m5 6l5 -6" stroke="#17605e" stroke-width="3" fill="none"/>'+
+      '<text x="'+x+'" y="21">'+n+'%</text></g></svg>';
+    say("distances","Distance from first ≈ "+(delta*n/100).toFixed(6)+
+      ". From second ≈ "+(delta*(100-n)/100).toFixed(6)+". "+
+      (n===50?"Tie at half the minimum distance. Neither distance is strictly smaller.":
+       (n<50?"First":"Second")+" reply is uniquely within the strict half-distance radius."));
+  }
+  function design() {
+    return s.lab.dirty?null:Cubic.design(s.lab.spec);
+  }
+  function renderLab() {
+    const l=s.lab;
+    for(const [k,id] of Object.entries(fieldIds)) Q(id).value=l.spec[k];
+    for(const b of Q("presets").children) b.setAttribute("aria-pressed",b.dataset.preset===l.name);
+    let D=null;
+    try {
+      D=design();
+      say("designStatus",D?parameters(D)+". Smooth reduction.":"Values changed. Test this reduction before requesting a record.");
+    } catch(err) { say("designStatus",err.message,"reject"); }
+    show("choice",!!D);
+    if(D) reduction(D,l);
+    else for(const id of ["chosenRows","grid","markList","smallClue","chosen"]) put(id,"");
+    const answer=recovery(D,l);
+    compare(D,answer);census(D,l);
+  }
+  function render() {
+    renderCover();renderLab();zeros();obstruction();rotate();segment();
+  }
+  function clearInputs() {
+    for(const id of ["liftA","liftB","custom","heightGuess","prediction"]) {
+      Q(id).value="";Q(id).setCustomValidity("");
+    }
+    for(const id of ["make","manual"]) Q(id).open=false;
+  }
+  function change(edit,paint=renderLab,replace=false) {
+    edit(s.lab);
+    paint();
+    history[replace?"replaceState":"pushState"](s,"");
+  }
+  function submit(id,action) {
+    Q(id).onsubmit=event=>{event.preventDefault();action();};
+  }
+  function openTrial(name) {
+    clearInputs();change(()=>{s.lab=trial(name);});
+  }
+  function spec() {
+    return Object.fromEntries(Object.entries(fieldIds).map(([k,id])=>[k,Q(id).value]));
+  }
+  function acquire(get) {
+    const D=design();
+    change(l=>{
+      l.edit=null;l.error="";l.compare=false;l.heightGuess="";
+      try {
+        l.terms=Cubic.entries(get(D)).join(" ");l.stage=2;
+        clearInputs();
+      } catch(err) { l.terms=null;l.error=err.message;l.stage=1; }
+    });
+  }
+  function pick(t) {
+    change(l=>{l.edit=t;l.stage=2;l.heightGuess="";l.compare=false;});
+  }
+  function guess(id,key,next) {
+    const input=Q(id);
+    input.setCustomValidity("");
+    if(input.value.trim()) {
+      try { Cubic.integer(input.value,"your prediction"); }
+      catch(e) {input.setCustomValidity(e.message);input.reportValidity();return;}
+    }
+    change(l=>{l[key]=input.value;l.stage=Math.max(l.stage,next);});
+  }
+  function wire() {
+    Array.from(Q("guesses").children).forEach((b,i)=>{ b.onclick=()=>{
+      change(()=>{s.guess=digits[i];},renderCover); Q("move").focus({preventScroll:true});
+    }; });
+    Q("move").onclick=()=>change(()=>{s.landing=s.landing===21?11:21;},renderCover);
+    Q("again").onclick=()=>change(()=>{s.guess=null;s.landing=21;},renderCover);
+    for(const b of Q("presets").children) b.onclick=()=>openTrial(b.dataset.preset);
+    Q("restore").onclick=()=>openTrial("first");
+    Q("design").oninput=()=>{
+      const replacing=s.lab.dirty;
+      clearInputs();
+      change(()=>{s.lab=trial("free",spec());s.lab.dirty=true;},renderLab,replacing);
+    };
+    submit("design",()=>{clearInputs();change(()=>{s.lab=trial("free",spec());});});
+    for(const name of ["prediction","heightGuess"]) Q(name).oninput=()=>Q(name).setCustomValidity("");
+    submit("predict",()=>guess("prediction","prediction",1));
+    Q("exercise").onclick=()=>acquire(D=>{
+      const [A,B]=presets[s.lab.name].slice(5);
+      return B===undefined?Cubic.sparse(D,A):Cubic.observe(D,A,B);
+    });
+    Q("random").onclick=()=>acquire(D=>{
+      const extra=()=>D.p*Math.floor(Math.random()*D.h);
+      return Cubic.observe(D,D.a+extra(),D.b+extra());
+    });
+    submit("makeForm",()=>acquire(D=>Cubic.observe(D,Cubic.integer(Q("liftA").value,"A"),Cubic.integer(Q("liftB").value,"B"))));
+    submit("manualForm",()=>acquire(D=>Cubic.sparse(D,Q("custom").value)));
+    Q("copy").onclick=()=>{Q("custom").value=Cubic.entries(getRecord(design(),s.lab)).join(" ");Q("custom").focus();};
+    Q("tamper").onclick=()=>{
+      const D=design(), w=getRecord(D,s.lab);
+      pick(w.findIndex((_,i)=>D.pair.every(P=>P.base!==i%D.p)));
+      Q("undoTamper").focus({preventScroll:true});
+    };
+    Q("undoTamper").onclick=()=>{pick(null);Q("tamper").focus({preventScroll:true});};
+    submit("locate",()=>guess("heightGuess","heightGuess",3));
+    Q("verify").onclick=()=>change(l=>{l.stage=4;});
+    Q("zeroChoice").onchange=()=>change(()=>{s.zero=Q("zeroChoice").value;},zeros);
+    Q("line").oninput=()=>change(()=>{s.line=Q("line").value;},zeros);
+    Q("compareX").onclick=()=>change(l=>{l.compare=true;});
+    Q("directions").onchange=()=>change(()=>{s.direction=Q("directions").value;},obstruction);
+    Q("fieldChoice").onchange=()=>change(()=>{s.field=Q("fieldChoice").value;});
+    Q("sample").oninput=()=>change(()=>{s.sample=+Q("sample").value;},segment,true);
+    Q("half").onclick=()=>change(()=>{s.sample=50;},segment);
+    Q("inside").onclick=()=>change(()=>{s.sample=Math.max(0,s.sample-1);},segment);
+    Q("rotate").onclick=()=>change(()=>{s.turn=(s.turn+1)%41;},rotate);
+    document.querySelector(".reset").onclick=()=>{
+      clearInputs();document.querySelectorAll("details").forEach(t=>{t.open=false;});
+      change(()=>{s=start();},render);
+      Q("question").focus({preventScroll:true});
+      Q("question").scrollIntoView();
+      history.replaceState(s,"","#question");
+    };
+    window.addEventListener("popstate",event=>{
+      if(event.state?.type==="cubic1") {
+        s=event.state;clearInputs();render();
+      } else history.replaceState(s,"");
+    });
+  }
+  try {
+    for(const p of Object.keys(density)) Q("fieldChoice").add(new Option(p,p));
+    for(let m=0;m<1369;m++)
+      Q("directions").add(new Option("y − "+m+"x  (slope "+m%37+" mod 37)",m));
+    for(let j=0;j<37;j++)
+      Q("directions").add(new Option(j?"x + "+37*j+"y":"x",1369+j));
+    if(history.state?.type==="cubic1") s=history.state;
+    render();wire();history.replaceState(s,"");
+    document.documentElement.classList.add("ready");
+  } catch(error) {
+    put("offline","Interactive exercises could not start. The paper route below includes the starting data and checks.");
+    document.documentElement.classList.remove("ready");
+  }
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

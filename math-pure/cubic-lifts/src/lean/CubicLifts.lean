@@ -1,0 +1,47 @@
+module
+
+public import CubicLifts.Affine
+public import CubicLifts.Exception
+public import CubicLifts.Horizontal
+public import CubicLifts.Occupied
+public import CubicLifts.Precision
+public import CubicLifts.Select
+public import CubicLifts.Totals
+
+#print axioms CubicLifts.uniform_slope
+#print axioms CubicLifts.exact_criterion
+#print axioms CubicLifts.density
+#print axioms CubicLifts.sharp_density
+#print axioms CubicLifts.collision_family
+#print axioms CubicLifts.failure37
+#print axioms CubicLifts.two_directions37
+#print axioms CubicLifts.Raw.finite_density
+#print axioms CubicLifts.Raw.range_covered
+#print axioms CubicLifts.tail_density
+#print axioms CubicLifts.Stepanov.estimate
+#print axioms CubicLifts.incidence_inequality
+#print axioms CubicLifts.totals
+#print axioms CubicLifts.orbit_count
+#print axioms CubicLifts.Mark.independent
+#print axioms CubicLifts.Mark.normal_profile
+#print axioms CubicLifts.Mark.even_maximum
+#print axioms CubicLifts.Mark.odd_mean
+#print axioms CubicLifts.Mark.occupied
+#print axioms CubicLifts.harmonic_iff
+#print axioms CubicLifts.recover_correct
+#print axioms CubicLifts.decode_valid
+#print axioms CubicLifts.checked_iff
+#print axioms CubicLifts.horizontal_equivalence
+#print axioms CubicLifts.horizontal_count
+#print axioms CubicLifts.Binary.linear_record
+#print axioms CubicLifts.Binary.overhead
+#print axioms CubicLifts.PairOnly.magnitude_iff
+#print axioms CubicLifts.PairOnly.magnitude_count
+#print axioms CubicLifts.PairOnly.phases
+#print axioms CubicLifts.PairOnly.least_distance
+#print axioms CubicLifts.PairOnly.unique_near
+#print axioms CubicLifts.PairOnly.tied_midpoint
+#print axioms CubicLifts.Family.rank_iff
+#print axioms CubicLifts.Family.invisible
+#print axioms CubicLifts.Search.acquisition
+#print axioms CubicLifts.Family.affine_rank
