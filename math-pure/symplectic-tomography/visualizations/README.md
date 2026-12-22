@@ -43,3 +43,7 @@ python3 -IB visualizations/dashboard.py
 ```
 
 By default these commands only compare. On a working copy, `--write` on the first replaces the CSVs and [tables.js](tables.js). The same option on [dashboard.py](dashboard.py) then embeds these tables, the [template](reader.html.in), [style](reader.css), [control code](reader.js) and the navigation [layout](navigation.css) and [logic](navigation.js) with matching content hashes. Figures in the template give a static reading when scripting is disabled. The [browser tests](../tests/test_dashboard.py) check both readings against the underlying formulas.
+
+## Bring six readings
+
+At [the workbench](../dashboard.html#workbench) the sealed tables A and B share the first six energies. The separate form below them accepts new data. Set a prediction, trace the branches, then use Back or Reset example. Order and limits are printed beside the input. Whole numbers from 1 through 50 keep the integer numerators exact. A negative square rules out a branch. An irrational first root stops this calculator without deciding existence. A final radical can be displayed symbolically. For the examples and independent mixed calculation see [the two setters](../symplectic-tomography.pdf#page=25) and [the executable check](../src/python/reconstruction.py).

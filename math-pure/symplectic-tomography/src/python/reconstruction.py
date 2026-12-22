@@ -169,5 +169,46 @@ def demonstration():
               energy(found, direction), "maximum numerical discrepancy", f"{error:.3g}")
 
 
+def changed_receipt():
+    """Check the second exercise against fresh observations of both possible frames."""
+    prefix = [1, 2, 5, 7, 6, 11]
+    tables = candidates(2, prefix)
+    walk = (1, 0, 1, 0)
+    if len(tables) != 2 or sorted(energy(t, walk) for t in tables) != [4, 12]:
+        raise ArithmeticError("Wrong predictions for the changed measurements")
+    print("Changed energies", prefix, "predict 12 or 4")
+    for h in (2, -2):
+        rows = [(1, 0, 0, 0), (1, 1, 0, 0), (h, 1, 1, -1), (2, 1, 0, 1)]
+        G = [[dot(u, v) for v in rows] for u in rows]
+        if [energy(G, v) for v in labels(2)] != prefix:
+            raise ArithmeticError("Setter has the wrong table")
+        asked = []
+
+        def measure(v):
+            asked.append(v)
+            return energy(G, v)
+
+        recovered = reconstruct(2, measure)
+        raw = raw_readings(G)
+        error = max(abs(u-v) for row, target in zip(raw_decode(raw), G, strict=True)
+                    for u, v in zip(row, target, strict=True))
+        if (recovered != G or G not in tables or exact_decode(exact_readings(G)) != G
+                or len(asked) != 7 or raw.count() != 6 or not error < 1e-11):
+            raise ArithmeticError("Changed table mismatch")
+        print("Changed table, B21", G[1][2], "sum", energy(recovered, walk),
+              "mixed discrepancy", f"{error:.3g}")
+    bad = [1, 2, 5, 2, 6, 11]
+    trace = []
+    try:
+        candidates(2, bad, trace)
+    except OutsideImage as exc:
+        if sorted(q for j, _, q, roots in trace if j == 1 and not roots) != [-9, -1]:
+            raise ArithmeticError("Unexpected reason for refusal") from exc
+        print("Refused", bad, "squares -1 and -9. No seventh question.")
+    else:
+        raise ArithmeticError("Accepted inconsistent data")
+
+
 if __name__ == "__main__":
     demonstration()
+    changed_receipt()

@@ -569,10 +569,6 @@ Theorem 9.1,12,"Negative directions, projection and separation",SymplecticTomogr
 Theorem 9.1,12,"Negative directions, projection and separation",SymplecticTomography.Certificate.B_expansion,theorem,src/lean/SymplecticTomography/Signature.lean,124,SymplecticTomography.All
 Theorem 9.1,12,"Negative directions, projection and separation",SymplecticTomography.Certificate.kernel_nonneg,theorem,src/lean/SymplecticTomography/Signature.lean,134,SymplecticTomography.All
 Theorem 9.1,12,"Negative directions, projection and separation",SymplecticTomography.Certificate.separates,theorem,src/lean/SymplecticTomography/Signature.lean,176,SymplecticTomography.All
-Corollary 9.3,13,A successful finite check implies fixed recovery and both energy estimates,SymplecticTomography.Certificate.IntegerTest.certified,definition,src/lean/SymplecticTomography/Checked.lean,10,SymplecticTomography.All
-Corollary 9.3,13,A successful finite check implies fixed recovery and both energy estimates,SymplecticTomography.Certificate.IntegerTest.sound,theorem,src/lean/SymplecticTomography/Checked.lean,19,SymplecticTomography.All
-Corollary 9.3,13,Exact fixed optima in the four certified dimensions,SymplecticTomography.small_design,theorem,src/lean/SymplecticTomography/FixedDesigns.lean,12,SymplecticTomography.All
-Corollary 9.3,13,Exact fixed optima in the four certified dimensions,SymplecticTomography.small_optimal,theorem,src/lean/SymplecticTomography/FixedDesigns.lean,25,SymplecticTomography.All
 Equation 9.3,13,Trace term in the stability constant,SymplecticTomography.Certificate.rho,definition,src/lean/SymplecticTomography/Units.lean,94,SymplecticTomography.All
 Equation 9.4,13,Frobenius estimates for the synthesis correction,SymplecticTomography.Certificate.normSq,definition,src/lean/SymplecticTomography/Norms.lean,11,SymplecticTomography.All
 Equation 9.4,13,Frobenius estimates for the synthesis correction,SymplecticTomography.Certificate.norm_nonneg,theorem,src/lean/SymplecticTomography/Norms.lean,13,SymplecticTomography.All
@@ -606,65 +602,66 @@ Equation 9.5,13,Trace of the residual over ordered pairs,SymplecticTomography.Ce
 Equation 9.5,13,Trace of the residual over ordered pairs,SymplecticTomography.Certificate.products_dot,theorem,src/lean/SymplecticTomography/Units.lean,72,SymplecticTomography.All
 Equation 9.5,13,Trace of the residual over ordered pairs,SymplecticTomography.Certificate.products_sum,theorem,src/lean/SymplecticTomography/Units.lean,82,SymplecticTomography.All
 Equation 9.5,13,Trace of the residual over ordered pairs,SymplecticTomography.Certificate.residual_trace,theorem,src/lean/SymplecticTomography/Units.lean,96,SymplecticTomography.All
-Section 9.3,13,Integer directions for g = 2,SymplecticTomography.Certificate.Design2.vectors,definition,src/lean/SymplecticTomography/Design2.lean,7,SymplecticTomography.All
-Section 9.3,13,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.Table,definition,src/lean/SymplecticTomography/Integer.lean,8,SymplecticTomography.All
-Section 9.3,13,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.Row,definition,src/lean/SymplecticTomography/Integer.lean,9,SymplecticTomography.All
-Section 9.3,13,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.Rounding,inductive,src/lean/SymplecticTomography/Integer.lean,11,SymplecticTomography.All
-Section 9.3,13,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.Data,inductive,src/lean/SymplecticTomography/Integer.lean,16,SymplecticTomography.All
-Section 9.3,13,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.entry,definition,src/lean/SymplecticTomography/Integer.lean,26,SymplecticTomography.All
-Section 9.3,13,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.table,definition,src/lean/SymplecticTomography/Integer.lean,27,SymplecticTomography.All
-Section 9.3,13,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.grid,definition,src/lean/SymplecticTomography/Integer.lean,30,SymplecticTomography.All
-Section 9.3,13,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.design,definition,src/lean/SymplecticTomography/Integer.lean,33,SymplecticTomography.All
-Section 9.3,13,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.zsum,definition,src/lean/SymplecticTomography/Integer.lean,36,SymplecticTomography.All
-Section 9.3,13,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.allFin,definition,src/lean/SymplecticTomography/Integer.lean,37,SymplecticTomography.All
-Section 9.3,13,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.mul,definition,src/lean/SymplecticTomography/Integer.lean,38,SymplecticTomography.All
-Section 9.3,13,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.ztrace,definition,src/lean/SymplecticTomography/Integer.lean,40,SymplecticTomography.All
-Section 9.3,13,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.zsquares,definition,src/lean/SymplecticTomography/Integer.lean,41,SymplecticTomography.All
-Section 9.3,13,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.same,definition,src/lean/SymplecticTomography/Integer.lean,42,SymplecticTomography.All
-Section 9.3,13,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.negDiag,definition,src/lean/SymplecticTomography/Integer.lean,43,SymplecticTomography.All
-Section 9.3,13,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.zweight,definition,src/lean/SymplecticTomography/Integer.lean,45,SymplecticTomography.All
-Section 9.3,13,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.weight,definition,src/lean/SymplecticTomography/Integer.lean,47,SymplecticTomography.All
-Section 9.3,13,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.skew,definition,src/lean/SymplecticTomography/Integer.lean,50,SymplecticTomography.All
-Section 9.3,13,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.plain,definition,src/lean/SymplecticTomography/Integer.lean,54,SymplecticTomography.All
-Section 9.3,13,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.rounding,definition,src/lean/SymplecticTomography/Integer.lean,58,SymplecticTomography.All
-Section 9.3,13,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.shape,definition,src/lean/SymplecticTomography/Integer.lean,64,SymplecticTomography.All
-Section 9.3,13,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.check,definition,src/lean/SymplecticTomography/Integer.lean,67,SymplecticTomography.All
-Section 9.3,13,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.liftZ,definition,src/lean/SymplecticTomography/IntegerBridge.lean,10,SymplecticTomography.All
-Section 9.3,13,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.liftRow,definition,src/lean/SymplecticTomography/IntegerBridge.lean,11,SymplecticTomography.All
-Section 9.3,13,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.all_iff,theorem,src/lean/SymplecticTomography/IntegerBridge.lean,13,SymplecticTomography.All
-Section 9.3,13,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.same_iff,theorem,src/lean/SymplecticTomography/IntegerBridge.lean,16,SymplecticTomography.All
-Section 9.3,13,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.mul_eq,theorem,src/lean/SymplecticTomography/IntegerBridge.lean,19,SymplecticTomography.All
-Section 9.3,13,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.w_eq,theorem,src/lean/SymplecticTomography/IntegerBridge.lean,24,SymplecticTomography.All
-Section 9.3,13,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.skew_eq,theorem,src/lean/SymplecticTomography/IntegerBridge.lean,29,SymplecticTomography.All
-Section 9.3,13,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.plain_eq,theorem,src/lean/SymplecticTomography/IntegerBridge.lean,39,SymplecticTomography.All
-Section 9.3,13,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.trace_eq,theorem,src/lean/SymplecticTomography/IntegerBridge.lean,46,SymplecticTomography.All
-Section 9.3,13,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.squares_eq,theorem,src/lean/SymplecticTomography/IntegerBridge.lean,49,SymplecticTomography.All
-Section 9.3,13,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.zweight_eq,theorem,src/lean/SymplecticTomography/IntegerBridge.lean,52,SymplecticTomography.All
-Section 9.3,13,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.neg_sound,theorem,src/lean/SymplecticTomography/IntegerBridge.lean,57,SymplecticTomography.All
-Section 9.3,13,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.inverse_sound,theorem,src/lean/SymplecticTomography/IntegerBridge.lean,77,SymplecticTomography.All
-Section 9.3,13,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.witness_sound,theorem,src/lean/SymplecticTomography/IntegerBridge.lean,87,SymplecticTomography.All
-Section 9.3,13,Change of measurement units and integer witnesses,SymplecticTomography.Certificate.norm_units,theorem,src/lean/SymplecticTomography/Scale.lean,16,SymplecticTomography.All
-Section 9.3,13,Change of measurement units and integer witnesses,SymplecticTomography.Certificate.M_normal,theorem,src/lean/SymplecticTomography/Scale.lean,31,SymplecticTomography.All
-Section 9.3,13,Change of measurement units and integer witnesses,SymplecticTomography.Certificate.N_normal,theorem,src/lean/SymplecticTomography/Scale.lean,40,SymplecticTomography.All
-Section 9.3,13,Change of measurement units and integer witnesses,SymplecticTomography.Certificate.diag_cancel,theorem,src/lean/SymplecticTomography/Scale.lean,49,SymplecticTomography.All
-Section 9.3,13,Change of measurement units and integer witnesses,SymplecticTomography.Certificate.unit_witness,theorem,src/lean/SymplecticTomography/Scale.lean,54,SymplecticTomography.All
-Section 9.3,13,Change of measurement units and integer witnesses,SymplecticTomography.Certificate.weighted,definition,src/lean/SymplecticTomography/Scale.lean,65,SymplecticTomography.All
-Section 9.3,13,Change of measurement units and integer witnesses,SymplecticTomography.Certificate.unit_inverse,theorem,src/lean/SymplecticTomography/Scale.lean,67,SymplecticTomography.All
-Section 9.3,13,Change of measurement units and integer witnesses,SymplecticTomography.Certificate.weighted_symm,theorem,src/lean/SymplecticTomography/Scale.lean,76,SymplecticTomography.All
-Section 9.3,13,Change of measurement units and integer witnesses,SymplecticTomography.Certificate.unit_trace_id,theorem,src/lean/SymplecticTomography/Scale.lean,80,SymplecticTomography.All
-Section 9.3,13,Change of measurement units and integer witnesses,SymplecticTomography.Certificate.unit_rho,theorem,src/lean/SymplecticTomography/Scale.lean,87,SymplecticTomography.All
-Section 9.3,13,Change of measurement units and integer witnesses,SymplecticTomography.Certificate.unit_alpha,theorem,src/lean/SymplecticTomography/Scale.lean,93,SymplecticTomography.All
 Theorem 9.2,13,"Symmetric inverse, radicands and inverse bound assuming only invertibility and a witness",SymplecticTomography.Certificate.M_symm,theorem,src/lean/SymplecticTomography/IndexBound.lean,27,SymplecticTomography.All
 Theorem 9.2,13,"Symmetric inverse, radicands and inverse bound assuming only invertibility and a witness",SymplecticTomography.Certificate.residual_symm,theorem,src/lean/SymplecticTomography/IndexBound.lean,34,SymplecticTomography.All
 Theorem 9.2,13,"Symmetric inverse, radicands and inverse bound assuming only invertibility and a witness",SymplecticTomography.Certificate.stable_of_invertible,theorem,src/lean/SymplecticTomography/IndexBound.lean,38,SymplecticTomography.All
 Theorem 9.2,13,Inverse bound in energy units for pairs of admissible inputs,SymplecticTomography.Certificate.values_sub,theorem,src/lean/SymplecticTomography/Stability.lean,69,SymplecticTomography.All
 Theorem 9.2,13,Inverse bound in energy units for pairs of admissible inputs,SymplecticTomography.Certificate.stability,theorem,src/lean/SymplecticTomography/Stability.lean,73,SymplecticTomography.All
 Theorem 9.2,13,Inverse bound in energy units for pairs of admissible inputs,SymplecticTomography.Certificate.stability_exact,theorem,src/lean/SymplecticTomography/Stability.lean,82,SymplecticTomography.All
+Corollary 9.3,14,A successful finite check implies fixed recovery and both energy estimates,SymplecticTomography.Certificate.IntegerTest.certified,definition,src/lean/SymplecticTomography/Checked.lean,10,SymplecticTomography.All
+Corollary 9.3,14,A successful finite check implies fixed recovery and both energy estimates,SymplecticTomography.Certificate.IntegerTest.sound,theorem,src/lean/SymplecticTomography/Checked.lean,19,SymplecticTomography.All
+Corollary 9.3,14,Exact fixed optima in the four certified dimensions,SymplecticTomography.small_design,theorem,src/lean/SymplecticTomography/FixedDesigns.lean,12,SymplecticTomography.All
+Corollary 9.3,14,Exact fixed optima in the four certified dimensions,SymplecticTomography.small_optimal,theorem,src/lean/SymplecticTomography/FixedDesigns.lean,25,SymplecticTomography.All
 Figure 4,14,Normalizing the rays rescales the observations,SymplecticTomography.Certificate.unitDirections,definition,src/lean/SymplecticTomography/Scale.lean,12,SymplecticTomography.All
 Figure 4,14,Normalizing the rays rescales the observations,SymplecticTomography.Certificate.values_unitDirections,theorem,src/lean/SymplecticTomography/Scale.lean,23,SymplecticTomography.All
-Section 10,14,Reflection invariance kills the alternating form,SymplecticTomography.flip,definition,src/lean/SymplecticTomography/Scope.lean,14,SymplecticTomography
-Section 10,14,Reflection invariance kills the alternating form,SymplecticTomography.reflection,theorem,src/lean/SymplecticTomography/Scope.lean,16,SymplecticTomography
-Section 10,14,Reflection invariance kills the alternating form,SymplecticTomography.unmarked,theorem,src/lean/SymplecticTomography/Scope.lean,24,SymplecticTomography
+Section 9.3,14,Integer directions for g = 2,SymplecticTomography.Certificate.Design2.vectors,definition,src/lean/SymplecticTomography/Design2.lean,7,SymplecticTomography.All
+Section 9.3,14,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.Table,definition,src/lean/SymplecticTomography/Integer.lean,8,SymplecticTomography.All
+Section 9.3,14,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.Row,definition,src/lean/SymplecticTomography/Integer.lean,9,SymplecticTomography.All
+Section 9.3,14,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.Rounding,inductive,src/lean/SymplecticTomography/Integer.lean,11,SymplecticTomography.All
+Section 9.3,14,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.Data,inductive,src/lean/SymplecticTomography/Integer.lean,16,SymplecticTomography.All
+Section 9.3,14,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.entry,definition,src/lean/SymplecticTomography/Integer.lean,26,SymplecticTomography.All
+Section 9.3,14,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.table,definition,src/lean/SymplecticTomography/Integer.lean,27,SymplecticTomography.All
+Section 9.3,14,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.grid,definition,src/lean/SymplecticTomography/Integer.lean,30,SymplecticTomography.All
+Section 9.3,14,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.design,definition,src/lean/SymplecticTomography/Integer.lean,33,SymplecticTomography.All
+Section 9.3,14,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.zsum,definition,src/lean/SymplecticTomography/Integer.lean,36,SymplecticTomography.All
+Section 9.3,14,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.allFin,definition,src/lean/SymplecticTomography/Integer.lean,37,SymplecticTomography.All
+Section 9.3,14,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.mul,definition,src/lean/SymplecticTomography/Integer.lean,38,SymplecticTomography.All
+Section 9.3,14,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.ztrace,definition,src/lean/SymplecticTomography/Integer.lean,40,SymplecticTomography.All
+Section 9.3,14,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.zsquares,definition,src/lean/SymplecticTomography/Integer.lean,41,SymplecticTomography.All
+Section 9.3,14,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.same,definition,src/lean/SymplecticTomography/Integer.lean,42,SymplecticTomography.All
+Section 9.3,14,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.negDiag,definition,src/lean/SymplecticTomography/Integer.lean,43,SymplecticTomography.All
+Section 9.3,14,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.zweight,definition,src/lean/SymplecticTomography/Integer.lean,45,SymplecticTomography.All
+Section 9.3,14,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.weight,definition,src/lean/SymplecticTomography/Integer.lean,47,SymplecticTomography.All
+Section 9.3,14,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.skew,definition,src/lean/SymplecticTomography/Integer.lean,50,SymplecticTomography.All
+Section 9.3,14,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.plain,definition,src/lean/SymplecticTomography/Integer.lean,54,SymplecticTomography.All
+Section 9.3,14,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.rounding,definition,src/lean/SymplecticTomography/Integer.lean,58,SymplecticTomography.All
+Section 9.3,14,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.shape,definition,src/lean/SymplecticTomography/Integer.lean,64,SymplecticTomography.All
+Section 9.3,14,Exact integer data and executable finite tests,SymplecticTomography.Certificate.IntegerTest.check,definition,src/lean/SymplecticTomography/Integer.lean,67,SymplecticTomography.All
+Section 9.3,14,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.liftZ,definition,src/lean/SymplecticTomography/IntegerBridge.lean,10,SymplecticTomography.All
+Section 9.3,14,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.liftRow,definition,src/lean/SymplecticTomography/IntegerBridge.lean,11,SymplecticTomography.All
+Section 9.3,14,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.all_iff,theorem,src/lean/SymplecticTomography/IntegerBridge.lean,13,SymplecticTomography.All
+Section 9.3,14,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.same_iff,theorem,src/lean/SymplecticTomography/IntegerBridge.lean,16,SymplecticTomography.All
+Section 9.3,14,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.mul_eq,theorem,src/lean/SymplecticTomography/IntegerBridge.lean,19,SymplecticTomography.All
+Section 9.3,14,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.w_eq,theorem,src/lean/SymplecticTomography/IntegerBridge.lean,24,SymplecticTomography.All
+Section 9.3,14,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.skew_eq,theorem,src/lean/SymplecticTomography/IntegerBridge.lean,29,SymplecticTomography.All
+Section 9.3,14,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.plain_eq,theorem,src/lean/SymplecticTomography/IntegerBridge.lean,39,SymplecticTomography.All
+Section 9.3,14,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.trace_eq,theorem,src/lean/SymplecticTomography/IntegerBridge.lean,46,SymplecticTomography.All
+Section 9.3,14,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.squares_eq,theorem,src/lean/SymplecticTomography/IntegerBridge.lean,49,SymplecticTomography.All
+Section 9.3,14,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.zweight_eq,theorem,src/lean/SymplecticTomography/IntegerBridge.lean,52,SymplecticTomography.All
+Section 9.3,14,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.neg_sound,theorem,src/lean/SymplecticTomography/IntegerBridge.lean,57,SymplecticTomography.All
+Section 9.3,14,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.inverse_sound,theorem,src/lean/SymplecticTomography/IntegerBridge.lean,77,SymplecticTomography.All
+Section 9.3,14,Soundness of the integer-to-real conversions,SymplecticTomography.Certificate.IntegerTest.witness_sound,theorem,src/lean/SymplecticTomography/IntegerBridge.lean,87,SymplecticTomography.All
+Section 9.3,14,Change of measurement units and integer witnesses,SymplecticTomography.Certificate.norm_units,theorem,src/lean/SymplecticTomography/Scale.lean,16,SymplecticTomography.All
+Section 9.3,14,Change of measurement units and integer witnesses,SymplecticTomography.Certificate.M_normal,theorem,src/lean/SymplecticTomography/Scale.lean,31,SymplecticTomography.All
+Section 9.3,14,Change of measurement units and integer witnesses,SymplecticTomography.Certificate.N_normal,theorem,src/lean/SymplecticTomography/Scale.lean,40,SymplecticTomography.All
+Section 9.3,14,Change of measurement units and integer witnesses,SymplecticTomography.Certificate.diag_cancel,theorem,src/lean/SymplecticTomography/Scale.lean,49,SymplecticTomography.All
+Section 9.3,14,Change of measurement units and integer witnesses,SymplecticTomography.Certificate.unit_witness,theorem,src/lean/SymplecticTomography/Scale.lean,54,SymplecticTomography.All
+Section 9.3,14,Change of measurement units and integer witnesses,SymplecticTomography.Certificate.weighted,definition,src/lean/SymplecticTomography/Scale.lean,65,SymplecticTomography.All
+Section 9.3,14,Change of measurement units and integer witnesses,SymplecticTomography.Certificate.unit_inverse,theorem,src/lean/SymplecticTomography/Scale.lean,67,SymplecticTomography.All
+Section 9.3,14,Change of measurement units and integer witnesses,SymplecticTomography.Certificate.weighted_symm,theorem,src/lean/SymplecticTomography/Scale.lean,76,SymplecticTomography.All
+Section 9.3,14,Change of measurement units and integer witnesses,SymplecticTomography.Certificate.unit_trace_id,theorem,src/lean/SymplecticTomography/Scale.lean,80,SymplecticTomography.All
+Section 9.3,14,Change of measurement units and integer witnesses,SymplecticTomography.Certificate.unit_rho,theorem,src/lean/SymplecticTomography/Scale.lean,87,SymplecticTomography.All
+Section 9.3,14,Change of measurement units and integer witnesses,SymplecticTomography.Certificate.unit_alpha,theorem,src/lean/SymplecticTomography/Scale.lean,93,SymplecticTomography.All
 Table 1,14,Certified recovery and both upper bounds for g = 1,SymplecticTomography.Certificate.Design1.data,definition,src/lean/SymplecticTomography/Design1.lean,12,SymplecticTomography.All
 Table 1,14,Certified recovery and both upper bounds for g = 1,SymplecticTomography.Certificate.Design1.checked,theorem,src/lean/SymplecticTomography/Design1.lean,27,SymplecticTomography.All
 Table 1,14,Certified recovery and both upper bounds for g = 1,SymplecticTomography.Certificate.Design1.result,theorem,src/lean/SymplecticTomography/Design1.lean,29,SymplecticTomography.All
@@ -697,37 +694,9 @@ Figure 5,15,Finite support of every point of the copy,SymplecticTomography.Marke
 Figure 5,15,One index readout on the prepared input,SymplecticTomography.Shtuka.observe,definition,src/lean/SymplecticTomography/ShtukaExperiment.lean,56,SymplecticTomography.All
 Figure 5,15,One index readout on the prepared input,SymplecticTomography.Shtuka.on_frame,theorem,src/lean/SymplecticTomography/ShtukaExperiment.lean,61,SymplecticTomography.All
 Figure 5,15,One index readout on the prepared input,SymplecticTomography.Shtuka.evaluate,theorem,src/lean/SymplecticTomography/ShtukaExperiment.lean,65,SymplecticTomography.All
-Lemma 10.1,15,Every chart point comes from an admissible path,SymplecticTomography.Shtuka.chart,definition,src/lean/SymplecticTomography/FiltrationRanks.lean,30,SymplecticTomography.All
-Lemma 10.1,15,Every chart point comes from an admissible path,SymplecticTomography.Shtuka.marked,theorem,src/lean/SymplecticTomography/FiltrationRanks.lean,33,SymplecticTomography.All
-Lemma 10.1,15,The chosen sites really have two letters,SymplecticTomography.Shtuka.binary_size,theorem,src/lean/SymplecticTomography/FirstLayer.lean,16,SymplecticTomography.All
-Lemma 10.1,15,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.Block,definition,src/lean/SymplecticTomography/MarkedPaths.lean,12,SymplecticTomography.All
-Lemma 10.1,15,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.PathData,definition,src/lean/SymplecticTomography/MarkedPaths.lean,13,SymplecticTomography.All
-Lemma 10.1,15,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.forward,definition,src/lean/SymplecticTomography/MarkedPaths.lean,16,SymplecticTomography.All
-Lemma 10.1,15,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.backward,definition,src/lean/SymplecticTomography/MarkedPaths.lean,17,SymplecticTomography.All
-Lemma 10.1,15,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.forward_on,theorem,src/lean/SymplecticTomography/MarkedPaths.lean,19,SymplecticTomography.All
-Lemma 10.1,15,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.backward_on,theorem,src/lean/SymplecticTomography/MarkedPaths.lean,22,SymplecticTomography.All
-Lemma 10.1,15,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.positive,theorem,src/lean/SymplecticTomography/MarkedPaths.lean,25,SymplecticTomography.All
-Lemma 10.1,15,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.Supported,definition,src/lean/SymplecticTomography/MarkedPaths.lean,38,SymplecticTomography.All
-Lemma 10.1,15,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.Marked,definition,src/lean/SymplecticTomography/MarkedPaths.lean,39,SymplecticTomography.All
-Lemma 10.1,15,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.origin,theorem,src/lean/SymplecticTomography/MarkedPaths.lean,41,SymplecticTomography.All
-Lemma 10.1,15,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.stretch,theorem,src/lean/SymplecticTomography/MarkedPaths.lean,44,SymplecticTomography.All
-Lemma 10.1,15,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.factor,definition,src/lean/SymplecticTomography/MarkedPaths.lean,64,SymplecticTomography.All
-Lemma 10.1,15,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.up,definition,src/lean/SymplecticTomography/MarkedPaths.lean,67,SymplecticTomography.All
-Lemma 10.1,15,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.down,definition,src/lean/SymplecticTomography/MarkedPaths.lean,68,SymplecticTomography.All
-Lemma 10.1,15,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.opposite,theorem,src/lean/SymplecticTomography/MarkedPaths.lean,70,SymplecticTomography.All
-Lemma 10.1,15,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.unit,theorem,src/lean/SymplecticTomography/MarkedPaths.lean,73,SymplecticTomography.All
-Lemma 10.1,15,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.axes,definition,src/lean/SymplecticTomography/MarkedPaths.lean,77,SymplecticTomography.All
-Lemma 10.1,15,Assembly and isometry from signed axes,SymplecticTomography.SignedAxes,inductive,src/lean/SymplecticTomography/SignedAxes.lean,16,SymplecticTomography.All
-Lemma 10.1,15,Assembly and isometry from signed axes,SymplecticTomography.SignedAxes.part,definition,src/lean/SymplecticTomography/SignedAxes.lean,30,SymplecticTomography.All
-Lemma 10.1,15,Assembly and isometry from signed axes,SymplecticTomography.SignedAxes.on_axis,theorem,src/lean/SymplecticTomography/SignedAxes.lean,33,SymplecticTomography.All
-Lemma 10.1,15,Assembly and isometry from signed axes,SymplecticTomography.SignedAxes.assemble,definition,src/lean/SymplecticTomography/SignedAxes.lean,48,SymplecticTomography.All
-Lemma 10.1,15,Assembly and isometry from signed axes,SymplecticTomography.SignedAxes.compatible,theorem,src/lean/SymplecticTomography/SignedAxes.lean,52,SymplecticTomography.All
-Lemma 10.1,15,Assembly and isometry from signed axes,SymplecticTomography.SignedAxes.add_part,theorem,src/lean/SymplecticTomography/SignedAxes.lean,58,SymplecticTomography.All
-Lemma 10.1,15,Assembly and isometry from signed axes,SymplecticTomography.SignedAxes.projection,theorem,src/lean/SymplecticTomography/SignedAxes.lean,72,SymplecticTomography.All
-Lemma 10.1,15,Assembly and isometry from signed axes,SymplecticTomography.SignedAxes.embed,definition,src/lean/SymplecticTomography/SignedAxes.lean,87,SymplecticTomography.All
-Lemma 10.1,15,Assembly and isometry from signed axes,SymplecticTomography.SignedAxes.readback,theorem,src/lean/SymplecticTomography/SignedAxes.lean,90,SymplecticTomography.All
-Lemma 10.1,15,Assembly and isometry from signed axes,SymplecticTomography.SignedAxes.pairing,theorem,src/lean/SymplecticTomography/SignedAxes.lean,94,SymplecticTomography.All
-Lemma 10.1,15,Assembly and isometry from signed axes,SymplecticTomography.SignedAxes.isometry,theorem,src/lean/SymplecticTomography/SignedAxes.lean,109,SymplecticTomography.All
+Section 10,15,Reflection invariance kills the alternating form,SymplecticTomography.flip,definition,src/lean/SymplecticTomography/Scope.lean,14,SymplecticTomography
+Section 10,15,Reflection invariance kills the alternating form,SymplecticTomography.reflection,theorem,src/lean/SymplecticTomography/Scope.lean,16,SymplecticTomography
+Section 10,15,Reflection invariance kills the alternating form,SymplecticTomography.unmarked,theorem,src/lean/SymplecticTomography/Scope.lean,24,SymplecticTomography
 Equation 10.2,16,Formation of signed labels in the same copy,SymplecticTomography.SignedAxes.point,definition,src/lean/SymplecticTomography/NamedWalks.lean,13,SymplecticTomography.All
 Equation 10.2,16,Formation of signed labels in the same copy,SymplecticTomography.SignedAxes.point_pair,theorem,src/lean/SymplecticTomography/NamedWalks.lean,15,SymplecticTomography.All
 Equation 10.2,16,Formation of signed labels in the same copy,SymplecticTomography.SignedAxes.point_zero,theorem,src/lean/SymplecticTomography/NamedWalks.lean,19,SymplecticTomography.All
@@ -768,6 +737,37 @@ Equation 10.5,16,Rank of a rational meet at zero with one specialization,Symplec
 Equation 10.5,16,"Two numerical laws with a common cut, meet and specialization",SymplecticTomography.Marking,inductive,src/lean/SymplecticTomography/Marked.lean,43,SymplecticTomography
 Equation 10.5,16,"Two numerical laws with a common cut, meet and specialization",SymplecticTomography.Marking.reply,definition,src/lean/SymplecticTomography/Marked.lean,56,SymplecticTomography
 Equation 10.5,16,"Two numerical laws with a common cut, meet and specialization",SymplecticTomography.Marking.calibration,theorem,src/lean/SymplecticTomography/Marked.lean,62,SymplecticTomography
+Lemma 10.1,16,Every chart point comes from an admissible path,SymplecticTomography.Shtuka.chart,definition,src/lean/SymplecticTomography/FiltrationRanks.lean,30,SymplecticTomography.All
+Lemma 10.1,16,Every chart point comes from an admissible path,SymplecticTomography.Shtuka.marked,theorem,src/lean/SymplecticTomography/FiltrationRanks.lean,33,SymplecticTomography.All
+Lemma 10.1,16,The chosen sites really have two letters,SymplecticTomography.Shtuka.binary_size,theorem,src/lean/SymplecticTomography/FirstLayer.lean,16,SymplecticTomography.All
+Lemma 10.1,16,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.Block,definition,src/lean/SymplecticTomography/MarkedPaths.lean,12,SymplecticTomography.All
+Lemma 10.1,16,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.PathData,definition,src/lean/SymplecticTomography/MarkedPaths.lean,13,SymplecticTomography.All
+Lemma 10.1,16,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.forward,definition,src/lean/SymplecticTomography/MarkedPaths.lean,16,SymplecticTomography.All
+Lemma 10.1,16,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.backward,definition,src/lean/SymplecticTomography/MarkedPaths.lean,17,SymplecticTomography.All
+Lemma 10.1,16,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.forward_on,theorem,src/lean/SymplecticTomography/MarkedPaths.lean,19,SymplecticTomography.All
+Lemma 10.1,16,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.backward_on,theorem,src/lean/SymplecticTomography/MarkedPaths.lean,22,SymplecticTomography.All
+Lemma 10.1,16,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.positive,theorem,src/lean/SymplecticTomography/MarkedPaths.lean,25,SymplecticTomography.All
+Lemma 10.1,16,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.Supported,definition,src/lean/SymplecticTomography/MarkedPaths.lean,38,SymplecticTomography.All
+Lemma 10.1,16,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.Marked,definition,src/lean/SymplecticTomography/MarkedPaths.lean,39,SymplecticTomography.All
+Lemma 10.1,16,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.origin,theorem,src/lean/SymplecticTomography/MarkedPaths.lean,41,SymplecticTomography.All
+Lemma 10.1,16,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.stretch,theorem,src/lean/SymplecticTomography/MarkedPaths.lean,44,SymplecticTomography.All
+Lemma 10.1,16,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.factor,definition,src/lean/SymplecticTomography/MarkedPaths.lean,64,SymplecticTomography.All
+Lemma 10.1,16,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.up,definition,src/lean/SymplecticTomography/MarkedPaths.lean,67,SymplecticTomography.All
+Lemma 10.1,16,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.down,definition,src/lean/SymplecticTomography/MarkedPaths.lean,68,SymplecticTomography.All
+Lemma 10.1,16,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.opposite,theorem,src/lean/SymplecticTomography/MarkedPaths.lean,70,SymplecticTomography.All
+Lemma 10.1,16,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.unit,theorem,src/lean/SymplecticTomography/MarkedPaths.lean,73,SymplecticTomography.All
+Lemma 10.1,16,Opposite admissible paths on disjoint binary sites,SymplecticTomography.MarkedPaths.axes,definition,src/lean/SymplecticTomography/MarkedPaths.lean,77,SymplecticTomography.All
+Lemma 10.1,16,Assembly and isometry from signed axes,SymplecticTomography.SignedAxes,inductive,src/lean/SymplecticTomography/SignedAxes.lean,16,SymplecticTomography.All
+Lemma 10.1,16,Assembly and isometry from signed axes,SymplecticTomography.SignedAxes.part,definition,src/lean/SymplecticTomography/SignedAxes.lean,30,SymplecticTomography.All
+Lemma 10.1,16,Assembly and isometry from signed axes,SymplecticTomography.SignedAxes.on_axis,theorem,src/lean/SymplecticTomography/SignedAxes.lean,33,SymplecticTomography.All
+Lemma 10.1,16,Assembly and isometry from signed axes,SymplecticTomography.SignedAxes.assemble,definition,src/lean/SymplecticTomography/SignedAxes.lean,48,SymplecticTomography.All
+Lemma 10.1,16,Assembly and isometry from signed axes,SymplecticTomography.SignedAxes.compatible,theorem,src/lean/SymplecticTomography/SignedAxes.lean,52,SymplecticTomography.All
+Lemma 10.1,16,Assembly and isometry from signed axes,SymplecticTomography.SignedAxes.add_part,theorem,src/lean/SymplecticTomography/SignedAxes.lean,58,SymplecticTomography.All
+Lemma 10.1,16,Assembly and isometry from signed axes,SymplecticTomography.SignedAxes.projection,theorem,src/lean/SymplecticTomography/SignedAxes.lean,72,SymplecticTomography.All
+Lemma 10.1,16,Assembly and isometry from signed axes,SymplecticTomography.SignedAxes.embed,definition,src/lean/SymplecticTomography/SignedAxes.lean,87,SymplecticTomography.All
+Lemma 10.1,16,Assembly and isometry from signed axes,SymplecticTomography.SignedAxes.readback,theorem,src/lean/SymplecticTomography/SignedAxes.lean,90,SymplecticTomography.All
+Lemma 10.1,16,Assembly and isometry from signed axes,SymplecticTomography.SignedAxes.pairing,theorem,src/lean/SymplecticTomography/SignedAxes.lean,94,SymplecticTomography.All
+Lemma 10.1,16,Assembly and isometry from signed axes,SymplecticTomography.SignedAxes.isometry,theorem,src/lean/SymplecticTomography/SignedAxes.lean,109,SymplecticTomography.All
 Lemma 10.2,16,All thresholds including degenerate pairs,SymplecticTomography.Shtuka.joint_rank,theorem,src/lean/SymplecticTomography/FiltrationRanks.lean,53,SymplecticTomography.All
 Lemma 10.2,16,Joint threshold transfer to all tables,SymplecticTomography.Shtuka.thresholds,definition,src/lean/SymplecticTomography/ShtukaExperiment.lean,103,SymplecticTomography.All
 Lemma 10.2,16,Joint threshold transfer to all tables,SymplecticTomography.Shtuka.threshold_frame,theorem,src/lean/SymplecticTomography/ShtukaExperiment.lean,106,SymplecticTomography.All
@@ -780,9 +780,6 @@ Corollary 10.5,17,Separate zero cuts have rank one half,SymplecticTomography.Sht
 Corollary 10.5,17,Two hidden inputs with different intersection ranks at every prime,SymplecticTomography.Shtuka.two_tips,theorem,src/lean/SymplecticTomography/ShtukaTomography.lean,46,SymplecticTomography.All
 Equation 10.6,17,Identification of the three coefficients up to signs,SymplecticTomography.Shtuka.moments,theorem,src/lean/SymplecticTomography/FiltrationRanks.lean,36,SymplecticTomography.All
 Equation 10.6,17,Identification of the three coefficients up to signs,SymplecticTomography.Shtuka.sign_convention,theorem,src/lean/SymplecticTomography/FiltrationRanks.lean,47,SymplecticTomography.All
-Equation 10.7,17,Exact strictly decreasing rank curve of each original column,SymplecticTomography.Shtuka.curve,theorem,src/lean/SymplecticTomography/IndividualRanks.lean,12,SymplecticTomography.All
-Equation 10.7,17,Exact strictly decreasing rank curve of each original column,SymplecticTomography.Shtuka.falling,theorem,src/lean/SymplecticTomography/IndividualRanks.lean,40,SymplecticTomography.All
-Equation 10.7,17,Exact strictly decreasing rank curve of each original column,SymplecticTomography.Shtuka.two_curves,theorem,src/lean/SymplecticTomography/IndividualRanks.lean,52,SymplecticTomography.All
 Theorem 10.3,17,Joint optimal budgets on frames,SymplecticTomography.marked_budgets,theorem,src/lean/SymplecticTomography.lean,20,SymplecticTomography
 Theorem 10.3,17,Equivalence of a prescribed list on calibrated frames and matrices,SymplecticTomography.Marking.fixed_iff,theorem,src/lean/SymplecticTomography/All.lean,14,SymplecticTomography.All
 Theorem 10.3,17,Consistency of the numerical interface,SymplecticTomography.symbolic_oracle,theorem,src/lean/SymplecticTomography/Laws.lean,78,SymplecticTomography
@@ -811,46 +808,11 @@ Theorem 10.4,17,"The same arithmetic witness for all sizes, primes and budgets",
 Theorem 10.4,17,"The same arithmetic witness for all sizes, primes and budgets",SymplecticTomography.Shtuka.designs,theorem,src/lean/SymplecticTomography/ShtukaTomography.lean,20,SymplecticTomography.All
 Theorem 10.4,17,"The same arithmetic witness for all sizes, primes and budgets",SymplecticTomography.Shtuka.budgets,theorem,src/lean/SymplecticTomography/ShtukaTomography.lean,30,SymplecticTomography.All
 Theorem 10.4,17,"The same arithmetic witness for all sizes, primes and budgets",SymplecticTomography.Shtuka.absolute,theorem,src/lean/SymplecticTomography/ShtukaTomography.lean,75,SymplecticTomography.All
+Equation 10.7,18,Exact strictly decreasing rank curve of each original column,SymplecticTomography.Shtuka.curve,theorem,src/lean/SymplecticTomography/IndividualRanks.lean,12,SymplecticTomography.All
+Equation 10.7,18,Exact strictly decreasing rank curve of each original column,SymplecticTomography.Shtuka.falling,theorem,src/lean/SymplecticTomography/IndividualRanks.lean,40,SymplecticTomography.All
+Equation 10.7,18,Exact strictly decreasing rank curve of each original column,SymplecticTomography.Shtuka.two_curves,theorem,src/lean/SymplecticTomography/IndividualRanks.lean,52,SymplecticTomography.All
 Equation 10.8,18,Labelled quadratic frequencies and restriction to a source,SymplecticTomography.frequency,theorem,src/lean/SymplecticTomography/Limits.lean,49,SymplecticTomography
 Equation 10.8,18,Labelled quadratic frequencies and restriction to a source,SymplecticTomography.frequency_recovery,theorem,src/lean/SymplecticTomography/Limits.lean,57,SymplecticTomography
-Equation A.1,21,"Two-normal probabilities, independent and dependent labels",SymplecticTomography.Quadrant.event,definition,src/lean/SymplecticTomography/Joint.lean,12,SymplecticTomography.All
-Equation A.1,21,"Two-normal probabilities, independent and dependent labels",SymplecticTomography.Quadrant.prob,definition,src/lean/SymplecticTomography/Joint.lean,15,SymplecticTomography.All
-Equation A.1,21,"Two-normal probabilities, independent and dependent labels",SymplecticTomography.Quadrant.probability,theorem,src/lean/SymplecticTomography/Joint.lean,17,SymplecticTomography.All
-Equation A.1,21,"Two-normal probabilities, independent and dependent labels",SymplecticTomography.Quadrant.independent,definition,src/lean/SymplecticTomography/Joint.lean,44,SymplecticTomography.All
-Equation A.1,21,"Two-normal probabilities, independent and dependent labels",SymplecticTomography.Quadrant.along,definition,src/lean/SymplecticTomography/Joint.lean,46,SymplecticTomography.All
-Equation A.1,21,"Two-normal probabilities, independent and dependent labels",SymplecticTomography.Quadrant.across,definition,src/lean/SymplecticTomography/Joint.lean,48,SymplecticTomography.All
-Equation A.1,21,"Two-normal probabilities, independent and dependent labels",SymplecticTomography.Quadrant.joint,definition,src/lean/SymplecticTomography/Joint.lean,50,SymplecticTomography.All
-Equation A.1,21,"Two-normal probabilities, independent and dependent labels",SymplecticTomography.Quadrant.across_pos,theorem,src/lean/SymplecticTomography/Joint.lean,53,SymplecticTomography.All
-Equation A.1,21,"Two-normal probabilities, independent and dependent labels",SymplecticTomography.Quadrant.joint_C1,theorem,src/lean/SymplecticTomography/Joint.lean,67,SymplecticTomography.All
-Equation A.1,21,"Two-normal probabilities, independent and dependent labels",SymplecticTomography.Quadrant.dependent,theorem,src/lean/SymplecticTomography/Joint.lean,88,SymplecticTomography.All
-Equation A.1,21,"Two-normal probabilities, independent and dependent labels",SymplecticTomography.Quadrant.rows,theorem,src/lean/SymplecticTomography/Joint.lean,94,SymplecticTomography.All
-Equation A.1,21,"Two-normal probabilities, independent and dependent labels",SymplecticTomography.Quadrant.Request,inductive,src/lean/SymplecticTomography/Joint.lean,112,SymplecticTomography.All
-Equation A.1,21,"Two-normal probabilities, independent and dependent labels",SymplecticTomography.Quadrant.query,definition,src/lean/SymplecticTomography/Joint.lean,118,SymplecticTomography.All
-Equation A.2,21,Differentiation of the two-normal mass,SymplecticTomography.Quadrant.R2,definition,src/lean/SymplecticTomography/Quadrants.lean,10,SymplecticTomography.All
-Equation A.2,21,Differentiation of the two-normal mass,SymplecticTomography.Quadrant.R3,definition,src/lean/SymplecticTomography/Quadrants.lean,11,SymplecticTomography.All
-Equation A.2,21,Differentiation of the two-normal mass,SymplecticTomography.Quadrant.density,definition,src/lean/SymplecticTomography/Quadrants.lean,12,SymplecticTomography.All
-Equation A.2,21,Differentiation of the two-normal mass,SymplecticTomography.Quadrant.density_C1,theorem,src/lean/SymplecticTomography/Quadrants.lean,14,SymplecticTomography.All
-Equation A.2,21,Differentiation of the two-normal mass,SymplecticTomography.Quadrant.Phi_C1,theorem,src/lean/SymplecticTomography/Quadrants.lean,18,SymplecticTomography.All
-Equation A.2,21,Differentiation of the two-normal mass,SymplecticTomography.Quadrant.Phi_norm,theorem,src/lean/SymplecticTomography/Quadrants.lean,21,SymplecticTomography.All
-Equation A.2,21,Differentiation of the two-normal mass,SymplecticTomography.Quadrant.arg,definition,src/lean/SymplecticTomography/Quadrants.lean,25,SymplecticTomography.All
-Equation A.2,21,Differentiation of the two-normal mass,SymplecticTomography.Quadrant.mass,definition,src/lean/SymplecticTomography/Quadrants.lean,26,SymplecticTomography.All
-Equation A.2,21,Differentiation of the two-normal mass,SymplecticTomography.Quadrant.phi_int,theorem,src/lean/SymplecticTomography/Quadrants.lean,28,SymplecticTomography.All
-Equation A.2,21,Differentiation of the two-normal mass,SymplecticTomography.Quadrant.fixed_limit,theorem,src/lean/SymplecticTomography/Quadrants.lean,34,SymplecticTomography.All
-Equation A.2,21,Differentiation of the two-normal mass,SymplecticTomography.Quadrant.split_mass,theorem,src/lean/SymplecticTomography/Quadrants.lean,75,SymplecticTomography.All
-Equation A.2,21,Differentiation of the two-normal mass,SymplecticTomography.Quadrant.mass_C1,theorem,src/lean/SymplecticTomography/Quadrants.lean,99,SymplecticTomography.All
-Equation A.2,21,Exact zero-threshold integral,SymplecticTomography.Quadrant.radial,theorem,src/lean/SymplecticTomography/ZeroMass.lean,10,SymplecticTomography.All
-Equation A.2,21,Exact zero-threshold integral,SymplecticTomography.Quadrant.integrated,theorem,src/lean/SymplecticTomography/ZeroMass.lean,18,SymplecticTomography.All
-Equation A.2,21,Exact zero-threshold integral,SymplecticTomography.Quadrant.slope_derivative,theorem,src/lean/SymplecticTomography/ZeroMass.lean,36,SymplecticTomography.All
-Equation A.2,21,Exact zero-threshold integral,SymplecticTomography.Quadrant.zero_slope,theorem,src/lean/SymplecticTomography/ZeroMass.lean,61,SymplecticTomography.All
-Theorem A.1,21,Adaptive dimension obstruction with arbitrary thresholds,SymplecticTomography.Quadrant.representative,definition,src/lean/SymplecticTomography/Joint.lean,121,SymplecticTomography.All
-Theorem A.1,21,Adaptive dimension obstruction with arbitrary thresholds,SymplecticTomography.Quadrant.regular,theorem,src/lean/SymplecticTomography/Joint.lean,124,SymplecticTomography.All
-Theorem A.1,21,Adaptive dimension obstruction with arbitrary thresholds,SymplecticTomography.Quadrant.simulate,theorem,src/lean/SymplecticTomography/Joint.lean,131,SymplecticTomography.All
-Theorem A.1,21,Adaptive dimension obstruction with arbitrary thresholds,SymplecticTomography.Quadrant.lower,theorem,src/lean/SymplecticTomography/Joint.lean,147,SymplecticTomography.All
-Theorem A.1,21,Embedding of calibrated events and sharp budget,SymplecticTomography.Quadrant.first_only,theorem,src/lean/SymplecticTomography/Thresholds.lean,16,SymplecticTomography.All
-Theorem A.1,21,Embedding of calibrated events and sharp budget,SymplecticTomography.Quadrant.mul_le_zero,theorem,src/lean/SymplecticTomography/Thresholds.lean,22,SymplecticTomography.All
-Theorem A.1,21,Embedding of calibrated events and sharp budget,SymplecticTomography.Quadrant.encode,definition,src/lean/SymplecticTomography/Thresholds.lean,86,SymplecticTomography.All
-Theorem A.1,21,Embedding of calibrated events and sharp budget,SymplecticTomography.Quadrant.fixed,theorem,src/lean/SymplecticTomography/Thresholds.lean,104,SymplecticTomography.All
-Theorem A.1,21,Embedding of calibrated events and sharp budget,SymplecticTomography.Quadrant.optimal,theorem,src/lean/SymplecticTomography/Thresholds.lean,112,SymplecticTomography.All
 Corollary A.2,22,All half-spaces in one Gaussian space and the sharp budget on hidden frames,SymplecticTomography.Ambient.Space,definition,src/lean/SymplecticTomography/Ambient.lean,11,SymplecticTomography.All
 Corollary A.2,22,All half-spaces in one Gaussian space and the sharp budget on hidden frames,SymplecticTomography.Ambient.samplePair,definition,src/lean/SymplecticTomography/Ambient.lean,15,SymplecticTomography.All
 Corollary A.2,22,All half-spaces in one Gaussian space and the sharp budget on hidden frames,SymplecticTomography.Ambient.draw,definition,src/lean/SymplecticTomography/Ambient.lean,18,SymplecticTomography.All
@@ -868,6 +830,44 @@ Corollary A.2,22,All half-spaces in one Gaussian space and the sharp budget on h
 Corollary A.2,22,All half-spaces in one Gaussian space and the sharp budget on hidden frames,SymplecticTomography.Ambient.response_eq,theorem,src/lean/SymplecticTomography/Ambient.lean,145,SymplecticTomography.All
 Corollary A.2,22,All half-spaces in one Gaussian space and the sharp budget on hidden frames,SymplecticTomography.Ambient.sharp,theorem,src/lean/SymplecticTomography/Ambient.lean,149,SymplecticTomography.All
 Corollary A.2,22,All half-spaces in one Gaussian space and the sharp budget on hidden frames,SymplecticTomography.Ambient.fixed_list,theorem,src/lean/SymplecticTomography/Ambient.lean,156,SymplecticTomography.All
-Section B,22,Integer directions for g = 1,SymplecticTomography.Certificate.Design1.vectors,definition,src/lean/SymplecticTomography/Design1.lean,7,SymplecticTomography.All
-Section B,22,Integer directions for g = 3,SymplecticTomography.Certificate.Design3.vectors,definition,src/lean/SymplecticTomography/Design3.lean,7,SymplecticTomography.All
-Section B,22,Integer directions for g = 4,SymplecticTomography.Certificate.Design4.vectors,definition,src/lean/SymplecticTomography/Design4.lean,7,SymplecticTomography.All
+Equation A.1,22,"Two-normal probabilities, independent and dependent labels",SymplecticTomography.Quadrant.event,definition,src/lean/SymplecticTomography/Joint.lean,12,SymplecticTomography.All
+Equation A.1,22,"Two-normal probabilities, independent and dependent labels",SymplecticTomography.Quadrant.prob,definition,src/lean/SymplecticTomography/Joint.lean,15,SymplecticTomography.All
+Equation A.1,22,"Two-normal probabilities, independent and dependent labels",SymplecticTomography.Quadrant.probability,theorem,src/lean/SymplecticTomography/Joint.lean,17,SymplecticTomography.All
+Equation A.1,22,"Two-normal probabilities, independent and dependent labels",SymplecticTomography.Quadrant.independent,definition,src/lean/SymplecticTomography/Joint.lean,44,SymplecticTomography.All
+Equation A.1,22,"Two-normal probabilities, independent and dependent labels",SymplecticTomography.Quadrant.along,definition,src/lean/SymplecticTomography/Joint.lean,46,SymplecticTomography.All
+Equation A.1,22,"Two-normal probabilities, independent and dependent labels",SymplecticTomography.Quadrant.across,definition,src/lean/SymplecticTomography/Joint.lean,48,SymplecticTomography.All
+Equation A.1,22,"Two-normal probabilities, independent and dependent labels",SymplecticTomography.Quadrant.joint,definition,src/lean/SymplecticTomography/Joint.lean,50,SymplecticTomography.All
+Equation A.1,22,"Two-normal probabilities, independent and dependent labels",SymplecticTomography.Quadrant.across_pos,theorem,src/lean/SymplecticTomography/Joint.lean,53,SymplecticTomography.All
+Equation A.1,22,"Two-normal probabilities, independent and dependent labels",SymplecticTomography.Quadrant.joint_C1,theorem,src/lean/SymplecticTomography/Joint.lean,67,SymplecticTomography.All
+Equation A.1,22,"Two-normal probabilities, independent and dependent labels",SymplecticTomography.Quadrant.dependent,theorem,src/lean/SymplecticTomography/Joint.lean,88,SymplecticTomography.All
+Equation A.1,22,"Two-normal probabilities, independent and dependent labels",SymplecticTomography.Quadrant.rows,theorem,src/lean/SymplecticTomography/Joint.lean,94,SymplecticTomography.All
+Equation A.1,22,"Two-normal probabilities, independent and dependent labels",SymplecticTomography.Quadrant.Request,inductive,src/lean/SymplecticTomography/Joint.lean,112,SymplecticTomography.All
+Equation A.1,22,"Two-normal probabilities, independent and dependent labels",SymplecticTomography.Quadrant.query,definition,src/lean/SymplecticTomography/Joint.lean,118,SymplecticTomography.All
+Equation A.2,22,Differentiation of the two-normal mass,SymplecticTomography.Quadrant.R2,definition,src/lean/SymplecticTomography/Quadrants.lean,10,SymplecticTomography.All
+Equation A.2,22,Differentiation of the two-normal mass,SymplecticTomography.Quadrant.R3,definition,src/lean/SymplecticTomography/Quadrants.lean,11,SymplecticTomography.All
+Equation A.2,22,Differentiation of the two-normal mass,SymplecticTomography.Quadrant.density,definition,src/lean/SymplecticTomography/Quadrants.lean,12,SymplecticTomography.All
+Equation A.2,22,Differentiation of the two-normal mass,SymplecticTomography.Quadrant.density_C1,theorem,src/lean/SymplecticTomography/Quadrants.lean,14,SymplecticTomography.All
+Equation A.2,22,Differentiation of the two-normal mass,SymplecticTomography.Quadrant.Phi_C1,theorem,src/lean/SymplecticTomography/Quadrants.lean,18,SymplecticTomography.All
+Equation A.2,22,Differentiation of the two-normal mass,SymplecticTomography.Quadrant.Phi_norm,theorem,src/lean/SymplecticTomography/Quadrants.lean,21,SymplecticTomography.All
+Equation A.2,22,Differentiation of the two-normal mass,SymplecticTomography.Quadrant.arg,definition,src/lean/SymplecticTomography/Quadrants.lean,25,SymplecticTomography.All
+Equation A.2,22,Differentiation of the two-normal mass,SymplecticTomography.Quadrant.mass,definition,src/lean/SymplecticTomography/Quadrants.lean,26,SymplecticTomography.All
+Equation A.2,22,Differentiation of the two-normal mass,SymplecticTomography.Quadrant.phi_int,theorem,src/lean/SymplecticTomography/Quadrants.lean,28,SymplecticTomography.All
+Equation A.2,22,Differentiation of the two-normal mass,SymplecticTomography.Quadrant.fixed_limit,theorem,src/lean/SymplecticTomography/Quadrants.lean,34,SymplecticTomography.All
+Equation A.2,22,Differentiation of the two-normal mass,SymplecticTomography.Quadrant.split_mass,theorem,src/lean/SymplecticTomography/Quadrants.lean,75,SymplecticTomography.All
+Equation A.2,22,Differentiation of the two-normal mass,SymplecticTomography.Quadrant.mass_C1,theorem,src/lean/SymplecticTomography/Quadrants.lean,99,SymplecticTomography.All
+Equation A.2,22,Exact zero-threshold integral,SymplecticTomography.Quadrant.radial,theorem,src/lean/SymplecticTomography/ZeroMass.lean,10,SymplecticTomography.All
+Equation A.2,22,Exact zero-threshold integral,SymplecticTomography.Quadrant.integrated,theorem,src/lean/SymplecticTomography/ZeroMass.lean,18,SymplecticTomography.All
+Equation A.2,22,Exact zero-threshold integral,SymplecticTomography.Quadrant.slope_derivative,theorem,src/lean/SymplecticTomography/ZeroMass.lean,36,SymplecticTomography.All
+Equation A.2,22,Exact zero-threshold integral,SymplecticTomography.Quadrant.zero_slope,theorem,src/lean/SymplecticTomography/ZeroMass.lean,61,SymplecticTomography.All
+Theorem A.1,22,Adaptive dimension obstruction with arbitrary thresholds,SymplecticTomography.Quadrant.representative,definition,src/lean/SymplecticTomography/Joint.lean,121,SymplecticTomography.All
+Theorem A.1,22,Adaptive dimension obstruction with arbitrary thresholds,SymplecticTomography.Quadrant.regular,theorem,src/lean/SymplecticTomography/Joint.lean,124,SymplecticTomography.All
+Theorem A.1,22,Adaptive dimension obstruction with arbitrary thresholds,SymplecticTomography.Quadrant.simulate,theorem,src/lean/SymplecticTomography/Joint.lean,131,SymplecticTomography.All
+Theorem A.1,22,Adaptive dimension obstruction with arbitrary thresholds,SymplecticTomography.Quadrant.lower,theorem,src/lean/SymplecticTomography/Joint.lean,147,SymplecticTomography.All
+Theorem A.1,22,Embedding of calibrated events and sharp budget,SymplecticTomography.Quadrant.first_only,theorem,src/lean/SymplecticTomography/Thresholds.lean,16,SymplecticTomography.All
+Theorem A.1,22,Embedding of calibrated events and sharp budget,SymplecticTomography.Quadrant.mul_le_zero,theorem,src/lean/SymplecticTomography/Thresholds.lean,22,SymplecticTomography.All
+Theorem A.1,22,Embedding of calibrated events and sharp budget,SymplecticTomography.Quadrant.encode,definition,src/lean/SymplecticTomography/Thresholds.lean,86,SymplecticTomography.All
+Theorem A.1,22,Embedding of calibrated events and sharp budget,SymplecticTomography.Quadrant.fixed,theorem,src/lean/SymplecticTomography/Thresholds.lean,104,SymplecticTomography.All
+Theorem A.1,22,Embedding of calibrated events and sharp budget,SymplecticTomography.Quadrant.optimal,theorem,src/lean/SymplecticTomography/Thresholds.lean,112,SymplecticTomography.All
+Section B,23,Integer directions for g = 1,SymplecticTomography.Certificate.Design1.vectors,definition,src/lean/SymplecticTomography/Design1.lean,7,SymplecticTomography.All
+Section B,23,Integer directions for g = 3,SymplecticTomography.Certificate.Design3.vectors,definition,src/lean/SymplecticTomography/Design3.lean,7,SymplecticTomography.All
+Section B,23,Integer directions for g = 4,SymplecticTomography.Certificate.Design4.vectors,definition,src/lean/SymplecticTomography/Design4.lean,7,SymplecticTomography.All

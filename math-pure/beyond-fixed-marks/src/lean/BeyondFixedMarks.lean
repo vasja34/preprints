@@ -1,0 +1,41 @@
+module
+
+public import UnaryHeights
+public import UnaryHeights.Realization.Cardinality
+public import UnaryHeights.Observations.Conclusion
+public import BeyondFixedMarks.Cost
+public import BeyondFixedMarks.Collision
+public import BeyondFixedMarks.Tail
+public import BeyondFixedMarks.Menus
+public import BeyondFixedMarks.Observers
+public import BeyondFixedMarks.Windows
+
+#print axioms BeyondFixedMarks.series
+#print axioms BeyondFixedMarks.exact_cut
+#print axioms BeyondFixedMarks.compare
+#print axioms BeyondFixedMarks.window_iff
+#print axioms BeyondFixedMarks.Local.domain
+#print axioms BeyondFixedMarks.Local.recover
+#print axioms BeyondFixedMarks.Local.scaled_iff
+#print axioms BeyondFixedMarks.Local.at_shift
+#print axioms BeyondFixedMarks.Local.moving
+#print axioms BeyondFixedMarks.Local.unrestricted
+#print axioms BeyondFixedMarks.Local.profile
+#print axioms BeyondFixedMarks.Local.at_ceiling
+#print axioms BeyondFixedMarks.Escape.separation
+#print axioms BeyondFixedMarks.Escape.residual_bounds
+#print axioms BeyondFixedMarks.Collision.frozen
+#print axioms BeyondFixedMarks.Collision.flat
+#print axioms BeyondFixedMarks.Collision.sharp
+#print axioms BeyondFixedMarks.Local.adjusted_eq
+#print axioms BeyondFixedMarks.Local.bounds
+#print axioms BeyondFixedMarks.Local.read_both
+#print axioms BeyondFixedMarks.Local.selection
+#print axioms BeyondFixedMarks.Collision.recovered
+#print axioms BeyondFixedMarks.Escape.move_first
+#print axioms BeyondFixedMarks.Escape.tail_cost
+#print axioms BeyondFixedMarks.Escape.total_cost
+#print axioms BeyondFixedMarks.Local.weak_local
+#print axioms BeyondFixedMarks.Menus.complete_iff
+#print axioms BeyondFixedMarks.Menus.stable
+#print axioms CoveredGeometry.Copies.no_carrier

@@ -1,0 +1,1495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CMQXTXD6n+k7sO9RvPDPJaN+Oh+uPJb81iKGTgdtLys=' 'sha256-Ie5YaqojCdhecYT5GYmfJJWIaWON6oZJuq1hHhx7//I='; style-src 'sha256-e9X61V95fERXHHGtz9ilBWyIEz+xdyGPOMC0VuHzzlI='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Where Did the Second Point Go? · Reader Lab</title>
+<style>/* The common navigation stylesheet follows this one in the bundle. */
+* {box-sizing:border-box}
+[hidden],html:not(.ready) .live,html:not(.ready) .live-math,.ready .sheet {display:none!important}
+:root {
+  --a:#244d88;--b:#71426e;--joint:#126965;--alert:#8e3043;
+  --a-soft:#e9eff6;--b-soft:#f1e7f0;--joint-soft:#e2f1ee;--alert-soft:#fbe9ed;
+  --paper:#fbfaf6;--white:#fffefb;--ink:#192b36;--mute:#4d5b65;--rule:#d6d3cd;
+  --blue:#184e70;--plum:#943d2b;
+  --serif:Georgia,"Liberation Serif",serif;--sans:system-ui,sans-serif
+}
+body,h1,h2,h3,p,figure,ol,ul,pre,dl,dd,fieldset {margin:0}
+body {font:16px/1.57 var(--sans);color:var(--ink);overflow-wrap:anywhere}
+main {min-width:0}
+.skip {position:absolute;left:1rem;top:-100px;padding:.4rem 1rem;background:white}
+.skip:focus {top:.6rem}
+:focus-visible {outline:3px solid #a04322;outline-offset:3px}
+section:focus {outline:none}
+section {padding:clamp(2rem,4.6vw,4.35rem) 0;border-bottom:1px solid var(--rule)}
+#question {padding-top:clamp(1.3rem,3vw,3rem);padding-bottom:0;border:none}
+footer {padding:1.6rem 0 3rem;color:var(--mute);font-size:.88rem}
+p {max-width:74ch;margin:.78em 0}
+p:first-child,figure:first-child {margin-top:0}
+p:last-child {margin-bottom:0}
+h2,h3,.lead,.formula {font-family:var(--serif);font-weight:400}
+h2 {font-size:clamp(2rem,3.35vw,3.22rem);line-height:1.07;letter-spacing:-.026em;max-width:28ch;margin:.26em 0 .68em;text-wrap:pretty}
+h3 {font-size:clamp(1.4rem,2.25vw,1.96rem);line-height:1.18;letter-spacing:-.018em;margin:0 0 .56em}
+h3:not(:first-child) {margin-top:1.3em}
+.kicker,.eyebrow {font:680 .735rem/1.38 var(--sans);letter-spacing:.108em;text-transform:uppercase;color:var(--plum)}
+.lead {font-size:clamp(1.2rem,1.8vw,1.5rem);max-width:63ch;line-height:1.42}
+a {text-decoration-thickness:1px}
+.route,.paper-route {margin-top:1.8rem;font-size:.91rem;line-height:2.1;color:var(--mute)}
+.muted,.hint,.legend {font-size:.93rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.hint {font-size:.85rem}
+.a,.b {font-weight:720;color:var(--a)}
+.b {color:var(--b)}
+.var {font-family:var(--serif);font-style:italic}
+button,select,input {font:560 .95rem/1.37 var(--sans);color:inherit;min-height:44px;max-width:100%;min-width:0;background:var(--white);border:1px solid #71828b;border-radius:4px;padding:.55rem .87rem}
+button,select {cursor:pointer}
+button:not(:disabled):hover {background:var(--a-soft);border-color:var(--a)}
+button:disabled {cursor:default;color:#65737c;background:transparent;border-color:#b2b9ba}
+button.action,button[aria-pressed=true] {background:var(--blue);border-color:var(--blue);color:white}
+button.action:hover:not(:disabled),button[aria-pressed=true]:hover:not(:disabled) {background:#123951;color:white}
+button[aria-pressed=true]:disabled {color:var(--blue);background:var(--a-soft);border-color:var(--blue)}
+button.quiet {background:transparent;color:var(--blue);border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+label {display:flex;flex-direction:column;gap:6px;font-size:.86rem;font-weight:650;min-width:0}
+select,input {padding-inline:.65rem;font-variant-numeric:tabular-nums}
+input {font-family:ui-monospace,"Liberation Mono",monospace;letter-spacing:.04em}
+.actions {display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin-top:1rem}
+.actions label {display:flex;flex-direction:row;align-items:center;gap:.7rem;flex-wrap:wrap}
+.actions button.action {min-width:min(10rem,100%)}
+form {margin:0}
+.first-instrument {padding:clamp(1.1rem,2.09vw,2.02rem);font-variant-numeric:tabular-nums}
+.first-instrument .eyebrow {color:#8fecd7;font-size:.71rem;letter-spacing:.14em}
+.first-instrument :focus-visible {outline-color:#fff8cc}
+.first-instrument button {background:transparent;color:#fcfaf4;border-color:#8aa4b4}
+.first-instrument button[aria-pressed=true],.first-instrument button:not(:disabled):hover {background:#d5f4ee;color:#112f40;border-color:#8fecd7}
+.first-instrument button.quiet {margin:-.5rem 0;padding-inline:.2rem;border-color:transparent;background:none;font-size:.84rem;color:#fcfaf4}
+.first-instrument button.quiet:hover {color:#8fecd7}
+.instrument-top {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+.instrument-top p {margin:0}
+.dot-duo {display:grid;grid-template-columns:1fr 1fr;justify-items:stretch;gap:3%;margin:1.18rem 0;padding-bottom:1.1rem;border-bottom:1px solid #496476}
+.dot-duo figure {text-align:center;font-weight:640;min-width:0}
+.dot-duo p,.dot-duo figcaption {font-size:.91rem;line-height:1.3;margin:0}
+.dot-duo svg {width:97%;display:block;margin:.32rem auto;max-height:190px}
+.dot-duo .N {color:#f3b6e0}
+.dot-duo .E {color:#97dbff}
+.dot,.square {background:currentColor;display:inline-block;width:.62em;height:.62em;margin-right:.26em;vertical-align:.065em}
+.dot {border-radius:50%}
+.solid {fill:currentColor}
+.trace,.project {stroke:currentColor;stroke-width:2.3;fill:none}
+.project {stroke-width:1.25;stroke-dasharray:2.4 2.4}
+.empty,.frame-line {fill:none;stroke:#8aa4b4;stroke-width:1.3}
+.empty {fill:#112f40}
+.coordinates {font:14px var(--sans);text-anchor:middle;fill:#fcfaf4}
+.band {fill:#8fecd7;fill-opacity:.2;visibility:hidden}
+.ready .band[visibility=visible] {visibility:visible}
+#dot-question {font:1.35rem/1.22 var(--serif);margin-bottom:.35em}
+.opening-result {min-height:2.8em;color:#d5eae8;font-size:.97rem;line-height:1.4;margin-top:.5rem}
+.spread,.path,#keys {display:grid;gap:clamp(1.35rem,3.1vw,3.1rem);grid-template-columns:repeat(2,minmax(0,1fr))}
+.spread>*,.path>*,#keys>* {min-width:0}
+.spread {align-items:start;margin:1.3rem 0 2rem}
+.margin {margin-top:2.2rem}
+.inset,.reading,.control-set,.boundary {background:var(--white);border-block:1px solid var(--rule);padding:clamp(1rem,2.3vw,2rem);min-width:0}
+.inset {border:1px solid var(--rule)}
+.steps {padding-left:1.45rem}
+.steps li {padding-left:.35rem;margin-bottom:.78rem}
+.steps li::marker {color:var(--plum);font-family:var(--serif);font-size:1.18em}
+.steps li:last-child {margin-bottom:0}
+.formula {background:var(--joint-soft);color:#194b46;padding:.72em 1em;margin:.9em 0;font-size:clamp(1.18rem,1.95vw,1.6rem);line-height:1.42;font-variant-numeric:lining-nums tabular-nums}
+.small-formula {font-size:1.21rem;margin-bottom:0}
+.ruler {max-width:790px;margin:1.35rem 0}
+.ruler figcaption,caption {font-weight:620;text-align:left;margin:.65rem 0;font-size:.92rem}
+.ruler table {table-layout:fixed}
+.ruler th:first-child {width:19%}
+.ruler tr:last-child {background:var(--joint-soft);color:#153f3e;font-weight:700}
+table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:normal;font-size:.98rem}
+th,td {text-align:center;padding:.66rem .46rem;border-bottom:1px solid var(--rule)}
+th {font-weight:640}
+th:first-child {text-align:left}
+thead th {border-bottom:1px solid #6c7f88}
+thead th,caption {color:var(--mute)}
+.scroll {width:100%;min-width:0;overflow:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+.control-set,.reading,.edit,.sheet-key {margin:1.5rem 0}
+.control-set {background:#f1f3f1}
+.settings {display:flex;gap:.9rem;flex-wrap:wrap}
+.settings+.settings {margin-top:.9rem}
+.settings label {flex:1 1 11rem}
+.settings:has(#word) label:last-of-type {flex-basis:5rem}
+.subhead {margin-top:2.2rem}
+.subhead .eyebrow+h3 {margin-top:.3em}
+.status {font:normal clamp(1.28rem,2.34vw,1.8rem)/1.25 var(--serif);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em;margin:.38rem 0}
+.prediction {padding:.95rem 0;border-block:1px solid var(--rule)}
+.prediction strong {font-size:.92rem;margin-right:.25rem}
+.trace-table {font-size:.9rem}
+.trace-table th,.trace-table td {min-width:3.75rem}
+.trace-table th:first-child {position:sticky;left:0;background:var(--white);min-width:6.8rem;z-index:1;border-right:1px solid var(--rule)}
+.trace-table th small {display:block;font-weight:400;color:var(--mute);font-size:.785rem;line-height:1.18}
+.trace-table td {white-space:nowrap}
+.bits {display:flex;justify-content:center;gap:.22rem}
+.bit {display:block;padding:.12rem .34rem;background:var(--a-soft);border-bottom:2px solid currentColor}
+.bit.b {background:var(--b-soft);border-bottom-style:dashed}
+.unread {font-size:1.21rem;line-height:1.05;color:var(--mute)}
+.refusal {background:var(--alert-soft);color:var(--alert);font-weight:720}
+.refusal small {display:block;line-height:1.15;padding-top:.12rem}
+#keys {gap:2rem}
+.sheet-key {background:var(--white);border-top:2px solid var(--a);padding:1rem 0 0}
+.b-side {border-top:2px dashed var(--b)}
+.sheet-key h3,.sheet-key p,.sheet-key dl {margin-inline:1rem}
+.sheet-key dl {margin-bottom:1rem}
+.square-table {font:500 clamp(.82rem,1.26vw,1.05rem)/1.27 ui-monospace,"Liberation Mono",monospace}
+.square-table td,.square-table th {border:1px solid var(--rule);padding:.68rem .22rem;white-space:nowrap}
+.square-table th {color:var(--a);background:var(--a-soft);text-align:center}
+.b-side .square-table th {color:var(--b);background:var(--b-soft)}
+.square-table .zero {color:var(--joint);background:var(--joint-soft);outline:2px solid var(--joint);outline-offset:-3px;font-weight:740}
+.square-table caption {font-family:var(--sans);font-weight:500;padding:0 1rem}
+dl {display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.45em 1.2em;font-variant-numeric:tabular-nums}
+dt {font-weight:620}
+.form-grid {display:grid;grid-template-columns:1fr 1fr;gap:1.35rem}
+.form-grid fieldset {border:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:1rem;min-width:0;padding:.7rem 1rem 1rem}
+.form-grid label {flex:1 1 5.5rem}
+.form-grid legend {font-size:.95rem;padding:0 .3rem}
+.error {color:var(--alert);font-size:.96rem;font-weight:680}
+.error:empty {display:none}
+.search-table .ask,.search-table td:nth-child(3),.layer-table td {white-space:nowrap}
+.search-table tbody td:nth-child(2) {max-width:31em;line-height:1.9}
+.search-table thead,.layer-table thead {font-size:.9rem}
+.layer-table td {font-family:ui-monospace,"Liberation Mono",monospace;font-size:.97em}
+.path {gap:1.2rem 2.9rem;counter-reset:stage;margin:2rem 0 2.6rem}
+.path article {position:relative;border-top:1px solid var(--rule);padding:1.2rem 0 .5rem 2.25rem;counter-increment:stage}
+.path article:before {content:counter(stage,decimal-leading-zero);font:italic 1.35rem var(--serif);position:absolute;left:0;top:1.36rem;color:var(--plum)}
+.boundary {background:var(--joint-soft);border-left:3px solid var(--joint);margin-top:1.6rem}
+pre,code {font-family:ui-monospace,"Liberation Mono",monospace}
+pre {padding:1.1rem 0;white-space:pre-wrap;max-width:100%}
+code {font-size:.92em}
+
+.paper-only,#pencil-line {display:none}
+.paper-route {max-width:none}
+button.action:disabled {background:#e2e7eb;color:#485963;border-color:#98a6b0}
+#grid-detail,#layer-detail,.legend {max-width:92ch}
+@media screen and (max-width:980px) {
+  .spread,.path,#keys,.form-grid {grid-template-columns:minmax(0,1fr)}
+  .spread,#keys {gap:1rem}
+  .sheet-key {margin:.8rem 0}
+  .dot-duo svg {max-height:160px}
+  .square-table {font-size:1rem}
+  .form-grid label {flex:1 1 7rem}
+}
+@media screen and (max-width:600px) {
+  button,select,input {font-size:1rem}
+  .first-instrument {padding:1.13rem}
+  .first-instrument .actions {gap:.55rem}
+  .dot-duo svg {max-height:128px}
+  .dot-duo p,.dot-duo figcaption {font-size:.84rem}
+  .ruler th,.ruler td {padding:.64rem .12rem;font-size:.87rem}
+  .ruler th:first-child {width:24%}
+  .trace-table th:first-child {min-width:4.45rem}
+  .first-instrument .actions button {padding:.6rem .7rem}
+  .prediction strong {width:100%}
+  .settings {gap:.61rem}
+  .status {line-height:1.27}
+  .reading {padding:1rem .8rem}
+  .compact {font-size:.87rem}
+  .compact td,.compact th {padding:.55rem .18rem}
+  .square-table {font-size:.86rem}
+  .sheet-key h3,.sheet-key p,.sheet-key dl {margin-inline:.6rem}
+  dl {gap:.5em .75em}
+  .steps {padding-left:1rem}
+  .formula {padding:.7em .6em}
+  .path article {padding-left:1.9rem}
+}
+@media screen and (max-width:390px) {
+  .first-instrument,.inset,.control-set,.reading,.boundary {padding:.95rem .74rem}
+  .dot-duo figcaption,.dot-duo p {font-size:.79rem}
+  .dot-duo {gap:.3rem}
+  .ruler th,.ruler td {font-size:.79rem;padding-inline:.04rem}
+  .square-table {font-size:.8rem}
+  .square-table th,.square-table td {padding:.55rem .1rem}
+  .actions {gap:.5rem}
+  .actions button,.actions label,.actions select {width:100%}
+  .actions label {gap:.28rem}
+  .actions button {padding:.65rem .4rem}
+  .sheet-key h3,.sheet-key p,.sheet-key dl {margin-inline:.43rem}
+  .trace-table th,.trace-table td {padding:.65rem .2rem;min-width:3.25rem}
+  .first-instrument .quiet {min-height:36px}
+}
+@media screen and (max-width:325px) {
+  .dot-duo figcaption {font-size:.73rem}
+  .ruler th,.ruler td,.compact th,.compact td {font-size:.7rem}
+  .dot-duo .square,.dot-duo .dot {margin-right:0}
+  .ruler th:first-child {width:23%}
+  .inset,.control-set,.boundary,.reading {padding:.85rem .6rem}
+  .trace-table th:first-child {min-width:4.28rem}
+  .square-table th,.square-table td {padding:.53rem .07rem}
+  dl {grid-template-columns:1fr;gap:.25rem}
+  dt:not(:first-child) {margin-top:.45rem}
+}
+@media (forced-colors:active) {
+  .first-instrument text {fill:CanvasText}
+  .frame-line,.trace,.project {stroke:CanvasText}
+  .refusal {outline:2px solid CanvasText;outline-offset:-2px}
+}
+@page {size:A4;margin:12.5mm 14mm}
+@media print {
+  html {font-size:10pt}
+  body {font:10pt/1.22 var(--serif);color:#15202c}
+  body>header,.rail,.skip,.paths-in,.route,.paper-route,.live,.live-math,
+  .actions,.control-set,button,.form-grid,.ready .live-math {display:none!important}
+  .sheet,.ready .sheet,.paper-only,#pencil-line {display:block!important}
+  #north-line,#north-extra,.dot-duo p,.band,#dot-question,.opening-result {display:none!important}
+  [hidden],.paper-only[hidden] {display:none!important}
+  main:before {content:"Absolute Shtuka    /    Reader Lab     ·     Pencil exercises with the original sheets";display:block;border-bottom:1pt solid;padding-bottom:6pt;margin-bottom:12pt;color:var(--blue);font:bold 10pt var(--serif)}
+  h1,h2,h3,.kicker,.eyebrow,figcaption {break-after:avoid}
+  h1 {font:normal 27pt/1 var(--serif);letter-spacing:-.04em;margin:3pt 0 10pt}
+  h2 {font-size:18.5pt;margin:3pt 0 7pt;max-width:none}
+  h3 {font-size:14pt;margin:0 0 5pt}
+  h3:not(:first-child),.subhead {margin-top:11pt}
+  a {color:inherit;text-decoration:none}
+  p {margin:5.5pt 0;max-width:none;orphans:2;widows:2}
+  section,#question {border:0;padding:0 0 8pt}
+  #compare,#planes,#verify {font-size:10.6pt;line-height:1.33}
+  #lists .inset,#layers .inset {padding:6pt 9pt}
+  #lists .steps li {margin-bottom:3pt}
+  #question .sheet {font-size:9.5pt}
+  #snapshot {padding-top:12pt;border-top:1pt solid var(--joint);margin-top:11pt}
+  #snapshot h2 {font-size:17pt}
+  #snapshot dd {orphans:2;widows:2}
+  #compare,#search,#depth,#verify {break-before:page}
+  .lab-opening {display:grid;grid-template-columns:1fr 1fr;gap:16pt}
+  .standfirst,.lead {font-size:12pt;line-height:1.24}
+  .first-instrument,.reading,.boundary,.inset {border:1px solid #b4c0c6;border-top:2pt solid var(--joint);padding:9pt 11pt;background:transparent}
+  .first-instrument .eyebrow,.dot-duo .N {color:var(--b)}
+  .dot-duo .E {color:var(--a)}
+  .dot-duo {margin:7pt 0;padding:0 0 6pt}
+  .dot-duo svg {max-height:62pt}
+  .dot-duo {margin:5pt 0;padding-bottom:4pt}
+  #lists .ruler {margin:5pt 0}
+  .ruler th,.ruler td {padding:2.2pt}
+  #lists .ruler figcaption {margin:4pt 0}
+  #lists .steps li::marker {font-size:1em}
+  #depth .spread,#geometry .path {margin:6pt 0}
+  #depth,#geometry {padding-bottom:5pt}
+  #geometry .path {gap:5pt 11pt}
+  #geometry .boundary {padding:6pt 9pt}
+  #geometry .lead {font-size:11.3pt}
+  .guide-note {font-size:9.7pt}
+  #geometry .boundary {break-inside:avoid}
+  #geometry h3:not(:first-child) {margin-top:7pt}
+  #geometry h3 {margin-bottom:3pt}
+  #question p,#lists p,#geometry p,#depth p {margin-block:4pt}
+  #blank-paper {margin-top:16pt}
+  #blank-paper table {margin:8pt 0 12pt;table-layout:fixed}
+  #blank-paper td {height:25pt}
+  #blank-paper td,#blank-paper th {border:1px solid #8698a2;padding:2pt 4pt}
+  #snapshot:not([hidden]) + #blank-paper {display:none!important}
+  .coordinates,.solid {fill:currentColor}
+  .frame-line,.empty {stroke:#57656d}
+  .empty {fill:#fff}
+  .band {fill:#224645}
+  .opening-result {color:inherit;min-height:0}
+  #dot-question {font-size:12pt}
+  .reading,.boundary,.ruler,.spread,.path {margin:9pt 0}
+  .spread,.path {gap:7pt 13pt}
+  .path article {padding:6pt 0 2pt 21pt}
+  .path article:before {top:6pt}
+  .steps li {margin-bottom:4pt}
+  .formula,.small-formula {font-size:12pt;padding:4pt 6pt;margin:6pt 0;border-left:2pt solid;background:transparent}
+  .kicker,.eyebrow {font-size:8pt}
+  table,.ruler,article,.inset,.formula,pre {break-inside:avoid}
+  th,td,pre {padding:4pt}
+  .sheet-key {margin:5pt 0}
+  pre,code {font-size:9pt}
+  footer {padding:6pt 0;border-top:1pt solid}
+  #snapshot dt {font-family:var(--sans);font-size:9pt;color:var(--blue);max-width:88pt}
+  #snapshot dl {gap:6pt 15pt;margin:10pt 0}
+  #snapshot dd {font:10pt/1.22 var(--serif);white-space:pre-wrap}
+}
+
+.sheet-key details {margin:.8rem .82rem 1.05rem;border-top:1px solid var(--rule)}
+.sheet-key summary {cursor:pointer;padding:.7rem .1rem;color:var(--blue);font-weight:620}
+.sheet-key details p {margin:.6rem .1rem;font-size:.92rem}
+
+/* The standalone drawing also appears in the reader guide. */
+.lab-opening h1 { text-wrap:balance }
+@media screen {
+  .lab-opening #object-title { font-size:clamp(2rem,3.35vw,3.25rem); text-wrap:balance }
+}
+.idea-pair {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%;
+  align-items:center; padding:clamp(21px,3vw,38px) 0; margin-top:12px;
+  border-top:1px solid var(--rule)
+}
+.idea-pair h2 { margin:0 0 .5em; font:normal clamp(1.65rem,2.45vw,2.2rem)/1.15 var(--serif); text-wrap:balance }
+.idea-pair p { margin:.67em 0 0; max-width:70ch; line-height:1.54 }
+.idea-pair figure { margin:0; min-width:0; break-inside:avoid }
+.idea-pair figure svg { display:block; width:100%; max-width:560px; height:auto; margin:0 auto }
+.idea-pair figure svg text { fill:#192b36; font:600 21px Arial,sans-serif; text-anchor:middle }
+.idea-pair figcaption { margin:.7em auto 0; padding:0; color:var(--mute); font:normal .92rem/1.45 var(--sans); max-width:56ch }
+@media (max-width:1000px) {
+  .idea-pair { grid-template-columns:1fr; gap:1.5rem }
+}
+@media print {
+  .idea-pair { display:block; break-inside:avoid; margin-top:8pt; padding:10pt 0 }
+  .idea-pair h2 { font-size:15pt }
+  .idea-pair figure { margin-top:9pt }
+  .idea-pair figure svg { max-width:11cm; print-color-adjust:exact }
+  .idea-pair figcaption { font-size:9pt; color:inherit }
+}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="unary-height-tests-companion.pdf">Companion <span>PDF</span></a>
+   <a href="unary-height-tests.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Two dots"><span aria-hidden="true">01</span><b>Two dots</b></a>
+ <a href="#lists" title="Make the list"><span aria-hidden="true">02</span><b>Make the list</b></a>
+ <a href="#compare" title="Test a promise"><span aria-hidden="true">03</span><b>Test a promise</b></a>
+ <a href="#planes" title="Draw your planes"><span aria-hidden="true">04</span><b>Draw your planes</b></a>
+ <a href="#search" title="Reuse a yes"><span aria-hidden="true">05</span><b>Reuse a yes</b></a>
+ <a href="#layers" title="Read one layer"><span aria-hidden="true">06</span><b>Read one layer</b></a>
+ <a href="#depth" title="Change the prime"><span aria-hidden="true">07</span><b>Change the prime</b></a>
+ <a href="#geometry" title="What is recovered?"><span aria-hidden="true">08</span><b>What is recovered?</b></a>
+ <a href="#verify" title="Check the work"><span aria-hidden="true">09</span><b>Check the work</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Two boxes · One promise</p>
+   <h1 id="title">Can you say one extra yes?</h1>
+   <p class="standfirst">My box hides two squares. Yours hides two circles. You promise to say yes whenever I do. Could you say yes when I say no and still keep the promise on every question?</p>
+   <p class="guide-note">Look at our sheets, N and E. “Do both columns have a mark?” I say no and you say yes. Now ask “More than one mark in column zero?” Check the left edge. Try <b>Count over zero</b> or follow the marks by eye.</p>
+   <div class="paths-in"><a href="#lists">Build the next test ↓</a><a href="#planes">Try your own planes</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-labelledby="two-dots">
+   <div class="instrument-top"><p class="eyebrow" id="two-dots">A promise from N to E</p><button class="live quiet" id="again" type="button">Start over</button></div>
+   <div class="dot-duo">
+    <figure class="N">
+     <figcaption><span class="square"></span> N · my sheet</figcaption>
+     <svg viewBox="0 0 176 156" role="img" aria-labelledby="n-alt">
+      <title id="n-alt">N. Two square marks in column zero project to one output.</title>
+      <rect class="band" x="19" y="6" width="34" height="103" rx="2"/>
+      <path class="frame-line" d="M36 20H140V92H36Z"/>
+      <g class="empty"><circle cx="140" cy="20" r="4"/><circle cx="140" cy="92" r="4"/></g>
+      <path class="trace" d="M36 20V92" stroke-dasharray="5 4"/>
+      <g class="project"><path id="north-line" d="M36 20 Q82 72 36 121"/><path id="pencil-line" d="M36 20 Q82 72 36 121"/><path d="M36 92V121"/></g>
+      <g class="solid"><rect x="30" y="14" width="12" height="12"/><rect x="30" y="86" width="12" height="12"/></g>
+      <path class="frame-line" d="M17 124H159"/>
+      <rect class="solid" x="30" y="118" width="12" height="12"/>
+      <rect class="solid" id="north-extra" x="134" y="118" width="12" height="12" visibility="hidden"/>
+      <g class="coordinates"><text x="36" y="148">0</text><text x="140" y="148">1</text></g>
+     </svg>
+     <p id="north-count">1 occupied column</p>
+    </figure>
+    <figure class="E">
+     <figcaption><span class="dot"></span> E · your sheet</figcaption>
+     <svg viewBox="0 0 176 156" role="img" aria-labelledby="e-alt">
+      <title id="e-alt">E. Two disks on the lower edge project to two outputs.</title>
+      <rect class="band" x="19" y="6" width="34" height="103" rx="2"/>
+      <path class="frame-line" d="M36 20H140V92H36Z"/>
+      <g class="empty"><circle cx="36" cy="20" r="4"/><circle cx="140" cy="20" r="4"/></g>
+      <path class="trace" d="M36 92H140"/>
+      <path class="project" d="M36 92V121M140 92V121"/>
+      <g class="solid"><circle cx="36" cy="92" r="6"/><circle cx="140" cy="92" r="6"/></g>
+      <path class="frame-line" d="M17 124H159"/>
+      <g class="solid"><circle cx="36" cy="124" r="6"/><circle cx="140" cy="124" r="6"/></g>
+      <g class="coordinates"><text x="36" y="148">0</text><text x="140" y="148">1</text></g>
+     </svg>
+     <p id="east-count">2 occupied columns</p>
+    </figure>
+   </div>
+   <p id="dot-question">Do the filled dots occupy both columns?</p>
+   <p class="opening-result" id="dot-replies" aria-live="polite">N says no. E says yes. The promise survives.</p>
+   <div class="live actions" role="group" aria-label="Choose a question">
+    <button type="button" data-axis="fibre" aria-pressed="false">Count over zero</button>
+    <button type="button" data-axis="diagonal" aria-pressed="false">Add x + y</button>
+   </div>
+   <p class="sheet">How many columns are occupied? N has one, E has two. Count the points in column 0 instead. N has two, E has one. “More than one?” breaks the promise. Adding x + y modulo two gives both outputs on both sheets.</p>
+  </div>
+ </div>
+ <div class="idea-pair">
+  <div>
+   <h2>Where would the extra yes come from?</h2>
+   <p>We each have 100 coins. I put 30, 50 and 20 in three pockets. You put 40 and 50 in the first two. That leaves ten in the third. “More than 15?” makes me say yes and you say no. Your extra ten had to come from somewhere.</p>
+   <p>In geometry the hard part is finding the other pockets. The paper builds the balancing questions <em>before</em> either box answers. Under its assumptions, keeping every yes forces all answers to agree. Rebuild each world on the points its measured parts reach. There is exactly one way to match those parts, even if the numbers of points differ.</p>
+  </div>
+  <figure>
+   <svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 209" role="img" aria-label="Sheet A has eight columns of two squares. Sheet B has four columns of four circles. The first column of each sheet is shaded.">
+<title>Sixteen marks on each sheet</title>
+<desc>Sheet A has eight columns of two squares. Sheet B has four columns of four circles. The first column of each sheet is shaded.</desc>
+<rect width="520" height="209" rx="8" fill="#f8f6ef"/>
+<path d="M260 15V194" stroke="#c7d0d2" stroke-width="1.5"/>
+<g font-family="Arial, sans-serif" font-size="21" fill="#192b36" text-anchor="middle">
+<g transform="translate(0 0)"><text x="130" y="34" font-weight="600">A</text><rect x="26" y="48" width="26" height="106" rx="5" fill="#cce7df"/><rect x="31" y="80" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="31" y="106" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="57" y="80" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="57" y="106" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="83" y="80" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="83" y="106" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="109" y="80" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="109" y="106" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="135" y="80" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="135" y="106" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="161" y="80" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="161" y="106" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="187" y="80" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="187" y="106" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="213" y="80" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="213" y="106" width="16" height="16" rx="1.6" fill="#244d88"/><path d="M28 158h22" stroke="#126965" stroke-width="3" fill="none"/><text x="130" y="190" font-weight="600">8 × 2 = 16</text></g>
+<g transform="translate(260 0)"><text x="130" y="34" font-weight="600">B</text><rect x="78" y="48" width="26" height="106" rx="5" fill="#cce7df"/><circle cx="91" cy="62" r="9" fill="#71426e"/><circle cx="91" cy="88" r="9" fill="#71426e"/><circle cx="91" cy="114" r="9" fill="#71426e"/><circle cx="91" cy="140" r="9" fill="#71426e"/><circle cx="117" cy="62" r="9" fill="#71426e"/><circle cx="117" cy="88" r="9" fill="#71426e"/><circle cx="117" cy="114" r="9" fill="#71426e"/><circle cx="117" cy="140" r="9" fill="#71426e"/><circle cx="143" cy="62" r="9" fill="#71426e"/><circle cx="143" cy="88" r="9" fill="#71426e"/><circle cx="143" cy="114" r="9" fill="#71426e"/><circle cx="143" cy="140" r="9" fill="#71426e"/><circle cx="169" cy="62" r="9" fill="#71426e"/><circle cx="169" cy="88" r="9" fill="#71426e"/><circle cx="169" cy="114" r="9" fill="#71426e"/><circle cx="169" cy="140" r="9" fill="#71426e"/><path d="M80 158h22" stroke="#126965" stroke-width="3" fill="none"/><text x="130" y="190" font-weight="600">4 × 4 = 16</text></g>
+</g>
+</svg>
+   <figcaption>Try sixteen marks. Which sheet has more than four columns? Which has more than two marks in column zero, shaded here? The answers switch. Count doublings from one. Eight and two take 3 + 1 doublings. Four and four take 2 + 2. Both totals are four. <a href="#lists">Build these sheets</a>.</figcaption>
+  </figure>
+ </div>
+ <p class="paper-route"><a href="unary-height-tests.pdf">Can Yes-or-No Questions Recover an Arithmetic Geometry?</a> &nbsp;·&nbsp; <a href="unary-height-tests-companion.pdf#page=1">Play on paper</a> &nbsp;·&nbsp; <a href="#geometry">Jump to the answer</a></p>
+</section>
+
+<section id="lists" tabindex="-1" aria-labelledby="lists-title">
+ <p class="kicker">02 &nbsp; / &nbsp; From dots to pairs</p>
+ <h2 id="lists-title">Both players have sixteen pairs. What else can you ask?</h2>
+ <div class="spread">
+  <div>
+   <p>The two dots did not vanish. Count distinct outputs, then count the inputs over zero. For an addition-preserving map on a finite group, their product is the number of inputs. Translate the fibre at zero by any input over a chosen output. This gives its whole fibre, with subtraction taking you back.</p>
+   <p>Now let one coordinate hold four bits. Add bit by bit, with 1 + 1 = 0. On sheets <b class="a">A</b> and <b class="b">B</b> there are two named planes U and V. Each plane contains four strings. Their overlap is hidden.</p>
+   <div class="formula">x ∈ U &nbsp;·&nbsp; y ∈ V <br> (x, y) ⟼ (x, z) = (x, x + y)</div>
+   <p>From the pair recover y = z − x. That gives 4 × 4 = 16 distinct pairs on either sheet. The two total counts tie. You may ask only about a <em>single output</em>. Would you start by reading x or z?</p>
+  </div>
+  <div class="inset">
+   <h3>Write the questions with the planes covered</h3>
+   <ol class="steps">
+    <li><b>Start free.</b> Restrict x to U, then y to V. Change coordinates as shown. Think of the last step as adding the zero pair after the matrix.</li>
+    <li><b>Read a coordinate.</b> For z first, collect all z. Set z to zero before collecting x. These entries are F1 and F2. If you choose x first, exchange the roles.</li>
+    <li><b>Go back through the operations.</b> A sum tX + Y has a partner, the inputs in X with t<span class="var">x</span> in Y. Call that the cut. For a cut take the sum.</li>
+    <li><b>Split the partners too.</b> The last cut solves x = z = 0. It contributes two singleton entries. Before each original restriction the coordinate was free. Each partner sum is full.</li>
+   </ol>
+   <p class="formula small-formula">G1, G2, G3, G4 &nbsp;→&nbsp; 1, 1, 16, 16 vectors</p>
+  </div>
+ </div>
+ <h3>Why collect the partners?</h3>
+ <p>Over zero in the map (x, y) ⟼ tx + y, fixing x in the cut forces y = −tx. Thus sum size × cut size = |X| × |Y|. In logarithms, every gain has a matching cost. Following the original inputs back to the leaves makes the <strong>combined total</strong> independent of the hidden drawings.</p>
+ <figure class="ruler">
+  <figcaption>One output box &nbsp;·&nbsp; height = log₂(number of vectors) / 4 − 1</figcaption>
+  <table>
+   <thead><tr><th scope="col">Vectors</th><th scope="col">1</th><th scope="col">2</th><th scope="col">4</th><th scope="col">8</th><th scope="col">16</th></tr></thead>
+   <tbody><tr><th scope="row">Free bits</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+    <tr><th scope="row">Height</th><td>−1</td><td>−3/4</td><td>−1/2</td><td>−1/4</td><td>0</td></tr></tbody>
+  </table>
+ </figure>
+ <p>Subtract one per box. Our pair occupies two boxes and has height 4/4 − 2 = −1. The four partners contribute −1, −1, 0, 0. The total must be −3. An unrestricted second projection can count the same bit twice. Try the diagonal (0, 0), (1, 1).</p>
+ <p class="route"><a href="unary-height-tests.pdf#page=9">Why the lists work</a> · <a href="unary-height-tests.pdf#page=10">Construction Algorithm</a> · <a href="unary-height-tests-companion.pdf#page=4">Walk back through the cuts</a></p>
+</section>
+
+<section id="compare" tabindex="-1" aria-labelledby="compare-title">
+ <p class="kicker">03 &nbsp; / &nbsp; Observer's desk</p>
+ <h2 id="compare-title">Can one yes break the tie?</h2>
+ <p>Pick the word, direction and resolution before looking inside either sheet. The referee asks “Is the height strictly above q?” Equality gives no. A refusal is a yes on the first sheet followed by a no on the second.</p>
+ <div class="live control-set">
+  <div class="settings">
+   <label>Expression<select id="word"><option value="pair">Pair (x, x + y)</option><option value="sum">Sum U + V</option></select></label>
+   <label>Read first<select id="order"><option value="z">z, then x over zero</option><option value="x">x, then z over zero</option></select></label>
+   <label>Promise<select id="direction"><option value="AB">A → B</option><option value="BA">B → A</option></select></label>
+   <label>Grid k<select id="mesh"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+  </div>
+  <p id="plan-note"></p>
+  <div class="actions prediction" role="group" aria-label="Predict the first refusal">
+   <strong>Predict</strong>
+   <button data-pick="F" type="button">On F</button><button data-pick="G" type="button">On G</button><button data-pick="pass" type="button">No refusal</button>
+  </div>
+  <div class="actions">
+   <button id="step" type="button">Ask next</button>
+   <button id="run" type="button" class="action">Run full grid</button>
+   <button id="clear" type="button" class="quiet">Clear replies</button>
+  </div>
+ </div>
+ <div class="reading live-result" id="run-record">
+  <div class="live-math">
+   <p class="status" id="grid-result" aria-live="polite"></p>
+   <p class="muted" id="grid-detail"></p>
+   <div id="grid-table"></div>
+  </div>
+  <div class="sheet">
+   <h3>Pencil game · A to B, pair, z first, k = 2</h3>
+   <p>Read each five-letter string at −1, −1/2, 0, 1/2 and 1, in order. Circle the first Y on A that meets an N on B. Cover the following paragraph.</p>
+   <table class="compact"><thead><tr><th>Entry</th><th>A</th><th>B</th></tr></thead><tbody>
+    <tr><th>F1</th><td>YYNNN</td><td>YNNNN</td></tr>
+    <tr><th>F2</th><td>YNNNN</td><td>YNNNN</td></tr>
+    <tr><th>G1, G2 each</th><td>NNNNN</td><td>NNNNN</td></tr>
+    <tr><th>G3, G4 each</th><td>YYNNN</td><td>YYNNN</td></tr>
+   </tbody></table>
+   <p>The second position, F1 at −1/2, is a refusal. Now read x first. Both F rows become YNNNN on both sheets. All 30 positions pass and the interval is [−2, 1].</p>
+  </div>
+ </div>
+ <div class="spread margin">
+  <div>
+   <h3>What does a pass cost?</h3>
+   <p>Our grid runs from −1 to 1 in steps of 1/k. If a row passes, the first height can exceed the second by at most 1/k. Look at the first tick at or above the second height. Its no forces a no on the first side.</p>
+   <p>Let Δ be the first expression height minus the second. For d entries in F, add those bounds. Use m entries in G for the opposite change, because the combined total is fixed.</p>
+   <div class="formula">−m/k ≤ Δ ≤ d/k</div>
+  </div>
+  <div>
+   <h3>Try a list with a different purpose</h3>
+   <p>For the sum U + V, F has only that sum. G is the cut U ∩ V. The excess of U above V is H(U + V) − H(V). A zero excess means containment. The height of V is fixed, so this estimate also compares excesses.</p>
+   <p>For a challenge, start with the two original sheets. Try the sum from B to A with k = 2. Can a pass certify that U lies in V on the second sheet?</p>
+   <button type="button" id="challenge" class="live">Set up this challenge</button>
+  </div>
+ </div>
+ <p class="route"><strong>Trace the first refusal in Python</strong> · <a href="src/python/compiler.py">Compile the lists</a> · <a href="src/python/protocol.py">Ask strict questions</a> · <a href="src/python/reference.py">Count independently</a></p>
+ <p class="route"><a href="unary-height-tests.pdf#page=12">Grid and bisection</a> · <a href="unary-height-tests.pdf#page=13">The containment estimate</a> · <a href="unary-height-tests-companion.pdf#page=4">Compare the reply strings</a></p>
+</section>
+
+<section id="planes" tabindex="-1" aria-labelledby="planes-title">
+ <p class="kicker">04 &nbsp; / &nbsp; Answer key and free input</p>
+ <h2 id="planes-title">Which pairs gave a zero?</h2>
+ <p>Check the preceding replies by a different calculation. List all sums of one row label and one column label. Count distinct sums across the square. Then count appearances of 0000. These give the two counts for z first.</p>
+ <div class="live actions">
+  <button class="action" type="button" id="reveal" aria-controls="key" aria-expanded="false">Reveal the planes</button>
+  <button type="button" id="preset">Original sheets</button>
+  <button type="button" id="third">A and a plane disjoint from U away from zero</button>
+ </div>
+ <div id="key" class="live-math" hidden>
+  <div id="keys"></div>
+  <p class="status" id="cost-result"></p>
+  <div class="inset edit">
+   <h3>Set your own two planes</h3>
+   <p>Keep U generated by 1000 and 0100. For each V enter any two distinct nonzero four-bit strings. The other elements will be zero and their sum. This reaches all 35 planes. The editor supplies the hidden data to the players. Only their yes or no replies reach the comparison.</p>
+   <div class="live form-grid">
+    <fieldset><legend class="a">V on A</legend><label>First<input id="u1" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"></label><label>Second<input id="u2" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"></label></fieldset>
+    <fieldset><legend class="b">V on B</legend><label>First<input id="v1" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"></label><label>Second<input id="v2" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"></label></fieldset>
+   </div>
+   <p class="live error" id="edit-error" role="alert"></p>
+   <p>Predict the overlap before applying. Your entries take effect together. Applying them covers the new sheets and clears all replies for the three protocols.</p>
+   <div class="live actions"><button type="button" class="action" id="apply">Apply and cover</button><button type="button" id="cancel-edit">Discard edits</button></div>
+  </div>
+ </div>
+ <div class="sheet">
+  <h3>Two answer sheets</h3>
+  <p>Use U generated by 1000 and 0100. On A let V be generated by 0100 and 0010. On B use V = U. On each sheet form all 16 sums. On A eight values occur twice each. On B four values occur four times each. The pair heights are both −1, but F reads (−1/4, −3/4) and (−1/2, −1/2). The sum excesses are 1/4 and 0.</p>
+  <p>Replace B's generators by 0010 and 0001. Now sixteen outputs occur once each. F reads (0, −1). The new refusal A to B at k = 2 is on F2 at −1. Try any other pair of independent strings. Divide sixteen by the number of points in U ∩ V to predict the number of distinct sums.</p>
+ </div>
+ <p class="live-math" id="editor-status" role="status"></p>
+ <p>For an independent check, run <code>python3 -IB src/python/reference.py --planes 0010 0001</code> from the unpacked folder. Substitute your own two generators for V.</p>
+ <p>Reading x first always gives U and then V. Both counts remain four, whatever the overlap. This is a limitation of that experiment. It says nothing about all possible expressions.</p>
+ <p class="route"><strong>Check your generators in Python</strong> · <a href="src/python/compiler.py">Choose the order</a> · <a href="src/python/protocol.py">Find the first refusal</a> · <a href="src/python/reference.py">Enumerate the pairs</a></p>
+ <p class="route"><a href="#compare">Back to the questions ↑</a> · <a href="unary-height-tests-companion.pdf#page=5">The two original squares</a> · <a href="unary-height-tests.pdf#page=29">Matrix instructions</a> · <a href="tests/examples/pair.json">Pair input</a></p>
+</section>
+
+<section id="search" tabindex="-1" aria-labelledby="search-title">
+ <p class="kicker">05 &nbsp; / &nbsp; Adaptive questions</p>
+ <h2 id="search-title">Send only the last yes</h2>
+ <p>Keep the current sheets and direction. Instead of asking every tick, start each row at [−1, 0]. This narrower interval is valid for these entries at depth one. Ask the first sheet at the midpoint. After yes move the left endpoint there. After no move the right endpoint there.</p>
+ <p>At the end, send just the last successful threshold on this row to the other sheet. If no yes arrived, the original lower bound is still available. Skip the target call. What happens at zero rounds?</p>
+ <div class="live actions">
+  <label>Rounds per entry<select id="rounds"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+  <button type="button" class="action" id="bisect">Run the search</button>
+ </div>
+ <div class="live-math">
+  <p id="search-plan" class="muted"></p>
+  <div id="search-log" class="reading" aria-live="polite"></div>
+ </div>
+ <div class="sheet">
+  <h3>Paper test · sum, B to A</h3>
+  <p>On the original sheets the sum and the cut both start at height −1/2 on B. Two rounds give no at −1/2 and yes at −3/4 on each. Send −3/4 twice. A says yes for the sum and no for the cut by a tie. The five-tick grid passed in this direction. A different schedule caught the loss. At zero rounds, no calls, [−1, 1] is the prior interval for this sum difference.</p>
+ </div>
+ <p>After b rounds the remaining width is 1/2<sup>b</sup>. The same two lists give the interval [−m/2<sup>b</sup>, d/2<sup>b</sup>] on a pass. A no after a yes narrows the bracket but leaves the previous yes available to send.</p>
+ <p class="route"><a href="#compare">Change the plan</a> · <a href="unary-height-tests-companion.pdf#page=8">Two-round decision tree</a> · <a href="unary-height-tests.pdf#page=12">Proof of the bound</a></p>
+</section>
+
+<section id="layers" tabindex="-1" aria-labelledby="layers-title">
+ <p class="kicker">06 &nbsp; / &nbsp; A different measurement</p>
+ <h2 id="layers-title">How much can one layer see?</h2>
+ <p>At a prime p, prepare equations over the rationals. Take their integral part, reduce modulo p and measure the last coordinate. Its weight ρ lies between zero and one. A single rational threshold tests q &lt; ρ by shifting the underlying unary expression by q − 1.</p>
+ <div class="spread">
+  <div>
+   <h3>Ask about the same two lists</h3>
+   <p>Lift each four-bit vector to coordinates modulo four and double it there. Either lift of a bit gives the same doubled value. Reduction modulo two now gives zero. Divide the even vectors modulo four by two to recover the binary vectors. The next reading is 1 + height. Each list entry now gives two probes. Ask at 0, 1/k, …, 1 on each probe.</p>
+   <p>Count positions before revealing replies. Is the first refusal still at the same address? A name ending in ·1 or ·2 means its first or second probe.</p>
+   <div class="live actions"><button type="button" id="layer-run" class="action">Ask both layers</button></div>
+  </div>
+  <div class="inset">
+   <h3>A different order of operations</h3>
+   <p id="layer-plan" class="live-math"></p>
+   <p>For integer shifts, the <a href="unary-height-tests.pdf#page=15">general calculation</a> uses 2w layers per entry, where w is a common integer width computed from the expression. At width one this doubles the number of rows, but the shorter grid uses only k + 1 positions per row.</p>
+   <p>The <a href="unary-height-tests.pdf#page=17">fixed-level dictionary</a> instead keeps a single modulus throughout. In the pair exercise the conditions become x ∈ U and z − x ∈ V. Taking the image of a rational map before reduction need not give the image of the reduced map.</p>
+  </div>
+ </div>
+ <div class="live-math" id="layer-log" hidden>
+  <p class="status" id="layer-result" aria-live="polite"></p><p class="muted" id="layer-detail"></p>
+  <div id="layer-table"></div>
+ </div>
+ <p class="sheet">On the original pair, z first, the first two probes are 0 and 3/4 on A, 0 and 1/2 on B. With k = 2 the first refusal is at position 5 of 36 on each sheet. The underlying height question uses the threshold −1/2. Try x first or the reversed promise.</p>
+ <div class="subhead"><p class="eyebrow">Independent exercise · One line modulo four</p>
+  <h3>Do both ways of splitting the height agree term by term?</h3>
+ </div>
+ <p>Use the pairs (x, cx) modulo four on two independent active channels. The other two channels have only the zero pair. Count the last coordinate first, then the first over that zero. Or multiply by four, work modulo sixteen and read the layers first. Predict whether these two orders give the same parts.</p>
+ <div class="live actions"><label>Slope c<select id="slope"><option>0</option><option>1</option><option selected>2</option><option>3</option></select></label>
+  <button type="button" class="action" id="divide">Trace the divisions</button></div>
+ <p class="live-math formula" id="slope-pairs"></p>
+ <div class="live-math reading" id="divisions" aria-live="polite" hidden></div>
+ <div class="sheet">
+  <p>At c = 2 the pairs are (0,0), (1,2), (2,0), (3,2). Both coordinate counts are two. After multiplying by four the first two layers contribute zero. At modulus four the residues are (0,0) and (1,0). Keep (0,0) and (2,0) from the original four pairs before halving. The same two residue pairs recur. The normalized column weights are (0, 1/2) at each of these last two layers.</p>
+  <p>Subtract two per coordinate for depth two. The two decompositions, (−3/2, −3/2) and (−2, −1), both give −3. Try c = 1. The last projection then has all four values, and only one pair lies over zero. Both orders give (−1, −2).</p>
+ </div>
+ <p>For each new layer keep the pairs with <strong>both</strong> entries even before halving the pair and the modulus. Reading y/2 alone when c = 2 would allow an odd x. Dividing the entire pair forbids it.</p>
+ <p class="route"><a href="unary-height-tests-companion.pdf#page=9">Do the division on paper</a> · <a href="unary-height-tests.pdf#page=30">Slope-two calculation</a> · <a href="tests/examples/slope-two.json">Input file</a></p>
+</section>
+
+<section id="depth" tabindex="-1" aria-labelledby="depth-title">
+ <p class="kicker">07 &nbsp; / &nbsp; A multiplier and a boundary</p>
+ <h2 id="depth-title">Can doubling reveal a hidden depth?</h2>
+ <p>The scalar test on the standard unit O is an actual arithmetic calculation. The ambient measurement beside it asks a different question. Predict what changes when you replace 2 by 4 at the prime 2.</p>
+ <div class="live control-set">
+  <div class="settings">
+   <label>Prime p<select id="prime"><option>2</option><option>3</option><option>5</option><option>7</option></select></label>
+   <label>Multiplier t<input type="text" id="multiplier" value="2" spellcheck="false" autocomplete="off"></label>
+   <label>Threshold q<select id="threshold"><option value="-2">−1</option><option value="-1" selected>−1/2</option><option value="0">0</option></select></label>
+  </div>
+  <div class="settings">
+   <label>Depth on A<select id="depth-a"><option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+   <label>Depth on B<select id="depth-b"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+  </div>
+  <p class="hint">The two depths in this exercise are independent of the plane settings. Positive or negative integers up to one million in absolute value. Zero is excluded. The controls limit the exercise. The formulas apply to every prime, natural depth and nonzero integer.</p>
+  <div class="actions"><button type="button" class="action" id="measure">Measure</button><button type="button" id="squared">Measure p²</button><button type="button" id="initial-depth">Restore 2 and 4 exercise</button></div>
+  <p id="scalar-error" class="error" role="alert"></p>
+ </div>
+ <p id="scalar-setup" class="live-math formula" aria-live="polite"></p>
+ <div class="spread">
+  <div>
+   <h3>Inside the allowed language</h3>
+   <p>Let v count factors of p in t. Form the sum tO + pO and the cut of x in O for which tx lies in pO. Their heights are −min(v, 1) and −1 + min(v, 1). They must add to −1.</p>
+   <div id="scalar-reading" class="live-math inset"></div>
+   <p class="sheet">At p = 2, t = 2 and q = −1/2, the heights are −1, 0. Replies are no and yes. At t = 4 they stay the same. Try p = 3 with t = 2. The heights interchange. At q = −1 a height of −1 gives no.</p>
+  </div>
+  <div>
+   <h3>On the whole point group</h3>
+   <p>For the family with extra depth s, take the length of the kernel of multiplication by t and the length lost by its image. Both equal min(v, s). This pair of numbers uses access to the full group.</p>
+   <div id="ambient-reading" class="live-math inset"></div>
+   <p class="sheet">Use depth one on A and two on B. At p = 2 the multiplier 2 gives (1, 1) on both. The multiplier 4 gives (1, 1) on A and (2, 2) on B. Test depth zero as well. Its extra contribution is always zero.</p>
+  </div>
+ </div>
+ <p>Here all marked questions miss the extra depth. Even testing every prime multiplier on the whole group fails to separate depths one and two. Try a finite menu of nonzero multipliers. On paper, choose two distinct depths above every valuation on that menu.</p>
+ <p class="route"><a href="unary-height-tests.pdf#page=28">Scalar calculation</a> · <a href="unary-height-tests.pdf#page=26">The extra summand</a> · <a href="unary-height-tests-companion.pdf#page=12">Count in two cyclic groups</a></p>
+</section>
+
+<section id="geometry" tabindex="-1" aria-labelledby="geometry-title">
+ <p class="kicker">08 &nbsp; / &nbsp; The scope of the answer</p>
+ <h2 id="geometry-title">Every yes, at every prime</h2>
+ <p class="lead">Given two internally minimal arithmetic Gaussian geometries, transfer of every positive unary test is equivalent to a unique compatible comparison of their rebuilt submodule systems. The answers then agree. No point map is supplied.</p>
+ <div class="path">
+  <article><h3>One finite word</h3><p>Fix the names and prime. Use rational forms, sums, cuts, integer matrices and rational shifts. Only the final output has to be unary. Shifting that unary output by q subtracts q from its height. Each yes tests a strict lower bound.</p></article>
+  <article><h3>All precisions</h3><p>Keep the lists fixed. Passing every grid forces equal heights. Compare X + Y with Y to test X ⊆ Y. Check inclusion both ways to identify equal outputs. Now the match is independent of the instructions used.</p></article>
+  <article><h3>Limits and marks</h3><p>Add directed lengths to measure distance. Complete the matched pairs together. Match each closed mark through its enlargements by the unit at every nonnegative integer depth. A coherent sequence recovers the mark. This step uses limits.</p></article>
+  <article><h3>One rational map</h3><p>A path and real cut name a filtration step. The Gaussian law fixes its rank. One rational map preserves the steps and agrees with specialization and reduction at every prime. Minimality rules out smaller eligible families inside either system.</p></article>
+ </div>
+ <h3>Which objects have been matched?</h3>
+ <p>Rebuild on the local points in designated closed submodules. Intersections with these marks now detect inclusion. Full coverage on both sides suffices to return to the originals. Suppose every prime multiplier acts bijectively on every original local group of the source. Under the promise the target then needs exactly that same condition.</p>
+ <p>Even two covered systems can have different numbers of points. As a small rehearsal, duplicate one point but require every permitted subset to contain both copies or neither. All old subsets still correspond. The proof uses finitely supported copies and transports each measured condition once.</p>
+ <aside class="boundary"><h3>Still open</h3><p>Do all internally minimal systems agree? Our finite planes alone cannot refute this. A pass covers just its list. At one prime the first-layer theorem concerns marks approximable by integer-shift words at every nonnegative integer depth.</p></aside>
+ <p class="route"><a href="unary-height-tests.pdf#page=8">The exact statement</a> · <a href="unary-height-tests.pdf#page=16">A single prime</a> · <a href="unary-height-tests.pdf#page=27">Different point sets</a> · <a href="unary-height-tests-companion.pdf#page=10">Read the explanation</a></p>
+</section>
+
+<section id="verify" tabindex="-1" aria-labelledby="verify-title">
+ <p class="kicker">09 &nbsp; / &nbsp; Reproduce</p>
+ <h2 id="verify-title">Check one reply by hand</h2>
+ <p>Write a prediction. On the original sheets, which row separates the pair when z is read first? Switch to x first. Did the coordinate change remove the discrepancy in this list? Verify the count of occupied outputs times the count over zero. For your own sheets, write down the two overlaps before running the scripts.</p>
+ <div class="reading">
+  <h3>From the unpacked directory</h3>
+  <pre><code>python3 -IB src/python/demo.py marks --trace
+python3 -IB src/python/demo.py marks --order zx
+python3 -IB src/python/demo.py marks --word sum --a 2 --b 1
+bash src/verify_results.sh</code></pre>
+  <p>The commands use the original examples. The program labels positions in the comparison A and B. The third command places the original B first. For your own planes use <code>--a</code> and <code>--b</code> with the two overlap dimensions in comparison order, each 0, 1 or 2. This reproduces the counts and bits. The particular strings in your squares depend on your generators.</p>
+ </div>
+ <p>The full check tests the calculations and this page, builds Lean from the article sources and checks both proof imports. The report gives reasons and logs. <code>--quick</code> skips Lean compilation and kernel replay. A kernel verifies proofs of the formal statements. Independent review checks their mathematical meaning.</p>
+ <p class="route"><a href="README.md">Reader's guide</a> · <a href="tests/README.md">Run options</a> · <a href="src/lean/results.csv">Proof index</a> · <a href="src/lean/Comparisons.md">Earlier comparisons</a> · <a href="unary-height-tests.pdf#page=33">Verification in the paper</a> · <a href="#question">Back to the puzzle ↑</a></p>
+ <div class="paper-only" id="snapshot" hidden>
+  <p class="kicker">Reader Lab &nbsp; / &nbsp; Record of your run</p>
+  <h2>Your measurements</h2>
+  <p>The preceding pencil exercises use the original sheets. These entries use your applied settings. An unopened answer key stays covered here.</p>
+  <dl id="measured-data"></dl>
+ </div>
+ <div class="paper-only" id="blank-paper">
+  <p class="kicker">Scratch sheet &nbsp; / &nbsp; Try a new case</p>
+  <h3>Predict before counting</h3>
+  <p>Keep U generated by 1000 and 0100. Give each sheet two different nonzero four-bit strings. For each V add 0000 and the sum of its two generators. Predict the overlap. Count all sixteen values of z on each sheet. Use the pair, z first.</p>
+  <table><thead><tr><th>Sheet</th><th>Generators</th><th>Distinct z</th><th>Over zero</th><th>F1 height</th><th>F2 height</th></tr></thead>
+  <tbody><tr><th>A</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>B</th><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+  <h3>Keep the first refusal</h3>
+  <p>Enter two letters per cell, A first. Start with k = 2. If you find a YN, would it still occur with x first? If all positions pass, try a finer grid. The G rows agree for this pair.</p>
+  <table><thead><tr><th>Row</th><th>−1</th><th>−1/2</th><th>0</th><th>1/2</th><th>1</th></tr></thead>
+  <tbody><tr><th>F1</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>F2</th><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+ </div>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>"use strict";
+/*
+ * Arithmetic of the local exercises. A bit string is an integer mask in 0..15.
+ * One unit of height is four integer ticks. Compare rational thresholds by
+ * cross multiplication. No chart coordinate is used to compute an answer.
+ */
+const heightLab = (() => {
+  const range = n => Array.from({length:n}, (_, i) => i);
+  const bits = n => n.toString(2).padStart(4, "0");
+  const gcd = (a,b) => b === 0 ? a : gcd(b, a % b);
+  function frac(n,d=1) {
+    if (!Number.isSafeInteger(n) || !Number.isSafeInteger(d) || d < 1)
+      throw Error("Expected an integer numerator and a positive integer denominator");
+    if (n === 0) return "0";
+    const h = gcd(Math.abs(n),d);
+    return (n < 0 ? "−" : "") + Math.abs(n)/h + (d === h ? "" : "/" + d/h);
+  }
+  const rank = n => {
+    const i = [1,2,4,8,16].indexOf(n);
+    if (i < 0) throw Error("Unexpected subgroup size");
+    return i;
+  };
+  function plane(s,t) {
+    if (![s,t].every(z => /^[01]{4}$/.test(z) && z !== "0000") || s === t)
+      throw Error("Use two different nonzero strings, each containing four bits.");
+    const a = parseInt(s,2), b = parseInt(t,2);
+    return [0,a,b,a^b];
+  }
+  const U = plane("1000","0100");
+  const choices = {
+    A:["0100","0010"], B:["1000","0100"], apart:["0010","0001"]
+  };
+  function plan(word,order) {
+    const sum = word === "sum";
+    const first = order === "z";
+    const labels = sum ? ["U + V","U ∩ V"] :
+      [first ? "all z" : "all x", first ? "x at z = 0" : "z at x = 0",
+       "first zero","other zero","free y + V","free x + U"];
+    return {word, order, labels, names:sum ? ["F1","G1"] : ["F1","F2","G1","G2","G3","G4"],
+            d:sum ? 1 : 2, m:sum ? 1 : 4};
+  }
+  function key(spec,vecs) {
+    const V = plane(...vecs);
+    const rows = U.map(x => V.map(y => x^y));
+    const outputs = new Set(rows.flat());
+    const overZero = U.filter((x,i) => rows[i].includes(0));
+    if (outputs.size * overZero.length !== 16) throw Error("Lost a pair");
+    const sum = spec.word === "sum";
+    const entries = sum || spec.order === "z" ? [[...outputs],overZero] : [U,V];
+    const counts = entries.map(row=>row.length);
+    if (!sum) entries.push([0],[0],range(16),range(16));
+    const values = entries.map(row => rank(row.length)-4);
+    const total = values.reduce((a,b) => a+b,0);
+    if (total !== (sum ? -4 : -12)) throw Error("The accounting total changed");
+    return {V, rows, outputs:[...outputs].sort((a,b)=>a-b), overZero, counts, values, entries, total,
+            height:values.slice(0,spec.d).reduce((a,b)=>a+b,0), defect:rank(outputs.size)-2};
+  }
+
+  function lifted(row) {
+    // Lift modulo four before doubling. Halving acts only on the even part.
+    const twice = row.map(mask => [...bits(mask)].map(v => (2*Number(v))%4));
+    const half = twice.filter(t => t.every(x=>x%2===0)).map(t=>t.map(x=>x/2));
+    const reduce = tuples => [...new Set(tuples.map(t=>t.map(x=>x%2).join("")))];
+    const levels = [reduce(twice),reduce(half)];
+    return {twice,levels,weights:levels.map(set=>rank(set.length))};
+  }
+  // The public schedulers get only a list of names and two strict-bit callbacks.
+  function reader(spec,vecs,viaLayer=false) {
+    const {entries,values} = key(spec,vecs);
+    const units = viaLayer ? entries.flatMap(row => lifted(row).weights) : values;
+    return (i,n,d) => {
+      if (!Number.isInteger(i) || i < 0 || i >= units.length) throw Error("Unknown row");
+      return 4*n < units[i]*d;
+    };
+  }
+  function grid(spec,ask,keep,k,viaLayer=false,limit=Infinity) {
+    if (!Number.isSafeInteger(k) || k < 1) throw Error("Invalid mesh");
+    const ticks = viaLayer ? range(k+1) : range(2*k+1).map(i => i-k);
+    const names = viaLayer ? spec.names.flatMap(n => [n+"·1",n+"·2"]) : spec.names;
+    const length = names.length*ticks.length;
+    const calls = [];
+    for (let i=0; i<names.length; i++) {
+      for (const n of ticks) {
+        if (calls.length >= limit) break;
+        const a = ask(i,n,k), b = keep(i,n,k);
+        calls.push({index:calls.length+1,row:i,name:names[i],n,k,a,b,breaks:a&&!b});
+      }
+    }
+    const first = calls.find(c => c.breaks);
+    const scale = viaLayer ? 2 : 1;
+    const interval = !first && calls.length === length ?
+      [frac(-scale*spec.m,k),frac(scale*spec.d,k)] : null;
+    return {calls,first,interval,length,names,ticks};
+  }
+  function bisect(spec,ask,keep,rounds) {
+    if (!Number.isSafeInteger(rounds) || rounds < 0 || rounds > 8) throw Error("Invalid round count");
+    const den = 2**rounds;
+    let used = 0;
+    const rows = spec.names.map((name,i) => {
+      let lo = -den, hi = 0;
+      const steps = [];
+      for (let r=0;r<rounds;r++) {
+        const mid = (lo+hi)/2, bit = ask(i,mid,den);
+        steps.push({q:frac(mid,den),bit});
+        if (bit) lo = mid; else hi = mid;
+      }
+      const reply = lo === -den ? null : keep(i,lo,den);
+      if (reply !== null) used++;
+      return {name,steps,lo:frac(lo,den),hi:frac(hi,den),reply};
+    });
+    const first = rows.find(t => t.reply === false);
+    return {rows,first,source:rows.length*rounds,target:used,
+            interval:first ? null : [frac(-spec.m,den),frac(spec.d,den)]};
+  }
+
+  function axes(mode) {
+    const inspect = points => {
+      const images = points.map(([x,y]) => mode === "diagonal" ? x^y : x);
+      const image = new Set(images).size, fibre = images.filter(z => !z).length;
+      return {images,image,fibre,bit:(mode === "fibre" ? fibre : image)>1};
+    };
+    return {N:inspect([[0,0],[0,1]]), E:inspect([[0,0],[1,0]])};
+  }
+  function slope(c) {
+    // Record one active channel. Two independent channels are active out of four.
+    const pairs = range(4).map(x => [x,(c*x)%4]);
+    const counts = S => [new Set(S.map(t => t[1])).size,S.filter(t => !t[1]).length];
+    const halves = S => S.filter(t => t.every(x => x%2===0)).map(t => t.map(x=>x/2));
+    const reduce = S => Array.from(new Set(S.map(([x,y]) => (x%2)*2+(y%2)))).map(t=>[t>>1,t%2]);
+    const coord = counts(pairs).map(n => 2*rank(n)-8);
+    let current = pairs.map(t => t.map(x => 4*x));
+    const rows = [];
+    const layer = [-8,-8];
+    for (const mod of [16,8,4,2]) {
+      const residues = reduce(current), weights = counts(residues).map(n => 2*rank(n));
+      rows.push({mod,current,residues,weights});
+      weights.forEach((v,i) => { layer[i]+=v; });
+      current = halves(current);
+    }
+    if (coord[0]+coord[1] !== -12 || layer[0]+layer[1] !== -12) throw Error("Wrong total");
+    return {pairs,coord,rows,layer};
+  }
+  function scalar(p,t,s1,s2,q) {
+    if (![2,3,5,7].includes(p) || !Number.isSafeInteger(t) || !t ||
+        Math.abs(t)>1000000) throw Error("Use a nonzero integer from −1,000,000 to 1,000,000.");
+    let a=Math.abs(t),v=0;
+    while (a%p===0) {v++;a/=p;}
+    const sum=-Math.min(v,1), cut=-1-sum;
+    const records=[s1,s2].map(depth=>Math.min(v,depth));
+    return {v,sum,cut,yes:[2*sum>q,2*cut>q],records};
+  }
+  return Object.freeze({range,frac,bits,rank,plane,U,choices,plan,key,lifted,reader,grid,bisect,axes,slope,scalar});
+})();
+</script>
+<script>"use strict";
+(() => {
+  // Only remove the paper version after every instrument has initialized.
+  try {
+    const lab = heightLab;
+    const {frac, bits} = lab;
+    const get = id => document.getElementById(id);
+    const all = selector => [...document.querySelectorAll(selector)];
+    const put = (id,s) => { get(id).textContent = s; };
+    const hide = (id,h=true) => { get(id).hidden = h; };
+    const on = (id,f) => { get(id).addEventListener("click",f); };
+    const quarter = v => frac(v,4);
+    const calls = (a,b) => a+" + "+b+" = "+(a+b)+" calls";
+    const yes = bit => bit ? "yes" : "no";
+    const bounds = pair => "["+pair.join(", ")+"]";
+    const zero = {cursor:0,pick:"",searched:false,layered:false};
+    const original = {
+      axis:"columns",word:"pair",order:"z",direction:"AB",mesh:2,rounds:2,
+      sheets:[lab.choices.A,lab.choices.B],open:false, ...zero,
+      slope:2,divided:false,p:2,t:2,q:-1,s1:1,s2:2,measured:false
+    };
+    let state = original;
+    let draft = null;
+    const name = s => `<b class="${s.toLowerCase()}">${s}</b>`;
+    const pressed = (el,value) => el.setAttribute("aria-pressed",String(value));
+    const set = (id,v) => { get(id).value = String(v); };
+    const options = {
+      word:"word",order:"order",direction:"direction",mesh:"mesh",
+      rounds:"rounds",slope:"slope",prime:"p",multiplier:"t",threshold:"q","depth-a":"s1","depth-b":"s2"
+    };
+    const editors = ["u1","u2","v1","v2"];
+    const scalarFields = ["prime","threshold","multiplier","depth-a","depth-b"];
+    let depthDraft = null;
+    const sheetNames = s => {
+      const same = ([a,b],[c,d]) => a===c && b===d;
+      if (!same(s.sheets[0],lab.choices.A)) return "Custom sheets";
+      if (same(s.sheets[1],lab.choices.B)) return "Original sheets";
+      return same(s.sheets[1],lab.choices.apart) ? "Disjoint preset" : "Custom sheets";
+    };
+    const setting = s => (s.word === "pair" ? "Pair, "+s.order+" first" : "Sum and cut")+
+      " · "+s.direction[0]+" → "+s.direction[1]+" · "+sheetNames(s);
+    const player = (s,spec,which,layer=false) =>
+      lab.reader(spec,s.sheets[s.direction[which] === "A" ? 0 : 1],layer);
+    function drawOpening(mode) {
+      const {N,E}=lab.axes(mode);
+      const diag=mode==="diagonal", f=mode==="fibre";
+      const what = diag ? "sum" : "occupied column";
+      const number = r => f ? r.fibre+" over zero" : r.image+" "+what+(r.image===1 ? "" : "s");
+      put("north-count",number(N));
+      put("east-count",number(E));
+      put("n-alt","N. Two filled squares on the left edge. "+number(N)+".");
+      put("e-alt","E. Two filled disks on the lower edge. "+number(E)+".");
+      get("north-line").setAttribute("d",diag ? "M36 20Q119 33 140 121":"M36 20 Q82 72 36 121");
+      get("north-extra").setAttribute("visibility",diag ? "visible" : "hidden");
+      all(".band").forEach(node => node.setAttribute("visibility", f ? "visible" : "hidden"));
+      all("[data-axis]").forEach(btn => pressed(btn,btn.dataset.axis===mode));
+      put("dot-question",diag ? "Do the sums x + y give both 0 and 1, modulo two?" :
+        f ? "Are there two filled dots in the strip at zero?" : "Do the filled dots occupy both columns?");
+      put("dot-replies",`N says ${yes(N.bit)}. E says ${yes(E.bit)}. ` +
+        (N.bit&&!E.bit ? "Refusal. The second point is still in the fibre." :
+         diag ? "Both images are full. Try the original column at zero." : "The promise survives."));
+    }
+
+    function pairText(s,i,flag) {
+      const player=s.direction[i];
+      return `<span class="bit ${player.toLowerCase()}" aria-label="${player} ${yes(flag)}">${flag?"Y":"N"}</span>`;
+    }
+    function gridTable(s,spec,res,target,layer) {
+      const W=res.ticks.length;
+      const a=s.direction[0], b=s.direction[1];
+      const top=res.ticks.map(v=>`<th scope="col">${frac(v,s.mesh)}</th>`).join("");
+      const rows=res.names.map((entry,i)=>{
+        const what=spec.labels[layer ? Math.floor(i/2) : i];
+        const cells=res.ticks.map((t,j)=>{
+          const c=res.calls[i*W+j];
+          if (!c) return '<td class="unread" aria-label="Not yet asked">·</td>';
+          const note=`${entry} at ${frac(t,s.mesh)}. ${a} ${yes(c.a)}, ${b} ${yes(c.b)}${c.breaks ? ". Refusal." : "."}`;
+          return `<td class="${c.breaks?"refusal":""}" data-slot="${c.index}" aria-label="${note}" title="${note}"><span class="bits">${pairText(s,0,c.a)}${pairText(s,1,c.b)}</span>${c.breaks?'<small>fail</small>':""}</td>`;
+        }).join("");
+        return `<tr><th scope="row">${entry}<small>${what}</small></th>${cells}</tr>`;
+      }).join("");
+      const legend=`<p class="legend">In each cell read ${name(a)} then ${name(b)}. Y means yes, N means no. A dot is an unasked position. “Fail” marks a refusal.</p>`;
+      const wrap=`<div class="scroll" role="region" tabindex="0" aria-label="Thresholds and paired replies. Scroll sideways to see further ticks."><table class="trace-table"><thead><tr><th scope="col">Entry / q</th>${top}</tr></thead><tbody>${rows}</tbody></table></div>`;
+      const host=get(target+"-table");
+      const at=host.querySelector(".scroll")?.scrollLeft || 0;
+      host.innerHTML=legend+wrap;
+      const strip=host.querySelector(".scroll");
+      strip.scrollLeft=at;
+      const focusSlot = res.calls.length===res.length ? res.first?.index : res.calls.length;
+      if (focusSlot) {
+        const next=strip.querySelector(`[data-slot="${focusSlot}"]`);
+        const box=next.getBoundingClientRect();
+        const ring=strip.getBoundingClientRect();
+        const left=ring.left+strip.querySelector("th").offsetWidth;
+        if (box.right>ring.right) strip.scrollLeft+=box.right-ring.right+2;
+        else if (box.left<left) strip.scrollLeft+=box.left-left-2;
+      }
+    }
+    function report(s,spec,res,target,layer=false) {
+      const a=s.direction[0], b=s.direction[1], n=res.calls.length;
+      const labelling=layer ? "Layer test · " : "";
+      let message, explanation;
+      if (res.first) {
+        const c=res.first;
+        message=`Refusal at position ${c.index} · ${c.name} at ${frac(c.n,c.k)}`;
+        explanation=`${a} said yes and ${b} said no. `+
+          (layer ? `The shift in the probe question is ${frac(c.n-c.k,c.k)}. ` : "")+
+          "This witnesses a broken promise. No interval is issued.";
+      } else if (res.interval) {
+        message=`All ${n} positions pass · Δ in ${bounds(res.interval)}`;
+        explanation=`Δ means H(${a}) − H(${b}) for this expression. `+
+          (layer?"Two probes per entry give the factor 2. ":"")+
+          `Every ${a} yes survives on ${b} at these ticks. ${b} may have extra yeses.`;
+      } else if (n) {
+        const c=res.calls[n-1];
+        message=`${c.name} at ${frac(c.n,c.k)} · ${a} ${yes(c.a)}, ${b} ${yes(c.b)}`;
+        explanation="No refusal so far. The remaining positions are unchecked.";
+      } else {
+        message="Start with "+res.names[0]+" at "+frac(res.ticks[0],s.mesh)+".";
+        explanation="Choose a prediction or go straight to the questions.";
+      }
+      if (n>0 && !layer && s.pick && (res.first||res.interval)) {
+        const outcome=res.first ? res.first.name[0] : "pass";
+        explanation+=outcome===s.pick ? " Your prediction holds." : " Your prediction misses this case.";
+      }
+      put(target+"-result",labelling+message);
+      put(target+"-detail",n+" of "+res.length+" positions per sheet · "+calls(n,n)+". "+explanation);
+      gridTable(s,spec,res,target,layer);
+    }
+
+    function drawGrid(s,spec) {
+      const res=lab.grid(spec,player(s,spec,0),player(s,spec,1),s.mesh,false,s.cursor);
+      const sum=s.word==="sum";
+      get("order").disabled=sum;
+      get("order").closest("label").hidden=sum;
+      put("plan-note",setting(s)+` · d = ${spec.d}, m = ${spec.m}. ${res.names.length} entries × ${res.ticks.length} ticks = ${res.length} positions per sheet. `+
+        (s.open ? "Answer key open." : "Planes covered.")+
+        (sum?" Read the sum, then its cut.":""));
+      all("[data-pick]").forEach(btn=>{pressed(btn,btn.dataset.pick===s.pick); btn.disabled=s.cursor>0;});
+      get("step").disabled=get("run").disabled=res.calls.length===res.length;
+      get("clear").disabled=s.cursor===0 && !s.pick;
+      report(s,spec,res,"grid");
+    }
+    function squareDiagram(label,key) {
+      const head=key.V.map(mask=>`<th scope="col">${bits(mask)}</th>`).join("");
+      const body=key.rows.map((row,i)=>`<tr><th scope="row">${bits(lab.U[i])}</th>` +
+        row.map(z=>`<td class="${z?"":"zero"}">${bits(z)}</td>`).join("")+"</tr>").join("");
+      return `<div class="scroll" tabindex="0" role="region" aria-label="Sixteen binary sums on ${label}"><table class="square-table"><caption>Rows x · columns y · entries x + y</caption><thead><tr><th>x / y</th>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+    }
+    function ledger(s,spec,label,idx) {
+      const K=lab.key(spec,s.sheets[idx]);
+      const vals=K.values.map(quarter);
+      const probe=lab.lifted(K.entries[0]);
+      const doubled=probe.twice.map(t=>t.join("")).join(", ");
+      return `<article class="sheet-key ${label.toLowerCase()}-side">
+        <h3>${name(label)} · ${s.sheets[idx].join(" and ")}</h3>${squareDiagram(label,K)}
+        <p><b>${K.outputs.length} distinct sums × ${K.overZero.length} framed ${K.overZero.length===1?"zero":"zeros"} = 16.</b> The overlap has dimension ${lab.rank(K.overZero.length)}.</p>
+        <p>Common strings &nbsp; <code>${K.overZero.map(bits).join(", ")}</code></p>
+        <dl><dt>F</dt><dd>${vals.slice(0,spec.d).join(", ")}</dd><dt>G</dt><dd>${vals.slice(spec.d).join(", ")}</dd>
+        <dt>H</dt><dd>${quarter(K.height)}</dd><dt>Total</dt><dd>${quarter(K.total)}</dd><dt>Excess</dt><dd>${quarter(K.defect)} · ${K.defect?"U extends outside V":"U lies in V"}</dd></dl>
+        <details>
+          <summary>Check the two F1 probes</summary>
+          <p>Double modulo four · <code>${doubled}</code></p>
+          <p>First residues · <code>${probe.levels[0].join(", ")}</code>. Halve every even tuple before reducing again.</p>
+          <p>Second residues · <code>${probe.levels[1].join(", ")}</code></p>
+          <p>The two weights are ${probe.weights.map(quarter).join(" and ")}. Subtract one from their sum to get ${vals[0]}.</p>
+        </details></article>`;
+    }
+    function drawPlanes(s,spec) {
+      hide("key",!s.open);
+      put("reveal",s.open ? "Cover the planes" : "Reveal the planes");
+      get("reveal").setAttribute("aria-expanded",String(s.open));
+      if (!s.open) {
+        get("keys").replaceChildren();
+        put("cost-result","");
+        put("editor-status",setting(s)+". Planes covered. Reveal them to inspect or edit the two generators per sheet.");
+        return;
+      }
+      const expanded=all("#keys details").map(item=>item.open);
+      get("keys").innerHTML=ledger(s,spec,"A",0)+ledger(s,spec,"B",1);
+      all("#keys details").forEach((item,i)=>{item.open=Boolean(expanded[i]);});
+      const a=lab.key(spec,s.sheets[0]),b=lab.key(spec,s.sheets[1]);
+      const diff=(s.direction==="AB"?1:-1)*(a.height-b.height);
+      put("cost-result",setting(s)+". Direct count gives Δ = "+quarter(diff)+". "+
+         "The combined height is "+quarter(a.total)+" on both sheets.");
+      const values=draft ?? s.sheets.flat();
+      editors.forEach((id,i)=>set(id,values[i]));
+      put("editor-status","The open answer key uses the applied generators. Return to the observer’s desk to ask new questions.");
+    }
+
+    function drawSearch(s,spec) {
+      put("search-plan",setting(s)+` · ${spec.names.length} entries · final width ${frac(1,2**s.rounds)}.`);
+      const log=get("search-log");
+      if (!s.searched) {
+        log.textContent="Predict which thresholds will be passed on. The search uses its own bracket and round count.";
+        return;
+      }
+      const R=lab.bisect(spec,player(s,spec,0),player(s,spec,1),s.rounds);
+      const rows=R.rows.map(r=>{
+        const steps=r.steps.map(t=>`<span class="ask">${t.q} ${yes(t.bit)}</span>`).join(" → ") || "No calls";
+        const pass=r.reply===null ? "Skip" : `${r.lo} · ${yes(r.reply)}`;
+        return `<tr><th scope="row">${r.name}</th><td>${steps}</td><td>[${r.lo}, ${r.hi}]</td>
+                <td class="${r.reply===false?"refusal":""}">${pass}</td></tr>`;
+      }).join("");
+      const result=R.first ? `Refusal on ${R.first.name} at ${R.first.lo}. No estimate.` :
+        `${s.rounds ? "All requests pass" : "Prior bounds only"} · Δ in ${bounds(R.interval)}.`;
+      log.innerHTML=`<p class="status">${result}</p><p>${R.source} calls to ${name(s.direction[0])} and ${R.target} to ${name(s.direction[1])}. The full transcript includes any calls after the first refusal.</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Bisection transcripts"><table class="search-table">
+          <thead><tr><th>Entry</th><th>Ask ${name(s.direction[0])}</th><th>Bracket</th><th>Pass to ${name(s.direction[1])}</th></tr></thead>
+          <tbody>${rows}</tbody></table></div>`;
+    }
+    const showPairs = list => list.map(t=>"("+t.join(",")+")").join(" ");
+    function drawLayers(s,spec) {
+      put("layer-plan",setting(s)+` · ${2*spec.names.length} probes × ${s.mesh+1} ticks = ${2*spec.names.length*(s.mesh+1)} positions per sheet.`);
+      hide("layer-log",!s.layered);
+      if (s.layered) {
+        const r=lab.grid(spec,player(s,spec,0,true),player(s,spec,1,true),s.mesh,true);
+        report(s,spec,r,"layer",true);
+      } else {
+        for (const id of ["layer-result","layer-detail","layer-table"]) get(id).replaceChildren();
+      }
+      const R=lab.slope(s.slope);
+      put("slope-pairs",`c = ${s.slope} · ${showPairs(R.pairs)}`);
+      hide("divisions",!s.divided);
+      if (!s.divided) { get("divisions").replaceChildren(); return; }
+      const rows=R.rows.map(r=>`<tr><th scope="row">${r.mod}</th>
+       <td>${showPairs(r.current)}</td><td>${showPairs(r.residues)}</td><td>${r.weights.map(quarter).join(", ")}</td></tr>`).join("");
+      const parts = fields => "("+fields.map(quarter).join(", ")+")";
+      const eq = R.coord.every((v,i)=>v===R.layer[i]);
+      get("divisions").innerHTML=`<p class="status">Coordinates first ${parts(R.coord)}. Layers first ${parts(R.layer)}.</p>
+       <p>Both total −3. ${eq ? "The parts agree in this example." : "The parts differ. The identity concerns the sum."}</p>
+       <div class="scroll" tabindex="0" role="region" aria-label="Successive layers for the selected slope">
+        <table class="layer-table"><thead><tr><th>Modulus</th><th>Active channel</th><th>Modulo two</th><th>Weights</th></tr></thead><tbody>${rows}</tbody></table>
+       </div><p>Read the last coordinate and then the first over zero. Each free binary choice on both active channels contributes 2/4. The other channels add zero. Add each column and subtract two from each result for depth two. For the coordinate split, use the pairs modulo four before reducing them.</p>`;
+    }
+
+    function drawDepth(s) {
+      if (depthDraft) {
+        for (const [id,v] of Object.entries(depthDraft)) set(id,v);
+        put("scalar-setup","Settings changed. Measure to check the new case.");
+        hide("scalar-reading");
+        hide("ambient-reading");
+        return;
+      }
+      hide("scalar-reading",!s.measured);
+      hide("ambient-reading",!s.measured);
+      if (!s.measured) {
+        put("scalar-setup","Choose a prime, a multiplier and two depths. Predict which pair will separate.");
+        put("scalar-reading","");
+        put("ambient-reading","");
+        return;
+      }
+      const r=lab.scalar(s.p,s.t,s.s1,s.s2,s.q);
+      put("scalar-setup",`p = ${s.p} · t = ${frac(s.t)} · v = ${r.v} · q = ${frac(s.q,2)} · depths ${s.s1}, ${s.s2}`);
+      get("scalar-reading").innerHTML=`<p><b>Both systems</b> · strict threshold ${frac(s.q,2)}</p><dl>
+        <dt>Sum</dt><dd>${frac(r.sum)} · ${yes(r.yes[0])}${2*r.sum===s.q?" (tie)":""}</dd>
+        <dt>Cut</dt><dd>${frac(r.cut)} · ${yes(r.yes[1])}${2*r.cut===s.q?" (tie)":""}</dd></dl>`;
+      const rows=r.records.map((m,i)=>`<dt>${name(i?"B":"A")} · s = ${i?s.s2:s.s1}</dt><dd>(${m}, ${m})</dd>`).join("");
+      const different=r.records[0]!==r.records[1];
+      const hint=s.s1===s.s2 ? "The depths coincide." :
+        `The first distinguishing power of ${s.p} has exponent ${Math.min(s.s1,s.s2)+1}.`;
+      get("ambient-reading").innerHTML=`<p><b>Kernel length, image loss</b></p>
+        <dl>${rows}</dl><p>${different?"The records differ.":"The records tie."} ${hint}</p>`;
+    }
+
+    function render(s) {
+      for (const [id,field] of Object.entries(options)) set(id,s[field]);
+      const spec=lab.plan(s.word,s.order);
+      drawOpening(s.axis);
+      drawGrid(s,spec);
+      drawPlanes(s,spec);
+      drawSearch(s,spec);
+      drawLayers(s,spec);
+      drawDepth(s);
+    }
+    function editError(str="") {
+      put("edit-error",str);
+    }
+    function commit(changes,clearDraft=false,jump="") {
+      if (clearDraft) { draft=null; editError(); }
+      if ("measured" in changes) { depthDraft=null; put("scalar-error",""); }
+      const next={...state,...changes};
+      const url=jump ? "#"+jump : location.href;
+      if (JSON.stringify(state)!==JSON.stringify(next) || (jump && location.hash!==url))
+        history.pushState({lab:next},"",url);
+      state=next;
+      render(state);
+      if (jump) {
+        get(jump).focus({preventScroll:true});
+        get(jump).scrollIntoView({block:"start"});
+      }
+    }
+
+    all("[data-axis]").forEach(btn=>btn.onclick=()=>commit({axis:btn.dataset.axis}));
+    on("again",()=>commit({axis:"columns"}));
+    for (const id of ["word","order","direction","mesh"]) {
+      get(id).onchange=()=>{
+        const value=id==="mesh"?Number(get(id).value):get(id).value;
+        // A different expression, direction or order changes all three transcripts.
+        commit({...(id==="mesh"?{cursor:0,pick:"",layered:false}:zero),[id]:value});
+      };
+    }
+    all("[data-pick]").forEach(btn=>btn.onclick=()=>commit({pick:btn.dataset.pick}));
+    on("step",()=>commit({cursor:state.cursor+1}));
+    on("run",()=>commit({cursor:lab.plan(state.word,state.order).names.length*(2*state.mesh+1)}));
+    on("clear",()=>commit({cursor:0,pick:""}));
+    on("reveal",()=>commit({open:!state.open},true));
+    on("challenge",()=>commit({...zero,word:"sum",direction:"BA",mesh:2,rounds:2,
+      sheets:original.sheets,open:false},true,"compare"));
+    on("preset",()=>commit({...zero,sheets:original.sheets,open:false},true));
+    on("third",()=>commit({...zero,sheets:[lab.choices.A,lab.choices.apart],open:false},true));
+    for (const id of editors) get(id).oninput=()=>{
+      draft=editors.map(name=>get(name).value);
+      editError("Pending edits. Results still use the applied planes.");
+    };
+    on("cancel-edit",()=>{draft=null;editError();drawPlanes(state,lab.plan(state.word,state.order));});
+    function applyPlanes() {
+      const fields=editors.map(name=>get(name).value);
+      const sheets=[fields.slice(0,2),fields.slice(2)];
+      for (let i=0;i<2;i++) {
+        try {lab.plane(...sheets[i]);}
+        catch (e) {
+          editError((i?"B":"A")+". "+e.message+" Neither plane changed.");
+          get(editors[2*i]).focus();
+          return;
+        }
+      }
+      commit({...zero,sheets,open:false},true);
+      get("reveal").focus();
+      get("planes").scrollIntoView({block:"start"});
+      put("editor-status",setting(state)+". Both planes applied and covered. The three transcripts are clear.");
+    }
+    on("apply",applyPlanes);
+    for (const id of editors) get(id).onkeydown=e=>{if (e.key==="Enter") { e.preventDefault(); applyPlanes(); }};
+    get("rounds").onchange=()=>commit({rounds:Number(get("rounds").value),searched:false});
+    on("bisect",()=>commit({searched:true}));
+    on("layer-run",()=>commit({layered:true}));
+    get("slope").onchange=()=>commit({slope:Number(get("slope").value),divided:false});
+    on("divide",()=>commit({divided:true}));
+
+    function measure(square=false) {
+      const p=Number(get("prime").value);
+      const input=get("multiplier").value.trim();
+      const t=square ? p*p : (/^[+-]?\d+$/.test(input)?Number(input):NaN);
+      const s1=Number(get("depth-a").value),s2=Number(get("depth-b").value),q=Number(get("threshold").value);
+      try {lab.scalar(p,t,s1,s2,q);}
+      catch (e) {
+        put("scalar-error",e.message);
+        get("multiplier").focus();
+        return;
+      }
+      commit({p,t,q,s1,s2,measured:true});
+    }
+    on("measure",()=>measure());
+    on("squared",()=>measure(true));
+    on("initial-depth",()=>commit({p:2,t:2,q:-1,s1:1,s2:2,measured:false}));
+    get("multiplier").onkeydown=e=>{if(e.key==="Enter") { e.preventDefault(); measure(); }};
+    for (const id of scalarFields) {
+      get(id).oninput=()=>{
+        depthDraft=Object.fromEntries(scalarFields.map(name=>[name,get(name).value]));
+        put("scalar-error","");
+        drawDepth(state);
+      };
+    }
+    document.querySelector(".rail .reset").onclick=()=>commit(original,true);
+    function restore(newState) {
+      draft=null; depthDraft=null; editError(); put("scalar-error","");
+      if (newState) state=newState;
+      else history.replaceState({lab:state},"",location.href);
+      render(state);
+    }
+    restore(history.state?.lab);
+    window.addEventListener("popstate",e=>{
+      if (e.state?.lab) restore(e.state.lab);
+      else history.replaceState({lab:state},"",location.href);
+    });
+    window.addEventListener("hashchange",()=>{
+      if (!history.state?.lab) history.replaceState({lab:state},"",location.href);
+    });
+    window.addEventListener("pageshow",e=>{if(e.persisted) restore(history.state?.lab);});
+    window.addEventListener("beforeprint",()=>{
+      const s=state;
+      const data=get("measured-data");
+      data.replaceChildren();
+      const item=(title,value)=>{
+        const term=document.createElement("dt");
+        term.textContent=title;
+        const desc=document.createElement("dd");
+        desc.textContent=value;
+        data.append(term,desc);
+      };
+      const text=id=>get(id).textContent;
+      const changed=JSON.stringify(s)!==JSON.stringify(original) || Boolean(depthDraft);
+      hide("snapshot",!changed);
+      if (!changed) return;
+      item("Opening",text("dot-question")+" "+text("dot-replies"));
+      item("Sheets",text("plan-note"));
+      if (s.open) {
+        item("Generators","A · "+s.sheets[0].join(" and ")+"\nB · "+s.sheets[1].join(" and ")+
+          "\n"+text("cost-result")+(draft?" Unapplied edits excluded.":""));
+      }
+      item("Grid, k = "+s.mesh,text("grid-result")+"\n"+text("grid-detail"));
+      if (s.searched) item(s.rounds+" rounds",text("search-plan")+"\n"+get("search-log").querySelector(".status").textContent);
+      if (s.layered) item("First layer",text("layer-result")+"\n"+text("layer-detail"));
+      if (s.divided) item("Modulo four",text("slope-pairs")+"\n"+get("divisions").querySelector(".status").textContent);
+      if (s.measured && !depthDraft) {
+        const r=lab.scalar(s.p,s.t,s.s1,s.s2,s.q);
+        item("Depth",text("scalar-setup")+"\nSum "+frac(r.sum)+" · "+yes(r.yes[0])+
+          " / cut "+frac(r.cut)+" · "+yes(r.yes[1])+"\nKernel and loss on A and B · "+
+          r.records.map(m=>"("+m+", "+m+")").join(" and "));
+      } else if (depthDraft) item("Depth","Unmeasured changes. No result.");
+    });
+    window.addEventListener("afterprint",()=>{
+      hide("snapshot");
+      get("measured-data").replaceChildren();
+    });
+    document.documentElement.classList.add("ready");
+  } catch (error) {
+    document.documentElement.classList.remove("ready");
+    console.warn("The instruments could not initialize. Use the paper exercises.",error);
+  }
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

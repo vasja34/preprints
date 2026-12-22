@@ -42,7 +42,7 @@ SIZES = {CORE: (32, 315, 446), FULL: (1158, 292, 426)}
 DIAGNOSTICS = "475974cd98ba0aa349082f0a1d6ef711886895bdab0a4014180ec4ce0cc95ef9"
 PINS = {
     "Foundations/upstream.tsv": "a3467997291c7e088d2984c79e879e3599a8d3e7131f7b72153de24ff844296b",
-    "results.csv": "e829a5e9c717daddca3d75f4cccccdad91c31a3e7e8267691bfcaede913c2cef",
+    "results.csv": "ab4846d8fa36fb7997a180f7741d073a569999410e4713e11b14067267a42ceb",
     "lake-manifest.json": "3ae501e524eb13ab4e33de715f1a8162e6da03d5430147a8e4a8770a31df28fd",
     "lakefile.toml": "7ae1e8146f2f1ef8b3ff8ae211a48fcda84773c5b6c15083049e2f4189bcf719",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",

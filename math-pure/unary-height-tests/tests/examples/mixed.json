@@ -1,0 +1,58 @@
+{
+  "op": "move",
+  "d": 1,
+  "args": [
+    {
+      "op": "seed",
+      "d": 1,
+      "amount": "2",
+      "form": {
+        "op": "inf",
+        "d": 1,
+        "args": [
+          {
+            "op": "name",
+            "d": 1,
+            "name": "U"
+          },
+          {
+            "op": "map",
+            "d": 1,
+            "args": [
+              {
+                "op": "pre",
+                "d": 2,
+                "args": [
+                  {
+                    "op": "name",
+                    "d": 1,
+                    "name": "V"
+                  }
+                ],
+                "matrix": {
+                  "cols": 2,
+                  "rows": [
+                    [
+                      "1/2",
+                      "-1"
+                    ]
+                  ]
+                }
+              }
+            ],
+            "matrix": {
+              "cols": 2,
+              "rows": [
+                [
+                  "1",
+                  "1"
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "amount": "-1/3"
+}

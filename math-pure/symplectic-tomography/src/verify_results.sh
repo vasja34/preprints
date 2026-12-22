@@ -36,21 +36,43 @@ done
 mkdir -p -- "$runs" "$cache"
 out=$(mktemp -d "$(cd -- "$runs" && pwd -P)/$(date -u +%Y%m%dT%H%M%SZ)-XXXXXXXX")
 printf 'Run directory: %s\n' "$out"
-printf 'stage\tstatus\tseconds\n' > "$out/stages.tsv"
+printf 'stage\tstatus\tseconds\texit\tsha256\trun\n' > "$out/stages.tsv"
 finish() {
-    local rc=$1 report_code
+    local rc=$1 report_code report="$out/formal-verification.txt" expected prior=0
     trap - EXIT INT TERM
     set +e
-    python3 -IB "$root/src/formal_report.py" "$out" "$mode" "$rc" 2>"$out/report-errors.log"
-    report_code=$?
-    if [[ -s "$out/report-errors.log" ]]; then cat "$out/report-errors.log" >&2; fi
-    if [[ ! -s "$out/formal-verification.txt" ]]; then
-        { printf 'FORMAL VERIFICATION REPORT\n[FAIL] Report generation exited %s\n' "$report_code"
-          tail -n 3 "$out/report-errors.log"
-          printf 'FORMAL VERIFICATION FAILED\n'
-        } | tee "$out/formal-verification.txt" >&2
-        exit 1
+    if [[ -e "$report" ]]; then
+        prior=1
+        mv -- "$report" "$out/prior-report.txt"
+        printf '%s\n' 'Unexpected pre-existing report in a fresh run.' > "$out/report-errors.log"
+        report_code=1
+    else
+        python3 -IB "$root/src/formal_report.py" "$out" "$mode" "$rc" \
+            >"$out/report-output.log" 2>"$out/report-errors.log"
+        report_code=$?
     fi
+    expected='FORMAL VERIFICATION PASSED'
+    if [[ $mode == quick ]]; then expected='FORMAL VERIFICATION SKIPPED (--quick)'; fi
+    if (( rc || report_code )); then expected='FORMAL VERIFICATION FAILED'; fi
+    if (( prior )) || [[ ! -s "$report" ]] ||
+       ! cmp -s "$report" "$out/report-output.log" ||
+       ! grep -Fxq "Article $(basename "$root") | Run $(basename "$out") | Mode $mode" "$report" ||
+       [[ $(tail -n 1 "$report") != "$expected" ]]; then
+        {
+            printf 'FORMAL VERIFICATION REPORT\nArticle %s | Run %s | Mode %s\n' \
+                "$(basename "$root")" "$(basename "$out")" "$mode"
+            printf 'Evidence directory: %s\n' "$out"
+            printf 'Recorded driver stages (unreconciled)\n'
+            cat "$out/stages.tsv"
+            printf '[FAIL] Reporter failed or produced inconsistent output, exit %s, driver exit %s | report-errors.log, stages.tsv\n' "$report_code" "$rc"
+            tail -n 3 "$out/report-errors.log"
+            printf '[SKIP] Evidence reconciliation stopped on reporter failure\nFORMAL VERIFICATION FAILED\n'
+        } > "$out/fallback.txt"
+        mv -- "$out/fallback.txt" "$report"
+        report_code=1
+    fi
+    cat "$report"
+    printf 'Formal report: %s\n' "$report"
     if (( rc )); then exit "$rc"; fi
     if (( report_code )); then exit "$report_code"; fi
     printf 'Requested checks passed. Report: %s/stages.tsv\n' "$out"
@@ -76,19 +98,21 @@ if [[ -x "$py" && "$py" != /* ]]; then py="$PWD/$py"; fi
 cd -- "$root"
 
 run_stage() {
-    local name=$1 start=$SECONDS code
+    local name=$1 start=$SECONDS code=0 status=PASS digest
     shift
     printf '[%s UTC] %s\n' "$(date -u +%T)" "$name"
-    if "$@" >"$out/$name.log" 2>&1; then
-        printf '%s\tPASS\t%d\n' "$name" "$((SECONDS-start))" >>"$out/stages.tsv"
-        tail -n 2 "$out/$name.log"
-    else
-        code=$?
-        printf '%s\tFAIL\t%d\n' "$name" "$((SECONDS-start))" >>"$out/stages.tsv"
+    printf '%s\n' "$name" > "$out/in-progress"
+    "$@" >"$out/$name.log" 2>&1 || code=$?
+    if (( code )); then status=FAIL; fi
+    digest=$(sha256sum < "$out/$name.log")
+    printf '%s\t%s\t%d\t%d\t%.64s\t%s\n' "$name" "$status" "$((SECONDS-start))" "$code" "$digest" "$(basename "$out")" >>"$out/stages.tsv"
+    : > "$out/in-progress"
+    if (( code )); then
         tail -n 15 "$out/$name.log" >&2
         printf 'Stopped. See %s/%s.log\n' "$out" "$name" >&2
         exit "$code"
     fi
+    tail -n 2 "$out/$name.log"
 }
 
 prepare_python() {

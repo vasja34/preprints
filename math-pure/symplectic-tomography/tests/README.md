@@ -23,7 +23,7 @@ Append `--offline` to use already installed tools. Supply the pinned Python envi
 
 ## What to look for
 
-Read `stages.tsv` and the corresponding logs in the reported directory. Each requested stage must say `PASS`. A run of the full driver has ten stages. The [calculation tests](test_calculations.py), [observation tests](test_observations.py) and [browser tests](test_dashboard.py) use the built release-mode Rust binary and write `tests.xml`. The quick checks cover the following.
+Read `stages.tsv` and the corresponding logs in the reported directory. Each requested stage must say `PASS`. The full run has ten preliminary stages and one proof stage. A quick run stops after the ten and records skipped verification. The [calculation tests](test_calculations.py), [observation tests](test_observations.py) and [browser tests](test_dashboard.py) use the built release-mode Rust binary and write `tests.xml`. The quick checks cover the following.
 
 - Compare exact certificates with 44 integer directions, check two systems of units, recompute the inverses by direct elimination and compare every printed row with the data.
 - Check 90 rational matrices exactly and 40 floating-point cases with maximum entry error below $10^{-10}$ for each of three reconstructions. Reject incompatible inputs and distinguish irrational intermediate values. See the [Python notes](../src/python/README.md).

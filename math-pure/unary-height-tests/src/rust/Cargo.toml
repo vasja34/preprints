@@ -1,0 +1,11 @@
+[package]
+name = "unary-height-tests-controls"
+version = "1.0.0"
+edition = "2024"
+publish = false
+
+[profile.release]
+overflow-checks = true
+
+[lints.rust]
+unsafe_code = "forbid"

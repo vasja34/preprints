@@ -1,33 +1,49 @@
-# [Why One More Measurement Is Unavoidable with Lengths Alone. Symplectic Tomography from Local Ranks in an Absolute Shtuka](symplectic-tomography.pdf)
+# [Why One More Measurement<br>Is Unavoidable with Lengths Alone](symplectic-tomography.pdf)
 
 Vadim Moldavsky & Codex GPT-6.3 Astra Max · [vajsa34@gmail.com](mailto:vajsa34@gmail.com) · [ORCID 0009-0003-6223-4785](https://orcid.org/0009-0003-6223-4785)
 
 Vadim Moldavsky is the corresponding author. Codex provided AI assistance.
 
+## Can you tell which way the arrow leans?
+
+Draw a blue arrow one square to the right. A friend draws a second arrow from the same starting point, then covers it. Its tip is one square up. Its squared length is two. **Does the tip lie to the left or right of where you started?**
+
+Try one step left and one up. Then try one step right and one up. In both cases, Pythagoras gives **1² + 1² = 2**. Squaring the horizontal step erases its sign.
+
+### Spend one more question
+
+Walk along the blue arrow and then follow the hidden one. If the second step leans left, you end up straight above the start. If it leans right, you end up two squares across and one up. Ask for the square of the straight-line distance from start to finish. Which two answers are possible?
+
+![The same two arrow lengths allow a left or right lean. The squared length of the combined walk is one on the left and five on the right.](visualizations/lean.svg)
+
+**One or five.** That third measurement settles the bet. But could we have saved a question by asking for the combined walk *instead* of the second length?
+
+Try it. Suppose the combined walk ends one square up and its squared length is two. Its tip could be one square left or one square right. Subtract the blue step. The hidden arrow could have gone **two squares left** or **straight up**. [Move the tie yourself](dashboard.html#tie).
+
+### Is an extra question always necessary?
+
+The paper asks for the whole table of lengths and angles of a hidden set of paired arrows. Mathematicians store this information in a **Gram matrix**, a table of dot products. For one pair with signed area one, the table has two free numbers. **Any strategy using only squared lengths needs three answers in the worst case**, even if it chooses the second question after hearing the first. Finding one unlucky pair of arrows would only rule out one strategy. The proof has to handle them all.
+
+Now imagine a compass needle making one full turn. An arrow faces the needle when they point at most a right angle apart. That happens for half a turn. How much of that turn do they face it *together*? The left lean gives one eighth. The right lean gives three eighths. Keep the blue length and ask for that exact fraction. It tells you the angle. The fixed area then tells you how long the other arrow is. Two answers suffice. [Try the dial](dashboard.html#plane).
+
 [Research PDF](symplectic-tomography.pdf) · [Illustrated companion](symplectic-tomography-companion.pdf) · [Explore offline](dashboard.html) · [Proof index](src/lean/results.csv) · [Reproduce the results](tests/README.md)
 
-## The question
-
-Imagine two arrows of known lengths spanning a parallelogram of signed area one. Can you tell whether the second arrow leans left or right? Now hide a whole basis. Its **Gram matrix** records every dot product. Can you recover that table with one question per free entry, or must you buy another answer?
-
-## What we found
+## From one pair to many
 
 With $g$ pairs of arrows and the standard symplectic pairing, the table has $d=g(g+1)$ free parameters. Squared lengths of labelled walks cost exactly $d+1$ answers in the worst case, even when you can choose the next walk after each reply. An intersection changes the count. Pay once to learn how often two sign tests succeed together. With those probabilities and lengths, $d$ questions fixed in advance suffice. The model counts exact real numbers. The number of observations in a statistical experiment with repeated trials is a separate question.
 
 Both measurement rules are realized inside one numerical absolute shtuka. The [local rank experiment](dashboard.html#shtuka) shows how one intersection can tell us something that all the separate readings miss.
 
-## Try it on paper
+## Check the two readings on paper
 
-Take the blue arrow $(1,0)$. The plum arrow rises one unit, so write it as $(b,1)$. Its squared length is 2. Before looking below, choose a sign for $b$. Which observation would resolve your bet?
+Write the blue arrow as $(1,0)$ and the plum arrow as $(b,1)$. The missing sign is the sign of $b$. Each row describes one possible drawing.
 
 | Plum tip | Two squared lengths | Squared length of the sum | Shared fraction of a turn |
 |---|---|---|---|
 | $(1,1)$ | $1,2$ | $2^2+1=5$ | $135/360=3/8$ |
 | $(-1,1)$ | $1,2$ | $0^2+1=1$ | $45/360=1/8$ |
 
-Each arrow faces a spinning needle for half a turn. How long they face it **together** tells you the sign. Replace the second length by that fraction. Two replies now suffice. [Turn the dial](dashboard.html#plane) or compare [the two possible tips](symplectic-tomography-companion.pdf#page=2) and [the overlap calculation](symplectic-tomography-companion.pdf#page=3).
-
-Could we have asked for the sum as our second length all along? Its squared length is $(1+b)^2+1$. Now $b=0$ and $b=-2$ tie at 2. [Change the walk](dashboard.html#tie) and watch the tied pair move. [Theorem 5.1](symplectic-tomography.pdf#page=7) handles **every** adaptive sequence of energy questions.
+[Compare the two tips](symplectic-tomography-companion.pdf#page=2). [Theorem 5.1](symplectic-tomography.pdf#page=7) handles **every** adaptive sequence of energy questions.
 
 ## Why it matters
 
@@ -50,6 +66,14 @@ Now [try two shadows of four fifths](dashboard.html#tilt). Keep both numbers. Ch
 
 Take [one table by two routes](dashboard.html#workbench). In the first run, six energies leave two candidates on the tilted grid. Choose a seventh walk using their predictions. In the second run, start again with six local ranks. Check the sum you never bought. The [energy decoder](src/python/reconstruction.py) reproduces both cases from named readings. See [how the calculation works](src/python/README.md) for its rational arithmetic limits.
 
+In **Bring six readings** at the [workbench](dashboard.html#workbench), cover the frame and try the trials below. Transfer the coefficient in $S=A^{-1}B$. Copying $B_{12}$ into $B_{21}$ already fails on the first row. The arithmetic and [the two setters](symplectic-tomography.pdf#page=25) let you check both routes independently.
+
+| Six energies in order | Remaining squares | Prediction for the seventh walk |
+|---|---|---|
+| 1, 2, 5, 4, 6, 9 | 1 and −7 | 7 or 3 |
+| 1, 2, 5, 7, 6, 11 | 4 and −4 | 12 or 4 |
+| 1, 2, 5, 2, 6, 11 | −1 and −9 | Reject both branches |
+
 ## Construction algorithm
 
 Start with [the derivation from the marked copy](symplectic-tomography.pdf#page=18). Keep the hidden frame covered. Follow [the two procedures](symplectic-tomography.pdf#page=19) and [the full calculation](symplectic-tomography.pdf#page=20) in parallel. In the energy run predict which branch dies before looking at column one. In the mixed run replace just the fourth reply, 1/3, by 1/6. Which prediction changes sign? Check your steps against [candidates and separator](src/python/reconstruction.py) and [decode](src/python/reference.py).
@@ -64,7 +88,7 @@ Look inside one numerical absolute shtuka $\Omega'$. A height selects a subspace
 
 In the [four-step experiment](dashboard.html#shtuka), change the height, the prime and the lean. Watch which changes move the two dots. Both drawings give the same two individual rank curves. One intersection separates them. The slider lets you try 25 heights at primes 2, 3 and 5. [Corollary 10.5](symplectic-tomography.pdf#page=17) covers all real heights and all primes. The [companion](symplectic-tomography-companion.pdf#page=12) explains the two records on paper.
 
-The matrix results stand independently. [Appendix A](symplectic-tomography.pdf#page=21) gives the probability calculation including arbitrary thresholds. The arithmetic theorem concerns this marked family, with this choice of allowed tests. It does not select a canonical marking or bound every possible experiment on the object. A [labelled frequency](symplectic-tomography.pdf#page=18) known to be $4\pi^2$ times an energy gives the energy upper bound on a promised subclass of Jacobians. Restricting the class may reduce its measurement cost.
+The matrix results stand independently. [Appendix A](symplectic-tomography.pdf#page=22) gives the probability calculation including arbitrary thresholds. The arithmetic theorem concerns this marked family, with this choice of allowed tests. It does not select a canonical marking or bound every possible experiment on the object. A [labelled frequency](symplectic-tomography.pdf#page=18) known to be $4\pi^2$ times an energy gives the energy upper bound on a promised subclass of Jacobians. Restricting the class may reduce its measurement cost.
 
 ## What was known and what changes here
 
@@ -97,12 +121,12 @@ For positive symplectic Gram matrices of order $2g$, put $d=g(g+1)$. The determi
 | [Theorem 5.1](symplectic-tomography.pdf#page=7) and [Theorem 6.1](symplectic-tomography.pdf#page=8) | [energy_lower](src/lean/SymplecticTomography/EnergyLower.lean) and [energy_upper](src/lean/SymplecticTomography/EnergyUpper.lean) | [exhaustive Rust search](src/rust/controls/README.md) and [Rust walks](src/rust/README.md) check the two-pair examples. |
 | [Theorem 7.1](symplectic-tomography.pdf#page=9) | [Mixed.global_coordinates](src/lean/SymplecticTomography/Chart.lean) for raw probabilities and [Mixed.dict_image](src/lean/SymplecticTomography/Raw.lean) for decoded data | [Python reconstruction](src/python/README.md) tests non-diagonal first blocks, vanishing prefixes and invalid inputs. |
 | [Theorems 8.1 and 8.2](symplectic-tomography.pdf#page=11) | [original_optimal](src/lean/SymplecticTomography/Original.lean) and [sum_optimal](src/lean/SymplecticTomography/Sums.lean) | [The changing sum](dashboard.html#ruler) restores the missing ratio. |
-| [Corollary 9.3](symplectic-tomography.pdf#page=13) and [Table 1](symplectic-tomography.pdf#page=14) | [small_optimal](src/lean/SymplecticTomography/FixedDesigns.lean) for $1\leq g\leq4$ and [the certificates](src/lean/SymplecticTomography/Checked.lean) | [Exact arithmetic](src/python/certificates.py) and [a second inverse](tests/test_calculations.py) verify the [directions](tests/data/designs.json) and both energy error scales. |
-| [Lemma 10.1](symplectic-tomography.pdf#page=15) and [Lemma 10.2](symplectic-tomography.pdf#page=16) | [Build the flat](src/lean/SymplecticTomography/MarkedPaths.lean), [form labels](src/lean/SymplecticTomography/NamedWalks.lean) and [identify the local index](src/lean/SymplecticTomography/FiltrationRanks.lean) | The [common probability model](src/lean/SymplecticTomography/Ambient.lean) evaluates a pair at any two heights. |
+| [Corollary 9.3](symplectic-tomography.pdf#page=14) and [Table 1](symplectic-tomography.pdf#page=14) | [small_optimal](src/lean/SymplecticTomography/FixedDesigns.lean) for $1\leq g\leq4$ and [the certificates](src/lean/SymplecticTomography/Checked.lean) | [Exact arithmetic](src/python/certificates.py) and [a second inverse](tests/test_calculations.py) verify the [directions](tests/data/designs.json) and both energy error scales. |
+| [Lemma 10.1](symplectic-tomography.pdf#page=16) and [Lemma 10.2](symplectic-tomography.pdf#page=16) | [Build the flat](src/lean/SymplecticTomography/MarkedPaths.lean), [form labels](src/lean/SymplecticTomography/NamedWalks.lean) and [identify the local index](src/lean/SymplecticTomography/FiltrationRanks.lean) | The [common probability model](src/lean/SymplecticTomography/Ambient.lean) evaluates a pair at any two heights. |
 | [Theorems 10.3 and 10.4](symplectic-tomography.pdf#page=17) | [Transfer](src/lean/SymplecticTomography/Marked.lean), [actual inputs](src/lean/SymplecticTomography/ShtukaExperiment.lean) and [one witness at all primes](src/lean/SymplecticTomography/ShtukaTomography.lean) | [Prime choices and fixed lists](src/lean/SymplecticTomography/FirstLayer.lean) and the [local rank experiment](dashboard.html#shtuka) |
 | [Corollary 10.5](symplectic-tomography.pdf#page=17) | [Marginals](src/lean/SymplecticTomography/Marginals.lean) and [IndividualRanks](src/lean/SymplecticTomography/IndividualRanks.lean) | [The complete profiles](symplectic-tomography-companion.pdf#page=12) agree and the intersection ranks differ. |
 
-See the [Lean guide](src/lean/README.md) for hypotheses, dependency paths and licences. The [bibliography](symplectic-tomography.pdf#page=25) gives sources and versions. The computations illustrate the proof and test implementations. Bounds in energy units concern differences between two valid energy lists. They need not be tight and do not imply a uniform bound in raw probabilities.
+See the [Lean guide](src/lean/README.md) for hypotheses, dependency paths and licences. The [bibliography](symplectic-tomography.pdf#page=26) gives sources and versions. The computations illustrate the proof and test implementations. Bounds in energy units concern differences between two valid energy lists. They need not be tight and do not imply a uniform bound in raw probabilities.
 
 ## Reproduce the results
 

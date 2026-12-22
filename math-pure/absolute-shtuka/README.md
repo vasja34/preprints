@@ -1,10 +1,36 @@
-# [Absolute Shtukas over Spec ℤ: Which Data Determine the Object?](absolute-shtuka.pdf)
+# [Absolute Shtukas over Spec ℤ<br>Which Data Determine the Object?](absolute-shtuka.pdf)
 
 Vadim Moldavsky & Codex GPT-6.3 Astra Max · [vajsa34@gmail.com](mailto:vajsa34@gmail.com) · [ORCID 0009-0003-6223-4785](https://orcid.org/0009-0003-6223-4785)
 
+## What can the first two tests miss?
+
+A friend hides two stacks of paper, one in box A and one in box B. You have a notebook full of tests for comparing their heights. If the boxes give the same answer on every page, **must the stacks be equally tall?**
+
+Try the game with the lids off. A has two sheets and B has four. Each time you multiply by 3, you can mark one more sheet in each stack. You can only mark a sheet once. A test starts with fresh stacks and reports how many sheets you marked.
+
+- **×3** marks one sheet in each stack.
+- **×9** means ×3 twice. Both boxes report two.
+- **×27** means ×3 three times. Predict the two answers before looking down.
+
+![At times 9 both stacks have two marked layers. At times 27 A stays at two and B reaches three.](visualizations/layers.svg)
+
+A stops at two. B reaches three. [Try ×81 in the two notebooks](dashboard.html#object). Would seeing the answer four tell you that B has exactly four sheets? What would a stack of five have said?
+
+### Could a longer list settle it?
+
+Give me any finite list of nonzero integer multipliers first. If the deepest test reaches ten sheets, I can give one box ten and the other eleven. Both pass every test on the list. You can always catch **this pair** with one more step. You can never prepare a finite list of these multipliers that catches **every pair**.
+
+Why use 3? Divide 3, 9 and 27 by 3 and keep just the remainders. All you see is zero. The stacks remember how many times you could divide by 3. The paper connects one such view at each prime, 2, 3, 5, 7 and so on, into one mathematical object, an *absolute shtuka*.
+
+The surprise is that even these connections leave room for infinitely many different objects. They can agree on every prescribed rank test after taking remainders and on any finite list of nonzero integer multipliers you chose in advance at each prime.
+
+There is a way forward. Ask how much bigger one marked part is than another, using ever finer thresholds. Under the paper’s assumptions, if all these comparisons agree in both directions, there is exactly one way to match the marked parts and their relationships. Even then, the two worlds can contain different numbers of individual points.
+
 [Research paper](absolute-shtuka.pdf) · [Illustrated companion](absolute-shtuka-companion.pdf) · [Offline experiments](dashboard.html) · [Proof index](src/lean/results.csv) · [Build instructions](tests/README.md)
 
-Two systems agree on the ranks of every matrix tested on every prescribed reduction at every prime. At the prime $3$, multiply by $3$ or $9$ on the full local module and their kernel measurements still agree. What happens at $27$?
+## What the boxes measure
+
+At the prime 3, the marked sheets count how much of the system multiplication sends to zero. Mathematicians call that part the **kernel**. The last two columns measure how much of the output is missed.
 
 | Multiplier | Kernel in A | Kernel in B | Image codimension in A | Image codimension in B |
 |---:|---:|---:|---:|---:|
@@ -16,6 +42,8 @@ Two systems agree on the ranks of every matrix tested on every prescribed reduct
 The two tests start in different places. A rank is read on a subspace already selected by reduction. Taking the full inverse image of zero asks which vectors of the *whole local module* a multiplier can kill. The hidden depths of A and B are two and four.
 
 **Try a different pair.** Set [Test a tower](dashboard.html#depth) to prime 3 and depths 2 and 3. At 27 the kernel pair is still $(2,3)$. At 81 it stays $(2,3)$ while the original pair reaches $(2,4)$. The third power can empty a tower three layers deep without telling you that it has just run out. The [threshold experiment](dashboard.html#insight) uses two new laboratories with fractional weights $1/2$ and $5/8$.
+
+**Try a different measurement.** In [two torsion-free models at three](dashboard.html#origin-test), tripling misses one unit on each distinguished origin lattice. Does that determine how much it misses on the two whole modules? Predict both values, then [check the calculation](absolute-shtuka.pdf#page=21). The [width formula](src/lean/AbsoluteShtuka/Profiles/FreeProfiles.lean) applies to weights from 0 through 1.
 
 ## How to build Ω, step by step
 
@@ -42,6 +70,8 @@ For a multiplier $a\ne0$, count the factors of $p$ in it, calling the count $v$.
 
 $$K=\min(v,h(p)),\qquad I=v+K.$$
 
+The finite summand contributes $(K,K)$. A uniquely divisible base contributes $(0,0)$, while the base in [Example 12.2](absolute-shtuka.pdf#page=22) contributes $(0,v)$. At depth 2 and multiplier 27 these choices give $(2,2)$ and $(2,5)$ respectively. Adding a test before choosing depths keeps the second convention throughout.
+
 At each prime start at $1$ and increase to the largest valuation on the list if it exceeds $1$. Call the result $b_p$. This rule also covers an empty list. Either depth $b_p$ or $b_p+1$ fits all the readings. Allowing an independent binary choice at each of the infinitely many primes gives the continuum. The next power $p^{b_p+1}$ reveals the choice.
 
 **How much ambiguity remains?** Now keep a positive depth profile fixed. A prime is unresolved if no tested valuation exceeds the depth there. With no unresolved primes the profile is unique. With a nonempty finite set of them, even just one prime, there are countably infinitely many matching profiles. With infinitely many there is a continuum. [Proposition 12.3](absolute-shtuka.pdf#page=23) counts profiles in this family. The order of choices matters. A single carefully chosen power at each prime can pin down the given profile.
@@ -49,6 +79,8 @@ At each prime start at $1$ and increase to the largest valuation on the list if 
 **The positive result.** Fix the Frobenius action on subspaces in each presentation once, as in [the pairing rules](absolute-shtuka.pdf#page=24). Use those same actions in the tests and in the isomorphism. Pair corresponding constructions with matching labels and include the stipulated limits. For nested submodules $Y\subseteq X$ in one output coordinate, ask if the directed index of $X$ over $Y$ is strictly smaller than $m/2^n$. Under the generation, internal minimality, Frobenius and rigidity hypotheses of §10.1, agreement on *every* such test in all three systems is equivalent to a unique marked isomorphism on distinguished submodules of every finite arity. [Theorem 1.3](absolute-shtuka.pdf#page=3) is a comparison criterion. Inputs can involve arbitrary finite powers, real parameters, full inverse images and limits. The theorem does not assert that any finite experiment classifies presentations.
 
 **The boundary.** A marked submodule system need not determine how many individual vectors there are. Replace the special carrier $W$ by all functions $W\to W$, and impose each old subspace condition at every input. All marked observations survive. Cantor’s argument rules out even a surjection from the old carrier onto the new one at any prime. See [Theorem 1.4](absolute-shtuka.pdf#page=3) and [its proof](absolute-shtuka.pdf#page=26).
+
+**Three special-fibre maps.** A [cover](absolute-shtuka.pdf#page=15) is onto in each arity and allows relabelling. A strict map keeps the original marks and actions and is onto. A marked embedding preserves the same labels and actions without requiring surjectivity. [Proposition 10.4](absolute-shtuka.pdf#page=19) identifies the generated image from a fixed source over a compatible base. None of these definitions substitutes for the measured full local maps used above.
 
 ## Why an absolute shtuka matters
 
@@ -81,7 +113,7 @@ The union $U_p$ of the closed unary local submodules carries a unique compatible
 
 All matrix image ranks on all prescribed reductions can agree for a continuum of different numerical absolute shtukas. They measure what happens inside selected subspaces and can miss the kernel of multiplication on the whole local module.
 
-Fix any presentation satisfying the stated generation, minimality, Frobenius and rigidity hypotheses. Prescribe finitely many nonzero integer multipliers at each prime. We keep its rational and special data and preserve its measured closed local systems up to isomorphism. The new systems agree with one another on both full kernel and image indices for the listed multipliers and all prime multipliers. Every distinct pair has a prime at which no finite zigzag of measured full local maps connects its two local systems.
+Fix any presentation satisfying the stated generation, minimality, Frobenius and rigidity hypotheses. Prescribe finitely many nonzero integer multipliers at each prime. We keep its rational and special data and preserve its measured closed local systems up to isomorphism. The new systems agree with one another on both full kernel and image indices for the listed multipliers and all prime multipliers. Each distinct pair has a prime where no finite zigzag of measured full local maps connects them.
 
 For any two presentations satisfying the hypotheses, synchronize marked expressions, including their limits. Agreement of strict dyadic threshold tests on nested pairs in one output coordinate in all three sorts is equivalent to a unique marked isomorphism of the submodule systems in all finite powers. Special vector carriers can still differ in cardinality at every prime. We reconstruct a witness to the numerical definition of ULAM.AI using prior Lean proofs of Alpöge, Anonymous and Claude.
 
@@ -89,12 +121,14 @@ For any two presentations satisfying the hypotheses, synchronize marked expressi
 
 Extract the entire archive. Open `dashboard.html` in a browser for the experiments. [Read further](dashboard.html#further) includes text descriptions of all fourteen companion diagrams. GitHub’s source preview cannot run the controls. Keep the two PDFs beside the HTML file for the reading links. A PDF viewer may ask before opening a second file, so the companion also prints the page numbers.
 
-With Python 3.12, run the following from the extracted directory. The first two commands reproduce the two depth pairs above. The third picks depths that fit your list and gives the first separating power. All three print CSV.
+With Python 3.12, run the following from the extracted directory. The first two commands reproduce the two depth pairs above. The third checks the panel in [All.lean](src/lean/AbsoluteShtuka/All.lean). The last two start from a list, then add 27 before choosing new depths. The last CSV row changes from 27 at depths 2 and 3 to 81 at depths 3 and 4.
 
 ```bash
 python3 -IB src/python/observations.py --prime 3 --depths 2 4 3 9 27 81
 python3 -IB src/python/observations.py --prime 3 --depths 2 3 3 9 27 81
 python3 -IB src/python/observations.py --prime 3 12 45 81
+python3 -IB src/python/observations.py --prime 3 2 3 18
+python3 -IB src/python/observations.py --prime 3 2 3 18 27
 ```
 
 ## Verify the results
@@ -124,7 +158,7 @@ Both PDFs share the title below. When referring to an illustration in the compan
   title = {Absolute Shtukas over {Spec} {$\mathbb{Z}$}: Which Data Determine the Object?},
   year = {2026},
   orcid = {https://orcid.org/0009-0003-6223-4785},
-  note = {Research preprint, 20 December 2026. Codex is credited for AI assistance}
+  note = {Research preprint, 21 December 2026. Codex is credited for AI assistance}
 }
 ```
 

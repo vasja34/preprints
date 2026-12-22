@@ -1,0 +1,1405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-m0hmxY6B+BKXTuFUiKo7lGJlYDzvoWicBQGLgRx6CwI=' 'sha256-/vZ3tMi/vym6jjkUF6Yhgd4FiMh219M4pEoLQjW4uTA='; style-src 'sha256-Kdt6Oak7Z6F6ybAJUA4Vtu/t+cdQdLgoSzY1btRx05g='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Can Two Questions Catch an Exact Tie? · Reader Lab</title>
+<style>* {box-sizing:border-box}
+:root {--first:#244d88; --second:#71426e; --aux:#126965; --bad:#8e3043; --soft:#e9eff6; --rose:#f1e7f0; --wash:#e2f1ee}
+body,h1,h2,h3,p,figure,dl,dd {margin:0}
+body {overflow-wrap:anywhere; font-variant-numeric:lining-nums}
+p {margin:.75em 0; max-width:74ch}
+h2,h3 {font:normal clamp(1.9rem,3.3vw,3.05rem)/1.08 var(--serif); letter-spacing:-.025em; text-wrap:balance}
+h3 {font-size:clamp(1.36rem,2.4vw,1.7rem); line-height:1.18}
+h2+div,.lead {margin-top:1.15rem}
+h2,h3,section {min-width:0}
+main section {padding:clamp(32px,4vw,56px) 0 22px; border-bottom:1px solid var(--rule)}
+#question {padding-top:clamp(17px,2.3vw,39px)}
+.kicker,.eyebrow {font-weight:680; font-size:.78rem; letter-spacing:.11em; color:var(--plum); text-transform:uppercase; margin:0 0 13px}
+.eyebrow {color:#fcfaf4; margin:0}
+.eyebrow span {color:#8fecd7}
+:focus-visible {outline:3px solid #a04322; outline-offset:4px}
+section:focus, .result:focus {outline:none}
+.skip {position:absolute; top:-100px; left:15px; padding:8px; background:#fff}
+.skip:focus {top:8px}
+[hidden] {display:none!important}
+svg {display:block; max-width:100%; height:auto; margin:0 auto}
+.first-instrument {padding:clamp(17px,2vw,30px); min-width:0}
+.first-instrument :focus-visible {outline-color:#fff8cc}
+.start-board {padding:19px 0 10px; max-width:420px; margin:auto}
+.start-board svg {width:100%; max-height:210px}
+.key {display:flex; flex-wrap:wrap; justify-content:space-around; gap:.35em 1em; font-size:.9rem; font-weight:640; margin:4px auto 18px}
+.one {color:var(--first)}
+.two {color:var(--second)}
+.first-instrument .one {color:#97dbff}
+.first-instrument .two {color:#f3b6e0}
+.key span::before {content:""; display:inline-block; vertical-align:middle; border-top:3px solid; width:1.35em; margin-right:.45em}
+.key .two::before {border-top-style:dashed}
+.ask {font:normal 1.3rem/1.25 var(--serif); margin:.8rem 0}
+.guess {display:flex; flex-wrap:wrap; gap:9px}
+button,input,select {border:1px solid #718798; border-radius:4px; background:var(--white); color:var(--ink); min-height:44px; font:inherit; max-width:100%; padding:8px 12px; min-width:0}
+button,select {cursor:pointer}
+button {font-weight:580; line-height:1.28; font-size:.91rem}
+button:disabled {opacity:.55; cursor:default}
+button:not(:disabled):hover {background:var(--soft); color:var(--blue)}
+.actions,.changes,.field-head {display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+.field-head {justify-content:space-between; margin-bottom:1em}
+.actions {margin:1.05rem 0 0}
+.changes {margin-top:.65rem}
+.actions .primary {background:var(--blue); color:#fff; border-color:var(--blue)}
+.actions .primary:hover {background:#0c3549; color:#fff}
+.first-instrument button {border-color:#91acb8; background:transparent; color:#fcfaf4}
+.first-instrument button:hover:not(:disabled),.first-instrument button[aria-pressed="true"] {color:#112f40; background:#8fecd7; border-color:#8fecd7}
+.guess button {flex:1 1 55px; font-size:1.25rem; font-family:var(--serif)}
+.first-instrument .actions {margin-top:.25rem; gap:12px}
+.first-instrument .actions button {border:0; border-bottom:1px solid currentColor; border-radius:0; font-weight:400; font-size:.84rem; padding:3px 1px}
+.first-instrument .actions button:last-child {margin-left:auto}
+#gap-note {color:#fcfaf4; min-height:3em; margin:12px 0 0; font-size:.92rem}
+#gap-note[data-kind="retry"] {color:#ffbc8c}
+#gap-note[data-kind="yes"] {color:#8fecd7}
+figure {margin:1rem auto; max-width:540px}
+figure svg {width:100%}
+figcaption,.hint {color:var(--mute); font-size:.89rem; line-height:1.5; margin-top:.6rem}
+.hand {border-left:3px solid var(--aux); padding:3px 0 3px clamp(12px,2vw,25px); margin:1.2rem 0}
+.hand p:last-child {margin-bottom:.25em}
+.first-hand {border:0; display:grid; grid-template-columns:1fr 1fr; gap:4%; align-items:center; padding:18px 0 0}
+.first-hand h2 {font-size:clamp(1.65rem,2.8vw,2rem)}
+.carry {margin:1.35em 0 0}
+.carry p,.lead p {max-width:84ch}
+.paper-route {margin:5px 0 0; max-width:none}
+section .paper-route {border-bottom:none; padding-bottom:10px}
+.worksheet {margin:1.45rem 0}
+.bench {border-top:3px solid var(--first); background:var(--white); padding:clamp(13px,2.2vw,28px); box-shadow:inset 0 -1px var(--rule)}
+.fields {display:flex; flex-wrap:wrap; gap:.9em}
+.fields>div {flex:1 1 106px; min-width:0}
+.fields .wide {flex:3 1 240px}
+.fields input,.fields select {width:100%}
+label {font-size:.92rem; font-weight:600; display:block; margin-bottom:.38rem}
+input,select {font-variant-numeric:tabular-nums; padding:8px}
+input {font-family:ui-monospace,"Liberation Mono",monospace}
+.prediction {margin-top:17px}
+.prediction select {width:min(100%,40em)}
+.status {color:var(--mute); margin:.9em 0 0; font-size:.93rem}
+.status[data-kind="ok"] {color:var(--aux); font-weight:660}
+.status[data-kind="error"] {color:var(--bad); border-left:3px solid; padding-left:.75em}
+.status[data-kind="unsupported"] {color:#713b17; border-left:3px dotted; padding-left:.75em}
+.result {font-variant-numeric:tabular-nums; min-width:0}
+.result:not(:empty) {border-top:1px solid var(--rule); padding-top:14px; margin-top:18px}
+.result h3 {max-width:46ch}
+.result .snapshot {font-size:.89rem; color:var(--mute); margin:0 0 .8em}
+.result .formula {color:var(--first); font-size:1.02rem; line-height:1.65}
+.result p:first-child {margin-top:0}
+.result p:last-child {margin-bottom:0}
+.result .note {font-size:.92rem; padding:10px 13px; background:var(--wash); color:#134e51}
+.result .limit {background:#fff0df; color:#713b17}
+.result .bad {color:var(--bad); font-weight:620}
+.result details {margin:1em 0}
+.result summary {cursor:pointer; font-weight:620; color:var(--blue); padding:7px 0}
+.result details[open] {border-bottom:1px solid var(--rule); padding-bottom:.5em}
+.table-wrap {width:100%; overflow:auto; margin:1em 0; scrollbar-width:thin}
+table {width:100%; border-collapse:collapse; text-align:right; font-size:.93rem; line-height:1.4; font-variant-numeric:tabular-nums}
+caption {font:normal 1.22rem/1.25 var(--serif); text-align:left; padding-bottom:9px}
+th,td {padding:9px 12px; border-bottom:1px solid var(--rule); vertical-align:top; min-width:2em; overflow-wrap:normal}
+th:first-child,td:first-child {text-align:left}
+thead {border-top:1px solid var(--ink)}
+thead th {color:#394351; font-size:.86rem; font-weight:650}
+tbody tr:nth-child(2n) {background:#f6f7f7}
+td {max-width:31ch; overflow-wrap:anywhere}
+td b {white-space:nowrap}
+tr.marked td {background:var(--wash); font-weight:620}
+.smallprint {font-size:.87rem; color:var(--mute)}
+.axes {margin:1.2em auto; display:block; max-width:min(100%,580px); background:#f5f7fa; border-radius:3px}
+.diagram-frame {margin:14px auto; max-width:600px}
+.diagram-frame .axes {margin:3px auto}
+.evidence {font-family:ui-monospace,"Liberation Mono",monospace; font-size:.89em; white-space:normal; overflow-wrap:anywhere}
+.routes {display:grid; margin-top:1.45em; gap:12px 2.7rem; grid-template-columns:1fr 1fr}
+.routes>div {padding:1.1em 0; border-top:1px solid var(--rule)}
+dt {font:normal 1.45rem/1.22 var(--serif); margin-bottom:.55em}
+footer.frame {font-size:.9rem; padding:18px 0 40px; color:var(--mute)}
+footer.frame p {max-width:none}
+@media screen {
+ html:not(.ready) .live {display:none!important}
+ html.ready .paper-only,html.ready section:not(.answered) .hand,html.ready section:not(.answered) .carry {display:none}
+ html.ready section.answered .hand:not(.first-hand) {background:#fbfaf6}
+}
+@media (max-width:850px) {
+ .first-hand,.routes {display:block}
+ .first-hand figure {margin-left:0}
+ .fields>div {flex-basis:130px}
+}
+@media screen and (max-width:640px) {
+ main section {padding-bottom:18px}
+ .field-head {align-items:start}
+ .actions {gap:7px}
+ .actions button {padding:8px}
+ .key {justify-content:start}
+ .table-wrap {border-left:1px solid var(--rule); border-right:1px solid var(--rule)}
+ td,th {padding:8px 6px}
+ .table-wrap:focus-visible {outline-offset:2px}
+ table {font-size:.88rem}
+ .first-instrument .actions {gap:8px}
+ .first-instrument .actions button:last-child {margin-left:0}
+}
+.print-math {display:none}
+@media print {
+ @page {size:A4; margin:17mm}
+ :root {--paper:#fff; --white:#fff; --ink:#202737; --mute:#394351; --blue:#244d88; --plum:#71426e; --rule:#bec8cf; --serif:Georgia,serif}
+ body {font:11pt/1.42 Georgia,serif; color:#111}
+ .live:not(.bench),nav,.skip,.paths-in,.actions,header,.paper-route,.input-controls,.status,.reveal {display:none!important}
+ .bench {padding:0; border:0; box-shadow:none}
+ .result:not(:empty) {border:0; padding:0}
+ .axes {width:68%; break-inside:avoid}
+ .table-wrap {overflow:visible}
+ .table-wrap table {font-size:9pt; table-layout:fixed}
+ .table-wrap :is(th,td) {padding:4px; overflow-wrap:anywhere; line-height:1.2}
+ .table-wrap td b {white-space:normal}
+ tr,.result p,.challenge {break-inside:avoid}
+ .result td details {display:none}
+ .result .print-math {display:inline; font-variant-numeric:tabular-nums}
+ .compact-table {break-inside:avoid}
+ caption,thead,.result > details > summary {break-after:avoid}
+ .result .compatible + p.smallprint {display:block}
+ .result > details[open] > summary {list-style:none}
+ .result p.smallprint {display:none}
+ .snapshot {break-after:avoid}
+ .bench .result svg {max-height:54mm}
+ #question .first-instrument {color:#192b36; background:white; padding:0}
+ #question,main section {padding:18px 0 8px}
+ .worksheet,.hand,.carry {margin:1em 0}
+ .kicker,h1,h2,h3,dt {break-after:avoid; page-break-after:avoid}
+ h1 {font-size:26pt; margin:0}
+ h2 {font-size:19pt}
+ h3 {font-size:14pt}
+ .first-instrument,.first-hand figure,.hand,.routes>div {break-inside:avoid}
+ .key span {color:#202737!important}
+ .first-hand {display:block; padding:0}
+ .eyebrow,.key,.start-board {display:none}
+ figure {margin-left:0; width:70%}
+ svg {print-color-adjust:exact; -webkit-print-color-adjust:exact}
+ p {orphans:3; widows:3}
+ .routes {display:block}
+ a {text-decoration:none; color:#202737}
+ footer.frame {padding-bottom:0}
+}
+
+.challenge {border-left:3px solid var(--second); padding:4px 0 4px 20px; margin:1.4rem 0 2rem}
+.challenge .actions {margin-top:.75em}
+.challenge button[aria-pressed=true] {color:var(--blue); border:2px solid; opacity:1; background:var(--soft)}
+.readings {font-weight:650; color:var(--first)}
+.decision {font-family:var(--serif); font-size:1.18rem}
+.reveal {color:var(--blue); margin:.75em 0 0; border:0; border-bottom:1px solid; border-radius:0; padding:0; font-weight:500; min-height:35px}
+.answered .reveal {display:none}
+.status[data-kind="ok"]+.result p.snapshot {color:var(--mute)}
+@media screen {
+ html.ready section.answered .first-hand {display:block; padding-top:5px}
+ html.ready section.answered .first-hand figure {display:none}
+ .first-instrument .paper-only {color:#fcfaf4}
+ html.ready .timing:not(.turned) .timing-result {display:none}
+ .timing button {color:var(--blue); margin:.45em 0}
+ .hand:focus {outline-offset:6px}
+}
+
+/* Keep the section numbers and Labels button apart on a short phone. */
+@media screen and (max-width:760px) and (max-height:596px) {
+ body nav.rail:not(.expanded) a {
+   min-height:clamp(28px,calc((100dvh - var(--mast-height) - 121px) / 9),44px);
+   padding-block:1px
+ }
+ body nav.rail:not(.expanded) .reset {min-height:30px; padding-block:2px}
+ body nav.rail:not(.expanded) .labels {min-height:30px}
+}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="beyond-fixed-marks-companion.pdf">Companion <span>PDF</span></a>
+   <a href="beyond-fixed-marks.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Two halves"><span aria-hidden="true">01</span><b>Two halves</b></a>
+ <a href="#cut" title="At a tie"><span aria-hidden="true">02</span><b>At a tie</b></a>
+ <a href="#window" title="One window"><span aria-hidden="true">03</span><b>One window</b></a>
+ <a href="#ruler" title="A short ruler"><span aria-hidden="true">04</span><b>A short ruler</b></a>
+ <a href="#ceiling" title="Lift the ceiling"><span aria-hidden="true">05</span><b>Lift the ceiling</b></a>
+ <a href="#patches" title="Thin patches"><span aria-hidden="true">06</span><b>Thin patches</b></a>
+ <a href="#menu" title="Prime powers"><span aria-hidden="true">07</span><b>Prime powers</b></a>
+ <a href="#points" title="Forget points"><span aria-hidden="true">08</span><b>Forget points</b></a>
+ <a href="#observers" title="Four observers"><span aria-hidden="true">09</span><b>Four observers</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Beyond fixed marks · Part II</p>
+   <h1 id="title">Can two questions catch an exact tie?</h1>
+   <p class="standfirst">A piece has a hidden size. You can ask whether an infinite list covers the space. Keep everything covered so far. A list covers if the empty fraction gets smaller than every positive number. You get one yes or no per list. Can you tell if the piece fills exactly half?</p>
+   <p class="guide-note">First practise with a known half. A domino fills the left column of a two-by-two square. Place a fresh domino on two adjoining cells. The overlap must equal the product of the two sizes. What fraction stays empty?</p>
+   <div class="paths-in"><a href="#cut">Build both lists</a><a href="#menu">Try the prime puzzle</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Predict the gap after two half-sized pieces">
+   <p class="eyebrow">One square <span>·</span> Four equal cells</p>
+   <div class="start-board">
+   <svg viewBox="0 0 406 184" role="img" aria-label="The first domino fills the left column. A second domino has two cells and may turn or overlap.">
+   <rect x="19" y="13" width="156" height="156" fill="none" stroke="#a5bdc6" stroke-width="1.5"/>
+   <rect x="19" y="13" width="78" height="156" fill="#244d88" stroke="#97dbff" stroke-width="3"/>
+   <path d="M19 91H175" stroke="#a5bdc6" stroke-width="1.5"/>
+   <rect x="294" y="13" width="78" height="156" fill="#71426e" stroke="#f3b6e0" stroke-width="3" stroke-dasharray="8 5"/>
+   <path d="M294 91H372" stroke="#f3b6e0" stroke-width="1.5"/>
+   <g font-size="21" font-family="system-ui,sans-serif" fill="#fcfaf4" text-anchor="middle">
+    <text x="58" y="59">1</text><text x="58" y="137">1</text><text x="333" y="59">2</text><text x="333" y="137">2</text>
+    <text x="233" y="101" font-family="Georgia,serif" font-size="39">+</text>
+   </g>
+   </svg>
+   </div>
+   <p class="key"><span class="one">1 · First half</span><span class="two">2 · Next half</span></p>
+   <div class="live">
+    <p class="ask" id="gap-ask">Predict the gap for a fresh copy</p>
+    <div class="guess" role="group" aria-labelledby="gap-ask">
+     <button type="button" data-gap="0" aria-pressed="false">None</button>
+     <button type="button" data-gap="1/4" aria-pressed="false">1/4</button>
+     <button type="button" data-gap="1/2" aria-pressed="false">1/2</button>
+    </div>
+    <p id="gap-note" role="status">Diagonals are illegal. You may turn the domino.</p>
+    <div class="actions"><button type="button" data-do="undo" disabled>Back a try</button><button type="button" data-do="redo" disabled>Forward</button><button type="button" data-do="reset">Reset</button></div>
+   </div>
+   <p class="paper-only">Predict the gap for a fresh half. Try zero, a quarter and a half.</p>
+  </div>
+ </div>
+ <div class="hand first-hand">
+  <div><h2>Which placement counts?</h2>
+  <p>The overlap must be 1/2 × 1/2 = 1/4. Repeating the left column covers nothing new. Putting the second piece on the right has no overlap. Only a row works. Three cells are now covered, so <strong>one quarter stays empty</strong>.</p>
+  <p>In the paper, using fresh letters gives exactly this multiplication rule. The size of a named subspace is its <em>rank</em>. The pieces still share the same output space.</p></div>
+  <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 222" role="img" aria-labelledby="pair-title pair-desc">
+<title id="pair-title">Two placements of a half</title>
+<desc id="pair-desc">Each cell is one quarter. Repeating the first column leaves two cells empty. Choosing the lower row leaves just the upper right cell empty. The required overlap is one cell.</desc>
+<rect width="480" height="222" fill="#112f40"/>
+<g font-family="system-ui,sans-serif" text-anchor="middle" font-size="17" fill="#fcfaf4">
+ <text x="120" y="25" font-weight="600">Repeat</text>
+ <text x="360" y="25" font-weight="600">Fresh</text>
+ <path d="M240 16V206" stroke="#577380"/>
+ <path d="M56 42H120V170H56Z M296 42H360V170H296Z" fill="#244d88"/>
+ <path d="M360 106H424V170H360Z" fill="#71426e"/>
+ <path d="M56 42H120V170H56Z M296 106H360V170H296Z" fill="#126965"/>
+ <path d="M56 42H184V170H56Z M56 106H184 M120 42V170 M296 42H424V170H296Z M296 106H424 M360 42V170" fill="none" stroke="#a5bdc6" stroke-width="1.5"/>
+ <path d="M56 42H120V170H56Z M296 42H360V170H296Z" stroke-width="3" fill="none" stroke="#97dbff"/>
+ <path d="M61 47H115V165H61Z M301 111H419V165H301Z" stroke-width="3" fill="none" stroke="#f3b6e0" stroke-dasharray="6 4"/>
+ <g fill="#fcfaf4" font-size="16" font-weight="600"><text x="88" y="80">both</text><text x="88" y="144">both</text><text x="328" y="144">both</text><text x="328" y="80">1</text><text x="392" y="144">2</text></g>
+ <g font-size="18"><text x="120" y="202">1/2 left empty</text><text x="360" y="202">1/4 left empty</text></g>
+</g>
+</svg><figcaption>Solid edge for the first piece, dashed edge for the second. Each cell counts one quarter.</figcaption></figure>
+ </div>
+ <div class="carry"><p><strong>Keep a quarter or spend it?</strong> With a row and a column, their union fills three quarters. Keep only the cells in <em>both</em> pieces and you get a block of size one quarter. Join two fresh blocks of that size. The empty fraction is now 3/4 × 3/4 = 9/16.</p>
+ <p>Start one list with the two single pieces and the other with those two blocks. Keep adding fresh blocks, asking for more successes in the second list. We can arrange for only the first list to cover at a tie. Making the piece even slightly larger makes both cover. The square explains multiplication. The <a href="#cut">two growing lists</a> explain what happens in the limit. All the finite stages at the tie still leave room.</p></div>
+ <p class="paper-route"><a href="beyond-fixed-marks-companion.pdf#page=1">Draw the pieces</a> · <a href="beyond-fixed-marks.pdf#page=6">How fresh copies are made</a></p>
+</section>
+
+<section id="cut" tabindex="-1" aria-labelledby="cut-title">
+ <p class="kicker">Counting copies</p>
+ <h2 id="cut-title">Can a gap survive forever?</h2>
+ <div class="challenge">
+  <h3>Read only the answers</h3>
+  <p>Here are the rules the paper proves. The first list W covers when the size is at least a half. The second list S covers only above a half. Try to decide the size relative to a half with as few questions as possible.</p>
+  <div class="live">
+   <p class="hint">Guided exercise with six hidden fractions. Ask either question first. Each answer comes from the rule for the entire list.</p>
+   <div class="actions">
+    <button type="button" class="one" data-query="0">Ask W</button>
+    <button type="button" class="two" data-query="1">Ask S</button>
+   </div>
+   <p class="readings" role="status"></p>
+   <div class="actions">
+    <button type="button" data-bet="0">Below</button><button type="button" data-bet="1">Equal</button><button type="button" data-bet="2">Above</button>
+    <button type="button" data-bet="3">Still undecided</button>
+   </div>
+   <p class="decision" role="status"></p>
+   <div class="actions"><button type="button" data-do="next">Next piece</button>
+    <button type="button" data-do="undo">Undo</button><button type="button" data-do="redo">Redo</button><button type="button" data-do="reset">Reset</button></div>
+  </div>
+  <p class="paper-only">W replies yes. Could the piece be exactly half? Could it fill two thirds? Try S next. A no leaves only a tie. A yes places the piece above a half. With a partner, write down another fraction in secret and give only the two replies.</p>
+ </div>
+ <h3>Now test a size of your choice</h3>
+ <div class="lead"><p>Write two lists before you see the true size <em>r</em>. The cut <em>c</em> is any target fraction strictly between zero and one. At stage <em>k</em> make <em>m</em> blocks, rounding 1/c<sup>k²</sup> up to a whole number. In <b class="one">W</b> require k² fresh successes per block. In <b class="two">S</b> require k² + k. Each new block must be fresh against the entire part built so far. Join it to that part.</p>
+<p>A block of width <em>n</em> has size r<sup>n</sup>. Its contribution to the <em>sum of block sizes</em> is r<sup>n</sup>. Its effect on the <em>remaining gap</em> is multiplication by 1 − r<sup>n</sup>. Do not add covered areas. The blocks overlap.</p></div>
+ <div class="worksheet">
+  <div class="bench live">
+   <div class="input-controls">
+    <div class="field-head"><h3>Choose your own inputs</h3><button type="button" data-do="preset">Changed example</button></div>
+    <div class="fields"><div><label for="cut-c">Cut c</label><input type="text" id="cut-c" name="c" value="1/2" spellcheck="false" autocomplete="off" maxlength="180"/></div>
+<div><label for="cut-r">Size r for checking</label><input type="text" id="cut-r" name="r" value="1/2" spellcheck="false" autocomplete="off" maxlength="180"/></div>
+<div><label for="cut-k">Stages</label><input type="text" id="cut-k" name="k" value="2" spellcheck="false" autocomplete="off" maxlength="180"/></div>
+</div>
+    <p class="hint">Use integers or fractions from 0 to 1, with denominator up to 100. The cut must be strictly inside. Show 1–4 stages. Large exact products may stay in factored form.</p>
+    <div class="prediction"><label for="cut-guess">Which lists cover in the limit?</label>
+      <select id="cut-guess" name="guess"><option value="">Make a prediction</option><option value="0">Neither</option><option value="1">W only</option><option value="2">Both</option><option value="3">S only</option><option value="own">I wrote my own answer</option></select>
+    </div>
+    <div class="actions"><button type="button" class="primary" data-do="run">Build the lists</button>
+     <button type="button" data-do="undo" disabled>Undo</button><button type="button" data-do="redo" disabled>Redo</button><button type="button" data-do="reset">Reset</button></div>
+    
+   </div>
+   <p class="status" role="status">Choose a prediction, then check it.</p>
+   <div class="result" tabindex="-1"></div>
+   <button type="button" class="reveal" data-do="hand">Read the worked example</button>
+  </div>
+  <div class="hand" tabindex="-1"><h3>Worked example by hand</h3><p>With a half and a cut at a half, start with two blocks. W leaves (1 − 1/2)² = 1/4. S leaves (1 − 1/4)² = 9/16. Next use 16 blocks of width four or six. By then W has used 66 copies, S has used 100.</p>
+<p>At every stage W adds 1 to the sum of block sizes. S adds 2<sup>−k</sup>. The first sum grows forever. The second tends to one. Could S cover anyway?</p>
+<p><strong>S leaves at least 1/16.</strong> After its first round the gap is 9/16. Even on unused space all later blocks could fill at most 1/4 + 1/8 + … = 1/2.</p>
+<p><strong>W at least halves the gap every round.</strong> Each of its m blocks closes 1/m of the gap still there. If more than half the starting gap survived, the m blocks together would have removed more than half. That is impossible. Only W covers. Change the size to 2/3 and keep the cut. Both now cover.</p></div>
+ </div>
+ <div class="carry"><p><strong>The step no finite experiment can show.</strong> For r below one, write L for the running sum of block sizes. Freshness keeps the remaining gap between exp(−L/(1−r)) and exp(−L). So only an unbounded sum can close it. At a tie, W adds at least one each time and S adds at most 2c<sup>k</sup>. This explains the different limit answers even though every finite row misses some of the space.</p><p>Below the cut both sums converge. Above it the factor (r/c)<sup>k²</sup> eventually overwhelms even r<sup>k</sup>. A full-size piece covers on the first active block. These answers use the theorem and the supplied rank. The real observer gets a single bit for an entire list, after adding each rational prefix and then reducing at a prime.</p></div>
+ <p class="paper-route"><a href="beyond-fixed-marks.pdf#page=2">Two prescribed answers</a> · <a href="beyond-fixed-marks-companion.pdf#page=4">Prove the gap bounds</a></p>
+</section>
+
+<section id="window" tabindex="-1" aria-labelledby="window-title">
+ <p class="kicker">A different use of a block</p>
+ <h2 id="window-title">Which trial passes both ends?</h2>
+ <div class="lead"><p>Choose a low and high rank. Aim to cover at most 1/4 at the low end and leave at most 1/4 empty at the high end. Try widths 1, 2, 3 and so on. For each width n, take the reciprocal of the midpoint to power n and round up to get the block count.</p>
+<p>When both checks pass, halve the allowance and try larger widths. Start each trial afresh. The entire list of accepted rows is the question.</p></div>
+ <div class="worksheet">
+  <div class="bench live">
+   <div class="input-controls">
+    <div class="field-head"><h3>Choose your own inputs</h3><button type="button" data-do="preset">Changed example</button></div>
+    <div class="fields"><div><label for="window-lo">Low rank</label><input type="text" id="window-lo" name="lo" value="1/4" spellcheck="false" autocomplete="off" maxlength="180"/></div>
+<div><label for="window-hi">High rank</label><input type="text" id="window-hi" name="hi" value="3/4" spellcheck="false" autocomplete="off" maxlength="180"/></div>
+<div><label for="window-rows">Accepted rows</label><input type="text" id="window-rows" name="rows" value="1" spellcheck="false" autocomplete="off" maxlength="180"/></div>
+</div>
+    <p class="hint">Use fractions with denominator up to 100, from 0 to 1. Low must be smaller than high. Request 1–4 rows. This search checks exact powers within a stated size limit.</p>
+    <div class="prediction"><label for="window-guess">Which width passes first?</label>
+      <select id="window-guess" name="guess"><option value="">Make a prediction</option><option value="0">1</option><option value="1">2</option><option value="2">At least 3</option><option value="own">I wrote my own answer</option></select>
+    </div>
+    <div class="actions"><button type="button" class="primary" data-do="run">Search widths</button>
+     <button type="button" data-do="undo" disabled>Undo</button><button type="button" data-do="redo" disabled>Redo</button><button type="button" data-do="reset">Reset</button></div>
+    
+   </div>
+   <p class="status" role="status">Choose a prediction, then check it.</p>
+   <div class="result" tabindex="-1"></div>
+   <button type="button" class="reveal" data-do="hand">Read the worked example</button>
+  </div>
+  <div class="hand" tabindex="-1"><h3>Worked example by hand</h3><p>At 1/4 and 3/4 the midpoint is 1/2. Width one uses two blocks and covers 7/16 at the low end. Reject it. Width two uses four blocks. Low coverage is 14911/65536 and the high gap is 2401/65536. Both pass. The next accepted width is three with eight blocks.</p></div>
+ </div>
+ <div class="carry"><p><strong>What is left undecided?</strong> Below the window the sum of all the allowances is only 1/2. At or above the upper end the gap tends to zero. Inside one window the estimates give no verdict. To decide whether r is at least c by this method, ask about <em>all</em> rational windows ending at c. The two earlier lists dispense with that extra family.</p></div>
+ <p class="paper-route"><a href="beyond-fixed-marks.pdf#page=7">The interval criterion</a> · <a href="beyond-fixed-marks-companion.pdf#page=6">How to transfer answers</a></p>
+</section>
+
+<section id="ruler" tabindex="-1" aria-labelledby="ruler-title">
+ <p class="kicker">Directed costs</p>
+ <h2 id="ruler-title">What can a short ruler miss?</h2>
+ <div class="lead"><p>One tick means one more factor of the prime. For example tick three at 3 represents multiples of 27. Farther right gives a smaller group. The ruler stops at a common tick n. At test tick t, a piece at a costs max(t − a, 0). This counts how far it extends outside the test.</p>
+<p>Take X at a, Y at b. Subtract the cost of Y from the cost of X at each test. Replace a negative answer by zero. Predict the largest result. Then drop the last tick.</p></div>
+ <div class="worksheet">
+  <div class="bench live">
+   <div class="input-controls">
+    <div class="field-head"><h3>Choose your own inputs</h3><button type="button" data-do="preset">Changed example</button></div>
+    <div class="fields"><div><label for="ruler-a">X tick a</label><input type="text" id="ruler-a" name="a" value="1" spellcheck="false" autocomplete="off" maxlength="180"/></div>
+<div><label for="ruler-b">Y tick b</label><input type="text" id="ruler-b" name="b" value="3" spellcheck="false" autocomplete="off" maxlength="180"/></div>
+<div><label for="ruler-n">Stop n</label><input type="text" id="ruler-n" name="n" value="3" spellcheck="false" autocomplete="off" maxlength="180"/></div>
+</div>
+    <p class="hint">Choose integer ticks from 0 to 20, including the zero floor. This example is a single line with known costs.</p>
+    <div class="prediction"><label for="ruler-guess">Predict the largest difference</label>
+      <select id="ruler-guess" name="guess"><option value="">Make a prediction</option><option value="0">Zero</option><option value="1">One</option><option value="2">Two or more</option><option value="own">I wrote my own answer</option></select>
+    </div>
+    <div class="actions"><button type="button" class="primary" data-do="run">Read both ways</button>
+     <button type="button" data-do="undo" disabled>Undo</button><button type="button" data-do="redo" disabled>Redo</button><button type="button" data-do="reset">Reset</button></div>
+    
+   </div>
+   <p class="status" role="status">Choose a prediction, then check it.</p>
+   <div class="result" tabindex="-1"></div>
+   <button type="button" class="reveal" data-do="hand">Read the worked example</button>
+  </div>
+  <div class="hand" tabindex="-1"><h3>Worked example by hand</h3><p>For a = 1, b = 3 and n = 3, the X costs are 0, 0, 1, 2. Every Y cost is zero. You can read the full difference two. At n = 2 you see only one. Reversing X and Y gives zero in either case.</p></div>
+ </div>
+ <div class="carry"><p><strong>A tempting wrong stop.</strong> At tick zero the test already contains Y. The resulting zero tells us little. Include the cost in the reverse direction too. At a fixed floor the error is bounded by the sum of both costs between the test and the thickened Y. A single ceiling can hide an entirely different discrepancy.</p></div>
+ <p class="paper-route"><a href="beyond-fixed-marks.pdf#page=11">The two-sided error bound</a> · <a href="beyond-fixed-marks-companion.pdf#page=6">Mark a ruler</a></p>
+</section>
+
+<section id="ceiling" tabindex="-1" aria-labelledby="ceiling-title">
+ <p class="kicker">Two directions</p>
+ <h2 id="ceiling-title">Can subtraction miss an answer you have?</h2>
+ <div class="lead"><p>Build two shapes X and Y, each with a left and a right stack. Each square costs a half. A test has two stacks too. Count what sticks out above the test in each column and add those costs. Only the <em>test</em> has a height limit.</p>
+<p>Try X = (1, 1), Y = (2, 0). At ceiling zero they cost the same. At ceiling one try every legal test. Can you find a test that costs more from X? Try to read both lengths from the same table before buying another level.</p></div>
+ <div class="worksheet">
+  <div class="bench live">
+   <div class="input-controls">
+    <div class="field-head"><h3>Choose your own inputs</h3><button type="button" data-do="preset">Changed example</button></div>
+    <div class="fields"><div><label for="ceiling-a">X left</label><input type="text" id="ceiling-a" name="a" value="1" spellcheck="false" autocomplete="off" maxlength="180"/></div>
+<div><label for="ceiling-b">X right</label><input type="text" id="ceiling-b" name="b" value="1" spellcheck="false" autocomplete="off" maxlength="180"/></div>
+<div><label for="ceiling-c">Y left</label><input type="text" id="ceiling-c" name="c" value="2" spellcheck="false" autocomplete="off" maxlength="180"/></div>
+<div><label for="ceiling-d">Y right</label><input type="text" id="ceiling-d" name="d" value="0" spellcheck="false" autocomplete="off" maxlength="180"/></div>
+<div><label for="ceiling-v">Ceiling</label><input type="text" id="ceiling-v" name="v" value="1" spellcheck="false" autocomplete="off" maxlength="180"/></div>
+</div>
+    <p class="hint">Choose five integers from 0 to 8. The cost in each column is half the positive difference. The two stacks check the arithmetic of the word pair.</p>
+    <div class="prediction"><label for="ceiling-guess">Which raw differences can be positive?</label>
+      <select id="ceiling-guess" name="guess"><option value="">Make a prediction</option><option value="0">Neither</option><option value="1">X over Y</option><option value="2">Y over X</option><option value="3">Both</option><option value="own">I wrote my own answer</option></select>
+    </div>
+    <div class="actions"><button type="button" class="primary" data-do="run">Compare all tests</button>
+     <button type="button" data-do="undo" disabled>Undo</button><button type="button" data-do="redo" disabled>Redo</button><button type="button" data-do="reset">Reset</button></div>
+    <div class="changes"><button type="button" data-delta="-1">Lower ceiling</button><button type="button" data-delta="1">Raise ceiling</button></div>
+   </div>
+   <p class="status" role="status">Choose a prediction, then check it.</p>
+   <div class="result" tabindex="-1"></div>
+   <button type="button" class="reveal" data-do="hand">Read the worked example</button>
+  </div>
+  <div class="hand" tabindex="-1"><h3>Worked example by hand</h3><p>At height one the tests (0,0), (0,1), (1,0), (1,1) cost X 1, 1/2, 1/2, 0. They cost Y 1, 1, 1/2, 1/2. Only Y can cost more. But Y pays a half even against the largest test. Subtract that half from each Y charge first. At (1,0) we now read 1/2 − 0 = 1/2 from X over Y.</p>
+<p>Both directed lengths are recovered at height one. Unadjusted subtraction needs height two to get the second half. A height-zero test cannot distinguish this pair from the pair (X,X).</p></div>
+ </div>
+ <div class="carry"><p><strong>The correction.</strong> Clip each piece at the ceiling. The removed total is its excess. Subtract the second piece’s excess from its cost before subtracting that cost from the first. The largest adjusted answer is an upper bound. Reduce it by the smaller excess, stopping at zero, for a lower bound. Either piece fitting makes the interval exact.</p><p>All legal costs together reveal the clipped shape and its excess. They can miss how the excess is distributed. In the paper both pieces enlarged by the floor must be approximable by integral words for the two-way conclusion. The known mutual costs of tests allow the clipped mark to be approached arbitrarily closely. In this finite model the clipped shape is itself a test.</p>
+ <p><strong>Can you reconstruct both drawings?</strong> Keep the ceiling at one. Use X = (2,0) and Y = (0,2). Both stick out. Yet the vacant column of each must stay vacant, and its other column must contain the two squares counted by the empty test. Now lower the ceiling to zero. Only the totals remain. Try replacing Y by a copy of X and check which costs change.</p></div>
+ <p class="paper-route"><a href="beyond-fixed-marks.pdf#page=13">Recover from the whole profile</a> · <a href="beyond-fixed-marks-companion.pdf#page=7">Draw both stacks</a></p>
+</section>
+
+<section id="patches" tabindex="-1" aria-labelledby="patches-title">
+ <p class="kicker">A finite bill with no ceiling</p>
+ <h2 id="patches-title">How far can one unit of credit reach?</h2>
+ <div class="lead"><p>At level j lift a strip of width 1/(j · 2<sup>j</sup>) to height j. Charge only for new area. Suppose each new strip starts on the left edge of the old one. How much do the first three steps cost? Now start each strip on unused ground.</p></div>
+ <div class="worksheet">
+  <div class="bench live">
+   <div class="input-controls">
+    <div class="field-head"><h3>Choose your own inputs</h3><button type="button" data-do="preset">Changed example</button></div>
+    <div class="fields"><div><label for="patches-n">Last step N</label><input type="text" id="patches-n" name="n" value="3" spellcheck="false" autocomplete="off" maxlength="180"/></div>
+<div><label for="patches-w">Ceiling w</label><input type="text" id="patches-w" name="w" value="0" spellcheck="false" autocomplete="off" maxlength="180"/></div>
+<div><label for="patches-mode">Place the strips</label><select id="patches-mode" name="mode"><option value="nested">Same left edge</option><option value="separate">Unused ground</option></select></div>
+</div>
+    <p class="hint">Reserve 1/2<sup>j</sup> at level j. Use 1–8 steps. Inspect a ceiling from 0 to N. The fresh-ground comparison is a separate area calculation. The drawn widths are exact, even when narrower than a pixel.</p>
+    <div class="prediction"><label for="patches-guess">Is the total cost equal to the amount reserved?</label>
+      <select id="patches-guess" name="guess"><option value="">Make a prediction</option><option value="0">Equal</option><option value="1">Costs less</option><option value="2">Costs more</option><option value="own">I wrote my own answer</option></select>
+    </div>
+    <div class="actions"><button type="button" class="primary" data-do="run">Measure the area</button>
+     <button type="button" data-do="undo" disabled>Undo</button><button type="button" data-do="redo" disabled>Redo</button><button type="button" data-do="reset">Reset</button></div>
+    
+   </div>
+   <p class="status" role="status">Choose a prediction, then check it.</p>
+   <div class="result" tabindex="-1"></div>
+   <button type="button" class="reveal" data-do="hand">Read the worked example</button>
+  </div>
+  <div class="hand" tabindex="-1"><h3>Worked example by hand</h3><p>On 24 columns, raise the first 12 to level one. Raise the first three of these to two, then the first one to three. Count 12 + 3 + 1 = 16 cells. With unused columns each time, count 12 + 6 + 3 = 21. The charges are 2/3 and 7/8.</p>
+<p>After four steps the reservation for all <em>future</em> strips is 1/16. The fifth strip alone must put at least 1/160 above height four. The loss can get arbitrarily small without ever vanishing.</p></div>
+ </div>
+ <div class="carry"><p><strong>Beyond the strip.</strong> In the arithmetic construction all steps use the same Gaussian path. Its nested marks give exactly the first calculation. The total height is the sum of 2<sup>−j</sup>/j, which is log 2. Every finite word can be shifted into the unit. No single real shift works for the limit, even after any thickening. Existence of exact presentations for all approximable targets already inside the unit remains open here.</p></div>
+ <p class="paper-route"><a href="beyond-fixed-marks.pdf#page=14">Separation after rescaling</a> · <a href="beyond-fixed-marks-companion.pdf#page=8">A budget of one</a> · <a href="beyond-fixed-marks.pdf#page=14">Exact tail calculation</a></p>
+</section>
+
+<section id="menu" tabindex="-1" aria-labelledby="menu-title">
+ <p class="kicker">Original and rebuilt groups</p>
+ <h2 id="menu-title">Can a new question arrive too early?</h2>
+ <div class="lead"><p>Announce a prime p and a menu of nonzero integers. Count the factors of p in each entry. Let b be the largest count, or zero for an empty list. Now a builder chooses groups with depths b + 1 and b + 2. Try one extra multiplier on this <em>fixed pair</em>. Then put that multiplier on the menu <em>before the builder chooses again</em>.</p>
+<p>To model a depth d, number the positions on a clock from 0 to p<sup>d</sup> − 1. Multiply each by your number. Count how many reach zero. Separately count how many different outputs occur and divide the clock size by that count. Report both as exponents of p.</p></div>
+ <div class="worksheet">
+  <div class="bench live">
+   <div class="input-controls">
+    <div class="field-head"><h3>Choose your own inputs</h3><button type="button" data-do="preset">Changed example</button></div>
+    <div class="fields"><div><label for="menu-p">Prime p</label><input type="text" id="menu-p" name="p" value="3" spellcheck="false" autocomplete="off" maxlength="180"/></div>
+<div class="wide"><label for="menu-list">Menu · spaces or commas</label><input type="text" id="menu-list" name="list" value="2 9" spellcheck="false" autocomplete="off" maxlength="180"/></div>
+<div><label for="menu-probe">Extra multiplier</label><input type="text" id="menu-probe" name="probe" value="81" spellcheck="false" autocomplete="off" maxlength="180"/></div>
+</div>
+    <p class="hint">Prime 2–97. A blank menu is allowed. Up to 16 signed nonzero menu entries. Magnitudes up to 1,000,000. Independent enumeration supports at most 1,000,000 positions per clock. Larger clocks still have exact formula predictions.</p>
+    <div class="prediction"><label for="menu-predict">Predict the first separating power of p, or leave it on paper</label>
+      <input type="text" id="menu-predict" name="predict" inputmode="numeric" maxlength="17" autocomplete="off" value="" placeholder="Write the number"></div>
+    <div class="prediction"><label for="menu-guess">Will the extra multiplier distinguish the current originals?</label>
+      <select id="menu-guess" name="guess"><option value="">Make a prediction</option><option value="0">No</option><option value="1">Yes</option><option value="own">I wrote my own answer</option></select>
+    </div>
+    <div class="actions"><button type="button" class="primary" data-do="run">Count both records</button>
+     <button type="button" data-do="undo" disabled>Undo</button><button type="button" data-do="redo" disabled>Redo</button><button type="button" data-do="reset">Reset</button></div>
+    <div class="changes"><button type="button" data-do="announce">Add the extra multiplier before choosing again</button></div>
+   </div>
+   <p class="status" role="status">Choose a prediction, then check it.</p>
+   <div class="result" tabindex="-1"></div>
+   <button type="button" class="reveal" data-do="hand">Read the worked example</button>
+  </div>
+  <div class="hand" tabindex="-1"><h3>Worked example by hand</h3><p>At three, the entries 2 and 9 give counts 0 and 2. Choose depths three and four. At 27 the larger clock has 27 inputs reaching zero and three outputs. The image index is 81/3 = 27. Both groups read (3,3). At 81 the records differ.</p>
+<div class="timing"><p>Now add 81 <em>before</em> choosing again. Work out the two new depths. What will you read at 243? Predict the first different power and test it above.</p>
+<button type="button" class="live" aria-controls="new-pair" aria-expanded="false" data-do="turn">Check the second pair</button>
+<p class="timing-result" id="new-pair">The new depths are five and six. Both record (5,5) at 243. The first different power is 729, with records (5,5) and (6,6). The rebuilt groups have (0,0) throughout.</p></div></div>
+ </div>
+ <div class="carry"><p><strong>The order matters.</strong> A newly chosen pair of original groups is different from the pair obtained by rebuilding on the covered points. All named measurements agree on this family. On the original groups the extra ambient summand creates the two capped readings. On the rebuilds every nonzero multiplier acts bijectively.</p>
+<p>At a fixed prime the valuations on the menu must be unbounded to distinguish every possible finite depth. With a promise of finite depth, keep asking successive prime powers until the exponent first falls short. If every answer were uncapped this search would never finish. A rule required to stop even then could not identify all finite depths.</p></div>
+ <p class="paper-route"><a href="beyond-fixed-marks.pdf#page=20">Two choices at three</a> · <a href="beyond-fixed-marks-companion.pdf#page=9">The nine-position clock</a> · <a href="beyond-fixed-marks.pdf#page=20">The stopping condition</a></p>
+</section>
+
+<section id="points" tabindex="-1" aria-labelledby="points-title">
+ <p class="kicker">The direction of a map</p>
+ <h2 id="points-title">If we forget the points, what survives?</h2>
+ <div class="lead"><p>Suppose two fully covered systems have the same measured catalogue. Must we be able to match the points one to one? To test the idea, give each label a row of yes or no answers, one for each label. A 1 in column j means the subset in that row contains label j.</p>
+<p>Write a new column beside your table. Flip the first row’s first bit, the second row’s second bit, and so on. Read the new bits downwards. Could any row match that string? Try to defeat the rule by changing a row.</p></div>
+ <div class="worksheet">
+  <div class="bench live">
+   <div class="input-controls">
+    <div class="field-head"><h3>Choose your own inputs</h3><button type="button" data-do="preset">Changed example</button></div>
+    <div class="fields"><div class="wide"><label for="points-rows">Square membership table · separate rows by spaces</label><input type="text" id="points-rows" name="rows" value="101 011 110" spellcheck="false" autocomplete="off" maxlength="180"/></div>
+</div>
+    <p class="hint">Use 1–8 binary rows with exactly as many bits per row as rows. Repeated rows are allowed.</p>
+    <div class="prediction"><label for="points-bits">Predict the new bit string here or on paper</label>
+      <input type="text" id="points-bits" name="bits" inputmode="numeric" maxlength="12" autocomplete="off" value="" placeholder="One bit per row"></div>
+    <div class="prediction"><label for="points-guess">A separate question about the covered pair. What does agreement of the measured catalogues imply?</label>
+      <select id="points-guess" name="guess"><option value="">Make a prediction</option><option value="0">The marked measurements match</option><option value="1">The numbers of points must agree</option><option value="2">Every point map is forced</option><option value="own">I wrote my own answer</option></select>
+    </div>
+    <div class="actions"><button type="button" class="primary" data-do="run">Flip the diagonal</button>
+     <button type="button" data-do="undo" disabled>Undo</button><button type="button" data-do="redo" disabled>Redo</button><button type="button" data-do="reset">Reset</button></div>
+    
+   </div>
+   <p class="status" role="status">Choose a prediction, then check it.</p>
+   <div class="result" tabindex="-1"></div>
+   <button type="button" class="reveal" data-do="hand">Read the worked example</button>
+  </div>
+  <div class="hand" tabindex="-1"><h3>Worked example by hand</h3><p>With rows 101, 011, 110 the diagonal is 110. Its opposite is 001. It disagrees with row one in position one, row two in position two and row three in position three.</p></div>
+ </div>
+ <div class="carry"><p><strong>The obstruction needs the whole argument.</strong> Given any proposed host H, use one column for each subset of H. Allow only finitely many active columns per point. A finite sum of covering marks still covers each point. Recording one nonzero entry in a single chosen column already injects the power set into the new carrier. An injection of that carrier into H would contradict Cantor’s argument.</p>
+<p>For the residue example use <em>all</em> functions from V to V. A diagonal change rules out a surjection from V onto the functions. This reverses the direction and changes the sort. No finite table proves either infinite assertion. The measured comparisons on the rebuilds survive.</p></div>
+ <p class="paper-route"><a href="beyond-fixed-marks.pdf#page=21">The covered carriers</a> · <a href="beyond-fixed-marks-companion.pdf#page=11">What survives?</a> · <a href="beyond-fixed-marks.pdf#page=24">Residue functions</a></p>
+</section>
+
+<section id="observers" tabindex="-1" aria-labelledby="observer-title">
+ <p class="kicker">Choose the question and the output together</p>
+ <h2 id="observer-title">What is the observer allowed to know?</h2>
+ <p class="lead">Start with two existing arithmetic Gaussian geometries. Transfer means every yes on the first side must also be a yes on the second, for the very same question. A finite table in this Lab checks one step. The proofs use the specified whole families of tests.</p>
+ <dl class="routes">
+  <div><dt><a href="beyond-fixed-marks.pdf#page=8">Cover at one prime on each side</a></dt><dd>Use all unary expressions and all rational interior cuts. Choose one rule for ties throughout. Transfer gives a unique comparison of the marked rational systems, even across different primes. For each operation the two complementary ranks have a fixed sum. One cannot go up without the other going down. Local costs need new data.</dd></div>
+  <div><dt><a href="beyond-fixed-marks.pdf#page=5">Last coordinate at a common prime</a></dt><dd>A weak comparison accepts a tie. A strict one rejects it. Entire dense reference families can still transmit the same order. They give integral word heights and a comparison on their approximation domain. To reach the whole residue family require every common prime, dense queries and fixed ranks.</dd></div>
+  <div><dt><a href="beyond-fixed-marks.pdf#page=6">One labelled quotient</a></dt><dd>Keep the prime, depth and labels fixed. Transfer of all unary strict lower cuts gives every formula weight at this depth. The result gives no new depth.</dd></div>
+  <div><dt><a href="beyond-fixed-marks.pdf#page=15">All shifted words</a></dt><dd>For rational moves inside words one needs the additional condition on sums or the full corresponding sign data. To compare original systems also check the relevant minimality and balance hypotheses. A comparison of marks alone cannot decide the size of the point carrier.</dd></div>
+ </dl>
+ <p class="paper-route"><a href="beyond-fixed-marks.pdf#page=15">Construction Algorithm</a> · <a href="src/lean/results.csv">Proof index</a> · <a href="src/lean/Predecessor.md">Earlier results</a> · <a href="src/python/observe.py">Exact controls</a> · <a href="tests/README.md">Reproduce</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>"use strict";
+// Values are input prompts. Every reading is computed in this page.
+const practice = Object.freeze({
+  cut:     {r:"1/3", c:"1/3", k:"1"},
+  window:  {lo:"1/4", hi:"3/4", rows:"2"},
+  ruler:   {a:"1", b:"3", n:"2"},
+  ceiling: {a:"2", b:"2", c:"3", d:"1", v:"2"},
+  patches: {n:"4", w:"2", mode:"separate"},
+  menu:    {p:"5", list:"2 -10", probe:"25", predict:""},
+  points:  {rows:"1010 0010 1100 0111", bits:""}
+});
+</script>
+<script>"use strict";
+(() => {
+  // All mathematical decisions below use integers. SVG coordinates alone use display ratios.
+  class Invalid extends Error {}
+  class Unsupported extends Error {}
+  const reject = message => { throw new Invalid(message); };
+  const limit = message => { throw new Unsupported(message); };
+  const check = (condition, message) => { if (!condition) throw new Error(message); };
+  const el = (root, selector) => root.querySelector(selector);
+  const all = (root, selector) => Array.from(root.querySelectorAll(selector));
+  const text = x => String(x).replace(/[&<>"']/g, t =>
+    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]);
+  const times = (n, fn) => Array.from({length:n}, (_,i) => fn(i));
+  const max0 = n => Math.max(0,n);
+  const sum = a => a.reduce((n,v)=>n+v,0);
+  const gcd = (a,b) => { while (b) [a,b]=[b,a%b]; return a; };
+  function whole(value,name,min,max) {
+    const raw = String(value).trim();
+    if (!/^[+-]?\d+$/.test(raw)) reject(name+" must be a whole number.");
+    const n = Number(raw);
+    if (n<min && min===0) reject(name+" cannot be negative.");
+    if (min===1 && n<1) reject(name+" must be positive.");
+    if (!Number.isSafeInteger(n) || n<min || n>max) limit(`Use ${name} in the range ${min}–${max}.`);
+    return n;
+  }
+  function pair(a,b=1n) {
+    a=BigInt(a); b=BigInt(b);
+    check(b>0n,"Invalid internal denominator");
+    const d=gcd(a<0n?-a:a,b);
+    return [a/d,b/d];
+  }
+  const mul = ([a,b],[c,d]) => pair(a*c,b*d);
+  const add = ([a,b],[c,d]) => pair(a*d+c*b,b*d);
+  const invGap = ([a,b]) => [b-a,b];
+  const cmp = ([a,b],[c,d]) => a*d-c*b;
+  const pow = ([a,b],k) => [a**BigInt(k), b**BigInt(k)];
+  const frac = ([a,b]) => b===1n?String(a):a+"/"+b;
+  const half = u => frac(pair(u,2));
+  const ratio = ([a,b]) => Number((a*1000000n)/b)/1000000;
+  function readSize(value,name) {
+    if (!/^[+-]?\d+(?:\/\d+)?$/.test(value.trim())) reject(`Enter ${name} as an integer or a fraction such as 1/3.`);
+    const [a,b=1n]=value.trim().split("/").map(s=>BigInt(s));
+    if (b===0n) reject("A zero denominator has no value.");
+    if (a<0n || a>b) reject(name+" must lie between zero and one.");
+    const r=pair(a,b);
+    if (r[1]>100n) limit("This calculator supports reduced denominators through 100.");
+    return r;
+  }
+  function showRatio(q,printed,alternative) {
+    const a=frac(q);
+    return a.length<35 ? a :
+      `<details><summary>${alternative||"Exact fraction"}</summary><span class="evidence">${a}</span></details><span class="print-math">${printed}</span>`;
+  }
+  const count = ([a,b],n) => {const d=a**BigInt(n); return (b**BigInt(n)+d-1n)/d;};
+  const work = (r,n,m) => BigInt(r[1].toString(2).length*n)*m;
+  const single = ([a,b]) => a===0n||a===b;
+  function gridGap(r,n,m) {
+    if (m===0n || r[0]===0n) return pair(1);
+    if (r[0]===r[1]) return pair(0);
+    if (work(r,n,m)>12000n) limit("Exact grid product exceeds the 12,000-bit display budget. Widen the window or request fewer rows.");
+    return pow(invGap(pow(r,n)),m);
+  }
+  function table(caption,names,rows,mark=()=>false) {
+    const head=names.map(h=>`<th scope="col">${h}</th>`).join("");
+    const body=rows.map((r,i)=>`<tr${mark(r,i)?' class="marked"':""}>${r.map((c,j)=>j===0?`<th scope="row">${c}</th>`:`<td>${c}</td>`).join("")}</tr>`).join("");
+    return `<div class="table-wrap${rows.length<=8?" compact-table":""}" role="region" aria-label="${text(caption)}" tabindex="0"><table><caption>${caption}</caption><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+  }
+  const note = (s,limited=false) => `<p class="note${limited?" limit":""}">${s}</p>`;
+  const svg = (width,height,title,content) =>
+    `<svg class="axes" viewBox="0 0 ${width} ${height}" role="img" aria-label="${text(title)}" xmlns="http://www.w3.org/2000/svg"><title>${text(title)}</title>${content}</svg>`;
+  const tx = (x,y,s,color="#192b36",size=13,anchor="start") =>
+    `<text x="${x}" y="${y}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-family="system-ui,sans-serif">${text(s)}</text>`;
+  const rect = (x,y,width,height,fill,attr="") => `<rect x="${x}" y="${y}" width="${width}" height="${height}" fill="${fill}" ${attr}/>`;
+  const line = (x,y,X,Y,color,attr="") => `<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${color}" ${attr}/>`;
+  const colors=["#244d88","#71426e","#126965"];
+  const names=["W","S"];
+  function cutDiagram(gaps) {
+    return svg(400,106,"First-stage missing fractions for W and S. Each full track has length one.",
+      tx(14,20,"First-stage gap",colors[2],14)+gaps.map((g,j)=>{
+        const y=33+34*j, width=248*ratio(g);
+        return tx(15,y+15,names[j],colors[j],15)+rect(43,y,248,18,"#dce4ea")+
+          rect(43,y,width,18,colors[j],`data-gap-rule="${names[j]}"`)+
+          tx(304,y+15,frac(g).length<=10?frac(g):"see table",colors[j],13);
+      }).join(""));
+  }
+  function cut(data) {
+    const c=readSize(data.c,"cut"), r=readSize(data.r,"size"), k=whole(data.k,"stages",1,4);
+    if (single(c)) reject("A cut must be strictly between zero and one.");
+    const stages=times(k,i=>({k:i+1,m:count(c,(i+1)**2)}));
+    const rows=[],gaps=[];
+    let symbolic=false;
+    for (let s=0;s<2;s++) {
+      let left=pair(1), leaves=0n, terms=[];
+      for(const {k:j,m} of stages) {
+        const n=j*j+s*j, load=mul(pair(m),pow(r,n));
+        leaves+=m*BigInt(n);
+        terms.push(`(1 − (${frac(r)})<sup>${n}</sup>)<sup>${m}</sup>`);
+        if(single(r)||work(r,1,leaves)<=12000n) left=mul(left,gridGap(r,n,m));
+        else { left=null; symbolic=true; }
+        const term=terms.join(" × ");
+        if (j===1) gaps.push(left);
+        rows.push([`<b class="${s?"two":"one"}">${names[s]} · ${j}</b>`,n,m,leaves,showRatio(load,`${m} × (${frac(r)})<sup>${n}</sup>`),
+          left?showRatio(left,term,"Expand fraction"):`<details><summary>Factored</summary>${term}</details><span class="print-math">${term}</span>`]);
+      }
+    }
+    const sign=cmp(r,c), correct=sign<0n?0:sign===0n?1:2;
+    let out=`<h3>${["Both leave a gap","Only W covers","Both cover"][correct]}</h3>`;
+    out+=`<p>First form the lists at c = ${frac(c)}. The first stage has ${stages[0].m} blocks in each. W needs one success, S needs two. Substitute the supplied size ${frac(r)} only now.</p>`;
+    out+=cutDiagram(gaps);
+    out+=table("Keep the running gap separate from this stage’s sum",
+      ["Rule · k","Width n","Blocks m","Copies so far","m r<sup>n</sup>","Gap so far"],rows);
+    if (symbolic) out+=note("Unsupported expansion. The cumulative product exceeds the 12,000-bit budget. The factors, block sizes and theorem prediction remain exact.",true);
+    out+=note(sign===0n?"At equality the W sum grows by at least one each stage. The S sum stays bounded by a geometric series. The first finite gaps alone cannot decide this.":
+      r[0]===r[1]?"At rank one the first block is full. No series test is needed.":
+      sign>0n?"Above the cut, even the S sum grows without bound. Both gaps tend to zero.":"Below the cut, both sums are bounded by convergent geometric sums. A positive gap survives.");
+    return [correct,out];
+  }
+  function windowTrial(data) {
+    const lo=readSize(data.lo,"low rank"),hi=readSize(data.hi,"high rank");
+    const asked=whole(data.rows,"rows",1,4);
+    if (cmp(lo,hi)>=0n) reject("Low must be strictly below high. A tie needs the other experiment.");
+    const mid=mul(add(lo,hi),pair(1,2));
+    let n=0, first=0, chosen=0, err="";
+    const rows=[];
+    try {
+      while (chosen<asked) {
+        if (++n>64) limit("The display stops at width 64. The existence proof has no such cutoff.");
+        const m=count(mid,n), eps=pair(1,4*(2**chosen));
+        const low=invGap(gridGap(lo,n,m)), highGap=gridGap(hi,n,m);
+        const ok=cmp(low,eps)<=0n && cmp(highGap,eps)<=0n;
+        rows.push([chosen,frac(eps),n,m,showRatio(low,`1 − (1 − (${frac(lo)})<sup>${n}</sup>)<sup>${m}</sup>`),
+          showRatio(highGap,`(1 − (${frac(hi)})<sup>${n}</sup>)<sup>${m}</sup>`),ok?"Accept":'<span class="bad">Reject</span>']);
+        if(ok) {first=first||n;chosen++;}
+      }
+    } catch(e) {
+      if (!(e instanceof Unsupported) || !rows.length) throw e;
+      err=e.message;
+    }
+    const title=first?`First passing width ${first}`:"Search incomplete";
+    const out=`<h3>${title}</h3><p>Midpoint ${frac(mid)}. Each row must pass at both ends simultaneously. Keep the first width that does, then start above it.</p>`+
+      table("Every trial in search order",["Row","Limit","Width","Count","Low response","High gap","Decision"],rows,r=>r[6]==="Accept")+
+      (err?note("Unsupported further calculation. "+err,true):note("Accepted rows apply to both systems. Their low responses can sum to at most 1/2 over the entire infinite construction."));
+    return [first?Math.min(2,first-1):null,out];
+  }
+  function ruler(data) {
+    const [a,b,n]=[data.a,data.b,data.n].map(v=>whole(v,"tick",0,20));
+    const trueCost=max0(Math.min(b,n)-Math.min(a,n));
+    const rows=times(n+1,t=>{
+      const x=max0(t-a), y=max0(t-b), d=max0(x-y);
+      return [t,x,y,d,max0(y-x),trueCost-d,Math.abs(t-Math.min(b,n))];
+    });
+    const best=Math.max(...rows.map(r=>r[3])),reverse=Math.max(...rows.map(r=>r[4]));
+    check(best===trueCost&&rows.every(r=>r[5]>=0&&r[5]<=r[6]),"Invalid ruler certificate");
+    const scale=Math.max(1,a,b,n), pos=x=>35+332*x/scale;
+    const chart=svg(402,135,"Ticks increase to the right. X at "+a+", Y at "+b+", floor at "+n+".",
+      line(35,68,367,68,"#65788f",'stroke-width="2"')+
+      times(scale+1,j=>line(pos(j),62,pos(j),74,"#65788f")).join("")+
+      line(pos(n),47,pos(n),87,colors[2],'stroke-width="2" stroke-dasharray="3 3"')+
+      tx(pos(n),129,"n = "+n,colors[2],12,"middle")+
+      `<circle cx="${pos(a)}" cy="54" r="6" fill="${colors[0]}"/>`+
+      rect(pos(b)-6,78,12,12,colors[1])+tx(pos(a),35,"X "+a,colors[0],14,"middle")+
+      tx(pos(b),109,"Y "+b,colors[1],14,"middle"));
+    return [Math.min(2,best),`<h3>X to Y gives ${best}. Y to X gives ${reverse}.</h3>`+chart+
+      `<p>After stopping at ${n}, X reads ${Math.min(a,n)} and Y reads ${Math.min(b,n)}. A test at tick ${Math.min(b,n)} matches the visible Y.</p>`+
+      table("Costs to each tick",["t","X","Y","X over Y","Y over X","Shortfall","Two-way error bound"],rows,row=>row[0]===Math.min(b,n))+
+      note(`The largest raw differences are ${best} and ${reverse}. The full line before stopping gives ${max0(b-a)} and ${max0(a-b)}.`)];
+  }
+
+  function stackDiagram(x,y,v) {
+    const high=Math.max(...x,...y,v,1), size=125/high, y0=169, top=y0-v*size;
+    const stack=(row,i)=>{
+      const left=43+i*202;
+      return tx(left+51,20,`${i?"Y":"X"} (${row.join(", ")})`,colors[i],15,"middle")+
+        times(2,j=>{
+          const k=row[j], start=left+52*j;
+          return rect(start,y0-size*high,52,size*high,"#fff",'stroke="#a5b5c5"')+
+            rect(start,y0-size*k,52,size*k,i?"#f1e7f0":"#e9eff6",
+              `stroke="${colors[i]}" stroke-width="2" ${i?'stroke-dasharray="5 3"':''}`)+
+            times(k,r=>tx(start+26,y0-size*(r+.5)+4,r<v?"½":"×",r<v?colors[i]:"#8e3043",13,"middle")).join("")+
+            times(high+1,r=>line(start,y0-r*size,start+52,y0-r*size,"#65788f",'stroke-opacity=".6"')).join("");
+        }).join("");
+    };
+    return svg(390,203,"X and Y stacks. Each cross costs half outside ceiling "+v+".",
+      stack(x,0)+stack(y,1)+line(16,top,375,top,colors[2],'stroke-width="2.6"')+
+      tx(196,194,"Ceiling "+v+"   ·   × counts half above the line",colors[2],13,"middle"));
+  }
+
+  // In this finite model the charge at the empty test fixes the total number
+  // of squares. Enumerate every split of it, without using the hidden heights.
+  function compatibleDrawings(tests,cx,cy,cost,limits) {
+    function possible(row) {
+      const total=row[0];
+      return times(total+1,i=>[i,total-i]).filter(h=>tests.every((t,j)=>cost(h,t)===row[j]));
+    }
+    const xs=possible(cx), ys=possible(cy);
+    check(xs.length>0&&ys.length>0,"Missing compatible drawings");
+    const pairs=xs.flatMap(x=>ys.map(y=>({x,y,f:cost(x,y),r:cost(y,x)})));
+    pairs.sort((a,b)=>a.f-b.f);
+    const low=pairs[0],high=pairs.at(-1);
+    check(pairs.every(t=>limits[0]<=t.f&&t.f<=limits[1]&&limits[2]<=t.r&&t.r<=limits[3]),"Inconsistent possible cost");
+    const witness=t=>`X = (${t.x.join(", ")}), Y = (${t.y.join(", ")}) gives ${half(t.f)} from X to Y and ${half(t.r)} in reverse.`;
+    const answer=low.f===high.f?
+      `The two costs are fixed. ${witness(low)}`:
+      `The costs can change without changing a single test. ${witness(low)} ${witness(high)}`;
+    return `<p class="compatible"><strong>Same readings, how many drawings?</strong> Compatible pairs = ${pairs.length}. ${answer}</p>
+      <p class="smallprint">The empty test tells us the total number of squares in each drawing. Try every split between the two columns and keep all that give the same readings. Extra squares can sit only on columns that reach the ceiling. This finite check allows every nonnegative height, even above the entry limit. It uses the two-column model.</p>`;
+  }
+  function ceiling(data) {
+    const [a,b,c,d,v]=[data.a,data.b,data.c,data.d,data.v].map(z=>whole(z,"stack height",0,8));
+    const x=[a,b],y=[c,d];
+    const cost=([l,r],[u,t])=>max0(l-u)+max0(r-t);
+    const tests=times(v+1,i=>times(v+1,j=>[i,j])).flat();
+    const cx=tests.map(t=>cost(x,t)),cy=tests.map(t=>cost(y,t));
+    const ex=cx.at(-1),ey=cy.at(-1);
+    const best=(s,r,clean=0)=>Math.max(0,...s.map((e,i)=>e-r[i]+clean));
+    const dx=best(cx,cy),dy=best(cy,cx),ux=best(cx,cy,ey),uy=best(cy,cx,ex);
+    const lower=u=>max0(u-Math.min(ex,ey));
+    const iv=u=>lower(u)===u?half(u):`[${half(lower(u))}, ${half(u)}]`;
+    const actualX=cost(x,y),actualY=cost(y,x);
+    check(lower(ux)<=actualX && actualX<=ux && lower(uy)<=actualY && actualY<=uy,"Inconsistent interval");
+    // Recover the clipped Y from the numerical row and the mutual test costs.
+    const scores=tests.map((u,i)=>best(tests.map(t=>cost(u,t)),cy,ey)+cy[i]-ey);
+    const winner=scores.indexOf(0), q=tests[winner];
+    check(winner>=0 && scores.every((s,i)=>s===cost(q,tests[i])+cost(tests[i],q)),"Incorrect recovery score");
+    const pairName=t=>"("+t.join(", ")+")";
+    const rows=tests.map((t,i)=>[pairName(t),half(cx[i]),half(cy[i]),half(max0(cx[i]-cy[i])),
+      half(max0(cy[i]-cx[i])),half(cy[i]-ey),half(max0(cx[i]-cy[i]+ey)),half(scores[i])]);
+    const out=`<h3>${dx||dy?"The profiles differ":"Every test gives the same two costs"}</h3>`+
+      stackDiagram(x,y,v)+
+      `<p>The largest test (${v}, ${v}) measures excess. X pays ${half(ex)} and Y pays ${half(ey)}. Removing these charges leaves the costs of the clipped pieces.</p>`+
+      table("What the readings tell us",["Direction","Raw maximum","Adjusted interval","Direct count"],
+        [["X over Y",half(dx),iv(ux),half(actualX)],["Y over X",half(dy),iv(uy),half(actualY)]])+
+      note(`The test ${pairName(q)} scores zero, so it is the visible part of Y. ${ex*ey===0?"At least one stack pair fits. Both answers are fixed.":"Both extend outside. The direct count uses the drawings you entered. Does the profile force this answer?"}`)+
+      (ex*ey===0?"":compatibleDrawings(tests,cx,cy,cost,[lower(ux),ux,lower(uy),uy]))+
+      `<p>Score a candidate U by adding its cleaned Y charge to the largest positive difference of U’s costs over the cleaned Y costs. This uses the mutual costs of the tests. Zero means an exact match.</p>`+
+      (rows.length>9?"<details><summary>Inspect all "+rows.length+" tests</summary>":"")+
+      table("One half per square",["Test","X","Y","Raw X−Y","Raw Y−X","Clean Y","X−clean Y","Score"],rows,(_,i)=>i===winner)+
+      (rows.length>9?"</details>":"")+
+      '<p class="smallprint">All differences stop at zero. The marked row has score zero.</p>';
+    return [Number(dx>0)+2*Number(dy>0),out];
+  }
+  function patches(data) {
+    const n=whole(data.n,"last step",1,8),w=whole(data.w,"ceiling",0,8);
+    if (w>n) limit("Choose a ceiling at most N to inspect one of the constructed levels.");
+    if (!["nested","separate"].includes(data.mode)) reject("Choose a placement.");
+    const nested=data.mode==="nested";
+    const den=times(n,i=>(i+1)*2**(i+1));
+    const size=den.reduce((a,b)=>a/gcd(a,b)*b,1);
+    const cells=new Uint8Array(size),rows=[];
+    let used=0,previous=0,area=0,above=0;
+    den.forEach((d,i)=>{
+      const j=i+1, len=size/d, from=nested?0:used;
+      cells.fill(j,from,from+len);
+      used+=len;
+      area=0; above=0;
+      for (let height of cells) {area+=height;above+=max0(height-w);}
+      rows.push([j,"1/"+d,"1/"+2**j,frac(pair(area-previous,size)),frac(pair(area,size)),frac(pair(above,size))]);
+      previous=area;
+    });
+    const budget=size-size/2**n;
+    const low=w<n?size/den[w]:0;
+    check(area<=budget && low<=above && above<=size/2**w-size/2**n,"Patch bound failed");
+    const step=130/n;
+    let shapes="";
+    for(let index=0; index<size;) {
+      let stop=index+1;
+      while(stop<size&&cells[stop]===cells[index]) stop++;
+      const left=35+336*index/size,width=336*(stop-index)/size,h=cells[index];
+      if(h) shapes+=rect(left,158-step*h,width,step*h,nested?colors[0]:colors[1],`data-height="${h}"`);
+      index=stop;
+    }
+    const drawing=svg(398,194,`${n} strips, ${nested?"nested":"on separate columns"}, total charge ${frac(pair(area,size))}.`,
+      rect(35,28,336,130,"#fff",'stroke="#65788f"')+shapes+
+      times(n,j=>tx(21,158-step*(j+1)+4,j+1,"#192b36",12,"middle")+
+        line(35,158-step*(j+1),371,158-step*(j+1),"#65788f",'stroke-opacity=".5"')).join("")+
+      line(31,158-step*w,375,158-step*w,"#126965",'stroke-width="3" stroke-dasharray="6 3"')+
+      tx(35,181,"0")+tx(371,181,"1","#192b36",13,"end")+tx(203,182,"Width · ceiling "+w+" dashed",colors[2],13,"middle"));
+    let out=`<h3>Used ${frac(pair(area,size))} of a unit. Reserved ${frac(pair(budget,size))}.</h3>`+drawing+
+      `<p>Divide the strip into ${size} equal columns. The top of each column records the highest lift there. We counted ${area} filled cells and ${above} above level ${w}. Thin strips may be smaller than a pixel.</p>`+
+      table("Finite lifts",["Level","Width","Reserved","Added","Total","Above "+w],rows)+
+      `<p>A future step at level ${n+1} has width 1/${(n+1)*2**(n+1)}. Even that one piece must cross height ${n}. The remaining budget is 1/${2**n}.</p>`;
+    out+=nested?note(`For the infinite nested construction the loss above ${w} is between 1/${(w+1)*2**(w+1)} and ${frac(pair(1,2**w))}. The displayed finite area may be smaller. No finite stack establishes the limit.`):
+      note("Unused ground spends the full finite reservation. The arithmetic proof uses nesting on a single path. This placement tests which assumption matters.");
+    return [area===budget?0:1,out];
+  }
+
+  function prime(value) {
+    const p=whole(value,"prime",0,97);
+    if (p<2) reject("Choose a prime. Zero and one are not prime.");
+    for (let i=2;i*i<=p;i++) if (p%i===0) reject(`${p} is composite. Try a prime such as 3, 5 or 7.`);
+    return p;
+  }
+  function multiplier(value) {
+    const z=whole(value,"multiplier",-1000000,1000000);
+    if(!z) reject("Zero is not a legal multiplier. Its valuation has no finite maximum.");
+    return z;
+  }
+  function menuInput(data) {
+    const p=prime(data.p);
+    const s=data.list.trim();
+    if(s && !/^[+-]?\d+(?:(?:\s*,\s*|\s+)[+-]?\d+)*$/.test(s)) reject("Separate whole numbers with single commas or spaces. Do not leave a blank item.");
+    const menu=s?s.split(/[\s,]+/).map(multiplier):[];
+    if(menu.length>16) limit("Up to 16 menu entries are supported.");
+    const probe=multiplier(data.probe);
+    return {p,menu,probe};
+  }
+  function valuation(z,p) {
+    let v=0;
+    check(z!==0,"Valuation requires a nonzero input");
+    while (z%p===0) { z/=p; v++; }
+    return v;
+  }
+  function clock(m,z,p) {
+    // Count the zero fibre and the image in separate passes.
+    if (m>1000000) return null;
+    const d=z%m;
+    let kernel=0;
+    for(let i=0;i<m;i++) if((i*d)%m===0) kernel++;
+    const image=new Uint8Array(m);
+    let size=0;
+    for(let i=0;i<m;i++) {
+      const y=((i*d)%m+m)%m;
+      if(!image[y]) { image[y]=1;size++; }
+    }
+    const index=m/size;
+    check(kernel===gcd(m,Math.abs(z)) && Number.isInteger(index),"Clock count inconsistent");
+    return {kernel,size,index,k:valuation(kernel,p),j:valuation(index,p)};
+  }
+  function menuRun(data) {
+    const {p,menu,probe}=menuInput(data);
+    const cap=Math.max(0,...menu.map(z=>valuation(z,p)));
+    const first=p**(cap+2), near=p**(cap+1);
+    const predicted=data.predict.trim()?whole(data.predict,"predicted power",1,Number.MAX_SAFE_INTEGER):null;
+    const list=[...new Set([...menu,probe,near,first])];
+    const counts=[], results=[];
+    const large=first>1000000;
+    for (const z of list) {
+      const v=valuation(z,p), pair=[];
+      for (const [i,m] of [near,first].entries()) {
+        const val=Math.min(cap+1+i,v), c=clock(m,z,p);
+        if(c) {
+          check(c.k===val&&c.j===val,"Clock disagrees with the formula");
+          counts.push([z,i?"B":"A",m,c.kernel,c.size,c.index]);
+          pair.push(`(${c.k}, ${c.j})`);
+        } else pair.push(`(${val}, ${val})*`);
+      }
+      results.push([z,v,...pair,"(0, 0)","(0, 0)"]);
+    }
+    const result=Number(valuation(probe,p)>cap+1);
+    let out=`<h3>Depths ${cap+1} and ${cap+2}. First separating power ${first}.</h3>`+
+      `<p>Menu valuations at ${p} are ${menu.length?menu.map(z=>valuation(z,p)).join(", "):"absent"}. The cap is ${cap}. The extra question at ${probe} ${result?"separates":"does not separate"} this pair. The multiplier ${near} still gives the same readings.</p>`;
+    if(predicted!==null) {
+      const exponent=valuation(predicted,p);
+      out+=note(predicted===first?"Your forecast of "+first+" is exact.":
+        p**exponent!==predicted?"Your forecast is not a power of "+p+". Compare adjacent exponents.":
+        predicted<first?"That power is too early. The exponents still agree.":
+        "That power works, but the records already differ at "+first+".");
+    }
+    if(large) out+=note("Unsupported enumeration above 1,000,000 clock positions. A star marks an exact formula prediction only. No enumerated result is claimed for that clock.",true);
+    out+=table("Readings in exponents · (kernel, image loss)",["Multiplier","Factors","<b class='one'>Original A</b>","<b class='two'>Original B</b>","Rebuilt A","Rebuilt B"],results,r=>r[0]===probe);
+    if(counts.length) out+=table("Independent finite counts",["Multiplier","Clock","Positions","To zero","Outputs","Index"],counts,r=>r[0]===probe);
+    out+=note("The zero entries for rebuilt groups use bijectivity on covered points. They are theorem values. The clock models the extra summand of an original group only.");
+    const steps=times(cap+3,i=>{
+      const k=i+1;
+      return [k,p**k,Math.min(k,cap+1),Math.min(k,cap+2),k];
+    });
+    out+=`<details><summary>Ask powers until the first shortfall</summary>${table("Compare the first reading with the exponent",["Exponent","Power","Original A","Original B","Uncapped"],steps)}
+      <p>A stops at exponent ${cap+2}. B needs one more step, exponent ${cap+3}. An always-uncapped reply never stops the search.</p></details>`;
+    return [result,out];
+  }
+  function points(data) {
+    const lines=data.rows.trim().split(/\s+/), n=lines.length;
+    if(n>8) limit("Up to eight rows are supported.");
+    if(lines.some(s=>s.length!==n||!/^[01]+$/.test(s))) reject("Use a square of zeros and ones. For three rows each needs three bits.");
+    const diag=lines.map((s,i)=>s[i]).join(""), flip=lines.map((s,i)=>1-Number(s[i])).join("");
+    const prediction=data.bits.trim();
+    if(prediction&&(!/^[01]+$/.test(prediction)||prediction.length!==n))
+      reject("Predict one bit per row or leave the forecast blank.");
+    const disagreement=[...prediction].findIndex((v,i)=>v!==flip[i]);
+    const verdict=prediction?(disagreement<0?"Your string agrees.":"Recheck the diagonal in row "+(disagreement+1)+"."):"Compare your written prediction.";
+    check(!lines.includes(flip),"Diagonal did not change");
+    const rows=lines.map((s,i)=>[i+1,...[...s].map((v,k)=>i===k?`<b class="two">[${v}]</b>`:v),flip[i]]);
+    const out=`<h3>Missing subset ${flip}</h3><p>The diagonal ${diag} changes to ${flip}. The new subset disagrees with every given row at that row’s own position. ${verdict}</p>`+
+      table("Brackets mark the diagonal",["Row",...times(n,i=>i+1),"New bit"],rows)+
+      note("The covered pair preserves all the marked measurements. The number of original points can differ. The finite table illustrates the diagonal step only.");
+    return [0,out];
+  }
+
+  const experiments={cut,window:windowTrial,ruler,ceiling,patches,menu:menuRun,points};
+  const resets=[];
+  function historyFor(section,initial,draw) {
+    const buttons=all(section,"[data-do]").filter(b=>!b.closest(".challenge")||section===b.closest(".challenge"));
+    let entries=[initial], index=0, dirty=false;
+    const sync=()=>{
+      for(const button of buttons) {
+        if(button.dataset.do==="undo") button.disabled=!dirty&&index===0;
+        if(button.dataset.do==="redo") button.disabled=dirty||index===entries.length-1;
+      }
+    };
+    const show=()=>{dirty=false;draw(entries[index]);sync();};
+    const reset=()=>{entries=[initial];index=0;show();};
+    resets.push(reset);
+    const commit=item=>{
+      entries=entries.slice(0,index+1);
+      entries.push(item);
+      if(entries.length>41) entries.splice(1,1);
+      index=entries.length-1;
+      show();
+    };
+    const actions={
+      reset,
+      undo(){if(!dirty)index=Math.max(0,index-1);show();},
+      redo(){if(!dirty)index=Math.min(entries.length-1,index+1);show();}
+    };
+    for (const b of buttons) {
+      const fn=actions[b.dataset.do];
+      if(fn) b.addEventListener("click",fn);
+    }
+    show();
+    return {commit,edit(){dirty=true;sync();}};
+  }
+  function startBoard() {
+    const section=document.getElementById("question");
+    const note=el(section,"#gap-note"),buttons=all(section,"[data-gap]");
+    const board=el(section,".start-board"),initial=board.innerHTML;
+    const first=el(section,".first-hand svg");
+    const choices={
+      "0":"The right column would fill the square, but it misses the first domino completely. Reject this placement. A fresh overlap needs one cell.",
+      "1/2":"Repeated cells leave a half empty. The overlap is two cells. Reject the repeat and try a row.",
+      "1/4":"Yes. A row overlaps one of the four cells. It adds one cell, leaving one quarter empty."
+    };
+    const log=historyFor(section,null,value=>{
+      buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.gap===value)));
+      note.dataset.kind=value==="1/4"?"yes":value?"retry":"";
+      note.textContent=value?choices[value]:"Diagonals are illegal. You may turn the domino.";
+      section.classList.toggle("answered",Boolean(value));
+      if(!value) {board.innerHTML=initial;return;}
+      const drawing=first.cloneNode(true);
+      drawing.removeAttribute("aria-labelledby");
+      drawing.setAttribute("aria-label","Repeat leaves half of the square empty. A fresh placement leaves a quarter.");
+      all(drawing,"[id]").forEach(node=>node.removeAttribute("id"));
+      board.replaceChildren(drawing);
+    });
+    buttons.forEach(b=>b.addEventListener("click",()=>log.commit(b.dataset.gap)));
+  }
+  function sealedPiece() {
+    const box=el(document,".challenge");
+    const cases=[[1,2],[4,9],[2,3],[1,1],[0,1],[2,4]];
+    const initial={k:0,asked:[false,false],bet:null};
+    const queries=all(box,"[data-query]"), bets=all(box,"[data-bet]");
+    const names=["below","equal","above"];
+    let state;
+    const log=historyFor(box,initial,item=>{
+      state=item;
+      const {k,asked,bet}=state,[a,b]=cases[k],answers=[2*a>=b,2*a>b];
+      const bits=asked.map((yes,i)=>yes?answers[i]:null);
+      const possible=[0,1,2].filter(i=>(bits[0]===null||bits[0]===(i>=1)) &&
+        (bits[1]===null||bits[1]===(i>1)));
+      const shown=bits.map((v,i)=>(i?"S":"W")+" · "+(v===null?"unasked":v?"yes":"no"));
+      el(box,".readings").textContent="Piece "+(k+1)+" of "+cases.length+" — "+shown.join(" / ");
+      const known=possible.length===1, concluded=bet!==null&&known;
+      let message=asked.some(Boolean)?"What follows from these replies?":"Ask about the weak or the strict list.";
+      if(bet!==null) {
+        if(known) {
+          message=(bet===possible[0]?"Correct. ":"Look again. ")+"The only possible comparison is “"+names[possible[0]]+
+            "”. The piece was "+a+"/"+b+". You spent "+asked.filter(Boolean).length+" of two questions.";
+        } else {
+          message=(bet===3?"Correct. The answers ":"Too early. The answers ")+possible.map(i=>"“"+names[i]+"”").join(" and ")+
+            " are both still possible. Ask the other question.";
+        }
+      }
+      el(box,".decision").textContent=message;
+      queries.forEach((q,i)=>q.disabled=asked[i]||concluded);
+      bets.forEach((button,i)=>{
+        button.disabled=concluded||!asked.some(Boolean);
+        button.setAttribute("aria-pressed",String(bet===i));
+      });
+    });
+    queries.forEach((q,i)=>q.addEventListener("click",()=>{
+      const asked=state.asked.slice();asked[i]=true;
+      log.commit({...state,asked,bet:null});
+    }));
+    bets.forEach((q,bet)=>q.addEventListener("click",()=>log.commit({...state,bet})));
+    el(box,'[data-do="next"]').addEventListener("click",()=>log.commit({...initial,k:(state.k+1)%cases.length}));
+  }
+  function initBench(key,calculate) {
+    const section=document.getElementById(key);
+    const fields=all(section,"input,select");
+    const read=()=>Object.fromEntries(fields.map(f=>[f.name,f.value]));
+    const result=el(section,".result"),status=el(section,".status"),guess=el(section,'[name="guess"]');
+    const initial={data:read(),checked:false};
+    const statusText=(s,k="")=>{status.textContent=s;status.dataset.kind=k;};
+    function clear() {
+      section.classList.remove("answered");
+      if(key==="menu") {
+        el(section,".timing").classList.remove("turned");
+        el(section,"[data-do=turn]").setAttribute("aria-expanded","false");
+      }
+      result.replaceChildren();
+      statusText("Choose a prediction, then check it.");
+    }
+    function warn(e) {
+      if(e instanceof Invalid) statusText("Invalid input. "+e.message,"error");
+      else if(e instanceof Unsupported) statusText("Unsupported calculation. "+e.message,"unsupported");
+      else {
+        statusText("The calculation stopped. Follow the hand check below.","error");
+        section.classList.add("answered");
+        throw e;
+      }
+    }
+    function draw({data,checked}) {
+      for(const f of fields) f.value=data[f.name];
+      clear();
+      if(!checked)return;
+      try {
+        const [truth,output]=calculate(data);
+        let message;
+        if(truth===null) message="No decision within this calculator’s budget.";
+        else if(data.guess==="own") message="Compare your written prediction with the calculation.";
+        else {
+          const question=key==="points"?"catalogue prediction":key==="menu"?"extra multiplier prediction":"prediction";
+          message=(String(truth)===data.guess?"Your "+question+" agrees. ":"Check your "+question+". ")+
+            "The answer is “"+guess.options[truth+1].text+"”.";
+        }
+        const summary=fields.map(f=>{
+          const caption=f===guess?"Prediction":f.name==="predict"?"First power forecast":f.name==="bits"?"Bit forecast":f.labels[0].textContent;
+          const value=f.tagName==="SELECT"?f.selectedOptions[0].textContent:f.value.trim();
+          return text(caption)+" = "+text(value||(["bits","predict"].includes(f.name)?"on paper":"empty"));
+        }).join(" · ");
+        result.innerHTML=`<p class="snapshot">${summary}</p>`+output;
+        statusText(message,truth===null?"unsupported":"ok");
+        section.classList.add("answered");
+      } catch(e) {warn(e);}
+    }
+    const log=historyFor(section,initial,draw);
+    const pending=data=>log.commit({data:{...data,guess:""},checked:false});
+    el(section,'[data-do="hand"]').addEventListener("click",()=>{
+      section.classList.add("answered");
+      el(section,".hand").focus();
+    });
+    const run=()=>{
+      if(!guess.value) {
+        clear();
+        statusText("Choose a prediction or record one on paper first.","error");
+        guess.focus();
+        return;
+      }
+      log.commit({data:read(),checked:true});
+    };
+    for(const f of fields) {
+      const change=()=>{clear();log.edit();
+        if(f!==guess && !["bits","predict"].includes(f.name)) {
+          guess.value="";
+          if(key==="menu") el(section,"[name=predict]").value="";
+          if(key==="points") el(section,"[name=bits]").value="";
+        }
+        if(guess.value) statusText("Prediction recorded. Check it when ready.");};
+      f.addEventListener("input",change);
+      if(f.tagName==="SELECT") f.addEventListener("change",change);
+      if(f.tagName==="INPUT") f.addEventListener("keydown",e=>{
+        if(e.key==="Enter"){e.preventDefault();run();}
+      });
+    }
+    el(section,'[data-do="run"]').addEventListener("click",run);
+    el(section,'[data-do="preset"]').addEventListener("click",()=>pending(practice[key]));
+    for(const b of all(section,"[data-delta]")) b.addEventListener("click",()=>{
+      const data=read();
+      try {
+        const next=whole(data.v,"ceiling",0,8)+Number(b.dataset.delta);
+        if(next<0) reject("A ceiling cannot be negative.");
+        if(next>8) limit("This drawing supports ceilings up to 8.");
+        pending({...data,v:String(next)});
+      } catch(e) {clear();log.edit();warn(e);}
+    });
+    if(key==="menu") el(section,"[data-do=turn]").addEventListener("click",event=>{
+      const expanded=el(section,".timing").classList.toggle("turned");
+      event.currentTarget.setAttribute("aria-expanded",String(expanded));
+    });
+    if(key==="menu") el(section,'[data-do="announce"]').addEventListener("click",()=>{
+      const data=read();
+      try {
+        const {menu,probe}=menuInput(data);
+        if(menu.includes(probe)) reject("That multiplier is already announced. Enter a different one.");
+        if(menu.length===16) limit("Adding an extra entry would exceed 16.");
+        pending({...data,list:[...menu,probe].join(" "),predict:""});
+        statusText("A new pair will be chosen. Predict again before counting. Undo returns to the previous pair.");
+      } catch(e) {clear();log.edit();warn(e);}
+    });
+  }
+
+  // Keep the static worksheet until all controls and all input presets are usable.
+  try {
+    if (typeof BigInt!=="function" || typeof practice!=="object") return;
+    startBoard();
+    sealedPiece();
+    for(const [key,calculate] of Object.entries(experiments)) {
+      check(practice[key],"Missing input example");
+      initBench(key,calculate);
+    }
+    el(document,".rail .reset").addEventListener("click",()=>{
+      resets.forEach(reset=>reset());
+      location.hash="question";
+      document.getElementById("question").focus();
+    });
+    // Print the full test and search tables. Preserve the reader's choices afterwards.
+    let closed=[];
+    window.addEventListener("beforeprint",()=>{
+      closed.push(...all(document,".result > details:not([open])"));
+      closed.forEach(t=>{t.open=true;});
+    });
+    window.addEventListener("afterprint",()=>{
+      closed.forEach(t=>{t.open=false;});
+      closed=[];
+    });
+    document.documentElement.classList.add("ready");
+  } catch (error) {
+    document.documentElement.classList.remove("ready");
+    console.error(error);
+  }
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

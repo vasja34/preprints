@@ -43,11 +43,11 @@
 <section id="plane" tabindex="-1" aria-labelledby="opening">
  <div class="spread cover intro lab-opening">
   <div class="story opening-copy">
-   <p class="kicker">Ω-rank tomography &nbsp;·&nbsp; Ω′</p>
+   <p class="kicker">Two lengths · One missing sign</p>
    <h1 id="opening">Which way does the arrow lean?</h1>
-   <p class="standfirst">The blue arrow is one step long. Its plum partner slants upwards. Together they span a parallelogram of area one.</p>
-   <p>Each question buys one exact number. The two squared lengths come back as <b>1 and 2</b>. The plum tip must be one step above the line. Which side of the centre can it be on?</p>
-   <p class="guide-note">Choose a side. Then test a sector of the dial to see which arrows accept it.</p>
+   <p class="standfirst">A friend hides two arrows. Choose a walk along them. Your friend tells you the squared distance from start to finish. How many answers will reveal the lengths and angle?</p>
+   <p>Draw the blue step to the right. It is one square long. The plum tip is one square up, so the parallelogram has area one. Their squared lengths are <b>1 and 2</b>. Each question gives one exact number.</p>
+   <p class="guide-note">Which tips fit? Make a prediction. Then try walking along the blue arrow first and the plum arrow second.</p>
    <div class="live row guess" role="group" aria-label="Predict which tips fit the readings">
     <button data-set="guess" data-v="-1">Only left</button><button data-set="guess" data-v="1">Only right</button><button data-set="guess" data-v="2">Either side</button>
    </div>
@@ -167,6 +167,27 @@
   </figure>
  </div>
  <noscript><p class="outcome">Static reading. All examples and links below work on paper. Enable JavaScript to change the drawings.</p></noscript>
+ <div class="idea-pair">
+  <div>
+   <h2>Why pay for a third answer?</h2>
+   <p>A step left cancels the blue step. A step right doubles it. Either walk ends one square up. The squared distance from the start is <b>1 or 5</b>, so a third answer tells us which drawing is right.</p>
+   <p>Could we replace the plum length with the reading for the walk? If that reading is two, the plum arrow might point straight up or go two squares left and one up. <a href="#tie">Try changing the walk</a>.</p>
+   <p>For pairs with signed area one, even a clever choice of the second length can leave two possibilities. In the worst case three answers are necessary. Two suffice if we can ask how often both arrows face a spinning needle together.</p>
+  </div>
+  <figure>
+   <svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 202" role="img" aria-label="Follow the blue step and then the plum step. The left endpoint is directly above the start. The right endpoint is two squares across and one up. The dashed distances have squares one and five.">
+<title>One walk, two possible endpoints</title>
+<desc>Follow the blue step and then the plum step. The left endpoint is directly above the start. The right endpoint is two squares across and one up. The dashed distances have squares one and five.</desc>
+<rect width="520" height="202" rx="8" fill="#f8f6ef"/>
+<path d="M260 15V187" stroke="#c7d0d2" stroke-width="1.5"/>
+<g font-family="Arial, sans-serif" font-size="21" fill="#192b36" text-anchor="middle">
+<g transform="translate(0 0)"><text x="130" y="32" font-weight="600">Left</text><path d="M50 67H210" stroke="#c7d0d2" stroke-width="1" fill="none"/><path d="M50 121H210" stroke="#c7d0d2" stroke-width="1" fill="none"/><path d="M76 48V140" stroke="#c7d0d2" stroke-width="1" fill="none"/><path d="M130 48V140" stroke="#c7d0d2" stroke-width="1" fill="none"/><path d="M184 48V140" stroke="#c7d0d2" stroke-width="1" fill="none"/><path d="M76 121L76 67" stroke="#126965" stroke-width="3.3" fill="none" stroke-dasharray="5 4"/><circle cx="76" cy="121" r="4" fill="#244d88"/><path d="M76 121H122" stroke="#244d88" stroke-width="4.2" fill="none"/><path d="M130 121l-12 -5.5v11Z" fill="#244d88"/><path d="M130 121L81 72" stroke="#71426e" stroke-width="4.2" fill="none"/><path d="M76 67l4 13 9 -9Z" fill="#71426e"/><circle cx="76" cy="67" r="11" stroke="#126965" stroke-width="1.8" fill="none"/><text x="130" y="182" font-weight="600">0² + 1² = 1</text></g>
+<g transform="translate(260 0)"><text x="130" y="32" font-weight="600">Right</text><path d="M50 67H210" stroke="#c7d0d2" stroke-width="1" fill="none"/><path d="M50 121H210" stroke="#c7d0d2" stroke-width="1" fill="none"/><path d="M76 48V140" stroke="#c7d0d2" stroke-width="1" fill="none"/><path d="M130 48V140" stroke="#c7d0d2" stroke-width="1" fill="none"/><path d="M184 48V140" stroke="#c7d0d2" stroke-width="1" fill="none"/><path d="M76 121L184 67" stroke="#126965" stroke-width="3.3" fill="none" stroke-dasharray="5 4"/><circle cx="76" cy="121" r="4" fill="#244d88"/><path d="M76 121H122" stroke="#244d88" stroke-width="4.2" fill="none"/><path d="M130 121l-12 -5.5v11Z" fill="#244d88"/><path d="M130 121L179 72" stroke="#71426e" stroke-width="4.2" fill="none"/><path d="M184 67l-4 13 -9 -9Z" fill="#71426e"/><circle cx="184" cy="67" r="11" stroke="#126965" stroke-width="1.8" fill="none"/><text x="130" y="182" font-weight="600">2² + 1² = 5</text></g>
+</g>
+</svg>
+   <figcaption>Follow blue, then plum. The ring marks the endpoint. Square the dashed distance by adding the squares of the horizontal and vertical steps. <a href="#budget">See what happens with more pairs</a>.</figcaption>
+  </figure>
+ </div>
  <div class="split-notes">
   <div><h3>Turn a needle once</h3><p>Each arrow faces the needle for half a turn. That half is a <b>cut at zero</b>. The two individual probabilities of one half tell you nothing about the lean. In the dial experiment a thick outer arc marks where both say yes at the same time.</p></div>
   <div><h3>Change the second question</h3><p>Keep the blue length. Replace the plum length by the shared fraction. An opening of 135° leaves 45° of overlap. An opening of 45° leaves 135°. Draw the ray for that opening. Where it crosses the line one step above blue, you have found the tip in two answers. With lengths alone the squared length of the sum would take a third answer.</p></div>
@@ -832,12 +853,33 @@
   <p><b>First check.</b> Two steps south for y₂ would give y₁ a step of 3, costing 9 of its 4 squares. Two north gives a step of −1. The sum x₁ + y₁ then has squared length 7 or 3. Ask for that sum to tell them apart.</p>
   <p><b>Second check.</b> On the unit y₂ the diagonal shadow √3/2 gives east plus north equal to 3/√6. Subtract the eastward component. The perpendicular squares now use 5/6. Restore y₂ to length √6. The 1/3 share gives a positive shadow 1/2 for y₁. Its three known squares take three quarters of the total. Its length is 2. You can already predict 7.</p>
  </div>
+ <div class="panel" id="new-receipt">
+  <h3>Bring six readings</h3>
+  <p>Use this separate calculator with the four arrows hidden. Type the squared lengths of x₁, x₂, x₁ + x₂, y₁, y₂, x₁ + y₂. Predict the possible totals for x₁ + y₁ before tracing. Start with 1, 2, 5, 4, 6, 9. Try 1, 2, 5, 7, 6, 11 next. Then replace only 7 by 2. Should you pay for another answer?</p>
+  <form id="receipt-form" class="live">
+   <label for="energies">Six whole numbers from 1 to 50</label>
+   <div class="row">
+    <input id="energies" name="energies" type="text" maxlength="64" autocomplete="off" spellcheck="false" value="1, 2, 5, 4, 6, 9">
+    <button class="primary" type="submit">Trace the branches</button>
+    <button type="button" id="restore-energies">Reset example</button>
+   </div>
+   <p id="receipt-answer" role="status" aria-live="polite">Predict the number of surviving tables, then trace the branches.</p>
+  </form>
+  <p class="worksheet">On paper the first example gives B₁₂ = 1. The two choices leave 1 and −7 for B₁₁². The surviving branch predicts 7 or 3. Try 1, 2, 5, 7, 6, 11 and predict again. Now B₁₂ = 2. The two slopes 1 and 3 leave 4 and −4 for the missing square. The two signs predict 12 and 4. With 3 instead of 7 only the zero root survives. With 2 instead of 7 the squares are −1 and −9. Stop before paying for another reading.</p>
+  <details><summary>Why does a branch disappear?</summary>
+   <p>Call the six readings a, d, r, c, e, f. Expanding the squared lengths of the sums gives b = (r − a − d)/2 and u = (f − a − e)/2. These are the dot products of x₁ with x₂ and y₂ respectively. Write Δ = ad − b².</p>
+   <p>Let t be the dot product of x₂ with y₂, the second diagonal entry of the cross block B. The second column accounts for the energy e through Δe = du² − 2but + at² + a. Multiply by a and complete the square. You get (a t − b u)² = Δ(a e − u²) − a². Try both signs for a positive square, one root for zero and none for a negative square.</p>
+   <p>Here u = B₁₂. For each t, transfer s = (du − bt)/Δ by symmetry of S = A⁻¹B. The missing dot product is B₂₁ = (b B₁₁ + Δs)/a. In the first example it is 0 or −2, so copying B₁₂ = 1 across fails. What remains for the first diagonal is B₁₁² = ac − ad/Δ − Δs². Discard a negative square. For each surviving sign predict a + c + 2B₁₁. The sum reveals the answer if all predictions differ.</p>
+   <p class="small">This calculator stops if the first quadratic needs an irrational root. It can display a radical in the final step. The <a href="src/python/reconstruction.py">Python decoder</a> requires rational roots at every step. If different tables predict the same sum, use §12, step 3 to find a separating walk. For irrational entries work on paper using the Column algorithm link below.</p>
+  </details>
+ </div>
+
  <details><summary>How to build the list of survivors in any size</summary>
   <p>The first lengths and sums give the first block A. The partner lengths give its opposite diagonal Cⱼⱼ. Each chosen cross sum gives a dot product Bᵢⱼ for i &lt; j. Work from the last column of S = A⁻¹B back to the first. The lower part of each column is copied from the row of S already completed.</p>
   <p>Set P to the first j rows and columns of A. Choose W with that lower part and zeros in the first j entries of AW. Put the j − 1 known cross products and an unknown t into a column h. Solve hᵀP⁻¹h = Cⱼⱼ − (A⁻¹)ⱼⱼ − WᵀAW. Keep each distinct real root once. Add P⁻¹h to the first j entries of W to get that column of S.</p>
   <p>Reassemble each table. Try integer walks on these candidate tables for free until all predicted answers differ. Only then ask the device once. If just one table remains you can stop. The fixed lists in <a href="#fixed">the next comparison</a> use different labels.</p>
  </details>
- <p class="links"><a href="symplectic-tomography-companion.pdf#page=15">Draw both walks · p. 15</a><a href="symplectic-tomography-companion.pdf#page=16">Recover the scale · p. 16</a><a href="symplectic-tomography.pdf#page=19">Column algorithm · p. 19</a><a href="symplectic-tomography.pdf#page=20">Two transcripts · p. 20</a><a href="src/python/reconstruction.py">Run the energy decoder</a></p>
+ <p class="links"><a href="symplectic-tomography-companion.pdf#page=15">Draw both walks · p. 15</a><a href="symplectic-tomography-companion.pdf#page=16">Recover the scale · p. 16</a><a href="symplectic-tomography.pdf#page=19">Column algorithm · p. 19</a><a href="symplectic-tomography.pdf#page=20">Two transcripts · p. 20</a><a href="src/python/reconstruction.py">Run the energy decoder</a><a href="src/python/reference.py">Compare the mixed decoder</a></p>
 </section>
 
 <section id="ruler" tabindex="-1" aria-labelledby="ruler-title">
@@ -963,7 +1005,7 @@
  <details class="unit-check"><summary>See one change of units on the tilted table</summary>
   <p>For the two-pair table whose unasked sum gave 7, try the second fixed label (0, 2, 1, −1). Use 2x₂ + y₁ − y₂. Its steps are (2, −1, 1, −2), giving energy 10. Its <em>label</em> has square 0 + 4 + 1 + 1 = 6. Divide the label by √6 and its measured energy becomes 10/6 = 5/3. You can undo that change exactly when the answers are exact.</p>
  </details>
- <p class="links"><a href="symplectic-tomography.pdf#page=13">Stability proof · p. 13</a><a href="symplectic-tomography.pdf#page=23">Fixed list check · p. 23</a><a href="tests/data/designs.json">All 44 directions</a><a href="src/lean/SymplecticTomography/IndexBound.lean">Lean · stable_of_invertible</a></p>
+ <p class="links"><a href="symplectic-tomography.pdf#page=13">Stability proof · p. 13</a><a href="symplectic-tomography.pdf#page=24">Fixed list check · p. 24</a><a href="tests/data/designs.json">All 44 directions</a><a href="src/lean/SymplecticTomography/IndexBound.lean">Lean · stable_of_invertible</a></p>
 </section>
 
 <section id="limits" tabindex="-1" aria-labelledby="edge-title">
@@ -1064,7 +1106,7 @@
   <p>At height <i>t</i>, an arrow of length ℓ has rank 1 − Φ(t/ℓ). Here Φ gives the fraction to the left of a point on the standard bell curve. The lengths 1 and √2 give the same two curves in either drawing. A shared cut measures the angle between the arrows. The same needle tests both, so multiplying the two probabilities as if they were independent fails.</p>
   <p>The free records are a thought experiment about the <b>original arrows separately</b>. A length of their sum already distinguishes the two tips. The <a href="#tie">moving tie</a> explains the stronger obstruction for arbitrary walks. For the full problem we charge for every rank, including single cuts.</p>
  </details>
- <p class="links"><a href="symplectic-tomography-companion.pdf#page=12">Read the curves · p. 12</a><a href="symplectic-tomography.pdf#page=15">Build the flat · p. 15</a><a href="symplectic-tomography.pdf#page=17">The two records · p. 17</a><a href="src/lean/SymplecticTomography/IndividualRanks.lean">Lean · no_decoder</a></p>
+ <p class="links"><a href="symplectic-tomography-companion.pdf#page=12">Read the curves · p. 12</a><a href="symplectic-tomography.pdf#page=16">Build the flat · p. 16</a><a href="symplectic-tomography.pdf#page=17">The two records · p. 17</a><a href="src/lean/SymplecticTomography/IndividualRanks.lean">Lean · no_decoder</a></p>
 </section>
 
 <section id="read" tabindex="-1" aria-labelledby="end-title">
@@ -1080,7 +1122,7 @@
    <ul class="reading">
     <li><a href="symplectic-tomography-companion.pdf">Which Way Does the Arrow Lean?</a></li>
     <li><a href="symplectic-tomography.pdf">Why One More Measurement Is Unavoidable with Lengths Alone. Symplectic Tomography from Local Ranks in an Absolute Shtuka</a></li>
-    <li><a href="symplectic-tomography.pdf#page=21">Conclusions and open questions</a> · <a href="symplectic-tomography.pdf#page=25">References</a></li>
+    <li><a href="symplectic-tomography.pdf#page=21">Conclusions and open questions</a> · <a href="symplectic-tomography.pdf#page=26">References</a></li>
     <li><a href="src/lean/results.csv">Proof index</a> · <a href="src/lean/README.md">Lean guide</a></li>
     <li><a href="visualizations/README.md">Inputs and units</a> · <a href="tests/README.md">Reproduction checks</a></li>
    </ul>

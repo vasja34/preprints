@@ -285,6 +285,9 @@ def test_no_script(browser, tmp_path):
         page = context.new_page()
         page.goto(READER.as_uri())
         assert "Static view" in page.inner_text("#static-book")
+        assert "A (2, 5) and B (3, 6)" in page.inner_text("#static-book")
+        assert page.is_visible("#origin-answer") and page.is_hidden("#origin-toggle")
+        assert page.locator("#origin-answer span").all_text_contents() == ["1 + 0 = 1", "1 + 1 = 2"]
         assert "×27" in page.inner_text("#object .only-static")
         assert "5/8 separates" in page.inner_text("#grid-next")
         assert page.is_visible("#grid-example") and "A = 1/2 and B = 5/8" in page.inner_text("#grid-example")
@@ -319,6 +322,7 @@ def test_no_script(browser, tmp_path):
         page = context.new_page()
         page.goto(static.as_uri())
         assert page.is_visible("#static-book") and "×27" in page.inner_text("#static-book")
+        assert page.is_visible("#origin-answer") and page.is_hidden("#origin-toggle")
         assert page.is_visible("#grid-example") and "5/8" in page.inner_text("#grid-example")
         assert not page.locator(".live:visible").count()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
@@ -334,6 +338,7 @@ def test_print_and_contrast(page):
     for paper in ("A4", "Letter"):
         pdf = PdfReader(io.BytesIO(page.pdf(format=paper, print_background=True)))
         result = " ".join(" ".join(p.extract_text().split()) for p in pdf.pages)
+        assert "1+0=1" in result.replace(" ", "") and "1+1=2" in result.replace(" ", "")
         for phrase in ("Standard normal readings", "illustration modulo", "Exact sums", "and its square", "rational space", "How much do two halves share?"):
             assert phrase in result
         assert page.locator("details[open]").count() == 1
@@ -360,11 +365,13 @@ def test_shared_state_and_back(page, tmp_path):
     page.locator("#weight-a").fill("11")
     page.locator("#weight-b").fill("14")
     page.click("#next-shift")
+    page.locator("#origin-toggle").press("Enter")
     other = tmp_path / "second.html"
     other.write_text("<title>Page two</title>")
     page.goto(other.as_uri())
     page.go_back()
     page.wait_for_function("document.querySelector('#upper-route').textContent.startsWith('1U')")
+    assert page.is_visible("#origin-answer")
     assert [page.input_value("#"+key) for key in ("layers", "power", "profile-size", "weight-a", "weight-b")] == [
         "4", "5", "4", "11", "14"]
     assert page.inner_text("#depth-pair") == "4 and 5"
@@ -616,10 +623,44 @@ def test_structure_follows_the_experiments(page, width):
     assert page.input_value("#atlas-size") == "2"
 
 
+def test_origin_indices(page):
+    page.goto(READER.as_uri()+"#origin-test")
+    toggle = page.locator("#origin-toggle")
+    assert toggle.get_attribute("aria-expanded") == "false" and page.is_hidden("#origin-answer")
+    assert page.locator("#origin-test .origin-given").first.locator("span").all_text_contents() == ["1", "1"]
+    toggle.press("Enter")
+    assert toggle.get_attribute("aria-expanded") == "true" and page.is_visible("#origin-answer")
+    for value, width in ((0, "1"), (4, "2"), (3, "1¾")):
+        page.fill("#profile-size", str(value))
+        assert page.inner_text("#width-size") == width
+    page.select_option("#depth-prime", "7")
+    page.fill("#probes", "7 49")
+    page.click("#probes-test")
+    assert page.text_content("#probe-a") == "Depth 2"
+    assert page.inner_text("#origin-test .kicker").lower().endswith("prime 3")
+    assert page.locator("#origin-answer span").all_text_contents() == ["1 + 0 = 1", "1 + 1 = 2"]
+    for width in (280, 320, 390, 960, 961, 1024, 1505):
+        page.set_viewport_size({"width":width,"height":800})
+        assert page.locator("#origin-test, .origin-given, .origin-given span").evaluate_all(
+            "items => items.every(el => el.scrollWidth <= el.clientWidth + 1)")
+    toggle.press("Space")
+    assert page.is_hidden("#origin-answer")
+    for action in ("#reset-profiles", "#reset-all"):
+        toggle.press("Enter")
+        page.click(action)
+        assert toggle.get_attribute("aria-expanded") == "false" and page.is_hidden("#origin-answer")
+    page.emulate_media(media="print")
+    assert page.is_visible("#origin-answer") and page.is_hidden("#origin-toggle")
+
+
 def test_notebooks(page):
+    assert page.locator(".book-row .book-label").all_text_contents() == ["A Depth 2", "B Depth 4"]
+    assert page.locator(".book-row").evaluate_all(
+        "rows => rows.map(r => getComputedStyle(r).color)") == ["rgb(148, 223, 207)", "rgb(255, 188, 140)"]
     for n, (a, b) in enumerate([(1, 1), (2, 2), (2, 3), (2, 4), (2, 4)], 1):
         page.click(f"button[data-power='{n}']")
         assert page.inner_text("#book-answer").startswith(f"At ×{3**n} ")
+        assert page.inner_text("#book-pairs") == f"Full pairs at ×{3**n} · A ({a}, {n+a}) · B ({b}, {n+b})"
         assert page.locator("button[data-power][aria-pressed=true]").count() == 1
         for label, k in zip("ab", (a, b)):
             assert page.inner_text("#read-" + label) == str(k)
@@ -692,6 +733,9 @@ def test_build_new_pair_from_list(page):
     assert rows()[-1] == ["27","3","(3, 6)","(3, 6)"]
     page.click("#probes-test")
     assert rows()[-1] == ["81","4","(3, 7)","(4, 8)"]
+    page.fill("#probes","12 45 81")
+    page.click("#probes-test")
+    assert rows()[-1] == ["243","5","(4, 9)","(5, 10)"]
     for p in PRIMES:
         page.select_option("#depth-prime",str(p))
         page.fill("#probes", f"-1, {-p**3} {p**3 * 2}")

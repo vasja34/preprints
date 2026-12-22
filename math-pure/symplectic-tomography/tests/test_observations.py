@@ -25,7 +25,7 @@ TITLES = {
     PAPER: "Why One More Measurement Is Unavoidable with Lengths Alone. Symplectic Tomography from Local Ranks in an Absolute Shtuka",
     GUIDE: "Which Way Does the Arrow Lean?",
 }
-OUTLINES = {PAPER: [1, 3, 4, 5, 7, 7, 9, 11, 12, 14, 18, 19, 20, 21, 21, 22, 23, 25],
+OUTLINES = {PAPER: [1, 3, 4, 5, 7, 7, 9, 11, 12, 15, 18, 19, 20, 21, 22, 23, 24, 26],
             GUIDE: [1, 2, 3, 4, 5, 7, 8, 9, 10, 10, 11, 12, 13, 14, 15, 17, 17]}
 COUNTS = {"four": 8, "ties": 25, "disk": 81, "budgets": 8, "units": 4}
 
@@ -238,16 +238,16 @@ def test_experiment_reading_targets():
 def test_markdown_reading_targets():
     # Resolve by meaning. A surviving page number can also land on the wrong example.
     markers = {
-        "the two possible tips": (GUIDE, "Figure 1:"),
-        "the overlap calculation": (GUIDE, "Figure 3:"),
+        "Compare the two tips": (GUIDE, "Figure 1:"),
         "For larger sizes": (PAPER, "Conclusions and open questions", "Open question", "the decisive operation is taking an intersection"),
         "paper worksheet": (GUIDE, "Your turn to build a hidden table", "Someone sends you six numbers"),
         "worked solution": (GUIDE, "Open the envelope", "The quickest way to find a mistake"),
         "three-pair puzzle": (GUIDE, "Can you do it on three sheets", "Make a forecast before counting"),
         "companion": (GUIDE, "Two complete records and one missing answer", "Suppose I let you run the length device"),
         "Appendix A": (PAPER, "Gaussian cuts at arbitrary thresholds", "Moving both thresholds"),
-        "the derivation from the marked copy": (PAPER, "Where could the missing sign enter", "A one-pair rehearsal"),
+        "the derivation from the marked copy": (PAPER, "Where could a sign enter", "A one-pair rehearsal"),
         "the two procedures": (PAPER, "Construction Algorithm", "Extend every surviving suffix"),
+        "the two setters": (PAPER, "An independent check on the changed run", "The setter alone"),
         "the full calculation": (PAPER, "Worked examples on one hidden table", "Run two"),
         "labelled frequency": (PAPER, "A different application to labelled frequencies"),
         "Calibration and comparison": (PAPER, "What is being compared", "Converting a reply"),
@@ -281,7 +281,7 @@ def test_markdown_reading_targets():
             check_page(name, number, label, phrases)
             seen[label] += 1
     assert seen.keys() == markers.keys()
-    assert sum(seen.values()) == 40
+    assert sum(seen.values()) == 41
 
 
 def test_reader_links_and_credits():
@@ -345,7 +345,7 @@ def test_pages_fonts_and_links(name):
     assert {"dashboard.html#"+dest for dest in ("plane","tie","four","disk","tilt","workbench","ruler","shtuka")} <= seen
     if name==GUIDE:
         assert {"dashboard.html#sheets","dashboard.html#challenge"} <= seen
-    assert remotes == ({1} if name==PAPER else {1,2,3,4,7,8,9,10,11,15,17,19})
+    assert remotes == ({1} if name==PAPER else {1,2,3,4,7,8,9,10,11,16,17,19})
 
 
 def test_driver():
@@ -362,10 +362,13 @@ def test_construction_route_and_printed_command():
     assert [x.title for x in doc.outline[10:13]] == [
         "11 Derivation from the absolute shtuka", "12 Construction Algorithm",
         "13 Worked examples on one hidden table"]
-    assert "python3 src/python/reconstruction.py" in pages(PAPER)[23]
+    assert "python3 src/python/reconstruction.py" in pages(PAPER)[24]
     out = run([sys.executable, "-IB", "src/python/reconstruction.py"], cwd=ROOT,
               check=True, capture_output=True, text=True, timeout=15).stdout
     assert "b²−ac -7 diagonal options []" in out
     assert "Separate with (1, 0, 1, 0) giving ['7', '3']" in out
     for n in (7,3):
         assert f"six mixed replies agree. Predicted walk {n} " in out
+    for h, total in [(3, 12), (-1, 4)]:
+        assert f"Changed table, B21 {h} sum {total} " in out
+    assert "squares -1 and -9. No seventh question." in out

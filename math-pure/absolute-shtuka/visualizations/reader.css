@@ -422,7 +422,9 @@ html.ready .only-static { display:none }
  .lab-opening { display:block; margin:8px 0; padding:0 }
  .notebooks { margin:10px 0; color:var(--ink); background:transparent; padding:9px; break-inside:avoid; border-top:1px solid }
  .book-head,.book-row { padding:3px 0; margin:0 }
- .book-a,.book-b,.book-label small,.book-head span:last-child,#book-reason { color:var(--ink) }
+ .book-label small,.book-head span:last-child,#book-reason { color:var(--ink) }
+ .book-a { color:#244d88 }
+ .book-b { color:#71426e }
  .book-note { min-height:0; margin-top:8px }
  .book-bars i { height:20px; print-color-adjust:exact }
  #grid-table[data-level="4"] th span { writing-mode:vertical-rl; transform:rotate(180deg); line-height:1; display:inline-block }
@@ -453,6 +455,24 @@ html.ready .only-static { display:none }
   table { table-layout:fixed; font-size:.83rem }
   .standfirst { font-size:1.14rem }
 }
+#book-pairs { margin-block:.4em; font-size:.91em; font-variant-numeric:tabular-nums }
+#origin-test { display:grid; grid-template-columns:1fr 1fr; gap:1.6em; margin:1.6em 0;
+  border-block:1px solid var(--ink); padding:1.3em 0; scroll-margin-top:6rem }
+#origin-test p+p { margin-top:.8em }
+.origin-given { display:grid; grid-template-columns:1fr auto auto; gap:1em; align-items:baseline;
+  padding:.65em 0; border-bottom:1px solid var(--rule); font-variant-numeric:tabular-nums }
+.origin-given span { min-width:4.8em; text-align:center; font-weight:650; color:#244d88 }
+.origin-given span+span { color:#71426e }
+#origin-toggle { margin-top:1em; color:var(--blue) }
+@media screen {
+  html.ready #origin-toggle[aria-expanded="false"] + #origin-answer { display:none }
+}
+@media(max-width:960px){ #origin-test { grid-template-columns:1fr; gap:1em } }
+@media(max-width:460px){ .origin-given { gap:.4em; font-size:.9em } }
+@media print {
+  #origin-toggle { display:none }
+  #origin-test { break-inside:avoid }
+}
 .probe-list { margin:2.2em 0; border-block:1px solid var(--ink); padding:1.5rem 0 1rem; scroll-margin-top:6rem }
 .probe-list h3 { font:normal clamp(1.5rem,2.6vw,2.15rem)/1.1 var(--serif); margin:.4rem 0 }
 .probe-grid { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,6fr); gap:4%; align-items:start; margin-block:1.3em; font-size:.95em }
@@ -470,3 +490,30 @@ html.ready .only-static { display:none }
 @media(max-width:860px){ .probe-grid { grid-template-columns:1fr; gap:1em } }
 @media(max-width:470px){ .probe-grid table { font-size:.84em } }
 @media print { .probe-grid { display:none } .probe-list { break-inside:avoid; margin:10pt 0; padding:6pt 0 } .probe-list .only-static { display:block!important } }
+
+/* The standalone drawing also appears in the reader guide. */
+.lab-opening h1 { text-wrap:balance }
+@media screen {
+  .lab-opening #object-title { font-size:clamp(2rem,3.35vw,3.25rem); text-wrap:balance }
+}
+.idea-pair {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%;
+  align-items:center; padding:clamp(21px,3vw,38px) 0; margin-top:12px;
+  border-top:1px solid var(--rule)
+}
+.idea-pair h2 { margin:0 0 .5em; font:normal clamp(1.65rem,2.45vw,2.2rem)/1.15 var(--serif); text-wrap:balance }
+.idea-pair p { margin:.67em 0 0; max-width:70ch; line-height:1.54 }
+.idea-pair figure { margin:0; min-width:0; break-inside:avoid }
+.idea-pair figure svg { display:block; width:100%; max-width:560px; height:auto; margin:0 auto }
+.idea-pair figure svg text { fill:#192b36; font:600 21px Arial,sans-serif; text-anchor:middle }
+.idea-pair figcaption { margin:.7em auto 0; padding:0; color:var(--mute); font:normal .92rem/1.45 var(--sans); max-width:56ch }
+@media (max-width:1000px) {
+  .idea-pair { grid-template-columns:1fr; gap:1.5rem }
+}
+@media print {
+  .idea-pair { display:block; break-inside:avoid; margin-top:8pt; padding:10pt 0 }
+  .idea-pair h2 { font-size:15pt }
+  .idea-pair figure { margin-top:9pt }
+  .idea-pair figure svg { max-width:11cm; print-color-adjust:exact }
+  .idea-pair figcaption { font-size:9pt; color:inherit }
+}

@@ -85,6 +85,53 @@ def number(x):
     return str(x).removesuffix(".0").replace("-","−")
 
 
+def test_changed_receipt(browser):
+    with reading(browser) as tab:
+        def trial(seq, expected):
+            tab.locator("#energies").fill(seq)
+            tab.locator("#receipt-form button.primary").click()
+            result = text(tab, "#receipt-answer")
+            for fragment in expected:
+                assert fragment in result, (seq, fragment, result)
+        assert tab.locator("#energies").input_value() == "1, 2, 5, 4, 6, 9"
+        assert "B₁₂" not in text(tab, "#receipt-answer")
+        trial("1, 2, 5, 4, 6, 9", ["B₁₂ = 1", "B₁₁² = −7", "7 or 3", "B₂₁ = 0 or −2"])
+        trial("1, 2, 5, 7, 6, 11", ["B₁₂ = 2", "B₂₁ = 3 or −1", "s = 1", "B₁₁² = 4", "B₁₁² = −4", "12 or 4", "2 tables."])
+        trial("1 2 5 3 6 11", ["One table. Stop", "B₁₁² = 0"])
+        trial("1 2 5 2 6 11", ["No compatible table", "B₁₁² = −1", "B₁₁² = −9"])
+        tab.go_back()
+        assert "One table" in text(tab, "#receipt-answer")
+        assert tab.locator("#energies").input_value() == "1 2 5 3 6 11"
+        tab.go_forward()
+        assert "No compatible" in text(tab, "#receipt-answer")
+        trial("1 2 5 12 6 9", ["4 tables.", "19 or 7", "15 or 11"])
+        trial("1 2 5 12 6 11", ["4 tables.", "19 or 7", "15 or 11"])
+        trial("1 5 10 30 6 9", ["3 tables.", "39 or 23", "predicts 31."])
+        trial("1 1 2 3 6 9", ["4 tables.", "does not separate"])
+        assert "B₂₁ = 1 or 1" not in text(tab, "#receipt-answer")
+        trial("2 3 3 7 5 1", ["3 tables.", "9 + 2√(3)", "predicts 9."])
+        trial("2 7 7 3 10 12", ["2 tables.", "does not separate"])
+        trial("2 2 4 6 3 1", ["4 tables.", "8 + 2√(7)", "does not separate"])
+        trial("1 1 2 3 3 6", ["4 tables.", "does not separate"])
+        trial("1 2 5 4 6 9", ["B₁₁² = −7", "7 or 3"])
+        trial("1 1 2 1 1 2", ["One table.", "predicts 2."])
+        trial("1 1 2 2 1 3", ["No real second column"])
+        trial("1 2 5 5 6 9", ["√(2)"])
+        trial("1 1 2 3 3 4", ["irrational root"])
+        trial("1 1 4 4 6 9", ["positive determinant"])
+        trial("1,,2,5,3,6,11", ["Use six"])
+        trial("1 2 5", ["Use six"])
+        trial("1 2 5 51 6 9", ["Use six"])
+        tab.locator("#restore-energies").click()
+        assert "Predict the number" in text(tab, "#receipt-answer")
+        assert tab.locator("#energies").input_value() == "1, 2, 5, 4, 6, 9"
+    with reading(browser, active=False) as tab:
+        assert "two signs predict 12 and 4" in text(tab, "#new-receipt")
+        assert not tab.locator("#receipt-form").is_visible()
+        tab.locator("#new-receipt summary").click()
+        assert "Δ(a e − u²) − a²" in text(tab, "#new-receipt")
+        assert "requires rational roots" in text(tab, "#new-receipt")
+
 def test_dial_and_all_budgets(page):
     assert not page.locator("#prediction").is_visible()
     for guess in (-1,1,2):
@@ -369,6 +416,9 @@ def test_print_describes_every_experiment(page,tmp_path):
         compact = re.sub(r"\s+","",words).lower()
         assert phrase.replace(" ","") in compact
         assert len(words)>465
+        if phrase == "one table, two routes":
+            for fragment in ("Bring six readings", "1,2,5,7,6,11", "12 and 4", "Stop before paying", "Compare the mixed decoder"):
+                assert fragment.replace(" ", "").lower() in compact
 def test_dial_regions(page):
     from math import cos, sin
     click(page,"guess",2)

@@ -124,6 +124,12 @@ button.primary:hover:enabled, button[aria-pressed="true"]:hover {background: #18
 .range label {gap: .35em; font: 600 1rem/1.45 var(--sans)}
 .range label i {font: italic 1.19rem/1 var(--serif)}
 .range output {color: var(--plum); margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 700}
+#energies {color:var(--ink);background:var(--paper);border:1px solid currentColor;border-radius:4px;padding:.65rem;font:inherit;width:16em;max-width:100%;min-height:44px}
+#receipt-answer {white-space:pre-line;font-variant-numeric:tabular-nums}
+#new-receipt {margin-block:1.3rem}
+#receipt-form .row {margin-block:8px;row-gap:10px}
+@media print {#new-receipt {break-inside:avoid;margin-block:6pt;padding:0;border:0}
+ #new-receipt details, #new-receipt > p:not(.worksheet) {display:none}}
 input[type=range] {width: 100%; display: block; min-height: 35px; margin: 4px 0; accent-color: var(--blue); cursor: pointer}
 .outcome {display: block; margin: 19px 0 0; padding: .2em 0 .2em 1em; border-left: 3px solid var(--teal); font: 1.08rem/1.47 var(--serif); color: #104f50}
 .outcome.bad {border-color: var(--alert); color: var(--alert)}
@@ -592,7 +598,7 @@ svg .projection {stroke: var(--ink); stroke-width: 2; stroke-dasharray: 4 3}
   #decode :is(.worksheet,.links,details,summary) {margin-block:5pt; padding-block:3pt}
   #decode details p {font-size:10pt; margin:4pt 0!important}
   #decode p {max-width:none}
-  #workbench :is(p,details) {font-size:10.4pt; margin-block:7pt; max-width:none}
+  #workbench :is(p,details) {font-size:10.4pt; margin-block:4pt; max-width:none}
   #workbench .bench-key {display:grid; grid-template-columns:1fr 1fr; gap:16pt; margin-block:10pt}
   #workbench .lead {font-size:12pt}
   #workbench h3 {font-size:13pt; margin-bottom:3pt}
@@ -638,4 +644,49 @@ svg .projection {stroke: var(--ink); stroke-width: 2; stroke-dasharray: 4 3}
   #tilt .angle-lab {margin-block:6pt}
   #tilt .pair-plots {margin-bottom:3pt}
   #tilt svg {max-height:147pt}
+}
+
+@media print {
+  #workbench .bench-key {margin-block:5pt}
+  #workbench .links {margin-top:4pt; padding-top:4pt}
+  #workbench .worksheet {margin-block:4pt}
+  #new-receipt h3 {margin-top:3pt}
+  #workbench :is(p,details) {line-height:1.24; margin-block:3pt}
+  #workbench details {padding-block:2pt}
+  #workbench .panel {padding-block:3pt; margin-block:5pt}
+  #workbench .links {gap:4pt 10pt}
+}
+
+/* The standalone drawing also appears in the reader guide. */
+.lab-opening h1 { text-wrap:balance }
+@media screen {
+  .lab-opening #object-title { font-size:clamp(2rem,3.35vw,3.25rem); text-wrap:balance }
+}
+.idea-pair {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%;
+  align-items:center; padding:clamp(21px,3vw,38px) 0; margin-top:12px;
+  border-top:1px solid var(--rule)
+}
+.idea-pair h2 { margin:0 0 .5em; font:normal clamp(1.65rem,2.45vw,2.2rem)/1.15 var(--serif); text-wrap:balance }
+.idea-pair p { margin:.67em 0 0; max-width:70ch; line-height:1.54 }
+.idea-pair figure { margin:0; min-width:0; break-inside:avoid }
+.idea-pair figure svg { display:block; width:100%; max-width:560px; height:auto; margin:0 auto }
+.idea-pair figure svg text { fill:#192b36; font:600 21px Arial,sans-serif; text-anchor:middle }
+.idea-pair figcaption { margin:.7em auto 0; padding:0; color:var(--mute); font:normal .92rem/1.45 var(--sans); max-width:56ch }
+@media (max-width:1000px) {
+  .idea-pair { grid-template-columns:1fr; gap:1.5rem }
+}
+@media print {
+  .idea-pair { grid-template-columns:1fr 1fr; gap:12pt; break-inside:avoid; margin-top:6pt; padding:6pt 0 }
+  .idea-pair h2 { font-size:15pt }
+  .idea-pair p { font-size:10pt; line-height:1.35 }
+  .idea-pair figure { margin-top:0 }
+  .idea-pair figure svg { max-width:11cm; print-color-adjust:exact }
+  .idea-pair figcaption { font-size:9pt; color:inherit }
+  #plane #compass { max-height:190pt }
+  #plane .first-instrument { padding:6pt }
+  #plane .split-notes { margin:8pt 0; padding-top:8pt }
+  #plane .split-notes p { font-size:10pt; line-height:1.35 }
+  #plane .worksheet { margin:5pt 0 }
+  #plane .links { margin-top:4pt }
 }

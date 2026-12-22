@@ -184,7 +184,7 @@
   // All prime controls are views of one value. The order experiment always
   // uses the central half, independently of the moving cut. A local reset
   // changes only the inputs named on that button.
-  const defaults = Object.freeze({probes:"2 3 18", expose:false, notebook:2, wa:8, wb:10, level:2, scene:"loss",view:"space",turn:28,layers:1, power:1, mask:2, swapped:false, ringCut:1, sizes:Object.freeze([0,2,0,0,0]), shift:0, third:"plane", prime:"3", z:0, multiplier:"p", support:"fresh", first:1, second:1, slope:2, a:2, b:1});
+  const defaults = Object.freeze({probes:"2 3 18", expose:false, originOpen:false, notebook:2, wa:8, wb:10, level:2, scene:"loss",view:"space",turn:28,layers:1, power:1, mask:2, swapped:false, ringCut:1, sizes:Object.freeze([0,2,0,0,0]), shift:0, third:"plane", prime:"3", z:0, multiplier:"p", support:"fresh", first:1, second:1, slope:2, a:2, b:1});
   let state = {...defaults};
   const primes = all("[data-double]").map(button => button.dataset.double);
   const fractions = ["0", "¼", "½", "¾", "1", "1¼", "1½", "1¾", "2"];
@@ -335,6 +335,7 @@
     }
     write("book-answer", "At ×" + 3**n + (a === b ? " both kernels measure " + a + "." :
         " the readings split, " + a + " and " + b + "."));
+    write("book-pairs", "Full pairs at ×" + 3**n + " · A (" + a + ", " + (n+a) + ") · B (" + b + ", " + (n+b) + ")");
     write("book-reason", [
       "Only one layer is tested. Try adding another factor of 3.",
       "Two factors of 3 reach the last layer in A. Try ×27 to see if B has another layer.",
@@ -474,6 +475,10 @@
     state = {...state, ...changes};
     const changed = (...names) => names.some(name => Object.hasOwn(changes, name));
     if (changed("prime","probes","expose")) showPlan();
+    if (changed("originOpen")) {
+      byId("origin-toggle").setAttribute("aria-expanded", String(state.originOpen));
+      write("origin-toggle", state.originOpen ? "Hide both full indices" : "Reveal both full indices");
+    }
     if (changed("notebook")) notebooks(state.notebook);
     if (changed("wa","wb","level")) measureGrid();
     if (changed("scene","view","turn","prime","mask","sizes","multiplier")) drawStructure();
@@ -584,7 +589,8 @@
   byId("reset-depth").onclick = () => update({layers:1,power:1,probes:defaults.probes, expose:false});
   byId("reset-mask").onclick = () => update({mask:0,swapped:false});
   byId("ring-cut").oninput = event => update({ringCut:event.currentTarget.valueAsNumber});
-  byId("reset-profiles").onclick = () => update({sizes:defaults.sizes,ringCut:defaults.ringCut});
+  byId("origin-toggle").onclick = () => update({originOpen:!state.originOpen});
+  byId("reset-profiles").onclick = () => update({sizes:defaults.sizes,ringCut:defaults.ringCut,originOpen:false});
   for (const button of all("[data-power]"))
     button.onclick = () => update({notebook:Number(button.dataset.power)});
   for (const button of all("button[data-level]"))

@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Where Did the Second Point Go? · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="unary-height-tests-companion.pdf">Companion <span>PDF</span></a>
+   <a href="unary-height-tests.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Two dots"><span aria-hidden="true">01</span><b>Two dots</b></a>
+ <a href="#lists" title="Make the list"><span aria-hidden="true">02</span><b>Make the list</b></a>
+ <a href="#compare" title="Test a promise"><span aria-hidden="true">03</span><b>Test a promise</b></a>
+ <a href="#planes" title="Draw your planes"><span aria-hidden="true">04</span><b>Draw your planes</b></a>
+ <a href="#search" title="Reuse a yes"><span aria-hidden="true">05</span><b>Reuse a yes</b></a>
+ <a href="#layers" title="Read one layer"><span aria-hidden="true">06</span><b>Read one layer</b></a>
+ <a href="#depth" title="Change the prime"><span aria-hidden="true">07</span><b>Change the prime</b></a>
+ <a href="#geometry" title="What is recovered?"><span aria-hidden="true">08</span><b>What is recovered?</b></a>
+ <a href="#verify" title="Check the work"><span aria-hidden="true">09</span><b>Check the work</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Two boxes · One promise</p>
+   <h1 id="title">Can you say one extra yes?</h1>
+   <p class="standfirst">My box hides two squares. Yours hides two circles. You promise to say yes whenever I do. Could you say yes when I say no and still keep the promise on every question?</p>
+   <p class="guide-note">Look at our sheets, N and E. “Do both columns have a mark?” I say no and you say yes. Now ask “More than one mark in column zero?” Check the left edge. Try <b>Count over zero</b> or follow the marks by eye.</p>
+   <div class="paths-in"><a href="#lists">Build the next test ↓</a><a href="#planes">Try your own planes</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-labelledby="two-dots">
+   <div class="instrument-top"><p class="eyebrow" id="two-dots">A promise from N to E</p><button class="live quiet" id="again" type="button">Start over</button></div>
+   <div class="dot-duo">
+    <figure class="N">
+     <figcaption><span class="square"></span> N · my sheet</figcaption>
+     <svg viewBox="0 0 176 156" role="img" aria-labelledby="n-alt">
+      <title id="n-alt">N. Two square marks in column zero project to one output.</title>
+      <rect class="band" x="19" y="6" width="34" height="103" rx="2"/>
+      <path class="frame-line" d="M36 20H140V92H36Z"/>
+      <g class="empty"><circle cx="140" cy="20" r="4"/><circle cx="140" cy="92" r="4"/></g>
+      <path class="trace" d="M36 20V92" stroke-dasharray="5 4"/>
+      <g class="project"><path id="north-line" d="M36 20 Q82 72 36 121"/><path id="pencil-line" d="M36 20 Q82 72 36 121"/><path d="M36 92V121"/></g>
+      <g class="solid"><rect x="30" y="14" width="12" height="12"/><rect x="30" y="86" width="12" height="12"/></g>
+      <path class="frame-line" d="M17 124H159"/>
+      <rect class="solid" x="30" y="118" width="12" height="12"/>
+      <rect class="solid" id="north-extra" x="134" y="118" width="12" height="12" visibility="hidden"/>
+      <g class="coordinates"><text x="36" y="148">0</text><text x="140" y="148">1</text></g>
+     </svg>
+     <p id="north-count">1 occupied column</p>
+    </figure>
+    <figure class="E">
+     <figcaption><span class="dot"></span> E · your sheet</figcaption>
+     <svg viewBox="0 0 176 156" role="img" aria-labelledby="e-alt">
+      <title id="e-alt">E. Two disks on the lower edge project to two outputs.</title>
+      <rect class="band" x="19" y="6" width="34" height="103" rx="2"/>
+      <path class="frame-line" d="M36 20H140V92H36Z"/>
+      <g class="empty"><circle cx="36" cy="20" r="4"/><circle cx="140" cy="20" r="4"/></g>
+      <path class="trace" d="M36 92H140"/>
+      <path class="project" d="M36 92V121M140 92V121"/>
+      <g class="solid"><circle cx="36" cy="92" r="6"/><circle cx="140" cy="92" r="6"/></g>
+      <path class="frame-line" d="M17 124H159"/>
+      <g class="solid"><circle cx="36" cy="124" r="6"/><circle cx="140" cy="124" r="6"/></g>
+      <g class="coordinates"><text x="36" y="148">0</text><text x="140" y="148">1</text></g>
+     </svg>
+     <p id="east-count">2 occupied columns</p>
+    </figure>
+   </div>
+   <p id="dot-question">Do the filled dots occupy both columns?</p>
+   <p class="opening-result" id="dot-replies" aria-live="polite">N says no. E says yes. The promise survives.</p>
+   <div class="live actions" role="group" aria-label="Choose a question">
+    <button type="button" data-axis="fibre" aria-pressed="false">Count over zero</button>
+    <button type="button" data-axis="diagonal" aria-pressed="false">Add x + y</button>
+   </div>
+   <p class="sheet">How many columns are occupied? N has one, E has two. Count the points in column 0 instead. N has two, E has one. “More than one?” breaks the promise. Adding x + y modulo two gives both outputs on both sheets.</p>
+  </div>
+ </div>
+ <div class="idea-pair">
+  <div>
+   <h2>Where would the extra yes come from?</h2>
+   <p>We each have 100 coins. I put 30, 50 and 20 in three pockets. You put 40 and 50 in the first two. That leaves ten in the third. “More than 15?” makes me say yes and you say no. Your extra ten had to come from somewhere.</p>
+   <p>In geometry the hard part is finding the other pockets. The paper builds the balancing questions <em>before</em> either box answers. Under its assumptions, keeping every yes forces all answers to agree. Rebuild each world on the points its measured parts reach. There is exactly one way to match those parts, even if the numbers of points differ.</p>
+  </div>
+  <figure>
+   <svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 209" role="img" aria-label="Sheet A has eight columns of two squares. Sheet B has four columns of four circles. The first column of each sheet is shaded.">
+<title>Sixteen marks on each sheet</title>
+<desc>Sheet A has eight columns of two squares. Sheet B has four columns of four circles. The first column of each sheet is shaded.</desc>
+<rect width="520" height="209" rx="8" fill="#f8f6ef"/>
+<path d="M260 15V194" stroke="#c7d0d2" stroke-width="1.5"/>
+<g font-family="Arial, sans-serif" font-size="21" fill="#192b36" text-anchor="middle">
+<g transform="translate(0 0)"><text x="130" y="34" font-weight="600">A</text><rect x="26" y="48" width="26" height="106" rx="5" fill="#cce7df"/><rect x="31" y="80" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="31" y="106" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="57" y="80" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="57" y="106" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="83" y="80" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="83" y="106" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="109" y="80" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="109" y="106" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="135" y="80" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="135" y="106" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="161" y="80" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="161" y="106" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="187" y="80" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="187" y="106" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="213" y="80" width="16" height="16" rx="1.6" fill="#244d88"/><rect x="213" y="106" width="16" height="16" rx="1.6" fill="#244d88"/><path d="M28 158h22" stroke="#126965" stroke-width="3" fill="none"/><text x="130" y="190" font-weight="600">8 × 2 = 16</text></g>
+<g transform="translate(260 0)"><text x="130" y="34" font-weight="600">B</text><rect x="78" y="48" width="26" height="106" rx="5" fill="#cce7df"/><circle cx="91" cy="62" r="9" fill="#71426e"/><circle cx="91" cy="88" r="9" fill="#71426e"/><circle cx="91" cy="114" r="9" fill="#71426e"/><circle cx="91" cy="140" r="9" fill="#71426e"/><circle cx="117" cy="62" r="9" fill="#71426e"/><circle cx="117" cy="88" r="9" fill="#71426e"/><circle cx="117" cy="114" r="9" fill="#71426e"/><circle cx="117" cy="140" r="9" fill="#71426e"/><circle cx="143" cy="62" r="9" fill="#71426e"/><circle cx="143" cy="88" r="9" fill="#71426e"/><circle cx="143" cy="114" r="9" fill="#71426e"/><circle cx="143" cy="140" r="9" fill="#71426e"/><circle cx="169" cy="62" r="9" fill="#71426e"/><circle cx="169" cy="88" r="9" fill="#71426e"/><circle cx="169" cy="114" r="9" fill="#71426e"/><circle cx="169" cy="140" r="9" fill="#71426e"/><path d="M80 158h22" stroke="#126965" stroke-width="3" fill="none"/><text x="130" y="190" font-weight="600">4 × 4 = 16</text></g>
+</g>
+</svg>
+   <figcaption>Try sixteen marks. Which sheet has more than four columns? Which has more than two marks in column zero, shaded here? The answers switch. Count doublings from one. Eight and two take 3 + 1 doublings. Four and four take 2 + 2. Both totals are four. <a href="#lists">Build these sheets</a>.</figcaption>
+  </figure>
+ </div>
+ <p class="paper-route"><a href="unary-height-tests.pdf">Can Yes-or-No Questions Recover an Arithmetic Geometry?</a> &nbsp;·&nbsp; <a href="unary-height-tests-companion.pdf#page=1">Play on paper</a> &nbsp;·&nbsp; <a href="#geometry">Jump to the answer</a></p>
+</section>
+
+<section id="lists" tabindex="-1" aria-labelledby="lists-title">
+ <p class="kicker">02 &nbsp; / &nbsp; From dots to pairs</p>
+ <h2 id="lists-title">Both players have sixteen pairs. What else can you ask?</h2>
+ <div class="spread">
+  <div>
+   <p>The two dots did not vanish. Count distinct outputs, then count the inputs over zero. For an addition-preserving map on a finite group, their product is the number of inputs. Translate the fibre at zero by any input over a chosen output. This gives its whole fibre, with subtraction taking you back.</p>
+   <p>Now let one coordinate hold four bits. Add bit by bit, with 1 + 1 = 0. On sheets <b class="a">A</b> and <b class="b">B</b> there are two named planes U and V. Each plane contains four strings. Their overlap is hidden.</p>
+   <div class="formula">x ∈ U &nbsp;·&nbsp; y ∈ V <br> (x, y) ⟼ (x, z) = (x, x + y)</div>
+   <p>From the pair recover y = z − x. That gives 4 × 4 = 16 distinct pairs on either sheet. The two total counts tie. You may ask only about a <em>single output</em>. Would you start by reading x or z?</p>
+  </div>
+  <div class="inset">
+   <h3>Write the questions with the planes covered</h3>
+   <ol class="steps">
+    <li><b>Start free.</b> Restrict x to U, then y to V. Change coordinates as shown. Think of the last step as adding the zero pair after the matrix.</li>
+    <li><b>Read a coordinate.</b> For z first, collect all z. Set z to zero before collecting x. These entries are F1 and F2. If you choose x first, exchange the roles.</li>
+    <li><b>Go back through the operations.</b> A sum tX + Y has a partner, the inputs in X with t<span class="var">x</span> in Y. Call that the cut. For a cut take the sum.</li>
+    <li><b>Split the partners too.</b> The last cut solves x = z = 0. It contributes two singleton entries. Before each original restriction the coordinate was free. Each partner sum is full.</li>
+   </ol>
+   <p class="formula small-formula">G1, G2, G3, G4 &nbsp;→&nbsp; 1, 1, 16, 16 vectors</p>
+  </div>
+ </div>
+ <h3>Why collect the partners?</h3>
+ <p>Over zero in the map (x, y) ⟼ tx + y, fixing x in the cut forces y = −tx. Thus sum size × cut size = |X| × |Y|. In logarithms, every gain has a matching cost. Following the original inputs back to the leaves makes the <strong>combined total</strong> independent of the hidden drawings.</p>
+ <figure class="ruler">
+  <figcaption>One output box &nbsp;·&nbsp; height = log₂(number of vectors) / 4 − 1</figcaption>
+  <table>
+   <thead><tr><th scope="col">Vectors</th><th scope="col">1</th><th scope="col">2</th><th scope="col">4</th><th scope="col">8</th><th scope="col">16</th></tr></thead>
+   <tbody><tr><th scope="row">Free bits</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+    <tr><th scope="row">Height</th><td>−1</td><td>−3/4</td><td>−1/2</td><td>−1/4</td><td>0</td></tr></tbody>
+  </table>
+ </figure>
+ <p>Subtract one per box. Our pair occupies two boxes and has height 4/4 − 2 = −1. The four partners contribute −1, −1, 0, 0. The total must be −3. An unrestricted second projection can count the same bit twice. Try the diagonal (0, 0), (1, 1).</p>
+ <p class="route"><a href="unary-height-tests.pdf#page=9">Why the lists work</a> · <a href="unary-height-tests.pdf#page=10">Construction Algorithm</a> · <a href="unary-height-tests-companion.pdf#page=4">Walk back through the cuts</a></p>
+</section>
+
+<section id="compare" tabindex="-1" aria-labelledby="compare-title">
+ <p class="kicker">03 &nbsp; / &nbsp; Observer's desk</p>
+ <h2 id="compare-title">Can one yes break the tie?</h2>
+ <p>Pick the word, direction and resolution before looking inside either sheet. The referee asks “Is the height strictly above q?” Equality gives no. A refusal is a yes on the first sheet followed by a no on the second.</p>
+ <div class="live control-set">
+  <div class="settings">
+   <label>Expression<select id="word"><option value="pair">Pair (x, x + y)</option><option value="sum">Sum U + V</option></select></label>
+   <label>Read first<select id="order"><option value="z">z, then x over zero</option><option value="x">x, then z over zero</option></select></label>
+   <label>Promise<select id="direction"><option value="AB">A → B</option><option value="BA">B → A</option></select></label>
+   <label>Grid k<select id="mesh"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+  </div>
+  <p id="plan-note"></p>
+  <div class="actions prediction" role="group" aria-label="Predict the first refusal">
+   <strong>Predict</strong>
+   <button data-pick="F" type="button">On F</button><button data-pick="G" type="button">On G</button><button data-pick="pass" type="button">No refusal</button>
+  </div>
+  <div class="actions">
+   <button id="step" type="button">Ask next</button>
+   <button id="run" type="button" class="action">Run full grid</button>
+   <button id="clear" type="button" class="quiet">Clear replies</button>
+  </div>
+ </div>
+ <div class="reading live-result" id="run-record">
+  <div class="live-math">
+   <p class="status" id="grid-result" aria-live="polite"></p>
+   <p class="muted" id="grid-detail"></p>
+   <div id="grid-table"></div>
+  </div>
+  <div class="sheet">
+   <h3>Pencil game · A to B, pair, z first, k = 2</h3>
+   <p>Read each five-letter string at −1, −1/2, 0, 1/2 and 1, in order. Circle the first Y on A that meets an N on B. Cover the following paragraph.</p>
+   <table class="compact"><thead><tr><th>Entry</th><th>A</th><th>B</th></tr></thead><tbody>
+    <tr><th>F1</th><td>YYNNN</td><td>YNNNN</td></tr>
+    <tr><th>F2</th><td>YNNNN</td><td>YNNNN</td></tr>
+    <tr><th>G1, G2 each</th><td>NNNNN</td><td>NNNNN</td></tr>
+    <tr><th>G3, G4 each</th><td>YYNNN</td><td>YYNNN</td></tr>
+   </tbody></table>
+   <p>The second position, F1 at −1/2, is a refusal. Now read x first. Both F rows become YNNNN on both sheets. All 30 positions pass and the interval is [−2, 1].</p>
+  </div>
+ </div>
+ <div class="spread margin">
+  <div>
+   <h3>What does a pass cost?</h3>
+   <p>Our grid runs from −1 to 1 in steps of 1/k. If a row passes, the first height can exceed the second by at most 1/k. Look at the first tick at or above the second height. Its no forces a no on the first side.</p>
+   <p>Let Δ be the first expression height minus the second. For d entries in F, add those bounds. Use m entries in G for the opposite change, because the combined total is fixed.</p>
+   <div class="formula">−m/k ≤ Δ ≤ d/k</div>
+  </div>
+  <div>
+   <h3>Try a list with a different purpose</h3>
+   <p>For the sum U + V, F has only that sum. G is the cut U ∩ V. The excess of U above V is H(U + V) − H(V). A zero excess means containment. The height of V is fixed, so this estimate also compares excesses.</p>
+   <p>For a challenge, start with the two original sheets. Try the sum from B to A with k = 2. Can a pass certify that U lies in V on the second sheet?</p>
+   <button type="button" id="challenge" class="live">Set up this challenge</button>
+  </div>
+ </div>
+ <p class="route"><strong>Trace the first refusal in Python</strong> · <a href="src/python/compiler.py">Compile the lists</a> · <a href="src/python/protocol.py">Ask strict questions</a> · <a href="src/python/reference.py">Count independently</a></p>
+ <p class="route"><a href="unary-height-tests.pdf#page=12">Grid and bisection</a> · <a href="unary-height-tests.pdf#page=13">The containment estimate</a> · <a href="unary-height-tests-companion.pdf#page=4">Compare the reply strings</a></p>
+</section>
+
+<section id="planes" tabindex="-1" aria-labelledby="planes-title">
+ <p class="kicker">04 &nbsp; / &nbsp; Answer key and free input</p>
+ <h2 id="planes-title">Which pairs gave a zero?</h2>
+ <p>Check the preceding replies by a different calculation. List all sums of one row label and one column label. Count distinct sums across the square. Then count appearances of 0000. These give the two counts for z first.</p>
+ <div class="live actions">
+  <button class="action" type="button" id="reveal" aria-controls="key" aria-expanded="false">Reveal the planes</button>
+  <button type="button" id="preset">Original sheets</button>
+  <button type="button" id="third">A and a plane disjoint from U away from zero</button>
+ </div>
+ <div id="key" class="live-math" hidden>
+  <div id="keys"></div>
+  <p class="status" id="cost-result"></p>
+  <div class="inset edit">
+   <h3>Set your own two planes</h3>
+   <p>Keep U generated by 1000 and 0100. For each V enter any two distinct nonzero four-bit strings. The other elements will be zero and their sum. This reaches all 35 planes. The editor supplies the hidden data to the players. Only their yes or no replies reach the comparison.</p>
+   <div class="live form-grid">
+    <fieldset><legend class="a">V on A</legend><label>First<input id="u1" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"></label><label>Second<input id="u2" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"></label></fieldset>
+    <fieldset><legend class="b">V on B</legend><label>First<input id="v1" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"></label><label>Second<input id="v2" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"></label></fieldset>
+   </div>
+   <p class="live error" id="edit-error" role="alert"></p>
+   <p>Predict the overlap before applying. Your entries take effect together. Applying them covers the new sheets and clears all replies for the three protocols.</p>
+   <div class="live actions"><button type="button" class="action" id="apply">Apply and cover</button><button type="button" id="cancel-edit">Discard edits</button></div>
+  </div>
+ </div>
+ <div class="sheet">
+  <h3>Two answer sheets</h3>
+  <p>Use U generated by 1000 and 0100. On A let V be generated by 0100 and 0010. On B use V = U. On each sheet form all 16 sums. On A eight values occur twice each. On B four values occur four times each. The pair heights are both −1, but F reads (−1/4, −3/4) and (−1/2, −1/2). The sum excesses are 1/4 and 0.</p>
+  <p>Replace B's generators by 0010 and 0001. Now sixteen outputs occur once each. F reads (0, −1). The new refusal A to B at k = 2 is on F2 at −1. Try any other pair of independent strings. Divide sixteen by the number of points in U ∩ V to predict the number of distinct sums.</p>
+ </div>
+ <p class="live-math" id="editor-status" role="status"></p>
+ <p>For an independent check, run <code>python3 -IB src/python/reference.py --planes 0010 0001</code> from the unpacked folder. Substitute your own two generators for V.</p>
+ <p>Reading x first always gives U and then V. Both counts remain four, whatever the overlap. This is a limitation of that experiment. It says nothing about all possible expressions.</p>
+ <p class="route"><strong>Check your generators in Python</strong> · <a href="src/python/compiler.py">Choose the order</a> · <a href="src/python/protocol.py">Find the first refusal</a> · <a href="src/python/reference.py">Enumerate the pairs</a></p>
+ <p class="route"><a href="#compare">Back to the questions ↑</a> · <a href="unary-height-tests-companion.pdf#page=5">The two original squares</a> · <a href="unary-height-tests.pdf#page=29">Matrix instructions</a> · <a href="tests/examples/pair.json">Pair input</a></p>
+</section>
+
+<section id="search" tabindex="-1" aria-labelledby="search-title">
+ <p class="kicker">05 &nbsp; / &nbsp; Adaptive questions</p>
+ <h2 id="search-title">Send only the last yes</h2>
+ <p>Keep the current sheets and direction. Instead of asking every tick, start each row at [−1, 0]. This narrower interval is valid for these entries at depth one. Ask the first sheet at the midpoint. After yes move the left endpoint there. After no move the right endpoint there.</p>
+ <p>At the end, send just the last successful threshold on this row to the other sheet. If no yes arrived, the original lower bound is still available. Skip the target call. What happens at zero rounds?</p>
+ <div class="live actions">
+  <label>Rounds per entry<select id="rounds"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+  <button type="button" class="action" id="bisect">Run the search</button>
+ </div>
+ <div class="live-math">
+  <p id="search-plan" class="muted"></p>
+  <div id="search-log" class="reading" aria-live="polite"></div>
+ </div>
+ <div class="sheet">
+  <h3>Paper test · sum, B to A</h3>
+  <p>On the original sheets the sum and the cut both start at height −1/2 on B. Two rounds give no at −1/2 and yes at −3/4 on each. Send −3/4 twice. A says yes for the sum and no for the cut by a tie. The five-tick grid passed in this direction. A different schedule caught the loss. At zero rounds, no calls, [−1, 1] is the prior interval for this sum difference.</p>
+ </div>
+ <p>After b rounds the remaining width is 1/2<sup>b</sup>. The same two lists give the interval [−m/2<sup>b</sup>, d/2<sup>b</sup>] on a pass. A no after a yes narrows the bracket but leaves the previous yes available to send.</p>
+ <p class="route"><a href="#compare">Change the plan</a> · <a href="unary-height-tests-companion.pdf#page=8">Two-round decision tree</a> · <a href="unary-height-tests.pdf#page=12">Proof of the bound</a></p>
+</section>
+
+<section id="layers" tabindex="-1" aria-labelledby="layers-title">
+ <p class="kicker">06 &nbsp; / &nbsp; A different measurement</p>
+ <h2 id="layers-title">How much can one layer see?</h2>
+ <p>At a prime p, prepare equations over the rationals. Take their integral part, reduce modulo p and measure the last coordinate. Its weight ρ lies between zero and one. A single rational threshold tests q &lt; ρ by shifting the underlying unary expression by q − 1.</p>
+ <div class="spread">
+  <div>
+   <h3>Ask about the same two lists</h3>
+   <p>Lift each four-bit vector to coordinates modulo four and double it there. Either lift of a bit gives the same doubled value. Reduction modulo two now gives zero. Divide the even vectors modulo four by two to recover the binary vectors. The next reading is 1 + height. Each list entry now gives two probes. Ask at 0, 1/k, …, 1 on each probe.</p>
+   <p>Count positions before revealing replies. Is the first refusal still at the same address? A name ending in ·1 or ·2 means its first or second probe.</p>
+   <div class="live actions"><button type="button" id="layer-run" class="action">Ask both layers</button></div>
+  </div>
+  <div class="inset">
+   <h3>A different order of operations</h3>
+   <p id="layer-plan" class="live-math"></p>
+   <p>For integer shifts, the <a href="unary-height-tests.pdf#page=15">general calculation</a> uses 2w layers per entry, where w is a common integer width computed from the expression. At width one this doubles the number of rows, but the shorter grid uses only k + 1 positions per row.</p>
+   <p>The <a href="unary-height-tests.pdf#page=17">fixed-level dictionary</a> instead keeps a single modulus throughout. In the pair exercise the conditions become x ∈ U and z − x ∈ V. Taking the image of a rational map before reduction need not give the image of the reduced map.</p>
+  </div>
+ </div>
+ <div class="live-math" id="layer-log" hidden>
+  <p class="status" id="layer-result" aria-live="polite"></p><p class="muted" id="layer-detail"></p>
+  <div id="layer-table"></div>
+ </div>
+ <p class="sheet">On the original pair, z first, the first two probes are 0 and 3/4 on A, 0 and 1/2 on B. With k = 2 the first refusal is at position 5 of 36 on each sheet. The underlying height question uses the threshold −1/2. Try x first or the reversed promise.</p>
+ <div class="subhead"><p class="eyebrow">Independent exercise · One line modulo four</p>
+  <h3>Do both ways of splitting the height agree term by term?</h3>
+ </div>
+ <p>Use the pairs (x, cx) modulo four on two independent active channels. The other two channels have only the zero pair. Count the last coordinate first, then the first over that zero. Or multiply by four, work modulo sixteen and read the layers first. Predict whether these two orders give the same parts.</p>
+ <div class="live actions"><label>Slope c<select id="slope"><option>0</option><option>1</option><option selected>2</option><option>3</option></select></label>
+  <button type="button" class="action" id="divide">Trace the divisions</button></div>
+ <p class="live-math formula" id="slope-pairs"></p>
+ <div class="live-math reading" id="divisions" aria-live="polite" hidden></div>
+ <div class="sheet">
+  <p>At c = 2 the pairs are (0,0), (1,2), (2,0), (3,2). Both coordinate counts are two. After multiplying by four the first two layers contribute zero. At modulus four the residues are (0,0) and (1,0). Keep (0,0) and (2,0) from the original four pairs before halving. The same two residue pairs recur. The normalized column weights are (0, 1/2) at each of these last two layers.</p>
+  <p>Subtract two per coordinate for depth two. The two decompositions, (−3/2, −3/2) and (−2, −1), both give −3. Try c = 1. The last projection then has all four values, and only one pair lies over zero. Both orders give (−1, −2).</p>
+ </div>
+ <p>For each new layer keep the pairs with <strong>both</strong> entries even before halving the pair and the modulus. Reading y/2 alone when c = 2 would allow an odd x. Dividing the entire pair forbids it.</p>
+ <p class="route"><a href="unary-height-tests-companion.pdf#page=9">Do the division on paper</a> · <a href="unary-height-tests.pdf#page=30">Slope-two calculation</a> · <a href="tests/examples/slope-two.json">Input file</a></p>
+</section>
+
+<section id="depth" tabindex="-1" aria-labelledby="depth-title">
+ <p class="kicker">07 &nbsp; / &nbsp; A multiplier and a boundary</p>
+ <h2 id="depth-title">Can doubling reveal a hidden depth?</h2>
+ <p>The scalar test on the standard unit O is an actual arithmetic calculation. The ambient measurement beside it asks a different question. Predict what changes when you replace 2 by 4 at the prime 2.</p>
+ <div class="live control-set">
+  <div class="settings">
+   <label>Prime p<select id="prime"><option>2</option><option>3</option><option>5</option><option>7</option></select></label>
+   <label>Multiplier t<input type="text" id="multiplier" value="2" spellcheck="false" autocomplete="off"></label>
+   <label>Threshold q<select id="threshold"><option value="-2">−1</option><option value="-1" selected>−1/2</option><option value="0">0</option></select></label>
+  </div>
+  <div class="settings">
+   <label>Depth on A<select id="depth-a"><option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+   <label>Depth on B<select id="depth-b"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+  </div>
+  <p class="hint">The two depths in this exercise are independent of the plane settings. Positive or negative integers up to one million in absolute value. Zero is excluded. The controls limit the exercise. The formulas apply to every prime, natural depth and nonzero integer.</p>
+  <div class="actions"><button type="button" class="action" id="measure">Measure</button><button type="button" id="squared">Measure p²</button><button type="button" id="initial-depth">Restore 2 and 4 exercise</button></div>
+  <p id="scalar-error" class="error" role="alert"></p>
+ </div>
+ <p id="scalar-setup" class="live-math formula" aria-live="polite"></p>
+ <div class="spread">
+  <div>
+   <h3>Inside the allowed language</h3>
+   <p>Let v count factors of p in t. Form the sum tO + pO and the cut of x in O for which tx lies in pO. Their heights are −min(v, 1) and −1 + min(v, 1). They must add to −1.</p>
+   <div id="scalar-reading" class="live-math inset"></div>
+   <p class="sheet">At p = 2, t = 2 and q = −1/2, the heights are −1, 0. Replies are no and yes. At t = 4 they stay the same. Try p = 3 with t = 2. The heights interchange. At q = −1 a height of −1 gives no.</p>
+  </div>
+  <div>
+   <h3>On the whole point group</h3>
+   <p>For the family with extra depth s, take the length of the kernel of multiplication by t and the length lost by its image. Both equal min(v, s). This pair of numbers uses access to the full group.</p>
+   <div id="ambient-reading" class="live-math inset"></div>
+   <p class="sheet">Use depth one on A and two on B. At p = 2 the multiplier 2 gives (1, 1) on both. The multiplier 4 gives (1, 1) on A and (2, 2) on B. Test depth zero as well. Its extra contribution is always zero.</p>
+  </div>
+ </div>
+ <p>Here all marked questions miss the extra depth. Even testing every prime multiplier on the whole group fails to separate depths one and two. Try a finite menu of nonzero multipliers. On paper, choose two distinct depths above every valuation on that menu.</p>
+ <p class="route"><a href="unary-height-tests.pdf#page=28">Scalar calculation</a> · <a href="unary-height-tests.pdf#page=26">The extra summand</a> · <a href="unary-height-tests-companion.pdf#page=12">Count in two cyclic groups</a></p>
+</section>
+
+<section id="geometry" tabindex="-1" aria-labelledby="geometry-title">
+ <p class="kicker">08 &nbsp; / &nbsp; The scope of the answer</p>
+ <h2 id="geometry-title">Every yes, at every prime</h2>
+ <p class="lead">Given two internally minimal arithmetic Gaussian geometries, transfer of every positive unary test is equivalent to a unique compatible comparison of their rebuilt submodule systems. The answers then agree. No point map is supplied.</p>
+ <div class="path">
+  <article><h3>One finite word</h3><p>Fix the names and prime. Use rational forms, sums, cuts, integer matrices and rational shifts. Only the final output has to be unary. Shifting that unary output by q subtracts q from its height. Each yes tests a strict lower bound.</p></article>
+  <article><h3>All precisions</h3><p>Keep the lists fixed. Passing every grid forces equal heights. Compare X + Y with Y to test X ⊆ Y. Check inclusion both ways to identify equal outputs. Now the match is independent of the instructions used.</p></article>
+  <article><h3>Limits and marks</h3><p>Add directed lengths to measure distance. Complete the matched pairs together. Match each closed mark through its enlargements by the unit at every nonnegative integer depth. A coherent sequence recovers the mark. This step uses limits.</p></article>
+  <article><h3>One rational map</h3><p>A path and real cut name a filtration step. The Gaussian law fixes its rank. One rational map preserves the steps and agrees with specialization and reduction at every prime. Minimality rules out smaller eligible families inside either system.</p></article>
+ </div>
+ <h3>Which objects have been matched?</h3>
+ <p>Rebuild on the local points in designated closed submodules. Intersections with these marks now detect inclusion. Full coverage on both sides suffices to return to the originals. Suppose every prime multiplier acts bijectively on every original local group of the source. Under the promise the target then needs exactly that same condition.</p>
+ <p>Even two covered systems can have different numbers of points. As a small rehearsal, duplicate one point but require every permitted subset to contain both copies or neither. All old subsets still correspond. The proof uses finitely supported copies and transports each measured condition once.</p>
+ <aside class="boundary"><h3>Still open</h3><p>Do all internally minimal systems agree? Our finite planes alone cannot refute this. A pass covers just its list. At one prime the first-layer theorem concerns marks approximable by integer-shift words at every nonnegative integer depth.</p></aside>
+ <p class="route"><a href="unary-height-tests.pdf#page=8">The exact statement</a> · <a href="unary-height-tests.pdf#page=16">A single prime</a> · <a href="unary-height-tests.pdf#page=27">Different point sets</a> · <a href="unary-height-tests-companion.pdf#page=10">Read the explanation</a></p>
+</section>
+
+<section id="verify" tabindex="-1" aria-labelledby="verify-title">
+ <p class="kicker">09 &nbsp; / &nbsp; Reproduce</p>
+ <h2 id="verify-title">Check one reply by hand</h2>
+ <p>Write a prediction. On the original sheets, which row separates the pair when z is read first? Switch to x first. Did the coordinate change remove the discrepancy in this list? Verify the count of occupied outputs times the count over zero. For your own sheets, write down the two overlaps before running the scripts.</p>
+ <div class="reading">
+  <h3>From the unpacked directory</h3>
+  <pre><code>python3 -IB src/python/demo.py marks --trace
+python3 -IB src/python/demo.py marks --order zx
+python3 -IB src/python/demo.py marks --word sum --a 2 --b 1
+bash src/verify_results.sh</code></pre>
+  <p>The commands use the original examples. The program labels positions in the comparison A and B. The third command places the original B first. For your own planes use <code>--a</code> and <code>--b</code> with the two overlap dimensions in comparison order, each 0, 1 or 2. This reproduces the counts and bits. The particular strings in your squares depend on your generators.</p>
+ </div>
+ <p>The full check tests the calculations and this page, builds Lean from the article sources and checks both proof imports. The report gives reasons and logs. <code>--quick</code> skips Lean compilation and kernel replay. A kernel verifies proofs of the formal statements. Independent review checks their mathematical meaning.</p>
+ <p class="route"><a href="README.md">Reader's guide</a> · <a href="tests/README.md">Run options</a> · <a href="src/lean/results.csv">Proof index</a> · <a href="src/lean/Comparisons.md">Earlier comparisons</a> · <a href="unary-height-tests.pdf#page=33">Verification in the paper</a> · <a href="#question">Back to the puzzle ↑</a></p>
+ <div class="paper-only" id="snapshot" hidden>
+  <p class="kicker">Reader Lab &nbsp; / &nbsp; Record of your run</p>
+  <h2>Your measurements</h2>
+  <p>The preceding pencil exercises use the original sheets. These entries use your applied settings. An unopened answer key stays covered here.</p>
+  <dl id="measured-data"></dl>
+ </div>
+ <div class="paper-only" id="blank-paper">
+  <p class="kicker">Scratch sheet &nbsp; / &nbsp; Try a new case</p>
+  <h3>Predict before counting</h3>
+  <p>Keep U generated by 1000 and 0100. Give each sheet two different nonzero four-bit strings. For each V add 0000 and the sum of its two generators. Predict the overlap. Count all sixteen values of z on each sheet. Use the pair, z first.</p>
+  <table><thead><tr><th>Sheet</th><th>Generators</th><th>Distinct z</th><th>Over zero</th><th>F1 height</th><th>F2 height</th></tr></thead>
+  <tbody><tr><th>A</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>B</th><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+  <h3>Keep the first refusal</h3>
+  <p>Enter two letters per cell, A first. Start with k = 2. If you find a YN, would it still occur with x first? If all positions pass, try a finer grid. The G rows agree for this pair.</p>
+  <table><thead><tr><th>Row</th><th>−1</th><th>−1/2</th><th>0</th><th>1/2</th><th>1</th></tr></thead>
+  <tbody><tr><th>F1</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>F2</th><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+ </div>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

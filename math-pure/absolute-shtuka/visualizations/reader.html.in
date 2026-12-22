@@ -39,11 +39,11 @@
  <section id="object" tabindex="-1" aria-labelledby="object-title">
 <div class="intro lab-opening">
    <div class="opening-copy">
-    <p class="kicker">What is a shtuka?</p>
+    <p class="kicker">Two notebooks · One hidden difference</p>
     <h1 id="object-title">Which data determine the object?</h1>
-    <p class="standfirst">Over a finite field, a classical shtuka compares a bundle on a curve with a copy transformed by Frobenius. Here a numerical absolute shtuka over the integers links one rational system to two spaces at every prime. One keeps track of depth. The other records remainders.</p>
-    <p>Two such systems agree on every matrix rank measured after reduction. At the prime 3, a single test on the full local module tells them apart.</p>
-    <p class="guide-note">A kernel contains all the vectors sent to zero. Its measured size is the number of filled layers in this example. Choose a multiplier. When do the readings first disagree?</p>
+    <p class="standfirst">Two boxes give the same answer to every test in your notebook. Have you proved they are the same, or could your tests be missing something?</p>
+    <p>Imagine two stacks of paper. A has two sheets, B has four. Each factor of 3 marks one more sheet if any are left. Start afresh each time. At ×9, both stacks have two marks.</p>
+    <p class="guide-note"><strong>Predict ×27.</strong> Will the counts still agree? Try ×81 next. Could a fifth sheet be hiding below the fourth?</p>
     <div class="paths-in"><a href="#depth">Why ranks miss a continuum</a><a href="#insight">Which tests suffice?</a></div>
    </div>
    <div class="notebooks first-instrument" role="group" aria-label="Compare depths two and four at the prime three">
@@ -67,12 +67,34 @@
     </div>
     <div class="book-note" role="status" aria-atomic="true">
      <p id="book-answer">At ×9 both kernels measure 2.</p>
+     <p id="book-pairs">Full pairs at ×9 · A (2, 4) · B (2, 4)</p>
      <p id="book-reason">Two factors of 3 reach the last layer in A.</p>
     </div>
-    <p id="static-book" class="only-static">Static view. At ×27 the first kernel measures 2 and the second measures 3.</p>
+    <p id="static-book" class="only-static">Static view. At ×27 the full pairs are A (2, 5) and B (3, 6). At ×81 they are (2, 6) and (4, 8).</p>
    </div>
   </div>
-  <p class="paper-route"><a href="absolute-shtuka-companion.pdf#page=2">Start with the two notebooks</a> · <a href="#build-omega">Build Ω in six steps</a> · <a href="absolute-shtuka.pdf#page=3">Read the three main results</a> · <a href="#results">See the scope of each result</a></p>
+  <div class="idea-pair">
+  <div>
+   <h2>Could a longer list settle it?</h2>
+   <p>At ×27, A stops at two marks. B reaches three. Now give me any finite list of nonzero integer multipliers. If the deepest test can mark ten sheets, I can give A ten sheets and B eleven. Every answer on your list will agree.</p>
+   <p>Divide 3, 9 and 27 by 3 and keep the remainders. All three give zero. The stack remembers how many times you could divide. Each prime has its own stack. The paper builds different objects that agree on all the prescribed tests of remainders and on your chosen lists.</p>
+   <p>Under the paper’s assumptions, comparing the sizes of nested parts at every allowed threshold gives exactly one way to match the marked parts when all the answers agree. The numbers of individual points can still differ.</p>
+  </div>
+  <figure>
+   <svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 165" role="img" aria-label="At times 9 both stacks have two marked layers. At times 27 stack A stops at two, while B reaches three.">
+<title>The two notebooks at 9 and 27</title>
+<desc>At times 9 both stacks have two marked layers. At times 27 stack A stops at two, while B reaches three.</desc>
+<rect width="520" height="165" rx="8" fill="#f8f6ef"/>
+<path d="M260 15V150" stroke="#c7d0d2" stroke-width="1.5"/>
+<g font-family="Arial, sans-serif" font-size="21" fill="#192b36" text-anchor="middle">
+<g transform="translate(0 0)"><text x="130" y="36" font-weight="600">×9</text><text x="30" y="78" font-weight="600">A</text><text x="228" y="78" font-weight="600">2</text><rect x="53" y="54" width="31" height="34" rx="2" fill="#244d88" stroke="#244d88" stroke-width="2"/><path d="M61 71l5 5 10 -12" stroke="#ffffff" stroke-width="2.6" fill="none"/><rect x="91" y="54" width="31" height="34" rx="2" fill="#244d88" stroke="#244d88" stroke-width="2"/><path d="M99 71l5 5 10 -12" stroke="#ffffff" stroke-width="2.6" fill="none"/><text x="30" y="130" font-weight="600">B</text><text x="228" y="130" font-weight="600">2</text><rect x="53" y="106" width="31" height="34" rx="2" fill="#71426e" stroke="#71426e" stroke-width="2"/><path d="M61 123l5 5 10 -12" stroke="#ffffff" stroke-width="2.6" fill="none"/><rect x="91" y="106" width="31" height="34" rx="2" fill="#71426e" stroke="#71426e" stroke-width="2"/><path d="M99 123l5 5 10 -12" stroke="#ffffff" stroke-width="2.6" fill="none"/><rect x="129" y="106" width="31" height="34" rx="2" fill="#f8f6ef" stroke="#71426e" stroke-width="2"/><rect x="167" y="106" width="31" height="34" rx="2" fill="#f8f6ef" stroke="#71426e" stroke-width="2"/></g>
+<g transform="translate(260 0)"><text x="130" y="36" font-weight="600">×27</text><text x="30" y="78" font-weight="600">A</text><text x="228" y="78" font-weight="600">2</text><rect x="53" y="54" width="31" height="34" rx="2" fill="#244d88" stroke="#244d88" stroke-width="2"/><path d="M61 71l5 5 10 -12" stroke="#ffffff" stroke-width="2.6" fill="none"/><rect x="91" y="54" width="31" height="34" rx="2" fill="#244d88" stroke="#244d88" stroke-width="2"/><path d="M99 71l5 5 10 -12" stroke="#ffffff" stroke-width="2.6" fill="none"/><text x="30" y="130" font-weight="600">B</text><text x="228" y="130" font-weight="600">3</text><rect x="53" y="106" width="31" height="34" rx="2" fill="#71426e" stroke="#71426e" stroke-width="2"/><path d="M61 123l5 5 10 -12" stroke="#ffffff" stroke-width="2.6" fill="none"/><rect x="91" y="106" width="31" height="34" rx="2" fill="#71426e" stroke="#71426e" stroke-width="2"/><path d="M99 123l5 5 10 -12" stroke="#ffffff" stroke-width="2.6" fill="none"/><rect x="129" y="106" width="31" height="34" rx="2" fill="#71426e" stroke="#71426e" stroke-width="2"/><path d="M137 123l5 5 10 -12" stroke="#ffffff" stroke-width="2.6" fill="none"/><rect x="167" y="106" width="31" height="34" rx="2" fill="#f8f6ef" stroke="#71426e" stroke-width="2"/></g>
+</g>
+</svg>
+   <figcaption>Each tick counts a layer sent to zero. Together those layers measure the <b>kernel</b>. In each pair of numbers in the notebooks, the second measures how much of the output is missed.</figcaption>
+  </figure>
+ </div>
+ <p class="paper-route"><a href="absolute-shtuka-companion.pdf#page=2">Start with the two notebooks</a> · <a href="#build-omega">Build Ω in six steps</a> · <a href="absolute-shtuka.pdf#page=3">Read the three main results</a> · <a href="#results">See the scope of each result</a></p>
   <div class="story origins">
    <div><h2>What is a shtuka?</h2>
     <p>A classical shtuka compares a family of vector spaces with a copy transformed by Frobenius. The comparison is reversible away from a few marked points.</p>
@@ -392,7 +414,7 @@
   <div class="section-title"><h2 id="budget-title"><span>05</span> Does each prime get the full allowance?</h2><button class="live reset" id="reset-budget">Reset column</button></div>
   <div class="intro-pair">
    <p>Start with one rational cut in each row. A column sends the same new vector to each row, multiplied by that row’s entry. For example, [6] sends a vector to six times itself in a single row. Add the resulting vectors to what is already there. Repeat with new columns until the rational space is full.</p>
-   <p>Adding a column before specialization can give a larger result than adding it afterwards. Multiply each local gap by log <i>p</i>, the natural logarithm of its prime. Add these costs. For this sequence of columns, one table of weights must give an allowance large enough for the entire sum. This is <a href="#rules">rule A5</a>.</p>
+   <p>Adding a column before specialization can give a larger result than adding it afterwards. Multiply each local gap by log <i>p</i>, the natural logarithm of its prime. Add these costs. For a chain that starts from cuts and fills the rational space, one table of weights must give an allowance large enough for the entire sum. This is <a href="#rules">rule A5</a>.</p>
   </div>
   <p class="lead">Who sets the weights? Each row must receive exactly its missing share. Each column must supply exactly the increase in rational size it caused. A zero entry cannot carry any weight. In our one-row example the weights are forced.</p>
   <div class="surface">
@@ -538,6 +560,8 @@
   </div>
   <p class="route"><strong>Why this works.</strong> A matrix acts separately on the two copies. Every old rank <i>x</i> becomes the average of <i>x</i> and <i>x</i>. Every marked expression stays fixed under exchange, even after taking limits. The left side alone moves, so those expressions cannot generate the whole collection. A map respecting the operations and marks cannot carry the original collection onto this one.</p>
   <p class="route"><strong>Why a continuum?</strong> Give every prime a switch. Each subset of the primes gives one setting. Two settings that disagree anywhere fail the test of mutual covering there. Only the all-original setting is generated everywhere in this family.</p>
+  <h3>What must a comparison preserve?</h3>
+  <p>A cover reaches every distinguished subspace in each finite power. It may change the labels of reductions, steps and symmetries. A strict map also reaches everything and keeps those labels fixed. A marked embedding keeps the labels but may miss some subspaces. The diagonal in the doubled fibre misses both one-sided summands. <a href="absolute-shtuka.pdf#page=15">Compare the three maps</a>.</p>
   <h3>What does generation buy us?</h3>
   <p>Fix the rational and local data of the minimal stream construction. Require compatible special fibres with the rank law and every labelled step equal to the reduction of its rational step. There is then exactly one rank-preserving comparison matching the generating marks. Its image is the generated part. It reaches every distinguished subspace precisely when the target is generated.</p>
   <p class="route"><strong id="onto-result">At 3 the comparison misses the one-sided summands.</strong> The swap fixes every generated subspace but moves a one-sided summand. <a href="absolute-shtuka.pdf#page=19">What generation forces · Proposition 10.4</a>.</p>
@@ -545,7 +569,23 @@
  </section>
  <section id="profiles" tabindex="-1" aria-labelledby="profiles-title">
   <div class="section-title"><h2 id="profiles-title"><span>09</span> What can we prescribe?</h2><button class="live reset" id="reset-profiles">Reset sizes</button></div>
-  <p class="lead">Start again with generated special spaces. Keep them and their Frobenius operators fixed. Change the full local module one prime at a time. The same request produces two different objects.</p>
+  <p class="lead">Start again with generated special spaces. Keep them and their Frobenius operators fixed. Change the full local module one prime at a time. The same request feeds two constructions.</p>
+  <div id="origin-test" role="region" tabindex="-1" aria-labelledby="origin-question">
+   <div>
+    <p class="kicker">Fixed exercise · Prime 3</p>
+    <h3 id="origin-question">Does the same loss inside imply the same loss outside?</h3>
+    <p>Tripling is injective in two local modules. In each distinguished origin lattice <i>O</i> it misses one unit of outputs. Each whole module <i>E</i> has a base part and an extra part built from a rational subspace of mass 0 or 1. Predict the two full image indices before reading the totals.</p>
+   </div>
+   <div>
+    <p class="origin-given"><strong>Inside the origin</strong><span>1</span><span>1</span></p>
+    <button type="button" class="live" id="origin-toggle" aria-controls="origin-answer" aria-expanded="false">Reveal both full indices</button>
+    <div id="origin-answer">
+     <p class="origin-given"><strong>Whole module</strong><span>1 + 0 = 1</span><span>1 + 1 = 2</span></p>
+     <p>The base misses one unit. In the extra part the loss equals the chosen mass. Equal origin indices can coexist with unequal full indices. Each model is minimal among the allowed families inside its own ambient system.</p>
+     <p><a href="absolute-shtuka-companion.pdf#page=13">Check the two additions</a> · <a href="absolute-shtuka.pdf#page=21">See the calculation</a> · <a href="src/lean/AbsoluteShtuka/Profiles/FreeProfiles.lean">Read the width formula</a></p>
+    </div>
+   </div>
+  </div>
   <div class="family-lab">
    <div>
     <h3>Choose a size at each prime</h3>
@@ -558,10 +598,10 @@
     </div>
     <label for="profile-size">Request at <span class="p">3</span> &nbsp; <b id="request">½</b></label>
     <input class="live" id="profile-size" autocomplete="off" type="range" min="0" max="4" step="1" value="2" aria-describedby="size-help">
-    <p class="caption" id="size-help">The slider samples quarters. The theorem accepts any real size from 0 through 1 independently at every prime. Unlisted primes have request zero here.</p>
+    <p class="caption" id="size-help">The slider samples quarters. To vary the fixed exercise, use the second model C at 3. Set the request to 0, then 1, then ¾. The theorem accepts any real size from 0 through 1 independently at every prime. Unlisted primes have request zero here.</p>
    </div>
    <div class="measures" role="status">
-    <p class="kicker">Two separate realizations at <span class="p">3</span></p>
+    <p class="kicker">Two constructions at <span class="p">3</span></p>
     <div class="measure-row"><label for="kernel-bar">B · Kernel size</label><b id="kernel-size">½</b></div>
     <meter id="kernel-bar" min="0" max="2" value="0.5"></meter>
     <p>Multiplication by <span class="p">3</span> kills an extra layer of the requested size.</p>
@@ -613,7 +653,7 @@
     <div>
      <label for="probes">1 · Tests at <b id="probes-prime">3</b></label>
      <input type="text" id="probes" value="2 3 18" aria-describedby="probes-help" maxlength="160" autocomplete="off" spellcheck="false">
-     <p id="probes-help">Enter up to 12 nonzero integers, separated by spaces. Use magnitudes up to a billion. Change the shared prime above to try another place.</p>
+     <p id="probes-help">Enter up to 12 nonzero integers, separated by spaces. Use magnitudes up to a billion. These size limits belong to the calculator. Change the shared prime above to try another place.</p>
      <p><strong>2 · Count factors.</strong> <span id="probes-explanation"></span></p>
      <button type="button" id="probes-reset">Restore 2, 3, 18 at three</button>
     </div>
@@ -630,8 +670,9 @@
      </div>
     </div>
    </div>
-   <p class="only-static">At three, 2, 3 and 18 contain 0, 1 and 2 factors of 3. Choose depths 2 and 3. Both rows for 18 give (2, 4). Keeping those towers, 27 gives (2, 5) and (3, 6). Add 27 to the initial list instead. The builder now chooses depths 3 and 4 and both give (3, 6) at 27. The first difference moves to 81.</p>
-   <p><strong>What moved?</strong> Any two distinct depths can be told apart if you keep them fixed and go far enough. Each longer finite list also admits a fresh pair that agrees. The sliders above keep a pair fixed while you move the test. Here editing the list constructs a new pair.</p>
+   <p class="only-static">At three, 2, 3 and 18 contain 0, 1 and 2 factors of 3. Choose depths 2 and 3. Both rows for 18 give (2, 4). Keeping those towers, 27 gives (2, 5) and (3, 6). Add 27 to the initial list instead. The builder now chooses depths 3 and 4 and both give (3, 6) at 27. The first difference moves to 81, giving (3, 7) and (4, 8).</p>
+   <p><strong>Which module?</strong> On a rebuilt base where every nonzero multiplier is invertible, the extra finite layer alone gives (m, m), with m the smaller of the factor count and the depth. Here the base itself misses one output unit per factor. In the fixed example at prime 3, multiplier 27 and depth 2 give (2, 2) on the divisible base and (2, 3 + 2) = (2, 5) here. Rebuilding the pair from a longer list keeps this convention. It only changes the depths.</p>
+   <p><strong>What moved?</strong> Any two distinct depths can be told apart if you keep them fixed and go far enough. Each longer finite list also admits a fresh pair that agrees. The starting module may give different readings. The sliders above keep a pair fixed while you move the test. Here editing the list constructs a new pair.</p>
    <p><a href="absolute-shtuka.pdf#page=12">Work through the two runs on paper</a> · <a href="src/python/observations.py">Compare the calculation with the code</a></p>
   </div>
   <h3>What would settle the depth?</h3>
@@ -694,7 +735,7 @@
   <h3>How do we know all these rules can hold at once?</h3>
   <ol class="proof-path">
    <li><strong><a href="absolute-shtuka.pdf#page=30">Build the common input.</a></strong> Start from the formal results of Alpöge, Anonymous and Claude. Carry rational measurements and all local tests together through two limits. A representation theorem turns the numbers into subspaces. The cuts and their finite combinations approximate every distinguished rational input.</li>
-   <li><strong><a href="absolute-shtuka.pdf#page=32">Attach every prime.</a></strong> Choose the local layers and the lift for each prime before choosing reductions. For a fixed chain, maximize the permitted bound once. This also controls the sum over all primes.</li>
+   <li><strong><a href="absolute-shtuka.pdf#page=32">Attach every prime.</a></strong> Choose the local layers and the lift for each prime before choosing reductions. For a chain starting from cuts and filling the rational space, maximize the permitted bound once. This also controls the sum over all primes.</li>
    <li><strong><a href="absolute-shtuka.pdf#page=34">Keep the reductions.</a></strong> Extend the coefficients from the prime field. Twisting the basis preserves all tested image sizes. The same rational data, local maps and chosen reductions now meet both requirements.</li>
    <li><strong><a href="absolute-shtuka.pdf#page=29">Check both descriptions.</a></strong> Start with a list of spaces and maps satisfying the rules. Packaging them as one mathematical object and unpacking gives back the supplied data. One can transfer the calibration without changing the maps.</li>
   </ol>
@@ -723,7 +764,7 @@
    <p><strong><a href="absolute-shtuka-companion.pdf#page=14">Figure 12. Finer thresholds</a>.</strong> On the quarter grid both lights first turn on at three quarters. On the eighth grid only the weight one half lights up at the threshold five eighths. The other weight equals the threshold.</p>
    <p><strong><a href="absolute-shtuka-companion.pdf#page=16">Figure 13. Swapping entries</a>.</strong> Allowing all of W in the first slot and only zero in the second changes the rule under a swap. Requiring both entries to lie in U survives a swap. The two entries may differ.</p>
   </details>
-  <p class="caption">Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · 20 December 2026</p>
+  <p class="caption">Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · 21 December 2026</p>
  </footer>
 </main>
 <script>READER_DATA</script>

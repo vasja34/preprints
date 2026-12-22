@@ -61,7 +61,7 @@
   const start = Object.freeze({
     guess:0, side:1, slot:1, trial:0, card:0, phase:0, pick:-1, size:2, p:1, t:1, mag:2, walk:1, pair:0, step:0,
     m:3, n:3, tilt:1, space:0, camera:32, stretch:2, fixed:4, near:10,
-    prime:2,level:1,rstage:0,forecast:0,third:0,seal:0,sumGuess:0,desk:0,route:0,turn:0,probe:-1,seed:1,spin:0
+    prime:2,level:1,rstage:0,forecast:0,third:0,seal:0,sumGuess:0,desk:0,route:0,turn:0,probe:-1,seed:1,spin:0,receipt:null
   });
   const presets = {
     rankLeft:{side:-1}, rankRight:{side:1},
@@ -765,10 +765,67 @@
     }
     $("bench-proof").innerHTML=view;
   };
+  const defaultEnergies = "1, 2, 5, 4, 6, 9";
+  const freshTrace = () => {
+    const input = $("energies");
+    const report = (message, error=false) => update("receipt-answer",message,error);
+    input.value = s.receipt || defaultEnergies;
+    if (!s.receipt) return report("Predict the number of surviving tables, then trace the branches.");
+    const fields = s.receipt.trim().split(/\s*,\s*|\s+/);
+    if (fields.length !== 6 || fields.some(x => !/^\d{1,2}$/.test(x) || +x < 1 || +x > 50))
+      return report("Use six whole numbers from 1 to 50, separated by spaces or commas.",true);
+    const [a,d,r,c,e,f] = fields.map(Number);
+    // B and U are twice the two known dot products. D is four times det(A).
+    // Integer bounds keep every intermediate below 2^53, including N².
+    const B = r-a-d, U = f-a-e, D = 4*a*d-B*B;
+    const reduce = (x,y) => {
+      let p = Math.abs(x), q = y;
+      while (q) [p,q] = [q,p%q];
+      return [x/p,y/p];
+    };
+    const frac = (x,y) => fraction(...reduce(x,y));
+    const lines = [`1. b = ${frac(B,2)}, B₁₂ = ${frac(U,2)} (u), Δ = ${frac(D,4)}.`];
+    if (D<=0) return report(lines[0]+" The first two arrows need a positive determinant.",true);
+    // For t = B22 the equation is (a t − b u)² = Δ(a e − u²) − a².
+    const radius = D*(4*a*e-U*U)-16*a*a;
+    lines.push(`2. (a t − b u)² = ${frac(radius,16)}.`);
+    if (radius<0) return report(lines.join(" ")+" No real second column. No compatible table.",true);
+    const R = Math.sqrt(radius);
+    if (!Number.isInteger(R))
+      return report(lines.join(" ")+" An irrational root is needed. This exercise stops here without deciding how many tables survive.");
+    const answers = [];
+    let count = 0;
+    for (const sign of R===0 ? [1] : [1,-1]) {
+      const t = frac(B*U+sign*R,4*a);
+      const N = D*U-sign*B*R;
+      const tilt = frac(N,2*a*D);
+      const [p,q] = reduce(16*a*a*(a*c*D-4*a*d)-N*N,16*a*a*D);
+      const proof = `t = ${t} gives s = ${tilt}, leaving B₁₁² = ${fraction(p,q)}.`;
+      if (p<0) { lines.push(proof+" Reject this branch."); continue; }
+      const root = Math.sqrt(p/q);
+      const predicted = p===0 ? [String(a+c)] : Number.isInteger(root)
+        ? [String(a+c+2*root),String(a+c-2*root)]
+        : ["+","−"].map(op=>`${a+c} ${op} 2√(${fraction(p,q)})`);
+      let other = "";
+      if (Number.isInteger(root)) {
+        // B21=(b B11+Δs)/a, with Δs=N/(8a).
+        const across = (root ? [root,-root] : [0]).map(h => frac(4*a*B*h+N,8*a*a));
+        other = " By symmetry of S, B₂₁ = "+[...new Set(across)].join(" or ")+".";
+      }
+      answers.push(...predicted);
+      count+=predicted.length;
+      lines.push(proof+" The sum predicts "+predicted.join(" or ")+"."+other);
+    }
+    const next = count===0 ? "No compatible table." : count===1 ? "One table. Stop here."
+      : new Set(answers).size===count ? `${count} tables. Ask for the squared length of x₁ + y₁.`
+      : `${count} tables. This sum does not separate them. Choose another walk.`;
+    report([...lines,next].join("\n"),count===0);
+  };
+
   const switches = all("[data-set]"), sliders = all("[data-range]"), presetButtons = all("[data-preset]");
   const parts = [
     [dial,["guess","side","slot"]], [budget,["size"]], [tie,["p","t","third"]], [hiddenTip,["seal","sumGuess"]],
-    [deskExercise,["desk","route","turn","probe"]],
+    [freshTrace,["receipt"]], [deskExercise,["desk","route","turn","probe"]],
     [sheets,["pair","mag","trial"]], [four,["mag","walk","pair"]], [decode,["mag","pair","step"]],
     [worksheet,["card","phase","pick"]], [disk,["m","n","camera","space"]], [tilt,["m","n","tilt"]], [ruler,["stretch"]], [fixed,["fixed"]], [seedPlan,["seed","spin"]], [limits,["near"]],
     [localRank,["side","prime","level","rstage","forecast"]]
@@ -819,6 +876,12 @@
       input.addEventListener(event,() => {changing=false;});
     }
   }
+  $("receipt-form").onsubmit = event => {
+    event.preventDefault();
+    if (!change({receipt:$("energies").value || " "})) freshTrace();
+  };
+  $("energies").oninput = () => update("receipt-answer","New readings. Predict the count, then trace the branches.");
+  $("restore-energies").onclick = () => { if (!change({receipt:null})) freshTrace(); };
   const goToStep = patch => {
     if (!change(patch)) return;
     const showReceipt = s.turn===5 || s.turn===0;
@@ -881,6 +944,7 @@
   });
   document.querySelector(".reset").onclick = () => {
     change(start);
+    freshTrace();
     for (const item of all("details")) item.open=false;
   };
 
