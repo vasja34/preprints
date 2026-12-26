@@ -26,8 +26,8 @@
       terms:null,edit:null,error:"",compare:false,dirty:false};
   }
   function start() {
-    return {type:"cubic1",guess:null,landing:21,lab:trial(),zero:"1",line:"1",
-      direction:"1",field:"43",turn:0,sample:20};
+    return {type:"cubicRuler",guess:null,landing:21,lab:trial(),zero:"1",line:"1",
+      direction:"1",field:"43",turn:0,sample:20,tip:[5,0,""]};
   }
   let s=start();
   const cover=Q("counterView").innerHTML;
@@ -306,6 +306,62 @@
       (n===50?"Tie at half the minimum distance. Neither distance is strictly smaller.":
        (n<50?"First":"Second")+" reply is uniquely within the strict half-distance radius."));
   }
+  function ruler() {
+    const [x,y,prediction]=s.tip;
+    Q("tipX").value=x;Q("tipY").value=y;
+    show("tipResults",!!prediction);
+    if(!prediction) {
+      put("tipStatus","Make a prediction to see the closest mark on each of the two rows.");
+      return;
+    }
+    const angle=n=>2*Math.PI*n/1681;
+    const axes=Cubic.range(41).map(i=>{
+      const a=angle(254+41*i),u=Math.cos(a),v=Math.sin(a);
+      return {i,u,v,P:41*(x*u+y*v)};
+    });
+    const high=axes.reduce((a,b)=>a.P>=b.P?a:b);
+    const low=axes.reduce((a,b)=>a.P<=b.P?a:b);
+    function closest(row,side) {
+      const {i,u,v,P}=row;
+      return Cubic.range(41).map(j=>{
+        const L=82*Math.cos(angle(96+41*j)),a=L*u,b=L*v;
+        return {i,j,P,L,a,b,d:Math.hypot(a-x,b-y),side};
+      }).reduce((a,b)=>a.d<=b.d?a:b);
+    }
+    const max=closest(high,"max"),min=closest(low,"min"),win=min.d<max.d?min:max;
+    const close=max.d.toFixed(6)===min.d.toFixed(6);
+    const tip="Tip ("+x+", "+y+"). ";
+    put("tipStatus",tip+(close?"Rows indistinguishable at displayed precision.":
+       (win.side===prediction?"Prediction confirmed. ":"Prediction overturned. ")+
+       (win.side==="max"?"Largest":"Smallest")+" projection wins.")+" 41 projections and 82 distances.");
+    const scale=100/Math.max(.01,min.d,max.d);
+    const X=r=>150+scale*(r.a-x),Y=r=>125-scale*(r.b-y);
+    Q("tipPicture").innerHTML='<svg viewBox="0 0 300 260" role="img" aria-label="Distances from the tip to the two marks. Values follow.">'+
+      '<path d="M15 125H285M150 10V240" stroke="#c5ced3"/>'+
+      '<path d="M150 125L'+X(max)+' '+Y(max)+'" stroke="#244d88" stroke-width="2"/>'+
+      '<path d="M150 125L'+X(min)+' '+Y(min)+'" stroke="#71426e" stroke-width="2" stroke-dasharray="4 3"/>'+
+      '<circle cx="'+X(max)+'" cy="'+Y(max)+'" r="6" stroke="#244d88" stroke-width="2" fill="white"/>'+
+      '<rect x="'+(X(min)-4)+'" y="'+(Y(min)-4)+'" width="8" height="8" fill="#71426e"/>'+
+      '<circle cx="150" cy="125" r="3" fill="#17605e"/>'+
+      '<g font-size="11" fill="#192b36"><text x="263" y="117">Real</text><text x="158" y="14">Imag.</text>'+
+      '<text x="150" y="254" text-anchor="middle">Farther mark ≈ '+Math.max(min.d,max.d).toFixed(4)+' units from tip</text></g></svg>';
+    const f=n=>n.toFixed(6);
+    put("tipTable","");
+    makeTable("tipTable","Rounded comparison",["Row","i","Score","j","Length","Position","Distance"],
+      [max,min].map(r=>[r.side==="max"?"Max ○":"Min ■",r.i,f(r.P),r.j,f(r.L),
+        "("+f(r.a)+", "+f(r.b)+")",f(r.d)]));
+    const {i,j}=win, a=Cubic.mod(350+41*(i+j),1681),b=Cubic.mod(158+41*(i-j),1681);
+    // At depth two the reduced abscissae are enough for the two rows.
+    const rhs=(u,h)=>Cubic.mod(((13*u+h)**2-u**3-u-1)/41,41);
+    const digit=Cubic.mod(14*(rhs(6,b)-rhs(3,a)),41);
+    const other=Cubic.mod(rhs(3,a)-3*digit,41);
+    put("tipResult",(close?"One displayed choice":"Winning mark")+" at i = "+i+", j = "+j+
+      ". Heights from 350 + 41(i + j) and 158 + 41(i − j) modulo 1,681 give ("+a+", "+b+
+      "). Coefficients ("+(1+41*digit)+", "+(1+41*other)+"). "+
+      (win.d<.5*164*Math.sin(Math.PI/41)*Math.sin(15*Math.PI/3362)?
+        "Rounded distance below the half-gap.":"Rounded distance at or above the half-gap.")+
+      " No numerical certification.");
+  }
   function design() {
     return s.lab.dirty?null:Cubic.design(s.lab.spec);
   }
@@ -325,7 +381,7 @@
     compare(D,answer);census(D,l);
   }
   function render() {
-    renderCover();renderLab();zeros();obstruction();rotate();segment();
+    renderCover();renderLab();zeros();obstruction();rotate();segment();ruler();
   }
   function clearInputs() {
     for(const id of ["liftA","liftB","custom","heightGuess","prediction"]) {
@@ -410,6 +466,18 @@
     Q("directions").onchange=()=>change(()=>{s.direction=Q("directions").value;},obstruction);
     Q("fieldChoice").onchange=()=>change(()=>{s.field=Q("fieldChoice").value;});
     Q("sample").oninput=()=>change(()=>{s.sample=+Q("sample").value;},segment,true);
+    const setTip=(x,y,prediction="")=>change(()=>{s.tip=[x,y,prediction];},ruler);
+    Q("tipForm").oninput=()=>{
+      show("tipResults",false);
+      put("tipStatus","Sample changed. Choose a projection to compare.");
+    };
+    Q("tipForm").onsubmit=event=>{
+      event.preventDefault();
+      setTip(+Q("tipX").value,+Q("tipY").value,event.submitter?.value||"max");
+    };
+    Q("tipReset").onclick=()=>setTip(5,0);
+    Q("tipTen").onclick=()=>setTip(10,0);
+    Q("tipNear").onclick=()=>setTip(-2.20,-13.47);
     Q("half").onclick=()=>change(()=>{s.sample=50;},segment);
     Q("inside").onclick=()=>change(()=>{s.sample=Math.max(0,s.sample-1);},segment);
     Q("rotate").onclick=()=>change(()=>{s.turn=(s.turn+1)%41;},rotate);
@@ -421,7 +489,7 @@
       history.replaceState(s,"","#question");
     };
     window.addEventListener("popstate",event=>{
-      if(event.state?.type==="cubic1") {
+      if(event.state?.type==="cubicRuler") {
         s=event.state;clearInputs();render();
       } else history.replaceState(s,"");
     });
@@ -432,7 +500,7 @@
       Q("directions").add(new Option("y − "+m+"x  (slope "+m%37+" mod 37)",m));
     for(let j=0;j<37;j++)
       Q("directions").add(new Option(j?"x + "+37*j+"y":"x",1369+j));
-    if(history.state?.type==="cubic1") s=history.state;
+    if(history.state?.type==="cubicRuler") s=history.state;
     render();wire();history.replaceState(s,"");
     document.documentElement.classList.add("ready");
   } catch(error) {

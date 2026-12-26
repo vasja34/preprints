@@ -49,6 +49,13 @@ EXPECTED = {
     "CubicLifts.PairOnly.least_distance",
     "CubicLifts.PairOnly.unique_near",
     "CubicLifts.PairOnly.tied_midpoint",
+    "CubicLifts.PairOnly.ruler",
+    "CubicLifts.PairOnly.grid_bijective",
+    "CubicLifts.Ruler.select",
+    "CubicLifts.PairOnly.scan",
+    "CubicLifts.PairOnly.nearest",
+    "CubicLifts.PairOnly.read_grid",
+    "CubicLifts.PairOnly.margin",
     "CubicLifts.Family.rank_iff",
     "CubicLifts.Family.invisible",
     "CubicLifts.Search.acquisition",
@@ -69,7 +76,7 @@ READER = {
     "CubicLifts.Hypotheses.failures",
     "CubicLifts.FortyOne.choice",
 }
-INDEX_TOTALS = {'core': (468, 632), 'reader': (36, 62)}
+INDEX_TOTALS = {'core': (482, 654), 'reader': (36, 62)}
 APPROVED = {"propext", "Classical.choice", "Quot.sound"}
 BANNED = re.compile(
     r"\b(?:sorry|sorryAx|admit|admitAx|axiom|constant|opaque|unsafe|partial|"
@@ -186,9 +193,9 @@ def source_inventory(tree: Path = PROJECT) -> dict[str, Path]:
         dirs[:] = [d for d in dirs if d != ".lake"]
         require(not any((Path(folder) / d).is_symlink() for d in dirs), f"Linked source in {folder}")
         files.update(Path(folder) / name for name in names if name.endswith(".lean"))
-    require(files == set(inventory.values()) and len(files) == len(inventory) == 82,
+    require(files == set(inventory.values()) and len(files) == len(inventory) == 84,
             "Unindexed or missing Lean source")
-    for root, expected in (("CubicLifts", 75), ("CubicLifts.All", 82)):
+    for root, expected in (("CubicLifts", 77), ("CubicLifts.All", 84)):
         graph = closure(inventory, root)
         require(len(graph) == expected, f"Wrong import count for {root}")
     print(f"Checked all {len(files)} proof sources and both import closures.", flush=True)

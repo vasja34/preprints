@@ -501,6 +501,26 @@ set_option format.width 200
 #print axioms CubicLifts.Orbits
 #check CubicLifts.fixed_iff
 #print axioms CubicLifts.fixed_iff
+#print CubicLifts.Ruler.projection
+#print axioms CubicLifts.Ruler.projection
+#print CubicLifts.Ruler.loss
+#print axioms CubicLifts.Ruler.loss
+#check CubicLifts.Ruler.expand
+#print axioms CubicLifts.Ruler.expand
+#print CubicLifts.Ruler.Selected
+#print axioms CubicLifts.Ruler.Selected
+#check CubicLifts.Ruler.select
+#print axioms CubicLifts.Ruler.select
+#check CubicLifts.Ruler.penalty
+#print axioms CubicLifts.Ruler.penalty
+#check CubicLifts.PairOnly.read_grid
+#print axioms CubicLifts.PairOnly.read_grid
+#check CubicLifts.PairOnly.scan
+#print axioms CubicLifts.PairOnly.scan
+#check CubicLifts.PairOnly.nearest
+#print axioms CubicLifts.PairOnly.nearest
+#check CubicLifts.PairOnly.margin
+#print axioms CubicLifts.PairOnly.margin
 #check CubicLifts.transversal
 #print axioms CubicLifts.transversal
 #print CubicLifts.offset
@@ -847,6 +867,30 @@ set_option format.width 200
 #print axioms CubicLifts.Family.vary_prime
 #check CubicLifts.Family.row
 #print axioms CubicLifts.Family.row
+#print CubicLifts.Shift
+#print axioms CubicLifts.Shift
+#print CubicLifts.Ruler.turn
+#print axioms CubicLifts.Ruler.turn
+#print CubicLifts.Ruler.tick
+#print axioms CubicLifts.Ruler.tick
+#check CubicLifts.Ruler.root
+#print axioms CubicLifts.Ruler.root
+#check CubicLifts.Ruler.calibrate
+#print axioms CubicLifts.Ruler.calibrate
+#check CubicLifts.Ruler.tick_bound
+#print axioms CubicLifts.Ruler.tick_bound
+#check CubicLifts.Ruler.factor
+#print axioms CubicLifts.Ruler.factor
+#print CubicLifts.Ruler.positions
+#print axioms CubicLifts.Ruler.positions
+#check CubicLifts.Ruler.coordinates
+#print axioms CubicLifts.Ruler.coordinates
+#print CubicLifts.PairOnly.grid
+#print axioms CubicLifts.PairOnly.grid
+#check CubicLifts.PairOnly.grid_bijective
+#print axioms CubicLifts.PairOnly.grid_bijective
+#check CubicLifts.PairOnly.ruler
+#print axioms CubicLifts.PairOnly.ruler
 #print CubicLifts.Spacing.ray
 #print axioms CubicLifts.Spacing.ray
 #check CubicLifts.Spacing.unit_ray

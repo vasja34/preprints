@@ -189,7 +189,7 @@
   <p>For the first record the quotients are 3690 and 1353, both multiples of 41. For the second they are 825 and 19401. The new clues 3u + v = 5 and 6u + v = 8 give u = 1, v = 2 modulo 41. Check (42, 83) by recovering the two nonzero entries at 145 and 814. A spare term 0=1 spoils the check. A fresh pair of slots i, j from 0 to 39 gives a new puzzle with exponents 22 + 41i and 35 + 41j.</p>
  </div>
  <p>For all depths use the discriminant of x³ − M²x² + (A − 2MT)x + B − T². It vanishes on the lifted tangent. Divide each residual by the current place value and then by 4(3x − m²)³ modulo p. The resulting right sides use the same two rows at every step.</p>
- <p>Two clues can survive a forged reply. At 5 with M = 1, a = b = 1 the terms <b>3=5 11=5 12=5</b> look plausible. The third group must be at 17 instead. <a href="cubic-lifts-companion.pdf#page=5">Check the third group</a> · <a href="cubic-lifts.pdf#page=6">Construction Algorithm</a> · <a href="cubic-lifts.pdf#page=14">Both 41 calculations</a>.</p>
+ <p>Two clues can survive a forged reply. At 5 with M = 1, a = b = 1 the terms <b>3=5 11=5 12=5</b> look plausible. The third group must be at 17 instead. <a href="cubic-lifts-companion.pdf#page=5">Check the third group</a> · <a href="cubic-lifts.pdf#page=6">Construction Algorithm</a> · <a href="cubic-lifts.pdf#page=15">Both 41 calculations</a>.</p>
 </section>
 
 <section id="zero" tabindex="-1">
@@ -214,7 +214,7 @@
   <button type="button" id="compareX">Compare the verified lift with a one-digit change</button>
   <p id="compareResult" role="status"></p>
  </div>
- <p><a href="cubic-lifts.pdf#page=15">Two causes for a zero</a> · <a href="cubic-lifts.pdf#page=8">Exact count of survivors</a>.</p>
+ <p><a href="cubic-lifts.pdf#page=16">Two causes for a zero</a> · <a href="cubic-lifts.pdf#page=8">Exact count of survivors</a>.</p>
 </section>
 <section id="obstruction" tabindex="-1">
  <p class="kicker">06 · Failure in every direction</p>
@@ -276,12 +276,35 @@
  </div>
  <div class="paper"><p>The midpoint gives two distances of about 0.087980. A strictly smaller error cannot allow two answers.</p></div>
  <p>Suppose there are exactly two reduced contacts in all, both ordinary and at different horizontal coordinates. Let D be the shorter distance from zero to twice the difference of their reduced labels modulo p. In the specified embedding the closest replies are separated by 4√q sin(πp/q) sin(πD/(2q)). This assumes the full complex sample. A label change may alter the distance. At 5 in the last-slot exercise there is a third contact, a flex. The formula for two contacts does not apply. <a href="cubic-lifts.pdf#page=14">Separation and the midpoint tie</a>.</p>
- <p>This is recovery of an ordered coefficient pair in fixed coordinates. The experiment uses the exact algebraic response. It does not supply an intrinsic construction of a measuring instrument.</p>
+ <h3 id="ruler">Which lift lies closest?</h3>
+ <p>In this separate 41² exercise use tilt 13 and the reference heights 350 and 158. The halfway tick is 254. Turn a ruler by i steps of 41 ticks from there. Opening the two arrows by j steps in opposite senses puts their sum at signed length L = 82 cos(2π(96 + 41j)/1681). A negative length goes behind zero. Both indices run from 0 to 40.</p>
+ <p>Put a tip five units to the right of zero. Predict which setting wins. Will the largest projection alone suffice? A positive mark favours the greatest projection. A negative mark favours the least. Scan the 41 settings, then try all marks on just those two lines. The projection score uses a vector of length 41.</p>
+ <div class="live controls">
+  <form id="tipForm">
+   <div class="fields">
+    <label>Real part<input id="tipX" type="number" min="-100" max="100" step="any" value="5" required></label>
+    <label>Imaginary part<input id="tipY" type="number" min="-100" max="100" step="any" value="0" required></label>
+   </div>
+   <p>Enter either coordinate from −100 to 100. Predict the better row, then compare.</p>
+   <div class="buttons"><button type="submit" class="action" value="max">Largest projection</button><button type="submit" value="min">Smallest projection</button></div>
+  </form>
+  <div class="buttons"><button type="button" id="tipReset">Reset to (5, 0)</button><button type="button" id="tipTen">Try (10, 0)</button><button type="button" id="tipNear">Try (−2.20, −13.47)</button></div>
+  <p id="tipStatus" role="status"></p>
+  <div id="tipResults" hidden>
+   <figure id="tipPicture"></figure>
+   <p>Close view centred on the sample dot. Right is real, up is imaginary. Both axes use the same scale. The ring marks the maximum row and the square the minimum row. Points can overlap.</p>
+   <div id="tipTable"></div>
+   <p id="tipResult"></p>
+  </div>
+ </div>
+ <div class="paper"><p>At (5, 0) the largest projection gives i = 35 and j = 29. The ring at (7.419, 0.222) misses by about 2.429. The smallest projection gives i = 14 and j = 28. The square at (5.125, −0.240) misses by about 0.270. At (10, 0) row 35 wins. Check either point by taking the angle θ = 2π(254 + 41i)/1681 and the position (L cos θ, L sin θ). Both misses exceed the strict identification radius.</p></div>
+ <p>The computed scores and distances are rounded. Near a tie rounding can change the choice. At the origin all orientations tie. A nearest response identifies the transmitted pair only with a suitable noise promise. See the <a href="cubic-lifts.pdf#page=14">two scans and the score budget</a> and the <a href="cubic-lifts-companion.pdf#page=9">two marks on paper</a>.</p>
+ <p>This is recovery of an ordered coefficient pair in fixed coordinates. The original acquisition uses the exact algebraic response. The ruler exercise uses rounded scores. Neither supplies a measuring instrument.</p>
  <details>
   <summary>Can one sum recover five coefficients?</summary>
-  <p>At 11, use y² = x⁵ + x³ + 2x + 5 plus unknown multiples of 11 on 1, x, x², x³, x⁴. Slope 9 has contacts with x = 1, 2, 5, 7, 9 and labels 5, 8, 7, 6, 0 respectively. Five evaluations determine a polynomial of degree at most four. The rank test needs nonvanishing transverse and second derivatives and one contact per intercept. Each missing hypothesis has a counterexample in the <a href="cubic-lifts.pdf#page=17">rank appendix</a>.</p>
+  <p>At 11, use y² = x⁵ + x³ + 2x + 5 plus unknown multiples of 11 on 1, x, x², x³, x⁴. Slope 9 has contacts with x = 1, 2, 5, 7, 9 and labels 5, 8, 7, 6, 0 respectively. Five evaluations determine a polynomial of degree at most four. The rank test needs nonvanishing transverse and second derivatives and one contact per intercept. Each missing hypothesis has a counterexample in the <a href="cubic-lifts.pdf#page=19">rank appendix</a>.</p>
  </details>
- <p><a href="cubic-lifts.pdf#page=12">Bit bound</a> · <a href="cubic-lifts.pdf#page=12">Modulus</a> · <a href="cubic-lifts.pdf#page=17">Open questions</a> · <a href="cubic-lifts.pdf#page=16">Verification</a> · <a href="src/lean/results.csv">Proof index</a>.</p>
+ <p><a href="cubic-lifts.pdf#page=12">Bit bound</a> · <a href="cubic-lifts.pdf#page=12">Modulus</a> · <a href="cubic-lifts.pdf#page=18">Open questions</a> · <a href="cubic-lifts.pdf#page=17">Verification</a> · <a href="src/lean/results.csv">Proof index</a>.</p>
 </section>
 </main>
 <footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>

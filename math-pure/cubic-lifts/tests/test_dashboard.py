@@ -301,6 +301,45 @@ def test_paper_route(browser,failure):
         assert pg.locator(".rail a").count()==8
 
 
+def test_ruler_predictions_and_history(page):
+    page.set_viewport_size({"width": 320, "height": 740})
+    page.goto((ROOT/"dashboard.html").as_uri()+"#ruler")
+    assert not page.is_visible("#tipResults")
+    page.click('#tipForm button[value="max"]')
+    assert "overturned" in page.inner_text("#tipStatus")
+    assert "(1600, 206)" in page.inner_text("#tipResult")
+    assert "0.270203" in page.inner_text("#tipTable")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.click("#tipTen")
+    assert not page.is_visible("#tipResults")
+    page.click('#tipForm button[value="max"]')
+    assert "confirmed" in page.inner_text("#tipStatus")
+    assert "(206, 1026)" in page.inner_text("#tipResult")
+    page.click("#tipNear")
+    page.click('#tipForm button[value="min"]')
+    assert "(124, 821)" in page.inner_text("#tipResult")
+    assert "below" in page.inner_text("#tipResult")
+    page.fill("#tipX","3")
+    assert not page.is_visible("#tipResults")
+    page.fill("#tipY","4")
+    page.press("#tipY","Enter")
+    assert "(42, 1272)" in page.inner_text("#tipResult")
+    page.go_back()
+    assert "(124, 821)" in page.inner_text("#tipResult")
+    page.go_forward()
+    assert "(42, 1272)" in page.inner_text("#tipResult")
+    page.fill("#tipX","6.2701827")
+    page.fill("#tipY","0")
+    page.press("#tipY","Enter")
+    assert page.inner_text("#tipTable").count("1.170110")==2
+    assert "indistinguishable" in page.inner_text("#tipStatus")
+    page.fill("#tipX","0")
+    page.press("#tipY","Enter")
+    assert "indistinguishable" in page.inner_text("#tipStatus")
+    page.click(".reset")
+    assert page.input_value("#tipX")=="5" and not page.is_visible("#tipResults")
+
+
 # Reader Lab layout checks
 @pytest.mark.parametrize("active", [True, False])
 def test_reader_lab_header_and_index(browser, active):

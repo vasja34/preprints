@@ -31,13 +31,13 @@ At tilt 13 the points $(3,20)$ and $(6,31)$ sit on lines labelled $y-13x=22,35$ 
 
 Write $A=1+41u$, $B=1+41v$. At depth two we can hold the old $x$ fixed. For II, the ordinate at 3 is $13\cdot3+145=184$. Subtract $3^3+3+1$ from its square, then divide by 41. The quotient 825 leaves 5. At 6, the ordinate 892 gives quotient 19401, leaving 8. Subtract the clues to get $3u=3$, then $v=2$.
 
-Before uncovering the numbers, count the points again. At 3 and 6 the squared ordinates leave 236 and 551, exactly what the trial coefficients require. All 41 moves from each selected point work. There is no third contact and all other classes cancel. Both [complete records](cubic-lifts.pdf#page=14) check, giving **(1, 1)** and **(42, 83)**. Add weight 1 at tick 0. Both clues still work, yet the record is impossible.
+Before uncovering the numbers, count the points again. At 3 and 6 the squared ordinates leave 236 and 551, exactly what the trial coefficients require. All 41 moves from each selected point work. There is no third contact and all other classes cancel. Both [complete records](cubic-lifts.pdf#page=15) check, giving **(1, 1)** and **(42, 83)**. Add weight 1 at tick 0. Both clues still work, yet the record is impossible.
 
 ## Construction algorithm
 
 1. Supply the prime, smooth small equation and fixed coordinates. The [field scan](dashboard.html#tilt) orders triples by second horizontal coordinate, first horizontal coordinate and slope. The two selected points must give independent clues. An empty search and a corrupted reply are different outcomes.
 2. Choose the depth and an extension of the slope. Request one labelled sum. In its [exact power coordinates](cubic-lifts.pdf#page=4) the last position in every block is implicit. Append zero. At even depth read the maximum, at odd depth the mean. [Try the tied maxima](dashboard.html#read) by choosing **5 · Odd depth** in step 2. The parity labels provide a second way to read the heights.
-3. Use the two discriminants to [solve for successive digits](cubic-lifts.pdf#page=6). The same two horizontal coordinates keep the equations independent. Regenerate every weight and compare. See the [derivation](cubic-lifts.pdf#page=4), [worked examples](cubic-lifts.pdf#page=14) and [implementation](src/python/tomography.py).
+3. Use the two discriminants to [solve for successive digits](cubic-lifts.pdf#page=6). The same two horizontal coordinates keep the equations independent. Regenerate every weight and compare. See the [derivation](cubic-lifts.pdf#page=4), [worked examples](cubic-lifts.pdf#page=15) and [implementation](src/python/tomography.py).
 4. For a new puzzle choose **Make a fresh hidden lift**. Predict a height, read the two rows and verify. Add one to a spare term, then read and verify again. **Reset all** starts over. The [paper exercise](cubic-lifts-companion.pdf#page=7) also works with a partner.
 
 From the extracted directory, run
@@ -62,6 +62,18 @@ If you design a projection experiment, the [contact test](cubic-lifts.pdf#page=7
 
 One exact value can be large. Its dense representation has $(p-1)p^{e-1}$ signed integers. On promised data two fixed binary labels suffice within three bits of the counting bound. At 41² they take 12 bits. Certification of an arbitrary reply still uses the full record. A different question concerns [absolute error in a complex sample](cubic-lifts.pdf#page=14). If there are exactly two reduced contacts, both ordinary and at distinct horizontal coordinates, we give an attained minimum distance. The [midpoint experiment](dashboard.html#price) shows why the half-distance condition is strict.
 
+## Which lift lies closest to a blurred sample?
+
+Try [the signed ruler](dashboard.html#ruler). Aim five units to the right. The direction with the largest projection misses by about 2.429. A **negative** mark on the other setting misses by about 0.270. Move the tip to ten units and the winner changes. Each orientation uses the same signed marks, so testing the largest and smallest projections covers both signs.
+
+In the [two-scan theorem](cubic-lifts.pdf#page=14) this works with exactly two reduced contacts, both ordinary with distinct abscissae. After simulating one public reference, compare 41 projections and 82 distances here. For an example inside the half-gap, try
+
+```bash
+python3 -IB src/python/nearest.py 41 2 1 1 13 -2.20 -13.47
+```
+
+The third step around the dial and mark 9 give heights 842 and 1593, hence **(124, 821)**. The distance is about 0.004697. A nearest reply identifies the sender's lift under the stated noise and score bounds. The [program](src/python/nearest.py) illustrates the search with rounded numbers. It cannot certify its own rounding errors.
+
 ## What the shtuka contributes
 
 The shared question is how much a labelled observation retains when we pass between levels. Here the maps are the familiar reductions modulo powers of a prime. Keeping the labels lets us follow a selected residue class across levels. Changing coordinates or keeping only lengths can lose that information. The argument is independent of any construction of an absolute shtuka. It assumes neither an intrinsic measurement device nor an earlier theorem identifying curves up to isomorphism.
@@ -73,15 +85,18 @@ The shared question is how much a labelled observation retains when we pass betw
 | [Lam and Leung, first identity of Theorem 2.2 and (2.4)](https://arxiv.org/pdf/math/9511209v1#page=4) | Translates of the prime relation give the constants lost in a block. We derive this special case directly and locate a contact despite the loss. | [Power coordinates and pairing](cubic-lifts.pdf#page=4) |
 | [Zúñiga-Galindo, Theorem 3.1](https://arxiv.org/pdf/math/0207201v1) | A large-frequency estimate concerns a given curve under the stated origin conditions. Here the curve varies and its critical values determine two coefficients. | [Local model](cubic-lifts.pdf#page=4) |
 | [Levinson and Markel, Theorem 1](https://arxiv.org/pdf/2011.10130v2) and [Levinson, Markel and Triantafillou, Theorem 8](https://arxiv.org/pdf/2112.05855v3) | A known population and one coefficient suffice for prime-length binary vectors. A frequency band applies to generic prime-power binary images. We select a single frequency for every lift of a fixed smooth cubic. | [Comparison](cubic-lifts.pdf#page=2) and [uniform theorem](cubic-lifts.pdf#page=2) |
+| [Harshan and Rajan, equation (3) and Fig. 4](https://arxiv.org/pdf/0908.1163#page=4) | They group phase sums on circles. For odd order we separate rotation from position on one signed scale and recover the cubic. | [Common ruler](cubic-lifts.pdf#page=14) |
 | [Stepanov, 1969](https://doi.org/10.1070/IM1969v003n05ABEH000834) | A polynomial argument bounds the two sign classes needed for the slope count. The small fields use explicit witnesses. | [Tail](cubic-lifts.pdf#page=9) and [finite proof](cubic-lifts.pdf#page=10) |
 
-This is a reconstruction and extension. Priority is unresolved. The paper proves the estimates it uses and assumes no previous result of the series. The [open questions](cubic-lifts.pdf#page=17) include fast recovery from approximate samples and separation with more contacts.
+This is a reconstruction and extension. Priority is unresolved. The paper proves the estimates it uses and assumes no previous result of the series. The [open questions](cubic-lifts.pdf#page=18) include bit costs for certified scores and separation with more contacts.
 
 ## Technical abstract
 
-Can one exact Fourier coefficient identify a lifted cubic? For every prime $p\ge41$ a smooth short equation known modulo $p$ supplies a nonzero slope before the depth or the hidden digits are chosen. Every extension of that slope works at every depth $e\ge2$. Thus one can design the experiment on the small grid. The observation is the unnormalized complex sum over all affine solutions with fixed coordinate labels and embedding. We recover the ordered coefficient pair modulo $p^e$. For $p\ge5$ a primitive direction succeeds exactly when the reduced contacts have two distinct abscissae. Pairing points reveals two critical heights in the power coordinates. Independent rows then recover successive digits. A character estimate and finite certificates prove the sharp lower bound $2p/43$ for the number of successful nonzero slopes in the uniform range. At 37 one reduction admits collisions in every direction, yet two fixed slopes separate all lifts. We also bound linear storage after acquisition and compute the sharp error radius when there are exactly two reduced contacts, both ordinary and at distinct abscissae.
+One exact Fourier coefficient determines both lifted coefficients of a smooth short Weierstrass equation for every prime $p≥41$. Choose a direction from the known reduction in fixed coordinates before the depth or the hidden digits are specified. On $y^2=x^3+9$ at 37, every primitive direction admits collisions even in complete line counts. Two fixed directions suffice there.
 
-**The main result is [Theorem 1.1 on page 2](cubic-lifts.pdf#page=2).** First [pair the points](cubic-lifts.pdf#page=4). Next [invert the two rows](cubic-lifts.pdf#page=5). Finally [count the available slopes](cubic-lifts.pdf#page=8) and [test the boundary at 37](cubic-lifts.pdf#page=11). Dropping the fixed reduction can make even the [cause of a zero](cubic-lifts.pdf#page=15) ambiguous.
+For $p≥5$ a primitive direction succeeds exactly when contacts have at least two distinct abscissae. Differences of counts reveal critical heights and, at depth two, the lines missing a contact class. A character estimate and finite certificates give the sharp inequality $43N≥2p$ for the number of successful nonzero slopes when $p≥41$. Linear binary storage comes within three bits of the counting bound after exact acquisition. With exactly two contacts, both ordinary and at distinct abscissae, we give the sharp complex error radius. After public calibration, scanning projections and two rows of distances replaces a quadratic search. We bound the score errors allowed by a prescribed noise margin.
+
+**The main result is [Theorem 1.1 on page 2](cubic-lifts.pdf#page=2).** First [pair the points](cubic-lifts.pdf#page=4). Next [invert the two rows](cubic-lifts.pdf#page=5). Finally [count the available slopes](cubic-lifts.pdf#page=8) and [test the boundary at 37](cubic-lifts.pdf#page=11). Dropping the fixed reduction can make even the [cause of a zero](cubic-lifts.pdf#page=16) ambiguous.
 
 ## Proof and computation
 
@@ -93,7 +108,8 @@ All names below are in `CubicLifts`. The [index](src/lean/results.csv) gives eac
 | Every primitive direction at 37 | [`collision37` and `two_directions37`](src/lean/CubicLifts/Exception.lean) | [All 1,406 direction classes at depth two](src/python/profiles.py) |
 | Exact response and recognition | [`Search.acquisition`](src/lean/CubicLifts/Select.lean) | [Raw enumeration, changed digits and false replies](tests/test_cubics.py) |
 | Storage, phase and minimum distance | [`Binary.overhead`](src/lean/CubicLifts/Sketch.lean), [`PairOnly.magnitude_count`](src/lean/CubicLifts/Magnitude.lean), [`PairOnly.least_distance`](src/lean/CubicLifts/Precision.lean) | [Six direct distance checks](tests/test_distance.py) with absolute tolerance $10^{-10}$, plus exact records at 41 |
-| Polynomial families under the three regularity hypotheses | [`Family.affine_rank`](src/lean/CubicLifts/Affine.lean) | [Quintic at 11](src/rust/src/quintic.rs) and [three failures](cubic-lifts.pdf#page=18) |
+| Nearest response and identification under a margin | [`PairOnly.ruler`](src/lean/CubicLifts/Ruler.lean), [`scan`, `margin` and `read_grid`](src/lean/CubicLifts/Nearest.lean) | [All lifts on five grids](tests/test_nearest.py) |
+| Polynomial families under the three regularity hypotheses | [`Family.affine_rank`](src/lean/CubicLifts/Affine.lean) | [Quintic at 11](src/rust/src/quintic.rs) and [three failures](cubic-lifts.pdf#page=19) |
 
 ## Reproduce the results
 
@@ -110,7 +126,7 @@ The command prints the run directory and saves `formal-verification.txt` beside 
 
 ## Citation and corrections
 
-Vadim Moldavsky & Codex GPT-6.3 Astra Max. *What a Missing Point Reveals: Single-Harmonic Tomography of Cubic Lifts (p ≥ 41 vs p = 37).* Research preprint, 22 December 2026. [Contact Vadim Moldavsky](mailto:vajsa34@gmail.com) with the claim, example or run log in question. Codex provided AI assistance. The ORCID belongs to Vadim Moldavsky.
+Vadim Moldavsky & Codex GPT-6.3 Astra Max. *What a Missing Point Reveals: Single-Harmonic Tomography of Cubic Lifts (p ≥ 41 vs p = 37).* Research preprint, 26 December 2026. [Contact Vadim Moldavsky](mailto:vajsa34@gmail.com) with the claim, example or run log in question. Codex provided AI assistance. The ORCID belongs to Vadim Moldavsky.
 
 ```bibtex
 @misc{MoldavskyCubicLifts,
@@ -119,6 +135,6 @@ Vadim Moldavsky & Codex GPT-6.3 Astra Max. *What a Missing Point Reveals: Single
            ({$p\ge 41$} vs {$p=37$})},
   year = {2026},
   orcid = {https://orcid.org/0009-0003-6223-4785},
-  note = {Research preprint, 22 December. Codex provided AI assistance.}
+  note = {Research preprint, 26 December. Codex provided AI assistance.}
 }
 ```

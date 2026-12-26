@@ -3,8 +3,8 @@ module
 public import CubicLifts.Affine
 public import CubicLifts.Exception
 public import CubicLifts.Horizontal
+public import CubicLifts.Nearest
 public import CubicLifts.Occupied
-public import CubicLifts.Precision
 public import CubicLifts.Select
 public import CubicLifts.Totals
 
@@ -41,6 +41,13 @@ public import CubicLifts.Totals
 #print axioms CubicLifts.PairOnly.least_distance
 #print axioms CubicLifts.PairOnly.unique_near
 #print axioms CubicLifts.PairOnly.tied_midpoint
+#print axioms CubicLifts.PairOnly.ruler
+#print axioms CubicLifts.PairOnly.grid_bijective
+#print axioms CubicLifts.Ruler.select
+#print axioms CubicLifts.PairOnly.scan
+#print axioms CubicLifts.PairOnly.nearest
+#print axioms CubicLifts.PairOnly.read_grid
+#print axioms CubicLifts.PairOnly.margin
 #print axioms CubicLifts.Family.rank_iff
 #print axioms CubicLifts.Family.invisible
 #print axioms CubicLifts.Search.acquisition

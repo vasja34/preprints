@@ -1,6 +1,6 @@
 # Reproduce the cubic experiments
 
-Start in the extracted `cubic-lifts` directory. The [paper](../cubic-lifts.pdf#page=15), [companion](../cubic-lifts-companion.pdf#page=6) and [Lab](../dashboard.html) can be read offline. The following commands need only Python's standard library.
+Start in the extracted `cubic-lifts` directory. The [paper](../cubic-lifts.pdf#page=16), [companion](../cubic-lifts-companion.pdf#page=6) and [Lab](../dashboard.html) can be read offline. The following commands need only Python's standard library.
 
 ```bash
 python3 -IB src/python/practice.py 41 2 1 1 auto 145=41 814=41
@@ -72,6 +72,16 @@ The command prints an absolute run directory under `$XDG_CACHE_HOME/absolute-sht
 - The `checks` directory separates source reading, admissions, new assumptions, trust shortcuts, unsafe or partial declarations, imports and later operations.
 - Under `lean` inspect `proof-inputs.sha256`, `version.log`, `build.log`, `diagnostics.tsv`, `revisions.tsv`, `controls.log` and `exits.tsv`. The final comparison checks that proof inputs stayed fixed.
 - Each of `lean/core` and `lean/reader` has its own `modules.txt`, `declarations.tsv`, `audit.log`, `statements.log`, `axioms.tsv`, `replay.log` and `exits.tsv`. Check the three exits and log hashes per root. A replay start alone is insufficient.
-- The [proof guide](../src/lean/README.md) and [index](../src/lean/results.csv) distinguish 694 named entries from 504 theorem-kind entries. Only `propext`, `Classical.choice` and `Quot.sound` are permitted foundations.
+- The [proof guide](../src/lean/README.md) and [index](../src/lean/results.csv) distinguish 716 named entries from 518 theorem-kind entries. Only `propext`, `Classical.choice` and `Quot.sound` are permitted foundations.
 
 The kernel checks the elaborated statements. Independent reading must establish their mathematical meaning and the accuracy of the prose. The checks make no claim of historical priority.
+
+## One rounded complex sample
+
+```bash
+python3 -IB src/python/nearest.py 41 2 1 1 13 -2.20 -13.47
+```
+
+The last two arguments are the real and imaginary parts of the unnormalized sample. For the slope chart, [nearest.py](../src/python/nearest.py) simulates the public reference, obtains the two class sums and tests 41 projection scores followed by 82 squared distances. The winning row and tick are 3 and 9. The heights are 842 and 1593, the lift is (124, 821), and the distance rounds to 0.004697. At the origin any orientation is allowed. On exact ties the mathematical rule permits either answer. The program compares machine values and uses the smallest indices for equal final scores.
+
+The demonstration takes an integer tilt and least residues at a smooth short equation with exactly two reduced contacts, both ordinary with distinct abscissae. It limits q to 200,000 and each sample component to absolute value at most 10¹⁰⁰. Calibration uses O(q) space. The implementation stores O(h) directions and ticks. [Tests](test_nearest.py) compare all direct sums on five grids to absolute tolerance 1e−10 and test deliberately perturbed scores. This empirical check does not certify binary64 errors or settle a close tie. The theorem concerns independently bounded errors in the scores.

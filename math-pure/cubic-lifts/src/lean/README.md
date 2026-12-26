@@ -4,9 +4,9 @@ Use [results.csv](results.csv) as the address book. A printed assertion can take
 
 | Scope | Project modules in the closure | Rows assigned to this root | Theorem-kind rows |
 |---|---:|---:|---:|
-| [CubicLifts](CubicLifts.lean) | 75 | 632 | 468 |
-| [CubicLifts.All](CubicLifts/All.lean), including applications | 82 | 62 additional | 36 additional |
-| Union | 82 | 694 | 504 |
+| [CubicLifts](CubicLifts.lean) | 77 | 654 | 482 |
+| [CubicLifts.All](CubicLifts/All.lean), including applications | 84 | 62 additional | 36 additional |
+| Union | 84 | 716 | 518 |
 
 The second import contains the first. Count the common modules once. The rows partition the index by inspection root. The two replays independently process each import closure.
 
@@ -17,7 +17,8 @@ The second import contains the first. Count the common modules once. The rows pa
 3. [Selection and acquisition](CubicLifts/Select.lean) puts the field triple before the depth and extension. The exact integer vector is padded with a zero at each reference position. Recognition includes the complete forward check. The formal decoder uses the binary labels. The separate maximum and mean results justify a second reading used in the programs.
 4. [Boundary](CubicLifts/Boundary.lean) joins the [polynomial estimate](CubicLifts/Density.lean) to the [finite range](CubicLifts/Range.lean). The fourteen witness files use `decide +kernel`. [Orbit](CubicLifts/Orbit.lean) transfers verified abscissae to every smooth model. [Totals](CubicLifts/Totals.lean) distinguishes models, orbits and slots. [Exception](CubicLifts/Exception.lean) permits a different colliding family for each direction and proves injectivity of the two labelled observations together.
 5. [Sketch](CubicLifts/Sketch.lean) gives a binary linear record of promised exact data. [Magnitude](CubicLifts/Magnitude.lean) and [Precision](CubicLifts/Precision.lean) assume exactly two contacts in all, both ordinary and with distinct abscissae. The minimum distance concerns the fixed complex embedding. Strict error gives at most one fitting lift. Existence requires a promise. At equality there is an actual tie.
-6. [Rank](CubicLifts/Rank.lean) and [Affine](CubicLifts/Affine.lean) treat odd primes and a finite family of slopes. Full column rank suffices under transversality, nonzero second derivative and separation by intercept within each slope. [Obstructions](CubicLifts/Obstructions.lean) tests each omission. The result does not select slopes for arbitrary polynomials.
+6. [Ruler](CubicLifts/Ruler.lean) turns a public reference into a bijection between pairs of shifts and lifts under the same two-contact hypothesis. [Nearest](CubicLifts/Nearest.lean) separates exact nearest selection, a bound for perturbed scores and identification with a prescribed margin. `PairOnly.read_grid` proves the digit inverse for the slope chart. The score hypotheses need independent numerical bounds when software rounds its inputs.
+7. [Rank](CubicLifts/Rank.lean) and [Affine](CubicLifts/Affine.lean) treat odd primes and a finite family of slopes. Full column rank suffices under transversality, nonzero second derivative and separation by intercept within each slope. [Obstructions](CubicLifts/Obstructions.lean) tests each omission. The result does not select slopes for arbitrary polynomials.
 
 ## Check the statements
 
@@ -25,4 +26,4 @@ From the reader root run `bash src/verify_results.sh --lean`. See [setup and evi
 
 Read [the core inspection](../../tests/lean/Inspect.lean) and [application inspection](../../tests/lean/InspectReader.lean), [dependency audit](../../tests/lean/Audit.lean), [failure controls](../../tests/lean/negative_tests.py) and [driver](../../tests/lean/check.py). The audit follows types, values, opaque dependencies, constructors and recursors. Each indexed name has an individual axiom report. The allowed foundations are `propext`, `Classical.choice` and `Quot.sound`. The negative controls include a swapped height order, an incorrect contact base and an altered sharpness pair.
 
-Successful kernel checks apply to the printed formal statements. They do not certify the machine cost model, conversion of a physical sample, the other implementations, priority or the fidelity of a prose summary. Compare [the research guide](../../cubic-lifts.pdf#page=16) with the elaborated statements and the hypotheses above.
+Successful kernel checks apply to the printed formal statements. They do not certify the machine cost model, conversion of a physical sample, the other implementations, priority or the fidelity of a prose summary. Compare [the research guide](../../cubic-lifts.pdf#page=17) with the elaborated statements and the hypotheses above.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NF+WKsigGZoKWqiEzB6AqDTH6pvU6UP36jMHi7vMiTQ=' 'sha256-s4om/MzI4oBrNfwhq7JZqBPUtxz26LpcuV8JcGXlaSk='; style-src 'sha256-DClGLfahbvZirTqENqe5r1ABAZgc24z3WY17QSDcJGo='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NF+WKsigGZoKWqiEzB6AqDTH6pvU6UP36jMHi7vMiTQ=' 'sha256-MwLAdQboCAitSdTzyZd+5pc8C0QvVKXVcvdiitk1a2g='; style-src 'sha256-m7RA6STFa5gpNXDUgTGpcgHR6+Oy0QIZtFW/CjDzORU='; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
 <title>Where Did the Other Points Go? · Reader Lab</title>
 <style>* {box-sizing:border-box}
@@ -132,6 +132,7 @@ footer p {font-size:.88rem;max-width:90ch}
   details::details-content {display:block;content-visibility:visible}
   footer {padding:10pt 0}
 }
+#tipPicture {max-width:360px;margin:0 auto}
 /* The masthead and the right-hand index share a baseline. Keep a readable
    index in the space reserved for it, even at high magnification. */
 @media screen {
@@ -448,7 +449,7 @@ footer p {font-size:.88rem;max-width:90ch}
   <p>For the first record the quotients are 3690 and 1353, both multiples of 41. For the second they are 825 and 19401. The new clues 3u + v = 5 and 6u + v = 8 give u = 1, v = 2 modulo 41. Check (42, 83) by recovering the two nonzero entries at 145 and 814. A spare term 0=1 spoils the check. A fresh pair of slots i, j from 0 to 39 gives a new puzzle with exponents 22 + 41i and 35 + 41j.</p>
  </div>
  <p>For all depths use the discriminant of x³ − M²x² + (A − 2MT)x + B − T². It vanishes on the lifted tangent. Divide each residual by the current place value and then by 4(3x − m²)³ modulo p. The resulting right sides use the same two rows at every step.</p>
- <p>Two clues can survive a forged reply. At 5 with M = 1, a = b = 1 the terms <b>3=5 11=5 12=5</b> look plausible. The third group must be at 17 instead. <a href="cubic-lifts-companion.pdf#page=5">Check the third group</a> · <a href="cubic-lifts.pdf#page=6">Construction Algorithm</a> · <a href="cubic-lifts.pdf#page=14">Both 41 calculations</a>.</p>
+ <p>Two clues can survive a forged reply. At 5 with M = 1, a = b = 1 the terms <b>3=5 11=5 12=5</b> look plausible. The third group must be at 17 instead. <a href="cubic-lifts-companion.pdf#page=5">Check the third group</a> · <a href="cubic-lifts.pdf#page=6">Construction Algorithm</a> · <a href="cubic-lifts.pdf#page=15">Both 41 calculations</a>.</p>
 </section>
 
 <section id="zero" tabindex="-1">
@@ -473,7 +474,7 @@ footer p {font-size:.88rem;max-width:90ch}
   <button type="button" id="compareX">Compare the verified lift with a one-digit change</button>
   <p id="compareResult" role="status"></p>
  </div>
- <p><a href="cubic-lifts.pdf#page=15">Two causes for a zero</a> · <a href="cubic-lifts.pdf#page=8">Exact count of survivors</a>.</p>
+ <p><a href="cubic-lifts.pdf#page=16">Two causes for a zero</a> · <a href="cubic-lifts.pdf#page=8">Exact count of survivors</a>.</p>
 </section>
 <section id="obstruction" tabindex="-1">
  <p class="kicker">06 · Failure in every direction</p>
@@ -535,12 +536,35 @@ footer p {font-size:.88rem;max-width:90ch}
  </div>
  <div class="paper"><p>The midpoint gives two distances of about 0.087980. A strictly smaller error cannot allow two answers.</p></div>
  <p>Suppose there are exactly two reduced contacts in all, both ordinary and at different horizontal coordinates. Let D be the shorter distance from zero to twice the difference of their reduced labels modulo p. In the specified embedding the closest replies are separated by 4√q sin(πp/q) sin(πD/(2q)). This assumes the full complex sample. A label change may alter the distance. At 5 in the last-slot exercise there is a third contact, a flex. The formula for two contacts does not apply. <a href="cubic-lifts.pdf#page=14">Separation and the midpoint tie</a>.</p>
- <p>This is recovery of an ordered coefficient pair in fixed coordinates. The experiment uses the exact algebraic response. It does not supply an intrinsic construction of a measuring instrument.</p>
+ <h3 id="ruler">Which lift lies closest?</h3>
+ <p>In this separate 41² exercise use tilt 13 and the reference heights 350 and 158. The halfway tick is 254. Turn a ruler by i steps of 41 ticks from there. Opening the two arrows by j steps in opposite senses puts their sum at signed length L = 82 cos(2π(96 + 41j)/1681). A negative length goes behind zero. Both indices run from 0 to 40.</p>
+ <p>Put a tip five units to the right of zero. Predict which setting wins. Will the largest projection alone suffice? A positive mark favours the greatest projection. A negative mark favours the least. Scan the 41 settings, then try all marks on just those two lines. The projection score uses a vector of length 41.</p>
+ <div class="live controls">
+  <form id="tipForm">
+   <div class="fields">
+    <label>Real part<input id="tipX" type="number" min="-100" max="100" step="any" value="5" required></label>
+    <label>Imaginary part<input id="tipY" type="number" min="-100" max="100" step="any" value="0" required></label>
+   </div>
+   <p>Enter either coordinate from −100 to 100. Predict the better row, then compare.</p>
+   <div class="buttons"><button type="submit" class="action" value="max">Largest projection</button><button type="submit" value="min">Smallest projection</button></div>
+  </form>
+  <div class="buttons"><button type="button" id="tipReset">Reset to (5, 0)</button><button type="button" id="tipTen">Try (10, 0)</button><button type="button" id="tipNear">Try (−2.20, −13.47)</button></div>
+  <p id="tipStatus" role="status"></p>
+  <div id="tipResults" hidden>
+   <figure id="tipPicture"></figure>
+   <p>Close view centred on the sample dot. Right is real, up is imaginary. Both axes use the same scale. The ring marks the maximum row and the square the minimum row. Points can overlap.</p>
+   <div id="tipTable"></div>
+   <p id="tipResult"></p>
+  </div>
+ </div>
+ <div class="paper"><p>At (5, 0) the largest projection gives i = 35 and j = 29. The ring at (7.419, 0.222) misses by about 2.429. The smallest projection gives i = 14 and j = 28. The square at (5.125, −0.240) misses by about 0.270. At (10, 0) row 35 wins. Check either point by taking the angle θ = 2π(254 + 41i)/1681 and the position (L cos θ, L sin θ). Both misses exceed the strict identification radius.</p></div>
+ <p>The computed scores and distances are rounded. Near a tie rounding can change the choice. At the origin all orientations tie. A nearest response identifies the transmitted pair only with a suitable noise promise. See the <a href="cubic-lifts.pdf#page=14">two scans and the score budget</a> and the <a href="cubic-lifts-companion.pdf#page=9">two marks on paper</a>.</p>
+ <p>This is recovery of an ordered coefficient pair in fixed coordinates. The original acquisition uses the exact algebraic response. The ruler exercise uses rounded scores. Neither supplies a measuring instrument.</p>
  <details>
   <summary>Can one sum recover five coefficients?</summary>
-  <p>At 11, use y² = x⁵ + x³ + 2x + 5 plus unknown multiples of 11 on 1, x, x², x³, x⁴. Slope 9 has contacts with x = 1, 2, 5, 7, 9 and labels 5, 8, 7, 6, 0 respectively. Five evaluations determine a polynomial of degree at most four. The rank test needs nonvanishing transverse and second derivatives and one contact per intercept. Each missing hypothesis has a counterexample in the <a href="cubic-lifts.pdf#page=17">rank appendix</a>.</p>
+  <p>At 11, use y² = x⁵ + x³ + 2x + 5 plus unknown multiples of 11 on 1, x, x², x³, x⁴. Slope 9 has contacts with x = 1, 2, 5, 7, 9 and labels 5, 8, 7, 6, 0 respectively. Five evaluations determine a polynomial of degree at most four. The rank test needs nonvanishing transverse and second derivatives and one contact per intercept. Each missing hypothesis has a counterexample in the <a href="cubic-lifts.pdf#page=19">rank appendix</a>.</p>
  </details>
- <p><a href="cubic-lifts.pdf#page=12">Bit bound</a> · <a href="cubic-lifts.pdf#page=12">Modulus</a> · <a href="cubic-lifts.pdf#page=17">Open questions</a> · <a href="cubic-lifts.pdf#page=16">Verification</a> · <a href="src/lean/results.csv">Proof index</a>.</p>
+ <p><a href="cubic-lifts.pdf#page=12">Bit bound</a> · <a href="cubic-lifts.pdf#page=12">Modulus</a> · <a href="cubic-lifts.pdf#page=18">Open questions</a> · <a href="cubic-lifts.pdf#page=17">Verification</a> · <a href="src/lean/results.csv">Proof index</a>.</p>
 </section>
 </main>
 <footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
@@ -736,8 +760,8 @@ const Cubic = (() => {
       terms:null,edit:null,error:"",compare:false,dirty:false};
   }
   function start() {
-    return {type:"cubic1",guess:null,landing:21,lab:trial(),zero:"1",line:"1",
-      direction:"1",field:"43",turn:0,sample:20};
+    return {type:"cubicRuler",guess:null,landing:21,lab:trial(),zero:"1",line:"1",
+      direction:"1",field:"43",turn:0,sample:20,tip:[5,0,""]};
   }
   let s=start();
   const cover=Q("counterView").innerHTML;
@@ -1016,6 +1040,62 @@ const Cubic = (() => {
       (n===50?"Tie at half the minimum distance. Neither distance is strictly smaller.":
        (n<50?"First":"Second")+" reply is uniquely within the strict half-distance radius."));
   }
+  function ruler() {
+    const [x,y,prediction]=s.tip;
+    Q("tipX").value=x;Q("tipY").value=y;
+    show("tipResults",!!prediction);
+    if(!prediction) {
+      put("tipStatus","Make a prediction to see the closest mark on each of the two rows.");
+      return;
+    }
+    const angle=n=>2*Math.PI*n/1681;
+    const axes=Cubic.range(41).map(i=>{
+      const a=angle(254+41*i),u=Math.cos(a),v=Math.sin(a);
+      return {i,u,v,P:41*(x*u+y*v)};
+    });
+    const high=axes.reduce((a,b)=>a.P>=b.P?a:b);
+    const low=axes.reduce((a,b)=>a.P<=b.P?a:b);
+    function closest(row,side) {
+      const {i,u,v,P}=row;
+      return Cubic.range(41).map(j=>{
+        const L=82*Math.cos(angle(96+41*j)),a=L*u,b=L*v;
+        return {i,j,P,L,a,b,d:Math.hypot(a-x,b-y),side};
+      }).reduce((a,b)=>a.d<=b.d?a:b);
+    }
+    const max=closest(high,"max"),min=closest(low,"min"),win=min.d<max.d?min:max;
+    const close=max.d.toFixed(6)===min.d.toFixed(6);
+    const tip="Tip ("+x+", "+y+"). ";
+    put("tipStatus",tip+(close?"Rows indistinguishable at displayed precision.":
+       (win.side===prediction?"Prediction confirmed. ":"Prediction overturned. ")+
+       (win.side==="max"?"Largest":"Smallest")+" projection wins.")+" 41 projections and 82 distances.");
+    const scale=100/Math.max(.01,min.d,max.d);
+    const X=r=>150+scale*(r.a-x),Y=r=>125-scale*(r.b-y);
+    Q("tipPicture").innerHTML='<svg viewBox="0 0 300 260" role="img" aria-label="Distances from the tip to the two marks. Values follow.">'+
+      '<path d="M15 125H285M150 10V240" stroke="#c5ced3"/>'+
+      '<path d="M150 125L'+X(max)+' '+Y(max)+'" stroke="#244d88" stroke-width="2"/>'+
+      '<path d="M150 125L'+X(min)+' '+Y(min)+'" stroke="#71426e" stroke-width="2" stroke-dasharray="4 3"/>'+
+      '<circle cx="'+X(max)+'" cy="'+Y(max)+'" r="6" stroke="#244d88" stroke-width="2" fill="white"/>'+
+      '<rect x="'+(X(min)-4)+'" y="'+(Y(min)-4)+'" width="8" height="8" fill="#71426e"/>'+
+      '<circle cx="150" cy="125" r="3" fill="#17605e"/>'+
+      '<g font-size="11" fill="#192b36"><text x="263" y="117">Real</text><text x="158" y="14">Imag.</text>'+
+      '<text x="150" y="254" text-anchor="middle">Farther mark ≈ '+Math.max(min.d,max.d).toFixed(4)+' units from tip</text></g></svg>';
+    const f=n=>n.toFixed(6);
+    put("tipTable","");
+    makeTable("tipTable","Rounded comparison",["Row","i","Score","j","Length","Position","Distance"],
+      [max,min].map(r=>[r.side==="max"?"Max ○":"Min ■",r.i,f(r.P),r.j,f(r.L),
+        "("+f(r.a)+", "+f(r.b)+")",f(r.d)]));
+    const {i,j}=win, a=Cubic.mod(350+41*(i+j),1681),b=Cubic.mod(158+41*(i-j),1681);
+    // At depth two the reduced abscissae are enough for the two rows.
+    const rhs=(u,h)=>Cubic.mod(((13*u+h)**2-u**3-u-1)/41,41);
+    const digit=Cubic.mod(14*(rhs(6,b)-rhs(3,a)),41);
+    const other=Cubic.mod(rhs(3,a)-3*digit,41);
+    put("tipResult",(close?"One displayed choice":"Winning mark")+" at i = "+i+", j = "+j+
+      ". Heights from 350 + 41(i + j) and 158 + 41(i − j) modulo 1,681 give ("+a+", "+b+
+      "). Coefficients ("+(1+41*digit)+", "+(1+41*other)+"). "+
+      (win.d<.5*164*Math.sin(Math.PI/41)*Math.sin(15*Math.PI/3362)?
+        "Rounded distance below the half-gap.":"Rounded distance at or above the half-gap.")+
+      " No numerical certification.");
+  }
   function design() {
     return s.lab.dirty?null:Cubic.design(s.lab.spec);
   }
@@ -1035,7 +1115,7 @@ const Cubic = (() => {
     compare(D,answer);census(D,l);
   }
   function render() {
-    renderCover();renderLab();zeros();obstruction();rotate();segment();
+    renderCover();renderLab();zeros();obstruction();rotate();segment();ruler();
   }
   function clearInputs() {
     for(const id of ["liftA","liftB","custom","heightGuess","prediction"]) {
@@ -1120,6 +1200,18 @@ const Cubic = (() => {
     Q("directions").onchange=()=>change(()=>{s.direction=Q("directions").value;},obstruction);
     Q("fieldChoice").onchange=()=>change(()=>{s.field=Q("fieldChoice").value;});
     Q("sample").oninput=()=>change(()=>{s.sample=+Q("sample").value;},segment,true);
+    const setTip=(x,y,prediction="")=>change(()=>{s.tip=[x,y,prediction];},ruler);
+    Q("tipForm").oninput=()=>{
+      show("tipResults",false);
+      put("tipStatus","Sample changed. Choose a projection to compare.");
+    };
+    Q("tipForm").onsubmit=event=>{
+      event.preventDefault();
+      setTip(+Q("tipX").value,+Q("tipY").value,event.submitter?.value||"max");
+    };
+    Q("tipReset").onclick=()=>setTip(5,0);
+    Q("tipTen").onclick=()=>setTip(10,0);
+    Q("tipNear").onclick=()=>setTip(-2.20,-13.47);
     Q("half").onclick=()=>change(()=>{s.sample=50;},segment);
     Q("inside").onclick=()=>change(()=>{s.sample=Math.max(0,s.sample-1);},segment);
     Q("rotate").onclick=()=>change(()=>{s.turn=(s.turn+1)%41;},rotate);
@@ -1131,7 +1223,7 @@ const Cubic = (() => {
       history.replaceState(s,"","#question");
     };
     window.addEventListener("popstate",event=>{
-      if(event.state?.type==="cubic1") {
+      if(event.state?.type==="cubicRuler") {
         s=event.state;clearInputs();render();
       } else history.replaceState(s,"");
     });
@@ -1142,7 +1234,7 @@ const Cubic = (() => {
       Q("directions").add(new Option("y − "+m+"x  (slope "+m%37+" mod 37)",m));
     for(let j=0;j<37;j++)
       Q("directions").add(new Option(j?"x + "+37*j+"y":"x",1369+j));
-    if(history.state?.type==="cubic1") s=history.state;
+    if(history.state?.type==="cubicRuler") s=history.state;
     render();wire();history.replaceState(s,"");
     document.documentElement.classList.add("ready");
   } catch(error) {
