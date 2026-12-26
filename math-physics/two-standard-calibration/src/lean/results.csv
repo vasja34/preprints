@@ -1,0 +1,103 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Proposition 2.1,3,"Binary path, information time and normalized return lengths",Calibration.lastTime,definition,src/lean/Calibration/Binary.lean,10,Calibration
+Proposition 2.1,3,"Binary path, information time and normalized return lengths",Calibration.binary_time,theorem,src/lean/Calibration/Binary.lean,12,Calibration
+Proposition 2.1,3,"Binary path, information time and normalized return lengths",Calibration.binaryDist,definition,src/lean/Calibration/Binary.lean,19,Calibration
+Proposition 2.1,3,"Binary path, information time and normalized return lengths",Calibration.binary_distance,theorem,src/lean/Calibration/Binary.lean,22,Calibration
+Proposition 2.1,3,"Binary path, information time and normalized return lengths",Calibration.standard,definition,src/lean/Calibration/Binary.lean,34,Calibration
+Proposition 2.1,3,"Binary path, information time and normalized return lengths",Calibration.binary_standard,theorem,src/lean/Calibration/Binary.lean,36,Calibration
+Theorem 1.1,2,Normalized binary return lengths in the minimax bound,Calibration.binary_calibration,theorem,src/lean/Calibration/Binary.lean,42,Calibration
+Theorem 6.1,6,One exact test,Calibration.first_case,theorem,src/lean/Calibration/Controls.lean,9,Calibration
+Theorem 6.1,6,Complementary witnesses and the exact one-test case,Calibration.tent,definition,src/lean/Calibration/Controls.lean,17,Calibration
+Theorem 6.1,6,"Order, support and midpoint displacement",Calibration.tent_control,theorem,src/lean/Calibration/Controls.lean,19,Calibration
+Lemma 4.2,5,Common-side mesh refinement,Calibration.grid_order,theorem,src/lean/Calibration/Controls.lean,42,Calibration
+Theorem 6.1,6,Complementary witnesses and the exact one-test case,Calibration.pell_control,theorem,src/lean/Calibration/Controls.lean,57,Calibration
+Section 1,1,Adaptive observations and guaranteed error,Calibration.defect,definition,src/lean/Calibration/Core.lean,12,Calibration
+Section 1,1,Adaptive observations and guaranteed error,Calibration.legal,definition,src/lean/Calibration/Core.lean,14,Calibration
+Section 1,1,Adaptive observations and guaranteed error,Calibration.passes,definition,src/lean/Calibration/Core.lean,17,Calibration
+Section 1,1,Adaptive observations and guaranteed error,Calibration.causal,definition,src/lean/Calibration/Core.lean,20,Calibration
+Section 1,1,Adaptive observations and guaranteed error,Calibration.stable,theorem,src/lean/Calibration/Core.lean,24,Calibration
+Section 1,1,Adaptive observations and guaranteed error,Calibration.plan,definition,src/lean/Calibration/Core.lean,29,Calibration
+Section 1,1,Adaptive observations and guaranteed error,Calibration.cert,definition,src/lean/Calibration/Core.lean,32,Calibration
+Section 1,1,Adaptive observations and guaranteed error,Calibration.bad,definition,src/lean/Calibration/Core.lean,36,Calibration
+Section 1,1,Adaptive observations and guaranteed error,Calibration.uniform,definition,src/lean/Calibration/Core.lean,39,Calibration
+Section 1,1,Adaptive observations and guaranteed error,Calibration.weaken,theorem,src/lean/Calibration/Core.lean,43,Calibration
+Section 1,1,Adaptive observations and guaranteed error,Calibration.real_query,theorem,src/lean/Calibration/Core.lean,48,Calibration
+Example 9.1,9,"Example, changed tolerance and rational control",Calibration.hand_pair,theorem,src/lean/Calibration/Examples.lean,8,Calibration.All
+Section 10,9,Separate eleventh pair,Calibration.eleventh_pair,theorem,src/lean/Calibration/Examples.lean,10,Calibration.All
+Example 9.1,9,"Example, changed tolerance and rational control",Calibration.hand_order,theorem,src/lean/Calibration/Examples.lean,12,Calibration.All
+Example 9.1,9,"Example, changed tolerance and rational control",Calibration.hand_bound,theorem,src/lean/Calibration/Examples.lean,26,Calibration.All
+Example 9.1,9,"Example, changed tolerance and rational control",Calibration.changed_cutoff,theorem,src/lean/Calibration/Examples.lean,34,Calibration.All
+Example 9.1,9,"Example, changed tolerance and rational control",Calibration.reference_bounds,theorem,src/lean/Calibration/Examples.lean,36,Calibration.All
+Theorem 7.1,7,Common period at zero tolerance,Calibration.rational_obstruction,theorem,src/lean/Calibration/Examples.lean,39,Calibration.All
+Example 9.1,9,"Example, changed tolerance and rational control",Calibration.hand_steps,theorem,src/lean/Calibration/Examples.lean,47,Calibration.All
+Example 9.1,9,"Example, changed tolerance and rational control",Calibration.ten_queries,theorem,src/lean/Calibration/Examples.lean,60,Calibration.All
+Example 9.1,9,"Example, changed tolerance and rational control",Calibration.hand_gaps,theorem,src/lean/Calibration/Examples.lean,64,Calibration.All
+Theorem 6.1,6,Unobserved interval on the identity trace,Calibration.flatten,definition,src/lean/Calibration/Gap.lean,7,Calibration
+Theorem 6.1,6,Unobserved interval on the identity trace,Calibration.flatten_mono,theorem,src/lean/Calibration/Gap.lean,9,Calibration
+Theorem 6.1,6,Unobserved interval on the identity trace,Calibration.empty_cell,theorem,src/lean/Calibration/Gap.lean,14,Calibration
+Theorem 6.1,6,Unobserved interval on the identity trace,Calibration.zero_required,theorem,src/lean/Calibration/Gap.lean,34,Calibration
+Theorem 6.1,6,Unobserved interval on the identity trace,Calibration.budget_lower,theorem,src/lean/Calibration/Gap.lean,61,Calibration
+Section 1.2,2,Unit anchor suffices for finiteness,Calibration.anchor,theorem,src/lean/Calibration/Infimum.lean,8,Calibration
+Theorem 7.1,7,Infimum and uniform order,Calibration.optimalRate,definition,src/lean/Calibration/Infimum.lean,18,Calibration
+Theorem 7.1,7,Infimum and uniform order,Calibration.order_criterion,theorem,src/lean/Calibration/Infimum.lean,22,Calibration
+Theorem 7.1,7,Infimum and uniform order,Calibration.rate_lower,theorem,src/lean/Calibration/Infimum.lean,37,Calibration
+Lemma 4.1,5,Carry in a rotation step,Calibration.floor_step,theorem,src/lean/Calibration/Ledger.lean,7,Calibration
+Lemma 4.1,5,Floor-sum comparison count,Calibration.cost_exact,theorem,src/lean/Calibration/Ledger.lean,17,Calibration
+Lemma 4.1,5,Exact path allowance,Calibration.prefix_error,theorem,src/lean/Calibration/Ledger.lean,26,Calibration
+Equation 8.1,8,"Exact comparison counts, prefix error, interval bounds and echo sensitivity",Calibration.local_bound,theorem,src/lean/Calibration/Ledger.lean,47,Calibration
+Section 12,11,Three-point error propagation,Calibration.scanner,theorem,src/lean/Calibration/Ledger.lean,54,Calibration
+Lemma 4.2,5,"Bézout residues, bracketing and monotone interpolation",Calibration.grid,definition,src/lean/Calibration/Mesh.lean,7,Calibration
+Lemma 4.2,5,"Bézout residues, bracketing and monotone interpolation",Calibration.residue,theorem,src/lean/Calibration/Mesh.lean,10,Calibration
+Lemma 4.2,5,"Bézout residues, bracketing and monotone interpolation",Calibration.landing,theorem,src/lean/Calibration/Mesh.lean,22,Calibration
+Lemma 4.2,5,"Bézout residues, bracketing and monotone interpolation",Calibration.bracket,theorem,src/lean/Calibration/Mesh.lean,54,Calibration
+Lemma 4.2,5,"Bézout residues, bracketing and monotone interpolation",Calibration.schedule_bound,theorem,src/lean/Calibration/Mesh.lean,81,Calibration
+Theorem 7.1,7,Reduced Dirichlet approximant,Calibration.approx,theorem,src/lean/Calibration/Rate.lean,9,Calibration
+Theorem 7.1,7,Uniform rates and minimax value,Calibration.suffices_bad,theorem,src/lean/Calibration/Rate.lean,20,Calibration
+Theorem 7.1,7,Uniform rates and minimax value,Calibration.classification,theorem,src/lean/Calibration/Rate.lean,62,Calibration
+Equation 1.3,2,Infimum of uniform certificates,Calibration.value,definition,src/lean/Calibration/Rate.lean,65,Calibration
+Theorem 1.1,2,Two-sided minimax bounds,Calibration.minimax,theorem,src/lean/Calibration/Rate.lean,67,Calibration
+Proposition 2.2,3,"Marked dilation, duration and calibrated difference",Calibration.nested_tail,theorem,src/lean/Calibration/Returns.lean,9,Calibration
+Proposition 2.2,3,"Marked dilation, duration and calibrated difference",Calibration.raySq,definition,src/lean/Calibration/Returns.lean,16,Calibration
+Proposition 2.2,3,Second moment on a marked ray,Calibration.ray_square,theorem,src/lean/Calibration/Returns.lean,18,Calibration
+Proposition 2.2,3,"Marked dilation, duration and calibrated difference",Calibration.coneSq,definition,src/lean/Calibration/Returns.lean,24,Calibration
+Proposition 2.2,3,"Marked dilation, duration and calibrated difference",Calibration.moving_arms,theorem,src/lean/Calibration/Returns.lean,26,Calibration
+Proposition 2.2,3,"Marked dilation, duration and calibrated difference",Calibration.echo_time,theorem,src/lean/Calibration/Returns.lean,33,Calibration
+Proposition 2.2,3,"Marked dilation, duration and calibrated difference",Calibration.normalized_arm,theorem,src/lean/Calibration/Returns.lean,43,Calibration
+Proposition 2.2,3,"Marked dilation, duration and calibrated difference",Calibration.fromRay,definition,src/lean/Calibration/Returns.lean,46,Calibration
+Proposition 2.2,3,"Marked dilation, duration and calibrated difference",Calibration.arm_ratio,theorem,src/lean/Calibration/Returns.lean,48,Calibration
+Proposition 2.2,3,"Marked dilation, duration and calibrated difference",Calibration.marked_test,theorem,src/lean/Calibration/Returns.lean,53,Calibration
+Section 12,11,Sign reversal for the ordered echo,Calibration.echo_sign,theorem,src/lean/Calibration/Returns.lean,62,Calibration
+Equation 6.1,7,Sinusoidal correction,Calibration.ripple,definition,src/lean/Calibration/Ripple.lean,8,Calibration
+Theorem 6.1,6,Smooth all-start obstruction and necessity,Calibration.ripple_shift,theorem,src/lean/Calibration/Ripple.lean,10,Calibration
+Theorem 6.1,6,Smooth all-start obstruction and necessity,Calibration.ripple_mono,theorem,src/lean/Calibration/Ripple.lean,22,Calibration
+Theorem 6.1,6,Smooth all-start obstruction and necessity,Calibration.all_starts,theorem,src/lean/Calibration/Ripple.lean,30,Calibration
+Theorem 6.1,6,Smooth all-start obstruction and necessity,Calibration.ripple_loss,theorem,src/lean/Calibration/Ripple.lean,38,Calibration
+Theorem 6.1,6,Smooth all-start obstruction and necessity,Calibration.precision_lower,theorem,src/lean/Calibration/Ripple.lean,52,Calibration
+Theorem 7.1,7,Necessity from every rational approximation,Calibration.forces_bad,theorem,src/lean/Calibration/Ripple.lean,78,Calibration
+Proposition 5.1,6,Stopping rule and square root of two,Calibration.cutoff,theorem,src/lean/Calibration/Scale.lean,7,Calibration
+Proposition 5.1,6,Accumulated tolerance at the cutoff,Calibration.cost_noise,theorem,src/lean/Calibration/Scale.lean,49,Calibration
+Proposition 5.1,6,Stopping rule and square root of two,Calibration.pell,definition,src/lean/Calibration/Scale.lean,55,Calibration
+Proposition 5.1,6,Stopping rule and square root of two,Calibration.pell_law,theorem,src/lean/Calibration/Scale.lean,59,Calibration
+Proposition 5.1,6,Stopping rule and square root of two,Calibration.ratio,theorem,src/lean/Calibration/Scale.lean,74,Calibration
+Proposition 5.1,6,Stopping rule and square root of two,Calibration.pell_approx,theorem,src/lean/Calibration/Scale.lean,79,Calibration
+Theorem 1.1,2,Fixed schedule at the last feasible Pell scale,Calibration.sharp_upper,theorem,src/lean/Calibration/Scale.lean,100,Calibration
+Lemma 4.1,5,Legal schedule and transport of endpoint errors,Calibration.node,definition,src/lean/Calibration/Schedule.lean,7,Calibration
+Lemma 4.1,5,Legal schedule and transport of endpoint errors,Calibration.steps,definition,src/lean/Calibration/Schedule.lean,9,Calibration
+Lemma 4.1,5,Legal schedule and transport of endpoint errors,Calibration.units,definition,src/lean/Calibration/Schedule.lean,11,Calibration
+Lemma 4.1,5,Legal schedule and transport of endpoint errors,Calibration.walk,definition,src/lean/Calibration/Schedule.lean,13,Calibration
+Lemma 4.1,5,Legal schedule and transport of endpoint errors,Calibration.node_next,theorem,src/lean/Calibration/Schedule.lean,17,Calibration
+Lemma 4.1,5,Legal schedule and transport of endpoint errors,Calibration.step_cap,theorem,src/lean/Calibration/Schedule.lean,27,Calibration
+Lemma 4.1,5,Legal schedule and transport of endpoint errors,Calibration.walk_length,theorem,src/lean/Calibration/Schedule.lean,37,Calibration
+Lemma 4.1,5,Legal schedule and transport of endpoint errors,Calibration.walk_legal,theorem,src/lean/Calibration/Schedule.lean,47,Calibration
+Lemma 4.1,5,Legal schedule and transport of endpoint errors,Calibration.unit_chain,theorem,src/lean/Calibration/Schedule.lean,67,Calibration
+Lemma 4.1,5,Legal schedule and transport of endpoint errors,Calibration.walk_error,theorem,src/lean/Calibration/Schedule.lean,80,Calibration
+Equation 2.1,4,Restricted-start wave,Calibration.wave,definition,src/lean/Calibration/Window.lean,8,Calibration
+Equation 2.1,4,Restricted-start display,Calibration.glued,definition,src/lean/Calibration/Window.lean,10,Calibration
+Proposition 2.3,4,Exact returns and the restricted-start counterexample,Calibration.wave_order,theorem,src/lean/Calibration/Window.lean,12,Calibration
+Proposition 2.3,4,Exact returns and the restricted-start counterexample,Calibration.join,theorem,src/lean/Calibration/Window.lean,26,Calibration
+Proposition 2.3,4,Exact returns and the restricted-start counterexample,Calibration.glued_mono,theorem,src/lean/Calibration/Window.lean,30,Calibration
+Proposition 2.3,4,Exact returns and the restricted-start counterexample,Calibration.glued_pass,theorem,src/lean/Calibration/Window.lean,45,Calibration
+Proposition 2.3,4,Exact returns and the restricted-start counterexample,Calibration.glued_fails,theorem,src/lean/Calibration/Window.lean,61,Calibration
+Proposition 2.3,4,Exact returns and the restricted-start counterexample,Calibration.exact_window,theorem,src/lean/Calibration/Window.lean,72,Calibration
+Example 9.1,9,Ten-comparison certificate using actual gaps,Calibration.hand_nodes,theorem,src/lean/Calibration/Worked.lean,9,Calibration.All
+Example 9.1,9,Refined certificate at budget ten,Calibration.hand_sharp,theorem,src/lean/Calibration/Worked.lean,22,Calibration.All
