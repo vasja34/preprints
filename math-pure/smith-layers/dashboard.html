@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yh8vB/5Wx5sbEX5rVeeEBZDkg66jnhOjg+XyMZyGUGk=' 'sha256-kfvNcUc2SqBwX4RGttun4PBGrYlO7BeOZN03jHeU8Vo='; style-src 'sha256-MUmmIDYHBlV8+D7L7RTJ6Jug9lmUZf0c3wusAW4YNOI='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Two Clocks, One First Reading · Reader Lab</title>
+<style>* {box-sizing:border-box}
+[hidden], html:not(.ready) .live {display:none!important}
+body,h1,h2,p {margin:0}
+body {font:16px/1.55 system-ui,sans-serif; overflow-wrap:anywhere}
+.skip {position:absolute; left:12px; top:-99px; background:white}
+.skip:focus {top:8px}
+:focus-visible {outline:3px solid #973f20; outline-offset:3px}
+section {padding:32px 0; border-bottom:1px solid var(--rule)}
+h2,.cap {font:normal 2rem/1.18 var(--serif)}
+p {max-width:72ch; margin:12px 0}
+.kicker {font-size:.78rem; color:var(--plum); font-weight:700; letter-spacing:.08em; text-transform:uppercase}
+.first-instrument {padding:clamp(14px,2vw,32px)}
+.first-instrument svg {width:100%; display:block}
+.first-instrument :focus-visible {outline-color:#fff8cc}
+.live {display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+button,input {min-height:44px; max-width:100%; font:inherit; cursor:pointer}
+input {accent-color:#97dbff}
+button {background:transparent; color:inherit; border:1px solid #8cabb9; padding:6px 12px; border-radius:3px}
+button:hover {background:#355b72; color:white}
+#answer {font-variant-numeric:tabular-nums}
+@media print {
+  :root {--ink:#202737; --blue:#244d88; --plum:#71426e; --serif:Georgia,serif}
+  header,.live,.skip,.paths-in {display:none!important}
+  .first-instrument {break-inside:avoid; padding:0}
+  .first-instrument svg {max-width:280px}
+  body {font:11pt/1.35 Georgia,serif}
+}
+.controls {align-items:end;gap:12px;margin:16px 0}
+.controls label {display:grid;min-width:0;gap:4px;font-size:.9rem;font-weight:600}
+.controls input,.controls select {max-width:100%;width:10rem;min-height:44px;font:inherit;background:white;color:#192b36;border:1px solid #7d9098;padding:6px}
+.controls input[type=number] {width:6rem}
+.controls button {background:#184e70;color:white}
+.controls button:hover {background:#112f40}
+.readout {background:#eef4fa;border-left:4px solid #244d88;padding:10px 16px;max-width:100%;font-variant-numeric:tabular-nums}
+.table-scroll {max-width:100%;overflow-x:auto}
+@media screen {
+ .table-scroll th:first-child {position:sticky;left:0;background:#eef4fa}
+}
+.readout table {width:100%;border-collapse:collapse;white-space:nowrap}
+.readout td,.readout th {padding:5px;text-align:center;border-bottom:1px solid #a2b6c4}
+.readout th:first-child {text-align:left}
+.readout tr:nth-child(3) {color:#71426e}
+.readout tr:nth-child(4) {font-weight:bold}
+[role=alert],.wrong {color:#842f42;font-weight:bold}
+#clue {min-height:4.8em}
+#tick {width:min(140px,100%)}
+#dial {max-width:420px;margin:auto}
+@media print {
+ .table-scroll {overflow:visible}
+ .readout {font-size:9pt;overflow:visible;break-inside:avoid}
+ .readout td,.readout th {padding:2px}
+ #dial text {fill:#192b36}
+ #dial rect {stroke:#192b36}
+ #clue {min-height:0}
+ h1,h2,.kicker {break-after:avoid}
+}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="smith-layers-companion.pdf">Companion <span>PDF</span></a>
+   <a href="smith-layers.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Two clocks"><span aria-hidden="true">01</span><b>Two clocks</b></a>
+ <a href="#layers" title="Count layers"><span aria-hidden="true">02</span><b>Count layers</b></a>
+ <a href="#pivot" title="Clear a column"><span aria-hidden="true">03</span><b>Clear a column</b></a>
+ <a href="#smith" title="Ranks at five"><span aria-hidden="true">04</span><b>Ranks at five</b></a>
+ <a href="#limits" title="Read backwards"><span aria-hidden="true">05</span><b>Read backwards</b></a>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+<div class="lab-opening">
+ <div class="opening-copy">
+ <p class="kicker">01 &nbsp; / &nbsp; The hidden digit</p>
+ <h1 id="title">Can you tell the clocks apart?</h1>
+ <p class="standfirst">One hand goes round in three ticks. The other takes nine. Both start at zero. You see only the last digit, which goes 0, 1, 2, 0… on both.</p>
+ <p class="guide-note">Predict the readings at tick three. In base three, 10 means one group of three. Try another tick and uncover the left digit. Could waiting longer replace that second window?</p>
+ <div class="paths-in"><a href="#layers">Count by hand</a><a href="#pivot">Shrink the matrix</a></div>
+ </div>
+ <div class="first-instrument" role="group" aria-label="Clock windows">
+ <p class="cap" id="clockTitle">Tick 3 · last digit</p>
+ <svg viewBox="0 0 340 158" role="img" aria-label="At tick three the visible digits on both clocks are zero" id="dial">
+ <g fill="none" stroke-width="2.5"><rect x="18" y="17" width="133" height="92" rx="39" stroke="#97dbff"/><rect x="189" y="17" width="133" height="92" stroke="#f3b6e0"/></g>
+ <g font-family="monospace" text-anchor="middle" font-size="47"><text id="short" x="84" y="80" fill="#97dbff">·0</text><text id="long" x="255" y="80" fill="#f3b6e0">·0</text></g>
+ <g text-anchor="middle" fill="#fff" font-size="14"><text x="84" y="138">3 positions</text><text x="255" y="138">9 positions</text></g></svg>
+ <div class="live"><label for="tick">Tick</label><input id="tick" type="range" min="0" max="27" value="3"><button id="reveal">Lift the cover</button><button id="reset">Reset all</button></div>
+ <p id="clue" aria-live="polite">Two zeros. A full turn takes the short clock to 00 and the long one has reached 10. All nine ticks repeat.</p>
+ </div>
+</div>
+<p>Write down the nine visible digits. Both give 0 1 2 0 1 2 0 1 2. At tick nine both clocks return to their start. Opening the other window at tick three shows 00 and 10. At tick one even both digits agree. The time of the new measurement matters.</p>
+</section>
+<section id="layers" tabindex="-1">
+<p class="kicker">02 &nbsp; / &nbsp; A directed measurement</p>
+<h2>How long does a direction stay hidden?</h2>
+<p>Start with a list of multiples of 3 or 9. Keep the multiples of three, then divide those by three. A rank of one means that some number now has a nonzero last digit. The lists start with rank zero. After one division the first list contains 1, while the second still contains only multiples of 3.</p>
+<p>Enter exponents for up to six independent coordinates, separated by commas. An exponent of 0 means all integers, 1 means multiples of 3, and 2 means multiples of 9. Each column of the table is a fresh reading. Compare the sum of the two lists with the lower list Y. Use 0 to 12 for each exponent and 0 to 14 for depth.</p>
+<div class="live controls">
+<label>X exponents<input id="xs" value="0,0,0" maxlength="32"></label>
+<label>Y exponents<input id="ys" value="1,1,2" maxlength="32"></label>
+<label>Depth<input id="depth" type="number" min="0" max="14" value="3"></label>
+<button id="apply">Calculate</button><button id="reverse">Reverse</button><button id="delay">Try a false stop</button><button id="restore">Reset lists</button>
+</div>
+<p id="issue" role="alert"></p>
+<div class="readout" id="profile" aria-live="polite">
+<p>For X = (0, 0, 0), Y = (1, 1, 2), the gains are 3, 1, 0. At depth three the prefix is 4.</p>
+</div>
+<p>In each coordinate the sum has the smaller exponent. Count one from the step when that exponent reaches zero until Y also reaches zero. The separate check at depth N is min(N, y) − min(N, x, y) per coordinate. When X is full this is min(N, y).</p>
+<p><strong>A failed stop.</strong> Try X = (1), Y = (2). The first gain is zero and the next is one. Reverse them and every gain is zero. A tie alone cannot certify the end.</p>
+</section>
+<section id="pivot" tabindex="-1">
+<p class="kicker">03 &nbsp; / &nbsp; Nine partners, four inside</p>
+<h2>Which multiple clears the column?</h2>
+<p>Ten lamps and a switch of weight five give 770 settings of weight six to nine. Look at switch-off rows with two lamps missing. If lamp 2 must be missing, it can have nine different partners. Inside a fixed five-set containing it there are four. The pivot for the single lamp is one in that set. Predict which multiple to subtract.</p>
+<div class="live controls"><label>Weight r<input type="number" id="weight" value="5" min="3" max="10"></label><label>Missing d<input type="number" id="missing" value="2" min="2" max="9"></label><label>Required j<input type="number" id="required" value="1" min="1" max="8"></label><button id="inside">Subtract inside count</button><button id="whole">Subtract total count</button><button id="pivotReset">Reset pivot</button></div>
+<p id="pivotIssue" role="alert"></p>
+<div class="readout" id="elimination" aria-live="polite"><p>Subtract four pivots. The ordinary coefficient becomes 4 − 4 = 0. The three remaining entries are 9 − 4 = 5, 9 × 35 − 4 × 70 = 35 and 9 × 1 − 4 × 0 = 9.</p></div>
+<p>General rule for 1 ≤ j &lt; d &lt; r. Count ways to add d − j lamps to the required j. The available pools have sizes 2r − j and r − j. Only the second count clears the ordinary entry. For the other statistics use C(2r − d − 1, r − 1) and C(d, 2), then do the same for j. Here C counts unordered choices.</p>
+</section>
+<section id="smith" tabindex="-1">
+<p class="kicker">04 &nbsp; / &nbsp; A fixed five-lamp cutoff</p>
+<h2>Find a second prime or a second layer</h2>
+<p>This guided table is fixed at r = 5. Restore 594 unit pivots. Count each remaining multiplier that survives modulo the chosen prime. Multiply all remaining multipliers for the index. Add one column on switch-off rows to change the experiment. Set its entries to zero on switch-on rows.</p>
+<div class="live controls">
+<label>Added statistic<select id="mode"><option value="base">None</option><option value="pairs">Omitted pairs</option><option value="scaled">1 + 3ᵃ × pairs</option></select></label>
+<label>Exponent a<input type="number" min="0" max="8" value="1" id="power"></label>
+<label>Prime<select id="prime"><option>5</option><option>2</option><option>3</option><option>7</option></select></label>
+<button id="smithReset">Reset table</button></div>
+<p id="smithIssue" role="alert"></p>
+<div id="factors" class="readout" aria-live="polite"><p>5, 5, 10 give index 250. The ranks over the rationals, modulo five and modulo two are 597, 594 and 596. At five the first loss and length are both three.</p></div>
+<p>The added pair column gives 1, 5, 5, 90. At three, divide 90 to get 30 and then 10. The rank misses one direction for two layers. The free rank is 172, so the full cokernel adds 172 per layer. For the scaled option subtract the constant column and add back the switch column. This removes one only on switch-off rows.</p>
+<h3 id="graph" tabindex="-1">What an absolute shtuka measures on two inputs</h3>
+<p>In this separate experiment the original addition matrix stays fixed. The first two groups of columns take pairs (x, 0). The third takes (x, 10<sup>k</sup>x). Both second entries vanish modulo two and five. Predict whether the full local length will stay fixed. Use inputs of mass one with zero rational intersection. Their common reduction stays horizontal.</p>
+<div class="live controls">
+<label>Graph exponent k<input type="number" min="1" max="12" value="1" id="slope"></label>
+<label>Depth N<input type="number" min="0" max="14" value="2" id="floor"></label>
+<button id="measure">Measure graph</button><button id="graphReset">Reset graph</button></div>
+<p role="alert" id="graphIssue"></p>
+<div id="graphReading" class="readout" aria-live="polite"><p>At k = 1 and depth 2, the 42 relations contribute 42. At five add three for 45, at two add one for 43. At k = 3 they contribute 84 through depth two and 126 in full.</p>
+<p>At depth two the largest possible lengths are 87 at five and 85 at two. Both k = 2 and k = 3 reach them. The graph with k = 1 falls short by 42 at each prime.</p></div>
+<p>The 639 columns of the projected table have rank 597, leaving 42 relations. Each can return for k layers. Count at most N. At positive depth include three more layers at five and one at two. The local length compares acting before specialization with acting afterwards. The <a href="smith-layers-companion.pdf#page=4">two-column example</a> shows how one extra output limits the delay. The <a href="smith-layers.pdf#page=9">two-input theorem</a> explains why we must keep the two groups separate.</p>
+<p>How much can any two inputs with those constraints hide? Work at depth two and count solutions of the projected table modulo 25. Each of the 42 free positions has 25 choices. Each of 5, 5 and 10 leaves five choices. The product is 5<sup>87</sup>. Its exponent is the <a href="smith-layers.pdf#page=10">largest possible length</a> at five. Compare k = 2 with k = 3 before increasing the depth.</p>
+</section>
+<section id="limits" tabindex="-1">
+<p class="kicker">05 &nbsp; / &nbsp; Read the count backwards</p>
+<h2>Where did each row end?</h2>
+<p>In a separate signed example the nonunit multipliers are 2, 2, 4. At two the totals are 0, 3, 4, 4. Their differences are 3, 1, 0. Two rows ended after one mark and one after two. In the <a href="#layers">second experiment</a> use X = (0, 0, 0), Y = (1, 1, 2) and depth 3. With controls enabled, Reset lists restores these settings. The counts are the same at three for multipliers 3, 3, 9.</p>
+<p>These experiments use independent coordinates, a single column subtraction or fixed verified tables. The input limits belong to this calculator. General directed indices may be infinite, and later rank questions require new inputs.</p>
+<p><a href="smith-layers-companion.pdf#page=2">Test a premature stop</a> · <a href="smith-layers.pdf#page=5">Construction Algorithm</a> · <a href="smith-layers.pdf#page=14">Integral reduction</a> · <a href="smith-layers.pdf#page=17">Matrix certificate</a> · <a href="src/lean/results.csv">Proof index</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>"use strict";
+const start = {tick:3, open:false, x:[0,0,0], y:[1,1,2], depth:3,
+  r:5, d:2, j:1, wrong:false, mode:"base", p:5, a:1, k:1, n:2};
+</script>
+<script>"use strict";
+(() => {
+ const el = id => document.getElementById(id);
+ const put = (id,value) => { el(id).textContent=value; };
+ const set = (id,value) => { el(id).value=String(value); };
+ const choose = (n,k) => {
+   if(k>n)return 0;
+   let z=1;
+   for(let i=1;i<=k;i++)z=z*(n-i+1)/i;
+   return z;
+ };
+ const array = n => Array.from({length:n},(_,i)=>i);
+ const sum = xs => xs.reduce((a,b)=>a+b,0);
+ function table(rows) {
+   return '<div class="table-scroll" role="region" aria-label="Calculation table" tabindex="0"><table><tbody>'+rows.map(([label,row],i)=>'<tr><th scope="row">'+label+'</th>'+
+     row.map(x=>i===0?'<th scope="col">'+x+'</th>':'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ }
+ function clocks({tick,open}) {
+   set("tick",tick);
+   put("clockTitle","Tick "+tick+(open?" · both digits":" · last digit"));
+   const display=n=>(open?Math.floor(tick%n/3):"·")+String(tick%3);
+   const x=display(3),y=display(9);
+   put("short",x); put("long",y);
+   el("dial").setAttribute("aria-label","At tick "+tick+", short clock "+x+", long clock "+y);
+   put("reveal",open?"Cover again":"Lift the cover");
+   put("clue",open?(x===y?"Both show "+x+". Try tick 3 to catch the first separation.":
+     "The short clock reads "+x+" and the long one "+y+". The left digit counts groups of three."):
+     "Both show "+tick%3+". A dot hides the left digit. The visible sequence repeats every three ticks.");
+ }
+ function layers({x,y,depth}) {
+   set("xs",x.join(","));set("ys",y.join(","));set("depth",depth);
+   const low=x.map((a,i)=>Math.min(a,y[i])), ticks=array(depth);
+   const ranks=z=>ticks.map(i=>z.filter(a=>a<=i).length);
+   const a=ranks(low), b=ranks(y), gains=a.map((v,i)=>v-b[i]);
+   const totals=gains.map((_,i)=>sum(gains.slice(0,i+1)));
+   const check=sum(y.map((v,i)=>Math.min(depth,v)-Math.min(depth,low[i])));
+   if(sum(gains)!==check) throw Error("Independent prefix disagrees");
+   el("profile").innerHTML='<p>Sum exponents ('+low.join(", ")+'). Y exponents ('+y.join(", ")+').</p>'+
+    (depth?table([["Step",ticks],["Sum rank",a],["Y rank",b],["Gain",gains],["Prefix",totals]]):"")+
+    '<p><strong>Depth '+depth+' · prefix '+sum(gains)+'</strong> · minimum check '+check+
+    ' · eventual length '+(sum(y)-sum(low))+'.</p>';
+ }
+ function pivot({r,d,j,wrong}) {
+   set("weight",r);set("missing",d);set("required",j);
+   const m=choose(2*r-j,d-j), n=choose(r-j,d-j), v=wrong?m:n;
+   const tail=l=>[1,choose(2*r-l-1,r-1),choose(l,2)];
+   const before=tail(d).map(x=>x*m), after=before.map((x,i)=>x-v*tail(j)[i]);
+   el("elimination").innerHTML='<p>r = '+r+', d = '+d+', j = '+j+'. Total '+m+', inside '+n+'.</p>'+
+    table([["Column",["Ordinary","Count","Binomial","Pairs"]],["Incoming",[n,...before]],["Pivot",[1,...tail(j)]],["Subtract × "+v,[n-v,...after]]])+
+    (wrong?'<p class="wrong">Rejected. Ordinary entry '+(n-v)+' must be zero.</p>':'<p>Cleared. Residual column (0, '+after.join(", ")+').</p>');
+ }
+ function smith({mode,p,a}) {
+   set("mode",mode);set("power",a);set("prime",p);el("power").disabled=mode!=="scaled";
+   const t=mode==="scaled"?3**a:1;
+   const s=mode==="base"?[5,5,10]:[1,5,5,90*t];
+   const rank=594+s.length, index=s.reduce((x,y)=>x*y,1);
+   const mod=q=>594+s.filter(x=>x%q!==0).length;
+   const ex=s.map(x=>{let n=0;while(x%p===0){x/=p;n++;}return n;});
+   const ticks=array(Math.max(...ex)+2);
+   const lengths=ticks.map(i=>sum(ex.map(e=>Math.min(e,i))));
+   const label=mode==="base"?"Original":mode==="pairs"?"Pairs":"1 + "+t+" × pairs";
+   el("factors").innerHTML='<p>'+label+' · 594 unit pivots + ('+s.join(", ")+') · index '+index+
+    '. Free rank '+(770-rank)+'.</p>'+table([["Field",["ℚ","mod 5","mod 2","mod 3","mod 7"]],["Rank",[rank,...[5,2,3,7].map(mod)]]])+
+    '<p><strong>At '+p+' · first loss '+(rank-mod(p))+' · length '+sum(ex)+'</strong>. Exponents ('+ex.join(", ")+').</p>'+
+    table([["Depth",ticks],["Saturation",lengths],["Whole",lengths.map((v,i)=>v+(770-rank)*i)]]);
+ }
+ function graph({k,n}){
+   set("slope",k);set("floor",n);
+   const free=639-597, depth=Math.min(k,n), layer=free*depth, tail=free*k;
+   const row=(name,b)=>[name,[b,free+b,layer+(n?b:0),tail+b]];
+   const m5=free*n+(n?3:0), m2=free*n+(n?1:0), missed=free*(n-depth);
+   const verdict=missed
+    ? 'The chosen graph falls short by '+missed+' at each prime. Try k = '+n+'.'
+    : 'This graph attains both maxima through depth '+n+'.';
+   el("graphReading").innerHTML='<p>Graph slope 10<sup>'+k+'</sup> · depth '+n+
+    '. Count '+free+' × min('+n+', '+k+') = <strong>'+layer+'</strong> from relations.</p>'+
+    table([["Prime",["Original loss","First graph loss","Through N","Full graph length"]],row("Five",3),row("Two",1)])+
+    '<p>'+(n<k?'More layers remain.':'The graph contribution has reached its full length.')+'</p>'+
+    '<p class="maximum"><strong>Maximum at depth '+n+'</strong> · '+m5+' at five · '+m2+' at two. '+
+    (n>12&&missed?'This graph falls short by '+missed+' at each prime. Reaching the limit here requires k ≥ '+n+', beyond this control.':verdict)+'</p>'+
+    '<p>Kernel sizes at this depth are 5<sup>'+m5+'</sup> and 2<sup>'+m2+'</sup>. '+
+    'Read the exponents to get the two maxima.</p>';
+ }
+ let state;
+ function render(s){
+   clocks(s);layers(s);pivot(s);smith(s);graph(s);
+   for(const id of ["issue","pivotIssue","smithIssue","graphIssue"])put(id,"");
+   state=s;
+ }
+ function commit(delta) {
+   render({...state,...delta});
+   history.pushState({lab:state},"",location.href);
+ }
+ function lists(reverse) {
+   const parse=id=>el(id).value.split(",").map(t=>/^\d+$/.test(t.trim())?Number(t):NaN);
+   const x=parse("xs"), y=parse("ys"), depth=el("depth").valueAsNumber;
+   if(x.length!==y.length||x.length>6||[...x,...y].some(v=>!(v>=0&&v<=12))||
+      !Number.isInteger(depth)||depth<0||depth>14) {
+     render(state);put("issue","Rejected. Use equal lists of 1–6 exponents from 0 to 12 and an integer depth from 0 to 14. Restored the last calculation.");return;
+   }
+   commit(reverse?{x:y,y:x,depth}:{x,y,depth});
+ }
+ function eliminate(wrong) {
+   const [r,d,j]=["weight","missing","required"].map(id=>el(id).valueAsNumber);
+   if(![r,d,j].every(Number.isInteger)||!(1<=j&&j<d&&d<r&&r<=10)){
+     render(state);put("pivotIssue","Use whole numbers with 1 ≤ j < d < r ≤ 10. Last pivot restored.");return;
+   }
+   commit({r,d,j,wrong});
+ }
+ function change(){
+   const a=el("power").valueAsNumber;
+   if(!Number.isInteger(a)||a<0||a>8){render(state);put("smithIssue","Use a whole exponent from 0 to 8. Previous table restored.");return;}
+   commit({mode:el("mode").value,p:Number(el("prime").value),a});
+ }
+ el("tick").oninput=()=>clocks({...state,tick:el("tick").valueAsNumber});
+ el("tick").onchange=()=>commit({tick:el("tick").valueAsNumber});
+ el("reveal").onclick=()=>commit({open:!state.open});
+ el("reset").onclick=()=>commit(start);
+ el("restore").onclick=()=>commit({x:start.x,y:start.y,depth:start.depth});
+ el("reverse").onclick=()=>lists(true);
+ el("apply").onclick=()=>lists(false);
+ el("delay").onclick=()=>commit({x:[1],y:[2],depth:3});
+ el("inside").onclick=()=>eliminate(false);
+ el("whole").onclick=()=>eliminate(true);
+ el("pivotReset").onclick=()=>commit({r:5,d:2,j:1,wrong:false});
+ for(const id of ["mode","prime","power"])el(id).onchange=change;
+ el("smithReset").onclick=()=>commit({mode:"base",p:5,a:1});
+ el("measure").onclick=()=>{
+   const k=el("slope").valueAsNumber,n=el("floor").valueAsNumber;
+   if(!Number.isInteger(k)||k<1||k>12||!Number.isInteger(n)||n<0||n>14){
+     render(state);put("graphIssue","Rejected. Use whole k from 1 to 12 and depth from 0 to 14. Previous readings restored.");return;
+   }
+   commit({k,n});
+ };
+ el("graphReset").onclick=()=>commit({k:start.k,n:start.n});
+ const remember=()=>history.replaceState({lab:state},"",location.href);
+ render(history.state?.lab??start);
+ remember();
+ addEventListener("popstate",ev=>{render(ev.state?.lab??state);remember();});
+ document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>
