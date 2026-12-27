@@ -86,6 +86,14 @@ A universal shifted-sine catalyst attains the leading rate uniformly over the ta
 
 [Paper](math-physics/borrowing-entanglement/borrowing-entanglement.pdf) · [Illustrated companion](math-physics/borrowing-entanglement/borrowing-entanglement-companion.pdf) · [Project](math-physics/borrowing-entanglement/) · [Proof index](math-physics/borrowing-entanglement/src/lean/results.csv)
 
+#### 7. No Uniform Hilbert Embedding for Marked Balls of an Absolute Shtuka — Sharp Bounds for Prescribed Pairs
+
+*Metric geometry · Hilbert spaces · Absolute shtukas*
+
+The paper asks how far apart prescribed pairs can remain when a map into Hilbert space must keep every allowed step short.
+
+[Paper](math-physics/local-hilbert/local-hilbert.pdf) · [Illustrated companion](math-physics/local-hilbert/local-hilbert-companion.pdf) · [Project](math-physics/local-hilbert/) · [Proof index](math-physics/local-hilbert/src/lean/results.csv)
+
 ## The absolute shtuka research programme
 
 The first three papers develop the construction and recognition of marked arithmetic structures. Symplectic tomography provides a concrete application: an arithmetic realization of two observation models with provably different optimal measurement budgets. Cubic-lift tomography develops a complementary arithmetic inverse problem. Entanglement borrowing connects to the programme through weight replication and Gaussian rank geometry, while its principal asymptotic theorem stands independently.
@@ -127,7 +135,7 @@ Quick mode does not certify the Lean proofs. Formal verification concerns the el
 | Area | Contents |
 |---|---|
 | [Pure mathematics](math-pure/) | Five research projects |
-| [Mathematical physics](math-physics/) | One research project |
+| [Mathematical physics](math-physics/) | Two research projects |
 | [Mathematical biology](math-biology/) | Reserved for future work |
 | [Mathematical chemistry](math-chemistry/) | Reserved for future work |
 
