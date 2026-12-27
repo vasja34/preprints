@@ -1,0 +1,55 @@
+* {box-sizing:border-box}
+[hidden], html:not(.ready) .live {display:none!important}
+body,h1,h2,p {margin:0}
+body {font:16px/1.55 system-ui,sans-serif; overflow-wrap:anywhere}
+.skip {position:absolute; left:12px; top:-99px; background:white}
+.skip:focus {top:8px}
+:focus-visible {outline:3px solid #973f20; outline-offset:3px}
+section {padding:32px 0; border-bottom:1px solid var(--rule)}
+h2,.cap {font:normal 2rem/1.18 var(--serif)}
+p {max-width:72ch; margin:12px 0}
+.kicker {font-size:.78rem; color:var(--plum); font-weight:700; letter-spacing:.08em; text-transform:uppercase}
+.first-instrument {padding:clamp(14px,2vw,32px)}
+.first-instrument svg {width:100%; display:block}
+.first-instrument :focus-visible {outline-color:#fff8cc}
+.live {display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+button,input,select {min-height:44px; max-width:100%; font:inherit; cursor:pointer}
+input[type=range] {accent-color:#244d88}
+input[type=number] {width:6.4em; padding:6px 10px; border:1px solid #768f9e; border-radius:3px; background:#fffefb; color:var(--ink)}
+button {background:transparent; color:inherit; border:1px solid #8cabb9; padding:6px 12px; border-radius:3px}
+button:hover {background:#355b72}
+#answer {font-variant-numeric:tabular-nums}
+.ready .fallback {display:none}
+.box {padding:clamp(14px,2.4vw,28px); background:#fffefb; border:1px solid var(--rule); margin:20px 0; max-width:900px}
+select {border:1px solid #768f9e; color:var(--ink); background:#fffefb; border-radius:3px; padding:6px 10px}
+.box button {border-color:#74868d}
+.box button:hover,.box button[aria-pressed=true] {background:#244d88; color:white}
+.first-instrument button[aria-pressed=true] {background:#d5f2ee; color:#112f40}
+button:disabled {opacity:.52; cursor:default}
+.settings,.controls {margin:14px 0}
+label,output,summary {font-weight:650}
+summary {cursor:pointer; padding:10px 0; color:#244d88}
+.formula {font:normal clamp(1.16rem,2.05vw,1.54rem)/1.28 var(--serif); color:#244d88}
+#answer,.box {font-variant-numeric:tabular-nums}
+.result {border-left:3px solid var(--plum); padding:8px 12px; background:#f5ecf4}
+.warn {border-left:3px solid #842f42; padding:8px 12px; background:#fbe9ed; color:#4f1622}
+.scroll {overflow:auto; max-height:24em}
+table {width:100%; border-collapse:collapse; text-align:right; white-space:nowrap}
+th,td {padding:8px 10px; border-bottom:1px solid #d6d3cd}
+th {text-align:right}
+td.txt,th.txt {text-align:left}
+tr[aria-current=true] {background:#e4f0f0}
+@media(max-width:520px) {
+  .box {padding:12px}
+  input[type=range] {max-width:130px}
+}
+@media print {
+  :root {--ink:#202737; --blue:#244d88; --plum:#71426e; --serif:Georgia,serif}
+  header,.rail,.fallback,.live,.skip,.paths-in {display:none!important}
+  body {font:11pt/1.35 Georgia,serif; color:black}
+  .first-instrument,.box {break-inside:avoid; padding:0; border:0}
+  svg {max-height:190px}
+  details {display:none}
+  .first-instrument {color:black}
+  .first-instrument path,.first-instrument circle,.first-instrument rect {stroke:#244d88}
+}

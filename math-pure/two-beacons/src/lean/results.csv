@@ -1,0 +1,189 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Theorem 2.1,2,"Squared-radius excess `log d - log gcd(d, n)` outside the divisor sphere",TwoBeacons.excess,definition,src/lean/TwoBeacons/DivisorSphere.lean,24,TwoBeacons
+Theorem 2.1,2,"Squared radius `(1/4) log n` of the sphere with diameter `[v(1), v(n)]`",TwoBeacons.radiusSq,definition,src/lean/TwoBeacons/DivisorSphere.lean,27,TwoBeacons
+Theorem 2.1,2,Squared Euclidean distance from `v(d)` to the midpoint `v(n)/2`,TwoBeacons.distSq,definition,src/lean/TwoBeacons/DivisorSphere.lean,30,TwoBeacons
+Theorem 2.1,2,Exact identity relating distance-squared excess to `excess n d`,TwoBeacons.excess_identity,theorem,src/lean/TwoBeacons/DivisorSphere.lean,33,TwoBeacons
+Theorem 2.1,2,"Every positive non-divisor `d` satisfies `2 * gcd(d, n) ≤ d`",TwoBeacons.miss,theorem,src/lean/TwoBeacons/DivisorSphere.lean,38,TwoBeacons
+Theorem 2.1,2,Sharp contrast gap: every positive non-divisor lies at excess at least `log 2`,TwoBeacons.contrast,theorem,src/lean/TwoBeacons/DivisorSphere.lean,56,TwoBeacons
+Theorem 2.1,2,Divisor sphere characterization: `v(d)` lies on the diameter sphere iff `d ∣ n`,TwoBeacons.sphere,theorem,src/lean/TwoBeacons/DivisorSphere.lean,66,TwoBeacons
+Theorem 2.1,2,Empty interior: no positive integer lies strictly inside the divisor sphere,TwoBeacons.no_interior,theorem,src/lean/TwoBeacons/DivisorSphere.lean,78,TwoBeacons
+Theorem 2.1,2,"Threshold criterion: `d < 2 * gcd(d, n)` iff `d ∣ n`",TwoBeacons.threshold,theorem,src/lean/TwoBeacons/DivisorSphere.lean,85,TwoBeacons
+Theorem 2.1,2,"Idempotence of the orthogonal divisor-subspace projector `gcd(·, n)`",TwoBeacons.projection,theorem,src/lean/TwoBeacons/DivisorSphere.lean,96,TwoBeacons
+Theorem 2.1,2,"Orthogonal decomposition identity along the diameter axis `[v(1), v(n)]`",TwoBeacons.axis_identity,theorem,src/lean/TwoBeacons/DivisorSphere.lean,100,TwoBeacons
+Theorem 2.1,2,Moment recovery identity `((a + b)^2 - (a - b)^2) / 2 = 2*a*b`,TwoBeacons.lift_product,theorem,src/lean/TwoBeacons/DivisorSphere.lean,104,TwoBeacons
+Theorem 2.1,2,Exact `ℓ∞`-to-`ℓ1` folding identity `max |u + v| |u - v| = |u| + |v|`,TwoBeacons.neighbors,theorem,src/lean/TwoBeacons/DivisorSphere.lean,108,TwoBeacons
+Theorem 2.1,2,Continuous hyperbolic-arc separation law along `ξ±(θ) = L/2 ± θ`,TwoBeacons.width,theorem,src/lean/TwoBeacons/DivisorSphere.lean,115,TwoBeacons
+Theorem 2.1,2,Exact sharpness of the alien-free coherence half-width `η*(n) = (1/2) log(1 + 1/n)`:,TwoBeacons.critical_width_sharp,theorem,src/lean/TwoBeacons/DivisorSphere.lean,123,TwoBeacons
+Theorem 2.1,2,Algebraic shadow identity `(x + y)^2 - (x - y)^2 = 4*x*y`,TwoBeacons.shadow_identity,theorem,src/lean/TwoBeacons/DivisorSphere.lean,165,TwoBeacons
+Theorem 2.1,2,Algebraic split-energy identity `2*(a^2 + b^2) - (a + b)^2 = (a - b)^2`,TwoBeacons.split_energy,theorem,src/lean/TwoBeacons/DivisorSphere.lean,169,TwoBeacons
+Theorem 2.2,3,Lag-1 autocorrelation of the quadratic character over any odd finite field equals `-1`,TwoBeacons.lag,theorem,src/lean/TwoBeacons/Channels.lean,30,TwoBeacons
+Theorem 2.2,3,Sum of squares of the lag-1 product `χ(x) χ(x + 1)` over any finite field equals `|K| - 2`,TwoBeacons.lag_sq_sum,theorem,src/lean/TwoBeacons/Channels.lean,52,TwoBeacons
+Theorem 2.2,3,Number of square roots of `x` in `K`,TwoBeacons.roots,definition,src/lean/TwoBeacons/Channels.lean,79,TwoBeacons
+Theorem 2.2,3,Square-root multiplicity identity `roots x = χ_K(x) + 1`,TwoBeacons.roots_formula,theorem,src/lean/TwoBeacons/Channels.lean,82,TwoBeacons
+Theorem 2.2,3,Single-field conic sum `∑_x roots(x + 1) * roots(b * x) = |K| - χ_K(b)`,TwoBeacons.local_conic,theorem,src/lean/TwoBeacons/Channels.lean,86,TwoBeacons
+Theorem 2.2,3,"Product-ring square-representation count `wave (x, y) = roots x * roots y`",TwoBeacons.wave,definition,src/lean/TwoBeacons/Channels.lean,105,TwoBeacons
+Theorem 2.2,3,"Scaled first channel `2 * U(z) = wave z + wave (a * z.1, b * z.2) - 2`",TwoBeacons.plusTwo,definition,src/lean/TwoBeacons/Channels.lean,108,TwoBeacons
+Theorem 2.2,3,"Scaled second channel `2 * V(z) = wave z - wave (a * z.1, b * z.2) - 2 * J(z)`",TwoBeacons.minusTwo,definition,src/lean/TwoBeacons/Channels.lean,112,TwoBeacons
+Theorem 2.2,3,Exact channel separation: `plusTwo` recovers `2 * χ_K` pointwise,TwoBeacons.split_plus,theorem,src/lean/TwoBeacons/Channels.lean,120,TwoBeacons
+Theorem 2.2,3,Exact channel separation: `minusTwo` recovers `2 * χ_L` pointwise,TwoBeacons.split_minus,theorem,src/lean/TwoBeacons/Channels.lean,125,TwoBeacons
+Theorem 2.2,3,Exact orthogonality of the two separated character channels,TwoBeacons.orthogonal,theorem,src/lean/TwoBeacons/Channels.lean,130,TwoBeacons
+Theorem 2.2,3,Exact lag-1 readout on the first channel: `∑ (2U)(z) (2U)(z + 1) = -4 |L|`,TwoBeacons.read_factor,theorem,src/lean/TwoBeacons/Channels.lean,136,TwoBeacons
+Theorem 2.2,3,Exact lag-1 readout on the second channel: `∑ (2V)(z) (2V)(z + 1) = -4 |K|`,TwoBeacons.read_factor_second,theorem,src/lean/TwoBeacons/Channels.lean,148,TwoBeacons
+Theorem 2.2,3,Exact twisted conic count: `T(a) = (|K| - 1)(|L| + 1)`,TwoBeacons.conic_twist,theorem,src/lean/TwoBeacons/Channels.lean,161,TwoBeacons
+Theorem 2.2,3,Exact conic count without twist: `T(1) = (|K| - 1)(|L| - 1)`,TwoBeacons.conic_one,theorem,src/lean/TwoBeacons/Channels.lean,178,TwoBeacons
+Theorem 2.2,3,Exact integer variance identity for the single-point unbiased lag-1 estimator,TwoBeacons.lag_variance,theorem,src/lean/TwoBeacons/Channels.lean,194,TwoBeacons
+Theorem 2.2,3,Count all square roots in `ZMod m` without using any prime factorization,TwoBeacons.count,definition,src/lean/TwoBeacons/Channels.lean,230,TwoBeacons
+Theorem 2.2,3,Divisor-free first channel signal `2 * U(x) = R_1(x) + R_b(x) - 2` on `ZMod m`,TwoBeacons.signal,definition,src/lean/TwoBeacons/Channels.lean,234,TwoBeacons
+Theorem 2.2,3,CRT factorization of square-root multiplicities on `ZMod (r * s)`,TwoBeacons.crt_count,theorem,src/lean/TwoBeacons/Channels.lean,242,TwoBeacons
+Theorem 2.2,3,Lag-1 autocorrelation of `plusTwo` transported through `ZMod.chineseRemainder`,TwoBeacons.read_mod,theorem,src/lean/TwoBeacons/Channels.lean,260,TwoBeacons
+Theorem 2.2,3,Direct divisor-free lag-1 factor readout on `ZMod (r * s)`:,TwoBeacons.direct,theorem,src/lean/TwoBeacons/Channels.lean,274,TwoBeacons
+Theorem 2.2,3,Direct divisor-free conic count without twist on `ZMod (r * s)`: `T(1) = (r - 1)(s - 1)`,TwoBeacons.conic_one_mod,theorem,src/lean/TwoBeacons/Channels.lean,289,TwoBeacons
+Theorem 2.2,3,Direct divisor-free twisted conic count on `ZMod (r * s)`: `T(b) = (r - 1)(s + 1)`,TwoBeacons.conic_twist_mod,theorem,src/lean/TwoBeacons/Channels.lean,301,TwoBeacons
+Theorem 2.3,4,"Harmonic-pair floor: for every real `x`, either `|x| ≥ 1/2` or `|2*x^2 - 1| ≥ 1/2`",TwoBeacons.two_modes,theorem,src/lean/TwoBeacons/Harmonics.lean,19,TwoBeacons
+Theorem 2.3,4,Cubic collision-energy difference identity `E_c - E_1 = 2 * λ_s * (2*r - 1 - 2*λ_r)`,TwoBeacons.cubic_difference,theorem,src/lean/TwoBeacons/Harmonics.lean,31,TwoBeacons
+Theorem 2.3,4,Exact decoding of `r` from `Δ_c` when `λ_s^2 = 1`,TwoBeacons.cubic_decode,theorem,src/lean/TwoBeacons/Harmonics.lean,36,TwoBeacons
+Theorem 2.3,4,"Sign-definiteness of the cubic factor: for `r ≥ 2` and `λ_r ∈ {-1, 1}`, `0 < 2*r - 1 - 2*λ_r`",TwoBeacons.cubic_positive_factor,theorem,src/lean/TwoBeacons/Harmonics.lean,44,TwoBeacons
+Theorem 2.3,4,Cross-product identity for linear combinations of factors,TwoBeacons.cross_identity,theorem,src/lean/TwoBeacons/Harmonics.lean,50,TwoBeacons
+Theorem 2.3,4,"Offset sum and difference identities for `(2*p + q, p + 2*q)`",TwoBeacons.offset_identities,theorem,src/lean/TwoBeacons/Harmonics.lean,54,TwoBeacons
+Theorem 2.3,4,Euler-totient sum identity `p*q + 1 - (p + q) = (p - 1)*(q - 1)`,TwoBeacons.totient_obstruction,theorem,src/lean/TwoBeacons/Harmonics.lean,59,TwoBeacons
+Theorem 2.3,4,First-order shift identity `(1 + n*(n + 1)) - (1 + n*t) = n*(n + 1 - t)`,TwoBeacons.derivative_identity,theorem,src/lean/TwoBeacons/Harmonics.lean,63,TwoBeacons
+Theorem 2.4,4,Opposite pair cancellation inside an odd residue class of the triangular kernel `K_N`,TwoBeacons.opposite,theorem,src/lean/TwoBeacons/Beacons.lean,25,TwoBeacons
+Theorem 2.4,4,Closed-form sum of the `m` symmetric pairs in a class of odd size `2*m + 1`,TwoBeacons.paired_sum,theorem,src/lean/TwoBeacons/Beacons.lean,29,TwoBeacons
+Theorem 2.4,4,Exact telescoping law for one residue class modulo `r`:,TwoBeacons.one_class,theorem,src/lean/TwoBeacons/Beacons.lean,40,TwoBeacons
+Theorem 2.4,4,Folding law at `k = 2` in the branch `4*u ≤ r`: `2*|r - 4*u| - (r - 8*u) = r`,TwoBeacons.small_fold,theorem,src/lean/TwoBeacons/Beacons.lean,46,TwoBeacons
+Theorem 2.4,4,Folding law at `k = 2` in the branch `r ≤ 4*u`: `2*|r - 4*u| - (r - 4*(r - 2*u)) = r`,TwoBeacons.big_fold,theorem,src/lean/TwoBeacons/Beacons.lean,52,TwoBeacons
+Theorem 2.4,4,Exact divisibility of `A(1)^2 - 64*c` by `r` when `u^2 ≡ c (mod r)`,TwoBeacons.root_code,theorem,src/lean/TwoBeacons/Beacons.lean,58,TwoBeacons
+Theorem 2.4,4,"Triangular-wave two-harmonic floor: `max(|x|, |2*|x| - 1|) ≥ 1/3`",TwoBeacons.two_samples,theorem,src/lean/TwoBeacons/Beacons.lean,65,TwoBeacons
+Theorem 2.4,4,Shifted conic identity `(r - 1)*(s + 1) = r*s - 1 + r - s`,TwoBeacons.shifted_conic,theorem,src/lean/TwoBeacons/Beacons.lean,73,TwoBeacons
+Theorem 2.4,4,Quadratic-ring norm identity `(1 + c)^2 - 4*c = (1 - c)^2`,TwoBeacons.norm_identity,theorem,src/lean/TwoBeacons/Beacons.lean,77,TwoBeacons
+Theorem 2.4,4,Earliest-pair ordering: `u < r - u < i*r + u` and `r - u ≤ i*r + (r - u)` for all `i ≥ 1`,TwoBeacons.first_pair,theorem,src/lean/TwoBeacons/Beacons.lean,80,TwoBeacons
+Theorem 2.4,4,"Two-beacon identity: `A(1) = 2*(v - 3*u) = 2*(r - 4*u)` depends only on `(u, v = r - u)`",TwoBeacons.sample,theorem,src/lean/TwoBeacons/Beacons.lean,88,TwoBeacons
+Theorem 2.4,4,Direct two-beacon witness identity without mentioning `r` explicitly,TwoBeacons.witness,theorem,src/lean/TwoBeacons/Beacons.lean,92,TwoBeacons
+Theorem 2.4,4,"Congruence grid for `A(1)`: whenever `r` is odd, `2*(r - 4*u) ≡ 2 (mod 4)`",TwoBeacons.two_beacon_parity,theorem,src/lean/TwoBeacons/Beacons.lean,99,TwoBeacons
+Theorem 2.4,4,Non-smallness bound for the first-frequency half-amplitude `δ_1 = |r - 4*u|`:,TwoBeacons.non_small_signal,theorem,src/lean/TwoBeacons/Beacons.lean,106,TwoBeacons
+Theorem 2.4,4,Quadratic Bernoulli kernel `K_N^(2)(t) = 6*t^2 - 6*N*t + N^2`,TwoBeacons.quadKernel,definition,src/lean/TwoBeacons/Beacons.lean,124,TwoBeacons
+Theorem 2.4,4,Quartic Bernoulli kernel `K_N^(4)(t) = 30*t^2*(t - N)^2 - N^4`,TwoBeacons.quarticKernel,definition,src/lean/TwoBeacons/Beacons.lean,127,TwoBeacons
+Theorem 2.4,4,Telescoping antiderivative for `quadKernel` along an arithmetic progression of step `r`,TwoBeacons.quadAntideriv,definition,src/lean/TwoBeacons/Beacons.lean,130,TwoBeacons
+Theorem 2.4,4,Finite-difference step identity for `quadAntideriv`,TwoBeacons.quad_step,theorem,src/lean/TwoBeacons/Beacons.lean,135,TwoBeacons
+Theorem 2.4,4,Prefix sum of `quadKernel` along an arithmetic progression,TwoBeacons.quad_prefix_sum,theorem,src/lean/TwoBeacons/Beacons.lean,141,TwoBeacons
+Theorem 2.4,4,Bernoulli multiplication law for `K_N^(2)` over one full class modulo `r`,TwoBeacons.class_sum_quad,theorem,src/lean/TwoBeacons/Beacons.lean,150,TwoBeacons
+Theorem 2.4,4,Sum of `K_N^(2)` over both conjugate classes `±u (mod r)` equals `2*s*K_r^(2)(u)`,TwoBeacons.two_classes_quad,theorem,src/lean/TwoBeacons/Beacons.lean,157,TwoBeacons
+Theorem 2.4,4,"Quadratic Bernoulli branch selection: `S_2 ≡ 12*s*c (mod r*s)`, isolating `s = gcd(S_2, N)`",TwoBeacons.quadratic_code,theorem,src/lean/TwoBeacons/Beacons.lean,166,TwoBeacons
+Theorem 2.4,4,"Quartic Bernoulli branch selection: `S_4 ≡ 60*s*c^2 (mod r*s)`, isolating `s` for `r ≠ 5`",TwoBeacons.quartic_code,theorem,src/lean/TwoBeacons/Beacons.lean,175,TwoBeacons
+Theorem 2.4,4,Quadratic-ring splitting idempotent: `e ≡ 0 (mod r)` and `e ≡ 1 (mod s)` imply `e^2 ≡ e (mod r*s)`,TwoBeacons.idempotent,theorem,src/lean/TwoBeacons/Beacons.lean,187,TwoBeacons
+Theorem 2.4,4,Interval-strip equivalence for two-axis sum coordinates,TwoBeacons.strip_bounds,theorem,src/lean/TwoBeacons/Beacons.lean,195,TwoBeacons
+Theorem 2.4,4,Scaled two-axis strip equivalence for CRT sum filtering,TwoBeacons.filter_bounds,theorem,src/lean/TwoBeacons/Beacons.lean,201,TwoBeacons
+Theorem 2.5,5,Elementary primality predicate on `Nat`,TwoBeacons.Route.Prime,definition,src/lean/TwoBeacons/FactorPaths.lean,16,TwoBeacons
+Theorem 2.5,5,Covering relation in the divisibility lattice: `n` covers `m`,TwoBeacons.Route.Cover,definition,src/lean/TwoBeacons/FactorPaths.lean,19,TwoBeacons
+Theorem 2.5,5,Product of a list of natural numbers,TwoBeacons.Route.prod,definition,src/lean/TwoBeacons/FactorPaths.lean,23,TwoBeacons
+Theorem 2.5,5,Every element of a label list is prime,TwoBeacons.Route.Labels,definition,src/lean/TwoBeacons/FactorPaths.lean,28,TwoBeacons
+Theorem 2.5,5,Covering step equivalence: `m * p` covers `m` iff `p` is prime,TwoBeacons.Route.cover_mul,theorem,src/lean/TwoBeacons/FactorPaths.lean,39,TwoBeacons
+Theorem 2.5,5,Characterization of covering steps via prime quotients,TwoBeacons.Route.cover_iff,theorem,src/lean/TwoBeacons/FactorPaths.lean,56,TwoBeacons
+Theorem 2.5,5,Euclid's lemma for `Prime`,TwoBeacons.Route.prime_dvd_mul,theorem,src/lean/TwoBeacons/FactorPaths.lean,66,TwoBeacons
+Theorem 2.5,5,Multiplicativity of `prod` under list concatenation,TwoBeacons.Route.prod_append,theorem,src/lean/TwoBeacons/FactorPaths.lean,74,TwoBeacons
+Theorem 2.5,5,Invariance of `prod` under list permutation,TwoBeacons.Route.prod_perm,theorem,src/lean/TwoBeacons/FactorPaths.lean,80,TwoBeacons
+Theorem 2.5,5,Positivity of the product of prime labels,TwoBeacons.Route.prod_pos,theorem,src/lean/TwoBeacons/FactorPaths.lean,88,TwoBeacons
+Theorem 2.5,5,Characterization of routes via prime labels and product factorization,TwoBeacons.Route.route_iff,theorem,src/lean/TwoBeacons/FactorPaths.lean,96,TwoBeacons
+Theorem 2.5,5,First-step decomposition of a nonempty divisor route,TwoBeacons.Route.first_step,theorem,src/lean/TwoBeacons/FactorPaths.lean,116,TwoBeacons
+Theorem 2.5,5,Existence of prime factorization for every positive natural number,TwoBeacons.Route.factor_exists,theorem,src/lean/TwoBeacons/FactorPaths.lean,131,TwoBeacons
+Theorem 2.5,5,Reachability equivalence in the divisibility lattice,TwoBeacons.Route.reachable,theorem,src/lean/TwoBeacons/FactorPaths.lean,160,TwoBeacons
+Theorem 2.5,5,Any prime dividing a product of primes appears in the list,TwoBeacons.Route.prime_hits,theorem,src/lean/TwoBeacons/FactorPaths.lean,170,TwoBeacons
+Theorem 2.5,5,Prime-power multiplicity equals list count,TwoBeacons.Route.power_rank,theorem,src/lean/TwoBeacons/FactorPaths.lean,184,TwoBeacons
+Theorem 2.5,5,Quotient product identity along a route,TwoBeacons.Route.quotient,theorem,src/lean/TwoBeacons/FactorPaths.lean,211,TwoBeacons
+Theorem 2.5,5,Multiplicity rank along a route,TwoBeacons.Route.path_rank,theorem,src/lean/TwoBeacons/FactorPaths.lean,216,TwoBeacons
+Theorem 2.5,5,Uniqueness of prime-label multisets across all routes between `n` and `m`,TwoBeacons.Route.unique,theorem,src/lean/TwoBeacons/FactorPaths.lean,222,TwoBeacons
+Theorem 2.5,5,All routes from `n` to `m` are precisely the permutations of any single route,TwoBeacons.Route.paths_are_permutations,theorem,src/lean/TwoBeacons/FactorPaths.lean,234,TwoBeacons
+Theorem 2.5,5,Small witness showing two distinct label orders for `N = 6`,TwoBeacons.Route.two_choices,theorem,src/lean/TwoBeacons/FactorPaths.lean,242,TwoBeacons
+Theorem 2.5,5,"Least positive return time of `x ↦ x + a (mod n)`: `period n a = n / gcd(a, n)`",TwoBeacons.Route.period,definition,src/lean/TwoBeacons/FactorPaths.lean,260,TwoBeacons
+Theorem 2.5,5,"Factorization `n = gcd(a, n) * period n a`",TwoBeacons.Route.period_eq,theorem,src/lean/TwoBeacons/FactorPaths.lean,263,TwoBeacons
+Theorem 2.5,5,Positivity of `period n a` for `n > 0`,TwoBeacons.Route.period_pos,theorem,src/lean/TwoBeacons/FactorPaths.lean,267,TwoBeacons
+Theorem 2.5,5,Exact divisibility equivalence for return times,TwoBeacons.Route.return_iff,theorem,src/lean/TwoBeacons/FactorPaths.lean,271,TwoBeacons
+Theorem 2.5,5,Minimality of the first return time,TwoBeacons.Route.first_return,theorem,src/lean/TwoBeacons/FactorPaths.lean,283,TwoBeacons
+Theorem 2.5,5,Kernel characterization in terms of multiples of `period n a`,TwoBeacons.Route.kernel_labels,theorem,src/lean/TwoBeacons/FactorPaths.lean,290,TwoBeacons
+Theorem 2.5,5,Injectivity of kernel indices,TwoBeacons.Route.kernel_distinct,theorem,src/lean/TwoBeacons/FactorPaths.lean,304,TwoBeacons
+Theorem 2.5,5,Route existence from `n` down to `period n a`,TwoBeacons.Route.period_route,theorem,src/lean/TwoBeacons/FactorPaths.lean,309,TwoBeacons
+Theorem 2.5,5,"Quotient index `n / period n a = gcd(a, n)`",TwoBeacons.Route.period_index,theorem,src/lean/TwoBeacons/FactorPaths.lean,315,TwoBeacons
+Theorem 2.5,5,Covering characterization of `period n a`,TwoBeacons.Route.period_cover,theorem,src/lean/TwoBeacons/FactorPaths.lean,321,TwoBeacons
+Theorem 2.5,5,Multiplicity characterization of the route from `n` to `period n a`,TwoBeacons.Route.period_rank,theorem,src/lean/TwoBeacons/FactorPaths.lean,328,TwoBeacons
+Theorem 2.5,5,Every positive divisor `m ∣ n` is realized as `period n (n / m)`,TwoBeacons.Route.every_destination,theorem,src/lean/TwoBeacons/FactorPaths.lean,336,TwoBeacons
+Theorem 2.5,5,"A nontrivial return period is equivalent to a proper divisor `1 < gcd(a, n) < n`",TwoBeacons.Route.splitting_shift,theorem,src/lean/TwoBeacons/FactorPaths.lean,345,TwoBeacons
+Theorem 2.5,5,Primality characterized by full-length additive orbits,TwoBeacons.Route.prime_orbits,theorem,src/lean/TwoBeacons/FactorPaths.lean,368,TwoBeacons
+Theorem 2.5,5,Additive return congruence equivalence,TwoBeacons.Route.add_return,theorem,src/lean/TwoBeacons/FactorPaths.lean,389,TwoBeacons
+Theorem 2.5,5,Meeting time equivalence for two additive orbits,TwoBeacons.Route.meet_iff,theorem,src/lean/TwoBeacons/FactorPaths.lean,403,TwoBeacons
+Theorem 2.5,5,First meeting time of two additive orbits,TwoBeacons.Route.first_meeting,theorem,src/lean/TwoBeacons/FactorPaths.lean,409,TwoBeacons
+Theorem 2.5,5,"Relative meeting witness on `N = 77`: individual periods are `77`, difference period is `11`",TwoBeacons.Route.relative_example,theorem,src/lean/TwoBeacons/FactorPaths.lean,416,TwoBeacons
+Theorem 2.5,5,"No decoder can recover `period 77 (a - b)` from `(period 77 a, period 77 b)` alone",TwoBeacons.Route.no_separate_decoder,theorem,src/lean/TwoBeacons/FactorPaths.lean,421,TwoBeacons
+Theorem 2.5,5,Nonincreasing order on prime labels,TwoBeacons.Route.Down,definition,src/lean/TwoBeacons/OptimalRoute.lean,23,TwoBeacons
+Theorem 2.5,5,Stepwise remainder dominance: `w` has no larger remainder than `z` at every position,TwoBeacons.Route.Ahead,definition,src/lean/TwoBeacons/OptimalRoute.lean,26,TwoBeacons
+Theorem 2.5,5,Additive state work `∑ f(n_i)` along a divisor route,TwoBeacons.Route.work,definition,src/lean/TwoBeacons/OptimalRoute.lean,29,TwoBeacons
+Theorem 2.5,5,Multiplicative route cost `∏ n_i` along a divisor route,TwoBeacons.Route.score,definition,src/lean/TwoBeacons/OptimalRoute.lean,34,TwoBeacons
+Theorem 2.5,5,Predicate certifying that `e` is the exact minimum multiplicative route cost `M(n)`,TwoBeacons.Route.Optimal,definition,src/lean/TwoBeacons/OptimalRoute.lean,39,TwoBeacons
+Theorem 2.5,5,All routes between `n` and `m` have equal length `Ω_pf(n / m)`,TwoBeacons.Route.same_length,theorem,src/lean/TwoBeacons/OptimalRoute.lean,43,TwoBeacons
+Theorem 2.5,5,The first covering step from a composite number yields a proper divisor,TwoBeacons.Route.first_gives_divisor,theorem,src/lean/TwoBeacons/OptimalRoute.lean,47,TwoBeacons
+Theorem 2.5,5,Every tail of a prime-labeled word is prime-labeled,TwoBeacons.Route.tail_labels,theorem,src/lean/TwoBeacons/OptimalRoute.lean,55,TwoBeacons
+Theorem 2.5,5,Simplification of routes ending at `1`,TwoBeacons.Route.route_to_one,theorem,src/lean/TwoBeacons/OptimalRoute.lean,59,TwoBeacons
+Theorem 2.5,5,Insert a natural number into a nonincreasing list,TwoBeacons.Route.insertDesc,definition,src/lean/TwoBeacons/OptimalRoute.lean,63,TwoBeacons
+Theorem 2.5,5,Sort a word in nonincreasing order by insertion sort,TwoBeacons.Route.sortDesc,definition,src/lean/TwoBeacons/OptimalRoute.lean,68,TwoBeacons
+Theorem 2.5,5,Insertion produces a permutation of `x :: w`,TwoBeacons.Route.insert_desc_perm,theorem,src/lean/TwoBeacons/OptimalRoute.lean,73,TwoBeacons
+Theorem 2.5,5,Insertion preserves nonincreasing order,TwoBeacons.Route.insert_desc_down,theorem,src/lean/TwoBeacons/OptimalRoute.lean,83,TwoBeacons
+Theorem 2.5,5,Sorting produces a permutation of the input word,TwoBeacons.Route.sort_desc_perm,theorem,src/lean/TwoBeacons/OptimalRoute.lean,105,TwoBeacons
+Theorem 2.5,5,Sorting always produces a nonincreasing word,TwoBeacons.Route.sort_desc_down,theorem,src/lean/TwoBeacons/OptimalRoute.lean,112,TwoBeacons
+Theorem 2.5,5,Every positive integer admits a nonincreasing-prime route to `1`,TwoBeacons.Route.down_exists,theorem,src/lean/TwoBeacons/OptimalRoute.lean,118,TwoBeacons
+Theorem 2.5,5,Removing the maximum prime first dominates removing any other prime first at every position,TwoBeacons.Route.remove_max,theorem,src/lean/TwoBeacons/OptimalRoute.lean,124,TwoBeacons
+Theorem 2.5,5,A nonincreasing prime route dominates every permutation at every intermediate step,TwoBeacons.Route.down_ahead,theorem,src/lean/TwoBeacons/OptimalRoute.lean,149,TwoBeacons
+Theorem 2.5,5,Stepwise dominance passes to tails,TwoBeacons.Route.ahead_tail,theorem,src/lean/TwoBeacons/OptimalRoute.lean,171,TwoBeacons
+Theorem 2.5,5,Stepwise dominance minimizes every nondecreasing additive state work `work f`,TwoBeacons.Route.work_min,theorem,src/lean/TwoBeacons/OptimalRoute.lean,174,TwoBeacons
+Theorem 2.5,5,Stepwise dominance minimizes multiplicative route cost `score`,TwoBeacons.Route.score_min,theorem,src/lean/TwoBeacons/OptimalRoute.lean,185,TwoBeacons
+Theorem 2.5,5,"Simultaneous optimality: the nonincreasing prime route minimizes every intermediate state,",TwoBeacons.Route.best_at_every_step,theorem,src/lean/TwoBeacons/OptimalRoute.lean,196,TwoBeacons
+Theorem 2.5,5,A nonincreasing prime route realizes `Optimal n (score w)`,TwoBeacons.Route.realizes_min,theorem,src/lean/TwoBeacons/OptimalRoute.lean,204,TwoBeacons
+Theorem 2.5,5,Existence of the optimal route cost `M(n)` for every `n > 0`,TwoBeacons.Route.optimal_exists,theorem,src/lean/TwoBeacons/OptimalRoute.lean,208,TwoBeacons
+Theorem 2.5,5,Uniqueness of the optimal value `M(n)`,TwoBeacons.Route.optimal_unique,theorem,src/lean/TwoBeacons/OptimalRoute.lean,213,TwoBeacons
+Theorem 2.5,5,Positivity of `score w` on prime-labeled words,TwoBeacons.Route.score_pos,theorem,src/lean/TwoBeacons/OptimalRoute.lean,219,TwoBeacons
+Theorem 2.5,5,Strict tie-breaking: equal multiplicative scores under stepwise dominance force identical routes,TwoBeacons.Route.score_tie,theorem,src/lean/TwoBeacons/OptimalRoute.lean,225,TwoBeacons
+Theorem 2.5,5,Unique minimizer theorem: the nonincreasing prime route is the unique minimizer of `score`,TwoBeacons.Route.unique_minimizer,theorem,src/lean/TwoBeacons/OptimalRoute.lean,250,TwoBeacons
+Theorem 2.5,5,Prefix block repeating the largest prime `p` `k` times before tail `w`,TwoBeacons.Route.prefixBlock,definition,src/lean/TwoBeacons/OptimalRoute.lean,256,TwoBeacons
+Theorem 2.5,5,Step recurrence for `prefixBlock`,TwoBeacons.Route.block_succ,theorem,src/lean/TwoBeacons/OptimalRoute.lean,259,TwoBeacons
+Theorem 2.5,5,Product identity for `prefixBlock`,TwoBeacons.Route.block_prod,theorem,src/lean/TwoBeacons/OptimalRoute.lean,264,TwoBeacons
+Theorem 2.5,5,Decomposition of any nonempty nonincreasing prime route into its maximal prime block and strictly smaller tail,TwoBeacons.Route.strip,theorem,src/lean/TwoBeacons/OptimalRoute.lean,271,TwoBeacons
+Theorem 2.5,5,Exact block identity `M(N)^2 = N^(μ + 1) * d^(μ - 1) * M(d)^2` for `μ = k + 1`,TwoBeacons.Route.block_identity,theorem,src/lean/TwoBeacons/OptimalRoute.lean,289,TwoBeacons
+Theorem 2.5,5,An absent prime does not divide the tail product,TwoBeacons.Route.missed_prod,theorem,src/lean/TwoBeacons/OptimalRoute.lean,308,TwoBeacons
+Theorem 2.5,5,An absent prime does not divide the tail score,TwoBeacons.Route.missed_score,theorem,src/lean/TwoBeacons/OptimalRoute.lean,312,TwoBeacons
+Theorem 2.5,5,Non-divisibility of prime powers by an absent prime,TwoBeacons.Route.missed_pow,theorem,src/lean/TwoBeacons/OptimalRoute.lean,323,TwoBeacons
+Theorem 2.5,5,Every prime dividing `p^k` equals `p`,TwoBeacons.Route.prime_dvd_prime_pow,theorem,src/lean/TwoBeacons/OptimalRoute.lean,332,TwoBeacons
+Theorem 2.5,5,Coprimality with powers of a prime not dividing `d`,TwoBeacons.Route.coprime_pow,theorem,src/lean/TwoBeacons/OptimalRoute.lean,344,TwoBeacons
+Theorem 2.5,5,Every word product divides its score,TwoBeacons.Route.prod_dvd_score,theorem,src/lean/TwoBeacons/OptimalRoute.lean,357,TwoBeacons
+Theorem 2.5,5,Exact GCD isolation of the strictly smaller cofactor `d = prod w`,TwoBeacons.Route.gcd_tail,theorem,src/lean/TwoBeacons/OptimalRoute.lean,363,TwoBeacons
+Theorem 2.5,5,Exact maximal power `n^j ∣ v` and `¬ n^(j + 1) ∣ v`,TwoBeacons.Route.LastPower,definition,src/lean/TwoBeacons/OptimalRoute.lean,384,TwoBeacons
+Theorem 2.5,5,Uniqueness of the maximal exponent `j`,TwoBeacons.Route.last_unique,theorem,src/lean/TwoBeacons/OptimalRoute.lean,387,TwoBeacons
+Theorem 2.5,5,Maximal power extraction from `v = n^j * r` with `¬ n ∣ r`,TwoBeacons.Route.last_of_eq,theorem,src/lean/TwoBeacons/OptimalRoute.lean,394,TwoBeacons
+Theorem 2.5,5,Strict descent after removing a maximal prime-power block,TwoBeacons.Route.drop_block,theorem,src/lean/TwoBeacons/OptimalRoute.lean,401,TwoBeacons
+Theorem 2.5,5,Route length bound `2^|w| ≤ prod w`,TwoBeacons.Route.length_bound,theorem,src/lean/TwoBeacons/OptimalRoute.lean,410,TwoBeacons
+Theorem 2.5,5,Score upper bound `score w ≤ (prod w)^|w|`,TwoBeacons.Route.score_bound,theorem,src/lean/TwoBeacons/OptimalRoute.lean,418,TwoBeacons
+Theorem 2.5,5,Predicate certifying `v = M(n)^2`,TwoBeacons.Route.OptimalSq,definition,src/lean/TwoBeacons/OptimalRoute.lean,429,TwoBeacons
+Theorem 2.5,5,Bit-size bound: `0 < M(n)^2 ≤ n^(2 * log2 n)`,TwoBeacons.Route.input_bound,theorem,src/lean/TwoBeacons/OptimalRoute.lean,432,TwoBeacons
+Theorem 2.5,5,Executable descending scan for the largest exponent `j ≤ b` with `n^j ∣ v`,TwoBeacons.Route.scan,definition,src/lean/TwoBeacons/OptimalRoute.lean,444,TwoBeacons
+Theorem 2.5,5,Correctness of `scan` whenever `j ≤ b`,TwoBeacons.Route.scan_correct,theorem,src/lean/TwoBeacons/OptimalRoute.lean,449,TwoBeacons
+Theorem 2.5,5,Divisor-free maximal exponent `j = max {a ≤ log2 n + 1 : n^a ∣ v}`,TwoBeacons.Route.index,definition,src/lean/TwoBeacons/OptimalRoute.lean,463,TwoBeacons
+Theorem 2.5,5,"Divisor-free strictly smaller cofactor `d = gcd(n, v / n^j)`",TwoBeacons.Route.residual,definition,src/lean/TwoBeacons/OptimalRoute.lean,466,TwoBeacons
+Theorem 2.5,5,Divisor-free reduced optimal square `M(d)^2 = (v / n^j) / d^(j - 2)`,TwoBeacons.Route.reduced,definition,src/lean/TwoBeacons/OptimalRoute.lean,469,TwoBeacons
+Theorem 2.5,5,One-step correctness of divisor-free block extraction for every `n > 1`,TwoBeacons.Route.extracted,theorem,src/lean/TwoBeacons/OptimalRoute.lean,472,TwoBeacons
+Theorem 2.5,5,"Bounded-fuel divisor-free decoder emitting `(p^μ, μ)` pairs in strictly decreasing prime order",TwoBeacons.Route.unpackAux,definition,src/lean/TwoBeacons/OptimalRoute.lean,515,TwoBeacons
+Theorem 2.5,5,"Complete divisor-free prime-power decoder from `(n, M(n)^2)` alone",TwoBeacons.Route.unpack,definition,src/lean/TwoBeacons/OptimalRoute.lean,523,TwoBeacons
+Theorem 2.5,5,Bit-length drops by at least `1` after stripping a maximal prime-power block,TwoBeacons.Route.lower_log,theorem,src/lean/TwoBeacons/OptimalRoute.lean,534,TwoBeacons
+Theorem 2.5,5,Fuel-parametrized correctness of `unpackAux`,TwoBeacons.Route.unpack_correct_aux,theorem,src/lean/TwoBeacons/OptimalRoute.lean,544,TwoBeacons
+Theorem 2.5,5,Main polynomial-equivalence decoder theorem: `unpack n (M(n)^2)` certifies the complete,TwoBeacons.Route.unpack_correct,theorem,src/lean/TwoBeacons/OptimalRoute.lean,565,TwoBeacons
+Theorem 2.5,5,"1-bit threshold toll indicator `1` if `a > t`, else `0`",TwoBeacons.Route.toll,definition,src/lean/TwoBeacons/OptimalRoute.lean,569,TwoBeacons
+Theorem 2.5,5,1-bit optimal toll predicate: some divisor route incurs toll at most `1`,TwoBeacons.Route.Hit,definition,src/lean/TwoBeacons/OptimalRoute.lean,572,TwoBeacons
+Theorem 2.5,5,Any route starting at or below `t` incurs zero toll,TwoBeacons.Route.toll_zero,theorem,src/lean/TwoBeacons/OptimalRoute.lean,575,TwoBeacons
+Theorem 2.5,5,"For a route starting above `t`, total toll is at most `1` iff the very first remainder is `≤ t`",TwoBeacons.Route.toll_first,theorem,src/lean/TwoBeacons/OptimalRoute.lean,587,TwoBeacons
+Theorem 2.5,5,"Exact 1-bit optimal toll theorem: for every `n > 1`, `Hit n t ↔ n / p_max(n) ≤ t`",TwoBeacons.Route.hit_reveals,theorem,src/lean/TwoBeacons/OptimalRoute.lean,605,TwoBeacons
+Example 10.1,14,"Divisor-sphere witness on `N = 77 = 7 * 11`: `7` and `11` pass the threshold test,",TwoBeacons.example_divisor_sphere_seventyseven,theorem,src/lean/TwoBeacons/Examples.lean,21,TwoBeacons.All
+Example 10.1,14,"Orthogonal-channel, conic, and variance witness on `N = 77 = 7 * 11`:",TwoBeacons.example_channels_seventyseven,theorem,src/lean/TwoBeacons/Examples.lean,35,TwoBeacons.All
+Example 10.1,14,"Harmonic-pair and cubic-energy witness: on `N = 77, c = 2` (`λ_7 = 1, λ_11 = -1`),",TwoBeacons.example_harmonic_pair_and_cubic,theorem,src/lean/TwoBeacons/Examples.lean,46,TwoBeacons.All
+Example 10.1,14,"Headline two-beacon witness on `N = 8137 = 79 * 103`, `c = 5`:",TwoBeacons.example_two_beacons_landmark,theorem,src/lean/TwoBeacons/Examples.lean,61,TwoBeacons.All
+Example 10.1,14,"Opposite-branch Bernoulli kernel witness on `N = 8137 = 79 * 103`, `c = 5`, `u = 20`:",TwoBeacons.example_quadratic_kernel_landmark,theorem,src/lean/TwoBeacons/Examples.lean,75,TwoBeacons.All
+Example 10.1,14,Coordinate-free quadratic-ring idempotent witness on `N = 8137 = 79 * 103`:,TwoBeacons.example_idempotent_landmark,theorem,src/lean/TwoBeacons/Examples.lean,86,TwoBeacons.All
+Example 10.1,14,Smooth-order chain necessity counterexamples,TwoBeacons.example_smooth_chain_counterexamples,theorem,src/lean/TwoBeacons/Examples.lean,98,TwoBeacons.All
+Example 10.1,14,Optimal route cost and divisor-free decoder witness on `N = 539 = 11 * 7^2`:,TwoBeacons.example_optimal_route_compact,theorem,src/lean/TwoBeacons/Examples.lean,109,TwoBeacons.All
+Example 10.1,14,"Additional optimal-route decoder witnesses on `N = 847 = 11^2 * 7`, `N = 49 = 7^2`, and `N = 1`",TwoBeacons.example_optimal_route_powers,theorem,src/lean/TwoBeacons/Examples.lean,117,TwoBeacons.All
+Example 10.1,14,1-bit optimal toll witness on `N = 539 = 11 * 7^2`:,TwoBeacons.example_one_bit_toll_transition,theorem,src/lean/TwoBeacons/Examples.lean,126,TwoBeacons.All

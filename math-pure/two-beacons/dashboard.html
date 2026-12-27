@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RzHe9hXI329v3nr9TZ7ef657L7/roCk5Kvc7y+5O3ps=' 'sha256-bUGKw0awUUCC1RB6vCgjrpuwb3urJUPlnvYXgc7pUZQ='; style-src 'sha256-7/ksn2ObkzFycbqOEM2wtAXfJlOpX8WQNwJCs3tvhAM='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Two Beacons on Frequency One for Integer Factorization in an Absolute Shtuka · Reader Lab</title>
+<style>* {box-sizing:border-box}
+[hidden], html:not(.ready) .live {display:none!important}
+body,h1,h2,p {margin:0}
+body {font:16px/1.55 system-ui,sans-serif; overflow-wrap:anywhere}
+.skip {position:absolute; left:12px; top:-99px; background:white}
+.skip:focus {top:8px}
+:focus-visible {outline:3px solid #973f20; outline-offset:3px}
+section {padding:32px 0; border-bottom:1px solid var(--rule)}
+h2,.cap {font:normal 2rem/1.18 var(--serif)}
+p {max-width:72ch; margin:12px 0}
+.kicker {font-size:.78rem; color:var(--plum); font-weight:700; letter-spacing:.08em; text-transform:uppercase}
+.first-instrument {padding:clamp(14px,2vw,32px)}
+.first-instrument svg {width:100%; display:block}
+.first-instrument :focus-visible {outline-color:#fff8cc}
+.live {display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+button,input,select {min-height:44px; max-width:100%; font:inherit; cursor:pointer}
+input[type=range] {accent-color:#244d88}
+input[type=number] {width:6.4em; padding:6px 10px; border:1px solid #768f9e; border-radius:3px; background:#fffefb; color:var(--ink)}
+button {background:transparent; color:inherit; border:1px solid #8cabb9; padding:6px 12px; border-radius:3px}
+button:hover {background:#355b72}
+#answer {font-variant-numeric:tabular-nums}
+.ready .fallback {display:none}
+.box {padding:clamp(14px,2.4vw,28px); background:#fffefb; border:1px solid var(--rule); margin:20px 0; max-width:900px}
+select {border:1px solid #768f9e; color:var(--ink); background:#fffefb; border-radius:3px; padding:6px 10px}
+.box button {border-color:#74868d}
+.box button:hover,.box button[aria-pressed=true] {background:#244d88; color:white}
+.first-instrument button[aria-pressed=true] {background:#d5f2ee; color:#112f40}
+button:disabled {opacity:.52; cursor:default}
+.settings,.controls {margin:14px 0}
+label,output,summary {font-weight:650}
+summary {cursor:pointer; padding:10px 0; color:#244d88}
+.formula {font:normal clamp(1.16rem,2.05vw,1.54rem)/1.28 var(--serif); color:#244d88}
+#answer,.box {font-variant-numeric:tabular-nums}
+.result {border-left:3px solid var(--plum); padding:8px 12px; background:#f5ecf4}
+.warn {border-left:3px solid #842f42; padding:8px 12px; background:#fbe9ed; color:#4f1622}
+.scroll {overflow:auto; max-height:24em}
+table {width:100%; border-collapse:collapse; text-align:right; white-space:nowrap}
+th,td {padding:8px 10px; border-bottom:1px solid #d6d3cd}
+th {text-align:right}
+td.txt,th.txt {text-align:left}
+tr[aria-current=true] {background:#e4f0f0}
+@media(max-width:520px) {
+  .box {padding:12px}
+  input[type=range] {max-width:130px}
+}
+@media print {
+  :root {--ink:#202737; --blue:#244d88; --plum:#71426e; --serif:Georgia,serif}
+  header,.rail,.fallback,.live,.skip,.paths-in {display:none!important}
+  body {font:11pt/1.35 Georgia,serif; color:black}
+  .first-instrument,.box {break-inside:avoid; padding:0; border:0}
+  svg {max-height:190px}
+  details {display:none}
+  .first-instrument {color:black}
+  .first-instrument path,.first-instrument circle,.first-instrument rect {stroke:#244d88}
+}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="two-beacons-companion.pdf">Companion <span>PDF</span></a>
+   <a href="two-beacons.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Frequency-one bet"><span aria-hidden="true">01</span><b>Frequency-one bet</b></a>
+ <a href="#beacons" title="Two beacons &amp; e"><span aria-hidden="true">02</span><b>Two beacons &amp; e</b></a>
+ <a href="#sphere" title="Divisor sphere"><span aria-hidden="true">03</span><b>Divisor sphere</b></a>
+ <a href="#channels" title="Channels &amp; smooth"><span aria-hidden="true">04</span><b>Channels &amp; smooth</b></a>
+ <a href="#route" title="Optimal route"><span aria-hidden="true">05</span><b>Optimal route</b></a>
+ <a href="#read" title="Read the proofs"><span aria-hidden="true">06</span><b>Read the proofs</b></a>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Fixed-address integer factorization in the prime-branch geometry of an absolute shtuka</p>
+   <h1 id="title">Can fixed frequency k&#160;=&#160;1 split N&#160;=&#160;8,137?</h1>
+   <p class="standfirst">Pick the smallest public unit with Jacobi symbol −1 on N&#160;=&#160;8,137: here c&#160;=&#160;5. Mark every residue 0&#160;≤&#160;x&#160;&lt;&#160;8,137 where gcd(x²&#160;−&#160;5,&#160;8137)&#160;&gt;&#160;1 (there are 206 marks). Under a standard cosine DFT, frequency k&#160;=&#160;1 vanishes completely (0%) and even the true prime frequency k&#160;=&#160;103 plunges to 1.99%.</p>
+   <p class="guide-note">Before revealing the answer, predict whether any periodic wave at fixed frequency k&#160;=&#160;1 can still split 8,137—and how many of the 206 marks determine its exact value.</p>
+   <div class="paths-in"><a href="#beacons">Test any semiprime</a><a href="#route">Run divisor-free unpack</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-labelledby="puzzle">
+   <p class="cap" id="puzzle">Predict frequency k&#160;=&#160;1 on N&#160;=&#160;8,137 (c&#160;=&#160;5)</p>
+   <svg id="betChart" viewBox="0 0 364 184" role="img" aria-label="Unrevealed frequency chart on N = 8,137 (c = 5): standard DFT is 0 percent at k = 1 and 1.99 percent at k = 103 against a 50 percent floor; choose a prediction to reveal k = 206 and triangular k = 1">
+    <rect x="36" y="20" width="310" height="122" fill="#17384d" opacity="0.60"/>
+    <line x1="36" y1="81" x2="346" y2="81" stroke="#96b2bf" stroke-dasharray="4 3" opacity="0.55"/>
+    <text x="44" y="75" fill="#d5f2ee" font-size="10">50% harmonic-pair floor</text>
+    <path d="M36 142H346M36 20V142" stroke="#96b2bf" fill="none"/>
+    <rect x="64" y="139" width="38" height="3" fill="#96b2bf"/>
+    <text x="83" y="133" text-anchor="middle" fill="#fcfaf4" font-size="10.5">0%</text>
+    <rect x="140" y="138" width="38" height="4" fill="#ff9ea8"/>
+    <text x="159" y="131" text-anchor="middle" fill="#ff9ea8" font-size="10.5">1.99%</text>
+    <g id="betReveal" visibility="hidden">
+     <rect x="216" y="20.1" width="38" height="121.9" fill="#97dbff"/>
+     <text x="235" y="14" text-anchor="middle" fill="#97dbff" font-size="10.5">99.92%</text>
+     <rect x="276" y="42" width="62" height="62" rx="4" fill="#244d88" stroke="#97dbff"/>
+     <text x="307" y="61" text-anchor="middle" fill="#fcfaf4" font-size="10">k = 1 tri.</text>
+     <text x="307" y="76" text-anchor="middle" fill="#97dbff" font-size="11">A(1) = −2</text>
+     <text x="307" y="92" text-anchor="middle" fill="#d5f2ee" font-size="9.5">(20,59)→79</text>
+    </g>
+    <g fill="currentColor" font-size="10.5">
+     <text x="83" y="158" text-anchor="middle">k = 1</text>
+     <text x="159" y="158" text-anchor="middle">k = 103</text>
+     <text x="235" y="158" text-anchor="middle">k = 206</text>
+     <text x="307" y="158" text-anchor="middle">Tri. k=1</text>
+     <text x="31" y="26" text-anchor="end">100%</text>
+     <text x="31" y="85" text-anchor="end">50%</text>
+     <text x="31" y="145" text-anchor="end">0%</text>
+    </g>
+   </svg>
+   <div class="live">
+    <button type="button" id="betZero">No fixed-k wave works</button>
+    <button type="button" id="betAll">Works, needs 206 marks</button>
+    <button type="button" id="betTwo">Works from 2 beacons</button>
+    <button type="button" id="betReset">Reset</button>
+   </div>
+   <p id="answer" class="live" aria-live="polite">Choose a prediction to reveal frequency k = 1 and the harmonic pair (103, 206) on N = 8,137.</p>
+   <p class="fallback">On N = 8,137 = 79 × 103 (c = 5), the standard DFT vanishes at k = 1 and drops to 1.99% at k = 103 before jumping to 99.92% at k = 206. Swapping the cosine for the integer triangular wave K_N telescopes all 206 marks at fixed k = 1 onto just the two earliest beacons (u, v) = (20, 59), giving A(1) = 2(59 − 60) = −2 and gcd(4 − 320, 8137) = 79. All exact tables below work without scripts.</p>
+  </div>
+ </div>
+</section>
+
+<section id="beacons" tabindex="-1">
+ <p class="kicker">Two beacons on frequency one, Bernoulli branch swap, and quadratic-ring idempotent</p>
+ <h2>Inspect any odd semiprime N = rs ≤ 20,000</h2>
+ <p>Pick a landmark or enter two distinct odd primes p, q &gt; 3 (pq ≤ 20,000). The lab picks the smallest public c ≥ 2 with J(c, N) = −1, finds the first two beacons (u, v) of Z<sub>c</sub>, computes A(1) = 2(v − 3u) (extracting r), the opposite-branch Bernoulli sum S₂ (extracting s), the harmonic pair (s, 2s), and the exact idempotent e versus the failed X<sup>N</sup> − X proxy.</p>
+ <div class="box">
+  <div class="live settings" id="beaconPresets">
+   <button type="button" data-p="79" data-q="103" aria-pressed="true">8,137 (79×103)</button>
+   <button type="button" data-p="7" data-q="11">77 (7×11)</button>
+   <button type="button" data-p="11" data-q="13">143 (11×13)</button>
+   <button type="button" data-p="17" data-q="19">323 (17×19)</button>
+   <button type="button" data-p="29" data-q="31">899 (29×31)</button>
+   <button type="button" data-p="31" data-q="37">1,147 (31×37)</button>
+   <label for="inputP">p</label><input id="inputP" type="number" min="5" max="3999" value="79">
+   <label for="inputQ">q</label><input id="inputQ" type="number" min="5" max="3999" value="103">
+  </div>
+  <p id="beaconFormula" class="formula" aria-live="polite">N = 8,137 (r = 79, s = 103, c = 5) · beacons (u, v) = (20, 59) · A(1) = −2 ⇒ gcd(−316, 8137) = 79</p>
+  <p id="beaconDetail" class="result" aria-live="polite">A(2) = −154 (|−2| − (−154)/2 = 79) · Bernoulli S₂ = −172,834 ⇒ gcd = 103 · DFT pair: 1.99% → 99.92% · Idempotent e = 2,370 (gcd = 79) vs. X^N − X proxy P̃ = 7,851 (gcd = 1).</p>
+  <p id="beaconWarn" class="warn" hidden></p>
+  <details><summary>Inspect all 6 verified semiprime landmarks</summary>
+   <div class="scroll live" tabindex="0">
+    <table><thead><tr><th>N</th><th>r × s</th><th>c</th><th>(u, v)</th><th>A(1)</th><th>S₂</th><th>DFT (s, 2s)</th><th>e / proxy</th></tr></thead><tbody id="beaconLandmarkRows"></tbody></table>
+   </div>
+   <p class="fallback">Landmarks: 8,137 (c=5, (20,59), A(1)=−2, S₂=−172,834, e=2,370, proxy=7,851); 77 (c=2, (3,4), A(1)=−10, S₂=−506, e=56, proxy=3); 143 (c=5, (4,7), A(1)=−10, S₂=−1,222, e=66, proxy=41); 323 (c=2, (6,11), A(1)=−14, S₂=−4,066, e=153, proxy=66); 899 (c=2, (8,23), A(1)=−2, S₂=−8,294, e=465, proxy=201); 1,147 (c=2, (8,23), A(1)=−2, S₂=−10,582, e=186, proxy=1,142).</p>
+  </details>
+ </div>
+</section>
+
+<section id="sphere" tabindex="-1">
+ <p class="kicker">Divisor sphere S<sub>N</sub> and critical half-width η*(N) = (1/2) log(1 + 1/N)</p>
+ <h2>Exact log-gcd sphere separation versus continuous alien peaks</h2>
+ <p>In the log gcd Hilbert space of an absolute shtuka, every divisor lies on the diameter sphere S<sub>N</sub> (excess 0) while every non-divisor stands outside by at least log 2. Slide η / η*(N) below to watch alien peaks appear the instant η crosses η*(N).</p>
+ <div class="box">
+  <div class="live settings">
+   <label for="sphereN">N</label><input id="sphereN" type="number" min="2" max="512" value="77">
+   <label for="sphereD">Test integer d</label><input id="sphereD" type="number" min="1" max="512" value="14">
+   <button type="button" id="eta075">0.75 η*</button>
+   <button type="button" id="eta150" aria-pressed="true">1.50 η*</button>
+   <button type="button" id="eta400">4.00 η*</button>
+  </div>
+  <div class="live controls">
+   <label for="etaScale">Arc width ratio η / η*(N) = <output id="etaScaleOut">1.50</output></label>
+   <input id="etaScale" type="range" min="0.50" max="4.00" step="0.25" value="1.50">
+  </div>
+  <p id="sphereFormula" class="formula" aria-live="polite">N = 77, d = 14: gcd = 7 · 14 ≮ 14 (OUTSIDE S₇₇) · shadow P₇₇v(14) = v(7) · excess Δ = log(2) ≈ 0.6931</p>
+  <p id="sphereResult" class="result" aria-live="polite">η*(77) = 0.0064517 · At 1.50 η*: 14 alien peaks leak in (tallest height 0.3333 from ab = 78).</p>
+  <p class="fallback">On N = 77: divisors {1, 7, 11, 77} satisfy d &lt; 2 gcd(N, d) with Δ = 0; non-divisor d = 14 has P₇₇v(14) = v(7) and Δ = log 2 ≈ 0.6931. Continuous two-phase leaks at η*(77) = (1/2) log(78/77): 0 leaks at 0.75 η*, 14 leaks (max 1/3) at 1.50 η*, and 41 leaks (max 3/4) at 4.00 η*.</p>
+ </div>
+</section>
+
+<section id="channels" tabindex="-1">
+ <p class="kicker">Orthogonal channels, variance barrier, and smooth-order chain iff</p>
+ <h2>Lag-1 readouts, Monte Carlo variance, and smooth-order counterexamples</h2>
+ <p>Switch between N = 8,137, N = 77, and the two smooth-order necessity counterexamples (221, c = 67) and (589, c = 160), and vary smoothness bound B to verify why the smooth-order chain z<sub>j</sub> = c<sup>D<sub>B</sub> 2<sup>j</sup></sup> mod N depends on ord<sub>r</sub>(c) and ord<sub>s</sub>(c) rather than group orders r − 1 and s − 1.</p>
+ <div class="box">
+  <div class="live settings">
+   <label for="smoothPreset">Case</label>
+   <select id="smoothPreset">
+    <option value="8137">N = 8,137 = 79 × 103, c = 5</option>
+    <option value="77">N = 77 = 7 × 11, c = 2</option>
+    <option value="221">Counterexample N = 221 = 17 × 13, c = 67</option>
+    <option value="589">Counterexample N = 589 = 31 × 19, c = 160</option>
+   </select>
+   <label for="smoothB">Smoothness bound B</label><input id="smoothB" type="number" min="1" max="100" value="52">
+  </div>
+  <p id="channelFormula" class="formula" aria-live="polite">Lag-1 channels: C_U(1) = −103, C_V(1) = −79 · T(1) = 7,956, T(5) = 8,112 · Var(Ξ) = 64,523,938</p>
+  <p id="smoothResult" class="result" aria-live="polite">Smooth-order chain (B = 52): ord₇₉(5) = 39, ord₁₀₃(5) = 102, β = 1 · Exact per-c iff = TRUE ⇒ z₀ = 3,398 recovers idempotent e = 2,370!</p>
+  <p class="fallback">On N = 77, a = 2: C_U(1) = −11, C_V(1) = −7, T(1) = 60, T(2) = 72, Var(Ξ) = 4,114, cubic Δ₂^cub = −22 → r = 7. At B = 3, both (221, c = 67) and (589, c = 160) satisfy the exact per-c iff and recover e (170 and 248) even though the group-order condition fails.</p>
+ </div>
+</section>
+
+<section id="route" tabindex="-1">
+ <p class="kicker">Optimal divisor-route cost M(N) and 1-bit toll Hit(N, τ)</p>
+ <h2>Divisor-free decoding with unpack(N, M(N)²) and 1-bit binary search</h2>
+ <p>Select a preset or enter any integer 2 ≤ N ≤ 2,000. The lab computes the exact optimal route cost M(N), feeds only (N, M(N)²) into the divisor-free <code>unpack</code> loop, and lets you slide τ to watch the 1-bit toll Hit(N, τ) jump from 0 to 1 at N / p<sub>max</sub>(N).</p>
+ <div class="box">
+  <div class="live settings" id="routePresets">
+   <button type="button" data-n="539" aria-pressed="true">539 (11·7²)</button>
+   <button type="button" data-n="847">847 (11²·7)</button>
+   <button type="button" data-n="49">49 (7²)</button>
+   <button type="button" data-n="360">360 (5·3²·2³)</button>
+   <label for="routeN">N</label><input id="routeN" type="number" min="2" max="2000" value="539">
+  </div>
+  <p id="routeFormula" class="formula" aria-live="polite">N = 539 = 11¹ · 7² · optimal route (539, 49, 7, 1) · M(539) = 184,877</p>
+  <div class="live controls">
+   <label for="tollTau">1-bit toll threshold τ = <output id="tollTauOut">49</output></label>
+   <input id="tollTau" type="range" min="1" max="538" value="49">
+  </div>
+  <p id="tollResult" class="result" aria-live="polite">Hit(539, 49) = 1 (threshold jump at τ* = 539 / 11 = 49 ⇒ p_max(539) = 11).</p>
+  <div class="scroll live" tabindex="0">
+   <table><thead><tr><th>Round</th><th>n</th><th>Max j (n<sup>j</sup> | q)</th><th>d = gcd(n, q_rem)</th><th>Emitted block (p<sup>μ</sup>, μ)</th><th>Recovered prime</th></tr></thead><tbody id="unpackRows"></tbody></table>
+  </div>
+  <p class="fallback">On N = 539 = 11 · 7²: M(539) = 184,877, unpack(539, 184,877²) peels (11, 1) then (49, 2) → 7², and Hit(539, 48) = 0 while Hit(539, 49) = 1. On N = 847 = 11² · 7: M(847) = 456,533, unpack peels (121, 2) then (7, 1).</p>
+ </div>
+</section>
+
+<section id="read" tabindex="-1">
+ <h2>What the proofs establish</h2>
+ <p>Inside the prime-branch geometry of an absolute shtuka, five fixed, divisor-free addresses—the diameter sphere S<sub>N</sub>, lag-1 orthogonal Legendre channels, the harmonic pair (s, 2s) and cubic energy Δ<sub>c</sub><sup>cub</sup>, fixed frequency k = 1 evaluated at the two earliest beacons (u, v) alongside opposite-branch Bernoulli kernels and the quadratic-ring idempotent e, and the scalar optimal route cost M(N) plus 1-bit toll Hit(N, τ)—each determine exact prime factors while obeying an exact conservation of computational difficulty. All 153 discrete theorems are kernel-checked in Lean 4 without sorry or custom axioms, and zero-dependency Rust and Python controls agree bit for bit across every sweep.</p>
+ <p><a href="two-beacons-companion.pdf#page=2">Hand calculations</a> · <a href="two-beacons.pdf#page=2">Divisor sphere (Theorem 2.1)</a> · <a href="two-beacons.pdf#page=3">Orthogonal channels (Theorem 2.2)</a> · <a href="two-beacons.pdf#page=4">Harmonic pair &amp; cubic (Theorem 2.3)</a> · <a href="two-beacons.pdf#page=4">Two beacons &amp; idempotent (Theorem 2.4)</a> · <a href="two-beacons.pdf#page=5">Optimal route &amp; 1-bit toll (Theorem 2.5)</a> · <a href="src/lean/results.csv">Lean proof index</a></p>
+ <p class="guide-note">Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a></p>
+</section>
+</main>
+<script>window.BEACONS_DATA = {
+  beaconLandmarks: [
+    { r: 79, s: 103, n: 8137, c: 5, u: 20, v: 59, a1: -2, a2: -154, s2: -172834, e: 2370, proxy: 7851, dft1: 1.99, dft2: 99.92 },
+    { r: 7, s: 11, n: 77, c: 2, u: 3, v: 4, a1: -10, a2: 6, s2: -506, e: 56, proxy: 3, dft1: 90.10, dft2: 62.35 },
+    { r: 11, s: 13, n: 143, c: 5, u: 4, v: 7, a1: -10, a2: -2, s2: -1222, e: 66, proxy: 41, dft1: 65.49, dft2: 14.23 },
+    { r: 17, s: 19, n: 323, c: 2, u: 6, v: 11, a1: -14, a2: -6, s2: -4066, e: 153, proxy: 66, dft1: 60.26, dft2: 27.37 },
+    { r: 31, s: 29, n: 899, c: 2, u: 8, v: 23, a1: -2, a2: -58, s2: -8294, e: 465, proxy: 201, dft1: 5.06, dft2: 99.49 },
+    { r: 31, s: 37, n: 1147, c: 2, u: 8, v: 23, a1: -2, a2: -58, s2: -10582, e: 186, proxy: 1142, dft1: 5.06, dft2: 99.49 }
+  ],
+  smoothPresets: {
+    "8137": { label: "N = 8,137 = 79 × 103, c = 5", r: 79, s: 103, c: 5, defaultB: 52, note: "Standard smooth-order split: odd(78) = 39 and odd(102) = 51 both divide D_52 with v₂(78) = v₂(102) = 1." },
+    "77":   { label: "N = 77 = 7 × 11, c = 2", r: 7, s: 11, c: 2, defaultB: 5, note: "Channel & cubic benchmark: C_U(1) = −11, C_V(1) = −7, T(1) = 60, T(2) = 72, Var(Ξ) = 4,114, Δ₂^cub = −22 → 7." },
+    "221":  { label: "Counterexample N = 221 = 17 × 13, c = 67", r: 17, s: 13, c: 67, defaultB: 3, note: "Group-order condition fails (v₂(16) = 4 > 2 = β), yet ord₁₇(67) = 2 and ord₁₃(67) = 12 satisfy the exact per-c iff, yielding e = 170!" },
+    "589":  { label: "Counterexample N = 589 = 31 × 19, c = 160", r: 31, s: 19, c: 160, defaultB: 3, note: "Group-order smoothness fails (odd(30) = 15 ∤ 3, odd(18) = 9 ∤ 3), yet ord₃₁(160) = 3 and ord₁₉(160) = 6 satisfy the exact per-c iff, yielding e = 248!" }
+  },
+  sweeps: [
+    { name: "Divisor sphere & projection (N, d ≤ 512)", result: "261,632 / 261,632 exact" },
+    { name: "Two-phase η*(N) leaks (0.75, 1.5, 4.0)", result: "1,533 / 1,533 exact (N = 77: 0, 14, 41)" },
+    { name: "Odd-modulus Gauss sums (N ≤ 255)", result: "127 moduli, 16,383 pairs (< 10⁻⁹)" },
+    { name: "14-frequency triangular folding (1,464 semiprimes)", result: "20,496 / 20,496 exact" },
+    { name: "Even moments L_m, M_m^mask (0 ≤ m ≤ 8)", result: "13,176 checks (8,660 linear, 1,542 poles)" },
+    { name: "Idempotent e vs. X^N − X proxy", result: "1,464 / 1,464 e; proxy 5 exact, 276 splits" },
+    { name: "Optimal route unpack & 1-bit tolls", result: "2,000 decodings; 19,900 tolls" }
+  ]
+};
+</script>
+<script>(function () {
+  "use strict";
+  const D = window.BEACONS_DATA;
+  const $ = (id) => document.getElementById(id);
+
+  function gcd(a, b) {
+    a = Math.abs(a); b = Math.abs(b);
+    while (b !== 0) { const t = a % b; a = b; b = t; }
+    return a;
+  }
+
+  function bigGcd(a, b) {
+    a = a < 0n ? -a : a;
+    b = b < 0n ? -b : b;
+    while (b !== 0n) { const t = a % b; a = b; b = t; }
+    return a;
+  }
+
+  function modPow(base, exp, mod) {
+    let res = 1n, b = ((BigInt(base) % BigInt(mod)) + BigInt(mod)) % BigInt(mod), e = BigInt(exp), m = BigInt(mod);
+    while (e > 0n) {
+      if (e & 1n) res = (res * b) % m;
+      b = (b * b) % m;
+      e >>= 1n;
+    }
+    return Number(res);
+  }
+
+  function modInv(a, m) {
+    let t = 0, nt = 1, r = m, nr = ((a % m) + m) % m;
+    while (nr !== 0) {
+      const q = Math.floor(r / nr);
+      [t, nt] = [nt, t - q * nt];
+      [r, nr] = [nr, r - q * nr];
+    }
+    return r === 1 ? ((t % m) + m) % m : null;
+  }
+
+  function isPrime(n) {
+    if (n < 2) return false;
+    if (n % 2 === 0) return n === 2;
+    for (let d = 3; d * d <= n; d += 2) if (n % d === 0) return false;
+    return true;
+  }
+
+  function legendre(a, p) {
+    const x = ((a % p) + p) % p;
+    if (x === 0) return 0;
+    const v = modPow(x, (p - 1) / 2, p);
+    return v === p - 1 ? -1 : v;
+  }
+
+  function jacobi(a, n) {
+    let x = ((a % n) + n) % n, m = n, result = 1;
+    while (x !== 0) {
+      while (x % 2 === 0) {
+        x /= 2;
+        if (m % 8 === 3 || m % 8 === 5) result = -result;
+      }
+      [x, m] = [m, x];
+      if (x % 4 === 3 && m % 4 === 3) result = -result;
+      x %= m;
+    }
+    return m === 1 ? result : 0;
+  }
+
+  function multOrder(a, p) {
+    const x = ((a % p) + p) % p;
+    if (x === 0) return 0;
+    let d = p - 1;
+    let tmp = d;
+    const primes = [];
+    for (let f = 2; f * f <= tmp; f++) {
+      if (tmp % f === 0) {
+        primes.push(f);
+        while (tmp % f === 0) tmp /= f;
+      }
+    }
+    if (tmp > 1) primes.push(tmp);
+    for (const q of primes) {
+      while (d % q === 0 && modPow(x, d / q, p) === 1) d /= q;
+    }
+    return d;
+  }
+
+  function v2(n) {
+    let k = 0;
+    while (n > 0 && n % 2 === 0) { n /= 2; k++; }
+    return k;
+  }
+
+  function oddPart(n) {
+    while (n > 0 && n % 2 === 0) n /= 2;
+    return n;
+  }
+
+  function oddLcmDivides(oddVal, B) {
+    let x = oddVal;
+    for (let p = 3; p * p <= x; p += 2) {
+      if (x % p === 0) {
+        let pk = 1;
+        while (x % p === 0) { x /= p; pk *= p; }
+        if (pk > B) return false;
+      }
+    }
+    if (x > 1 && x > B) return false;
+    return true;
+  }
+
+  function powModOddLcm(base, B, mod) {
+    let acc = ((base % mod) + mod) % mod;
+    for (let p = 3; p <= B; p += 2) {
+      if (!isPrime(p)) continue;
+      let pk = p;
+      while (pk * p <= B) pk *= p;
+      acc = modPow(acc, pk, mod);
+    }
+    return acc;
+  }
+
+  function iroot(val, k) {
+    if (k === 1) return val;
+    let lo = 1n, hi = 1n;
+    while (hi ** BigInt(k) < val) hi <<= 1n;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1n;
+      if (mid ** BigInt(k) < val) lo = mid + 1n; else hi = mid;
+    }
+    return lo;
+  }
+
+  // 1. Opening frequency-one prediction puzzle
+  function setupBet() {
+    const reveal = $("betReveal");
+    const chart = $("betChart");
+    const ans = $("answer");
+    const btns = ["betZero", "betAll", "betTwo"];
+    const hiddenLabel = "Unrevealed frequency chart on N = 8,137 (c = 5): standard DFT is 0 percent at k = 1 and 1.99 percent at k = 103 against a 50 percent floor; choose a prediction to reveal k = 206 and triangular k = 1";
+    const revealedLabel = "Revealed frequency chart on N = 8,137 (c = 5): standard DFT jumps from 1.99 percent at k = 103 to 99.92 percent at k = 206, while the triangular wave at k = 1 returns A(1) = -2 from two beacons (20, 59), recovering 79";
+    function pick(id, msg) {
+      btns.forEach((b) => $(b).setAttribute("aria-pressed", String(b === id)));
+      reveal.setAttribute("visibility", "visible");
+      chart.setAttribute("aria-label", revealedLabel);
+      ans.textContent = msg;
+    }
+    $("betZero").addEventListener("click", () =>
+      pick("betZero", "Surprise: swapping the cosine for the integer triangular wave K_N turns fixed k = 1 into A(1) = −2 from just two beacons (20, 59), giving gcd(4 − 320, 8137) = 79 (and doubling the DFT jumps 1.99% → 99.92%)."));
+    $("betAll").addEventListener("click", () =>
+      pick("betAll", "Closer than you might think: odd-class telescoping cancels s = 103 completely, so A(1) = 2(v − 3u) = −2 depends ONLY on the first two beacons (u, v) = (20, 59), giving gcd(−316, 8137) = 79."));
+    $("betTwo").addEventListener("click", () =>
+      pick("betTwo", "Spot on! Under the triangular wave at fixed k = 1, odd-class telescoping collapses all 206 marks onto the first two beacons (20, 59), giving A(1) = 2(59 − 60) = −2 and gcd(−316, 8137) = 79—while the cost moves into locating (u, v)."));
+    $("betReset").addEventListener("click", () => {
+      btns.forEach((b) => $(b).setAttribute("aria-pressed", "false"));
+      reveal.setAttribute("visibility", "hidden");
+      chart.setAttribute("aria-label", hiddenLabel);
+      ans.textContent = "Choose a prediction to reveal frequency k = 1 and the harmonic pair (103, 206) on N = 8,137.";
+    });
+  }
+
+  // 2. Two beacons, Bernoulli branch swap, and idempotent vs proxy
+  function renderBeacons(p, q) {
+    const warn = $("beaconWarn");
+    if (!isPrime(p) || !isPrime(q) || p <= 3 || q <= 3 || p === q || p * q > 20000) {
+      warn.hidden = false;
+      warn.textContent = "Enter two distinct odd primes p, q > 3 with N = pq ≤ 20,000 (for example 79 and 103).";
+      return;
+    }
+    warn.hidden = true;
+    const n = p * q;
+    let c = 2;
+    while (jacobi(c, n) !== -1) c += 1;
+    const r = legendre(c, p) === 1 ? p : q;
+    const s = r === p ? q : p;
+    let u = 1;
+    while (u < r && ((u * u - c) % r + r) % r !== 0) u++;
+    const v = r - u;
+    const a1 = 2 * (v - 3 * u);
+    const a2 = 2 * Math.abs(a1) - 2 * r;
+    const g1 = gcd(a1 * a1 - 64 * c, n);
+    const s2 = 2 * s * (6 * u * u - 6 * r * u + r * r);
+    const g2 = gcd(s2, n);
+    const dft1 = Math.abs(Math.cos(2 * Math.PI * u / r)) * 100;
+    const dft2 = Math.abs(Math.cos(4 * Math.PI * u / r)) * 100;
+
+    // Exact W_res, D_res, idempotent e, and X^N - X proxy
+    const half = (n - 1) / 2;
+    let wRes = 1n;
+    const nb = BigInt(n), cb = BigInt(c);
+    for (let x = 1n; x <= BigInt(half); x++) {
+      let term = (cb - (x * x) % nb) % nb;
+      if (term < 0n) term += nb;
+      wRes = (wRes * term) % nb;
+    }
+    const twoN = BigInt(modPow(2, n, n));
+    const cHalf = BigInt(modPow(c, half, n));
+    const dRes = Number((twoN * cHalf) % nb);
+    const dInv = modInv(dRes, n);
+    const e = Number((wRes * BigInt(dInv)) % nb);
+    const diff = (cHalf - 1n + nb) % nb;
+    let proxy = (-cb * diff * diff) % nb;
+    if (proxy < 0n) proxy += nb;
+    const proxyNum = Number(proxy);
+    const gProxy = gcd(proxyNum, n);
+
+    $("beaconFormula").textContent =
+      `N = ${n.toLocaleString()} (r = ${r}, s = ${s}, c = ${c}) · beacons (u, v) = (${u}, ${v}) · A(1) = ${a1} ⇒ gcd(${a1 * a1 - 64 * c}, ${n}) = ${g1}`;
+    $("beaconDetail").textContent =
+      `A(2) = ${a2} (|A(1)| − A(2)/2 = ${Math.abs(a1) - a2 / 2}) · Bernoulli S₂ = ${s2.toLocaleString()} ⇒ gcd = ${g2} · ` +
+      `DFT pair: ${dft1.toFixed(2)}% → ${dft2.toFixed(2)}% (max ≥ 50%) · Idempotent e = ${e.toLocaleString()} (gcd = ${gcd(e, n)}) vs. X^N − X proxy P̃ = ${proxyNum.toLocaleString()} (gcd = ${gProxy}).`;
+  }
+
+  function setupBeacons() {
+    const tbody = $("beaconLandmarkRows");
+    D.beaconLandmarks.forEach((row) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${row.n.toLocaleString()}</td><td>${row.r} × ${row.s}</td><td>${row.c}</td><td>(${row.u}, ${row.v})</td><td>${row.a1}</td><td>${row.s2.toLocaleString()}</td><td>${row.dft1.toFixed(2)}% → ${row.dft2.toFixed(2)}%</td><td>${row.e} / ${row.proxy}</td>`;
+      tbody.appendChild(tr);
+    });
+    const presets = $("beaconPresets");
+    presets.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = Number(btn.dataset.p), q = Number(btn.dataset.q);
+        $("inputP").value = String(p);
+        $("inputQ").value = String(q);
+        presets.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        renderBeacons(p, q);
+      });
+    });
+    const onCustom = () => {
+      presets.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", "false"));
+      renderBeacons(Number($("inputP").value), Number($("inputQ").value));
+    };
+    $("inputP").addEventListener("change", onCustom);
+    $("inputQ").addEventListener("change", onCustom);
+    renderBeacons(79, 103);
+  }
+
+  // 3. Divisor sphere & continuous two-phase arc half-width
+  function renderSphere() {
+    const n = Math.max(2, Math.min(512, Math.floor(Number($("sphereN").value) || 77)));
+    const d = Math.max(1, Math.min(512, Math.floor(Number($("sphereD").value) || 14)));
+    const scale = Number($("etaScale").value);
+    $("etaScaleOut").textContent = scale.toFixed(2);
+    const g = gcd(n, d);
+    const onSphere = d < 2 * g;
+    const ratio = d / g;
+    const excess = Math.log(ratio);
+    $("sphereFormula").textContent =
+      `N = ${n}, d = ${d}: gcd = ${g} · ${d} ${onSphere ? "<" : "≮"} ${2 * g} (${onSphere ? "ON sphere S_N" : "OUTSIDE S_N"}) · ` +
+      `shadow P_N v(${d}) = v(${g}) · excess Δ = log(${ratio}) ≈ ${excess.toFixed(4)}`;
+
+    const etaStar = 0.5 * Math.log(1 + 1 / n);
+    const eta = scale * etaStar;
+    const mLo = Math.max(1, Math.floor(n * Math.exp(-2 * eta)) + 1);
+    const mHi = Math.ceil(n * Math.exp(2 * eta)) - 1;
+    let leaks = 0, maxH = 0, worstM = 0;
+    for (let m = mLo; m <= mHi; m++) {
+      if (m === n) continue;
+      const h = 1 - Math.abs(Math.log(m / n)) / (2 * eta);
+      if (h > 1e-12) {
+        // Count divisor pairs (a, b) with a*b = m
+        let divs = 0;
+        for (let a = 1; a * a <= m; a++) {
+          if (m % a === 0) divs += (a * a === m ? 1 : 2);
+        }
+        leaks += divs;
+        if (h > maxH) { maxH = h; worstM = m; }
+      }
+    }
+    $("sphereResult").textContent =
+      `η*(${n}) = ${etaStar.toFixed(7)} · At ${scale.toFixed(2)} η*: ${leaks} alien peak${leaks === 1 ? "" : "s"}` +
+      (leaks > 0 ? ` (tallest height ${maxH.toFixed(4)} from ab = ${worstM}).` : " (zero leaks: clean divisor separation!).");
+  }
+
+  function setupSphere() {
+    ["sphereN", "sphereD", "etaScale"].forEach((id) => {
+      $(id).addEventListener("input", renderSphere);
+      $(id).addEventListener("change", renderSphere);
+    });
+    const setScale = (val, btnId) => {
+      $("etaScale").value = String(val);
+      ["eta075", "eta150", "eta400"].forEach((b) => $(b).setAttribute("aria-pressed", String(b === btnId)));
+      renderSphere();
+    };
+    $("eta075").addEventListener("click", () => setScale(0.75, "eta075"));
+    $("eta150").addEventListener("click", () => setScale(1.50, "eta150"));
+    $("eta400").addEventListener("click", () => setScale(4.00, "eta400"));
+    renderSphere();
+  }
+
+  // 4. Orthogonal channels, variance barrier, and smooth-order chain iff
+  function renderChannels() {
+    const key = $("smoothPreset").value;
+    const item = D.smoothPresets[key];
+    const B = Math.max(1, Math.min(100, Math.floor(Number($("smoothB").value) || item.defaultB)));
+    const { r, s, c } = item;
+    const n = r * s;
+    const t1 = (r - 1) * (s - 1);
+    const ta = (r - 1) * (s + 1);
+    const variance = n * n - 2 * n * s - s * s;
+    const lamR = legendre(-3, r), lamS = legendre(-3, s);
+    const deltaCub = 2 * lamS * (2 * r - 1 - 2 * lamR);
+
+    $("channelFormula").textContent =
+      `Lag-1 channels (${item.label}): C_U(1) = ${-s}, C_V(1) = ${-r} · T(1) = ${t1.toLocaleString()}, T(${c}) = ${ta.toLocaleString()} · ` +
+      `Var(Ξ) = ${variance.toLocaleString()} · cubic Δ^cub = ${deltaCub}`;
+
+    const ordR = multOrder(c, r), ordS = multOrder(c, s);
+    const beta = v2(s - 1);
+    const iffHolds = oddLcmDivides(oddPart(ordR), B) && oddLcmDivides(oddPart(ordS), B) && v2(ordR) < beta;
+    const groupSuff = oddLcmDivides(oddPart(r - 1), B) && oddLcmDivides(oddPart(s - 1), B) && v2(r - 1) <= beta;
+    const z0 = powModOddLcm(c, B, n);
+    let z = z0;
+    for (let j = 0; j < beta - 1; j++) z = Number((BigInt(z) * BigInt(z)) % BigInt(n));
+    const twoInv = (n + 1) / 2;
+    const eCand = Number((BigInt((1 - z + n) % n) * BigInt(twoInv)) % BigInt(n));
+    const exactHit = (eCand % r === 0) && (eCand % s === 1);
+
+    $("smoothResult").textContent =
+      `Smooth-order chain (B = ${B}): ord_${r}(${c}) = ${ordR}, ord_${s}(${c}) = ${ordS}, β = v₂(${s - 1}) = ${beta} · ` +
+      `Group sufficient = ${groupSuff ? "TRUE" : "FALSE"}, exact per-c iff = ${iffHolds ? "TRUE" : "FALSE"} ` +
+      (exactHit ? `⇒ z_${beta - 1} = ${z} recovers exact idempotent e = ${eCand}! ` : `⇒ no idempotent at B = ${B}. `) + item.note;
+    $("smoothResult").className = exactHit ? "result" : "warn";
+  }
+
+  function setupChannels() {
+    $("smoothPreset").addEventListener("change", () => {
+      const item = D.smoothPresets[$("smoothPreset").value];
+      $("smoothB").value = String(item.defaultB);
+      renderChannels();
+    });
+    $("smoothB").addEventListener("input", renderChannels);
+    $("smoothB").addEventListener("change", renderChannels);
+    renderChannels();
+  }
+
+  // 5. Optimal divisor route unpack & 1-bit toll
+  function factorDesc(n) {
+    const primes = [];
+    let x = n;
+    for (let p = 2; p * p <= x; p++) {
+      while (x % p === 0) { primes.push(p); x /= p; }
+    }
+    if (x > 1) primes.push(x);
+    primes.sort((a, b) => b - a);
+    return primes;
+  }
+
+  function renderRoute(resetTau) {
+    const n = Math.max(2, Math.min(2000, Math.floor(Number($("routeN").value) || 539)));
+    const primes = factorDesc(n);
+    const states = [n];
+    let cur = n;
+    let M = 1n;
+    for (const p of primes) {
+      M *= BigInt(cur);
+      cur /= p;
+      states.push(cur);
+    }
+    const Q = M * M;
+    const pMax = primes[0];
+    const thresh = n / pMax;
+
+    // Divisor-free unpack(n, Q)
+    const tbody = $("unpackRows");
+    tbody.innerHTML = "";
+    let un = BigInt(n), uq = Q, round = 0;
+    const fmtFactors = [];
+    while (un > 1n) {
+      round++;
+      let j = 0;
+      let qRem = uq;
+      while (qRem % un === 0n) { qRem /= un; j++; }
+      const d = bigGcd(un, qRem);
+      const mu = j - 1;
+      const b = un / d;
+      const p = iroot(b, mu);
+      fmtFactors.push(mu === 1 ? `${p}` : `${p}^${mu}`);
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${round}</td><td>${un}</td><td>${j}</td><td>${d}</td><td>(${b}, ${mu})</td><td>${p}</td>`;
+      tbody.appendChild(tr);
+      un = d;
+      uq = qRem / (d ** BigInt(j - 2));
+    }
+
+    const mText = M.toString().length > 24 ? `${M.toString().slice(0, 12)}… (${M.toString().length} digits)` : M.toLocaleString();
+    $("routeFormula").textContent =
+      `N = ${n} = ${fmtFactors.join(" · ")} · optimal route (${states.join(", ")}) · M(${n}) = ${mText}`;
+
+    const slider = $("tollTau");
+    slider.max = String(n - 1);
+    if (resetTau || Number(slider.value) >= n) slider.value = String(thresh);
+    const tau = Number(slider.value);
+    $("tollTauOut").textContent = String(tau);
+    const hit = thresh <= tau ? 1 : 0;
+    $("tollResult").textContent =
+      `Hit(${n}, ${tau}) = ${hit} · threshold jumps 0 → 1 at τ* = ${n} / ${pMax} = ${thresh} (recovering p_max(${n}) = ${pMax}).`;
+  }
+
+  function setupRoute() {
+    const presets = $("routePresets");
+    presets.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $("routeN").value = btn.dataset.n;
+        presets.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        renderRoute(true);
+      });
+    });
+    $("routeN").addEventListener("change", () => {
+      presets.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", "false"));
+      renderRoute(true);
+    });
+    $("tollTau").addEventListener("input", () => renderRoute(false));
+    renderRoute(true);
+  }
+
+  function init() {
+    setupBet();
+    setupBeacons();
+    setupSphere();
+    setupChannels();
+    setupRoute();
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(window.history.state || { tb: true }, "");
+    }
+    document.documentElement.classList.add("ready");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+import TwoBeacons.All
+
+set_option pp.universes true
+set_option pp.fullNames true
+set_option pp.funBinderTypes true
+set_option format.width 200
+
+#check @TwoBeacons.example_divisor_sphere_seventyseven
+#print axioms TwoBeacons.example_divisor_sphere_seventyseven
+#check @TwoBeacons.example_channels_seventyseven
+#print axioms TwoBeacons.example_channels_seventyseven
+#check @TwoBeacons.example_harmonic_pair_and_cubic
+#print axioms TwoBeacons.example_harmonic_pair_and_cubic
+#check @TwoBeacons.example_two_beacons_landmark
+#print axioms TwoBeacons.example_two_beacons_landmark
+#check @TwoBeacons.example_quadratic_kernel_landmark
+#print axioms TwoBeacons.example_quadratic_kernel_landmark
+#check @TwoBeacons.example_idempotent_landmark
+#print axioms TwoBeacons.example_idempotent_landmark
+#check @TwoBeacons.example_smooth_chain_counterexamples
+#print axioms TwoBeacons.example_smooth_chain_counterexamples
+#check @TwoBeacons.example_optimal_route_compact
+#print axioms TwoBeacons.example_optimal_route_compact
+#check @TwoBeacons.example_optimal_route_powers
+#print axioms TwoBeacons.example_optimal_route_powers
+#check @TwoBeacons.example_one_bit_toll_transition
+#print axioms TwoBeacons.example_one_bit_toll_transition

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Two Beacons on Frequency One for Integer Factorization in an Absolute Shtuka · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="two-beacons-companion.pdf">Companion <span>PDF</span></a>
+   <a href="two-beacons.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Frequency-one bet"><span aria-hidden="true">01</span><b>Frequency-one bet</b></a>
+ <a href="#beacons" title="Two beacons &amp; e"><span aria-hidden="true">02</span><b>Two beacons &amp; e</b></a>
+ <a href="#sphere" title="Divisor sphere"><span aria-hidden="true">03</span><b>Divisor sphere</b></a>
+ <a href="#channels" title="Channels &amp; smooth"><span aria-hidden="true">04</span><b>Channels &amp; smooth</b></a>
+ <a href="#route" title="Optimal route"><span aria-hidden="true">05</span><b>Optimal route</b></a>
+ <a href="#read" title="Read the proofs"><span aria-hidden="true">06</span><b>Read the proofs</b></a>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Fixed-address integer factorization in the prime-branch geometry of an absolute shtuka</p>
+   <h1 id="title">Can fixed frequency k&#160;=&#160;1 split N&#160;=&#160;8,137?</h1>
+   <p class="standfirst">Pick the smallest public unit with Jacobi symbol −1 on N&#160;=&#160;8,137: here c&#160;=&#160;5. Mark every residue 0&#160;≤&#160;x&#160;&lt;&#160;8,137 where gcd(x²&#160;−&#160;5,&#160;8137)&#160;&gt;&#160;1 (there are 206 marks). Under a standard cosine DFT, frequency k&#160;=&#160;1 vanishes completely (0%) and even the true prime frequency k&#160;=&#160;103 plunges to 1.99%.</p>
+   <p class="guide-note">Before revealing the answer, predict whether any periodic wave at fixed frequency k&#160;=&#160;1 can still split 8,137—and how many of the 206 marks determine its exact value.</p>
+   <div class="paths-in"><a href="#beacons">Test any semiprime</a><a href="#route">Run divisor-free unpack</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-labelledby="puzzle">
+   <p class="cap" id="puzzle">Predict frequency k&#160;=&#160;1 on N&#160;=&#160;8,137 (c&#160;=&#160;5)</p>
+   <svg id="betChart" viewBox="0 0 364 184" role="img" aria-label="Unrevealed frequency chart on N = 8,137 (c = 5): standard DFT is 0 percent at k = 1 and 1.99 percent at k = 103 against a 50 percent floor; choose a prediction to reveal k = 206 and triangular k = 1">
+    <rect x="36" y="20" width="310" height="122" fill="#17384d" opacity="0.60"/>
+    <line x1="36" y1="81" x2="346" y2="81" stroke="#96b2bf" stroke-dasharray="4 3" opacity="0.55"/>
+    <text x="44" y="75" fill="#d5f2ee" font-size="10">50% harmonic-pair floor</text>
+    <path d="M36 142H346M36 20V142" stroke="#96b2bf" fill="none"/>
+    <rect x="64" y="139" width="38" height="3" fill="#96b2bf"/>
+    <text x="83" y="133" text-anchor="middle" fill="#fcfaf4" font-size="10.5">0%</text>
+    <rect x="140" y="138" width="38" height="4" fill="#ff9ea8"/>
+    <text x="159" y="131" text-anchor="middle" fill="#ff9ea8" font-size="10.5">1.99%</text>
+    <g id="betReveal" visibility="hidden">
+     <rect x="216" y="20.1" width="38" height="121.9" fill="#97dbff"/>
+     <text x="235" y="14" text-anchor="middle" fill="#97dbff" font-size="10.5">99.92%</text>
+     <rect x="276" y="42" width="62" height="62" rx="4" fill="#244d88" stroke="#97dbff"/>
+     <text x="307" y="61" text-anchor="middle" fill="#fcfaf4" font-size="10">k = 1 tri.</text>
+     <text x="307" y="76" text-anchor="middle" fill="#97dbff" font-size="11">A(1) = −2</text>
+     <text x="307" y="92" text-anchor="middle" fill="#d5f2ee" font-size="9.5">(20,59)→79</text>
+    </g>
+    <g fill="currentColor" font-size="10.5">
+     <text x="83" y="158" text-anchor="middle">k = 1</text>
+     <text x="159" y="158" text-anchor="middle">k = 103</text>
+     <text x="235" y="158" text-anchor="middle">k = 206</text>
+     <text x="307" y="158" text-anchor="middle">Tri. k=1</text>
+     <text x="31" y="26" text-anchor="end">100%</text>
+     <text x="31" y="85" text-anchor="end">50%</text>
+     <text x="31" y="145" text-anchor="end">0%</text>
+    </g>
+   </svg>
+   <div class="live">
+    <button type="button" id="betZero">No fixed-k wave works</button>
+    <button type="button" id="betAll">Works, needs 206 marks</button>
+    <button type="button" id="betTwo">Works from 2 beacons</button>
+    <button type="button" id="betReset">Reset</button>
+   </div>
+   <p id="answer" class="live" aria-live="polite">Choose a prediction to reveal frequency k = 1 and the harmonic pair (103, 206) on N = 8,137.</p>
+   <p class="fallback">On N = 8,137 = 79 × 103 (c = 5), the standard DFT vanishes at k = 1 and drops to 1.99% at k = 103 before jumping to 99.92% at k = 206. Swapping the cosine for the integer triangular wave K_N telescopes all 206 marks at fixed k = 1 onto just the two earliest beacons (u, v) = (20, 59), giving A(1) = 2(59 − 60) = −2 and gcd(4 − 320, 8137) = 79. All exact tables below work without scripts.</p>
+  </div>
+ </div>
+</section>
+
+<section id="beacons" tabindex="-1">
+ <p class="kicker">Two beacons on frequency one, Bernoulli branch swap, and quadratic-ring idempotent</p>
+ <h2>Inspect any odd semiprime N = rs ≤ 20,000</h2>
+ <p>Pick a landmark or enter two distinct odd primes p, q &gt; 3 (pq ≤ 20,000). The lab picks the smallest public c ≥ 2 with J(c, N) = −1, finds the first two beacons (u, v) of Z<sub>c</sub>, computes A(1) = 2(v − 3u) (extracting r), the opposite-branch Bernoulli sum S₂ (extracting s), the harmonic pair (s, 2s), and the exact idempotent e versus the failed X<sup>N</sup> − X proxy.</p>
+ <div class="box">
+  <div class="live settings" id="beaconPresets">
+   <button type="button" data-p="79" data-q="103" aria-pressed="true">8,137 (79×103)</button>
+   <button type="button" data-p="7" data-q="11">77 (7×11)</button>
+   <button type="button" data-p="11" data-q="13">143 (11×13)</button>
+   <button type="button" data-p="17" data-q="19">323 (17×19)</button>
+   <button type="button" data-p="29" data-q="31">899 (29×31)</button>
+   <button type="button" data-p="31" data-q="37">1,147 (31×37)</button>
+   <label for="inputP">p</label><input id="inputP" type="number" min="5" max="3999" value="79">
+   <label for="inputQ">q</label><input id="inputQ" type="number" min="5" max="3999" value="103">
+  </div>
+  <p id="beaconFormula" class="formula" aria-live="polite">N = 8,137 (r = 79, s = 103, c = 5) · beacons (u, v) = (20, 59) · A(1) = −2 ⇒ gcd(−316, 8137) = 79</p>
+  <p id="beaconDetail" class="result" aria-live="polite">A(2) = −154 (|−2| − (−154)/2 = 79) · Bernoulli S₂ = −172,834 ⇒ gcd = 103 · DFT pair: 1.99% → 99.92% · Idempotent e = 2,370 (gcd = 79) vs. X^N − X proxy P̃ = 7,851 (gcd = 1).</p>
+  <p id="beaconWarn" class="warn" hidden></p>
+  <details><summary>Inspect all 6 verified semiprime landmarks</summary>
+   <div class="scroll live" tabindex="0">
+    <table><thead><tr><th>N</th><th>r × s</th><th>c</th><th>(u, v)</th><th>A(1)</th><th>S₂</th><th>DFT (s, 2s)</th><th>e / proxy</th></tr></thead><tbody id="beaconLandmarkRows"></tbody></table>
+   </div>
+   <p class="fallback">Landmarks: 8,137 (c=5, (20,59), A(1)=−2, S₂=−172,834, e=2,370, proxy=7,851); 77 (c=2, (3,4), A(1)=−10, S₂=−506, e=56, proxy=3); 143 (c=5, (4,7), A(1)=−10, S₂=−1,222, e=66, proxy=41); 323 (c=2, (6,11), A(1)=−14, S₂=−4,066, e=153, proxy=66); 899 (c=2, (8,23), A(1)=−2, S₂=−8,294, e=465, proxy=201); 1,147 (c=2, (8,23), A(1)=−2, S₂=−10,582, e=186, proxy=1,142).</p>
+  </details>
+ </div>
+</section>
+
+<section id="sphere" tabindex="-1">
+ <p class="kicker">Divisor sphere S<sub>N</sub> and critical half-width η*(N) = (1/2) log(1 + 1/N)</p>
+ <h2>Exact log-gcd sphere separation versus continuous alien peaks</h2>
+ <p>In the log gcd Hilbert space of an absolute shtuka, every divisor lies on the diameter sphere S<sub>N</sub> (excess 0) while every non-divisor stands outside by at least log 2. Slide η / η*(N) below to watch alien peaks appear the instant η crosses η*(N).</p>
+ <div class="box">
+  <div class="live settings">
+   <label for="sphereN">N</label><input id="sphereN" type="number" min="2" max="512" value="77">
+   <label for="sphereD">Test integer d</label><input id="sphereD" type="number" min="1" max="512" value="14">
+   <button type="button" id="eta075">0.75 η*</button>
+   <button type="button" id="eta150" aria-pressed="true">1.50 η*</button>
+   <button type="button" id="eta400">4.00 η*</button>
+  </div>
+  <div class="live controls">
+   <label for="etaScale">Arc width ratio η / η*(N) = <output id="etaScaleOut">1.50</output></label>
+   <input id="etaScale" type="range" min="0.50" max="4.00" step="0.25" value="1.50">
+  </div>
+  <p id="sphereFormula" class="formula" aria-live="polite">N = 77, d = 14: gcd = 7 · 14 ≮ 14 (OUTSIDE S₇₇) · shadow P₇₇v(14) = v(7) · excess Δ = log(2) ≈ 0.6931</p>
+  <p id="sphereResult" class="result" aria-live="polite">η*(77) = 0.0064517 · At 1.50 η*: 14 alien peaks leak in (tallest height 0.3333 from ab = 78).</p>
+  <p class="fallback">On N = 77: divisors {1, 7, 11, 77} satisfy d &lt; 2 gcd(N, d) with Δ = 0; non-divisor d = 14 has P₇₇v(14) = v(7) and Δ = log 2 ≈ 0.6931. Continuous two-phase leaks at η*(77) = (1/2) log(78/77): 0 leaks at 0.75 η*, 14 leaks (max 1/3) at 1.50 η*, and 41 leaks (max 3/4) at 4.00 η*.</p>
+ </div>
+</section>
+
+<section id="channels" tabindex="-1">
+ <p class="kicker">Orthogonal channels, variance barrier, and smooth-order chain iff</p>
+ <h2>Lag-1 readouts, Monte Carlo variance, and smooth-order counterexamples</h2>
+ <p>Switch between N = 8,137, N = 77, and the two smooth-order necessity counterexamples (221, c = 67) and (589, c = 160), and vary smoothness bound B to verify why the smooth-order chain z<sub>j</sub> = c<sup>D<sub>B</sub> 2<sup>j</sup></sup> mod N depends on ord<sub>r</sub>(c) and ord<sub>s</sub>(c) rather than group orders r − 1 and s − 1.</p>
+ <div class="box">
+  <div class="live settings">
+   <label for="smoothPreset">Case</label>
+   <select id="smoothPreset">
+    <option value="8137">N = 8,137 = 79 × 103, c = 5</option>
+    <option value="77">N = 77 = 7 × 11, c = 2</option>
+    <option value="221">Counterexample N = 221 = 17 × 13, c = 67</option>
+    <option value="589">Counterexample N = 589 = 31 × 19, c = 160</option>
+   </select>
+   <label for="smoothB">Smoothness bound B</label><input id="smoothB" type="number" min="1" max="100" value="52">
+  </div>
+  <p id="channelFormula" class="formula" aria-live="polite">Lag-1 channels: C_U(1) = −103, C_V(1) = −79 · T(1) = 7,956, T(5) = 8,112 · Var(Ξ) = 64,523,938</p>
+  <p id="smoothResult" class="result" aria-live="polite">Smooth-order chain (B = 52): ord₇₉(5) = 39, ord₁₀₃(5) = 102, β = 1 · Exact per-c iff = TRUE ⇒ z₀ = 3,398 recovers idempotent e = 2,370!</p>
+  <p class="fallback">On N = 77, a = 2: C_U(1) = −11, C_V(1) = −7, T(1) = 60, T(2) = 72, Var(Ξ) = 4,114, cubic Δ₂^cub = −22 → r = 7. At B = 3, both (221, c = 67) and (589, c = 160) satisfy the exact per-c iff and recover e (170 and 248) even though the group-order condition fails.</p>
+ </div>
+</section>
+
+<section id="route" tabindex="-1">
+ <p class="kicker">Optimal divisor-route cost M(N) and 1-bit toll Hit(N, τ)</p>
+ <h2>Divisor-free decoding with unpack(N, M(N)²) and 1-bit binary search</h2>
+ <p>Select a preset or enter any integer 2 ≤ N ≤ 2,000. The lab computes the exact optimal route cost M(N), feeds only (N, M(N)²) into the divisor-free <code>unpack</code> loop, and lets you slide τ to watch the 1-bit toll Hit(N, τ) jump from 0 to 1 at N / p<sub>max</sub>(N).</p>
+ <div class="box">
+  <div class="live settings" id="routePresets">
+   <button type="button" data-n="539" aria-pressed="true">539 (11·7²)</button>
+   <button type="button" data-n="847">847 (11²·7)</button>
+   <button type="button" data-n="49">49 (7²)</button>
+   <button type="button" data-n="360">360 (5·3²·2³)</button>
+   <label for="routeN">N</label><input id="routeN" type="number" min="2" max="2000" value="539">
+  </div>
+  <p id="routeFormula" class="formula" aria-live="polite">N = 539 = 11¹ · 7² · optimal route (539, 49, 7, 1) · M(539) = 184,877</p>
+  <div class="live controls">
+   <label for="tollTau">1-bit toll threshold τ = <output id="tollTauOut">49</output></label>
+   <input id="tollTau" type="range" min="1" max="538" value="49">
+  </div>
+  <p id="tollResult" class="result" aria-live="polite">Hit(539, 49) = 1 (threshold jump at τ* = 539 / 11 = 49 ⇒ p_max(539) = 11).</p>
+  <div class="scroll live" tabindex="0">
+   <table><thead><tr><th>Round</th><th>n</th><th>Max j (n<sup>j</sup> | q)</th><th>d = gcd(n, q_rem)</th><th>Emitted block (p<sup>μ</sup>, μ)</th><th>Recovered prime</th></tr></thead><tbody id="unpackRows"></tbody></table>
+  </div>
+  <p class="fallback">On N = 539 = 11 · 7²: M(539) = 184,877, unpack(539, 184,877²) peels (11, 1) then (49, 2) → 7², and Hit(539, 48) = 0 while Hit(539, 49) = 1. On N = 847 = 11² · 7: M(847) = 456,533, unpack peels (121, 2) then (7, 1).</p>
+ </div>
+</section>
+
+<section id="read" tabindex="-1">
+ <h2>What the proofs establish</h2>
+ <p>Inside the prime-branch geometry of an absolute shtuka, five fixed, divisor-free addresses—the diameter sphere S<sub>N</sub>, lag-1 orthogonal Legendre channels, the harmonic pair (s, 2s) and cubic energy Δ<sub>c</sub><sup>cub</sup>, fixed frequency k = 1 evaluated at the two earliest beacons (u, v) alongside opposite-branch Bernoulli kernels and the quadratic-ring idempotent e, and the scalar optimal route cost M(N) plus 1-bit toll Hit(N, τ)—each determine exact prime factors while obeying an exact conservation of computational difficulty. All 153 discrete theorems are kernel-checked in Lean 4 without sorry or custom axioms, and zero-dependency Rust and Python controls agree bit for bit across every sweep.</p>
+ <p><a href="two-beacons-companion.pdf#page=2">Hand calculations</a> · <a href="two-beacons.pdf#page=2">Divisor sphere (Theorem 2.1)</a> · <a href="two-beacons.pdf#page=3">Orthogonal channels (Theorem 2.2)</a> · <a href="two-beacons.pdf#page=4">Harmonic pair &amp; cubic (Theorem 2.3)</a> · <a href="two-beacons.pdf#page=4">Two beacons &amp; idempotent (Theorem 2.4)</a> · <a href="two-beacons.pdf#page=5">Optimal route &amp; 1-bit toll (Theorem 2.5)</a> · <a href="src/lean/results.csv">Lean proof index</a></p>
+ <p class="guide-note">Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a></p>
+</section>
+</main>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>
