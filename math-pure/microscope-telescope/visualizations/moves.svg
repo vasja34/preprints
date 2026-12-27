@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 296" width="700" height="296" role="img" aria-labelledby="name desc">
+ <title id="name">What does the second move add?</title>
+ <desc id="desc">A flat first move reaches the ring two squares right. A sloping first move rises by one. A vertical step back down completes the horizontal move. The fractions requiring both moves are zero and one half.</desc>
+ <rect width="700" height="296" fill="#112f40"/>
+ <path stroke="#90eed4" stroke-width="5" d="M0 2H700"/>
+ <path stroke="#537384" d="M350 22V275"/>
+ <g fill="none" stroke-width="1" stroke="#537384">
+  <path d="M29 88H316M78 59V205M158 59V205M238 59V205M387 88H675M436 59V205M516 59V205M596 59V205"/>
+ </g>
+ <path stroke="#90eed4" stroke-width="2" d="M29 168H316M387 168H675"/>
+ <path stroke="#f6c582" stroke-width="2" stroke-dasharray="6 5" d="M29 168H316M387 192.5L666 53"/>
+ <g fill="#112f40" stroke="#90eed4" stroke-width="3"><circle cx="238" cy="168" r="10"/><circle cx="596" cy="168" r="10"/></g>
+ <g stroke-width="4" fill="none" stroke="#f6c582">
+  <path d="M78 168H234l-12 -7m12 7l-12 7M436 168L596 88l-15 0m15 0l-9 12"/>
+  <path stroke="#f3acbb" d="M596 88V164l-7 -11m7 11l7 -11"/>
+ </g>
+ <g fill="#fff"><circle cx="78" cy="168" r="4"/><circle cx="436" cy="168" r="4"/></g>
+ <g font-family="Liberation Sans,Arial,sans-serif" font-size="18" text-anchor="middle" fill="#fcfaf4">
+  <g font-weight="bold" fill="#90eed4"><text x="175" y="38">Flat graph</text><text x="525" y="38">Sloping graph</text></g>
+  <text x="78" y="223">Start</text><text x="238" y="223">(2, 0)</text><text x="436" y="223">Start</text><text x="596" y="223">(2, 0)</text>
+  <text x="561" y="73">(2, 1)</text>
+  <g fill="#f6c582"><text x="175" y="268">Share needing both = 0</text><text x="525" y="268">Share needing both = 1/2</text></g>
+ </g>
+</svg>

@@ -1,425 +1,141 @@
 research_label,page,role,lean_declaration,kind,source,line,audit_target
-§10.2,12,operation,History.listedRows,definition,src/lean/History/ArraySpace.lean,14,History
-§10.2,12,domain,History.FieldBlock,definition,src/lean/History/ArraySpace.lean,19,History
-§10.2,12,domain,History.MarkArray,definition,src/lean/History/ArraySpace.lean,20,History
-§10.2,12,operation,History.diagonalMap,definition,src/lean/History/ArraySpace.lean,22,History
-§10.2,12,proof,History.diagram_injective,theorem,src/lean/History/ArraySpace.lean,25,History
-§10.2,12,operation,History.repeatInput,definition,src/lean/History/ArraySpace.lean,30,History
-§10.2,12,operation,History.constraint,definition,src/lean/History/ArraySpace.lean,32,History
-§10.2,12,proof,History.restricted_input,theorem,src/lean/History/ArraySpace.lean,35,History
-§10.2,12,proof,History.meet_membership,theorem,src/lean/History/ArraySpace.lean,47,History
-§10.2,12,proof,History.disjoint_constraints,theorem,src/lean/History/ArraySpace.lean,54,History
-§10.2,12,proof,History.complete_row,theorem,src/lean/History/ArraySpace.lean,68,History
-§10.2,12,operation,History.arrayRank,definition,src/lean/History/ArraySpace.lean,84,History
-§10.2,12,proof,History.repeat_dim,theorem,src/lean/History/ArraySpace.lean,88,History
-§10.2,12,operation,History.fieldArray,definition,src/lean/History/ArraySpace.lean,96,History
-§10.2,12,proof,History.coord_increment,theorem,src/lean/History/ArraySpace.lean,109,History
-§5,5,input,History.Apparatus,inductive,src/lean/History/Assembly.lean,18,History
-§5,5,operation,History.toRun,definition,src/lean/History/Assembly.lean,32,History
-§5,5,operation,History.imageLength,definition,src/lean/History/Assembly.lean,39,History
-§6,7,proof,History.image_eq_read,theorem,src/lean/History/Assembly.lean,47,History
-Theorem 8.1,9,input,History.TwoCharts,inductive,src/lean/History/Assembly.lean,52,History
-Theorem 8.1,9,operation,History.paired,definition,src/lean/History/Assembly.lean,57,History
-Theorem 8.1,9,operation,History.wired,definition,src/lean/History/Assembly.lean,64,History
-Theorem 8.1,9,proof,History.wired_eq,theorem,src/lean/History/Assembly.lean,72,History
-Theorem 8.1,9,proof,History.column_detection,theorem,src/lean/History/Assembly.lean,79,History
-Theorem 8.1,9,proof,History.column_decision,theorem,src/lean/History/Assembly.lean,85,History
-Theorem 13.1,15,proof,History.column_prediction,theorem,src/lean/History/Assembly.lean,94,History
-Theorem 10.1,11,operation,History.event,definition,src/lean/History/Axes.lean,15,History
-Theorem 10.1,11,operation,History.allLevels,definition,src/lean/History/Axes.lean,18,History
-Theorem 10.1,11,operation,History.volume,definition,src/lean/History/Axes.lean,20,History
-Theorem 10.1,11,proof,History.marginal_size,theorem,src/lean/History/Axes.lean,25,History
-Theorem 10.1,11,proof,History.marginal_total,theorem,src/lean/History/Axes.lean,29,History
-Theorem 10.1,11,proof,History.volume_pair,theorem,src/lean/History/Axes.lean,33,History
-Theorem 10.1,11,proof,History.volume_rotate,theorem,src/lean/History/Axes.lean,42,History
-Theorem 10.1,11,proof,History.volume_flag,theorem,src/lean/History/Axes.lean,53,History
-Theorem 10.1,11,operation,History.side,definition,src/lean/History/Axes.lean,58,History
-Theorem 10.1,11,proof,History.side_mass,theorem,src/lean/History/Axes.lean,60,History
-Theorem 10.1,11,proof,History.volume_halves,theorem,src/lean/History/Axes.lean,64,History
-Theorem 10.1,11,domain,History.Axis,definition,src/lean/History/Axes.lean,86,History
-Theorem 10.1,11,operation,History.axisWeight,definition,src/lean/History/Axes.lean,88,History
-Theorem 10.1,11,proof,History.axis_nonneg,theorem,src/lean/History/Axes.lean,92,History
-Theorem 10.1,11,operation,History.rectangle,definition,src/lean/History/Axes.lean,99,History
-Theorem 10.1,11,proof,History.box_mass,theorem,src/lean/History/Axes.lean,102,History
-Theorem 10.1,11,proof,History.axis_total,theorem,src/lean/History/Axes.lean,119,History
-§10.1,11,domain,History.Label,definition,src/lean/History/Axes.lean,125,History
-§10.1,11,operation,History.label,definition,src/lean/History/Axes.lean,127,History
-§10.1,11,operation,History.exchange,definition,src/lean/History/Axes.lean,130,History
-§10.1,11,proof,History.exchange_twice,theorem,src/lean/History/Axes.lean,132,History
-§10.1,11,proof,History.label_mass,theorem,src/lean/History/Axes.lean,135,History
-§10.1,11,proof,History.equal_labels,theorem,src/lean/History/Axes.lean,145,History
-Theorem 10.1,11,operation,History.insideAux,definition,src/lean/History/Axes.lean,153,History
-Theorem 10.1,11,operation,History.auxiliary,definition,src/lean/History/Axes.lean,156,History
-Theorem 10.1,11,operation,History.positiveMark,definition,src/lean/History/Axes.lean,159,History
-Theorem 10.1,11,proof,History.aux_formula,theorem,src/lean/History/Axes.lean,166,History
-Theorem 10.1,11,proof,History.pair_only,theorem,src/lean/History/Axes.lean,186,History
-Theorem 10.1,11,proof,History.aux_size,theorem,src/lean/History/Axes.lean,193,History
-Theorem 10.1,11,proof,History.aux_overlap,theorem,src/lean/History/Axes.lean,198,History
-Theorem 10.1,11,proof,History.row_mass,theorem,src/lean/History/Axes.lean,213,History
-Theorem 10.1,11,proof,History.xy_mass,theorem,src/lean/History/Axes.lean,231,History
-Theorem 10.1,11,proof,History.xz_mass,theorem,src/lean/History/Axes.lean,238,History
-Theorem 10.1,11,proof,History.yz_mass,theorem,src/lean/History/Axes.lean,249,History
-Theorem 10.1,11,proof,History.xyz_mass,theorem,src/lean/History/Axes.lean,260,History
-§16,18,proof,History.bare_total,theorem,src/lean/History/Boundary.lean,13,History
-Theorem 4.1,5,proof,History.same_total,theorem,src/lean/History/Boundary.lean,19,History
-§14,16,proof,History.single_error,theorem,src/lean/History/Boundary.lean,26,History
-Theorem 8.1,9,proof,History.aligned_gap,theorem,src/lean/History/Boundary.lean,32,History
-§15,16,proof,History.outside_gain,theorem,src/lean/History/Boundary.lean,37,History
-§15,16,proof,History.union_bound,theorem,src/lean/History/Boundary.lean,43,History
-§15,16,proof,History.finite_obstruction,theorem,src/lean/History/Boundary.lean,57,History
-§6,7,operation,History.panels,definition,src/lean/History/Census.lean,11,History
-§6,7,operation,History.atDepth,definition,src/lean/History/Census.lean,13,History
-§6,7,proof,History.of_depth,theorem,src/lean/History/Census.lean,17,History
-§6,7,proof,History.entries,theorem,src/lean/History/Census.lean,28,History
-§6,7,proof,History.no_repeats,theorem,src/lean/History/Census.lean,31,History
-§6,7,operation,History.census,definition,src/lean/History/Census.lean,45,History
-§6,7,proof,History.all_valid,theorem,src/lean/History/Census.lean,47,History
-§6,7,proof,History.card,theorem,src/lean/History/Census.lean,55,History
-§6,7,proof,History.distinct,theorem,src/lean/History/Census.lean,63,History
-§6,7,proof,History.paired_card,theorem,src/lean/History/Census.lean,76,History
-§3,3,proof,History.transport_zero,theorem,src/lean/History/Checks.lean,15,History.All
-§3,3,operation,History.shear,definition,src/lean/History/Checks.lean,23,History.All
-§3,3,proof,History.involution,theorem,src/lean/History/Checks.lean,26,History.All
-§3,3,proof,History.relabel,theorem,src/lean/History/Checks.lean,30,History.All
-§7,8,proof,History.controls,theorem,src/lean/History/Checks.lean,34,History.All
-§14,16,proof,History.hidden_aggregate,theorem,src/lean/History/Checks.lean,49,History.All
-§14,16,proof,History.hand_pair,theorem,src/lean/History/Checks.lean,60,History.All
-§14,16,proof,History.hand_later,theorem,src/lean/History/Checks.lean,66,History.All
-§14,16,proof,History.hand_ranges,theorem,src/lean/History/Checks.lean,72,History.All
-§14,16,proof,History.hand_gap,theorem,src/lean/History/Checks.lean,81,History.All
-§14,16,proof,History.hand_counts,theorem,src/lean/History/Checks.lean,85,History.All
-Theorem 12.1,14,proof,History.hand_budget,theorem,src/lean/History/Checks.lean,88,History.All
-Theorem 9.1,10,proof,History.hand_scale,theorem,src/lean/History/Checks.lean,90,History.All
-Theorem 12.1,14,proof,History.hand_search,theorem,src/lean/History/Checks.lean,97,History.All
-§10.1,11,domain,History.MarkSpace,definition,src/lean/History/Flagged.lean,13,History
-§10.1,11,operation,History.mark,definition,src/lean/History/Flagged.lean,15,History
-§10.1,11,proof,History.shared_marks,theorem,src/lean/History/Flagged.lean,18,History
-§10.1,11,proof,History.nested_marks,theorem,src/lean/History/Flagged.lean,23,History
-§10.1,11,proof,History.excludes,theorem,src/lean/History/Flagged.lean,37,History
-§10.1,11,operation,History.exactCuts,definition,src/lean/History/Flagged.lean,44,History
-§10.1,11,proof,History.mixed,theorem,src/lean/History/Flagged.lean,70,History
-§10.1,11,proof,History.exact_triple,theorem,src/lean/History/Flagged.lean,77,History
-§10.1,11,operation,History.exactComparison,definition,src/lean/History/Flagged.lean,82,History
-§10.1,11,operation,History.exactSplit,definition,src/lean/History/Flagged.lean,90,History
-§11,12,domain,History.State,definition,src/lean/History/FourSpace.lean,13,History
-§11,12,domain,History.FourSpace,definition,src/lean/History/FourSpace.lean,14,History
-§11,12,operation,History.stateWeight,definition,src/lean/History/FourSpace.lean,16,History
-§11,12,operation,History.integralSum,definition,src/lean/History/FourSpace.lean,20,History
-§11,12,proof,History.tag_sum,theorem,src/lean/History/FourSpace.lean,23,History
-§11,12,proof,History.plain_sum,theorem,src/lean/History/FourSpace.lean,31,History
-§11,12,proof,History.state_total,theorem,src/lean/History/FourSpace.lean,37,History
-§11,12,proof,History.state_positive,theorem,src/lean/History/FourSpace.lean,42,History
-§11,12,input,History.Calibrated,inductive,src/lean/History/FourSpace.lean,52,History
-§11,12,operation,History.fourRank,definition,src/lean/History/FourSpace.lean,61,History
-§11,12,proof,History.four_modular,theorem,src/lean/History/FourSpace.lean,64,History
-§11,12,operation,History.fourMeasure,definition,src/lean/History/FourSpace.lean,72,History
-§11,12,operation,History.blocks,definition,src/lean/History/FourSpace.lean,88,History
-§11,12,operation,History.shared,definition,src/lean/History/FourSpace.lean,89,History
-§11,12,operation,History.separate,definition,src/lean/History/FourSpace.lean,90,History
-§11,12,proof,History.block_meet,theorem,src/lean/History/FourSpace.lean,93,History
-§11,12,proof,History.block_rank,theorem,src/lean/History/FourSpace.lean,97,History
-§11,12,proof,History.twin_size,theorem,src/lean/History/FourSpace.lean,103,History
-§11,12,proof,History.twin_block,theorem,src/lean/History/FourSpace.lean,108,History
-§11,12,proof,History.twin_separate,theorem,src/lean/History/FourSpace.lean,115,History
-§11,12,proof,History.separate_block,theorem,src/lean/History/FourSpace.lean,124,History
-§11,12,proof,History.separate_rank,theorem,src/lean/History/FourSpace.lean,141,History
-§11,12,domain,History.LineCode,inductive,src/lean/History/Frame.lean,13,History
-§11,12,operation,History.subPlane,definition,src/lean/History/Frame.lean,20,History
-§11,12,operation,History.lineCount,definition,src/lean/History/Frame.lean,24,History
-§11,12,operation,History.lineMeet,definition,src/lean/History/Frame.lean,28,History
-§11,12,proof,History.sub_rank,theorem,src/lean/History/Frame.lean,33,History
-§11,12,proof,History.sub_meet,theorem,src/lean/History/Frame.lean,41,History
-§11,12,domain,History.Four,definition,src/lean/History/Frame.lean,49,History
-§11,12,domain,History.Part,definition,src/lean/History/Frame.lean,50,History
-§11,12,domain,History.Code,definition,src/lean/History/Frame.lean,51,History
-§11,12,operation,History.part,definition,src/lean/History/Frame.lean,53,History
-§11,12,operation,History.partCount,definition,src/lean/History/Frame.lean,54,History
-§11,12,operation,History.partMeet,definition,src/lean/History/Frame.lean,55,History
-§11,12,proof,History.part_rank,theorem,src/lean/History/Frame.lean,57,History
-§11,12,proof,History.part_meet,theorem,src/lean/History/Frame.lean,61,History
-§11,12,proof,History.part_le,theorem,src/lean/History/Frame.lean,64,History
-§11,12,operation,History.twinMap,definition,src/lean/History/Frame.lean,67,History
-§11,12,operation,History.twin,definition,src/lean/History/Frame.lean,68,History
-§11,12,proof,History.twin_injective,theorem,src/lean/History/Frame.lean,70,History
-§11,12,proof,History.twin_rank,theorem,src/lean/History/Frame.lean,73,History
-§11,12,proof,History.twin_meet,theorem,src/lean/History/Frame.lean,77,History
-§7,8,proof,History.split_exact,theorem,src/lean/History/Geometry.lean,15,History
-§7,8,proof,History.common_lower,theorem,src/lean/History/Geometry.lean,23,History
-§7,8,input,History.Cuts,inductive,src/lean/History/Geometry.lean,35,History
-§7,8,operation,History.triple,definition,src/lean/History/Geometry.lean,46,History
-§7,8,proof,History.triple_upper,theorem,src/lean/History/Geometry.lean,48,History
-§7,8,input,History.Split,inductive,src/lean/History/Geometry.lean,53,History
-§7,8,proof,History.independent,theorem,src/lean/History/Geometry.lean,59,History
-§7,8,input,History.Comparison,inductive,src/lean/History/Geometry.lean,65,History
-§7,8,proof,History.guarantee,theorem,src/lean/History/Geometry.lean,70,History
-§7,8,proof,History.parabola,theorem,src/lean/History/Geometry.lean,76,History
-§7,8,proof,History.best_cut,theorem,src/lean/History/Geometry.lean,79,History
-§7,8,proof,History.parity,theorem,src/lean/History/Geometry.lean,83,History
-§7,8,proof,History.anchored_zero,theorem,src/lean/History/Geometry.lean,86,History
-§7,8,proof,History.last_zero,theorem,src/lean/History/Geometry.lean,92,History
-§7,8,proof,History.anchor,theorem,src/lean/History/Geometry.lean,97,History
-§7,8,proof,History.shorter,theorem,src/lean/History/Geometry.lean,109,History
-§10.2,12,proof,History.suffix_grows,theorem,src/lean/History/Graded.lean,14,History
-§10.2,12,operation,History.graded,definition,src/lean/History/Graded.lean,27,History
-§10.2,12,proof,History.panel_step,theorem,src/lean/History/Graded.lean,59,History
-§10.2,12,operation,History.finiteRun,definition,src/lean/History/Graded.lean,73,History
-§10.2,12,operation,History.gradedRun,definition,src/lean/History/Graded.lean,85,History
-§10.2,12,operation,History.gradedPair,definition,src/lean/History/Graded.lean,96,History
-§10.2,12,operation,History.gradedBase,definition,src/lean/History/Graded.lean,101,History
-§10.2,12,proof,History.attained,theorem,src/lean/History/Graded.lean,105,History
-§11,12,operation,History.tileX,definition,src/lean/History/Incidence.lean,13,History
-§11,12,operation,History.tileY,definition,src/lean/History/Incidence.lean,18,History
-§11,12,operation,History.tileZ,definition,src/lean/History/Incidence.lean,22,History
-§11,12,operation,History.flipBox,definition,src/lean/History/Incidence.lean,31,History
-§11,12,operation,History.otherX,definition,src/lean/History/Incidence.lean,35,History
-§11,12,operation,History.oneSide,definition,src/lean/History/Incidence.lean,38,History
-§11,12,operation,History.twinCount,definition,src/lean/History/Incidence.lean,41,History
-§11,12,proof,History.tile_nested,theorem,src/lean/History/Incidence.lean,43,History
-§11,12,proof,History.twin_restrictions,theorem,src/lean/History/Incidence.lean,50,History
-§11,12,proof,History.side_restrictions,theorem,src/lean/History/Incidence.lean,56,History
-§11,12,proof,History.one_side_meet,theorem,src/lean/History/Incidence.lean,60,History
-§11,12,proof,History.tile_single,theorem,src/lean/History/Incidence.lean,71,History
-§11,12,proof,History.tile_pairs,theorem,src/lean/History/Incidence.lean,79,History
-§11,12,proof,History.tile_triple,theorem,src/lean/History/Incidence.lean,86,History
-§11,12,proof,History.tile_opposite,theorem,src/lean/History/Incidence.lean,92,History
-§5,5,operation,History.slice,definition,src/lean/History/Integral.lean,15,History
-§5,5,proof,History.next_slice,theorem,src/lean/History/Integral.lean,18,History
-§5,5,input,History.Tower,inductive,src/lean/History/Integral.lean,33,History
-§5,5,proof,History.height_slice,theorem,src/lean/History/Integral.lean,59,History
-§5,5,proof,History.through_levels,theorem,src/lean/History/Integral.lean,70,History
-§5,5,proof,History.filled_step,theorem,src/lean/History/Integral.lean,79,History
-§5,5,operation,History.assemble,definition,src/lean/History/Integral.lean,89,History
-§5,5,proof,History.full_after_rows,theorem,src/lean/History/Integral.lean,100,History
-§5,5,input,History.Columns,inductive,src/lean/History/Integral.lean,105,History
-§5,5,operation,History.inserted,definition,src/lean/History/Integral.lean,113,History
-§5,5,proof,History.vanish_columns,theorem,src/lean/History/Integral.lean,118,History
-§5,5,proof,History.raw_columns,theorem,src/lean/History/Integral.lean,125,History
-§6,7,proof,History.from_columns,theorem,src/lean/History/Integral.lean,139,History
-Theorem 10.1,11,domain,History.Level,inductive,src/lean/History/Law.lean,15,History
-Theorem 10.1,11,proof,History.sum_levels,theorem,src/lean/History/Law.lean,20,History
-Theorem 10.1,11,operation,History.marginal,definition,src/lean/History/Law.lean,26,History
-Theorem 10.1,11,operation,History.central,definition,src/lean/History/Law.lean,31,History
-Theorem 10.1,11,operation,History.present,definition,src/lean/History/Law.lean,35,History
-Theorem 10.1,11,operation,History.sizeAt,definition,src/lean/History/Law.lean,38,History
-Theorem 10.1,11,input,History.Weights,inductive,src/lean/History/Law.lean,40,History
-Theorem 10.1,11,operation,History.atom,definition,src/lean/History/Law.lean,52,History
-Theorem 10.1,11,proof,History.atom_symm,theorem,src/lean/History/Law.lean,65,History
-Theorem 10.1,11,input,History.Joint,inductive,src/lean/History/Law.lean,71,History
-Theorem 10.1,11,operation,History.lowerWeights,definition,src/lean/History/Law.lean,77,History
-Theorem 10.1,11,operation,History.upperWeights,definition,src/lean/History/Law.lean,82,History
-Theorem 10.1,11,proof,History.atoms_positive,theorem,src/lean/History/Law.lean,86,History
-Theorem 10.1,11,proof,History.lower_joint,theorem,src/lean/History/Law.lean,94,History
-Theorem 10.1,11,proof,History.upper_joint,theorem,src/lean/History/Law.lean,109,History
-Theorem 9.1,10,operation,History.residualCap,definition,src/lean/History/Law.lean,125,History
-Theorem 9.1,10,operation,History.margin,definition,src/lean/History/Law.lean,126,History
-Theorem 9.1,10,operation,History.extremum,definition,src/lean/History/Law.lean,127,History
-Theorem 9.1,10,proof,History.extreme_margin,theorem,src/lean/History/Law.lean,129,History
-Theorem 10.1,11,proof,History.mass_law,theorem,src/lean/History/Law.lean,137,History
-§3,3,domain,History.Row,inductive,src/lean/History/Layer.lean,17,History
-§4,4,domain,History.Panel,inductive,src/lean/History/Layer.lean,22,History
-§4,4,operation,History.rows,definition,src/lean/History/Layer.lean,26,History
-§5,5,input,History.Measure,inductive,src/lean/History/Layer.lean,38,History
-§5,5,operation,History.meet,definition,src/lean/History/Layer.lean,45,History
-§5,5,operation,History.q,definition,src/lean/History/Layer.lean,49,History
-§6,7,operation,History.missing,definition,src/lean/History/Layer.lean,51,History
-§5,5,input,History.FieldRows,inductive,src/lean/History/Layer.lean,56,History
-§5,5,proof,History.diagonal_meet,theorem,src/lean/History/Layer.lean,67,History
-§5,5,proof,History.field_gain,theorem,src/lean/History/Layer.lean,73,History
-§5,5,input,History.Window,inductive,src/lean/History/Layer.lean,83,History
-§5,5,proof,History.band_gain,theorem,src/lean/History/Layer.lean,98,History
-§6,7,proof,History.prefix_mass,theorem,src/lean/History/Layer.lean,107,History
-§5,5,operation,History.observed,definition,src/lean/History/Layer.lean,128,History
-§6,7,proof,History.suffix_rule,theorem,src/lean/History/Layer.lean,132,History
-§5,5,proof,History.delay,theorem,src/lean/History/Layer.lean,144,History
-§11.1,14,operation,History.auxiliaryX,definition,src/lean/History/MiddleBand.lean,13,History
-§11.1,14,operation,History.mixedCount,definition,src/lean/History/MiddleBand.lean,16,History
-§11.1,14,proof,History.raised_auxiliary,theorem,src/lean/History/MiddleBand.lean,19,History
-§11.1,14,operation,History.balance,definition,src/lean/History/MiddleBand.lean,30,History
-§11.1,14,proof,History.signed_counts,theorem,src/lean/History/MiddleBand.lean,33,History
-§11.1,14,proof,History.zero_balance,theorem,src/lean/History/MiddleBand.lean,41,History
-§11.1,14,proof,History.middle_third,theorem,src/lean/History/MiddleBand.lean,58,History
-Theorem 11.1,12,operation,History.fourRun,definition,src/lean/History/NestedExperiment.lean,17,History
-Theorem 11.1,12,operation,History.fourPair,definition,src/lean/History/NestedExperiment.lean,20,History
-Theorem 11.1,12,operation,History.fourBase,definition,src/lean/History/NestedExperiment.lean,25,History
-Theorem 11.1,12,proof,History.both_cuts,theorem,src/lean/History/NestedExperiment.lean,27,History
-Theorem 11.1,12,operation,History.fixedDecision,definition,src/lean/History/NestedExperiment.lean,41,History
-Theorem 11.1,12,proof,History.both_decision,theorem,src/lean/History/NestedExperiment.lean,47,History
-Theorem 11.1,12,proof,History.both_search,theorem,src/lean/History/NestedExperiment.lean,68,History
-Theorem 11.1,12,proof,History.nested_extreme,theorem,src/lean/History/NestedExperiment.lean,76,History
-§11,12,operation,History.fourMark,definition,src/lean/History/NestedFlags.lean,13,History
-§11,12,proof,History.four_nested,theorem,src/lean/History/NestedFlags.lean,19,History
-§11,12,proof,History.four_shared,theorem,src/lean/History/NestedFlags.lean,30,History
-§11,12,proof,History.block_volume,theorem,src/lean/History/NestedFlags.lean,36,History
-§11,12,proof,History.block_singles,theorem,src/lean/History/NestedFlags.lean,42,History
-§11,12,proof,History.block_pairs,theorem,src/lean/History/NestedFlags.lean,54,History
-§11,12,proof,History.mixed_four,theorem,src/lean/History/NestedFlags.lean,66,History
-§11,12,proof,History.twin_xz,theorem,src/lean/History/NestedFlags.lean,80,History
-§11,12,proof,History.twin_y,theorem,src/lean/History/NestedFlags.lean,87,History
-§11,12,operation,History.fourCuts,definition,src/lean/History/NestedFlags.lean,94,History
-§11,12,proof,History.tilted_triple,theorem,src/lean/History/NestedFlags.lean,114,History
-§11,12,proof,History.complement_y,theorem,src/lean/History/NestedFlags.lean,118,History
-§11,12,operation,History.fourSplit,definition,src/lean/History/NestedFlags.lean,126,History
-§7,8,input,History.Normal,inductive,src/lean/History/Normal.lean,18,History
-§7,8,proof,History.density_pos,theorem,src/lean/History/Normal.lean,28,History
-§7,8,proof,History.loss_integral,theorem,src/lean/History/Normal.lean,32,History
-Theorem 13.1,15,proof,History.shifted_loss,theorem,src/lean/History/Normal.lean,45,History
-Theorem 13.1,15,proof,History.normal_floor,theorem,src/lean/History/Normal.lean,63,History
-Theorem 13.1,15,proof,History.normal_ceiling,theorem,src/lean/History/Normal.lean,79,History
-§11.1,14,operation,History.strip,definition,src/lean/History/NormalBand.lean,14,History
-§11.1,14,operation,History.stripMass,definition,src/lean/History/NormalBand.lean,15,History
-§11.1,14,proof,History.strip_continuous,theorem,src/lean/History/NormalBand.lean,18,History
-§11.1,14,proof,History.strip_decreases,theorem,src/lean/History/NormalBand.lean,22,History
-§11.1,14,proof,History.strip_integrable,theorem,src/lean/History/NormalBand.lean,37,History
-§11.1,14,proof,History.cut_tail,theorem,src/lean/History/NormalBand.lean,49,History
-§11.1,14,proof,History.strict_end,theorem,src/lean/History/NormalBand.lean,58,History
-§11.1,14,proof,History.strict_band,theorem,src/lean/History/NormalBand.lean,85,History
-§11.1,14,proof,History.normal_obstruction,theorem,src/lean/History/NormalBand.lean,109,History
-§4,4,input,History.Address,inductive,src/lean/History/Observation.lean,13,History
-§4,4,operation,History.valid,definition,src/lean/History/Observation.lean,20,History
-§4,4,operation,History.key,definition,src/lean/History/Observation.lean,23,History
-§4,4,proof,History.key_valid,theorem,src/lean/History/Observation.lean,25,History
-§6,7,operation,History.active,definition,src/lean/History/Observation.lean,29,History
-Theorem 4.1,5,proof,History.address_iff,theorem,src/lean/History/Observation.lean,32,History
-§6,7,input,History.Run,inductive,src/lean/History/Observation.lean,46,History
-§6,7,operation,History.read,definition,src/lean/History/Observation.lean,58,History
-§6,7,proof,History.reading,theorem,src/lean/History/Observation.lean,63,History
-§6,7,proof,History.key_value,theorem,src/lean/History/Observation.lean,72,History
-Theorem 4.1,5,proof,History.blind,theorem,src/lean/History/Observation.lean,78,History
-§7,8,input,History.Pair,inductive,src/lean/History/Observation.lean,91,History
-§7,8,input,History.Baseline,inductive,src/lean/History/Observation.lean,96,History
-Theorem 4.1,5,proof,History.single_gap,theorem,src/lean/History/Observation.lean,100,History
-Theorem 4.1,5,proof,History.single_iff,theorem,src/lean/History/Observation.lean,105,History
-Theorem 8.1,9,operation,History.pool,definition,src/lean/History/Observation.lean,112,History
-Theorem 8.1,9,proof,History.matched,theorem,src/lean/History/Observation.lean,118,History
-Theorem 8.1,9,proof,History.pooled_bounds,theorem,src/lean/History/Observation.lean,121,History
-Theorem 8.1,9,proof,History.pooled_gap,theorem,src/lean/History/Observation.lean,132,History
-Theorem 8.1,9,proof,History.pooled_iff,theorem,src/lean/History/Observation.lean,137,History
-Theorem 8.1,9,proof,History.one_of_all,theorem,src/lean/History/Observation.lean,148,History
-Theorem 8.1,9,proof,History.robust,theorem,src/lean/History/Observation.lean,153,History
-§10.1,11,input,History.Matching,inductive,src/lean/History/Pairing.lean,15,History
-§10.1,11,operation,History.groupWeight,definition,src/lean/History/Pairing.lean,22,History
-§10.1,11,operation,History.linked,definition,src/lean/History/Pairing.lean,25,History
-§10.1,11,proof,History.link_symmetric,theorem,src/lean/History/Pairing.lean,28,History
-§10.1,11,proof,History.group_at_least,theorem,src/lean/History/Pairing.lean,38,History
-§10.1,11,proof,History.link_mass,theorem,src/lean/History/Pairing.lean,45,History
-§10.1,11,operation,History.makeMatching,definition,src/lean/History/Pairing.lean,63,History
-§10.1,11,proof,History.total_weight,theorem,src/lean/History/Pairing.lean,82,History
-§10.1,11,proof,History.average_pair,theorem,src/lean/History/Pairing.lean,87,History
-§10.1,11,operation,History.axisMatching,definition,src/lean/History/Pairing.lean,98,History
-Theorem 13.1,15,input,History.Paths,inductive,src/lean/History/Paths.lean,15,History
-Theorem 8.1,9,operation,History.tuned,definition,src/lean/History/Paths.lean,30,History
-§7,8,operation,History.centrePair,definition,src/lean/History/Paths.lean,31,History
-§7,8,proof,History.centre_comparison,theorem,src/lean/History/Paths.lean,33,History
-Theorem 8.1,9,operation,History.baseline,definition,src/lean/History/Paths.lean,53,History
-Theorem 13.1,15,operation,History.profile,definition,src/lean/History/Paths.lean,56,History
-Theorem 13.1,15,proof,History.rare_bounds,theorem,src/lean/History/Paths.lean,62,History
-Theorem 13.1,15,proof,History.rare_rate,theorem,src/lean/History/Paths.lean,74,History
-Theorem 13.1,15,proof,History.prediction,theorem,src/lean/History/Paths.lean,87,History
-Theorem 8.1,9,proof,History.detection,theorem,src/lean/History/Paths.lean,93,History
-§10.1,11,domain,History.Scalar,definition,src/lean/History/Planes.lean,14,History
-§10.1,11,domain,History.Fibre,definition,src/lean/History/Planes.lean,15,History
-§10.1,11,domain,History.Plane,definition,src/lean/History/Planes.lean,16,History
-§10.1,11,operation,History.linePart,definition,src/lean/History/Planes.lean,18,History
-§10.1,11,operation,History.maskPlane,definition,src/lean/History/Planes.lean,20,History
-§10.1,11,operation,History.slant,definition,src/lean/History/Planes.lean,22,History
-§10.1,11,proof,History.slant_rank,theorem,src/lean/History/Planes.lean,25,History
-§10.1,11,proof,History.slant_meet,theorem,src/lean/History/Planes.lean,31,History
-§10.1,11,proof,History.mask_inter,theorem,src/lean/History/Planes.lean,46,History
-§10.1,11,operation,History.planeDim,definition,src/lean/History/Planes.lean,53,History
-§10.1,11,proof,History.mask_dim,theorem,src/lean/History/Planes.lean,55,History
-§10.1,11,operation,History.weightedDim,definition,src/lean/History/Planes.lean,69,History
-§10.1,11,proof,History.weight_modular,theorem,src/lean/History/Planes.lean,73,History
-§10.1,11,operation,History.planes,definition,src/lean/History/Planes.lean,82,History
-§10.1,11,operation,History.selectAxes,definition,src/lean/History/Planes.lean,93,History
-§10.1,11,proof,History.select_meet,theorem,src/lean/History/Planes.lean,96,History
-§10.1,11,proof,History.select_rank,theorem,src/lean/History/Planes.lean,101,History
-§10.1,11,proof,History.slant_size,theorem,src/lean/History/Planes.lean,109,History
-§10.1,11,proof,History.slant_zero,theorem,src/lean/History/Planes.lean,114,History
-§10.1,11,proof,History.slant_half,theorem,src/lean/History/Planes.lean,125,History
-Theorem 12.1,14,operation,History.priorOnly,definition,src/lean/History/Protocol.lean,14,History
-Theorem 12.1,14,proof,History.transcript,theorem,src/lean/History/Protocol.lean,17,History
-Theorem 12.1,14,operation,History.locatable,definition,src/lean/History/Protocol.lean,45,History
-Theorem 12.1,14,operation,History.fixedSearch,definition,src/lean/History/Protocol.lean,52,History
-Theorem 12.1,14,proof,History.witness_budget,theorem,src/lean/History/Protocol.lean,58,History
-Theorem 12.1,14,proof,History.strategy_lower,theorem,src/lean/History/Protocol.lean,92,History
-Theorem 12.1,14,operation,History.knownSum,definition,src/lean/History/Protocol.lean,99,History
-Theorem 12.1,14,proof,History.strategy_upper,theorem,src/lean/History/Protocol.lean,103,History
-Theorem 12.1,14,proof,History.search_iff,theorem,src/lean/History/Protocol.lean,128,History
-Theorem 12.1,14,proof,History.singleton,theorem,src/lean/History/Protocol.lean,133,History
-Theorem 13.1,15,operation,History.cost,definition,src/lean/History/Rate.lean,14,History
-Theorem 13.1,15,proof,History.exp_rate,theorem,src/lean/History/Rate.lean,16,History
-Theorem 13.1,15,proof,History.squeeze_rate,theorem,src/lean/History/Rate.lean,31,History
-Theorem 13.1,15,proof,History.normal_rate,theorem,src/lean/History/Rate.lean,46,History
-Theorem 13.1,15,proof,History.power_rate,theorem,src/lean/History/Rate.lean,53,History
-Theorem 13.1,15,proof,History.rate_two,theorem,src/lean/History/Rate.lean,62,History
-§7,8,input,History.Reduction,inductive,src/lean/History/Reduction.lean,15,History
-§7,8,proof,History.reduced_lower,theorem,src/lean/History/Reduction.lean,20,History
-§7,8,input,History.ProductTest,inductive,src/lean/History/Reduction.lean,27,History
-§7,8,proof,History.reduced_product,theorem,src/lean/History/Reduction.lean,33,History
-§7,8,input,History.Chart,inductive,src/lean/History/Reduction.lean,42,History
-§7,8,operation,History.calibrated,definition,src/lean/History/Reduction.lean,53,History
-§7,8,proof,History.reduced_three,theorem,src/lean/History/Reduction.lean,63,History
-§7,8,operation,History.split_from_chart,definition,src/lean/History/Reduction.lean,69,History
-§7,8,proof,History.disjoint_triple,theorem,src/lean/History/Reduction.lean,82,History
-§7,8,proof,History.other_ne_ref,theorem,src/lean/History/Reduction.lean,88,History
-Theorem 9.1,10,operation,History.cutValue,definition,src/lean/History/Scale.lean,17,History
-Theorem 9.1,10,proof,History.scale_bound,theorem,src/lean/History/Scale.lean,19,History
-Theorem 9.1,10,proof,History.scale_decision,theorem,src/lean/History/Scale.lean,25,History
-Theorem 9.1,10,proof,History.exact_gap,theorem,src/lean/History/Scale.lean,33,History
-§10.1,11,proof,History.cross_pair,theorem,src/lean/History/Scale.lean,40,History
-§10.1,11,operation,History.mixedRanks,definition,src/lean/History/Scale.lean,50,History
-§10.2,12,proof,History.joint_example,theorem,src/lean/History/Scale.lean,57,History
-Theorem 9.1,10,proof,History.least_gap,theorem,src/lean/History/Scale.lean,68,History
-Theorem 9.1,10,proof,History.common_table,theorem,src/lean/History/Scale.lean,81,History
-Theorem 9.1,10,operation,History.decodable,definition,src/lean/History/Scale.lean,97,History
-Theorem 9.1,10,proof,History.scale_iff,theorem,src/lean/History/Scale.lean,104,History
-Theorem 12.1,14,proof,History.common_masks,theorem,src/lean/History/Scale.lean,124,History
-Theorem 9.1,10,proof,History.eighth_margin,theorem,src/lean/History/Scale.lean,144,History
-Theorem 9.1,10,proof,History.cap_strict,theorem,src/lean/History/Scale.lean,147,History
-Theorem 9.1,10,proof,History.critical_mass,theorem,src/lean/History/Scale.lean,155,History
-Theorem 12.1,14,input,History.Query,inductive,src/lean/History/Search.lean,17,History
-Theorem 12.1,14,operation,History.slot,definition,src/lean/History/Search.lean,22,History
-Theorem 12.1,14,operation,History.reference,definition,src/lean/History/Search.lean,26,History
-Theorem 12.1,14,operation,History.response,definition,src/lean/History/Search.lean,29,History
-Theorem 12.1,14,proof,History.residual,theorem,src/lean/History/Search.lean,33,History
-Theorem 12.1,14,proof,History.same_bit,theorem,src/lean/History/Search.lean,43,History
-Theorem 12.1,14,proof,History.no_signal,theorem,src/lean/History/Search.lean,49,History
-Theorem 12.1,14,operation,History.test,definition,src/lean/History/Search.lean,55,History
-Theorem 12.1,14,operation,History.maskMiddle,definition,src/lean/History/Search.lean,57,History
-Theorem 12.1,14,proof,History.membership,theorem,src/lean/History/Search.lean,59,History
-Theorem 12.1,14,proof,History.reference_count,theorem,src/lean/History/Search.lean,73,History
-Theorem 12.1,14,proof,History.noisy_schedule,theorem,src/lean/History/Search.lean,89,History
-Theorem 12.1,14,operation,History.trace,definition,src/lean/History/Search.lean,112,History
-Theorem 12.1,14,operation,History.causal,definition,src/lean/History/Search.lean,117,History
-Theorem 12.1,14,proof,History.budget_lower,theorem,src/lean/History/Search.lean,120,History
-Theorem 12.1,14,proof,History.budget_iff,theorem,src/lean/History/Search.lean,136,History
-Theorem 12.1,14,proof,History.mask_tolerance,theorem,src/lean/History/Search.lean,158,History
-§11,12,domain,History.Sector,inductive,src/lean/History/Sectors.lean,13,History
-§11,12,proof,History.sum_sectors,theorem,src/lean/History/Sectors.lean,18,History
-§11,12,domain,History.Tile,definition,src/lean/History/Sectors.lean,24,History
-§11,12,operation,History.innerLevel,definition,src/lean/History/Sectors.lean,25,History
-§11,12,operation,History.tileWeight,definition,src/lean/History/Sectors.lean,26,History
-§11,12,operation,History.tally,definition,src/lean/History/Sectors.lean,32,History
-§11,12,operation,History.tallyBox,definition,src/lean/History/Sectors.lean,43,History
-§11,12,proof,History.sector_masses,theorem,src/lean/History/Sectors.lean,49,History
-§11,12,proof,History.tile_total,theorem,src/lean/History/Sectors.lean,56,History
-§11,12,proof,History.recovered_weights,theorem,src/lean/History/Sectors.lean,61,History
-§11,12,proof,History.recover_atoms,theorem,src/lean/History/Sectors.lean,72,History
-§11,12,proof,History.recover_box,theorem,src/lean/History/Sectors.lean,82,History
-Theorem 11.1,12,operation,History.centralTile,definition,src/lean/History/TwoCuts.lean,12,History
-Theorem 11.1,12,operation,History.centralBlock,definition,src/lean/History/TwoCuts.lean,14,History
-Theorem 11.1,12,operation,History.auxiliaryBlock,definition,src/lean/History/TwoCuts.lean,20,History
-Theorem 11.1,12,operation,History.markedBlocks,definition,src/lean/History/TwoCuts.lean,26,History
-Theorem 11.1,12,operation,History.secondCut,definition,src/lean/History/TwoCuts.lean,29,History
-Theorem 11.1,12,proof,History.ordered_auxiliary,theorem,src/lean/History/TwoCuts.lean,31,History
-Theorem 11.1,12,proof,History.central_identity,theorem,src/lean/History/TwoCuts.lean,37,History
-Theorem 11.1,12,proof,History.marked_meet,theorem,src/lean/History/TwoCuts.lean,43,History
-Theorem 11.1,12,operation,History.combinedXY,definition,src/lean/History/TwoCuts.lean,47,History
-Theorem 11.1,12,proof,History.combined_eq,theorem,src/lean/History/TwoCuts.lean,50,History
-Theorem 11.1,12,operation,History.tagCount,definition,src/lean/History/TwoCuts.lean,61,History
-Theorem 11.1,12,proof,History.marked_rank,theorem,src/lean/History/TwoCuts.lean,64,History
-Theorem 11.1,12,proof,History.both_sizes,theorem,src/lean/History/TwoCuts.lean,76,History
-Theorem 11.1,12,proof,History.both_intersections,theorem,src/lean/History/TwoCuts.lean,81,History
-Theorem 11.1,12,operation,History.firstComparison,definition,src/lean/History/TwoCuts.lean,89,History
-Theorem 11.1,12,operation,History.secondComparison,definition,src/lean/History/TwoCuts.lean,97,History
-Theorem 11.1,12,proof,History.saturated_join,theorem,src/lean/History/TwoCuts.lean,105,History
+§15.1,18,operation,FieldView.readAt,definition,src/lean/FieldView/Affine.lean,14,FieldView
+§15.1,18,operation,FieldView.lineThrough,definition,src/lean/FieldView/Affine.lean,16,FieldView
+§15.1,18,proof,FieldView.through,theorem,src/lean/FieldView/Affine.lean,19,FieldView
+§15.1,18,proof,FieldView.recover,theorem,src/lean/FieldView/Affine.lean,30,FieldView
+§15.1,18,operation,FieldView.pairChart,definition,src/lean/FieldView/Affine.lean,36,FieldView
+§15.1,18,proof,FieldView.third_forced,theorem,src/lean/FieldView/Affine.lean,42,FieldView
+§15.1,18,input,FieldView.Arms,inductive,src/lean/FieldView/Bundle.lean,17,FieldView
+§15.1,18,operation,FieldView.joinRank,definition,src/lean/FieldView/Bundle.lean,22,FieldView
+§15.1,18,proof,FieldView.tail_cover,theorem,src/lean/FieldView/Bundle.lean,25,FieldView
+§15.1,18,proof,FieldView.hundred,theorem,src/lean/FieldView/Bundle.lean,34,FieldView
+§15.1,18,operation,FieldView.covered,definition,src/lean/FieldView/Bundle.lean,50,FieldView
+§15.1,18,proof,FieldView.point_bound,theorem,src/lean/FieldView/Bundle.lean,52,FieldView
+§15.1,18,proof,FieldView.scalar_bound,theorem,src/lean/FieldView/Bundle.lean,63,FieldView
+§15.4,20,proof,FieldView.witness_bound,theorem,src/lean/FieldView/Bundle.lean,78,FieldView
+§11,14,operation,FieldView.cards,definition,src/lean/FieldView/Checks.lean,14,FieldView.All
+§11,14,operation,FieldView.firstRow,definition,src/lean/FieldView/Checks.lean,17,FieldView.All
+§11,14,operation,FieldView.otherRows,definition,src/lean/FieldView/Checks.lean,18,FieldView.All
+§11,14,proof,FieldView.card_reports,theorem,src/lean/FieldView/Checks.lean,20,FieldView.All
+§11,14,proof,FieldView.card_mark,theorem,src/lean/FieldView/Checks.lean,30,FieldView.All
+§11,14,proof,FieldView.card_gaps,theorem,src/lean/FieldView/Checks.lean,35,FieldView.All
+§11,14,proof,FieldView.hand_area,theorem,src/lean/FieldView/Checks.lean,39,FieldView.All
+§11,14,proof,FieldView.card_solution,theorem,src/lean/FieldView/Checks.lean,42,FieldView.All
+§5,6,proof,FieldView.card_shape,theorem,src/lean/FieldView/Checks.lean,53,FieldView.All
+§5,6,proof,FieldView.card_prices,theorem,src/lean/FieldView/Checks.lean,63,FieldView.All
+§5,6,proof,FieldView.hand_depth,theorem,src/lean/FieldView/Checks.lean,68,FieldView.All
+§14.3,17,proof,FieldView.hand_conflict,theorem,src/lean/FieldView/Checks.lean,72,FieldView.All
+§5,6,proof,FieldView.hand_sign,theorem,src/lean/FieldView/Checks.lean,74,FieldView.All
+§5,6,proof,FieldView.hand_reverse,theorem,src/lean/FieldView/Checks.lean,76,FieldView.All
+§14,17,proof,FieldView.hand_homology,theorem,src/lean/FieldView/Checks.lean,78,FieldView.All
+§16,21,proof,FieldView.collision,theorem,src/lean/FieldView/Checks.lean,81,FieldView.All
+§15.4,20,proof,FieldView.loop_effect,theorem,src/lean/FieldView/Checks.lean,84,FieldView.All
+§13,16,proof,FieldView.decode_map,theorem,src/lean/FieldView/Inverse.lean,14,FieldView
+§13,16,proof,FieldView.decode_law,theorem,src/lean/FieldView/Inverse.lean,17,FieldView
+§13,16,proof,FieldView.no_probe,theorem,src/lean/FieldView/Inverse.lean,20,FieldView
+§8,10,proof,FieldView.rectangle,theorem,src/lean/FieldView/Inverse.lean,22,FieldView
+§8,10,proof,FieldView.fourth,theorem,src/lean/FieldView/Inverse.lean,27,FieldView
+§13,16,proof,FieldView.translation,theorem,src/lean/FieldView/Inverse.lean,30,FieldView
+§13,16,proof,FieldView.doubled_score,theorem,src/lean/FieldView/Inverse.lean,38,FieldView
+§13,16,operation,FieldView.grid,definition,src/lean/FieldView/Inverse.lean,44,FieldView
+§13,16,proof,FieldView.grid_step,theorem,src/lean/FieldView/Inverse.lean,46,FieldView
+§13,16,proof,FieldView.grid_le,theorem,src/lean/FieldView/Inverse.lean,54,FieldView
+§13,16,proof,FieldView.grid_tail,theorem,src/lean/FieldView/Inverse.lean,57,FieldView
+§13,16,proof,FieldView.clipped_step,theorem,src/lean/FieldView/Inverse.lean,63,FieldView
+§13,16,proof,FieldView.order_step,theorem,src/lean/FieldView/Inverse.lean,76,FieldView
+§13,16,proof,FieldView.scale_moment,theorem,src/lean/FieldView/Inverse.lean,90,FieldView
+§13,16,proof,FieldView.grid_inverse,theorem,src/lean/FieldView/Inverse.lean,96,FieldView
+§13,16,proof,FieldView.inverse_error,theorem,src/lean/FieldView/Inverse.lean,111,FieldView
+§10,13,operation,FieldView.tent,definition,src/lean/FieldView/Junction.lean,15,FieldView
+§10,13,input,FieldView.GraphData,inductive,src/lean/FieldView/Junction.lean,17,FieldView
+§10,13,proof,FieldView.low_side,theorem,src/lean/FieldView/Junction.lean,31,FieldView
+§10,13,proof,FieldView.high_side,theorem,src/lean/FieldView/Junction.lean,37,FieldView
+§12,15,proof,FieldView.top_share,theorem,src/lean/FieldView/Junction.lean,43,FieldView
+§10,13,proof,FieldView.graph_profile,theorem,src/lean/FieldView/Junction.lean,54,FieldView
+§12,15,operation,FieldView.normalized,definition,src/lean/FieldView/Junction.lean,73,FieldView
+§12,15,operation,FieldView.centered,definition,src/lean/FieldView/Junction.lean,77,FieldView
+§12,15,proof,FieldView.centered_gaps,theorem,src/lean/FieldView/Junction.lean,80,FieldView
+§12,15,proof,FieldView.cross,theorem,src/lean/FieldView/Junction.lean,88,FieldView
+§12,15,proof,FieldView.transport_junction,theorem,src/lean/FieldView/Junction.lean,99,FieldView
+§12,15,proof,FieldView.fluctuation_junction,theorem,src/lean/FieldView/Junction.lean,109,FieldView
+§15.1,18,input,FieldView.Normal,inductive,src/lean/FieldView/Normal.lean,21,FieldView
+§15.1,18,proof,FieldView.density_pos,theorem,src/lean/FieldView/Normal.lean,30,FieldView
+§15.1,18,proof,FieldView.shifted_loss,theorem,src/lean/FieldView/Normal.lean,34,FieldView
+§15.4,20,proof,FieldView.normal_floor,theorem,src/lean/FieldView/Normal.lean,52,FieldView
+§15.4,20,proof,FieldView.normal_ceiling,theorem,src/lean/FieldView/Normal.lean,68,FieldView
+§2,2,input,FieldView.Rank,inductive,src/lean/FieldView/Rank.lean,21,FieldView
+§15.1,18,proof,FieldView.cover,theorem,src/lean/FieldView/Rank.lean,30,FieldView
+§15.1,18,proof,FieldView.core,theorem,src/lean/FieldView/Rank.lean,43,FieldView
+§15.1,18,proof,FieldView.cap,theorem,src/lean/FieldView/Rank.lean,58,FieldView
+§15.1,18,proof,FieldView.floor_bound,theorem,src/lean/FieldView/Rank.lean,64,FieldView
+§2,2,proof,FieldView.row_sum,theorem,src/lean/FieldView/Rank.lean,70,FieldView
+§4,5,operation,FieldView.missing,definition,src/lean/FieldView/Rank.lean,73,FieldView
+§4,5,proof,FieldView.missing_size,theorem,src/lean/FieldView/Rank.lean,75,FieldView
+§4,5,proof,FieldView.missing_pos,theorem,src/lean/FieldView/Rank.lean,86,FieldView
+§12,15,proof,FieldView.increment,theorem,src/lean/FieldView/Rank.lean,90,FieldView
+§3.1,4,proof,FieldView.survivor,theorem,src/lean/FieldView/Rank.lean,97,FieldView
+§3.1,4,proof,FieldView.survivor_zero,theorem,src/lean/FieldView/Rank.lean,100,FieldView
+§3.1,4,proof,FieldView.survivor_full,theorem,src/lean/FieldView/Rank.lean,103,FieldView
+§15.4,20,operation,FieldView.cost,definition,src/lean/FieldView/Rate.lean,13,FieldView
+§15.4,20,proof,FieldView.exp_rate,theorem,src/lean/FieldView/Rate.lean,15,FieldView
+§15.4,20,proof,FieldView.squeeze_rate,theorem,src/lean/FieldView/Rate.lean,30,FieldView
+§15.4,20,proof,FieldView.normal_rate,theorem,src/lean/FieldView/Rate.lean,45,FieldView
+§15.4,20,proof,FieldView.chart_rate,theorem,src/lean/FieldView/Rate.lean,52,FieldView
+§15.4,20,proof,FieldView.witness_limit,theorem,src/lean/FieldView/Rate.lean,69,FieldView
+§12,15,operation,FieldView.jump,definition,src/lean/FieldView/Repair.lean,14,FieldView
+§12,15,input,FieldView.Tail,inductive,src/lean/FieldView/Repair.lean,16,FieldView
+§12,15,input,FieldView.Reports,inductive,src/lean/FieldView/Repair.lean,21,FieldView
+§12,15,operation,FieldView.repair,definition,src/lean/FieldView/Repair.lean,29,FieldView
+§12,15,operation,FieldView.charge,definition,src/lean/FieldView/Repair.lean,31,FieldView
+§12,15,operation,FieldView.area,definition,src/lean/FieldView/Repair.lean,34,FieldView
+§12,15,input,FieldView.Feasible,inductive,src/lean/FieldView/Repair.lean,37,FieldView
+§12,15,proof,FieldView.from_marks,theorem,src/lean/FieldView/Repair.lean,44,FieldView
+§12,15,proof,FieldView.repair_exists,theorem,src/lean/FieldView/Repair.lean,60,FieldView
+§12,15,proof,FieldView.charge_lower,theorem,src/lean/FieldView/Repair.lean,84,FieldView
+§12,15,proof,FieldView.exact_charge,theorem,src/lean/FieldView/Repair.lean,95,FieldView
+§12,15,proof,FieldView.best_repair,theorem,src/lean/FieldView/Repair.lean,106,FieldView
+§12,15,operation,FieldView.upper,definition,src/lean/FieldView/Signs.lean,14,FieldView
+§12,15,operation,FieldView.lower,definition,src/lean/FieldView/Signs.lean,15,FieldView
+§12,15,proof,FieldView.columns,theorem,src/lean/FieldView/Signs.lean,17,FieldView
+§12,15,proof,FieldView.swapped_fails,theorem,src/lean/FieldView/Signs.lean,46,FieldView
+§11,14,operation,FieldView.gaps,definition,src/lean/FieldView/Signs.lean,53,FieldView
+§12,15,operation,FieldView.moment,definition,src/lean/FieldView/Signs.lean,54,FieldView
+§12,15,proof,FieldView.summation,theorem,src/lean/FieldView/Signs.lean,56,FieldView
+§12,15,proof,FieldView.moment_difference,theorem,src/lean/FieldView/Signs.lean,67,FieldView
+§12,15,proof,FieldView.sign_moment,theorem,src/lean/FieldView/Signs.lean,74,FieldView
+§12,15,operation,FieldView.shiftedSquare,definition,src/lean/FieldView/Signs.lean,85,FieldView
+§12,15,proof,FieldView.two_interventions,theorem,src/lean/FieldView/Signs.lean,88,FieldView
+§12,15,proof,FieldView.sign_mean,theorem,src/lean/FieldView/Signs.lean,98,FieldView
+§12,15,proof,FieldView.variance_difference,theorem,src/lean/FieldView/Signs.lean,120,FieldView
+§14.3,17,operation,FieldView.sameRow,definition,src/lean/FieldView/Six.lean,15,FieldView
+§14.3,17,operation,FieldView.otherRow,definition,src/lean/FieldView/Six.lean,16,FieldView
+§14.3,17,proof,FieldView.cut_identity,theorem,src/lean/FieldView/Six.lean,18,FieldView
+§14.3,17,proof,FieldView.cut_order,theorem,src/lean/FieldView/Six.lean,22,FieldView
+§14.3,17,proof,FieldView.all_cuts,theorem,src/lean/FieldView/Six.lean,25,FieldView
+§14.3,17,proof,FieldView.no_shared_assignment,theorem,src/lean/FieldView/Six.lean,30,FieldView
+§14.3,17,proof,FieldView.necessary_factor,theorem,src/lean/FieldView/Six.lean,36,FieldView
+§14.3,17,operation,FieldView.agreements,definition,src/lean/FieldView/Six.lean,44,FieldView
+§14.3,17,operation,FieldView.turn,definition,src/lean/FieldView/Six.lean,47,FieldView
+§14.3,17,operation,FieldView.flip,definition,src/lean/FieldView/Six.lean,48,FieldView
+§14.3,17,proof,FieldView.rotations,theorem,src/lean/FieldView/Six.lean,50,FieldView
+§14.3,17,proof,FieldView.reflections,theorem,src/lean/FieldView/Six.lean,53,FieldView
+§14.3,17,proof,FieldView.between_rows,theorem,src/lean/FieldView/Six.lean,56,FieldView
+§14.3,17,operation,FieldView.selects,definition,src/lean/FieldView/Six.lean,60,FieldView
+§14.3,17,operation,FieldView.differences,definition,src/lean/FieldView/Six.lean,64,FieldView
+§14.3,17,proof,FieldView.six_choices,theorem,src/lean/FieldView/Six.lean,68,FieldView
+§14.3,17,proof,FieldView.four_choices,theorem,src/lean/FieldView/Six.lean,71,FieldView
+§14.3,17,proof,FieldView.attain_six,theorem,src/lean/FieldView/Six.lean,74,FieldView
+§7,9,proof,FieldView.pair_cost,theorem,src/lean/FieldView/Six.lean,85,FieldView
+§13,16,operation,FieldView.lost,definition,src/lean/FieldView/Windows.lean,18,FieldView
+§13,16,operation,FieldView.live,definition,src/lean/FieldView/Windows.lean,19,FieldView
+§13,16,operation,FieldView.sizeAt,definition,src/lean/FieldView/Windows.lean,20,FieldView
+§13,16,operation,FieldView.waiting,definition,src/lean/FieldView/Windows.lean,21,FieldView
+§13,16,proof,FieldView.partition_layers,theorem,src/lean/FieldView/Windows.lean,24,FieldView
+§13,16,proof,FieldView.window_size,theorem,src/lean/FieldView/Windows.lean,32,FieldView
+§13,16,proof,FieldView.layer_count,theorem,src/lean/FieldView/Windows.lean,41,FieldView
+§13,16,proof,FieldView.exact_delay,theorem,src/lean/FieldView/Windows.lean,48,FieldView
+§13,16,proof,FieldView.stops,theorem,src/lean/FieldView/Windows.lean,58,FieldView
+§13,16,proof,FieldView.ends,theorem,src/lean/FieldView/Windows.lean,69,FieldView
+§14,17,proof,FieldView.one_step,theorem,src/lean/FieldView/Windows.lean,75,FieldView
+§14,17,proof,FieldView.homology,theorem,src/lean/FieldView/Windows.lean,81,FieldView
+§14,17,proof,FieldView.previous,theorem,src/lean/FieldView/Windows.lean,91,FieldView

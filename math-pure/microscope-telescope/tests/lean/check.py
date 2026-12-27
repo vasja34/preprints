@@ -64,7 +64,7 @@ def main(dest, cache):
     env = os.environ.copy()
     workers = 2 if env.get("SHTUKA_PARALLEL", "0") == "1" else 1
     cache.mkdir(exist_ok=True, parents=True)
-    with TemporaryDirectory(prefix="history-", dir=cache) as tmp:
+    with TemporaryDirectory(prefix="fieldview-", dir=cache) as tmp:
         work = Path(tmp) / "lean"
         with measure(dest.parent, 'dependencies') as note:
             files = core.source_inventory()
@@ -73,7 +73,7 @@ def main(dest, cache):
         core.build(work, dest, files, env)
         with ThreadPoolExecutor(max_workers=workers) as pool:
             jobs = [pool.submit(core.replay, work, dest, files, env, root)
-                    for root in ("History", "History.All")]
+                    for root in ("FieldView", "FieldView.All")]
             for job in jobs:
                 job.result()
         with measure(dest.parent, 'final') as note:

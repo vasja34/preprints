@@ -1,6 +1,9 @@
 module
 
-public import History.Geometry
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
 public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
@@ -8,9 +11,9 @@ public import Mathlib.Tactic.FieldSimp
 
 @[expose] public section
 
-/-! Analytic inputs are ordinary one-dimensional laws. No joint law of
-three Gaussian variables is postulated. -/
-namespace History
+/-! One-dimensional inputs and bounds, adapted from the authors' earlier
+paper, One Revealing Measurement among 408, History.Normal. -/
+namespace FieldView
 noncomputable section
 open Real MeasureTheory Filter Set Topology
 variable {Q φ : ℝ → ℝ}
@@ -22,25 +25,11 @@ structure Normal (Q φ : ℝ → ℝ) : Prop where
   integrable : Integrable φ
   pos : ∀ x, 0 < Q x
   anti : Antitone Q
-  vanish : Tendsto Q atTop (𝓝 0)
   deriv : ∀ x, HasDerivAt Q (-φ x) x
 
 theorem density_pos (n : Normal Q φ) (x : ℝ) : 0 < φ x := by
   rw [n.density x]
   exact mul_pos n.atZero (exp_pos _)
-
-theorem loss_integral (n : Normal Q φ) (s : ℝ) :
-    (∫ z in Ioi s, φ z * Q z) = Q s ^ 2 / 2 := by
-  have hd (x : ℝ) (_ : x ∈ Ici s) :
-      HasDerivAt (fun y => -(Q y ^ 2) / 2) (φ x * Q x) x := by
-    convert (((n.deriv x).pow 2).neg.div_const 2) using 1
-    simp only [Nat.cast_ofNat, Nat.reduceSub, pow_one]
-    ring
-  have h0 : Tendsto (fun y => -(Q y ^ 2) / 2) atTop (𝓝 0) := by
-    simpa using ((n.vanish.pow 2).neg.div_const 2)
-  rw [integral_Ioi_of_hasDerivAt_of_nonneg' hd
-    (fun x _ => (mul_pos (density_pos n x) (n.pos x)).le) h0]
-  ring
 
 theorem shifted_loss (n : Normal Q φ) (v c : ℝ) :
     (∫ z in Ioi (v+c), φ z * Q (z-v)) ≤ Q c * Q (v+c) := by
@@ -100,4 +89,4 @@ theorem normal_ceiling (n : Normal Q φ) {x : ℝ} (hx : 1 ≤ x) :
   simpa [f] using h
 
 end
-end History
+end FieldView

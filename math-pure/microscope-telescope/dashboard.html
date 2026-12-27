@@ -4,161 +4,143 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-f0Gm1Et3N49mP+XbcG+6yhWMD3HFB7gW+KNzNybthOA=' 'sha256-JbJKcFjqVc/XyjxDPDWeF2XfRxyI02mrRwsrqWWPAPg='; style-src 'sha256-KZJCf1LdoJEtI15z6pSsUE6tf9lSzlWUaOTlJWV3nBE='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Q0uTlNUI7igpuT3mlUgCxdH9z9qtEZZfkoeK4Gu34TE=' 'sha256-ll5ba5Ru0vrNuBwfA1SeW6R8SjoCy9B02BIF1AHOKw0='; style-src 'sha256-k6BK3L14wJcunFtb566tq/tNvI41W3aAES7BWrRfTX4='; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
-<title>Can Equal Losses Hide Different Histories? · Reader Lab</title>
-<style>* {box-sizing:border-box}
-[hidden], html:not(.ready) .live, html.ready .fallback {display:none!important}
-body,h1,h2,h3,p {margin:0}
-body {font:16px/1.55 system-ui,sans-serif; overflow-wrap:anywhere; font-variant-numeric:tabular-nums}
-.skip {position:absolute; left:12px; top:-99px; background:white}
-.skip:focus {top:8px}
-:focus-visible {outline:3px solid #973f20;outline-offset:3px}
-section {padding:clamp(30px,4vw,62px) 0; border-bottom:1px solid var(--rule)}
-section:first-child {padding-top:clamp(19px,3vw,43px)}
-section:focus:not(:focus-visible) {outline:0}
-p {max-width:79ch;margin:12px 0}
-h2,.cap {font:normal clamp(1.9rem,3vw,2.8rem)/1.11 var(--serif);letter-spacing:-.026em}
-h2 {max-width:30ch;margin-bottom:20px;text-wrap:balance}
-h3 {font:600 1.22rem/1.28 var(--serif);margin:20px 0 6px}
-.kicker,.caption {font-size:.75rem;color:var(--plum);font-weight:700;letter-spacing:.11em;text-transform:uppercase}
-.first-instrument {padding:clamp(15px,2.2vw,34px)}
-.first-instrument svg,.plot svg {width:100%;display:block;max-width:500px;margin-inline:auto}
-.first-instrument .cap {margin:0 0 22px;font-size:clamp(1.45rem,2.1vw,2rem)}
-.first-instrument :focus-visible {outline-color:#fff8cc}
-.first-instrument p:last-child {font-size:.9rem;margin:14px 0 0;color:#dceffc}
-.first-instrument button {border-color:#9db8c8;padding:4px 10px;color:#fff}
-.first-instrument button:hover {background:#26506a}
-.strip-slider {display:grid;grid-template-columns:auto auto;gap:5px 12px;justify-items:start;align-items:center;margin-top:16px}
-.strip-slider output {font-size:1.35rem;font-family:var(--serif);justify-self:end;color:#f3b6e0}
-input[type=range] {width:100%;grid-column:1 / -1;accent-color:#f3b6e0;margin:0}
-input[type=checkbox] {width:1.1rem;height:1.1rem;accent-color:#244d88}
-button,input,select {min-height:43px;max-width:100%;min-width:0;font:inherit;font-size:.95rem;cursor:pointer}
-button,input[type=text],select {background:transparent;color:inherit;border:1px solid #82919c;padding:7px 12px;border-radius:4px}
-input[type=text],select {background:white;cursor:text}
-select {cursor:pointer}
-button {color:#184e70;font-weight:600}
-button:hover {background:#e4eaf4}
-button.primary {background:#184e70;color:white;border-color:#184e70}
-button.primary:hover {background:#112f40}
-button:disabled,select:disabled {opacity:.7;cursor:auto}
-label,legend {font-size:.83rem;font-weight:620;display:block}
-label select,label input[type=text] {display:block;margin-top:5px}
-fieldset {display:flex;flex-wrap:wrap;margin:0;gap:9px;border:0;padding:0;min-width:0}
-fieldset label {display:flex;align-items:center;gap:2px;cursor:pointer}
-input.short {width:9.8em}
-.controls {display:flex;gap:10px 14px;align-items:end;flex-wrap:wrap;margin:10px 0}
-.controls.tools {border-top:1px solid var(--rule);padding:16px 0 8px;gap:8px}
-.controls.tools button {font-size:.84rem}
-.steps,.split,.cards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,36px);margin:24px 0}
-.steps {grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.steps div {border-top:1px solid var(--rule);padding-top:15px}
-.steps b {font:italic 1.1rem var(--serif);color:var(--plum)}
-.steps h3 {display:inline;margin-left:5px}
-.steps p,.cards p {margin:7px 0}
-.cards div {padding:15px 20px;background:#edf3fa;border-left:4px solid #244d88}
-.cards div+div {background:#f4ebf3;border-color:#71426e}
-.cards h3,.split h3 {margin-top:0}
-.plot,.probe {background:var(--white);padding:clamp(12px,2.1vw,30px);border:1px solid var(--rule)}
-.plot {display:flex;flex-direction:column;justify-content:center}
-.plot p {font-size:.94rem;margin-bottom:0}
-.probe {margin:20px 0;border-top:3px solid #196e70}
-.takeaway {margin:24px 0;padding:3px 0 3px 20px;border-left:3px solid #196e70;font:normal 1.19rem/1.5 var(--serif);max-width:71ch}
-.hint,.source,footer.frame p {font-size:.87rem;color:var(--mute)}
-.source {margin-top:18px;line-height:2}
-.display-panel {background:var(--instrument);color:#fcfaf4;padding:18px 22px}
-.band {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:5px 10px;padding:10px 0;border-bottom:1px solid #547182}
-.band strong {font:normal clamp(1.18rem,2vw,1.55rem) var(--serif)}
-.order-a strong {color:#97dbff}
-.order-b strong {color:#f3b6e0}
-.work {margin:0}
-.work p,.display-panel p {font-size:.95rem}
-.probe .takeaway {margin-bottom:5px}
-.masks {margin:16px 0}
-.mask-row {border-top:1px solid var(--rule);display:grid;grid-template-columns:90px 1fr minmax(200px,1fr);gap:8px;padding:14px 0;align-items:center}
-.mask-row span {font-size:.91rem}
-.mask-row .sites {display:flex;gap:4px;flex-wrap:wrap}
-.sites span {min-width:2rem;text-align:center;padding:2px 4px;border:1px solid #82919c;border-radius:3px}
-.sites .raised {background:#244d88;border-color:#244d88;color:white}
-footer.frame {padding:12px 0 30px}
-@media screen and (max-width:1000px) {
- .steps {grid-template-columns:1fr;gap:8px}
- .mask-row {grid-template-columns:80px 1fr}
- .mask-row .observation {grid-column:1/-1}
+<title>How Far Can Two Moves Take Us? · Reader Lab</title>
+<style>* { box-sizing:border-box }
+:root {
+  --ink:#192b36; --blue:#184e70; --plum:#943d2b; --mute:#4d5b65; --white:#fffefb;
+  --rule:#d6d3cd; --sans:system-ui,sans-serif; --serif:Georgia,"Liberation Serif",serif;
+  --sea:#126657
 }
-@media screen and (max-width:760px) {
- .split,.cards {grid-template-columns:1fr}
- .mask-row {grid-template-columns:1fr}
- .display-panel {padding:12px}
- .takeaway {padding-left:13px}
+.live, [hidden], .ready .static, .rail .live.reset { display:none!important }
+.ready .live { display:block!important }
+.ready .live:is(.bar,.reset) { display:flex!important }
+.ready .live:is(.stack,.choices,.inputs) { display:grid!important }
+.ready .live[hidden] { display:none!important }
+body { font-variant-numeric:lining-nums tabular-nums }
+.skip { position:absolute; left:1rem; top:-10rem; padding:.7em; background:white }
+.skip:focus { top:1rem }
+:focus-visible { outline:3px solid #bc512f; outline-offset:3px }
+.first-instrument :focus-visible { outline-color:#f8cc8c }
+section { border-bottom:1px solid var(--rule); padding:2.6rem 0 2.4rem; overflow-wrap:anywhere }
+section:focus { outline:none }
+section:first-of-type { padding-top:1.8rem }
+p { max-width:76ch; margin:.75em 0 }
+h1,h2,h3 { margin:0; font-weight:400; text-wrap:balance }
+h2 { font:normal clamp(1.9rem,3.3vw,3.35rem)/1.07 var(--serif); letter-spacing:-.028em; max-width:28ch; margin:.26em 0 .48em }
+h3 { font:normal 1.5rem/1.16 var(--serif); letter-spacing:-.018em; margin:.1rem 0 .6em }
+h2+p { font:normal 1.26rem/1.48 var(--serif); max-width:71ch }
+.kicker,.cap { font:700 .73rem/1.5 var(--sans); letter-spacing:.12em; text-transform:uppercase; margin:.16rem 0; color:var(--plum) }
+.cap { color:#9cebd4 }
+.first-instrument { padding:clamp(.9rem,2.1vw,2rem) }
+svg { display:block; max-width:100%; font-family:var(--sans) }
+section svg { width:100%; max-height:238px; margin:0 auto }
+#answer { font:normal 1.24rem/1.36 var(--serif); min-height:2.8em; margin:.8em 0 0 }
+#network { max-height:220px }
+.negative { stroke:var(--plum); stroke-dasharray:8 4 }
+.two { margin:1.45rem 0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; gap:3.5% }
+.two>* { min-width:0 }
+.narrow { gap:1.4rem; align-items:center }
+.panel { padding:clamp(1rem,1.65vw,1.65rem); border:1px solid var(--rule); background:var(--white); min-width:0 }
+.panel>:first-child,.two>div>:first-child { margin-top:0 }
+.panel>:last-child,.two>div>:last-child { margin-bottom:0 }
+.caption,caption { font-size:.87rem; color:var(--mute); line-height:1.45 }
+.reading { padding:.78rem .95rem; font:normal 1.18rem/1.37 var(--serif); color:#123f39; background:#e6f2ed; border-left:3px solid #408777 }
+.consequence { font:normal 1.27rem/1.4 var(--serif); border-left:3px solid var(--plum); padding-left:1rem; max-width:65ch; margin:1.35rem 0 }
+.links,footer { font:normal .88rem/1.86 var(--sans); margin:1rem 0 .3rem }
+footer { padding-bottom:2rem; color:var(--mute) }
+.bar,.inputs,.stack,.choices { gap:.54rem; align-items:center; margin:.95rem 0 }
+.bar { display:flex; flex-wrap:wrap }
+.stack { display:grid; gap:.45rem; max-width:35rem; min-width:0 }
+.inputs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); max-width:40rem }
+.choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
+button,select,input { font:600 .91rem/1.3 var(--sans); color:var(--blue); accent-color:var(--sea); min-width:0; max-width:100% }
+button,select,input[type=number] { padding:.54rem .82rem; min-height:43px; background:var(--white); border:1px solid #778a96; border-radius:3px }
+button,select,input[type=range],input[type=checkbox] { cursor:pointer }
+label { font-size:.9rem; font-weight:580 }
+input[type=checkbox] { width:1.22rem; height:1.22rem; vertical-align:middle; margin:0 .32rem .1rem 0 }
+input[type=range] { width:100%; margin:0; min-height:35px }
+input[type=number] { display:block; width:100%; margin-top:.35rem; font-size:1rem }
+[aria-invalid=true] { outline:2px solid #aa352b }
+[role=status].invalid { color:#9a2c24; font-weight:bold }
+output { color:var(--sea); font-weight:bold; font-size:1rem; float:right; padding-left:.5rem }
+button { touch-action:manipulation }
+button:disabled { opacity:.5; cursor:default }
+button:enabled:hover { text-decoration:underline; text-underline-offset:3px }
+button[aria-pressed=true] { background:var(--blue); border-color:var(--blue); color:#fff }
+button[data-point][aria-pressed=true]::before { content:"✓ " }
+button[data-edge][aria-pressed=true] { background:var(--plum); border-color:var(--plum) }
+.first-instrument button { font-size:.84rem; padding:.54rem .64rem; color:white; background:#112f40; border-color:#84a5b6 }
+.first-instrument button[aria-pressed=true] { color:#112f40; background:#b9efd9; border-color:#b9efd9 }
+.places { display:flex; gap:.45rem }
+.places span { flex:1; text-align:center; color:white; padding:.75rem .1rem; background:#126657; border:1px solid #126657; font-weight:600 }
+.places .off { color:var(--ink); background:none; border:1px dashed var(--mute) }
+table { border-collapse:collapse; font-variant-numeric:tabular-nums; width:100%; font-size:.96rem; line-height:1.33; margin:1rem 0 }
+caption { padding:0 0 .55rem; text-align:left }
+th,td { padding:.6rem .3rem; border-bottom:1px solid var(--rule); text-align:right; vertical-align:middle }
+th:first-child,td:first-child { text-align:left }
+th { font-weight:600 }
+thead { background:#f2eee6; color:#243d50 }
+:is(#sweep,#reports) td.selected { background:#e9f1fa; text-decoration:underline; text-underline-offset:3px }
+#deal:empty { display:none }
+@media screen and (max-width:1080px) {
+ .two { grid-template-columns:minmax(0,1fr); gap:1.4rem }
+ .two.narrow { grid-template-columns:minmax(0,1fr) minmax(0,1fr) }
+ .first-instrument { padding:1.35rem }
 }
-@media screen and (max-width:470px) {
- .first-instrument {padding:12px}
- .strip-slider {gap:4px}
- .strip-slider button {font-size:.78rem;padding:4px}
- .short {max-width:100%}
- .standfirst {font-size:1.1rem}
+@media screen and (max-width:790px) {
+ .two.narrow { grid-template-columns:minmax(0,1fr) }
 }
+@media screen and (max-width:600px) {
+ h2+p,.consequence { font-size:1.15rem }
+ .panel,.first-instrument { padding:.84rem }
+ .inputs { grid-template-columns:repeat(2,minmax(0,1fr)) }
+ .bar { gap:.4rem }
+ table { font-size:.88rem }
+ th,td { padding:.54rem .16rem }
+ section { padding:1.9rem 0 1.65rem }
+ section:first-of-type { padding-top:1rem }
+ .lab-opening .opening-copy h1 { font-size:clamp(2rem,8.8vw,2.7rem) }
+}
+@media screen and (max-width:444px) {
+ .panel { padding:.72rem }
+ .measure { font-size:clamp(.71rem,3.28vw,.87rem) }
+ .measure th,.measure td { padding:.5rem .11rem }
+ #law thead th:nth-child(4) { max-width:5em }
+}
+@media screen and (max-width:360px) {
+ .panel { padding:.58rem }
+ table { font-size:.73rem }
+ .measure { font-size:.69rem }
+ .first-instrument button,button { padding-inline:.46rem }
+ .places { gap:.16rem; font-size:.78rem }
+}
+@page { size:A4; margin:15mm }
 @media print {
- :root {--serif:Georgia,"Liberation Serif",serif;--rule:#999;--plum:#71426e;--mute:#293a46}
- @page {size:A4;margin:15mm}
- body {font:10.5pt/1.3 Georgia,serif;color:#111}
- body>header,.skip,.paths-in,.controls,.strip-slider,.hint,.probe .tools,button,input,select,fieldset,.live>label {display:none!important}
- svg,.sites span {print-color-adjust:exact;-webkit-print-color-adjust:exact}
- a {color:#184e70}
- section {padding:6px 0;border-bottom:0;break-before:page}
- section:first-child {break-before:auto}
- h1 {font:normal 26pt/1.15 var(--serif);margin-bottom:8px}
- h2 {font-size:21pt}
- h2,h3,.kicker {break-after:avoid}
- h3 {font-size:13pt}
- p {max-width:none;margin:8px 0;orphans:3;widows:3}
- .steps,.cards,.plot,.mask-row,.takeaway,svg {break-inside:avoid}
- .first-instrument {padding:6px 0}
- .first-instrument svg {width:94mm}
- .first-instrument .cap {font-size:14pt;margin:1px 0 6px}
- .first-instrument p:last-child,.order-a strong,.order-b strong {color:#111}
- .steps,.split,.cards {gap:15px;margin:12px 0}
- .display-panel,.plot,.probe,.cards div {padding:8px}
- .display-panel {color:#111;border:1px solid #555}
- .mask-row {grid-template-columns:56px 1fr 1fr;padding:7px 0}
- .probe .takeaway,.takeaway {font-size:12pt;margin-top:10px}
- .band strong {font-size:12pt}
- .source {line-height:1.25}
+ body { margin:0; color:#15232b; font:10.4pt/1.35 var(--serif); print-color-adjust:exact; -webkit-print-color-adjust:exact }
+ header,.skip,.rail,.paths-in,.live,.ready .live:is(.live,.bar,.inputs,.stack,.choices,.reset),.static,.paper-route { display:none!important }
+ h1,h2 { font-size:23pt; max-width:none; margin:.25em 0 }
+ h3 { font-size:14pt }
+ section { padding:0; border:0; break-before:page }
+ section:first-child { break-before:auto }
+ section:last-child { break-before:page }
+ section svg { max-height:37mm }
+ .first-instrument { border:0; color:white; background:#112f40; padding:.6rem 1rem; margin-bottom:1rem }
+ #answer,.reading,.consequence,h2+p { font-size:11.3pt; line-height:1.35; min-height:0 }
+ .reading,.consequence { margin:.45rem 0; padding:.4rem .6rem }
+ .caption,caption,footer,.links,.kicker,.cap { font-size:8.8pt }
+ p { max-width:none; margin:.4rem 0 }
+ table { margin:.4em 0; font-size:9.4pt }
+ th,td { padding:.3rem }
+ .two { margin:.6rem 0; gap:1rem }
+ .panel { padding:.6rem }
+ .panel,table,svg,h3 { break-inside:avoid }
+ a { color:inherit }
 }
 
-.strip-key {font-size:.85rem;margin:10px 0 0}
-
-.weights {table-layout:fixed;width:100%;max-width:48rem;border-collapse:collapse;font-size:.95rem;margin:18px 0}
-.weights caption {text-align:left;padding-bottom:6px;color:#17465b;font-weight:600}
-.weights th,.weights td {border-bottom:1px solid var(--rule);padding:6px;text-align:center}
-.weights th {font-size:.87rem;color:#193a50;background:#edf3fa}
-.weights td:not(:empty) {background:#edf7f4;border-left:1px solid var(--rule)}
-.weights #weight33 {background:#f4ebf3;color:#592555;font-weight:700}
-#scale .takeaway {margin-bottom:0}
-@media screen and (max-width:500px) {
- .weights th,.weights td {padding:4px 1px;font-size:.81rem}
- .weights caption {font-size:.88rem}
-}
-@media print {
- .weights {font-size:10pt;break-inside:avoid}
- .weights th,.weights td {padding:3px}
- #scale .plot svg {width:100%}
-}
-
-.plane {font:1.2rem var(--serif);text-align:center;table-layout:fixed;border-spacing:5px;width:100%;max-width:27rem;margin:0 auto}
-.plane caption {padding:0 0 12px;font-size:1.15rem;color:#203d59}
-.plane td {height:3.8rem;background:#edf3fa;border:1px solid #b7cbd7}
-.plane .onLine {border:2px solid #71426e;color:#572450;background:#f4e8f2;font-weight:700}
-#lines .takeaway {margin-bottom:0}
-@media screen and (max-width:440px) {
- .plane {font-size:.95rem;border-spacing:2px}
- .plane td {height:3.1rem}
-}
-@media print {
- .plane {font-size:12pt;print-color-adjust:exact}
- .plane td {height:10mm}
-}
+.last { margin-top:1.45rem }
+li { margin-bottom:.42em }
 /* The masthead and the right-hand index share a baseline. Keep a readable
    index in the space reserved for it, even at high magnification. */
 @media screen {
@@ -308,766 +290,723 @@ footer.frame {padding:12px 0 30px}
 <nav class="rail" aria-label="On this page">
  <p class="rail-title">On this page</p>
  <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
- <a href="#question" title="Four strips"><span aria-hidden="true">01</span><b>Four strips</b></a>
- <a href="#survival" title="Follow a loss"><span aria-hidden="true">02</span><b>Follow a loss</b></a>
- <a href="#address" title="Choose a reading"><span aria-hidden="true">03</span><b>Choose a reading</b></a>
- <a href="#display" title="Label the cables"><span aria-hidden="true">04</span><b>Label the cables</b></a>
- <a href="#scale" title="How far?"><span aria-hidden="true">05</span><b>How far?</b></a>
- <a href="#lines" title="Three lines"><span aria-hidden="true">06</span><b>Three lines</b></a>
- <a href="#search" title="Find one in many"><span aria-hidden="true">07</span><b>Find one in many</b></a>
- <a href="#reach" title="Predict a rate"><span aria-hidden="true">08</span><b>Predict a rate</b></a>
+ <a href="#question" title="Two moves"><span aria-hidden="true">01</span><b>Two moves</b></a>
+ <a href="#depth" title="Inside a map"><span aria-hidden="true">02</span><b>Inside a map</b></a>
+ <a href="#law" title="Map meets law"><span aria-hidden="true">03</span><b>Map meets law</b></a>
+ <a href="#return" title="Recover the scores"><span aria-hidden="true">04</span><b>Recover the scores</b></a>
+ <a href="#cycle" title="Find a cycle"><span aria-hidden="true">05</span><b>Find a cycle</b></a>
+ <a href="#hole" title="Measure a hole"><span aria-hidden="true">06</span><b>Measure a hole</b></a>
+ <a href="#witness" title="Shared information"><span aria-hidden="true">07</span><b>Shared information</b></a>
+ <a href="#metric" title="All pairs at once"><span aria-hidden="true">08</span><b>All pairs at once</b></a>
+ <a href="#notes" title="Reading the result"><span aria-hidden="true">09</span><b>Reading the result</b></a>
  <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
 </nav>
 <main class="frame">
 <section id="question" tabindex="-1" aria-labelledby="title">
-  <div class="lab-opening">
-    <div class="opening-copy">
-      <p class="kicker">An experiment with four strips</p>
-      <h1 id="title">What happened to the first strip?</h1>
-      <p class="standfirst">Lay down four strips of 24 squares. Someone covers 24 of the 96 squares. You are told that 72 remain. Can you tell how many are left on the first strip?</p>
-      <p class="guide-note">Guess before you move the cover. Leave strips 3 and 4 alone. Slide another covered square from strip 2 to strip 1. Can the total detect the move?</p>
-      <div class="paths-in"><a href="#survival">Follow the first loss</a><a href="#display">Try two cables</a></div>
-    </div>
-    <div class="first-instrument">
-      <p class="cap">Two plans, one total</p>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 244" role="img" aria-labelledby="stripsTitle stripsDesc">
-  <title id="stripsTitle">Two ways to keep 72 squares</title>
-  <desc id="stripsDesc">Both plans keep two full strips and 24 squares on the first two. Their first strips keep 21 and 20 respectively.</desc>
-  <defs>
-    <pattern id="grid" patternUnits="userSpaceOnUse" x="32" width="14" height="24"><path d="M.5 0V24" stroke="#112f40" stroke-width="1.4"/></pattern>
-    <pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" fill="#f3b6e0"/><path d="M-1 1L1-1M0 6L6 0M5 7L7 5" stroke="#854568" stroke-width="1.4"/></pattern>
-  </defs>
-  <rect width="420" height="244" fill="#112f40"/>
-  <g font-family="system-ui, sans-serif" fill="#fcfaf4" font-size="17">
-    <text x="7" y="22" fill="#97dbff" font-weight="700">Plan A</text><text x="410" y="22" text-anchor="end">72 left</text>
-    <text x="7" y="59">1</text><text x="7" y="89">2</text>
-    <text x="7" y="133" fill="#f3b6e0" font-weight="700">Plan B</text><text x="410" y="133" text-anchor="end">72 left</text>
-    <text x="7" y="170">1</text><text x="7" y="200">2</text>
-    <path d="M32 42H368V64H32ZM32 72H368V94H32ZM32 153H368V175H32ZM32 183H368V205H32Z" fill="#426072"/>
-    <rect x="32" y="42" width="294" height="22" fill="#97dbff"/>
-    <rect x="32" y="72" width="42" height="22" fill="#97dbff"/>
-    <rect id="firstB" x="32" y="153" width="280" height="22" fill="url(#hatch)"/>
-    <rect id="secondB" x="32" y="183" width="56" height="22" fill="url(#hatch)"/>
-    <path d="M32 42H368V64H32ZM32 72H368V94H32ZM32 153H368V175H32ZM32 183H368V205H32Z" fill="url(#grid)"/>
-    <g text-anchor="end"><text x="410" y="59">21</text><text x="410" y="89">3</text><text id="countB" x="410" y="170">20</text><text id="restB" x="410" y="200">4</text></g>
-    <text x="7" y="235" font-size="15" fill="#c3d7e3">Strips 3 and 4 each keep all 24 squares.</text>
-  </g>
-</svg>
-      <p class="strip-key">Colour shows visible squares. The slider counts covered squares.</p>
-      <div class="live strip-slider">
-        <label for="cover">Covered on B’s first strip</label><output for="cover" id="covered">4</output>
-        <input id="cover" type="range" min="0" max="24" value="4" step="1">
-        <button id="move" type="button">Move one</button><button id="resetPaper" type="button">Reset strips</button>
-      </div>
-      <p id="paperCount" aria-live="polite">Plan B keeps 20 + 4 + 24 + 24 = 72. Its first strip has one square fewer than A’s.</p>
-    </div>
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">The Absolute Shtuka Ω′ &nbsp; / &nbsp; A change of scale</p>
+   <h1 id="title">Can two failed moves succeed together?</h1>
+   <p class="standfirst">Start at zero. Aim for the ring two squares to the right. Move any distance along the dashed line or straight up or down. Can you reach the ring if each move must stay on the horizontal?</p>
+   <p class="guide-note">Allow the first move to leave the horizontal. Predict where the next move should end. Then flatten the dashed line and ask what still needs two moves.</p>
+   <div class="paths-in"><a href="#depth">Look inside a rule</a><a href="#law">Meet a second object</a><a href="#cycle">Zoom out to a network</a></div>
   </div>
-  <p class="takeaway"><strong>Counting 72 leaves the first strip undecided.</strong> For example, 21 + 3 and 20 + 4 contribute the same 24. The extra question is how much of the <em>first</em> strip survives.</p>
-  <p>In the arithmetic experiment, each strip represents one unit missing after a step. The five totals are 1, 2, 3, 4, 3. A single operation recovers one unit. Can two preparations have the same totals and still give different answers about the first loss?</p>
-  <p>The movable cover illustrates the puzzle. In the arithmetic problem the rows are spaces and the recovery follows a fixed rule. You cannot choose how the gain is divided. <a href="microscope-telescope-companion.pdf#page=1">Make the strips on paper</a>.</p>
+  <div class="first-instrument" role="group" aria-label="Reach the ring">
+   <p class="cap">The horizontal requirement</p>
+   <svg viewBox="0 0 380 194" role="img" aria-labelledby="pic-title pic-desc">
+    <title id="pic-title">A graph and a vertical correction</title>
+    <desc id="pic-desc">Follow the dashed graph to (2,1), then return vertically to the ring at (2,0).</desc>
+    <g stroke="#537384" stroke-width="1"><path d="M18 61H361M66 15V171M146 15V171M226 15V171M306 15V171"/></g>
+    <path d="M18 141H363" stroke="#90eed4" stroke-width="2"/>
+    <path id="guide" d="M18 165L309 19.5" stroke="#f6c582" stroke-width="2" stroke-dasharray="6 5"/>
+    <circle cx="226" cy="141" r="10" stroke="#90eed4" stroke-width="3" fill="#112f40"/>
+    <circle cx="66" cy="141" r="4" fill="#fff"/>
+    <path id="first" d="M66 141L226 61l-15 0m15 0l-9 12" stroke="#f6c582" stroke-width="4" fill="none"/>
+    <path id="next" d="M226 61V137l-7 -11m7 11l7 -11" stroke="#f3acbb" stroke-width="4" fill="none"/>
+    <g fill="#fff" font-size="16"><text x="41" y="181">Start</text><text x="206" y="181">(2, 0)</text><text id="first-tip" x="164" y="46">(2, 1)</text><text x="116" y="129" fill="#90eed4">1</text></g>
+   </svg>
+   <div class="live bar"><button type="button" id="single">First move</button><button type="button" id="together" aria-pressed="true">Both moves</button><button type="button" id="flat">Flatten</button><button type="button" data-reset="move">Reset</button></div>
+   <p aria-live="polite" id="answer">Add (2, 1) and (0, −1). Only the sum reaches (2, 0). Missing fraction = 1/2.</p>
+  </div>
+ </div>
+ <p class="paper-route"><a href="microscope-telescope-companion.pdf#page=1">Draw it by hand</a> &nbsp;·&nbsp; <a href="microscope-telescope.pdf#page=1">What changes with scale?</a> &nbsp;·&nbsp; <a href="microscope-telescope.pdf#page=5">Read the definition</a></p>
+ <div class="two">
+  <div><h3>Where the half comes from</h3><p>A line accounts for one of the two directions in the plane. With the slope, each allowed line touches the horizontal only at zero. All of the horizontal needs both moves. Its share of the plane is 1/2. Once the graph is horizontal, the share needing help is zero.</p></div>
+  <div><h3>Why change the scale?</h3><p>Ordinary lines already show the interaction. In Ω′ we can measure the same shortfall inside a map at different depths. We can also let a second object decide which subspaces to inspect. We call the place where their questions meet a <strong>junction</strong>.</p></div>
+ </div>
+ <p class="static">You are reading a worked run. For other inputs enable JavaScript and reopen this file. Every step below works on paper.</p>
 </section>
-<section id="survival" tabindex="-1">
-  <p class="kicker">02 &nbsp; / &nbsp; One channel at depth two</p>
-  <h2>Give the first row everything</h2>
-  <p>One shared input reaches all four rows. The reference in row one makes sure that no positive part is already present in all four. The input restores a full unit, leaving three missing. It is tempting to give each row one quarter of the gain. Try this calculation instead.</p>
-  <div class="steps">
-    <div><b>01</b><h3>Cover row one</h3><p>Fill it for free. The other three rows start with three missing units. Call the size of what all three already have <em>t</em>.</p></div>
-    <div><b>02</b><h3>Find the waste</h3><p>That shared part cannot help any of the three. The gain is 1 − t. This leaves 3 − (1 − t) = <strong>2 + t</strong> missing.</p></div>
-    <div><b>03</b><h3>Subtract again</h3><p>The shortage fell from 3 to 2 + t. Only the part carried by row one could vanish. Its survival is <strong>1 − t</strong>.</p></div>
+<section id="depth" tabindex="-1" aria-labelledby="depth-title">
+ <p class="kicker">02 &nbsp; / &nbsp; The microscope</p>
+ <h2 id="depth-title">Which places can a slope still reach?</h2>
+ <p>Replace the first rule by multiplication by three. Keep only the last digit in base three. Both ×3 and ×9 always end in 0. Now keep two digits. Which rule reaches a nonzero output first?</p>
+ <div class="live bar" role="group" aria-label="Guided depth runs"><button type="button" id="shallow">One digit</button><button type="button" id="triple">×3 at depth 2</button><button type="button" id="nine">×9 at depth 2</button><button type="button" data-reset="probe">Reset</button></div>
+ <div class="two">
+  <div class="panel">
+   <h3>Choose your own map</h3>
+   <div class="live stack">
+    <label for="factor">Multiplier <output id="factor-value" for="factor">3</output></label>
+    <input type="range" min="1" max="90" id="factor" value="3">
+    <label for="prime">Prime base</label><select id="prime"><option>2</option><option selected>3</option><option>5</option><option>7</option></select>
+    <label for="digits">Digits kept <output id="digits-value" for="digits">2</output></label>
+    <input type="range" min="1" max="4" id="digits" value="2">
+   </div>
+   <p class="caption" id="modulus">×3 modulo 9 · outputs 0, 3, 6</p>
+   <div class="places" id="places" aria-label="Output digits, highest to lowest"><span>free</span><span class="off">0</span></div>
+   <p id="rank" aria-live="polite">One of two positions is free. The active fraction r is 1/2.</p>
   </div>
-  <p>Toss three fair coins X, Y and W. The questions are X, Y and Z. In A, Z says whether X and W differ. In B, Z says whether X and Y differ. Every pair looks independent. In B the first two answers fix the third. The Absolute Shtuka turns the questions into measured subspaces. The intersection size t is a rank. Counting tosses with three yes answers gives the wrong result in B.</p>
-  <div class="split">
-    <div>
-      <h3>Can the comparison force a gap?</h3>
-      <p>A has t = 1/8. For B the full question about X and Y supplies a comparison space of size b. Inside that <em>same</em> space each of the three rows misses b²/2. Even if all losses add up, at least b − 3b²/2 remains.</p>
-      <p>Try 1/2 before 1/3. You are changing an estimate in the proof. The cables and their readings stay put.</p>
-      <div class="live">
-        <label for="aux">Comparison mass b, strictly between 0 and 1</label>
-        <div class="controls"><input id="aux" class="short" type="text" value="1/3" maxlength="24" autocomplete="off" spellcheck="false" aria-describedby="format"><button type="button" id="tryHalf">Try 1/2</button><button type="button" id="best">Use 1/3</button></div>
-        <p class="hint" id="format">Enter an integer fraction or a decimal. The curve is a guide. Calculations below use exact fractions.</p>
-      </div>
-    </div>
-    <div class="plot">
-      <svg viewBox="0 0 360 195" role="img" aria-labelledby="parTitle parDesc">
-        <title id="parTitle">Lower estimate for B against A’s fixed rank</title>
-        <desc id="parDesc">The positive part of the bound beats one eighth between one sixth and one half. The maximum is one sixth at b equal to one third.</desc>
-        <path d="M38 17V154H336M38 41H334" stroke="#acb7c4" fill="none"/>
-        <path d="M38 69.25H334" stroke="#244d88" stroke-width="2" stroke-dasharray="5 4"/>
-        <path d="M38 154Q136.667 -72 235.333 154H334" fill="none" stroke="#71426e" stroke-width="3"/>
-        <g font-size="13" fill="#192b36">
-          <text x="4" y="45">1/6</text><text x="4" y="74">1/8</text><text x="28" y="172">0</text><text x="126" y="172">1/3</text><text x="228" y="172">2/3</text><text x="327" y="172">1</text>
-          <text x="182" y="190" text-anchor="middle">comparison mass b</text><text x="225" y="34" fill="#71426e">B · lower bound</text><text x="260" y="63" fill="#244d88">A · exact</text>
-        </g>
-        <circle id="parPoint" cx="136.667" cy="41" r="6" stroke="#fff" stroke-width="2" fill="#71426e"/>
-      </svg>
-      <p id="lossProof" aria-live="polite">At b = 1/3 each misses 1/18. The lower bound on t is 1/6. B keeps at most 5/6. This proves a gap of at least 1/24.</p>
-    </div>
+  <div class="panel">
+   <h3>Read the rule with two fair signs</h3>
+   <table class="measure">
+    <caption>Joint masses of Y and D</caption>
+    <thead><tr><th scope="col">Score</th><th scope="col">D = +1</th><th scope="col">D = −1</th></tr></thead>
+    <tbody id="signs"><tr><th scope="row">Y = +1</th><td>1/8</td><td>3/8</td></tr><tr><th scope="row">Y = −1</th><td>3/8</td><td>1/8</td></tr></tbody>
+   </table>
+   <p id="contrast" class="reading" aria-live="polite">Variance of Y + D = 1. Variance of Y − D = 3. Difference divided by 4 = 1/2.</p>
+   <button class="live" type="button" id="swap">Try counting the same parts twice</button>
+   <p id="mistake">The second column is the remainder of each row.</p>
   </div>
-  <p class="takeaway">At 1/3, A keeps exactly 21/24 and B keeps at most 20/24. At 1/2 the estimate ties A. A weaker estimate can miss a real difference. We use the proven 1/3 bound throughout the rest of the lab.</p>
-  <p class="source"><a href="microscope-telescope-companion.pdf#page=2">The two subtractions</a> · <a href="microscope-telescope.pdf#page=9">Why each loses b²/2</a></p>
+ </div>
+ <p>Use the horizontal for the score Y = +1. For D = +1 ask the graph in one copy of the space and the vertical in the other. Average their contributions. Only the inputs sent to zero can satisfy the first question, and the vertical contributes zero. The top left cell is therefore (1 − r)/4. Complete both rows and columns to 1/2. Only equal signs give a nonzero sum, whose square is 4.</p>
+ <p class="consequence">Reading back, half the variance of the sum is the fraction of places lost. A zero at one depth can hide a rule that becomes visible at the next.</p>
+ <p class="links"><a href="microscope-telescope-companion.pdf#page=2">Two copies and a sign</a> · <a href="microscope-telescope.pdf#page=4">What survives a change of depth?</a></p>
 </section>
-<section id="address" tabindex="-1">
-  <p class="kicker">03 &nbsp; / &nbsp; Two cables, one display</p>
-  <h2>Which reading reveals the order?</h2>
-  <p>Hide one A and one B behind two sockets. AB means A on the left. Both use the same question list, depth and stages. The display gives only their sum. Equal thresholds hide the order. The one permitted change is to raise the left threshold so the positive rows shrink from 1/2 to 1/8. The reference stays at 1/2.</p>
-  <p>Prepare h layers. A separate column of size 3<sup>h</sup> goes to each row. The last column sends a common input of size 3<sup>h−1</sup> to all rows. Keep k layers by reading modulo 3<sup>k</sup>. For h = 2, tell 3 from zero modulo 9, then try modulo 3. Can the common input still give a signal?</p>
-  <div class="live probe">
-    <div class="controls">
-      <label>Top layer h<select id="height" aria-describedby="ranges"><option>2</option></select></label>
-      <label>Read depth k<select id="depth"><option>2</option></select></label>
-      <label>Left mass<select id="mass"><option value="8">1/8 · raised</option><option value="2">1/2 · equal</option></select></label>
-      <fieldset><legend>After the reference</legend><label><input type="checkbox" id="X" checked> X</label><label><input type="checkbox" id="Y" checked> Y</label><label><input type="checkbox" id="Z" checked> Z</label></fieldset>
-      <label>From i<select id="from"><option>1</option></select></label>
-      <label>To j<select id="to"><option>5</option></select></label>
-    </div>
-    <p class="hint" id="ranges">The lab offers 2 through 12 layers. The proof works at every integer h ≥ 2. Choosing a new panel keeps stages in range. Stage 0 precedes the first column.</p>
-    <div class="controls tools">
-      <button id="equal" type="button">Match thresholds</button><button type="button" id="shallow">Lose one layer</button><button type="button" id="omit">Omit Y</button><button type="button" id="size">Read a size</button><button type="button" id="late">Start at 2</button><button type="button" class="primary" id="reveal">Use the key reading</button>
-    </div>
-    <div id="addressReport" aria-live="polite">
-      <p class="caption" id="chosen"></p>
-      <div class="split work">
-        <div>
-          <p id="divisibility"></p>
-          <p id="suffix"></p>
-          <p id="work"></p>
-        </div>
-        <div class="display-panel">
-          <div class="band order-a"><span>AB sum</span><strong id="ab"></strong></div>
-          <div class="band order-b"><span>BA sum</span><strong id="ba"></strong></div>
-          <p id="separation"></p>
-        </div>
-      </div>
-      <p class="takeaway" id="count"></p>
-    </div>
+<section id="law" tabindex="-1" aria-labelledby="law-title">
+ <p class="kicker">03 &nbsp; / &nbsp; A junction of arithmetic and probability</p>
+ <h2 id="law-title">Let another object choose the cuts</h2>
+ <p>Someone brings four equally likely scores. As you lower a threshold, count how much of their distribution has entered. Use that fraction to select a nested subspace. Ask how much the graph side and the vertical side account for separately. Can two different decks have the same cost at the middle balance?</p>
+ <div class="live bar" role="group" aria-label="Score presets">
+  <button type="button" id="original">First deck</button><button type="button" id="changed">Same middle</button><button type="button" id="ties">A tie</button><button type="button" id="constant">All equal</button><button type="button" data-reset="deck">Reset</button>
+ </div>
+ <div class="panel">
+  <div class="live inputs" role="group" aria-label="Four equally likely integer scores">
+   <label for="card0">Score 1<input id="card0" type="number" min="-12" max="24" value="-3"></label>
+   <label for="card1">Score 2<input id="card1" type="number" min="-12" max="24" value="-1"></label>
+   <label for="card2">Score 3<input id="card2" type="number" min="-12" max="24" value="0"></label>
+   <label for="card3">Score 4<input id="card3" type="number" min="-12" max="24" value="4"></label>
   </div>
-  <div class="fallback"><p>Set h = k = 2, keep X, Y and Z, raise the left threshold and follow stage 1 into stage 5. Each first row starts with 1. In either channel the suffix X,Y,Z has rank t, leaving 1 − t. The sum is 2 minus the two triple ranks. At k = 1 the shared input vanishes and the sum is 1 in either order.</p></div>
-  <p>For a hand check, count k times the missing fractions in the rows filled by stage i. If the last column has arrived at full depth, add the intersection rank of the whole list and subtract the rank of the remaining rows. An empty list has rank one. A single positive has rank p and a pair p². The reference meets X or Z in rank zero and meets Y in p/2.</p>
-  <p>At two layers the 408 labels count two settings, two depths and 102 choices of list and ordered stages. Only a full list can leave exactly three positive rows after dropping the first. Moving from 2 to 5 misses that suffix even with all rows retained. Intervals give bounds, with no assumption that every intermediate value is realized.</p>
-  <p class="source"><a href="microscope-telescope.pdf#page=7">Rebuild the table</a> · <a href="microscope-telescope.pdf#page=16">Check both depth tables</a></p>
+  <p id="card-error" class="live caption" role="status">Use whole numbers from −12 to 24.</p>
+  <div class="live bar">
+   <label for="slots">Balance</label>
+   <select id="slots"><option value="1">1/4</option><option value="2" selected>1/2</option><option value="3">3/4</option></select>
+   <label for="scope">Map</label>
+   <select id="scope"><option value="full">Full rank</option><option value="window">Use section 02</option></select>
+  </div>
+  <p id="summary-deck" class="reading">Descending scores 4, 0, −1, −3. Balance 1/2. Map rank 1.</p>
+  <div class="two narrow">
+   <div>
+    <svg id="tent" viewBox="0 0 344 194" role="img" aria-label="Shortfall climbs to one quarter at half mass and returns to zero">
+     <path d="M37 15V157H317M37 29H317M37 93H317" stroke="#b6b9b6" fill="none"/>
+     <path id="tent-fill" d="M37 157L177 29L317 157Z" fill="#cae8df"/>
+     <path id="tent-line" d="M37 157L177 29L317 157" stroke="#126657" stroke-width="3" fill="none"/>
+     <g id="marks" fill="#943d2b"><circle cx="107" cy="93" r="5"/><circle cx="177" cy="29" r="5"/><circle cx="247" cy="93" r="5"/></g>
+     <g fill="#192b36" font-size="14"><text x="5" y="34">1/4</text><text x="16" y="161">0</text><text x="34" y="181">0</text><text x="94" y="181">1/4</text><text x="164" y="181">1/2</text><text x="234" y="181">3/4</text><text x="311" y="181">1</text></g>
+    </svg>
+    <p class="caption">Shortfall against upper mass. At positive rank the peak sits at the chosen balance. A tied score gives its dot zero weight in the cost.</p>
+   </div>
+   <div>
+    <p id="anchor">At balance 1/2 two positions are active. The graph and its spare supply 1/4. The other side supplies 0.</p>
+    <p>Use four coordinates. Give each side one spare. The requirement starts with the input and takes spares in order, graph side first. Only the input can need both sides.</p>
+   </div>
+  </div>
+  <p>Below the chosen mass, restrict every active coordinate by the same fraction. Above it, include the full requirement and the same fraction of everything left. Each side reaches 1/2 at the end. This gives the two columns A and B <em>before</em> subtracting.</p>
+  <table class="measure">
+   <caption>Each price term is (upper mass − A − B) × gap to the next score.</caption>
+   <thead><tr><th>Mass</th><th>A</th><th>B</th><th>Shortfall</th><th>Gap</th><th>Term</th></tr></thead>
+   <tbody id="reports"><tr><td>1/4</td><td>1/8</td><td>0</td><td>1/8</td><td>4</td><td>1/2</td></tr><tr><td>1/2</td><td>1/4</td><td>0</td><td>1/4</td><td>1</td><td>1/4</td></tr><tr><td>3/4</td><td>3/8</td><td>1/4</td><td>1/8</td><td>2</td><td>1/4</td></tr></tbody>
+  </table>
+  <p class="reading" id="total" aria-live="polite">Cost C = 1/2 + 1/4 + 1/4 = 1.</p>
+ </div>
+ <p>To repair the reports, each gap needs at least the missing mass to cross it. Giving each side half the missing amount at every level works simultaneously. Its increments are nonnegative because each separate report gains at most the increase in total mass. This attains the lower bound.</p>
+ <p class="links"><a href="microscope-telescope-companion.pdf#page=3">Check the three gaps</a> · <a href="microscope-telescope.pdf#page=15">Why the repair is optimal</a> · <a href="microscope-telescope.pdf#page=13">Why repetition matters</a></p>
 </section>
-<section id="display" tabindex="-1">
-  <p class="kicker">04 &nbsp; / &nbsp; Free reading at the key address</p>
-  <h2>Label the two cables</h2>
-  <p>Use the top layer, the full panel and the comparison from 1 to 5 with the left threshold raised. Write the loss as L = 1536 × (h − displayed sum). The factor 1536 makes the interval endpoints whole numbers. Try a loss of 300, then 230. Can either order explain what you saw?</p>
-  <div class="cards">
-    <div><h3>Left · raised</h3><p>A loses 1536 × (1/8)³ = <b>3</b>.</p><p>B loses <b>0 to 24</b>, bounded above by the pair (1/8)².</p></div>
-    <div><h3>Right · unchanged</h3><p>A loses 1536 × (1/2)³ = <b>192</b>.</p><p>B loses <b>256 to 384</b> by the comparison and the pair bound.</p></div>
+<section id="return" tabindex="-1" aria-labelledby="return-title">
+ <p class="kicker">04 &nbsp; / &nbsp; Turn the instrument around</p>
+ <h2 id="return-title">What if you see only the prices?</h2>
+ <p>Keep the deck secret. Ask for the price at all three balances. Could you recover the four scores? Could you recover their average? Compare the first deck with −3, −1, 1, 3 to see what one price misses.</p>
+ <div class="two">
+  <div class="panel">
+   <h3>Use the map to read the deck</h3>
+   <div class="live bar"><button type="button" id="blind">Deal a hidden deck</button><button type="button" id="uncover" hidden>Show the reconstruction</button><button type="button" id="release" hidden>Use section 03 again</button></div>
+   <p class="caption" id="deal" role="status"></p>
+   <table>
+    <caption id="sweep-caption">Map of rank 1 from section 03</caption>
+    <thead><tr><th>Balance</th><th>1/4</th><th>1/2</th><th>3/4</th></tr></thead>
+    <tbody id="sweep"><tr><th>Price</th><td>4/3</td><td>1</td><td>1</td></tr><tr><th>Profile</th><td>1</td><td>1</td><td>3/4</td></tr></tbody>
+   </table>
+   <p>Multiply each price by 4α(1 − α), with α the column balance, and divide by the known rank. Put a zero at each end. Multiply each successive difference by four.</p>
+   <p id="back" class="reading" aria-live="polite">Centered scores 4, 0, −1, −3.</p>
+   <div class="live bar"><button type="button" id="shift">Add 5 to all</button><button type="button" id="unshift">Subtract 5</button><a href="#law">Edit scores</a></div>
+   <p id="translation" class="caption">Adding the same number to all four scores preserves every gap. The prices alone do not identify a location.</p>
   </div>
-  <div class="split">
-    <div>
-      <p>AB has L between 259 and 387. BA has L between 192 and 216. The gap is 43 scaled units. If you know an upper bound on the absolute error of L, it must be below 43/2 for this uniform guarantee.</p>
-      <div class="live">
-        <div class="controls"><label>Scaled loss L<input id="signal" class="short" value="300" type="text" maxlength="24" autocomplete="off"></label><label>Error bound on L<input id="error" class="short" value="0" type="text" maxlength="24" autocomplete="off"></label></div>
-        <div class="controls"><button id="example" type="button">300</button><button id="bad" type="button">230</button><button id="tie" type="button">Touching bounds</button><button type="button" id="restore" class="primary" hidden>Set key reading</button></div>
-        <p class="hint">Enter fractions or decimals. These examples select the key reading. Error applies to the final sum in scaled units.</p>
-      </div>
-    </div>
-    <div class="plot">
-      <svg viewBox="0 0 360 165" role="img" aria-label="Loss scale from 160 to 400. BA fits 192 to 216. AB fits 259 to 387. The midpoint is 237.5.">
-        <defs><pattern id="diag" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#f3e8f1"/><path d="M0 6L6 0" stroke="#71426e" stroke-width="2"/></pattern></defs>
-        <path d="M20 113H340M20 109V118M100 109V118M180 109V118M260 109V118M340 109V118" fill="none" stroke="#192b36"/>
-        <rect x="62.667" width="32" y="62" height="27" fill="url(#diag)" stroke="#71426e"/>
-        <rect x="152" width="170.667" y="62" height="27" fill="#244d88"/>
-        <path d="M94.667 54V45H152V54M123.333 45V113" stroke="#196e70" stroke-dasharray="4 2" fill="none"/>
-        <g text-anchor="middle" font-size="13" fill="#192b36"><text x="79" y="35" fill="#71426e">BA</text><text x="123.333" y="35" fill="#196e70">43</text><text x="237" y="80" font-weight="700" fill="white">AB</text><text x="20" y="133">160</text><text x="100" y="133">220</text><text x="180" y="133">280</text><text x="260" y="133">340</text><text x="340" y="133">400</text><text x="180" y="155">scaled loss L</text></g>
-        <g id="signalMarker" fill="#943d2b" transform="translate(206.667 0)"><path d="M-6 43H6L0 54Z"/><path d="M0 55V112" stroke="#943d2b" stroke-width="2"/></g>
-      </svg>
-      <p id="decision" aria-live="polite">L = 300 fits AB alone. L = 230 fits neither order with exact data. At 237.5 and an error allowance of 21.5 the two expanded intervals touch.</p>
-    </div>
+  <div class="panel">
+   <h3>Predict an unmeasured pair</h3>
+   <p>Take two maps and two decks. Keep the same balance and four coordinates throughout the table. This table always uses the visible scores from section 03 in its first deck column. The second always uses −3, −1, 0, 4.</p>
+   <table>
+    <caption id="pair-caption">Prices at balance 1/2</caption>
+    <thead><tr><th>Map</th><th>Yours</th><th>Fixed</th></tr></thead>
+    <tbody id="rectangle"><tr><th>Full</th><td>1</td><td>1</td></tr><tr><th>§02</th><td>1/2</td><td>1/2</td></tr></tbody>
+   </table>
+   <p>Divide the bottom left by the top left to recover the second map’s active fraction. Multiply by the top right. Predict the missing cell before revealing it.</p>
+   <button class="live" type="button" id="reveal">Reveal lower right</button>
+   <p id="forecast" class="reading" aria-live="polite">Prediction 1/2 × 1 = 1/2. The direct repair gives 1/2.</p>
+   <p class="caption">The rule works because each price is a product of a map factor and a law factor. Try a constant deck. Can the left column tell you anything about the map?</p>
   </div>
-  <p class="source"><a href="microscope-telescope-companion.pdf#page=3">Try the cards by hand</a> · <a href="microscope-telescope.pdf#page=9">Theorem 8.1</a></p>
+ </div>
+ <p class="consequence">A known map becomes a way to study a distribution. A known distribution can measure the map. A zero rank erases the first signal. Constant scores erase the second.</p>
+ <p class="links"><a href="microscope-telescope-companion.pdf#page=4">Reverse the calculation</a> · <a href="microscope-telescope.pdf#page=16">General laws, calibration and error</a></p>
 </section>
-<section id="scale" tabindex="-1">
-  <p class="kicker">05 &nbsp; / &nbsp; A separate test at two levels</p>
-  <h2>How far must the threshold move?</h2>
-  <p>Try stopping at one quarter instead of one eighth. Does the sum still tell the two orders apart? This experiment uses the key reading only. Set the left mass p and an error e on the whole sum, both in ordinary units. The right mass stays at one half. The earlier controls are independent.</p>
-  <div class="split">
-    <div>
-      <div class="live">
-        <div class="controls">
-          <label>Left mass p<input class="short" id="leftCut" type="text" maxlength="24" value="1/4" spellcheck="false"></label>
-          <label>Allowed error e<input class="short" id="allowance" type="text" maxlength="24" value="0" spellcheck="false"></label>
-        </div>
-        <div class="controls tools">
-          <button type="button" data-mass="1/8">1/8</button><button type="button" data-mass="1/4">1/4</button>
-          <button type="button" data-mass="0.233">0.233</button><button type="button" data-mass="0.234">0.234</button>
-          <button type="button" data-mass="1/8" data-error="43/3072">Tie at 1/8</button>
-        </div>
-      </div>
-      <p id="safeDecision" class="takeaway" aria-live="polite">At p = 1/4 and e = 0 there is no guarantee. At 1/8 the least gap is 43/1536 and the error must stay below 43/3072.</p>
-    </div>
-    <div class="plot">
-      <svg viewBox="0 0 370 180" role="img" aria-labelledby="scaleTitle scaleDesc">
-        <title id="scaleTitle">Mass and allowed error for uniform recovery</title>
-        <desc id="scaleDesc">For positive mass the allowed error is below a curve that starts at 1/48 and ends at zero near 0.23309. The point at one quarter is outside.</desc>
-        <defs><clipPath id="underAxis"><rect x="33" y="22" width="305" height="114"/></clipPath></defs>
-        <path d="M34 28H334 M109 28V136 M184 28V136 M259 28V136" stroke="#b8c4c9" stroke-dasharray="4 4" fill="none"/>
-        <g clip-path="url(#underAxis)">
-          <path d="M34 136V28 C134 28 234 244 334 352 H34Z" fill="#d3efeb"/>
-          <path d="M34 28 C134 28 234 244 334 352" stroke="#196e70" stroke-width="2.5" fill="none"/>
-        </g>
-        <path d="M34 15V136H345" stroke="#193a50" stroke-width="1.5" fill="none"/>
-        <g fill="#193a50" font-size="13" text-anchor="middle">
-          <text x="20" y="13">e</text><text x="15" y="33">1/48</text><text x="23" y="141">0</text>
-          <text x="109" y="157">1/8</text><text x="184" y="157">1/4</text>
-          <text x="259" y="157">3/8</text><text x="334" y="157">1/2</text><text x="356" y="141">p</text>
-          <text x="82" y="115">Safe</text><text x="254" y="78">No guarantee</text>
-        </g>
-        <circle cx="173.853444" cy="136" r="3.4" fill="white" stroke="#196e70" stroke-width="2"/>
-        <circle id="scalePoint" cx="184" cy="136" r="5.3" fill="#862b63" stroke="white" stroke-width="1.6"/>
-      </svg>
-      <p>Recovery for every local model requires <b>2e &lt; 1/24 − p²(1 − p)</b>. The curve itself is excluded. The exact fractions decide close calls.</p>
-    </div>
+<section id="cycle" tabindex="-1" aria-labelledby="cycle-title">
+ <p class="kicker">05 &nbsp; / &nbsp; The telescope</p>
+ <h2 id="cycle-title">Can the way a signal fades reveal a loop?</h2>
+ <p>Join four vertices. A positive edge requires equal values at its ends, a negative one opposite values. Follow a loop with an odd number of negative edges. A value must come back as its opposite. Over the rationals it has to be zero. In arithmetic modulo two the sign disappears.</p>
+ <div class="two">
+  <div class="panel">
+   <svg id="network" viewBox="0 0 320 188" role="img" aria-label="Square with negative edge AB and positive diagonal AC">
+    <g fill="none" stroke-width="3" stroke="#166b61"><path class="negative" id="edge0" d="M53 39H267"/><path id="edge1" d="M267 39V149"/><path id="edge2" d="M267 149H53"/><path id="edge3" d="M53 149V39"/><path id="edge4" d="M53 39L267 149"/></g>
+    <g font-size="18" font-weight="600" fill="#192b36" text-anchor="middle">
+     <text x="160" y="27" id="edge-label0">−</text><text x="288" y="101" id="edge-label1">+</text><text x="160" y="175" id="edge-label2">+</text><text x="31" y="101" id="edge-label3">+</text><text x="171" y="88" id="edge-label4">+</text>
+    </g>
+    <g fill="#112f40"><circle cx="53" cy="39" r="17"/><circle cx="267" cy="39" r="17"/><circle cx="267" cy="149" r="17"/><circle cx="53" cy="149" r="17"/></g>
+    <g text-anchor="middle" font-size="15" fill="#fff"><text x="53" y="44">A</text><text x="267" y="44">B</text><text x="267" y="154">C</text><text x="53" y="154">D</text></g>
+   </svg>
+   <div class="live bar" role="group" aria-label="Set negative edges">
+    <button type="button" data-edge="0">AB −</button><button type="button" data-edge="1">BC +</button><button type="button" data-edge="2">CD +</button><button type="button" data-edge="3">DA +</button><button type="button" data-edge="4">AC +</button>
+   </div>
+   <div class="live bar"><label><input type="checkbox" id="chord" checked> Include diagonal AC</label><button type="button" data-reset="graph">Reset</button></div>
   </div>
-  <h3>Make both readings with the same squares</h3>
-  <p id="scaleProof">Take B’s raised triple to be 11/192 and its central triple to be 1/6. AB and BA each lose 35/192. Every other reading also agrees.</p>
-  <div id="wordTable">
-    <p>Give each square three letters. O means outside, M belongs only at the start and H stays in when the threshold rises. Use each count once per <em>ordered word</em>. For instance HMO and MOH each use the entry in row 2 under “1 H”.</p>
-    <table class="weights">
-      <caption>Counts for B on <strong id="squares">576</strong> squares</caption>
-      <thead><tr><th scope="col">In at start</th><th scope="col">0 H</th><th scope="col">1 H</th><th scope="col">2 H</th><th scope="col">3 H</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">0</th><td id="weight00">48</td><td></td><td></td><td></td></tr>
-        <tr><th scope="row">1</th><td id="weight10">49</td><td id="weight11">47</td><td></td><td></td></tr>
-        <tr><th scope="row">2</th><td id="weight20">0</td><td id="weight21">23</td><td id="weight22">2</td><td></td></tr>
-        <tr><th scope="row">3</th><td id="weight30">24</td><td id="weight31">12</td><td id="weight32">1</td><td id="weight33">33</td></tr>
-      </tbody>
-    </table>
-    <p><span id="pairCount">At one quarter count HHO, HHM and HHH. They give 2 + 1 + 33 = 36 of 576 squares, exactly the pair rank 1/16. Only 33 stay in all three rows.</span> These models meet the two-level rules. A further comparison excludes them from the full family of normal cuts.</p>
+  <div>
+   <h3>Retain edges independently</h3>
+   <div class="live stack"><label for="keep">Survival probability p <output id="keep-value" for="keep">1/2</output></label><input type="range" min="0" max="10" value="5" id="keep"></div>
+   <p id="loops">Negative loops ABC, ABCD. The first term at small p is p³.</p>
+   <p id="signal" class="reading" aria-live="polite">At p = 1/2, the expected rank gap is 5/32.</p>
+   <p>Try removing AC. Now all four sides must survive to give a signal. Restore AC and take the minus off AB. Put it on the diagonal. Two short loops can trigger the signal. Can you add their probabilities directly?</p>
+   <p id="overlap" class="caption">The two loop events overlap when all five edges survive. Count that case once.</p>
   </div>
-  <p class="source"><a href="microscope-telescope-companion.pdf#page=4">Count the squares</a> · <a href="microscope-telescope.pdf#page=10">The exact boundary</a> · <a href="microscope-telescope.pdf#page=11">Construct the models</a></p>
+ </div>
+ <p>The signed incidence map loses one rank per connected component containing a negative loop when passing to the two-element field. Here all loops meet. Check every retained subset by summing its probability once if it contains any negative loop. The earliest power counts shortest negative loops. Its coefficient need not tell you where they are.</p>
+ <p>One way back to probability uses a fair pair of scores ±1, balance 1/2 and ten coordinates. The map has four rows and at most five columns. The expected price difference is <strong id="network-price">1/32</strong>, one fifth of the rank gap.</p>
+ <p class="links"><a href="microscope-telescope.pdf#page=7">Why the graph changes the experiment</a></p>
 </section>
-<section id="lines" tabindex="-1">
-  <p class="kicker">06 &nbsp; / &nbsp; A test beyond the display</p>
-  <h2>Can three lines take less space?</h2>
-  <p>At one quarter the sheet has 48 empty squares out of 576. Together the rows cover 11/12. A second comparison in the Absolute Shtuka allows at most 5/6. Can you save one dimension in twelve without changing the intersections?</p>
-  <p>Work in three blocks of four dimensions. The first two blocks contribute 3 and 4 to the span. In the last block D the three rows all contain a direction d. Their extra directions are a, c and a line you choose. Start with b. Predict what happens if you replace it by a or by a + c.</p>
-  <div class="split">
-    <div>
-      <div class="live controls">
-        <label>Third direction in D<select id="thirdLine">
-          <option value="3">b</option><option value="10" selected>a + c</option>
-          <option value="1">a</option><option value="9">c</option><option value="19">a + 2c</option>
-          <option value="4">a + b</option><option value="7">a + 2b</option>
-          <option value="12">b + c</option><option value="21">b + 2c</option>
-          <option value="13">a + b + c</option><option value="22">a + b + 2c</option>
-          <option value="16">a + 2b + c</option><option value="25">a + 2b + 2c</option>
-        </select></label>
-        <button type="button" id="outside">Try b</button>
-        <button type="button" id="repeatLine">Try a</button>
-        <button type="button" id="tilt">Try a + c</button>
-      </div>
-      <p>Arithmetic wraps around after three. Every line through zero has three points. The top row of the grid is the line of a, and the first column is the line of c.</p>
-      <p id="lineAnswer" class="takeaway" aria-live="polite">With a + c the D block spans 3 dimensions. The total rank is (3 + 4 + 3)/12 = 5/6. Pass. With b the rank is 11/12. With a one pair shares too much.</p>
-    </div>
-    <div class="plot">
-      <table class="plane" aria-label="The nine vectors in the plane of a and c">
-        <caption>Plane generated by a and c</caption>
-        <tbody>
-          <tr><td class="onLine" data-vector="0">0</td><td data-vector="1">a</td><td data-vector="2">2a</td></tr>
-          <tr><td data-vector="9">c</td><td class="onLine" data-vector="10">a + c</td><td data-vector="11">2a + c</td></tr>
-          <tr><td data-vector="18">2c</td><td data-vector="19">a + 2c</td><td class="onLine" data-vector="20">2a + 2c</td></tr>
-        </tbody>
-      </table>
-      <p id="planePoints">The three outlined cells lie on the line through a + c.</p>
-    </div>
+<section id="hole" tabindex="-1" aria-labelledby="hole-title">
+ <p class="kicker">06 &nbsp; / &nbsp; From fluctuations to homology</p>
+ <h2 id="hole-title">How much survives two maps?</h2>
+ <p>In the starting configuration, feed t into the pair (0, bt). Send a pair (x, y) to ax. This composite vanishes. Homology keeps what the second map kills, after removing everything supplied by the first. Over the rationals the two parts exactly cancel for positive a and b. At a prime, either part can change.</p>
+ <div class="panel">
+  <p id="composite" class="reading">t → (0, 9t) &nbsp; &nbsp; (x, y) → 3x &nbsp; &nbsp; Composite = 0</p>
+  <div class="live bar">
+   <button type="button" id="paper-chain">Paper example</button>
+   <label for="other">Multiplier b</label><select id="other"><option>1</option><option>2</option><option>3</option><option>6</option><option selected>9</option><option>25</option><option>49</option></select>
+   <label><input type="checkbox" id="broken"> Put bt in the first coordinate</label>
+   <button type="button" data-reset="chain">Reset</button>
   </div>
-  <h3>Check the intersections before accepting a line</h3>
-  <p>Call the rows X, Y and Z in that order. Each pair should share only d. The reference is spanned by a + b and c + d. It must miss Z except at zero. The larger auxiliary cut in D is spanned by a, c and d. It must contain all of Z.</p>
-  <p id="sameLine">X and Y each meet Z in dimension 1. The reference meets Z in dimension 0. The larger auxiliary cut meets Z in dimension 2.</p>
-  <p>With a + c the two comparison cuts pass the central checks. Moving X alone exposes a further difference. The part of the raised row between the two cuts has rank p/3. The full normal law requires strictly less for 0 &lt; p &lt; 1/2. This extra test is unavailable on the original display.</p>
-  <p class="source"><a href="microscope-telescope-companion.pdf#page=4">Try the grid on paper</a> · <a href="microscope-telescope.pdf#page=13">See the three blocks</a> · <a href="microscope-telescope.pdf#page=14">Why another test fails</a></p>
+  <p id="from-map">Section 02 supplies a = 3, prime 3 and depth 2.</p>
+  <table>
+   <caption>Use four coordinates per map and a fair pair of scores ±1.</caption>
+   <thead><tr><th>Map</th><th>Image length</th><th>Lost</th><th>Rise in variance</th></tr></thead>
+   <tbody id="chains"><tr><th>In</th><td>0</td><td>2</td><td>1</td></tr><tr><th>Out</th><td>1</td><td>1</td><td>1/2</td></tr></tbody>
+  </table>
+  <p id="homology" class="reading" aria-live="polite">Length 4 − 1 − 0 = 3. The two variance changes predict 2 × (1 + 1/2) = 3.</p>
+ </div>
+ <p>Try moving the incoming image. The individual measurements survive, but an integer complex requires a zero composite before reduction. A coincidence at one finite depth cannot supply that assumption. <a href="#depth">Change the depth or multiplier a</a>. To match the example in the paper up to exchanging coordinates, use a = 9, b = 3, base three and depth two.</p>
+ <p class="links"><a href="microscope-telescope.pdf#page=17">Two rank losses in one degree</a></p>
 </section>
-<section id="search" tabindex="-1">
-  <p class="kicker">07 &nbsp; / &nbsp; A separate search experiment</p>
-  <h2>Find one B among many copies of A</h2>
-  <p>Return to a raised mass of 1/8. Give each position a binary label starting at zero. For each digit raise the thresholds exactly where that digit is one. Use the key address for every sum. Suppose you knew the all-A survival F. In little units the extra loss is 1536 × (F − S). If B is raised it is at most 24 − 3 = 21. Otherwise it is at least 256 − 192 = 64.</p>
-  <p>Read one for a low result and zero for a high result. Five positions need three digits. Predict the cable for high, low, high before checking the rows below. Try changing the number of cables from eight to nine. Why does one extra row appear?</p>
-  <div class="live probe">
-    <div class="controls">
-      <label>Cables n<select id="n"><option>5</option></select></label>
-      <label>B at position<select id="site"><option>3</option></select></label>
-      <label>Finite test d<select id="copies"><option>4</option><option>5</option><option>6</option></select></label>
-      <button type="button" id="hideSite">Hide position</button>
-      <button type="button" id="quiz">Try another</button>
-      <button type="button" id="five">Reset five</button>
-    </div>
-    <p id="searchPlan"></p>
-    <div class="masks" id="masks"></div>
-    <div class="controls"><label>Your position<input id="guess" type="text" maxlength="3" class="short" inputmode="numeric" autocomplete="off" placeholder="1 to n"></label><button type="button" id="check" class="primary">Check answer</button></div>
-    <p id="found" aria-live="polite"></p>
+<section id="witness" tabindex="-1" aria-labelledby="witness-title">
+ <p class="kicker">07 &nbsp; / &nbsp; From shared information to geometry</p>
+ <h2 id="witness-title">Would one explanation work for all three?</h2>
+ <p>Pick three independent pairs of fair bits x, y and z. Give two readers xy and xz. A third sees either yz or x followed by the bitwise sum of y and z modulo two. Each report contains four bits. Any two recover all six. Is there a bit that every reader can recover alone?</p>
+ <div class="panel">
+  <div class="live stack"><label for="budget">Budget for a common witness <output id="budget-value" for="budget">5/12</output></label><input type="range" id="budget" min="0" max="9" value="5"></div>
+  <div class="live bar"><button type="button" id="early">Just before</button><button type="button" id="birth">At 1/3</button><button type="button" id="full">At 1/2</button><button type="button" data-reset="loop">Reset</button></div>
+  <div class="two narrow">
+   <div>
+    <h3>Only the pairs share a block</h3>
+    <svg viewBox="0 0 280 173" role="img" id="dyad" aria-label="Three edges, no common face">
+     <path d="M140 39L43 131H237Z" fill="none" stroke="#126657" stroke-width="3"/>
+     <g fill="#943d2b"><circle cx="140" cy="39" r="6"/><circle cx="43" cy="131" r="6"/><circle cx="237" cy="131" r="6"/></g>
+     <g font-size="16" text-anchor="middle" fill="#192b36"><text x="140" y="23">xy</text><text x="43" y="156">xz</text><text x="237" y="156">yz</text></g>
+    </svg>
+    <p class="reading" id="row-d">Outline only. The hole lasts 1/6.</p>
+    <p>The first two know x. The third is independent of x. No nonconstant feature is common to all. The best joint witness needs budget 1/2.</p>
+   </div>
+   <div>
+    <h3>All three share x</h3>
+    <svg viewBox="0 0 280 173" role="img" id="triad" aria-label="Three edges and a filled face">
+     <path d="M140 39L43 131H237Z" fill="#b2ded1" stroke="#126657" stroke-width="3"/>
+     <g fill="#943d2b"><circle cx="140" cy="39" r="6"/><circle cx="43" cy="131" r="6"/><circle cx="237" cy="131" r="6"/></g>
+     <g font-size="16" text-anchor="middle" fill="#192b36"><text x="140" y="23">xy</text><text x="43" y="156">xz</text><text x="211" y="156">x(y ⊕ z)</text></g>
+    </svg>
+    <p class="reading" id="row-t">Filled. The hole lasts 0.</p>
+    <p>All know x. The pair witness at cost 1/3 can be chosen to serve all three. The face arrives along with its edges.</p>
+   </div>
   </div>
-  <div class="fallback"><p>Five labels are 000, 001, 010, 011 and 100. High, low, high gives 010 and hence position 3. With eight positions three bits still suffice. A ninth needs four.</p></div>
-  <p>Here each raised B loses d little units and each unchanged B loses 64d in a finite matrix model. A loses 3 or 192. These are reproducible examples. The decision proof uses bounds only. The decoder receives the sums and masks. Position numbers start at one. A single position needs no measurements.</p>
-  <p class="source"><a href="microscope-telescope.pdf#page=14">Why adaptive choices cannot use fewer sums</a> · <a href="src/rust/README.md">Check the finite model</a></p>
+  <p class="caption" aria-live="polite" id="comparison">At 5/12 only the first triangle has a hole.</p>
+ </div>
+ <p>Each allowed group must have one path in Ω′ whose weakest normal correlation with the reports is at least 1/√(1 + budget). A point denotes one report, an edge a pair, a filled face a common witness for all three. The paper derives the thresholds from the paths. Entropies alone would give the same answers in both rows.</p>
+ <p class="consequence">The distinction returns as a prediction about a rare intersection of three high cuts. Its logarithmic rates are 3/2 and 4/3. Their difference equals the extra lifetime in these examples. For general paths a witness gives a one-sided bound.</p>
+ <p class="links"><a href="microscope-telescope.pdf#page=8">From bits to a loop</a> · <a href="microscope-telescope.pdf#page=18">Why a joint distribution needs proof</a></p>
 </section>
-<section id="reach" tabindex="-1">
-  <p class="kicker">08 &nbsp; / &nbsp; Back to the original questions</p>
-  <h2>What does one sum say about a distant threshold?</h2>
-  <p>Now raise all three positive thresholds on the first cable together. Write M(u) for their common rank and Q(u) for the upper tail of a standard normal variable. The rate measures the limit of −2 log M(u) / u² as u grows. A single question has rate one.</p>
-  <p class="takeaway" id="prediction">The exact example L = 300 selects A on the left and predicts rate three under the marked family assumptions. A BA reading would predict two.</p>
-  <div class="cards">
-    <div><h3>A · rate three</h3><p>M(u) = Q(u)³. Each of the three questions adds a factor of Q(u).</p></div>
-    <div><h3>B · rate two</h3><p>Choose c with Q(c) = 1/8. A common high cut gives (5/8) Q(√2 u + c) ≤ M(u) ≤ Q(u)². Both ends have rate two.</p></div>
+<section id="metric" tabindex="-1" aria-labelledby="metric-title">
+ <p class="kicker">08 &nbsp; / &nbsp; The whole family</p>
+ <h2 id="metric-title">Can fifteen correct prices fit one picture?</h2>
+ <p>Give each of six objects its own distribution on a line. Try to make all fifteen transport distances match the prices below. Inside either row all three pairs cost two units each. Between rows all nine pairs cost one unit each. Can one distribution per object work?</p>
+ <div class="two">
+  <div class="panel">
+   <h3>Try a single cut</h3>
+   <p>A cut divides the six objects into selected and unselected. Count a pair if it crosses the cut. Choose any subset, including none or all six.</p>
+   <div class="live choices" role="group" aria-label="Choose a subset of the six objects">
+    <button type="button" data-point="0">A1</button><button type="button" data-point="1">A2</button><button type="button" data-point="2">A3</button>
+    <button type="button" data-point="3">B1</button><button type="button" data-point="4">B2</button><button type="button" data-point="5">B3</button>
+   </div>
+   <p id="picks">Selected A1, A2 and B1.</p>
+   <table>
+    <caption>Pair sums within and across rows</caption>
+    <thead><tr><th>Source</th><th>Within</th><th>Across</th></tr></thead>
+    <tbody><tr><th>This cut</th><td id="within">4</td><td id="across">5</td></tr><tr><th>Target</th><td>12</td><td>9</td></tr></tbody>
+   </table>
+   <p id="cut" class="reading" aria-live="polite">Across − within = 5 − 4 = (2 − 1)² = 1.</p>
+   <div class="live bar"><button type="button" id="balanced">One each</button><button type="button" data-reset="six">Reset</button></div>
   </div>
-  <p>This prediction needs the comparison law at all thresholds. Each of the three rows can miss at most one eighth of the common high cut. At least five eighths of that cut remain. Two readings alone cannot establish a tail law.</p>
-  <h3>What would make it easier?</h3>
-  <p>Reset h = k = 2 with half-size cuts and remove the reference. The final total becomes 2 + t, so a single size suffices. Or allow a different address for each cable. Starting one side at stage zero silences it. The 408-reading conclusion assumes a synchronized sum.</p>
-  <p class="source"><a href="microscope-telescope.pdf#page=15">Rate proof</a> · <a href="microscope-telescope.pdf#page=18">Change the rules</a> · <a href="src/lean/results.csv">Proof index</a> · <a href="#question">Return to the strips</a></p>
+  <div>
+   <h3>A limit on every choice at once</h3>
+   <p>If i and j are the selected counts in rows A and B, the difference is (i − j)². This is always nonnegative. So is every positive mixture of such tests. Distances between line laws are exactly of this type. At each location, cut the six cumulative probabilities at each possible height and integrate.</p>
+   <p class="consequence">The desired difference is 9 − 12 = −3. The six objects cannot have one fixed line law each. The individual two-object repairs still work.</p>
+   <p>These are binary matrices acting by even and odd permutations of the three nonzero vectors of length two. In dimension k use the upper left block and zeros elsewhere. A unit is 1/k. The best expansion without shrinking any distance on the six objects is 4/3.</p>
+  </div>
+ </div>
+ <div class="panel">
+  <h3>What does an entire matrix space cost?</h3>
+  <div class="live stack"><label for="order">Matrix order k <output id="order-value" for="order">3</output></label><input type="range" id="order" min="2" max="8" value="3"></div>
+  <p id="stretch" class="reading" aria-live="polite">At k = 3 the factor for all matrices is 12/7. The six still require 4/3.</p>
+  <p>For each matrix B, record every bit yᵀBx in the same order of vector pairs. Displace one ordered atom for every 1. A rank-one difference changes a quarter of the bits. A full-rank difference changes a fraction (1 − 2⁻ᵏ)/2. Scale the latter to one. The rank-one pairs then show the maximal expansion. The paper cites the independent lower bound.</p>
+ </div>
+ <p class="links"><a href="microscope-telescope.pdf#page=10">Where the prices come from</a> · <a href="microscope-telescope.pdf#page=18">The six and the full family</a></p>
+</section>
+<section id="notes" tabindex="-1" aria-labelledby="notes-title">
+ <p class="kicker">09 &nbsp; / &nbsp; Reading the result</p>
+ <h2 id="notes-title">What would survive the trip back?</h2>
+ <p>Pick one junction. Name the two inputs, the shared construction and the conclusion you could check in the other field. Change one input. Finally try to break the inference by deleting an assumption. A rank without depth, a price without calibration and a boundary without its neighbor each leave different questions unanswered.</p>
+ <div class="panel">
+  <h3>Bring the whole network to a new junction</h3>
+  <p>Take the <a href="#cycle">network from section 05</a> and the <a href="#law">visible deck from section 03</a>. Fix the balance at 1/2 and keep ten coordinates. The graph determines an expected rank gap G. The deck determines K, the excess of the top half above the mean, divided by four. What would make a real cycle invisible?</p>
+  <div class="live bar"><button type="button" id="restore-law">First deck</button><button type="button" id="erase-law">Make scores equal</button><button type="button" id="restore-graph">Initial network</button></div>
+  <p class="caption" id="summary-link">The deck has −3, −1, 0, 4. Retention is 1/2. The negative loops are ABC and ABCD.</p>
+  <p class="reading" id="common" aria-live="polite">G = 5/32, K = 1. The expected price difference is 2KG/5 = 1/16.</p>
+  <p id="diagnosis">With K positive the price gap gives G back. Making every score equal would erase the network signal while leaving the loops in place.</p>
+ </div>
+ <h3 class="last">Zoom back in</h3>
+ <p>Set aside random deletion. Keep the path AB, BC, CD. Add just one missing edge at a time. Each run has a unique cycle. Compare the rational price with the price modulo two. With any fixed nonconstant deck, different prices mean a negative cycle. You need only the answer “equal” or “different”.</p>
+ <table>
+  <caption>One comparison per extra edge, keeping the same deck in both fields</caption>
+  <thead><tr><th>Edge</th><th>Rational</th><th>Mod 2</th><th>Cycle</th><th>Sign read</th></tr></thead>
+  <tbody id="read-signs"><tr><td>DA</td><td>8/5</td><td>6/5</td><td>ABCD</td><td>−</td></tr><tr><td>AC</td><td>8/5</td><td>6/5</td><td>ABC</td><td>−</td></tr></tbody>
+ </table>
+ <div class="live bar"><button type="button" id="switch-a">Reverse signs at A</button><a href="#cycle">Inspect the edges</a></div>
+ <p id="tree-signs" aria-live="polite">Current signs AB −, BC +, CD +, DA +, AC +. In coordinates where the path is positive, DA and AC are both negative.</p>
+ <p>Every cycle through A uses two of its edges. Reversing both preserves the cycle product. Individual edge signs can change while the reports stay fixed. <a href="microscope-telescope.pdf#page=12">Read the reconstruction proof</a>.</p>
+ <h3 class="last">Three questions for a different pair of theories</h3>
+ <ol><li>Which property disappears on the way to a coarser description?</li><li>What can a second object change about the observation?</li><li>Which conclusion would you now test back in the first theory?</li></ol>
+ <p>The displays use explicit finite calculations or the exact formulas proved or cited in the article. Fractions show the reduced values on the indicated grids. Long residue lists show only the beginning and their total size. The witnesses and their limiting rates use the paper’s assumptions on Ω′. No interactive control constructs that object or estimates an infinite limit from samples.</p>
+ <p class="links"><a href="microscope-telescope.pdf#page=10">Explore further junctions</a> · <a href="microscope-telescope.pdf#page=21">Proof scope</a> · <a href="src/lean/results.csv">Proof index</a> · <a href="README.md">Independent checks</a> · <a href="#question">Return to the moves</a></p>
 </section>
 </main>
 <footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
 <script>"use strict";
-// Arithmetic is exact. Only drawing coordinates are converted to pixels.
-const experiment = (() => {
-  class Fraction {
-    constructor(n, d = 1n) {
-      n = BigInt(n); d = BigInt(d);
-      if (d <= 0n) throw RangeError("Use a positive denominator.");
-      let a = n < 0n ? -n : n, b = d;
-      while (b) [a, b] = [b, a % b];
-      this.n = n / a; this.d = d / a;
+// Exact grids. Every integer product used here is smaller than 2^53.
+const crossings = (() => {
+  const names = ["AB","BC","CD","DA","AC"];
+  const objects = ["A1","A2","A3","B1","B2","B3"];
+  const firstDeck = [-3,-1,0,4];
+  const sum = a => a.reduce((x,y) => x+y,0);
+  const count = n => Array.from(n.toString(2),Number).reduce((a,b) => a+b,0);
+  const gcd = (a,b) => b ? gcd(b,a%b) : a;
+  function q(x, scale=288) {
+    // 288 clears the scalar, card, rank and witness denominators.
+    // Network and full-matrix readings have their own denominators.
+    const n = Math.round(x*scale);
+    if (!Number.isSafeInteger(n) || Math.abs(x*scale-n)>1e-7 || !(scale>0)) {
+      throw Error("Value outside the exact display grid.");
     }
-    static of(x) { return x instanceof Fraction ? x : new Fraction(x); }
-    static parse(text) {
-      const s = text.trim();
-      if (!s || s.length > 24) throw RangeError("Enter a fraction or a decimal of at most 24 characters.");
-      if (/^-?\d+\/\d+$/.test(s)) return new Fraction(...s.split("/"));
-      if (/^-?(?:\d+\.?\d*|\.\d+)$/.test(s)) {
-        const digits = (s.split(".")[1] || "").length;
-        return new Fraction(s.replace(".", ""), 10n**BigInt(digits));
+    const g = gcd(Math.abs(n),scale);
+    return (n<0 ? "−" : "")+Math.abs(n)/g+(scale===g ? "" : "/"+scale/g);
+  }
+  function windowRank(f,p,h) {
+    const m = p**h;
+    const residues = new Set();
+    for (let i=0; i<m; ++i) residues.add((i*f)%m);
+    let length = 0;
+    while (p**length<residues.size) ++length;
+    if (p**length!==residues.size) throw Error("Expected a prime power.");
+    return {m, length, r:length/h, out:[...residues].sort((a,b)=>a-b)};
+  }
+  function reports(cards, slots, r) {
+    const scores = cards.slice().sort((x,y)=>y-x);
+    const alpha = slots/4;
+    const a = (Math.min(slots,2)-r)/4;
+    const b = Math.max(slots-2,0)/4;
+    const terms = [1,2,3].map(i => {
+      const p = i/4;
+      const arm = u => p<=alpha ? u*p/alpha : u+(.5-u)*(p-alpha)/(1-alpha);
+      const A = arm(a), B = arm(b), d = p-A-B, gap = scores[i-1]-scores[i];
+      return [p,A,B,d,gap,d*gap];
+    });
+    return {scores,terms,a,b,alpha,price:sum(terms.map(row=>row[5]))};
+  }
+  function sweep(cards,r) {
+    const prices = [1,2,3].map(n=>reports(cards,n,r).price);
+    if (r===0) return {prices, profile:null, shape:null};
+    const profile = prices.map((c,i)=>c*(i+1)*(3-i)/(4*r));
+    const path = [0,...profile,0];
+    const shape = path.slice(1).map((x,i)=>4*(x-path[i]));
+    return {prices, profile, shape};
+  }
+  function loops(negative,chord,keep) {
+    const m = chord?5:4, scale = 10**m;
+    const cycles = [[19,"ABC"],[28,"ACD"],[15,"ABCD"]]
+      .filter(([bits])=>bits<2**m && count(negative&bits)%2);
+    const length = cycles.length ? Math.min(...cycles.map(([bits])=>count(bits))) : 0;
+    const leading = cycles.filter(([bits])=>count(bits)===length).length;
+    let numerator=0;
+    for (let s=0; s<2**m; ++s) {
+      if (cycles.some(([bits])=>(s&bits)===bits)) {
+        numerator += keep**count(s)*(10-keep)**(m-count(s));
       }
-      throw RangeError("Use a fraction like 1/3 or a decimal like 0.25.");
     }
-    plus(x) {
-      x = Fraction.of(x);
-      return new Fraction(this.n*x.d+x.n*this.d,this.d*x.d);
+    return {scale,numerator,cycles:cycles.map(e=>e[1]),length,leading};
+  }
+  function cutCounts(mask) {
+    const selected = objects.filter((_,i)=>mask&(1<<i));
+    let within=0, across=0;
+    for(let i=0;i<6;i++) for(let j=0;j<i;j++) {
+      if (((mask>>i)^(mask>>j))&1) {
+        if ((i<3)===(j<3)) within++;
+        else across++;
+      }
     }
-    times(x) {
-      x = Fraction.of(x);
-      return new Fraction(this.n*x.n,this.d*x.d);
-    }
-    minus(x) { return this.plus(Fraction.of(x).times(-1)); }
-    over(x) { return new Fraction(this.n, this.d * BigInt(x)); }
-    cmp(x) {
-      const y = this.minus(x).n;
-      return y === 0n ? 0 : y < 0n ? -1 : 1;
-    }
-    approx() { return Number(this.n) / Number(this.d); }
-    toString() { return this.d === 1n ? String(this.n) : this.n + "/" + this.d; }
+    return {selected,within,across,i:count(mask&7),j:count((mask>>3)&7)};
   }
-  const units = x => new Fraction(x,1536).toString();
-  const range = arr => arr[0] === arr[1] ? units(arr[0]) : "[" + units(arr[0]) + ", " + units(arr[1]) + "]";
-  const sum = (a,b) => [a[0]+b[0], a[1]+b[1]];
-  const fixed = value => [value, value];
-  // The unit here is one 1536th of one layer in one row.
-  function rank(rows, type, den) {
-    if (rows.includes("R")) {
-      if (rows.includes("X") || rows.includes("Z")) return fixed(0);
-      return fixed(rows.includes("Y") ? 768/den : 768);
-    }
-    if (type === "B" && rows === "XYZ") return den === 2 ? [256,384] : [0,24];
-    return fixed(1536 / den**rows.length);
-  }
-  function read(s, type, den) {
-    const rows = "R" + s.panel;
-    const prefix = rows.slice(0,s.i);
-    const suffix = rows.slice(s.i);
-    const lost = s.k * Array.from(prefix).reduce((ans,r) => ans + 1536 - rank(r,type,den)[0],0);
-    const active = s.h === s.k && s.j === rows.length+1;
-    const initial = rank(rows,type,den)[0];
-    const after = rank(suffix,type,den);
-    const value = active ? [lost + initial - after[1], lost + initial - after[0]] : fixed(lost);
-    return {prefix,suffix,active,lost,initial,after,value};
-  }
-  function result(s) {
-    const leftA = read(s,"A",s.den), leftB = read(s,"B",s.den);
-    const rightA = read(s,"A",2), rightB = read(s,"B",2);
-    const ab = sum(leftA.value,rightB.value), ba = sum(leftB.value,rightA.value);
-    return {leftA,leftB,rightA,rightB,ab,ba,apart: ab[1] < ba[0]};
-  }
-  function decode(text, tolerance) {
-    const loss = Fraction.parse(text), error = Fraction.parse(tolerance);
-    if (error.cmp(0) < 0) throw RangeError("Use a nonnegative error bound.");
-    const touches = error.times(2).cmp(43) >= 0;
-    const fits = (low,high) => loss.plus(error).cmp(low) >= 0 && loss.minus(error).cmp(high) <= 0;
-    const order = touches ? "unsupported" : fits(259,387) ? "AB" : fits(192,216) ? "BA" : "reject";
-    return {order,loss,error};
-  }
-  function masks(s) {
-    const bits = Math.ceil(Math.log2(s.n)), rows = [];
-    let label = "";
-    for (let bit = bits-1; bit >= 0; --bit) {
-      const raised = Array.from({length:s.n}, (_,j) => Boolean((j >> bit) & 1));
-      let F = 0, S = 0;
-      raised.forEach((up,j) => {
-        const a = up ? 3 : 192, b = up ? s.d : 64*s.d;
-        F += 768*s.h - a;
-        S += 768*s.h - (j+1 === s.site ? b : a);
-      });
-      const residual = F-S;
-      if (residual > 21 && residual < 64) throw RangeError("Inconsistent mask reading.");
-      const digit = residual <= 21 ? "1" : "0";
-      label += digit;
-      rows.push({raised,F,S,residual,digit});
-    }
-    const position = label ? Number.parseInt(label,2)+1 : 1;
-    if (position > s.n) throw RangeError("Unused binary label.");
-    return {rows,label,position};
-  }
-  // Extremal witness for one choice of the two levels. Each table entry
-  // belongs to an ordered word, before counting the orders.
-  function threshold(mass, budget) {
-    const p = Fraction.parse(mass), error = Fraction.parse(budget);
-    const half = new Fraction(1,2), sixth = new Fraction(1,6), base = new Fraction(1,24);
-    if (p.cmp(0) <= 0 || p.cmp(half) > 0) throw RangeError("Choose a mass above zero and at most 1/2.");
-    if (error.cmp(0) < 0) throw RangeError("Use a nonnegative error on the whole sum.");
-    const square = p.times(p), cube = square.times(p);
-    const t = square.cmp(cube.plus(base)) < 0 ? square : cube.plus(base);
-    const ab = cube.plus(sixth), ba = t.plus(new Fraction(1,8));
-    const gap = ab.minus(ba), safe = gap.cmp(error.times(2)) > 0;
-    let cells;
-    if (p.times(3).cmp(1) <= 0) {
-      const a = p.over(2).minus(square).over(3), c = square.minus(t).over(3);
-      const high = square.plus(a).minus(c);
-      cells = [[sixth.over(2)], [sixth.minus(high),high],
-        [sixth.over(2).minus(a.times(4)),a.times(2).minus(c),c.times(2)],
-        [sixth.minus(p.over(2)),a,c,t]];
-    } else {
-      const middle = half.minus(p);
-      cells = Array.from({length:4},(_,i) => Array.from({length:i+1},(_,j)=>{
-        let weight = new Fraction(1);
-        for (let k=0; k<3; ++k) weight = weight.times(k<j ? p : k<i ? middle : half);
-        return i===j ? weight.plus(base.times((-1)**(3-i))) : weight;
-      }));
-    }
-    // Use the least common denominator to turn the weights into square counts.
-    const total = cells.flat().reduce((n,f)=>n*new Fraction(n,f.d).d,1n);
-    const counts = cells.map(row=>row.map(f=>String(f.n*(total/f.d))));
-    return {p,error,t,ab,ba,gap,safe,counts,total,midpoint:ab.plus(ba).over(2)};
-  }
-  // Coordinates in the ordered basis a,b,c,d are the base-three digits
-  // of a vector, starting at the units digit. Enumerate actual spans.
-  function lineTest(v) {
-    const add = (x,y) => {
-      let code = 0;
-      for (let p=1; p<81; p*=3) code += p*((Math.floor(x/p)%3+Math.floor(y/p)%3)%3);
-      return code;
-    };
-    const span = (...rows) => rows.reduce((s,g)=>{
-      const next = new Set(s);
-      for (const x of s) {next.add(add(x,g)); next.add(add(add(x,g),g));}
-      return next;
-    },new Set([0]));
-    const dim = s => [1,3,9,27,81].indexOf(s.size);
-    const common = (s,t) => new Set([...s].filter(x=>t.has(x)));
-    const meet = (s,t) => dim(common(s,t));
-    const x = span(1,27), y = span(9,27), z = span(v,27);
-    const line = span(v), plane = span(1,9), reference = span(4,36);
-    const inPlane = [...common(line,plane)].sort((a,b)=>a-b);
-    const sum = dim(span(1,9,v,27));
-    const xz = meet(x,z), yz = meet(y,z), rz = meet(reference,z);
-    const aux = meet(span(1,9,27),z);
-    const valid = sum === 3 && xz===1 && yz===1 && rz===0 && aux===2;
-    return {sum,xz,yz,rz,aux,inPlane,valid};
-  }
-  return {lineTest,Fraction,units,range,read,result,decode,masks,threshold};
+  return {q, names, objects, firstDeck, windowRank, reports, sweep, loops, cutCounts};
 })();
 </script>
 <script>"use strict";
 (() => {
+  // Keep a complete static run if a dependency is missing during startup.
+  const main = document.querySelector("main");
+  const saved = main.cloneNode(true);
   try {
-    const {lineTest, Fraction, units, range, result, decode, masks, threshold} = experiment;
-    Fraction.parse("1/3");
+    const {q, names, objects, firstDeck, windowRank, reports, sweep, loops, cutCounts} = crossings;
     const el = id => document.getElementById(id);
-    const put = (id,value) => { el(id).textContent = String(value); };
-    const defaults = Object.freeze({
-      cover:4, aux:"1/3", h:2,k:2,den:8,panel:"XYZ",i:1,j:5, signal:"300",error:"0",
-      leftCut:"1/4",allowance:"0",thirdLine:10, n:5,site:3,d:4, hidden:false,guess:"",checked:false
-    });
-    let state = {...defaults};
-    const clamp = (v,min,max) => Math.max(min,Math.min(v,max));
-    function options(id,low,high,selected) {
-      const field = el(id);
-      if (field.length !== high-low+1 || Number(field.options[0]?.value) !== low) {
-        const nodes = Array.from({length:high-low+1},(_,i)=>new Option(String(i+low),String(i+low)));
-        field.replaceChildren(...nodes);
-      }
-      field.value = String(selected);
-    }
-    function strips(s) {
-      const a = 24-s.cover, diff = Math.abs(a-21);
-      el("cover").value = s.cover;
-      el("move").disabled = s.cover === 24;
-      put("countB",a); put("restB",s.cover); put("covered",s.cover);
-      el("firstB").setAttribute("width",String(14*a));
-      el("secondB").setAttribute("width",String(14*s.cover));
-      put("stripsDesc","Both keep 72. Plan A keeps 21 on the first strip and 3 on the second. Plan B keeps "+a+" and "+s.cover+".");
-      put("paperCount","Plan B keeps "+a+" + "+s.cover+" + 24 + 24 = 72. "+
-        (diff === 0 ? "Both first strips now match." : "Its first strip has "+diff+
-        (diff === 1 ? " square " : " squares ")+(a < 21 ? "fewer" : "more")+" than A’s."));
-    }
-    function comparison(s) {
-      const point = el("parPoint");
-      try {
-        const b = Fraction.parse(s.aux);
-        if (b.cmp(0) <= 0 || b.cmp(1) >= 0) throw RangeError("Choose b strictly between zero and one.");
-        const loss = b.times(b).over(2);
-        const raw = b.minus(loss.times(3));
-        const lower = raw.cmp(0) >= 0 ? raw : new Fraction(0);
-        const gap = lower.minus(new Fraction(1,8));
-        const reason = gap.cmp(0) > 0 ? "This proves a gap of at least "+gap+"." :
-          gap.cmp(0) === 0 ? "The estimate ties A. It cannot certify separation." :
-          "This estimate is too weak to distinguish the two.";
-        point.setAttribute("cx",String(38+296*b.approx()));
-        point.setAttribute("cy",String(154-678*lower.approx()));
-        point.removeAttribute("visibility");
-        put("lossProof","At b = "+b+" each misses "+loss+". The lower bound on t is "+lower+
-          (raw.cmp(0) < 0 ? " after replacing "+raw+" by zero" : "")+". B keeps at most "+
-          new Fraction(1).minus(lower)+". "+reason);
-        el("aux").removeAttribute("aria-invalid");
-      } catch (e) {
-        point.setAttribute("visibility","hidden");
-        el("aux").setAttribute("aria-invalid","true"); put("lossProof",e.message);
-      }
-    }
-    function readings(s) {
-      const last = s.panel.length+2;
-      options("height",2,12,s.h); options("depth",1,s.h,s.k);
-      options("from",0,last,s.i); options("to",s.i,last,s.j);
-      el("mass").value = String(s.den);
-      for (const x of "XYZ") el(x).checked = s.panel.includes(x);
-      const t = result(s), left = t.leftA, right = t.rightA;
-      const divisor = 3**s.k, coeff = 3**(s.h-1);
-      put("chosen","R"+s.panel+"  ·  depth "+s.k+" of "+s.h+"  ·  stages "+s.i+" → "+s.j+
-        "  ·  masses 1/"+s.den+" and 1/2");
-      put("divisibility","Modulo "+divisor+" the separate columns "+3**s.h+" vanish. The common column "+
-        coeff+(s.j < last ? " has not arrived by stage "+s.j+"." : s.k < s.h ?
-        " also vanishes." : " acts in the last layer."));
-      put("suffix","Filled rows "+(left.prefix || "∅")+". Remaining rows "+(left.suffix || "∅")+
-        ". Initial shortages in the filled rows are "+units(left.lost)+" on the left and "+units(right.lost)+" on the right.");
-      const channel = (a,b) => "add "+units(a.initial)+", subtract "+range(a.after)+
-        (range(a.after) === range(b.after) ? " in both cases" : " for A or "+range(b.after)+" for B");
-      put("work",left.active ? "Left, "+channel(left,t.leftB)+". Right, "+channel(right,t.rightB)+"." :
-        "No common gain enters this reading. Add just the two shortages.");
-      put("ab",range(t.ab)); put("ba",range(t.ba));
-      put("separation",t.apart ? "BA exceeds AB by at least "+units(t.ba[0]-t.ab[1])+"." :
-        (s.den === 2 ? "The sum is unchanged by swapping cables. The same unknown rank is used in both orders." :
-        "The orders give exactly the same sum. No unknown triple enters."));
-      put("count",(t.apart ? "This is the only revealing reading." : "This reading hides the order.")+
-        " At h = "+s.h+", "+(204*s.h-1)+" of "+(204*s.h)+" labelled sums coincide.");
-      return t.apart;
-    }
-    function display(s,available) {
-      const marker = el("signalMarker");
-      marker.setAttribute("visibility","hidden");
-      el("restore").hidden = available;
-      for (const id of ["signal","error"]) el(id).disabled = !available;
-      let inference = "No cable identity is certified by this input. No rate is assigned.";
-      if (!available) {
-        put("decision","The chosen reading hides the order. Select the key reading before interpreting a loss.");
-      } else try {
-        const {loss,error,order} = decode(s.signal,s.error);
-        const inView = loss.cmp(160) >= 0 && loss.cmp(400) <= 0;
-        if (inView) {
-          marker.removeAttribute("visibility");
-          marker.setAttribute("transform","translate("+String(20+4*(loss.approx()-160)/3)+" 0)");
-        }
-        const z = new Fraction(s.h).minus(loss.over(1536));
-        const note = "L = "+loss+", error ≤ "+error+", h = "+s.h+". Reported sum "+z+". ";
-        const message = order === "unsupported" ?
-          "No uniform guarantee. At 43/2 the bands touch at 475/2. Leave a tie unresolved." :
-          order === "reject" ? "Reject. Neither interval fits the stated error." :
-          "Only "+order+" fits. The left cable carries "+order.charAt(0)+".";
-        put("decision",note+message+(inView ? "" : " The point lies outside the drawing."));
-        if (order === "AB" || order === "BA") {
-          inference = "At h = "+s.h+", L = "+loss+" with error at most "+error+" selects "+order+
-            " under the promise. The first cable carries "+order[0]+", predicting rate "+
-            (order === "AB" ? "three" : "two")+" under the all-threshold comparison.";
-        }
-      } catch (e) { put("decision",e.message); }
-      put("prediction",inference);
-    }
-    function scale(s) {
-      const dot = el("scalePoint");
-      el("wordTable").hidden = true;
-      dot.setAttribute("visibility","hidden");
-      for (const id of ["leftCut","allowance"]) el(id).removeAttribute("aria-invalid");
-      let name = "leftCut";
-      try {
-        const raw = Fraction.parse(s.leftCut);
-        if (raw.cmp(0) > 0 && raw.times(2).cmp(1) <= 0) name = "allowance";
-        const {p,error,t,ab,ba,gap,safe,counts,total,midpoint} = threshold(s.leftCut,s.allowance);
-        const visible = error.times(48).cmp(1) <= 0;
-        if (visible) {
-          dot.setAttribute("cx",String(34+600*p.approx()));
-          dot.setAttribute("cy",String(136-5184*error.approx()));
-          dot.removeAttribute("visibility");
-        }
-        const summary = safe ? "Guaranteed. The error must stay below "+gap.over(2)+"." :
-          gap.cmp(0) === 0 ? "No guarantee. One pair already ties with exact data." :
-          "No guarantee. Both losses can be reported as "+midpoint+".";
-        put("safeDecision","At p = "+p+" with e = "+error+" the least gap is "+gap+". "+summary+
-          (visible ? "" : " The error is above the graph."));
-        put("scaleDesc","For positive p the error must lie strictly below the curve, ending near 0.23309. "+
-          (visible ? "Point at p = "+p+" and e = "+error+". " : "")+summary);
-        put("scaleProof","Take B’s raised triple to be "+t+" and its central triple to be 1/6. AB loses "+
-          ab+" and BA loses "+ba+". "+(safe ? "Use the midpoint "+midpoint+" as the decision boundary." :
-          "Every other reading agrees in the two orders."));
-        counts.forEach((row,i)=>row.forEach((v,j)=>put("weight"+i+j,v)));
-        put("squares",total);
-        const subtotal = BigInt(counts[2][2]) + BigInt(counts[3][2]) + BigInt(counts[3][3]);
-        put("pairCount","Count HHO, HHM and HHH. They give "+counts[2][2]+" + "+counts[3][2]+" + "+counts[3][3]+
-          " = "+subtotal+" of "+total+" squares, exactly the pair rank "+p.times(p)+
-          ". The "+counts[3][3]+" marked HHH stay in all three rows.");
-        el("wordTable").hidden = false;
-      } catch (e) {
-        el(name).setAttribute("aria-invalid","true");
-        put("safeDecision",e.message); put("scaleProof","");
-        put("scaleDesc","The allowed error lies strictly below the curve. "+e.message);
-      }
-    }
-    function lines(s) {
-      const select = el("thirdLine");
-      select.value = String(s.thirdLine);
-      const label = select.selectedOptions[0].text;
-      const {sum,xz,yz,rz,aux,inPlane,valid} = lineTest(s.thirdLine);
-      for (const point of document.querySelectorAll("[data-vector]")) {
-        const active = inPlane.includes(Number(point.dataset.vector));
-        point.classList.toggle("onLine",active);
-        point.setAttribute("aria-label",point.textContent+(active ? ", on the chosen line" : ", off the chosen line"));
-      }
-      put("planePoints",inPlane.length === 1 ? "Only zero lies in this plane. The other two points lie outside it." :
-        "All three points lie in the plane. The outlined cells give the line through "+label+".");
-      put("sameLine","X with Z has dimension "+xz+" and Y with Z has dimension "+yz+
-        ". The reference meets Z in dimension "+rz+". The larger auxiliary cut meets Z in dimension "+aux+".");
-      const issues = [];
-      if (xz!==1 || yz!==1) issues.push("a pair shares an extra direction");
-      if (rz) issues.push("the reference meets Z outside zero");
-      if (sum!==3) issues.push("the span is too large");
-      if (aux!==2) issues.push("the second comparison fails");
-      put("lineAnswer","With "+label+" the D block spans "+sum+" dimensions. The total rank is (3 + 4 + "+
-        sum+")/12 = "+new Fraction(7+sum,12)+". "+(valid ?
-        "Pass. The smaller span preserves the required intersections." : "Reject. Here "+issues.join(" and ")+"."));
-    }
-    function search(s) {
-      options("n",1,16,s.n); options("site",1,s.n,s.site);
-      el("site").parentNode.hidden = s.hidden;
-      put("hideSite",s.hidden ? "Show position" : "Hide position");
-      el("copies").value = String(s.d);
-      const {rows,label,position} = masks(s);
-      put("searchPlan","At h = "+s.h+" and d = "+s.d+", "+s.n+
-        (s.n === 1 ? " position needs no queries." : " positions need "+rows.length+
-        (rows.length === 1 ? " query." : " queries.")+" Filled numbers with ↑ are raised. Each row gives exact sums in layer units."));
-      const output = el("masks");
-      output.replaceChildren();
-      rows.forEach((r,i) => {
-        const line = document.createElement("div"), heading = document.createElement("b");
-        line.className = "mask-row";
-        heading.textContent = "Digit "+(i+1);
-        const sites = document.createElement("div");
-        sites.className = "sites";
-        r.raised.forEach((up,j) => {
-          const item = document.createElement("span");
-          item.textContent = String(j+1)+(up ? "↑" : "");
-          if (up) item.className = "raised";
-          sites.append(item);
-        });
-        const observation = document.createElement("span");
-        observation.className = "observation";
-        observation.textContent = "F = "+units(r.F)+" · S = "+units(r.S)+". Extra loss "+r.residual+
-          (r.digit === "1" ? " · low → 1" : " · high → 0");
-        line.append(heading,sites,observation); output.append(line);
-      });
-      const guess = Number(s.guess.trim());
-      const valid = /^\d+$/.test(s.guess.trim()) && guess >= 1 && guess <= s.n;
-      put("found",!s.checked ? "Read the digits from top to bottom. Add one to the binary value for the position." :
-        !valid ? "Enter a position from 1 through "+s.n+"." :
-        (guess === position ? "Correct. " : "Check the labels. ")+
-        (label ? "Binary "+label+" means "+(position-1)+", so B is at position "+position+"." :
-        "There is only position 1. The label is empty."));
-    }
-    function show(s) {
-      for (const id of ["aux","signal","error","guess","leftCut","allowance"]) {
-        if (el(id).value !== s[id]) el(id).value = s[id];
-      }
-      strips(s); comparison(s); display(s,readings(s)); scale(s); lines(s); search(s);
-    }
-    const store = (s,replace) => {
-      if (replace) history.replaceState({lab:s},"",location.href);
-      else history.pushState({lab:s},"",location.href);
+    const many = query => [...document.querySelectorAll(query)];
+    const put = (id,value) => { el(id).textContent = value; };
+    const pressed = (node,flag) => node.setAttribute("aria-pressed",String(flag));
+    const attr = (id,dict) => {
+      for (const [key,value] of Object.entries(dict)) el(id).setAttribute(key,String(value));
     };
-    function change(updates,replace=false) {
-      const next = {...state,...updates};
-      next.k = clamp(next.k,1,next.h);
-      next.i = clamp(next.i,0,next.panel.length+2);
-      next.j = clamp(next.j,next.i,next.panel.length+2);
-      next.site = clamp(next.site,1,next.n);
-      if (JSON.stringify(state) === JSON.stringify(next)) return;
-      state = next;
-      show(state); store(state,replace);
+    const textList = a => a.map(x=>q(x)).join(", ");
+    function table(id, rows, headings=true, selected=0) {
+      el(id).replaceChildren(...rows.map((row,i)=>{
+        const tr = document.createElement("tr");
+        for (const [j,entry] of row.entries()) {
+          const cell = document.createElement(j===0 && headings ? "th" : "td");
+          if (cell.tagName==="TH") cell.scope="row";
+          if (selected && ((headings && j===selected)||(!headings && i===selected-1))) {
+            cell.className="selected";
+          }
+          cell.textContent=typeof entry==="number"?q(entry):entry;
+          tr.append(cell);
+        }
+        return tr;
+      }));
     }
-    function on(id,fn,event="click") { el(id).addEventListener(event,fn); }
-    function key() { return {k:state.h, panel:"XYZ",i:1,j:5,den:8}; }
-    function useExample(signal,error="0") { change({...key(),signal,error}); }
-    function revise(id) {
-      let editing = false;
-      on(id,() => {
-        const updates = {[id]:id === "cover" ? Number(el(id).value) : el(id).value};
-        if (id === "guess") updates.checked = false;
-        change(updates,editing); editing = true;
-      },"input");
-      for (const event of ["change","blur"]) on(id,()=>{editing=false;},event);
+    const groups = {
+      move:{flat:false,done:true}, probe:{factor:3,prime:3,digits:2,swap:false},
+      deck:{cards:firstDeck,slots:2,scope:"full",reveal:false},
+      mystery:{secret:null,shown:false}, graph:{minus:1,chord:true,keep:5},
+      chain:{other:9,broken:false}, loop:{budget:5}, six:{subset:11,order:3}
+    };
+    const initial = Object.assign({}, ...Object.values(groups));
+    let state = {...initial};
+
+    function moves({flat,done}) {
+      const hint = flat ? "The graph itself reaches (2, 0). Missing fraction = 0."
+        : done ? "Add (2, 1) and (0, −1). Only the sum reaches (2, 0). Missing fraction = 1/2."
+        : "The first move stops at (2, 1), one square high. Which vertical correction will work?";
+      put("answer",hint);
+      put("pic-desc",hint);
+      attr("guide",{d:flat?"M18 141H356":"M18 165L309 19.5"});
+      attr("first",{d:flat?"M66 141H222l-12 -7m12 7l-12 7":"M66 141L226 61l-15 0m15 0l-9 12"});
+      attr("next",{visibility:!flat && done?"visible":"hidden"});
+      attr("first-tip",{visibility:flat?"hidden":"visible"});
+      put("flat",flat?"Restore slope":"Flatten");
+      pressed(el("single"),!done);
+      pressed(el("together"),done);
+      pressed(el("flat"),flat);
     }
-    for (const id of ["aux","signal","error","cover","guess","leftCut","allowance"]) revise(id);
-    for (const button of document.querySelectorAll("[data-mass]")) {
-      button.addEventListener("click",()=>change({leftCut:button.dataset.mass,allowance:button.dataset.error || "0"}));
+    function depth(s,probe) {
+      const {m,out,length,r}=probe;
+      const label = out.length<=7?out.join(", "):out.slice(0,6).join(", ")+", … ("+out.length+" total)";
+      put("modulus","×"+s.factor+" modulo "+m+" · outputs "+label);
+      el("places").replaceChildren(...Array.from({length:s.digits},(_,i)=>{
+        const tile=document.createElement("span");
+        tile.textContent=i<length?"free":"0";
+        if (i>=length) tile.className="off";
+        return tile;
+      }));
+      put("rank","Free places = "+length+" of "+s.digits+". Active fraction r = "+q(r)+".");
+      const x=(1-r)/4, y=.5-x;
+      table("signs",[["Y = +1",x,y],["Y = −1",y,x]]);
+      put("contrast","Variance of Y + D = "+q(8*x)+". Variance of Y − D = "+q(8*y)+
+        ". Difference divided by 4 = "+q(2*(y-x))+".");
+      put("swap",s.swap?"Use the remainder":"Try counting the same parts twice");
+      put("mistake",s.swap ? "Repeating the separate count gives "+q(x)+" + "+q(x)+" = "+q(2*x)+
+          (r===0?". Here the rule happens to work. Raise the depth or change the map.":
+          ". The upper row falls short of 1/2 by "+q(r/2)+". Keep the table above.") :
+          "The second column is the remainder of each row.");
     }
-    on("thirdLine",()=>change({thirdLine:Number(el("thirdLine").value)}),"change");
-    on("outside",()=>change({thirdLine:3}));
-    on("repeatLine",()=>change({thirdLine:1}));
-    on("tilt",()=>change({thirdLine:10}));
-    on("move",()=>change({cover:Math.min(24,state.cover+1)}));
-    on("resetPaper",()=>change({cover:4}));
-    on("tryHalf",()=>change({aux:"1/2"}));
-    on("best",()=>change({aux:"1/3"}));
-    on("height",()=>{
-      const h = Number(el("height").value);
-      change({h,k:state.k === state.h ? h : Math.min(h,state.k)});
-    },"change");
-    for (const [id,field] of Object.entries({depth:"k",mass:"den",from:"i",to:"j"}))
-      on(id,()=>change({[field]:Number(el(id).value)}),"change");
-    for (const x of "XYZ") on(x,()=>{
-      const panel = Array.from("XYZ").filter(k=>el(k).checked).join("");
-      change({panel,j:state.j === state.panel.length+2 ? panel.length+2 : state.j});
-    },"change");
-    on("equal",()=>change({...key(),den:2}));
-    on("shallow",()=>change({...key(),k:state.h-1}));
-    on("omit",()=>change({...key(),panel:"XZ",j:4}));
-    on("size",()=>change({...key(),i:5}));
-    on("late",()=>change({...key(),i:2}));
-    for (const id of ["restore","reveal"]) on(id,()=>change(key()));
-    on("example",()=>useExample("300")); on("bad",()=>useExample("230"));
-    on("tie",()=>useExample("475/2","43/2"));
-    const clearGuess = {guess:"",checked:false};
-    for (const [id,field] of Object.entries({n:"n",site:"site",copies:"d"}))
-      on(id,()=>change({...clearGuess,[field]:Number(el(id).value)}),"change");
-    on("check",()=>change({checked:true}));
-    on("guess", e=>{if (e.key === "Enter") change({checked:true});},"keydown");
-    on("hideSite",()=>change({...clearGuess,hidden:!state.hidden}));
-    on("quiz",()=>change({...clearGuess,site:1+Math.floor(Math.random()*state.n),hidden:true}));
-    on("five",()=>change({...clearGuess,n:5,d:4,site:3,hidden:false}));
-    document.querySelector(".rail .reset").addEventListener("click",()=>change(defaults));
-    window.addEventListener("popstate",e=>{
-      if (e.state?.lab) {state = e.state.lab; show(state);}
-      else store(state,true);
+    function deck(s,r) {
+      const {scores,terms,a,b,alpha,price}=reports(s.cards,s.slots,r);
+      put("summary-deck","Descending scores "+textList(scores)+". Balance "+q(alpha)+". Map rank "+q(r)+".");
+      const path="M37 157L"+(37+70*s.slots)+" "+(157-128*r)+"L317 157";
+      attr("tent-line",{d:path});
+      attr("tent-fill",{d:path+"Z"});
+      attr("tent",{"aria-label":r===0?"No shortfall at any mass.":
+        "Shortfall peaks at "+q(r/4)+" for upper mass "+q(alpha)+"."});
+      many("#marks circle").forEach((dot,i)=>{
+        dot.setAttribute("cy",157-512*terms[i][3]);
+        dot.setAttribute("fill",terms[i][4]?"#943d2b":"#fffefb");
+        dot.setAttribute("stroke","#943d2b");
+      });
+      put("anchor","At balance "+q(alpha)+" the requirement takes "+s.slots+" of four positions. "+
+        "The graph side supplies "+q(a)+". The vertical side supplies "+q(b)+".");
+      table("reports",terms,false,s.slots);
+      put("total","Cost C = "+terms.map(row=>q(row[5])).join(" + ")+" = "+q(price)+".");
+      el("shift").disabled = Math.max(...s.cards)>19;
+      el("unshift").disabled = Math.min(...s.cards)<-7;
+    }
+    function inverse(s,r) {
+      const deal=s.secret!==null;
+      const rank=deal?1:r;
+      const covered=deal&&!s.shown;
+      const {prices,profile,shape}=sweep(s.secret||s.cards,rank);
+      put("sweep-caption",deal?"Hidden deck · known rank 1":"Map of rank "+q(rank)+" from section 03");
+      put("deal",covered?"Four equally likely integers. Recover them relative to their mean.":deal ?
+          "Actual deal "+textList(s.secret)+". The prices alone are unchanged by any common shift.":"");
+      el("uncover").hidden=!covered;
+      el("release").hidden=!deal;
+      el("shift").hidden=el("unshift").hidden=deal;
+      table("sweep", [["Price",...prices],["Profile",...(covered?["?","?","?"]:profile||["—","—","—"])]],
+              true,deal?0:s.slots);
+      put("back",covered?"Try your answer before uncovering the cards.":shape?
+        "Centered scores "+textList(shape)+".":"Rank zero. Every deck gives zero prices. No inverse.");
+    }
+    function predict(s,r) {
+      const x=reports(s.cards,s.slots,1).price, y=reports(firstDeck,s.slots,1).price;
+      const z=reports(s.cards,s.slots,r).price, expected=reports(firstDeck,s.slots,r).price;
+      put("pair-caption","Prices at balance "+q(s.slots/4));
+      table("rectangle",[["Full",x,y],["§02",z,s.reveal?expected:"?"]]);
+      put("reveal",s.reveal?"Hide lower right":"Reveal lower right");
+      const direct=s.reveal?" Direct price = "+q(expected)+".":"";
+      put("forecast",x===0?"Zero calibration. Every map fits the left column."+direct:
+        s.reveal?"Prediction ("+q(z)+" ÷ "+q(x)+") × "+q(y)+" = "+q(z/x*y)+"."+direct:
+        "Use these three prices to predict the fourth.");
+    }
+    function network(s) {
+      const {cycles,numerator,scale,length,leading}=loops(s.minus,s.chord,s.keep);
+      const signed=names.map((name,i)=>name+(s.minus&(1<<i)?" −":" +"));
+      many("[data-edge]").forEach((node,i)=>{
+        const enabled=i<4||s.chord;
+        node.disabled=!enabled;
+        node.textContent=enabled?signed[i]:"AC off";
+        pressed(node,enabled && !!(s.minus&(1<<i)));
+        const line=el("edge"+i);
+        line.classList.toggle("negative",!!(s.minus&(1<<i)));
+        line.setAttribute("visibility",enabled?"visible":"hidden");
+        put("edge-label"+i,enabled?signed[i].slice(-1):"");
+      });
+      attr("network",{"aria-label":"Edge signs "+signed.slice(0,s.chord?5:4).join(", ")});
+      put("loops",cycles.length ? "Negative loops "+cycles.join(", ")+". The first term at small p is "+
+        (leading>1?leading:"")+(length===3?"p³.":"p⁴.") : "No negative loop. The signal vanishes at all probabilities.");
+      put("signal","At p = "+q(s.keep/10,10)+", the expected rank gap is "+q(numerator/scale,scale)+".");
+      put("network-price",q(numerator/(5*scale),5*scale));
+      const xs=s.cards.slice().sort((a,b)=>b-a);
+      const K8=xs[0]+xs[1]-xs[2]-xs[3];
+      const G=q(numerator/scale,scale);
+      const C=q(numerator*K8/(20*scale),20*scale);
+      put("summary-link","Visible scores "+textList(s.cards)+". Retention "+q(s.keep/10,10)+
+        ". Negative loops "+(cycles.join(", ")||"none")+".");
+      put("common","G = "+G+", K = "+q(K8/8)+". The expected price difference is 2KG/5 = "+C+".");
+      put("diagnosis",K8===0?"A constant law erases the contrast. The prices alone say nothing about negative loops.":
+        numerator>0?"A positive K gives the rank gap back as 5 × "+C+" ÷ (2 × "+q(K8/8)+") = "+G+
+        ". Making the scores equal erases the signal while leaving the loops in place.":
+        s.keep===0?"No edge survives. This setting cannot detect a negative loop.":
+        "The positive calibration and retention show that the network has no negative loop.");
+      const recovered=(s.chord?[["DA","ABCD"],["AC","ABC"]]:[["DA","ABCD"]]).map(([name,cycle])=>{
+        const binary=3*K8/20, rational=binary+(cycles.includes(cycle)?K8/20:0);
+        return [name,q(rational,20),q(binary,20),cycle,K8===0?"unknown":rational>binary?"−":"+"];
+      });
+      table("read-signs",recovered,false);
+      put("tree-signs","Current signs "+signed.slice(0,s.chord?5:4).join(", ")+". "+
+        (K8===0?"A constant deck cannot read the signs.":"With a positive path the remaining signs are "+
+        recovered.map(row=>row[0]+" "+row[4]).join(", ")+"."));
+      put("overlap",cycles.length>1?"The two loop events overlap when all five edges survive. Count that case once.":
+        cycles.length===1?"All four sides must survive. The exact response is p⁴.":"Try changing every sign incident to A. The products around all loops stay the same.");
+    }
+    function homology(s,probe) {
+      const a=s.factor,b=s.other,h=s.digits;
+      const x=windowRank(b,s.prime,h).length, y=probe.length;
+      put("composite","t → "+(s.broken?"("+b+"t, 0)":"(0, "+b+"t)")+
+        "     (x, y) → "+a+"x     Composite = "+(s.broken?a*b+"t":"0"));
+      put("from-map","Section 02 supplies a = "+a+", prime "+s.prime+" and depth "+h+".");
+      table("chains",[["In",x,h-x,1-x/h],["Out",y,h-y,1-y/h]]);
+      put("homology",s.broken?"No integer complex. The composite is nonzero. No homology prediction.":
+        "Length "+2*h+" − "+y+" − "+x+" = "+(2*h-y-x)+". The two variance changes predict "+
+        h+" × ("+q(1-x/h)+" + "+q(1-y/h)+") = "+(2*h-x-y)+".");
+    }
+    function faces(s) {
+      const b=s.budget, edges=b>=4;
+      for (const [id,report,fill,span] of [["dyad","row-d",b>=6,"1/6"],["triad","row-t",b>=4,"0"]]) {
+        const figure=el(id), face=figure.querySelector("path");
+        face.setAttribute("stroke",edges?"#126657":"none");
+        face.setAttribute("fill",fill?"#b2ded1":"none");
+        const result=fill?"Filled.":edges?"Outline only.":"Three separate points.";
+        figure.setAttribute("aria-label",result);
+        put(report,result+" The hole lasts "+span+".");
+      }
+      put("comparison","At "+q(b/12)+(b<4?" neither row has edges.":b<6?
+        " only the first triangle has a hole.":" both faces are filled."));
+    }
+    function allPairs(s) {
+      const {within,across,selected,i,j}=cutCounts(s.subset);
+      many("[data-point]").forEach((node,t)=>pressed(node,selected.includes(objects[t])));
+      put("picks",selected.length?"Selected "+selected.join(", ")+".":"No object selected.");
+      put("within",within);
+      put("across",across);
+      put("cut","Across − within = "+across+" − "+within+" = ("+i+" − "+j+")² = "+(across-within)+".");
+      put("stretch","At k = "+s.order+" the factor for all matrices is "+
+        q(s.order/(2*(1-2**-s.order)),2**s.order-1)+". The six still require 4/3.");
+    }
+    const fields=["factor","prime","digits","slots","scope","chord","keep","other","broken","budget","order"];
+    const inputs=many(".inputs input");
+    function validation(ok) {
+      put("card-error",ok?"Use whole numbers from −12 to 24.":
+        "Choose whole numbers from −12 to 24. Results still use the last valid deck.");
+      el("card-error").classList.toggle("invalid",!ok);
+      inputs.forEach(field=>attr(field.id,{"aria-invalid":field.value===""||!field.validity.valid}));
+    }
+    function render(s,cards=true) {
+      for(const id of fields) {
+        const input=el(id);
+        if(input.type==="checkbox") input.checked=s[id];
+        else input.value=String(s[id]);
+      }
+      if(cards) inputs.forEach((node,i)=>{node.value=String(s.cards[i]);});
+      validation(true);
+      put("factor-value",s.factor);
+      put("digits-value",s.digits);
+      put("keep-value",q(s.keep/10,10));
+      put("budget-value",q(s.budget/12));
+      put("order-value",s.order);
+      const probe=windowRank(s.factor,s.prime,s.digits);
+      const r=s.scope==="full"?1:probe.r;
+      moves(s);
+      depth(s,probe);
+      deck(s,r);
+      inverse(s,r);
+      predict(s,probe.r);
+      network(s);
+      homology(s,probe);
+      faces(s);
+      allPairs(s);
+    }
+    function remember(method) {
+      // Support ordinary file URLs. The controls do not depend on writable history.
+      try {
+        window.history[method]({fieldView:state},"");
+      } catch { /* Some document viewers disallow modifying history. */ }
+    }
+    function update(next,save=true,cards=true) {
+      if (["factor","digits","prime","cards","slots"].some(k=>k in next)) {
+        next={reveal:false,...next};
+      }
+      const target={...state,...next};
+      render(target,cards);
+      state=target;
+      if (save && JSON.stringify(history.state?.fieldView)!==JSON.stringify(state)) remember("pushState");
+    }
+    function act(id,change) {
+      el(id).addEventListener("click",()=>update(typeof change==="function"?change():change));
+    }
+    render(state);
+    act("single",{done:false});
+    act("together",{done:true});
+    act("flat",()=>({flat:!state.flat,done:true}));
+    act("swap",()=>({swap:!state.swap}));
+    act("shallow",{...groups.probe,digits:1});
+    act("triple",groups.probe);
+    act("nine",{...groups.probe,factor:9});
+    act("original",{cards:firstDeck});
+    act("restore-graph",groups.graph);
+    act("switch-a",()=>({minus:state.minus^(state.chord?25:9)}));
+    act("paper-chain",{...groups.probe,factor:9,other:3,broken:false});
+    act("restore-law",{cards:firstDeck});
+    act("erase-law",{cards:[3,3,3,3]});
+    act("changed",{cards:[-3,-1,1,3]});
+    act("ties",{cards:[-3,1,1,5]});
+    act("constant",{cards:[3,3,3,3]});
+    act("shift",()=>({cards:state.cards.map(x=>x+5)}));
+    act("unshift",()=>({cards:state.cards.map(x=>x-5)}));
+    act("blind",()=>({secret:Array.from({length:4},()=>Math.floor(13*Math.random())-6),shown:false}));
+    act("uncover",{shown:true});
+    act("release",groups.mystery);
+    act("reveal",()=>({reveal:!state.reveal}));
+    act("early",{budget:3});
+    act("birth",{budget:4});
+    act("full",{budget:6});
+    act("balanced",{subset:9});
+    const reset=document.querySelector(".rail .reset");
+    reset.addEventListener("click",()=>update(initial));
+    for (const node of many("[data-reset]")) {
+      node.addEventListener("click",()=>update(groups[node.dataset.reset]));
+    }
+    for (const node of many("[data-edge]")) {
+      node.addEventListener("click",()=>update({minus:state.minus^(1<<Number(node.dataset.edge))}));
+    }
+    for (const node of many("[data-point]")) {
+      node.addEventListener("click",()=>update({subset:state.subset^(1<<Number(node.dataset.point))}));
+    }
+    for (const id of fields) {
+      const input=el(id);
+      const change=save=>{
+        const value=input.type==="checkbox"?input.checked:id==="scope"?input.value:Number(input.value);
+        update({[id]:value},save);
+      };
+      if (input.type==="range") input.addEventListener("input",()=>change(false));
+      input.addEventListener("change",()=>change(true));
+    }
+    for(const input of inputs) {
+      const change=save=>{
+        if (!inputs.every(node=>node.value!==""&&node.validity.valid)) return validation(false);
+        update({cards:inputs.map(node=>Number(node.value))},save,false);
+      };
+      input.addEventListener("input",()=>change(false));
+      input.addEventListener("change",()=>change(true));
+    }
+    addEventListener("popstate",event=>{
+      const old=event.state?.fieldView;
+      if (old) {
+        state=old;
+        render(state);
+      } else remember("replaceState");
     });
-    state = history.state?.lab ?? {...defaults};
-    show(state); store(state,true);
+    // Anchor jumps create their own history entries.
+    addEventListener("hashchange",()=>{ if (!history.state?.fieldView) remember("replaceState"); });
+    addEventListener("pageshow",()=>render(state));
+    remember("replaceState");
     document.documentElement.classList.add("ready");
-  } catch (e) {
-    console.error("Interactive controls unavailable. The worked examples remain readable.", e);
+  } catch (error) {
+    document.documentElement.classList.remove("ready");
+    main.replaceWith(saved);
+    console.warn("The worked run remains available.",error);
   }
 })();
 "use strict";

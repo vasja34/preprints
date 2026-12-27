@@ -3,80 +3,100 @@
 Vadim Moldavsky & Codex GPT-6.3 Astra Max  
 [Vadim Moldavsky](mailto:vajsa34@gmail.com) · [ORCID 0009-0003-6223-4785](https://orcid.org/0009-0003-6223-4785) · Codex provided AI assistance.
 
-## What can you tell from 72 squares?
+## *Multiscale Observation, Collective Structure and Cross-Disciplinary Prediction*
 
-Lay down four paper strips with 24 squares each. Someone covers 24 of the 96 squares. You are told how many squares are left in total. Guess how many are still visible on the first strip.
+## Can two failed moves succeed together?
 
-![Both plans leave 72 visible squares. The first strip keeps 21 in A and 20 in B. Their second strips keep 3 and 4.](visualizations/strips.svg)
+Aim for the ring two squares to the right. You may move along the dashed line or vertically, any distance in either direction. First require every move to stay on the horizontal. Then require only the final point to be on it. Which rule changes the answer on the right?
 
-Leave strips three and four untouched. Both 21 + 3 and 20 + 4 contribute the same 24. Counting the total again will never settle the question. You need a way to **follow the first strip**.
+![A flat first move reaches (2, 0) on its own. On the right the sloping move reaches (2, 1) and a vertical correction is necessary.](visualizations/moves.svg)
 
-Now let each strip stand for one unit missing in an arithmetic calculation. The five successive totals are 1, 2, 3, 4, 3. The last operation offers a single input to every row. A reference in row one ensures that the input restores one unit in total. Would you assign a quarter of that gain to each row?
+On the right, add (2, 1) and (0, −1). The horizontal result is possible even though neither part is horizontal. Every point of that line except the origin requires both directions. The line accounts for one out of the plane’s two dimensions. The **share needing both moves** is 1/2. Flatten the sloping line and that share drops to zero.
 
-Give row one everything for free and count again. The remaining three rows start with three units missing. If the part all three already have is of size *t*, the input restores only 1 − *t* there. This leaves 3 − (1 − *t*) = 2 + *t*. The fall from 3 to 2 + *t* measures how much of the first shortage had survived. It is **1 − *t***.
+The drawing works in an ordinary plane. In Ω′ we can follow a share like this through arithmetic layers. We can also let **another object decide which parts to examine**. A probability distribution can set the size of each successive subspace. The shortfall measured at each step then determines a transport cost. Turn the experiment around and a known map can tell us the shape of an unknown distribution.
 
-In the first preparation *t* = 1/8. In the second, an auxiliary space of size 1/3 misses 1/18 against each row, giving *t* ≥ 1/3 − 3/18 = 1/6. That leaves exactly 21/24 in A and at most 20/24 in B. The drawing shows one possible allocation of paper squares. It illustrates a bound for B. A common rank is a size of an intersection of subspaces. Counting coin tosses with three yes answers can give the wrong result.
+[Read the research article](microscope-telescope.pdf) · [Draw the five examples](microscope-telescope-companion.pdf) · [Explore offline](dashboard.html) · [Proof index](src/lean/results.csv) · [Reproduce](tests/README.md)
 
-[Move the cover in the offline Reader Lab](dashboard.html#question) · [Work through the illustrated companion](microscope-telescope-companion.pdf#page=2) · [Read the proof](microscope-telescope.pdf#page=9)
+## How far can the question travel?
 
-## One revealing measurement among 408
-
-Hide one A and one B behind two cables. See only the **sum** from the same test on both sides. Connect them AB or BA. With equal thresholds, even the surviving amounts give the same sum after a swap. Raise just the left threshold so each positive row shrinks from one half to one eighth. Keep all three positive questions and the reference, retain both arithmetic layers and follow stage 1 into stage 5.
-
-One sum now distinguishes the two connections. If it reads 231/128, then 1536 × (2 − 231/128) = 300. AB requires a number between 259 and 387. BA requires 192 through 216. Only AB fits. An exact reading of 230 in those scaled units fits neither. The 408 labels count 102 combinations of list and stages at each of two depths and two settings. They include repeated and zero values. You can go straight to the useful one.
-
-| Try a change | Consequence | Where to check |
+| What to look at | What to ask | Try it |
 |---|---|---|
-| Give the observer the other 407 results together | Both connections have the same record | [Theorem 8.1](microscope-telescope.pdf#page=9) |
-| Move the last column to depth three | Only one of 612 sums differs | [Calculation](microscope-telescope.pdf#page=16) |
-| Reset to h = k = 2 at half mass and remove the reference | The final size alone gives 2 + *t* at depth two | [Change the rules](microscope-telescope.pdf#page=18) |
-| Stop the left mass at 1/4 | Both orders can lose 35/192, even on one fixed pair of models | [Make the two cards](dashboard.html#scale) |
-| Move one of three lines into a plane | The sum rank falls from 11/12 to 5/6 while the displayed lengths are unchanged | [Test the line](dashboard.html#lines) |
-| Hide one B among five positions | Three chosen sums suffice and two cannot | [Try five](dashboard.html#search) |
-| Move all three thresholds far out | The first position has logarithmic rate three in AB and two in BA, under the all-threshold law | [Theorem 13.1](microscope-telescope.pdf#page=15) |
+| Inside one map | Do two apparently missing directions return at the same depth? | [Follow the digits](dashboard.html#depth) |
+| Between parts | Which property does only the assembled object possess? | [Trace the moves](dashboard.html#question) |
+| Between independently chosen objects | Can the prices of a repair reveal centered scores? Can scores detect a change in rank? | [Build a junction](dashboard.html#law) and [reverse it](dashboard.html#return) |
+| Between theories | Can a statistical response reveal a cycle? Can two fluctuations measure an excess of homology? | [Change a network](dashboard.html#cycle) and [change a boundary](dashboard.html#hole) |
+| Across different descriptions of one configuration | Can equal entropy data hide unequal lifetimes of a loop? | [Compare witnesses](dashboard.html#witness) |
+| Across a whole family | Can valid pair prices coexist as distances among fixed distributions? | [Try all six objects](dashboard.html#metric) |
+| Back at the original problem | Can an unsuitable distribution make an existing cycle invisible? | [Meet the network with a new law](dashboard.html#notes) |
+
+## A junction you can check on paper
+
+Take four equally likely scores −3, −1, 0, 4. Order them from the top. A full-rank scalar map in four coordinates splits the space into a graph side A and an output side B. Give each one spare coordinate. At balance 1/2 take the input and the first spare as the requirement. Only the spare is already on the graph side. The other side contributes nothing.
+
+At upper mass 1/4, take half of each required coordinate. At 3/4 keep the requirement and add half of what remains. Use the **same** nested mark in each position. Subtract the two separate reports from the upper mass. For each gap between consecutive scores, that shortfall has to cross the gap to reconcile the reports.
+
+| Upper mass | A | B | Shortfall | Gap | Cost |
+|---|---|---|---|---|---|
+| 1/4 | 1/8 | 0 | 1/8 | 4 | 1/2 |
+| 1/2 | 1/4 | 0 | 1/4 | 1 | 1/4 |
+| 3/4 | 3/8 | 1/4 | 1/8 | 2 | 1/4 |
+
+The cost is 1. Giving each side half the missing amount attains the lower bound at every threshold simultaneously. Would the same answer identify the scores? The deck −3, −1, 1, 3 also costs 1 at this balance. At balance 1/4 the two answers are 4/3 and 1. Sweep all three interior balances to recover the ordered scores relative to their mean. A common translation remains invisible. A rank-zero probe loses the whole profile.
+
+[Derive the marks](microscope-telescope.pdf#page=13) · [Construct the experiment](microscope-telescope.pdf#page=14) · [Prove the price identity](microscope-telescope.pdf#page=15) · [Read it backward](microscope-telescope.pdf#page=16)
 
 ## Abstract
 
-Two channels feed a single display. In which channel do the first two answers determine the third? With two arithmetic layers, just one of 408 labelled sums identifies the wiring. Even the other 407 together leave it undecided. On a fixed marked presentation of the Absolute Shtuka we trace a loss from the first stage of a calculation to the last. The surviving length measures a three-way intersection in a residue field. We combine a known Gaussian comparison for parity with an integer column delayed to any prescribed depth. One must change a threshold on one cable, reach the last layer, keep all three questions and compare stages. How far must the threshold move? For the local laws at two levels we obtain a sharp boundary, including the exact tolerance to error. We construct nested subspaces that attain it. Changing the mass from one half to one quarter can leave every sum unchanged. One eighth always separates. For one parity channel among many we also give the exact query budget. With the additional laws at all thresholds the same identification predicts a logarithmic decay rate of two or three.
+Two objects have the same dimensions at every step. In one, the original part survives intact. In the other, it disappears. What would we have to measure to tell them apart? The Absolute Shtuka Ω′ lets us mark a part, follow it through a change and measure what it shares with other parts. This is the microscope. The telescope comes into focus when one mathematical object becomes a measuring instrument for another. We bring an integer matrix and an independently chosen probability distribution into the same family of subspaces. A change in statistical fluctuations can reveal how deep an arithmetic loss extends. In the reverse direction, a known map of positive rank and transport costs at a dense set of balances recover an integrable distribution up to translation. We also ask what every pair in a family can miss and when the lifetime of a topological loop predicts the decay of a rare intersection. Each prediction depends on how the objects meet in a fixed numerical presentation of Ω′.
 
-## When moving a threshold is enough
+## What makes the comparison possible?
 
-Write *p* for the left mass and *e* for the allowed absolute error on the entire reported sum. The [two-level theorem](microscope-telescope.pdf#page=10) gives the exact condition **2e < 1/24 − p²(1 − p)** under the local laws. With exact readings the dividing mass is between 0.233 and 0.234. At 1/8 an error as large as 43/3072 can hide the order. Any smaller bound works. With one B among *n* ≥ 2 positions, [the same test](microscope-telescope.pdf#page=14) also requires 2 to the power of the query count to be at least *n*.
+[Theorem 12.1](microscope-telescope.pdf#page=15) proves the map and law identity. The cost equals the negative covariance of the score with a constructed fair sign. This supplies the two-variance reading. The preparer uses the actual inputs. The observer in the inverse problem sees selected measurements. Smith reduction explains them after the fact. The fixed presentation supplies nested marks of all real sizes, their arithmetic compatibility and the stated laws for paths. Replacing a repeated mark by unrelated marks of the same size can double the shortfall. [See the example modulo nine](microscope-telescope.pdf#page=21).
 
-The challenge is to make the two closest readings possible on the **same** marks. The [weight table](microscope-telescope.pdf#page=11) and [four-dimensional blocks](microscope-telescope.pdf#page=12) give two constructions. Only the second passes both central auxiliary tests. Even that second example fails a [mixed comparison](microscope-telescope.pdf#page=14) if its auxiliary cuts are kept fixed. The local boundary need not be sharp for a full absolute shtuka.
+## What was known?
 
-## What to reproduce
+| Starting point | What we do with it |
+|---|---|
+| [ULAM.AI, definitions 4.1, 5.2–5.3](https://www.ulam.ai/archive/shtukas-over-spec-z.pdf) and [Moldavsky, Theorems 1.1–1.4](https://github.com/vasja34/preprints/blob/adffb1711eeed301139bd7d465efe020a20b85b3/math-pure/absolute-shtuka/absolute-shtuka.pdf) | Fix a presentation and identify the operation used at each change of scale. We assume the object and its stated laws. |
+| [Gushchin and Borzykh, Theorem 3](https://arxiv.org/abs/1801.00977) and [Vallender](https://doi.org/10.1137/1118101) | Construct reports from an integer map and a law. Their repair prices can supply the integrated quantiles. Quantile inversion and transport on the line are established results. |
+| [Zaslavsky, Theorem IV.1](https://arxiv.org/abs/1303.3083) and [Rodgers, Theorem 4.5](https://www.everythingequation.com/research/common-arithmetic-integers/section-4) | Read signed incidence and adjacent image losses through prices and variance contrasts. [Selected subgraphs](microscope-telescope.pdf#page=12) recover a switching class via price comparisons, using the classical switching rule [6, Theorem I.6]. |
+| [James and Crutchfield, Tables I and II](https://arxiv.org/abs/1609.01233) and [Chowdhury and Mémoli](https://arxiv.org/abs/1608.05432) | Use a common witness in the path geometry. The loop lifetime and rare-event rate agree after a fixed shift in the two examples. The general implication is one-sided. |
+| [Local Hilbert, Theorem 5.6 and Proposition 9.6](https://github.com/vasja34/preprints/blob/adffb1711eeed301139bd7d465efe020a20b85b3/math-physics/local-hilbert/local-hilbert.pdf) and [Notik, Theorem 7](https://hexagonmath.org/pdf/2612.03160v1) | Ask for a single line law per object. Compare the pairwise experiment with a simultaneous realization and give an attaining law assignment for the distortion bound. |
 
-Start with [the derivation](microscope-telescope.pdf#page=5) and [the algorithm](microscope-telescope.pdf#page=7). The arguments assume a fixed marked presentation. The threshold comparison for the parity triple builds on the [sixteen-letter parity note](https://github.com/JoseBrox/Absolute-shtukas-reverse-engineering/blob/1531885579f2417ced366e55a14adaecd42443ff/research/intrinsic-comparison/sixteen-letter-parity-relabeling.md). The arithmetic test is deliberately delayed. Its depth is a property of the chosen columns. The proof of the rate uses comparisons at every threshold. Two calibration points alone do not determine a limit.
+See [the remaining precedents](microscope-telescope.pdf#page=12), [the open questions](microscope-telescope.pdf#page=10) and the references in the article. Priority for the synthesis is unresolved. No claim of a universal translation between theories is made.
 
-Open [dashboard.html](dashboard.html) directly in an up-to-date browser. It needs no server. From this folder, the following commands use only the Python standard library.
+## What can be checked?
+
+From this folder, these commands use the Python standard library.
 
 ```bash
-python3 -IB src/python/reference.py
-python3 -IB src/python/reference.py --depth 3
-python3 -IB src/python/reference.py --sum 231/128
-python3 -IB src/python/flags.py --mass 1/4
-python3 -IB src/python/flags.py --mass 1/8 --error 43/3072
+python3 -IB src/python/reference.py --cards -3 -1 0 4
+python3 -IB src/python/reference.py --cards -3 -1 1 3 --rank 1/2
+python3 -IB src/python/reference.py --cards 2 4 8 8 --rank 0
 ```
 
-The scans report 407 of 408 and 611 of 612 identical sums. The decoder prints `AB`. The last two commands exhibit an exact collision and the first unsafe error at 1/8. See the [rational calculation](src/python/README.md), the [independent modular computation](src/rust/README.md), the [lab notes](visualizations/README.md) and the [verification instructions](tests/README.md) for requirements and checks.
+The first prints prices 4/3, 1, 1 and centered scores 4, 0, −1, −3. The second gives three prices of 1/2. The last declines inversion. These finite calculations use neither Rust nor Lean. Open [dashboard.html](dashboard.html) locally without a server.
+
+[The formal library](src/lean/README.md) separates proof from application. [Repair](src/lean/FieldView/Repair.lean) proves optimality on a finite grid. [Junction](src/lean/FieldView/Junction.lean) derives the product and fluctuation formulas from supplied sector readings. [Checks](src/lean/FieldView/Checks.lean) verifies the four-score instance and specific hand calculations. [Windows](src/lean/FieldView/Windows.lean) gives the delay and homology arithmetic from the stated hypotheses. [Other formal statements](src/lean/results.csv) include conditional path estimates. The passage to the measured subspaces, arbitrary real laws and full geometric interpretations is on paper.
 
 ```bash
 bash src/verify_results.sh --quick --offline
 bash src/verify_results.sh --offline
 ```
 
-The first run tests the calculations, dashboard and proof sources. It records formal verification as skipped. The second adds a clean proof build, dependency audits and two fresh kernel replays. These commands assume installed tools and cached dependencies. Omit `--offline` to permit fetching missing packages. See the [Lean guide](src/lean/README.md) and [statement index](src/lean/results.csv) for the precise hypotheses. The formal statements start at the local measured laws. They do not establish existence of a global shtuka.
+See [requirements and evidence](tests/README.md) before running. The quick check includes the [Rust controls](src/rust/README.md), independent comparisons and browser tests. It reports formal verification as skipped. The second adds clean proof compilation, dependency checks and two fresh kernel replays. Each run prints its directory, saves stage logs and writes `formal-verification.txt` next to `stages.tsv`. A failed run returns a nonzero status. Read the first failure and any resulting skipped operations in that report.
 
-## Citation
+## Citation and corrections
 
 ```bibtex
-@misc{MoldavskyMicroscope2026,
-  author = {Moldavsky, Vadim and {Codex GPT-6.3 Astra Max}},
-  orcid = {https://orcid.org/0009-0003-6223-4785},
-  title = {The Absolute Shtuka {$\Omega'$} as a Microscope and Telescope of Mathematics. One Revealing Measurement among 408},
+@misc{MoldavskyMultiscale,
+  author = {Moldavsky, Vadim},
+  title = {The Absolute Shtuka {$\Omega'$} as a Microscope and Telescope of Mathematics.
+           Multiscale Observation, Collective Structure and Cross-Disciplinary Prediction},
   year = {2026},
-  month = dec,
-  note = {Research preprint, 27 December. ORCID belongs to Vadim Moldavsky. Codex provided AI assistance.}
+  orcid = {https://orcid.org/0009-0003-6223-4785},
+  note = {Research preprint with AI assistance from Codex GPT-6.3 Astra Max}
 }
 ```
+
+Please send corrections with a page, example or declaration name to [Vadim Moldavsky](mailto:vajsa34@gmail.com).

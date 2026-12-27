@@ -1,31 +1,25 @@
-# Direct modular images
+# Finite controls
 
-The control uses Rust 2024, Cargo, the standard library and checked release arithmetic. From the [reader folder](../../README.md) run
+The [library](src/lib.rs) and [row writer](src/main.rs) use Rust 2024 with checked release arithmetic and no external crates. The [article driver](../verify_results.sh) keeps the build outside the reader folder and runs formatting, Clippy, release compilation, tests, documentation and the Python comparison. To check just the numerical part in a Linux shell, start in the [reader folder](../../README.md).
 
 ```bash
+export CARGO_TARGET_DIR="$(mktemp -d)"
 cargo test --release --offline --locked --manifest-path src/rust/Cargo.toml
-cargo run --release --offline --locked --manifest-path src/rust/Cargo.toml
+cargo build --release --offline --locked --manifest-path src/rust/Cargo.toml
+python3 -IB src/python/reference.py
 ```
 
-The first command tests pivoting against enumeration for all 2 by 2 matrices modulo 3 and 9, with additional singular and dimension checks. The second prints a tab-separated table with 4,096 data rows. Set `CARGO_TARGET_DIR` outside the reader folder to keep it unchanged. The article driver does this automatically.
+[The independent calculation](../python/reference.py) invokes the program and compares all 70,970 rows in order. Each row begins with its family name followed by space-separated integers.
 
-The [library](src/lib.rs) builds the initial submodules, inserts the coefficient columns and computes two image lengths by elimination in the ring of integers modulo 3 to the power k. The first length uses the actual columns through j. The second adds full coordinates for the rational prefix i. Their difference in units of 1/1536 is the final column. No suffix-rank formula enters the elimination.
+| Family | Rows | Program | Comparison |
+|---|---:|---|---|
+| image | 1,440 | Enumerate outputs for primes 2, 3, 5 and 7, depths 1 to 4, multipliers 1 to 90 | Count lost digits by divisibility |
+| cards | 2,401 | Scan integer thresholds on every four-score deck from −3 to 3. Output three costs multiplied by 24 | Sort scores, integrate the centered top fraction and invert |
+| mass | 15 | Read the occupied coordinates on both sides, in units of 1/24 | Interpolate between endpoint and balance masses |
+| graph | 1,024 | Propagate signs on all retained subsets of the signed square with its diagonal | Subtract incidence ranks by rational and binary elimination |
+| binary | 66,066 | Count kernel vectors and separating bit pairs for all binary square matrices of orders 1 to 4 | Binary elimination and the rank formula |
+| pair | 15 | Count displaced atoms for all pairs among the six objects | Measure binary difference ranks |
+| words | 8 | Enumerate patterns visible to each subset of readers in both systems | Count recoverable independent bits |
+| mask | 1 | Compare repeated and transverse marks over the ring modulo nine | Count the dimensions of the two resulting images |
 
-For each three-bit pattern take d copies at odd weight and 6 − d at even weight. Tag each copy independently in three coordinates from 0 through 3. A raised mark retains its own zero tag. The reference contains the 00 sector of X,Z and the sums of paired axes from 01 and 10 with matching Y and tags. Each linked block has width at most two. Identical blocks are counted together. The original reference stays in place when a threshold moves.
-
-Depths h = 2, 3, both masses and d = 3, 4, 5, 6 give 4,080 anchored results. Sixteen extra cases remove the reference and read the final size. At d = 3 the triple has the independent rank. The other d values exercise ranks in the parity bounds. The tests compare every address, unit and tag against [the exact rational scan](../python/README.md) and check the deterministic table digest. A disagreement is a failure, with no numerical tolerance. The [article](../../microscope-telescope.pdf#page=17) explains which local hypotheses these finite matrices test and why the d = 4 model fails the full auxiliary comparison at mass 2/3.
-
-## A moving threshold
-
-```bash
-cargo run --release --offline --locked --manifest-path src/rust/Cargo.toml -- --critical
-cargo run --release --offline --locked --manifest-path src/rust/Cargo.toml -- --nested
-```
-
-Both calls scan ten rational masses at depths two and three. Each table has 5,100 rows. Divide the entries in A0, Ap, B0 and Bp by D on that row to get four image lengths. In the names, 0 indicates threshold zero and p indicates the chosen raised mass. The all-A and all-B central marks are fixed throughout a scan for a given p. Each mass gets its own preparation.
-
-[critical.rs](src/critical.rs) fills the central triple sector first, with a different allocation of the 27 word weights from the Python construction. It checks all mixed pair marginals and computes the two channels on separate pairs of axes. At p = a/b the integer denominator for its table is 72b³.
-
-[nested.rs](src/nested.rs) groups the alternative weights in four-dimensional blocks, with a shared diagonal reference and a tilted line for B. Each vector is represented by a four-bit mask, then expanded to its four integer entries for elimination. The denominator is 864b⁴. Column join gives the central B sum. H1 and H2 give the central auxiliary ranks. The next six entries are intersections with X, Y and Z in the same order at the two auxiliary cuts. H2Xp minus H1Xp measures how much of the raised X lies between the cuts. After division by D it must be p/3. The larger auxiliary cut fails when the tilted block is replaced by the ordinary one. A test makes this substitution.
-
-The [exact comparisons](../../tests/test_threshold.py) exercise both tables, including the closed error endpoint. The finite scans supply no normal law at other thresholds. See [the failed mixed comparison](../../microscope-telescope.pdf#page=14).
+The Python calculation also compares three ways of reading the cost on 5,625 cases and checks 5,050 affine input pairs and three rational tail bounds. Integer enumeration and these independent formulas concern the finite models. The [article](../../microscope-telescope.pdf#page=21) explains the extra reasoning for measured subspaces.

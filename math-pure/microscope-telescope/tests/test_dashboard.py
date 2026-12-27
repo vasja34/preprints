@@ -28,170 +28,6 @@ def browser():
             finally:
                 driver.close()
 
-
-def test_strips_and_auxiliary(browser):
-    with browser.new_context(offline=True) as ctx:
-        page = ctx.new_page()
-        page.goto((ROOT / "dashboard.html").as_uri())
-        assert page.locator("html.ready").count() == 1
-        assert page.locator("#firstB").get_attribute("width") == "280"
-        assert "1/24" in page.locator("#lossProof").inner_text()
-        page.locator("#move").click()
-        assert "19 + 5 + 24 + 24 = 72" in page.locator("#paperCount").inner_text()
-        assert "19" in page.locator("#stripsDesc").text_content()
-        page.locator("#cover").press("End")
-        assert page.locator("#firstB").get_attribute("width") == "0"
-        assert page.locator("#move").is_disabled()
-        page.locator("#resetPaper").click()
-        page.locator("#cover").press("ArrowLeft")
-        assert "now match" in page.locator("#paperCount").inner_text()
-        page.locator(".paths-in a").first.click()
-        page.locator("#tryHalf").click()
-        assert "ties A" in page.locator("#lossProof").inner_text()
-        page.locator("#aux").fill("1/4")
-        assert "5/32" in page.locator("#lossProof").inner_text()
-        assert "1/32" in page.locator("#lossProof").inner_text()
-        assert page.locator("#parPoint").get_attribute("cx") == "112"
-        page.locator("#aux").fill("0.9")
-        assert "replacing" in page.locator("#lossProof").inner_text()
-        for invalid in ("", "0", "3/0", "1", "-1", "NaN"):
-            page.locator("#aux").fill(invalid)
-            assert page.locator("#parPoint").get_attribute("visibility") == "hidden"
-            assert page.locator("#aux").get_attribute("aria-invalid") == "true"
-        page.locator("#best").click()
-        assert "1/18" in page.locator("#lossProof").inner_text()
-        assert page.locator("#parPoint").get_attribute("visibility") is None
-
-
-def test_query_decoder_and_its_limits(browser):
-    with browser.new_context(offline=True) as ctx:
-        page = ctx.new_page()
-        errors = []
-        page.on("pageerror", lambda e: errors.append(str(e)))
-        page.goto((ROOT / "dashboard.html").as_uri())
-        text = lambda k: page.locator("#" + k).inner_text()
-        assert "43/1536" in text("separation")
-        assert "407 of 408" in text("count")
-        assert text("ab") == "[895/512, 2813/1536]"
-        assert text("ba") == "[119/64, 15/8]"
-        assert "Only AB" in text("decision") and "231/128" in text("decision")
-        for button in ("equal", "shallow", "omit", "size", "late"):
-            page.locator("#" + button).click()
-            assert "hides the order" in text("count")
-            assert text("ab") == text("ba")
-            assert page.locator("#signal").is_disabled()
-            assert "No rate" in text("prediction")
-            if button == "late":
-                assert "Remaining rows YZ" in text("suffix")
-            if button == "shallow":
-                assert text("ab") == "1"
-        page.locator("#height").select_option("3")
-        page.locator("#reveal").click()
-        assert "611 of 612" in text("count")
-        assert "reported sum 359/128" in text("decision").lower()
-        assert "Modulo 27" in text("divisibility")
-        for mark in "XYZ":
-            page.locator("#" + mark).uncheck()
-        assert page.locator("#to").input_value() == "2"
-        assert text("ab") == "2"
-        page.locator("#from").select_option("0")
-        page.locator("#to").select_option("0")
-        assert text("ba") == "0"
-        page.locator("#restore").click()
-        page.locator("#bad").click()
-        assert "Reject" in text("decision")
-        page.locator("#tie").click()
-        assert "No uniform guarantee" in text("decision")
-        assert "No rate" in text("prediction")
-        page.locator("#signal").fill("237.5")
-        page.locator("#error").fill("21.4999999999")
-        assert "Reject" in text("decision")
-        page.locator("#signal").fill("237.5000000001")
-        assert "Only AB" in text("decision")
-        page.locator("#signal").fill("237.4999999999")
-        assert "Only BA" in text("decision")
-        assert "rate two" in text("prediction")
-        page.locator("#signal").fill("1/0")
-        assert "denominator" in text("decision")
-        page.locator("#example").click()
-        assert "Only AB" in text("decision")
-        page.locator(".rail .reset").click()
-        assert "407 of 408" in text("count") and "231/128" in text("decision")
-        assert not errors
-
-
-def test_mask_changes(browser):
-    with browser.new_context(offline=True) as ctx:
-        page = ctx.new_page()
-        page.goto((ROOT / "dashboard.html").as_uri())
-        lines = page.locator(".mask-row")
-        assert lines.count() == 3
-        assert "Extra loss 64" in lines.nth(0).inner_text()
-        assert "Extra loss 1 " in lines.nth(1).inner_text()
-        assert "Extra loss 64" in lines.nth(2).inner_text()
-        page.locator("#hideSite").click()
-        assert not page.locator("#site").is_visible()
-        page.locator("#guess").fill("3")
-        page.locator("#check").click()
-        assert "Correct. Binary 010" in page.locator("#found").inner_text()
-        page.locator("#hideSite").click()
-        page.locator("#n").select_option("8")
-        assert lines.count() == 3
-        page.locator("#n").select_option("9")
-        page.locator("#site").select_option("9")
-        page.locator("#copies").select_option("6")
-        assert lines.count() == 4
-        assert "Extra loss 3 " in lines.nth(0).inner_text()
-        assert "Extra loss 192 " in lines.nth(1).inner_text()
-        page.locator("#guess").fill("8")
-        page.locator("#guess").press("Enter")
-        assert "position 9" in page.locator("#found").inner_text()
-        page.locator("#n").select_option("1")
-        assert lines.count() == 0
-        page.locator("#guess").fill("1")
-        page.locator("#check").click()
-        assert "label is empty" in page.locator("#found").inner_text()
-        page.locator("#five").click()
-        assert lines.count() == 3 and page.locator("#site").input_value() == "3"
-
-
-def test_history_and_fallback(browser):
-    with browser.new_context(offline=True) as ctx:
-        page = ctx.new_page()
-        page.goto((ROOT / "dashboard.html").as_uri())
-        page.locator("#move").click()
-        page.locator(".paths-in a").first.click()
-        page.locator("#tryHalf").click()
-        assert "ties A" in page.locator("#lossProof").inner_text()
-        page.go_back()
-        assert "1/24" in page.locator("#lossProof").inner_text()
-        assert page.locator("#countB").text_content() == "19"
-        page.go_forward()
-        page.reload()
-        assert "ties A" in page.locator("#lossProof").inner_text()
-        page.locator(".rail .reset").click()
-        assert page.locator("#countB").text_content() == "20"
-        page.go_back()
-        assert page.locator("#countB").text_content() == "19"
-    for disabled in (True, False):
-        with browser.new_context(offline=True, java_script_enabled=not disabled) as ctx:
-            page = ctx.new_page()
-            if not disabled:
-                # Simulate missing arithmetic support during initialization.
-                page.add_init_script("window.BigInt = () => {throw Error('unavailable')}")
-            page.goto((ROOT / "dashboard.html").as_uri())
-            assert page.locator("html.ready").count() == 0
-            assert not page.locator("#move").is_visible()
-            assert page.locator("#address .fallback").is_visible()
-            assert "1 − t" in page.locator("#address").inner_text()
-            assert "230 fits neither" in page.locator("#decision").inner_text()
-            assert "010" in page.locator("#search").inner_text()
-            assert page.locator(".rail a").count() == 8
-            page.emulate_media(media="print")
-            assert not page.locator(".rail").is_visible()
-            assert page.locator("#stripsTitle").count() == 1
-
-
 # Reader Lab layout checks
 @pytest.mark.parametrize("active", [True, False])
 def test_reader_lab_header_and_index(browser, active):
@@ -229,158 +65,299 @@ def test_reader_lab_header_and_index(browser, active):
             view.keyboard.press("Escape")
             assert button.evaluate("b=>b===document.activeElement && b.getAttribute('aria-expanded')==='false'")
 # End Reader Lab layout checks
+from fractions import Fraction as F
+from importlib.util import spec_from_file_location, module_from_spec
+from io import BytesIO
+from itertools import product
+import re
+
+from pypdf import PdfReader
+
+spec = spec_from_file_location("field_checks", ROOT/"src/python/reference.py")
+ref = module_from_spec(spec)
+spec.loader.exec_module(ref)
 
 
-def test_every_browser_sum_and_mask(browser):
-    """All combinations at two top depths against the symbolic Python result."""
-    from fractions import Fraction as F
-    import sys
-    sys.path.insert(0, str(ROOT / "src/python"))
-    import reference as r
-    inputs, expected = [], []
-    for h in (2,3):
-        for a in r.addresses(h):
-            for den in (2,8):
-                inputs.append(dict(h=h,den=den,panel=a.panel,k=a.k,i=a.i,j=a.j))
-                bounds = [r.pool(h,a,order,den==8).bounds() for order in ("AB","BA")]
-                expected.append([[int(x*1536) for x in b] for b in bounds])
-    with browser.new_context(offline=True) as ctx:
-        page = ctx.new_page()
-        page.goto((ROOT / "dashboard.html").as_uri())
-        results = page.evaluate("""inputs => inputs.map(s => {
-          const x=experiment.result(s); return [x.ab,x.ba];
-        })""",inputs)
-        assert len(results) == 1020 and results == expected
-        sites = [dict(h=3,n=n,site=i+1,d=d)
-                 for n in range(1,17) for i in range(n) for d in range(4,7)]
-        results = page.evaluate("ss=>ss.map(s=>experiment.masks(s))", sites)
-        for s,reply in zip(sites,results,strict=True):
-            n, h, d = s["n"], s["h"], s["d"]
-            sums = []
-            for m, row in zip(r.masks(n),reply["rows"],strict=True):
-                assert m == {i for i,x in enumerate(row["raised"]) if x}
-                assert r.reference(h,n,len(m)) == F(row["F"],1536)
-                expected_diff = d-3 if s["site"]-1 in m else 64*d-192
-                assert row["residual"] == row["F"]-row["S"] == expected_diff
-                sums.append(F(row["S"],1536))
-            assert r.identify(h,n,sums)+1 == reply["position"] == s["site"]
+@pytest.fixture
+def page(browser):
+    with browser.new_context(offline=True) as context:
+        view=context.new_page()
+        view.set_default_timeout(4500)
+        errors=[]
+        view.on("pageerror",lambda error:errors.append(str(error)))
+        view.on("console",lambda message:errors.append(message.text)
+                if message.type in ("error","warning") else None)
+        view.goto((ROOT/"dashboard.html").as_uri())
+        assert view.locator("html.ready").count()==1
+        yield view
+        assert not errors
 
 
-def test_shared_picture():
-    svg = (ROOT/"visualizations/strips.svg").read_text().strip()
-    assert (ROOT/"dashboard.html").read_text().count(svg) == 1
-    assert "(visualizations/strips.svg)" in (ROOT/"README.md").read_text()
+def read(view,selector):
+    return view.locator(selector).inner_text()
 
 
-def test_threshold_limits_and_counts(browser):
-    """Exact decisions and the ten per-word weights, including both recipes."""
-    from fractions import Fraction as F
-    from math import lcm
-    import sys
-    sys.path.insert(0, str(ROOT / "src/python"))
-    import flags
-    inputs = [
-        ("1/8","0"), ("1/8","43/3072"), ("1/8","0.01399"), ("1/4","0"),
-        ("0.233","0"), ("0.234","0"), ("1/3","0"), ("0.4","0"),
-        ("1/2","0"), ("0.0000000000000000000001","1/96"),
-        ("0.2330890740341175123456","1/987654321"),
-    ]
-    inputs.extend((str(p), "0") for p in sorted({
-        F(a,b) for b in range(2,32) for a in range(1,b//2+1)
-    }))
-    with browser.new_context(offline=True) as ctx:
-        page = ctx.new_page()
-        page.goto((ROOT / "dashboard.html").as_uri())
-        results = page.evaluate("""xs=>xs.map(([p,e])=>{
-          const u = experiment.threshold(p,e);
-          return [String(u.t),String(u.gap),u.safe,u.counts,String(u.total),String(u.midpoint)];
-        })""",inputs)
-        for (mass,error),(target,gap,safe,counts,total,midpoint) in zip(inputs,results,strict=True):
-            p = F(mass)
-            t,g,guarantee = flags.parameters(p,F(error))
-            assert (F(target),F(gap),safe) == (t,g,guarantee)
-            assert F(midpoint) == (p**3+F(1,6)+t+F(1,8))/2
-            atoms = flags.flags(p)
-            assert int(total) == lcm(*(w.denominator for w in atoms.values()))
-            for word,weight in atoms.items():
-                assert F(int(counts[3-word.count(0)][word.count(2)]),int(total)) == weight
+def change(view, id_, x):
+    view.locator("#"+id_).evaluate("""(input,v)=>{
+      input.value=String(v);
+      for(const t of ["input","change"]) input.dispatchEvent(new Event(t,{bubbles:true}));
+    }""",x)
 
 
-def test_scale_moves_and_resets(browser):
-    for live in [False, True]:
-        with browser.new_context(offline=True, java_script_enabled=live) as ctx:
-            page = ctx.new_page()
-            errors = []
-            page.on("pageerror",lambda exc: errors.append(exc))
-            page.goto((ROOT / "dashboard.html").as_uri()+"#scale")
-            text = lambda name: page.locator("#"+name).inner_text()
-            assert text("squares") == "576" and "35/192" in text("scaleProof")
-            assert page.locator(".weights td:not(:empty)").all_text_contents() == [
-                "48","49","47","0","23","2","24","12","1","33"]
-            if not live:
-                assert not page.locator("#leftCut").is_visible()
-                continue
-            page.locator('[data-mass="0.233"]').click()
-            assert "Guaranteed" in text("safeDecision")
-            page.locator('[data-mass="0.234"]').click()
-            assert "No guarantee" in text("safeDecision")
-            page.locator('[data-error="43/3072"]').click()
-            assert "475/3072" in text("safeDecision")
-            page.locator("#allowance").fill("0")
-            assert "Guaranteed" in text("safeDecision")
-            assert "259/1536" in text("scaleProof") and "9/64" in text("scaleProof")
-            page.locator("#allowance").fill("1/8")
-            assert "above the graph" in text("safeDecision")
-            for field,value in [("allowance","-1"),("leftCut","2/3"),("leftCut","1/0"),("leftCut","")]:
-                page.locator("#"+field).fill(value)
-                assert not page.locator("#wordTable").is_visible()
-                assert page.locator("#"+field).get_attribute("aria-invalid") == "true"
-            page.locator('[data-mass="1/4"]').click()
-            assert page.locator("#wordTable").is_visible()
-            page.locator("#leftCut").fill("0.0000000000000000000001")
-            for w in (1366,760,390,280):
-                page.set_viewport_size({"width":w,"height":700})
-                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
-            page.locator(".rail .reset").click()
-            assert text("squares") == "576" and "Only AB" in text("decision")
-            assert not errors
+def f(x):
+    return str(x).replace("-","−")
 
 
-def test_all_thirteen_lines(browser):
-    """An incidence check independent of the browser's base-three arithmetic."""
-    from itertools import product
-    choices = {(a,b,c) for a,b,c in product(range(3),repeat=3)
-               if next((v for v in (a,b,c) if v),0)==1}
-    with browser.new_context(offline=True) as ctx:
-        page = ctx.new_page()
-        page.goto((ROOT/"dashboard.html").as_uri()+"#lines")
-        assert page.locator(".plane .onLine").count()==3
-        assert page.locator("#thirdLine option").count()==len(choices)==13
-        values = set(page.locator("#thirdLine option").evaluate_all("xs=>xs.map(x=>+x.value)"))
-        assert values == {a+3*b+9*c for a,b,c in choices}
-        accepted = []
-        for a,b,c in sorted(choices):
-            v = a+3*b+9*c
-            page.locator("#thirdLine").select_option(str(v))
-            case = page.evaluate("n=>experiment.lineTest(n)",v)
-            assert case["sum"] == 3+bool(b)
-            assert case["xz"] == 1+(b==c==0)
-            assert case["yz"] == 1+(a==b==0)
-            assert case["rz"] == int(a==b)
-            assert case["aux"] == 1+(b==0)
-            assert case["inPlane"]==sorted({(i*a)%3+9*((i*c)%3) for i in range(3) if not i*b%3})
-            assert page.locator(".plane .onLine").count()==len(case["inPlane"])
-            assert ("Pass." in page.locator("#lineAnswer").inner_text())==case["valid"]
-            if case["valid"]:
-                accepted.append((a,b,c))
-        assert accepted==[(1,0,1),(1,0,2)]
-        page.locator("#outside").click()
-        assert "11/12" in page.locator("#lineAnswer").inner_text()
-        page.locator("#repeatLine").click()
-        assert "a pair" in page.locator("#lineAnswer").inner_text()
-        page.locator("#tilt").click()
-        assert "5/6" in page.locator("#lineAnswer").inner_text()
-        page.go_back()
-        assert page.locator("#thirdLine").input_value()=="1"
-        page.locator(".rail .reset").click()
-        assert page.locator("#thirdLine").input_value()=="10"
+def test_trace_history_keyboard_and_reset(page):
+    assert "Missing fraction = 1/2" in read(page,"#answer")
+    page.locator("#single").press("Enter")
+    assert page.locator("#next").get_attribute("visibility")=="hidden"
+    page.locator("#flat").click()
+    assert "fraction = 0" in read(page,"#answer")
+    page.locator(".paths-in a").first.click()
+    assert page.url.endswith("#depth")
+    page.locator("#nine").click()
+    assert "r = 0." in read(page,"#rank")
+    page.go_back()
+    assert "r = 1/2" in read(page,"#rank")
+    page.go_back()
+    assert "fraction = 0" in read(page,"#answer")
+    page.go_back()
+    assert "one square high" in read(page,"#answer")
+    page.go_forward()
+    assert "fraction = 0" in read(page,"#answer")
+    page.locator(".rail .reset").click()
+    assert "fraction = 1/2" in read(page,"#answer")
+
+
+def test_finite_outputs_table_and_bad_second_column(page):
+    page.locator("#swap").click()
+    assert "short of 1/2 by 1/4" in read(page,"#mistake")
+    page.locator("#nine").click()
+    page.locator("#swap").click()
+    assert "happens to work" in read(page,"#mistake")
+    for p,h,a in [(7,3,49),(5,4,25),(3,4,81),(2,4,6),(7,4,8),(2,1,90)]:
+        change(page,"prime",p)
+        change(page,"digits",h)
+        change(page,"factor",a)
+        rank=F(max(h-ref.valuation(a,p),0),h)
+        assert "r = "+f(rank)+"." in read(page,"#rank")
+        assert page.locator("#places span.off").count()==h*(1-rank)
+        x=(1-rank)/4
+        assert page.locator("#signs td").all_text_contents()==list(map(f,[x,F(1,2)-x,F(1,2)-x,x]))
+        assert f"Variance of Y + D = {f(2-2*rank)}." in read(page,"#contrast")
+
+
+def test_two_laws_tie_and_recover(page):
+    assert page.locator("#reports td").all_text_contents()==[
+      "1/4","1/8","0","1/8","4","1/2","1/2","1/4","0","1/4","1","1/4","3/4","3/8","1/4","1/8","2","1/4"]
+    assert read(page,"#back")=="Centered scores 4, 0, −1, −3."
+    page.locator("#shift").click()
+    assert page.locator("#card0").input_value()=="2"
+    assert read(page,"#back")=="Centered scores 4, 0, −1, −3."
+    page.locator("#changed").click()
+    assert read(page,"#back")=="Centered scores 3, 1, −1, −3."
+    assert page.locator("#sweep td").all_text_contents()[:3]==["1","1","1"]
+    page.locator("#ties").click()
+    assert page.locator("#reports tr").nth(1).locator("td").all_text_contents()[-2:]==["0","0"]
+    page.locator("#constant").click()
+    assert "Zero calibration" in read(page,"#forecast")
+    page.locator("#reveal").click()
+    assert "price = 1/2" in read(page,"#forecast")
+    page.locator("#original").click()
+    page.locator("#nine").click()
+    page.locator("#scope").select_option("window")
+    assert "No inverse" in read(page,"#back")
+    assert page.locator("#sweep td").all_text_contents()==["0"]*3+["—"]*3
+
+
+def test_free_scores_and_window_independently(page):
+    page.locator("#scope").select_option("window")
+    for xs,p,h,a in (([-12,1,-3,24],7,3,49),([5,4,4,-6],2,4,6),([3,1,3,2],5,4,25)):
+        for i,x in enumerate(xs):
+            change(page,"card"+str(i),x)
+        change(page,"prime",p)
+        change(page,"digits",h)
+        change(page,"factor",a)
+        rank=F(max(h-ref.valuation(a,p),0),h)
+        assert read(page,"#back")=="Centered scores "+", ".join(
+            f(x-F(sum(xs),4)) for x in sorted(xs,reverse=True))+"."
+        for s in (1,2,3):
+            change(page,"slots",s)
+            assert read(page,"#total").endswith(" = "+f(ref.price(xs,s,rank))+".")
+            top,u,v=ref.sector_reports(s,rank)
+            for i in range(1,4):
+                row=page.locator("#reports tr").nth(i-1).locator("td").all_text_contents()
+                assert row[:4]==list(map(f,(top[i],u[i],v[i],top[i]-u[i]-v[i])))
+            assert read(page,"#rectangle tr:last-child td:last-child")=="?"
+            page.locator("#reveal").click()
+            assert read(page,"#forecast").endswith("price = "+f(ref.price([-3,-1,0,4],s,rank))+".")
+    old=read(page,"#total")
+    for x in ("","3.5","-13","25"):
+        page.locator("#card1").fill(x)
+        assert read(page,"#total")==old
+        assert "last valid" in read(page,"#card-error")
+    page.locator("#card1").fill("24")
+    assert page.locator("#shift").is_disabled()
+    assert "last valid" not in read(page,"#card-error")
+
+
+def test_hidden_trial(page):
+    page.evaluate("""() => {
+      const save=Math.random;
+      let i=0;
+      try {
+        Math.random=()=>[0,.5,.75,.99][i++%4];
+        document.getElementById("blind").click();
+      } finally { Math.random=save; }
+    }""")
+    assert "relative" in read(page,"#deal")
+    assert page.locator("#sweep td").all_text_contents()[3:]==["?"]*3
+    assert "Try your answer" in read(page,"#back")
+    page.locator("#uncover").click()
+    assert "−6, 0, 3, 6" in read(page,"#deal")
+    assert "21/4, 9/4, −3/4, −27/4" in read(page,"#back")
+    page.locator("#release").click()
+    assert "4, 0, −1, −3" in read(page,"#back")
+
+
+def test_thinning_and_change_of_probes(page):
+    assert "5/32" in read(page,"#signal") and "1/16" in read(page,"#common")
+    page.locator("#erase-law").click()
+    assert "5/32" in read(page,"#signal") and read(page,"#common").endswith("= 0.")
+    assert "constant" in read(page,"#diagnosis")
+    page.locator("#restore-law").click()
+    page.locator("#chord").uncheck()
+    assert "p⁴" in read(page,"#loops") and "1/16" in read(page,"#signal")
+    page.locator("#chord").check()
+    page.locator("[data-edge='0']").click()
+    assert "No negative" in read(page,"#loops")
+    page.locator("[data-edge='4']").click()
+    assert "2p³" in read(page,"#loops")
+    change(page,"keep",3)
+    assert "gap is "+f(ref.response(16,F(3,10)))+"." in read(page,"#signal")
+    # Compare all sign settings against the elimination of actual matrices.
+    results=page.evaluate("""() => [false,true].flatMap(c=>Array.from({length:32},(_,s)=>{
+      const {scale,numerator}=crossings.loops(s,c,7); return crossings.q(numerator/scale,scale);
+    }))""")
+    assert results==[f(ref.response(n,F(7,10),c)) for c in (False,True) for n in range(32)]
+    change(page,"keep",0)
+    assert "No edge survives" in read(page,"#diagnosis")
+
+
+def test_homology_requires_a_complex(page):
+    assert "4 − 1 − 0 = 3" in read(page,"#homology")
+    page.locator("#paper-chain").click()
+    assert page.locator("#chains td").all_text_contents()==["1","1","1/2","0","2","1"]
+    assert read(page,"#homology").endswith("= 3.")
+    page.locator(".rail .reset").click()
+    before=read(page,"#chains")
+    page.locator("#broken").check()
+    assert "No integer complex" in read(page,"#homology")
+    assert read(page,"#chains")==before and "27t" in read(page,"#composite")
+    page.locator("#broken").uncheck()
+    for p,h,a,b in ((7,3,49,7**2),(5,4,25,1),(3,4,27,6),(2,3,8,2)):
+        for name,value in (("prime",p),("digits",h),("factor",a),("other",b)):
+            change(page,name,value)
+        lost=sum(min(h,ref.valuation(x,p)) for x in (a,b))
+        assert read(page,"#homology").endswith(" = "+str(lost)+".")
+
+
+def test_witness_endpoints_and_six_pairs(page):
+    for i in range(10):
+        change(page,"budget",i)
+        for id_,boundary in (("dyad",6),("triad",4)):
+            path=page.locator("#"+id_+" path")
+            assert (path.get_attribute("stroke")!="none")==(i>=4)
+            assert (path.get_attribute("fill")!="none")==(i>=boundary)
+    assert read(page,"#within")=="4" and read(page,"#across")=="5"
+    page.locator("[data-point='3']").click()
+    assert read(page,"#cut").endswith("= 4.")
+    page.locator("#balanced").click()
+    assert read(page,"#cut").endswith("= 0.")
+    counts=page.evaluate("() => Array.from({length:64},(_,i)=>crossings.cutCounts(i))")
+    for n,row in enumerate(counts):
+        a,b=(n&7).bit_count(),(n>>3).bit_count()
+        assert row["across"]-row["within"]==(a-b)**2
+    for k in range(2,9):
+        change(page,"order",k)
+        assert "is "+f(F(k*2**(k-1),2**k-1))+"." in read(page,"#stretch")
+
+
+@pytest.mark.parametrize("mode",["no-script","failed-init"])
+def test_static_fallback(browser,mode):
+    with browser.new_context(offline=True,java_script_enabled=mode!="no-script") as ctx:
+        p=ctx.new_page()
+        if mode=="no-script":
+            p.goto((ROOT/"dashboard.html").as_uri())
+        else:
+            # Simulate a missing data dependency. The second script remains valid.
+            raw=(ROOT/"dashboard.html").read_text()
+            assert raw.count("<script>")==2
+            p.set_content(re.sub(r"<script>.*?</script>","",raw,flags=re.S,count=1))
+        assert p.locator("html.ready").count()==0
+        assert all(not elem.is_visible() for elem in p.locator(".live").all())
+        for node,part in [("#answer","1/2"),("#rank","1/2"),("#total","= 1."),("#back","−3."),
+                          ("#forecast","1/2"),("#signal","5/32"),("#homology","= 3."),
+                          ("#comparison","5/12"),("#stretch","12/7"),("#common","1/16")]:
+            assert part in read(p,node)
+        assert p.locator("section").count()==9
+
+
+def test_print_uses_changed_values(page):
+    change(page,"factor",7)
+    page.locator("#changed").click()
+    page.locator("#erase-law").click()
+    page.locator("#reveal").click()
+    page.emulate_media(media="print")
+    assert page.locator(".live:visible").count()==0
+    slides=PdfReader(BytesIO(page.pdf(format="A4",print_background=True,prefer_css_page_size=True)))
+    pages=[" ".join(p.extract_text().split()) for p in slides.pages]
+    assert len(pages)==9 and all(len(s)>400 for s in pages)
+    assert "modulo 9" in pages[1] and "7" in pages[1]
+    assert "3, 3, 3, 3" in pages[2]
+    assert "constant law" in pages[-1] and "ORCID" in pages[-1]
+
+
+def test_offline_grid(page):
+    # Every admissible window multiplied by extremal card gaps, and each
+    # network against these calibration factors, has a reduced display.
+    ranks=sorted({F(h-v,h) for h in range(1,5) for v in range(0,h+1)})
+    cards=list(product((-12,1,24),repeat=4))
+    rows=page.evaluate("""([ranks,decks])=>{
+       const {q,reports,sweep}=crossings;
+       return ranks.flatMap(r=>decks.map(d=>{
+          const a=sweep(d,r);
+          return [a.prices.map(x=>q(x)),a.shape?.map(x=>q(x))||null,
+              [1,2,3].map(s=>reports(d,s,r).terms.flat().map(x=>q(x)).length)];
+       }));
+    }""",[[float(r) for r in ranks],cards])
+    for (r,d),(costs,shape,lengths) in zip(product(ranks,cards),rows,strict=True):
+        assert costs==[f(ref.price(d,i,r)) for i in (1,2,3)]
+        assert lengths==[18,18,18]
+        assert shape==([f(x-F(sum(d),4)) for x in sorted(d,reverse=True)] if r else None)
+
+
+def test_zoom_back_to_cycle_signs(page):
+    assert page.locator("#read-signs td").all_text_contents()==[
+        "DA","8/5","6/5","ABCD","−","AC","8/5","6/5","ABC","−"]
+    for chord in (False,True):
+        page.locator("#chord").set_checked(chord)
+        for n in range(1<<(4+chord)):
+            labels=page.evaluate("""n=>{
+              const bit=history.state.fieldView.minus;
+              for(let i=0;i<5;++i) {
+                if((bit^n)&(1<<i))document.querySelector('[data-edge="'+i+'"]').click();
+              }
+              return [...document.querySelectorAll('#read-signs tr')].map(row=>
+                  [...row.cells].map(cell=>cell.textContent));
+            }""",n)
+            for row,mask in zip(labels,[15,23] if chord else [15],strict=True):
+                d=ref.rank_gap(n,mask)
+                assert row[1:3]==[f(F(2*(3+d),5)),"6/5"]
+                assert row[-1]==("−" if d else "+")
+            before=read(page,"#read-signs")
+            page.locator("#switch-a").click()
+            assert read(page,"#read-signs")==before
+    page.locator("#erase-law").click()
+    assert page.locator("#read-signs tr td:last-child").all_text_contents()==["unknown","unknown"]

@@ -1,13 +1,12 @@
 module
 
-public import History.Normal
-public import History.Observation
+public import FieldView.Normal
 
 @[expose] public section
 
-/-! From the nested pair computation to a limit for each of the same
-two channels. The endpoint information has no asymptotic role by itself. -/
-namespace History
+/-! One-dimensional logarithmic bounds. The first three results are
+adapted from One Revealing Measurement among 408, History.Rate. -/
+namespace FieldView
 noncomputable section
 open Real MeasureTheory Filter Set Topology
 
@@ -50,35 +49,35 @@ theorem normal_rate (n : Normal Q φ) : Tendsto (cost Q) atTop (𝓝 1) := by
     simpa using And.intro (normal_floor n (zero_le_one.trans hu)) (normal_ceiling n hu)
   simpa using squeeze_rate n.atZero n.atZero bd
 
-theorem power_rate (n : Normal Q φ) (k : ℕ) :
-    Tendsto (cost (fun u => Q u ^ k)) atTop (𝓝 (k:ℝ)) := by
-  have t := (normal_rate n).const_mul (k:ℝ)
-  rw [mul_one] at t
-  refine t.congr (fun u => ?_)
-  unfold cost
-  rw [log_pow]
-  ring
+theorem chart_rate (n : Normal Q φ) (M : ℝ → ℝ) {a L : ℝ}
+    (ha : 0 < a) (bound : ∀ t : ℝ, 0 ≤ t → Q (a*t+L)/2 ≤ M t ∧ M t ≤ Q (a*t)) :
+    Tendsto (cost M) atTop (𝓝 (a^2)) := by
+  have lead : Tendsto (fun x : ℝ => a*x) atTop atTop :=
+    tendsto_id.const_mul_atTop ha
+  apply squeeze_rate (b := L+1) (c := 0) (half_pos n.atZero) n.atZero
+  filter_upwards [eventually_ge_atTop (0:ℝ), lead.eventually (eventually_ge_atTop (1:ℝ)),
+    lead.eventually (eventually_ge_atTop (-L))] with t ht ht1 ht2
+  obtain ⟨lo,hi⟩ := bound t ht
+  change -L ≤ a*t at ht2
+  rw [← add_assoc, add_zero, div_mul_eq_mul_div]
+  exact ⟨(div_le_div_of_nonneg_right (normal_floor n (by linarith : 0 ≤ a*t+L))
+    (by norm_num : (0:ℝ) ≤ 2)).trans lo, hi.trans (normal_ceiling n ht1)⟩
 
-theorem rate_two (n : Normal Q φ) (M : ℝ → ℝ) (c : ℝ) (hc : 3 * Q c < 1)
-    (bd : ∀ u : ℝ, 0 ≤ u → (1-3*Q c) * Q (√2*u+c) ≤ M u ∧ M u ≤ Q u^2) :
-    Tendsto (cost M) atTop (𝓝 2) := by
-  have aux : ∀ᶠ u : ℝ in atTop, (1-3*Q c)*φ 0 * exp (-((√2*u+(c+1))^2)/2) ≤ M u ∧
-      M u ≤ φ 0 ^ 2 * exp (-((√2*u+0)^2)/2) := by
-    filter_upwards [eventually_ge_atTop (1:ℝ), eventually_ge_atTop (-c)] with u hu hv
-    have h : 0 ≤ √2*u+c := by
-      have sq : 1 ≤ √(2:ℝ) := by norm_num
-      nlinarith
-    obtain ⟨lb,ub⟩ := bd u (zero_le_one.trans hu)
-    constructor
-    · rw [mul_assoc, ← add_assoc]
-      exact (mul_le_mul_of_nonneg_left (normal_floor n h) (by linarith)).trans lb
-    · have t := pow_le_pow_left₀ (n.pos u).le (normal_ceiling n hu) 2
-      rw [mul_pow, sq (exp _), ← Real.exp_add] at t
-      rw [add_zero, mul_pow, Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]
-      convert ub.trans t using 3
-      ring
-  have r := squeeze_rate (mul_pos (sub_pos.mpr hc) n.atZero) (pow_pos n.atZero 2) aux
-  rwa [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)] at r
+
+/-- An upper estimate at the same linear scale as the successful witness
+identifies the rate, thereby ruling out a stronger common witness. -/
+theorem witness_limit (n : Normal Q φ) (M : ℝ → ℝ) {a L R : ℝ}
+    (ha : 0 < a) (hL : 0 ≤ L) (l : ∀ t : ℝ, 0 ≤ t → Q (a*t+L)/2 ≤ M t)
+    (rate : Tendsto (cost M) atTop (𝓝 R)) : R ≤ a^2 := by
+  have lower : Tendsto (cost (fun t => Q (a*t+L)/2)) atTop (𝓝 (a^2)) := by
+    apply chart_rate n _ (L := L) ha
+    intro t _
+    exact ⟨le_rfl,(half_le_self (n.pos _).le).trans (n.anti (by linarith))⟩
+  apply le_of_tendsto_of_tendsto rate lower
+  filter_upwards [eventually_ge_atTop (0:ℝ)] with t ht
+  unfold cost
+  exact div_le_div_of_nonneg_right (mul_le_mul_of_nonpos_left
+    (log_le_log (half_pos (n.pos _)) (l t ht)) (by norm_num)) (sq_nonneg t)
 
 end
-end History
+end FieldView

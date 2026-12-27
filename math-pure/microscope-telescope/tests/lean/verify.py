@@ -15,9 +15,9 @@ sys.path.insert(0, str(CHECKS))
 from progress import measure, preflight
 PAPER = CHECKS.parents[1]
 PROJECT = PAPER / "src" / "lean"
-EXPECTED = {'History.diagram_injective', 'History.restricted_input', 'History.meet_membership', 'History.disjoint_constraints', 'History.complete_row', 'History.repeat_dim', 'History.coord_increment', 'History.image_eq_read', 'History.wired_eq', 'History.column_detection', 'History.column_decision', 'History.column_prediction', 'History.marginal_size', 'History.marginal_total', 'History.volume_pair', 'History.volume_rotate', 'History.volume_flag', 'History.side_mass', 'History.volume_halves', 'History.axis_nonneg', 'History.box_mass', 'History.axis_total', 'History.exchange_twice', 'History.label_mass', 'History.equal_labels', 'History.aux_formula', 'History.pair_only', 'History.aux_size', 'History.aux_overlap', 'History.row_mass', 'History.xy_mass', 'History.xz_mass', 'History.yz_mass', 'History.xyz_mass', 'History.bare_total', 'History.same_total', 'History.single_error', 'History.aligned_gap', 'History.outside_gain', 'History.union_bound', 'History.finite_obstruction', 'History.of_depth', 'History.entries', 'History.no_repeats', 'History.all_valid', 'History.card', 'History.distinct', 'History.paired_card', 'History.shared_marks', 'History.nested_marks', 'History.excludes', 'History.mixed', 'History.exact_triple', 'History.tag_sum', 'History.plain_sum', 'History.state_total', 'History.state_positive', 'History.four_modular', 'History.block_meet', 'History.block_rank', 'History.twin_size', 'History.twin_block', 'History.twin_separate', 'History.separate_block', 'History.separate_rank', 'History.sub_rank', 'History.sub_meet', 'History.part_rank', 'History.part_meet', 'History.part_le', 'History.twin_injective', 'History.twin_rank', 'History.twin_meet', 'History.split_exact', 'History.common_lower', 'History.triple_upper', 'History.independent', 'History.guarantee', 'History.parabola', 'History.best_cut', 'History.parity', 'History.anchored_zero', 'History.last_zero', 'History.anchor', 'History.shorter', 'History.suffix_grows', 'History.panel_step', 'History.attained', 'History.tile_nested', 'History.twin_restrictions', 'History.side_restrictions', 'History.one_side_meet', 'History.tile_single', 'History.tile_pairs', 'History.tile_triple', 'History.tile_opposite', 'History.next_slice', 'History.height_slice', 'History.through_levels', 'History.filled_step', 'History.full_after_rows', 'History.vanish_columns', 'History.raw_columns', 'History.from_columns', 'History.sum_levels', 'History.atom_symm', 'History.atoms_positive', 'History.lower_joint', 'History.upper_joint', 'History.extreme_margin', 'History.mass_law', 'History.diagonal_meet', 'History.field_gain', 'History.band_gain', 'History.prefix_mass', 'History.suffix_rule', 'History.delay', 'History.raised_auxiliary', 'History.signed_counts', 'History.zero_balance', 'History.middle_third', 'History.both_cuts', 'History.both_decision', 'History.both_search', 'History.nested_extreme', 'History.four_nested', 'History.four_shared', 'History.block_volume', 'History.block_singles', 'History.block_pairs', 'History.mixed_four', 'History.twin_xz', 'History.twin_y', 'History.tilted_triple', 'History.complement_y', 'History.density_pos', 'History.loss_integral', 'History.shifted_loss', 'History.normal_floor', 'History.normal_ceiling', 'History.strip_continuous', 'History.strip_decreases', 'History.strip_integrable', 'History.cut_tail', 'History.strict_end', 'History.strict_band', 'History.normal_obstruction', 'History.key_valid', 'History.address_iff', 'History.reading', 'History.key_value', 'History.blind', 'History.single_gap', 'History.single_iff', 'History.matched', 'History.pooled_bounds', 'History.pooled_gap', 'History.pooled_iff', 'History.one_of_all', 'History.robust', 'History.link_symmetric', 'History.group_at_least', 'History.link_mass', 'History.total_weight', 'History.average_pair', 'History.centre_comparison', 'History.rare_bounds', 'History.rare_rate', 'History.prediction', 'History.detection', 'History.slant_rank', 'History.slant_meet', 'History.mask_inter', 'History.mask_dim', 'History.weight_modular', 'History.select_meet', 'History.select_rank', 'History.slant_size', 'History.slant_zero', 'History.slant_half', 'History.transcript', 'History.witness_budget', 'History.strategy_lower', 'History.strategy_upper', 'History.search_iff', 'History.singleton', 'History.exp_rate', 'History.squeeze_rate', 'History.normal_rate', 'History.power_rate', 'History.rate_two', 'History.reduced_lower', 'History.reduced_product', 'History.reduced_three', 'History.disjoint_triple', 'History.other_ne_ref', 'History.scale_bound', 'History.scale_decision', 'History.exact_gap', 'History.cross_pair', 'History.joint_example', 'History.least_gap', 'History.common_table', 'History.scale_iff', 'History.common_masks', 'History.eighth_margin', 'History.cap_strict', 'History.critical_mass', 'History.residual', 'History.same_bit', 'History.no_signal', 'History.membership', 'History.reference_count', 'History.noisy_schedule', 'History.budget_lower', 'History.budget_iff', 'History.mask_tolerance', 'History.sum_sectors', 'History.sector_masses', 'History.tile_total', 'History.recovered_weights', 'History.recover_atoms', 'History.recover_box', 'History.ordered_auxiliary', 'History.central_identity', 'History.marked_meet', 'History.combined_eq', 'History.marked_rank', 'History.both_sizes', 'History.both_intersections', 'History.saturated_join'}
-READER = {'History.transport_zero', 'History.involution', 'History.relabel', 'History.controls', 'History.hidden_aggregate', 'History.hand_pair', 'History.hand_later', 'History.hand_ranges', 'History.hand_gap', 'History.hand_counts', 'History.hand_budget', 'History.hand_scale', 'History.hand_search'}
-INDEX_TOTALS = {'core': (231, 410), 'reader': (13, 14)}
+EXPECTED = {'FieldView.through', 'FieldView.recover', 'FieldView.third_forced', 'FieldView.tail_cover', 'FieldView.hundred', 'FieldView.point_bound', 'FieldView.scalar_bound', 'FieldView.witness_bound', 'FieldView.decode_map', 'FieldView.decode_law', 'FieldView.no_probe', 'FieldView.rectangle', 'FieldView.fourth', 'FieldView.translation', 'FieldView.doubled_score', 'FieldView.grid_step', 'FieldView.grid_le', 'FieldView.grid_tail', 'FieldView.clipped_step', 'FieldView.order_step', 'FieldView.scale_moment', 'FieldView.grid_inverse', 'FieldView.inverse_error', 'FieldView.low_side', 'FieldView.high_side', 'FieldView.top_share', 'FieldView.graph_profile', 'FieldView.centered_gaps', 'FieldView.cross', 'FieldView.transport_junction', 'FieldView.fluctuation_junction', 'FieldView.density_pos', 'FieldView.shifted_loss', 'FieldView.normal_floor', 'FieldView.normal_ceiling', 'FieldView.cover', 'FieldView.core', 'FieldView.cap', 'FieldView.floor_bound', 'FieldView.row_sum', 'FieldView.missing_size', 'FieldView.missing_pos', 'FieldView.increment', 'FieldView.survivor', 'FieldView.survivor_zero', 'FieldView.survivor_full', 'FieldView.exp_rate', 'FieldView.squeeze_rate', 'FieldView.normal_rate', 'FieldView.chart_rate', 'FieldView.witness_limit', 'FieldView.from_marks', 'FieldView.repair_exists', 'FieldView.charge_lower', 'FieldView.exact_charge', 'FieldView.best_repair', 'FieldView.columns', 'FieldView.swapped_fails', 'FieldView.summation', 'FieldView.moment_difference', 'FieldView.sign_moment', 'FieldView.two_interventions', 'FieldView.sign_mean', 'FieldView.variance_difference', 'FieldView.cut_identity', 'FieldView.cut_order', 'FieldView.all_cuts', 'FieldView.no_shared_assignment', 'FieldView.necessary_factor', 'FieldView.rotations', 'FieldView.reflections', 'FieldView.between_rows', 'FieldView.six_choices', 'FieldView.four_choices', 'FieldView.attain_six', 'FieldView.pair_cost', 'FieldView.partition_layers', 'FieldView.window_size', 'FieldView.layer_count', 'FieldView.exact_delay', 'FieldView.stops', 'FieldView.ends', 'FieldView.one_step', 'FieldView.homology', 'FieldView.previous'}
+READER = {'FieldView.card_reports', 'FieldView.card_mark', 'FieldView.card_gaps', 'FieldView.hand_area', 'FieldView.card_solution', 'FieldView.card_shape', 'FieldView.card_prices', 'FieldView.hand_depth', 'FieldView.hand_conflict', 'FieldView.hand_sign', 'FieldView.hand_reverse', 'FieldView.hand_homology', 'FieldView.collision', 'FieldView.loop_effect'}
+INDEX_TOTALS = {'core': (85, 123), 'reader': (14, 17)}
 APPROVED = {"propext", "Classical.choice", "Quot.sound"}
 BANNED = re.compile(
     r"\b(?:sorry|sorryAx|admit|admitAx|axiom|constant|opaque|unsafe|partial|"
@@ -52,7 +52,7 @@ def naming_check(name: str, content: str) -> None:
     """Reject working labels, encoded identifiers and stale imports."""
     require(all(re.fullmatch(r"[A-Z][A-Za-z0-9]*", part) for part in name.split(".")),
             f"Module names must use UpperCamelCase in {name}")
-    require(name.split(".")[0] in {"History"},
+    require(name.split(".")[0] in {"FieldView"},
             f"Unknown library in {name}")
     require(not re.search(r"\bM\d{5}\b|[vwfoVWFO]\d{6}\b|\b[A-Z][a-zA-Z]+(?:6[6-9]|7[01]|0[1])\b", content),
             f"Working label in {name}")
@@ -63,7 +63,7 @@ def naming_check(name: str, content: str) -> None:
         if role in ("lemma", "theorem"):
             require(not re.search(r"[a-z][A-Z]", leaf) or "_" in leaf,
                     f"Use a proof name in snake case in {name} ({leaf})")
-    if name.split(".")[0] in {"History"}:
+    if name.split(".")[0] in {"FieldView"}:
         for ns in re.findall(r"^namespace\s+(\S+)", content, re.M):
             require(not re.search(r"\d", ns), f"Numbered namespace {ns}")
         for proof in re.findall(r"^(?:@\[[^\n]*?\]\s+)?(?:(?:private|protected)\s+)?"
@@ -132,9 +132,9 @@ def source_inventory(tree: Path = PROJECT) -> dict[str, Path]:
         dirs[:] = [d for d in dirs if d != ".lake"]
         require(not any((Path(folder) / d).is_symlink() for d in dirs), f"Linked source in {folder}")
         files.update(Path(folder) / name for name in names if name.endswith(".lean"))
-    require(files == set(inventory.values()) and len(files) == len(inventory) == 33,
+    require(files == set(inventory.values()) and len(files) == len(inventory) == 14,
             "Unindexed or missing Lean source")
-    for root, expected in (("History", 31), ("History.All", 33)):
+    for root, expected in (("FieldView", 12), ("FieldView.All", 14)):
         graph = closure(inventory, root)
         require(len(graph) == expected, f"Wrong import count for {root}")
     print(f"Checked all {len(files)} proof sources and both import closures.", flush=True)
@@ -188,7 +188,7 @@ def build(work, dest, files, env):
         require(f"version {pin}," in version, "Compiler differs from the pinned toolchain")
         note.append(pin)
     with measure(dest.parent, 'build') as note:
-        log = run(["lake", "build", "+History.All"], work, dest / "build.log", env)
+        log = run(["lake", "build", "+FieldView.All"], work, dest / "build.log", env)
         built = set(re.findall(r"\] Built (\S+) \(", log))
         require(set(files) <= built, f"Missing clean builds: {sorted(set(files) - built)[:5]}")
         note.append(f"{len(files)} modules")
@@ -201,13 +201,29 @@ def build(work, dest, files, env):
     with measure(dest.parent, 'controls') as note:
         controls = run(["lake", "env", sys.executable, "-B", str(CHECKS / "negative_tests.py")],
             work, dest / "controls.log", env)
-        require("Positive control passed. All bad cases were rejected." in controls and
-                "Rejected four changed comparison statements." in controls and
-                all(f"Rejected {case} for the intended type mismatch." in controls
-                    for case in ("WrongBudget", "WrongOrder", "WrongThreshold", "ClosedNoise")) and
-                all(f"Rejected {case} for the intended reason" in controls
-                    for case in ("Clean", "Dependent", "Unused", "Admitted", "Native", "Runtime", "Part")),
-                "Missing control completion record")
+        validate_controls(controls)
+
+
+def validate_controls(controls: str) -> None:
+    """Bind both build and saved-report checks to this article's four altered statements."""
+    lines = controls.splitlines()
+    required = [
+        "Matched both Lean and Lake axiom-free lines and rejected four malformed variants.",
+        "Rejected an unknown warning, an article warning and a proof admission.",
+        "Rejected 25 source patterns and four invalid reports.",
+        *(f"Rejected {name} for the intended type mismatch."
+          for name in ("WrongDepth", "WrongCut", "WrongColumn", "WrongGaps")),
+        "Rejected four changed comparison statements.",
+        *(f"Rejected {name} for the intended reason ({reason})." for name, reason in (
+            ("Clean", "Unloaded project module"), ("Dependent", "Unexpected axiom unsupportedClaim"),
+            ("Unused", "Unexpected axiom neverUsed"), ("Admitted", "Unexpected axiom sorryAx"),
+            ("Native", "Unexpected axiom"), ("Runtime", "Unexpected runtime declaration"),
+            ("Part", "Unpaired runtime definition"))),
+        "Positive control passed. All bad cases were rejected.",
+    ]
+    for line in required:
+        require(lines.count(line) == 1, f"Missing or repeated control record: {line}")
+    require(lines == required, "Unexpected control output or order")
 
 
 def validate_build(work, dest, files):
@@ -231,8 +247,8 @@ def validate_build(work, dest, files):
 
 def replay(work, dest, files, env, root):
     folder, source, expected = {
-        "History": ("core", "Inspect.lean", EXPECTED),
-        "History.All": ("reader", "InspectReader.lean", READER),
+        "FieldView": ("core", "Inspect.lean", EXPECTED),
+        "FieldView.All": ("reader", "InspectReader.lean", READER),
     }[root]
     with measure(dest.parent, folder + "_index") as note:
         modules = closure(files, root)

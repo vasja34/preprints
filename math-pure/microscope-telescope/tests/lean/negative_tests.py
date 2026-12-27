@@ -43,11 +43,11 @@ def main() -> None:
             "Missing empty axiom report")
     first, rest = valid.split("\n", 1)
     bare = first.replace("depends on axioms: [propext]", "does not depend on any axioms")
-    with_location = "info: History.lean:99:0: " + bare
+    with_location = "info: FieldView.lean:99:0: " + bare
     axiom_check(with_location + "\n" + rest)
     require(axiom_reports(with_location) == axiom_reports(bare),
             "Lake and Lean must report the same axiom-free declaration")
-    for prefix in ("warning: History.lean:99:0: ", "no output for ", "info: "):
+    for prefix in ("warning: FieldView.lean:99:0: ", "no output for ", "info: "):
         rejected(axiom_check, prefix + bare + "\n" + rest)
     rejected(axiom_check, with_location + " today\n" + rest)
     print("Matched both Lean and Lake axiom-free lines and rejected four malformed variants.")
@@ -55,9 +55,9 @@ def main() -> None:
     rejected(axiom_reports, "'clock' depends on axioms: [Other.{u}]")
     rejected(axiom_check, detailed.replace("Quot.sound.{u}", "Other.sound.{u}", 1))
     rejected(axiom_check, detailed.replace("choice.{u}", "choice.{u}.extra", 1))
-    for problem in ["warning: History/X.lean:1:2: unknown diagnostic",
-                    "warning: History/All.lean:1:2: Try this: ",
-                    "warning: History/X.lean:1:2: declaration uses 'sorry'"]:
+    for problem in ["warning: FieldView/X.lean:1:2: unknown diagnostic",
+                    "warning: FieldView/All.lean:1:2: Try this: ",
+                    "warning: FieldView/X.lean:1:2: declaration uses 'sorry'"]:
         rejected(diagnostics, problem)
     print("Rejected an unknown warning, an article warning and a proof admission.")
     print(f"Rejected {len(forbidden)} source patterns and four invalid reports.", flush=True)
@@ -89,21 +89,14 @@ def main() -> None:
                 require(job.returncode == 0 and "Project declarations" in job.stdout, job.stdout)
 
         # Each fixture changes a mathematical claim without changing the proof.
-        scope = """import History.All
-open History
+        scope = """import FieldView.All
+open FieldView
 """
         tests = [
-            ("ClosedNoise", "decodable (1/8) 0 2 ∧ ¬decodable (1/4) 0 2 ∧ ¬decodable (1/8) (43/3072) 2",
-             "decodable (1/8) 0 2 ∧ ¬decodable (1/4) 0 2 ∧ decodable (1/8) (43/3072) 2",
-             "hand_scale", "decodable"),
-            ("WrongBudget", "2^2 < (5:ℕ) ∧ 5 ≤ (2:ℕ)^3 ∧ 1 ≤ (2:ℕ)^0",
-             "2^2 < (5:ℕ) ∧ 5 ≤ (2:ℕ)^2 ∧ 1 ≤ (2:ℕ)^0", "hand_budget", "5"),
-            ("WrongOrder", "(census 2).length = 204 ∧ 2 * (census 2).length = 408 ∧ 2 * (census 3).length = 612",
-             "(census 2).length = 408 ∧ 2 * (census 2).length = 204 ∧ 2 * (census 3).length = 612",
-             "hand_counts", "census"),
-            ("WrongThreshold", "(259:ℝ)/1536 - 216/1536 = 43/1536 ∧ (216:ℝ)/1536 + 43/3072 = 475/3072 ∧ (259:ℝ)/1536 - 43/3072 = 475/3072",
-             "(259:ℝ)/1536 - 216/1536 = 43/1536 ∧ (216:ℝ)/1536 + 43/3072 = 476/3072 ∧ (259:ℝ)/1536 - 43/3072 = 475/3072",
-             "hand_gap", "476"),
+            ('WrongDepth', '2*(1-(1:ℝ)/2) = 1 ∧ 2*(1-(0:ℝ)/2) = 2 ∧ 2*(1-(1:ℝ)/3) = 4/3', '2*(1-(1:ℝ)/2) = 1 ∧ 2*(1-(0:ℝ)/2) = 2 ∧ 2*(1-(1:ℝ)/3) = 5/3', 'hand_depth', '5'),
+            ('WrongCut', '9*(1:ℝ) < 6*2 ∧ 9*((4:ℝ)/3) = 6*2', '9*(1:ℝ) < 6*2 ∧ 9*((5:ℝ)/3) = 6*2', 'hand_conflict', '5'),
+            ('WrongColumn', '(1-(1:ℝ)/2)/4 = 1/8 ∧ (1+(1:ℝ)/2)/4 = 3/8', '(1-(1:ℝ)/2)/4 = 1/8 ∧ (1+(1:ℝ)/2)/4 = 5/8', 'hand_sign', '5'),
+            ('WrongGaps', 'gaps cards 1 = 4 ∧ gaps cards 2 = 1 ∧ gaps cards 3 = 2', 'gaps cards 1 = 2 ∧ gaps cards 2 = 1 ∧ gaps cards 3 = 2', 'card_gaps', 'gaps'),
         ]
         compile_module("Compatible", scope + "\n".join(
             f"example : {valid} := {proof}" for _, valid, _, proof, _ in tests))

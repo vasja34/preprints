@@ -103,8 +103,7 @@ class Evidence:
             actual = [(p["package"], p["revision"]) for p in table(lean/"revisions.tsv", "package revision")]
             require(expected == actual, "Revisions differ from the lockfile")
         elif key == "controls":
-            require("Positive control passed. All bad cases were rejected." in log.read_text(),
-                    "Incomplete negative controls")
+            verify.validate_controls(log.read_text())
         elif key.startswith(("core_", "reader_")):
             group, action = key.split("_", 1)
             folder = lean / group

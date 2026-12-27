@@ -20,6 +20,36 @@ finally:
     sys.path[:] = before
 
 
+# Fixed successful control output, used only in the isolated report tests.
+CONTROL_FIXTURE = """Matched both Lean and Lake axiom-free lines and rejected four malformed variants.
+Rejected an unknown warning, an article warning and a proof admission.
+Rejected 25 source patterns and four invalid reports.
+Rejected WrongDepth for the intended type mismatch.
+Rejected WrongCut for the intended type mismatch.
+Rejected WrongColumn for the intended type mismatch.
+Rejected WrongGaps for the intended type mismatch.
+Rejected four changed comparison statements.
+Rejected Clean for the intended reason (Unloaded project module).
+Rejected Dependent for the intended reason (Unexpected axiom unsupportedClaim).
+Rejected Unused for the intended reason (Unexpected axiom neverUsed).
+Rejected Admitted for the intended reason (Unexpected axiom sorryAx).
+Rejected Native for the intended reason (Unexpected axiom).
+Rejected Runtime for the intended reason (Unexpected runtime declaration).
+Rejected Part for the intended reason (Unpaired runtime definition).
+Positive control passed. All bad cases were rejected.
+"""
+
+
+def test_control_records_are_all_required():
+    fr.verify.validate_controls(CONTROL_FIXTURE)
+    for line in CONTROL_FIXTURE.splitlines(keepends=True):
+        for bad in (CONTROL_FIXTURE.replace(line, ""), CONTROL_FIXTURE+line):
+            with pytest.raises(ValueError, match="control record"):
+                fr.verify.validate_controls(bad)
+    with pytest.raises(ValueError, match="control record"):
+        fr.verify.validate_controls(CONTROL_FIXTURE.replace("WrongColumn","WrongQuantity"))
+
+
 def put(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text)
@@ -124,8 +154,8 @@ def test_all_source_violations_are_visible(tmp_path, monkeypatch):
 def test_lake_axioms_in_both_roots(monkeypatch):
     monkeypatch.setattr(fr.verify, "EXPECTED", {"core"})
     monkeypatch.setattr(fr.verify, "READER", {"worked"})
-    core = "info: History.lean:95:0: 'core' does not depend on any axioms"
-    worked = "info: History/All.lean:16:0: 'worked' depends on axioms: [propext]"
+    core = "info: FieldView.lean:95:0: 'core' does not depend on any axioms"
+    worked = "info: FieldView/All.lean:16:0: 'worked' depends on axioms: [propext]"
     log = core + "\n" + worked
     fr.verify.axiom_check(log)
     for wrong in (core, worked, log + "\n" + core, log.replace("info:", "warning:", 1),
@@ -173,7 +203,7 @@ def sample(tmp_path, monkeypatch):
         build += f"'{name}' depends on axioms: [propext]\n"
     put(lean/"build.log", build)
     put(lean/"diagnostics.tsv", fr.verify.diagnostics(build))
-    put(lean/"controls.log", "Positive control passed. All bad cases were rejected.")
+    put(lean/"controls.log", CONTROL_FIXTURE)
     for group, root, name in [("core", "Example", "first"), ("reader", "Example.All", "second")]:
         folder = lean/group
         modules = sorted({"Example", root})
