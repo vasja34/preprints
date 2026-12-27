@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-e6PuzBIvwDBUVvJQJbj0s+Qkf6mnYakvvlgzGJp7NT0=' 'sha256-M25eIQ9AtpxK8mFI0gppwiYC0C1TFAdzZlGF+un8xM8='; style-src 'sha256-oykCpXfrr1s7Mia3K0rbJeVf0vLRshsmyGXjOXa386I='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Universal Density Barriers for Small-Map Integer Factorization in an Absolute Shtuka · Reader Lab</title>
+<style>* {box-sizing:border-box}
+[hidden], html:not(.ready) .live {display:none!important}
+body,h1,h2,p {margin:0}
+body {font:16px/1.55 system-ui,sans-serif; overflow-wrap:anywhere}
+.skip {position:absolute; left:12px; top:-99px; background:white}
+.skip:focus {top:8px}
+:focus-visible {outline:3px solid #973f20; outline-offset:3px}
+section {padding:32px 0; border-bottom:1px solid var(--rule)}
+h2,.cap {font:normal 2rem/1.18 var(--serif)}
+p {max-width:72ch; margin:12px 0}
+.kicker {font-size:.78rem; color:var(--plum); font-weight:700; letter-spacing:.08em; text-transform:uppercase}
+.first-instrument {padding:clamp(14px,2vw,32px)}
+.first-instrument svg {width:100%; display:block}
+.first-instrument :focus-visible {outline-color:#fff8cc}
+.live {display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+button,input,select {min-height:44px; max-width:100%; font:inherit; cursor:pointer}
+input[type=range] {accent-color:#244d88}
+input[type=number] {width:6.8em; padding:6px 10px; border:1px solid #768f9e; border-radius:3px; background:#fffefb; color:var(--ink)}
+button {background:transparent; color:inherit; border:1px solid #8cabb9; padding:6px 12px; border-radius:3px}
+button:hover {background:#355b72}
+#answer {font-variant-numeric:tabular-nums}
+.ready .fallback {display:none}
+.box {padding:clamp(14px,2.4vw,28px); background:#fffefb; border:1px solid var(--rule); margin:20px 0; max-width:900px}
+.plot {display:block; width:100%; max-width:680px; margin:0 auto 18px}
+select {border:1px solid #768f9e; color:var(--ink); background:#fffefb; border-radius:3px; padding:6px 10px}
+.box button {border-color:#74868d}
+.box button:hover,.box button[aria-pressed=true] {background:#244d88; color:white}
+.first-instrument button[aria-pressed=true] {background:#d5f2ee; color:#112f40}
+button:disabled {opacity:.52; cursor:default}
+.settings,.controls {margin:14px 0}
+label,output,summary {font-weight:650}
+summary {cursor:pointer; padding:10px 0; color:#244d88}
+.formula {font:normal clamp(1.18rem,2.1vw,1.58rem)/1.25 var(--serif); color:#244d88}
+#answer,.box {font-variant-numeric:tabular-nums}
+.result {border-left:3px solid var(--plum); padding:8px 12px; background:#f5ecf4}
+.warn {border-left:3px solid #842f42; padding:8px 12px; background:#fbe9ed; color:#4f1622}
+.scroll {overflow:auto; max-height:24em}
+table {width:100%; border-collapse:collapse; text-align:right; white-space:nowrap}
+th,td {padding:8px 10px; border-bottom:1px solid #d6d3cd}
+th {text-align:right}
+td.txt,th.txt {text-align:left}
+tr[aria-current=true] {background:#e4f0f0}
+tr.cliff {background:#fbe9ed}
+@media(max-width:520px) {
+  .box {padding:12px}
+  .plot {margin-bottom:8px}
+  input[type=range] {max-width:130px}
+}
+@media print {
+  :root {--ink:#202737; --blue:#244d88; --plum:#71426e; --serif:Georgia,serif}
+  header,.rail,.fallback,.live,.skip,.paths-in {display:none!important}
+  body {font:11pt/1.35 Georgia,serif; color:black}
+  .first-instrument,.box {break-inside:avoid; padding:0; border:0}
+  svg {max-height:185px}
+  details {display:none}
+  .first-instrument {color:black}
+  .first-instrument path,.first-instrument circle {stroke:#244d88}
+}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="density-barriers-companion.pdf">Companion <span>PDF</span></a>
+   <a href="density-barriers.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Small-scale illusion"><span aria-hidden="true">01</span><b>Small-scale illusion</b></a>
+ <a href="#elimination" title="Elimination &amp; shell K"><span aria-hidden="true">02</span><b>Elimination &amp; shell K</b></a>
+ <a href="#crt-haar" title="CRT &amp; Haar flatness"><span aria-hidden="true">03</span><b>CRT &amp; Haar flatness</b></a>
+ <a href="#mod64" title="Mod-64 3-row bands"><span aria-hidden="true">04</span><b>Mod-64 3-row bands</b></a>
+ <a href="#spectral" title="Early hit &amp; spectra"><span aria-hidden="true">05</span><b>Early hit &amp; spectra</b></a>
+ <a href="#read" title="Read the proofs"><span aria-hidden="true">06</span><b>Read the proofs</b></a>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Why small-map integer factoring misses almost every balanced semiprime in an absolute shtuka</p>
+   <h1 id="title">How fast does a 100% small-scale rule collapse?</h1>
+   <p class="standfirst">Allow weights u, v ∈ {1, 2}, primes {2, 3, 5}, and all prime divisors of N − 1 and N + 1. On all balanced semiprimes N = pq with 256 ≤ p &lt; q ≤ 512, this small map reaches 100.0% (903 / 903) of pairs.</p>
+   <p class="guide-note">Now push the prime band up by ten bits to [262,144, 524,288]. Before revealing the 48-prime sample curve (1,128 pairs per scale for X ≥ 2<sup>10</sup>), predict what fraction of balanced semiprimes are still reachable.</p>
+   <div class="paths-in"><a href="#elimination">Compute R<sub>F</sub>(p) &amp; shell K</a><a href="#mod64">Toggle mod-64 bands</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-labelledby="puzzle">
+   <p class="cap" id="puzzle">Predict reachability at X = 262,144</p>
+   <svg viewBox="0 0 364 176" role="img" aria-label="Small-map reachability decay from 100 percent at X=256 down to X=262144 on a 48-prime sample">
+    <rect x="40" y="24" width="300" height="116" fill="#17384d" opacity="0.55"/>
+    <line x1="40" y1="82" x2="340" y2="82" stroke="#96b2bf" stroke-dasharray="3 3" opacity="0.45"/>
+    <path d="M40 140H340M40 24V140" stroke="#96b2bf" fill="none"/>
+    <path d="M58 24 L110 25.2 L162 34.3 L214 49.9 L266 62.6" fill="none" stroke="#97dbff" stroke-width="2.6"/>
+    <circle cx="58" cy="24" r="3.5" fill="#97dbff"/>
+    <circle cx="110" cy="25.2" r="3.5" fill="#97dbff"/>
+    <circle cx="162" cy="34.3" r="3.5" fill="#97dbff"/>
+    <circle cx="214" cy="49.9" r="3.5" fill="#97dbff"/>
+    <circle cx="266" cy="62.6" r="3.5" fill="#97dbff"/>
+    <g id="betReveal" visibility="hidden">
+     <path d="M266 62.6 L318 83.9" stroke="#ff9ea8" stroke-width="2.6" stroke-dasharray="4 3"/>
+     <circle cx="318" cy="83.9" r="5" fill="#ff9ea8"/>
+     <text x="318" y="73" text-anchor="middle" fill="#ff9ea8" font-size="11.5">48.4%</text>
+    </g>
+    <g fill="currentColor" font-size="10.5">
+     <text x="35" y="28" text-anchor="end">100%</text>
+     <text x="35" y="86" text-anchor="end">50%</text>
+     <text x="35" y="144" text-anchor="end">0%</text>
+     <text x="58" y="159" text-anchor="middle">2<tspan dy="-3" font-size="8.5">8</tspan></text>
+     <text x="110" y="159" text-anchor="middle">2<tspan dy="-3" font-size="8.5">10</tspan></text>
+     <text x="162" y="159" text-anchor="middle">2<tspan dy="-3" font-size="8.5">12</tspan></text>
+     <text x="214" y="159" text-anchor="middle">2<tspan dy="-3" font-size="8.5">14</tspan></text>
+     <text x="266" y="159" text-anchor="middle">2<tspan dy="-3" font-size="8.5">16</tspan></text>
+     <text x="318" y="159" text-anchor="middle">2<tspan dy="-3" font-size="8.5">18</tspan></text>
+    </g>
+   </svg>
+   <div class="live">
+    <button type="button" id="betHigh">Still &gt; 80%</button>
+    <button type="button" id="betMid">40%–60%</button>
+    <button type="button" id="betLow">Below 15%</button>
+    <button type="button" id="betReset">Reset</button>
+   </div>
+   <p id="answer" class="live" aria-live="polite">Choose a prediction to reveal the X = 262,144 sample point (1,128 pairs).</p>
+   <p class="fallback">Exhaustive at X = 256 (903/903, 100.0%) and exact on a fixed 48-prime sample (1,128 pairs per scale) for X ≥ 1,024: 98.94% at 1,024, 91.13% at 4,096, 77.66% at 16,384, 66.76% at 65,536, and 48.40% (546/1,128) at X = 262,144 — decaying to 0 as X<sup>−σ/2 + o(1)</sup>. All exact tables below are readable without scripts.</p>
+  </div>
+ </div>
+</section>
+
+<section id="elimination" tabindex="-1">
+ <p class="kicker">Exact q-elimination, shell index K, and local clock D</p>
+ <h2>Inspect any balanced semiprime N = pq</h2>
+ <p>Pick a landmark semiprime or enter two odd primes 5 ≤ p &lt; q. Every prime dividing both q − p and N − 1 is trapped inside the q-free polynomial R<sub>N−1</sub>(p) = p² − 1, while the maximal local clock divisor D ∈ {2, 4, 6, 12} divides C − J universally.</p>
+ <div class="box">
+  <div class="live settings" id="elimPresets">
+   <button type="button" data-p="5" data-q="7">35 (5×7)</button>
+   <button type="button" data-p="7" data-q="11">77 (7×11)</button>
+   <button type="button" data-p="1009" data-q="1213">1,223,917</button>
+   <button type="button" data-p="11353" data-q="14753">167,490,809</button>
+   <button type="button" data-p="10357" data-q="11443" aria-pressed="true">118,515,151</button>
+   <label for="inputP">p</label><input id="inputP" type="number" min="5" max="100000" value="10357">
+   <label for="inputQ">q</label><input id="inputQ" type="number" min="7" max="100000" value="11443">
+  </div>
+  <p id="elimSummary" class="formula" aria-live="polite">N = 10357 × 11443 = 118515151 · H = 10887 · J = 13 · shell K = 3 · clock D = 4</p>
+  <p id="elimDetail" class="result" aria-live="polite">q-Elimination (u = v = 1): gcd(q − p, N − 1) divides R<sub>N−1</sub>(p) = p² − 1 without mentioning q.</p>
+  <p id="elimWarn" class="warn" hidden></p>
+  <details><summary>Inspect all 12 landmark semiprimes (controls.csv)</summary>
+   <div class="scroll live" tabindex="0">
+    <table><thead><tr><th>p</th><th>q</th><th>N</th><th>H</th><th>J</th><th>K</th><th>C</th><th>D</th></tr></thead><tbody id="landmarkRows"></tbody></table>
+   </div>
+   <p class="fallback">Landmarks: 35 (K=0, D=12), 77 (K=0, D=6), 143 (K=0, D=12), 221 (K=0, D=6), 323 (K=0, D=12), 899 (K=0, D=12), 3953 (K=0, D=6), 12827 (K=0, D=12), 69527 (K=0, D=12), 1223917 (K=2, D=2), 167490809 (K=10, D=6), 118515151 (K=3, D=4).</p>
+  </details>
+ </div>
+</section>
+
+<section id="crt-haar" tabindex="-1">
+ <p class="kicker">Two-table CRT carry ceiling and periodic Haar flatness</p>
+ <h2>Unique carry addressing and 1/(2k) window cancellation</h2>
+ <p>For coprime table sizes U, V (L = UV), every offset 0 ≤ s &lt; 500 decomposes uniquely as s + UV = aV + bU + κUV with 0 ≤ κ ≤ ⌈500/(UV)⌉. Below, slide window length h on a nonnegative 6-periodic indicator to watch Haar contrast flatten under 1/(2k) and uniform-half TV modulo P match min(r, P−r)/h.</p>
+ <div class="box">
+  <div class="live settings">
+   <label for="crtU">U</label><input id="crtU" type="number" min="2" max="97" value="15">
+   <label for="crtV">V</label><input id="crtV" type="number" min="2" max="97" value="11">
+   <label for="crtS">Offset s (0–499)</label><input id="crtS" type="number" min="0" max="499" value="100">
+   <button type="button" id="crtReset">Reset defaults</button>
+  </div>
+  <p id="crtFormula" class="formula" aria-live="polite">s + UV = 100 + 165 = 5·11 + 3·15 + 1·165 (unique triple (a,b,κ) = (5, 3, 1), cap ⌈500/165⌉ = 4)</p>
+  <p id="crtWarn" class="warn" hidden></p>
+  <div class="live controls">
+   <label for="haarH">Haar window length h = <output id="haarHOut">31</output></label>
+   <input id="haarH" type="range" min="6" max="120" value="31">
+  </div>
+  <p id="haarResult" class="result" aria-live="polite">Period P = 6 (T = 2), window h = 31 = 5·6 + 1: L = 11, R = 10, |L − R|/(L + R) = 1/21 ≈ 0.0476 ≤ 1/10 = 0.1000; exact uniform-half TV mod 6 = 1/31 ≈ 0.0323.</p>
+  <p class="fallback">At U = 15, V = 11, s = 100: unique decomposition (a, b, κ) = (5, 3, 1) satisfies 100 + 165 = 5·11 + 3·15 + 1·165. On the 6-periodic indicator (1,0,1,0,0,0) with h = 31 (k = 5, r = 1): L = 11, R = 10, |L − R|/(L + R) = 1/21 ≤ 1/10, and TV mod 6 = 1/31.</p>
+ </div>
+</section>
+
+<section id="mod64" tabindex="-1">
+ <p class="kicker">CRT modular map modulo 16,336,320 and 3-row generation</p>
+ <h2>Why three rows {1, 3, 5} minimally span the mod-64 map</h2>
+ <p>Modulo M = 64·3·5·7·11·13·17 = 16,336,320, rank<sub>ℚ</sub>(A<sub>M</sub>) = rank<sub>ℚ</sub>(C<sub>M</sub>) = 99,792 with 2,043,595,008,000 nonzeros (density 0.76575%), invertible density rank 128 (vs. 2,187 unrestricted), and 8,423,415 linearly independent scaled tables. Toggle residue classes w mod 8 below to test dyadic harmonic-order coverage.</p>
+ <div class="box">
+  <div class="live settings" id="mod64Toggles">
+   <button type="button" data-w="0">w ≡ 0 (even)</button>
+   <button type="button" data-w="1" aria-pressed="true">w ≡ 1</button>
+   <button type="button" data-w="3" aria-pressed="true">w ≡ 3</button>
+   <button type="button" data-w="5" aria-pressed="true">w ≡ 5</button>
+   <button type="button" data-w="7">w ≡ 7</button>
+   <button type="button" id="mod64Minimal">Minimal {1, 3, 5}</button>
+   <button type="button" id="mod64Two">Try 2 rows {1, 5}</button>
+  </div>
+  <p id="mod64Formula" class="formula" aria-live="polite">Selected rows w mod 8: {1, 3, 5} · Covered 7/7 dyadic orders</p>
+  <p id="mod64Status" class="result" aria-live="polite">Complete span of ℚ<sup>64</sup>! All seven dyadic bands {1, 2, 4, 8, 16, 32, 64} are active (minimal 3-row generator).</p>
+  <details><summary>Inspect all seven CRT axes (64, 3, 5, 7, 11, 13, 17)</summary>
+   <div class="scroll live" tabindex="0">
+    <table><thead><tr><th>Axis m</th><th>ℚ-Rank</th><th>Nonzeros</th><th>Tables</th><th>Units</th><th>Min / Max row</th></tr></thead><tbody id="crtAxisRows"></tbody></table>
+   </div>
+   <p class="fallback">Local ranks (11, 2, 3, 4, 6, 7, 9) multiply to 99,792; local nonzeros (1216, 5, 14, 27, 65, 90, 152) multiply to 2,043,595,008,000; disjoint mod-64 rows w = 1 ({2,18,46,62}) and w = 9 ({6,10,54,58}) both have density 4 and zero overlap.</p>
+  </details>
+ </div>
+</section>
+
+<section id="spectral" tabindex="-1">
+ <p class="kicker">Early-hit constant C<sub>3/4</sub>, Jacobi spectra, and rank-6 torus split</p>
+ <h2>Asymptotic early hits versus special smooth-order splits</h2>
+ <p>On 4,950 sorted prime pairs drawn from 100 evenly spaced primes in [30,000, 40,000) with B = 49, empirical early hits closely track C<sub>3/4</sub>·τ (C<sub>3/4</sub> ≈ 1.276139625, τ = T/(B + 1)). Below, switch between squareful Jacobi spectra, squarefree vanishing, and the 6397-bit smooth rank-6 torus split on N = 118,515,151.</p>
+ <div class="box">
+  <div class="live settings">
+   <label for="spectralMode">Spectral / torus certificate</label>
+   <select id="spectralMode">
+    <option value="squareful">Squareful Jacobi N = 539 = 7² · 11</option>
+    <option value="squarefree">Squarefree Jacobi N = 35 = 5 · 7</option>
+    <option value="torus">Rank-6 Torus Split N = 118,515,151</option>
+   </select>
+  </div>
+  <p id="specHeadline" class="formula" aria-live="polite">Squareful N = 539 = 7² · 11: B<sub>539</sub> = 13,020 / 290,521 ≈ 0.044816</p>
+  <p id="specNote" class="result" aria-live="polite">Ten frequencies k ∈ {49, 98, …, 490} carry gcd(k, 539) = 49 and |χ̂(k)|² = 36/539.</p>
+  <div class="scroll live" tabindex="0">
+   <table><thead><tr><th>Depth τ</th><th>T</th><th>Empirical hits</th><th>Empirical %</th><th>Asymptotic C<sub>3/4</sub>·τ</th></tr></thead><tbody id="earlyHitRows"></tbody></table>
+  </div>
+  <p class="fallback">Early-hit sample (X = 40,000, B = 49, 4,950 pairs): 10% → 15.74% (asym 12.76%), 20% → 26.77% (25.52%), 30% → 39.37% (38.28%), 40% → 51.49% (51.05%). Walsh–Weil at N = 143: max |f̂(k)| = 0.08935 ≤ 1.34032. Rank-6 torus on N = 118,515,151 splits out 10,357.</p>
+ </div>
+</section>
+
+<section id="read" tabindex="-1">
+ <h2>What the proofs establish</h2>
+ <p>Inside pre-fixed polynomial-size families on the prime-branch continuum of an absolute shtuka, small modular maps with polynomial neighbors reach at most X<sup>−σ/2+o(1)</sup> of balanced semiprimes, bounded-piece monotone shell predictors hit at most X<sup>−1/2+o(1)</sup> or X<sup>−σ/2+o(1)</sup>, periodic Haar filters flatten as 1/(2k), squarefree-scaled start phases equidistribute on T<sup>h</sup>, size-interval maps up to X<sup>5/6−ε</sup> stay at 1/2 + o(1), explicit lists need n/3 − o(n) advice bits, and Walsh–Weil and Brun–Titchmarsh bounds govern Jacobi spectra and algebraic-torus returns. Conversely, knowing K to polynomial error deterministically splits N via Coppersmith–LLL.</p>
+ <p><a href="density-barriers-companion.pdf#page=1">Elimination by hand</a> · <a href="density-barriers.pdf#page=2">Small-map barrier (Theorem 2.1)</a> · <a href="density-barriers.pdf#page=3">Shell Coppersmith–LLL (Theorem 2.2)</a> · <a href="density-barriers.pdf#page=3">Monotone barrier (Theorem 2.3)</a> · <a href="density-barriers.pdf#page=3">Haar &amp; CRT (Proposition 2.4)</a> · <a href="density-barriers.pdf#page=3">Flow, maps &amp; early hit (Theorem 2.5)</a> · <a href="density-barriers.pdf#page=4">Walsh–Weil &amp; tori (Theorem 2.6)</a> · <a href="src/lean/results.csv">Lean proof index</a></p>
+ <p class="guide-note">Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a></p>
+</section>
+</main>
+<script>window.DENSITY_DATA = {
+  sweep: [
+    { x: 256, log2: 8, total: 903, hits: 903, pct: 100.00 },
+    { x: 1024, log2: 10, total: 1128, hits: 1116, pct: 98.94 },
+    { x: 4096, log2: 12, total: 1128, hits: 1028, pct: 91.13 },
+    { x: 16384, log2: 14, total: 1128, hits: 876, pct: 77.66 },
+    { x: 65536, log2: 16, total: 1128, hits: 753, pct: 66.76 },
+    { x: 262144, log2: 18, total: 1128, hits: 546, pct: 48.40 }
+  ],
+  landmarks: [
+    { p: 5, q: 7, n: 35, h: 6, j: 0, k: 0, c: 12, d: 12 },
+    { p: 7, q: 11, n: 77, h: 9, j: 0, k: 0, c: 30, d: 6 },
+    { p: 11, q: 13, n: 143, h: 12, j: 0, k: 0, c: 60, d: 12 },
+    { p: 13, q: 17, n: 221, h: 15, j: 0, k: 0, c: 96, d: 6 },
+    { p: 17, q: 19, n: 323, h: 18, j: 0, k: 0, c: 144, d: 12 },
+    { p: 29, q: 31, n: 899, h: 30, j: 0, k: 0, c: 420, d: 12 },
+    { p: 59, q: 67, n: 3953, h: 63, j: 0, k: 0, c: 1914, d: 6 },
+    { p: 101, q: 127, n: 12827, h: 114, j: 0, k: 0, c: 6300, d: 12 },
+    { p: 251, q: 277, n: 69527, h: 264, j: 0, k: 0, c: 34500, d: 12 },
+    { p: 1009, q: 1213, n: 1223917, h: 1107, j: 4, k: 2, c: 610852, d: 2 },
+    { p: 11353, q: 14753, n: 167490809, h: 12942, j: 111, k: 10, c: 83732463, d: 6 },
+    { p: 10357, q: 11443, n: 118515151, h: 10887, j: 13, k: 3, c: 59246689, d: 4 }
+  ],
+  crtAxes: [
+    { m: 64, rank: 11, nnz: 1216, tables: 33, units: 32, minRow: 4, maxRow: 32 },
+    { m: 3, rank: 2, nnz: 5, tables: 3, units: 2, minRow: 1, maxRow: 2 },
+    { m: 5, rank: 3, nnz: 14, tables: 5, units: 4, minRow: 2, maxRow: 4 },
+    { m: 7, rank: 4, nnz: 27, tables: 7, units: 6, minRow: 3, maxRow: 6 },
+    { m: 11, rank: 6, nnz: 65, tables: 11, units: 10, minRow: 5, maxRow: 10 },
+    { m: 13, rank: 7, nnz: 90, tables: 13, units: 12, minRow: 6, maxRow: 12 },
+    { m: 17, rank: 9, nnz: 152, tables: 17, units: 16, minRow: 8, maxRow: 16 }
+  ],
+  mod64Bands: {
+    0: [1, 2],
+    1: [1, 2, 4, 16, 64],
+    2: [1, 2],
+    3: [1, 2, 4, 8],
+    4: [1, 2],
+    5: [1, 2, 4, 16, 32],
+    6: [1, 2],
+    7: [1, 2, 4, 8]
+  },
+  earlyHit: [
+    { depthPct: 10, t: 5, hits: 779, total: 4950, empPct: 15.74, asymPct: 12.76 },
+    { depthPct: 20, t: 10, hits: 1325, total: 4950, empPct: 26.77, asymPct: 25.52 },
+    { depthPct: 30, t: 15, hits: 1949, total: 4950, empPct: 39.37, asymPct: 38.28 },
+    { depthPct: 40, t: 20, hits: 2549, total: 4950, empPct: 51.49, asymPct: 51.05 }
+  ]
+};
+</script>
+<script>(function () {
+  "use strict";
+  const D = window.DENSITY_DATA;
+  const $ = (id) => document.getElementById(id);
+
+  function gcd(a, b) {
+    a = Math.abs(a); b = Math.abs(b);
+    while (b !== 0) { const t = a % b; a = b; b = t; }
+    return a;
+  }
+
+  function modInv(a, m) {
+    let t = 0, nt = 1, r = m, nr = ((a % m) + m) % m;
+    while (nr !== 0) {
+      const q = Math.floor(r / nr);
+      [t, nt] = [nt, t - q * nt];
+      [r, nr] = [nr, r - q * nr];
+    }
+    return r === 1 ? ((t % m) + m) % m : null;
+  }
+
+  function isPrime(n) {
+    if (n < 2) return false;
+    if (n % 2 === 0) return n === 2;
+    for (let d = 3; d * d <= n; d += 2) if (n % d === 0) return false;
+    return true;
+  }
+
+  function ceilIsqrt(n) {
+    const r = Math.floor(Math.sqrt(n));
+    return r * r >= n ? r : r + 1;
+  }
+
+  // 1. Opening bet on small-map reachability at X = 262,144
+  function setupBet() {
+    const reveal = $("betReveal");
+    const ans = $("answer");
+    const btns = ["betHigh", "betMid", "betLow"];
+    function pick(id, msg) {
+      btns.forEach((b) => $(b).setAttribute("aria-pressed", String(b === id)));
+      reveal.setAttribute("visibility", "visible");
+      ans.textContent = msg;
+    }
+    $("betHigh").addEventListener("click", () =>
+      pick("betHigh", "Too high: reachability has already dropped from 100.0% (exhaustive at X = 256) to 48.4% (546/1,128 sampled pairs) at X = 262,144, and decays as X^(−σ/2 + o(1)) → 0."));
+    $("betMid").addEventListener("click", () =>
+      pick("betMid", "Spot on: reachability falls monotonically from 100.0% (exhaustive at X = 256) to 48.4% (546/1,128 sampled pairs) at X = 262,144, and continues to 0 as X^(−σ/2 + o(1))."));
+    $("betLow").addEventListener("click", () =>
+      pick("betLow", "Not quite that fast yet: at X = 262,144 the 48-prime sample is 48.4% (546/1,128), halfway down from 100.0% at X = 256 on its way to X^(−σ/2 + o(1)) → 0."));
+    $("betReset").addEventListener("click", () => {
+      btns.forEach((b) => $(b).setAttribute("aria-pressed", "false"));
+      reveal.setAttribute("visibility", "hidden");
+      ans.textContent = "Choose a prediction to reveal the X = 262,144 sample point (1,128 pairs).";
+    });
+  }
+
+  // 2. q-Elimination, Shell K, and Local Clock Explorer
+  function renderElimination(p, q) {
+    const warn = $("elimWarn");
+    if (!isPrime(p) || !isPrime(q) || p < 5 || q <= p) {
+      warn.hidden = false;
+      warn.textContent = "Enter two distinct odd primes 5 <= p < q (for example 5 and 7, or 10357 and 11443).";
+      return;
+    }
+    warn.hidden = true;
+    const n = p * q;
+    const h = ceilIsqrt(n);
+    const t = Math.floor((p + q) / 2);
+    const j = t - h;
+    const k = Math.floor(Math.sqrt(j));
+    const c = Math.floor((n + 1) / 2) - h;
+    const d = 2 * (n % 4 === 3 ? 2 : 1) * (n % 3 === 2 ? 3 : 1);
+    const rfMinus = p * p - 1;
+    const rfPlus = p * p + 1;
+    const gMinus = gcd(q - p, n - 1);
+    $("elimSummary").textContent =
+      `N = ${p} × ${q} = ${n} · H = ${h} · J = ${j} · shell K = ${k} · clock D = ${d}`;
+    $("elimDetail").innerHTML =
+      `q-Elimination (u = v = 1): gcd(q − p, N − 1) = ${gMinus} divides R<sub>N−1</sub>(p) = p² − 1 = ${rfMinus} (no q!). ` +
+      `Public exponent C = ${c} satisfies D = ${d} | (C − J = ${c - j}) and R<sub>N+1</sub>(p) = p² + 1 = ${rfPlus}.`;
+  }
+
+  function setupElimination() {
+    const tbody = $("landmarkRows");
+    D.landmarks.forEach((row) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${row.p}</td><td>${row.q}</td><td>${row.n}</td><td>${row.h}</td><td>${row.j}</td><td>${row.k}</td><td>${row.c}</td><td>${row.d}</td>`;
+      tbody.appendChild(tr);
+    });
+    const presets = $("elimPresets");
+    presets.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = Number(btn.dataset.p), q = Number(btn.dataset.q);
+        $("inputP").value = String(p);
+        $("inputQ").value = String(q);
+        presets.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        renderElimination(p, q);
+      });
+    });
+    const onCustom = () => {
+      presets.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", "false"));
+      renderElimination(Number($("inputP").value), Number($("inputQ").value));
+    };
+    $("inputP").addEventListener("change", onCustom);
+    $("inputQ").addEventListener("change", onCustom);
+    renderElimination(10357, 11443);
+  }
+
+  // 3. Two-table CRT & Haar flatness
+  function renderCrtHaar() {
+    const u = Number($("crtU").value);
+    const v = Number($("crtV").value);
+    const s = Number($("crtS").value);
+    const wLen = 500;
+    const crtWarn = $("crtWarn");
+    if (u < 2 || v < 2 || gcd(u, v) !== 1) {
+      crtWarn.hidden = false;
+      crtWarn.textContent = `U = ${u} and V = ${v} share gcd = ${gcd(u, v)} > 1; choose coprime moduli.`;
+    } else {
+      crtWarn.hidden = true;
+      const l = u * v;
+      const a = ((s % u) * modInv(v, u)) % u;
+      const b = ((s % v) * modInv(u, v)) % v;
+      const t = a * v + b * u;
+      const kappa = Math.floor(t / l) === 0 ? Math.floor(s / l) + 1 : Math.floor(s / l);
+      const cap = Math.ceil(wLen / l);
+      $("crtFormula").textContent =
+        `s + UV = ${s} + ${l} = ${a}·${v} + ${b}·${u} + ${kappa}·${l} (unique triple (a,b,κ) = (${a}, ${b}, ${kappa}), cap ⌈500/${l}⌉ = ${cap})`;
+    }
+
+    const h = Number($("haarH").value);
+    $("haarHOut").textContent = String(h);
+    const pat = [1, 0, 1, 0, 0, 0];
+    const P = pat.length;
+    const k = Math.floor(h / P);
+    const r = h % P;
+    let L = 0, R = 0;
+    for (let i = 0; i < h; i++) {
+      L += pat[i % P];
+      R += pat[(h + i) % P];
+    }
+    const diff = Math.abs(L - R);
+    const ratio = diff / (L + R);
+    const bound = 1 / (2 * k);
+    const tv = Math.min(r, P - r) / h;
+    $("haarResult").textContent =
+      `Period P = 6 (T = 2), window h = ${h} = ${k}·6 + ${r}: L = ${L}, R = ${R}, ` +
+      `|L − R|/(L + R) = ${diff}/${L + R} ≈ ${ratio.toFixed(4)} ≤ 1/(2k) = 1/${2 * k} ≈ ${bound.toFixed(4)}; ` +
+      `exact uniform-half TV = ${Math.min(r, P - r)}/${h} ≈ ${tv.toFixed(4)}.`;
+  }
+
+  function setupCrtHaar() {
+    ["crtU", "crtV", "crtS", "haarH"].forEach((id) => {
+      $(id).addEventListener("input", renderCrtHaar);
+      $(id).addEventListener("change", renderCrtHaar);
+    });
+    $("crtReset").addEventListener("click", () => {
+      $("crtU").value = "15";
+      $("crtV").value = "11";
+      $("crtS").value = "100";
+      $("haarH").value = "31";
+      renderCrtHaar();
+    });
+    renderCrtHaar();
+  }
+
+  // 4. Mod-64 3-row dyadic bands & CRT axes
+  function setupMod64() {
+    const selected = new Set([1, 3, 5]);
+    const container = $("mod64Toggles");
+    const allOrders = [1, 2, 4, 8, 16, 32, 64];
+
+    function render() {
+      const covered = new Set();
+      selected.forEach((w) => (D.mod64Bands[w] || []).forEach((o) => covered.add(o)));
+      const missing = allOrders.filter((o) => !covered.has(o));
+      const list = Array.from(selected).sort((a, b) => a - b);
+      $("mod64Formula").textContent =
+        `Selected rows w mod 8: {${list.join(", ") || "none"}} · Covered ${covered.size}/7 dyadic orders`;
+      if (missing.length === 0) {
+        $("mod64Status").innerHTML =
+          `Complete span of ℚ<sup>64</sup>! All seven dyadic bands {1, 2, 4, 8, 16, 32, 64} are active` +
+          (selected.size === 3 ? " (minimal 3-row generator)." : ` (${selected.size} rows selected; minimal is 3).`);
+        $("mod64Status").className = "result";
+      } else {
+        $("mod64Status").textContent =
+          `Incomplete span: missing dyadic order(s) {${missing.join(", ")}}. ` +
+          `No two rows ever cover {8, 32, 64} simultaneously.`;
+        $("mod64Status").className = "warn";
+      }
+      container.querySelectorAll("button[data-w]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(selected.has(Number(btn.dataset.w))));
+      });
+    }
+
+    container.querySelectorAll("button[data-w]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const w = Number(btn.dataset.w);
+        if (selected.has(w)) selected.delete(w); else selected.add(w);
+        render();
+      });
+    });
+    $("mod64Minimal").addEventListener("click", () => {
+      selected.clear();
+      [1, 3, 5].forEach((w) => selected.add(w));
+      render();
+    });
+    $("mod64Two").addEventListener("click", () => {
+      selected.clear();
+      [1, 5].forEach((w) => selected.add(w));
+      render();
+    });
+
+    const axisRows = $("crtAxisRows");
+    D.crtAxes.forEach((a) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${a.m}</td><td>${a.rank}</td><td>${a.nnz}</td><td>${a.tables}</td><td>${a.units}</td><td>${a.minRow} / ${a.maxRow}</td>`;
+      axisRows.appendChild(tr);
+    });
+    render();
+  }
+
+  // 5. Early-hit & spectral panel
+  function setupSpectral() {
+    const tbody = $("earlyHitRows");
+    D.earlyHit.forEach((row) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${row.depthPct}%</td><td>${row.t}</td><td>${row.hits} / ${row.total}</td><td>${row.empPct.toFixed(2)}%</td><td>${row.asymPct.toFixed(2)}%</td>`;
+      tbody.appendChild(tr);
+    });
+    const mode = $("spectralMode");
+    function renderSpec() {
+      if (mode.value === "squareful") {
+        $("specHeadline").innerHTML = "Squareful N = 539 = 7² · 11: B<sub>539</sub> = 13,020 / 290,521 ≈ 0.044816";
+        $("specNote").textContent = "Ten frequencies k ∈ {49, 98, …, 490} carry gcd(k, 539) = 49 and |χ̂(k)|² = 36/539; 60 other non-invertible frequencies carry 1/539, staying inside [1/(11(1+log₂539)⁴), 1/11].";
+      } else if (mode.value === "squarefree") {
+        $("specHeadline").innerHTML = "Squarefree N = 35 = 5 · 7: non-invertible Jacobi mass B<sub>35</sub> = 0";
+        $("specNote").innerHTML = "For any squarefree odd semiprime N = pq, all visible Jacobi Fourier mass lies on invertible frequencies gcd(k, N) = 1; B<sub>N</sub> vanishes identically.";
+      } else {
+        $("specHeadline").textContent = "Smooth rank-6 torus split: N = 118,515,151 = 10,357 × 11,443";
+        $("specNote").innerHTML = "With a = 0, d = 2, x = 1 + z + w and 6397-bit exponent m (B = 729), u<sub>num</sub><sup>m</sup> − u<sub>den</sub><sup>m</sup> yields (0, 0, 0, 96071532, 54053183, 41966564) and gcd = 10,357 in one probe because p²−p+1 is 729-smooth while q²−q+1 is not.";
+      }
+    }
+    mode.addEventListener("change", renderSpec);
+    renderSpec();
+  }
+
+  function init() {
+    setupBet();
+    setupElimination();
+    setupCrtHaar();
+    setupMod64();
+    setupSpectral();
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(window.history.state || { db: true }, "");
+    }
+    document.documentElement.classList.add("ready");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

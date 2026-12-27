@@ -1,0 +1,111 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Proposition 2.4,3,Fermat little theorem via (ZMod p) units,DensityBarriers.prime_clock,theorem,src/lean/DensityBarriers/Clock.lean,12,DensityBarriers
+Proposition 2.4,3,Multiplicative scaling of unit-order congruence,DensityBarriers.times,theorem,src/lean/DensityBarriers/Clock.lean,24,DensityBarriers
+Proposition 2.4,3,Public exponent g^C agrees with hidden address g^J mod N,DensityBarriers.phase,theorem,src/lean/DensityBarriers/Clock.lean,30,DensityBarriers
+Proposition 2.4,3,Arithmetic progression factorization of g^C,DensityBarriers.multiple_phase,theorem,src/lean/DensityBarriers/Clock.lean,45,DensityBarriers
+Proposition 2.4,3,Table-matching congruence for two-table meet-in-the-middle,DensityBarriers.table_match,theorem,src/lean/DensityBarriers/Clock.lean,52,DensityBarriers
+Proposition 2.4,3,Euclidean decomposition into residue and stride index,DensityBarriers.meet,theorem,src/lean/DensityBarriers/Clock.lean,59,DensityBarriers
+Proposition 2.4,3,Maximal local clock divisor D,DensityBarriers.localClock,definition,src/lean/DensityBarriers/Clock.lean,66,DensityBarriers
+Proposition 2.4,3,Universal factor 2 in (p-1)(q-1)/2,DensityBarriers.clock2,theorem,src/lean/DensityBarriers/Clock.lean,70,DensityBarriers
+Proposition 2.4,3,Extra factor 4 when N ≡ 3 mod 4,DensityBarriers.clock4,theorem,src/lean/DensityBarriers/Clock.lean,73,DensityBarriers
+Proposition 2.4,3,Factor 3 when N ≡ 2 mod 3,DensityBarriers.clock3,theorem,src/lean/DensityBarriers/Clock.lean,84,DensityBarriers
+Proposition 2.4,3,Combined local clock divisibility D | (C - J),DensityBarriers.local_clock_divides,theorem,src/lean/DensityBarriers/Clock.lean,94,DensityBarriers
+Proposition 2.4,3,Local unit-pair maximality witnesses for D,DensityBarriers.clock_local_maximality,theorem,src/lean/DensityBarriers/Clock.lean,104,DensityBarriers
+Theorem 2.1,2,Polynomial-neighbor elimination and short-cofactor window bound,DensityBarriers.ev,definition,src/lean/DensityBarriers/Elimination.lean,12,DensityBarriers
+Theorem 2.1,2,Polynomial-neighbor elimination and short-cofactor window bound,DensityBarriers.hom,definition,src/lean/DensityBarriers/Elimination.lean,17,DensityBarriers
+Theorem 2.1,2,Homogenized polynomial substitution identity,DensityBarriers.substitution,theorem,src/lean/DensityBarriers/Elimination.lean,22,DensityBarriers
+Theorem 2.1,2,Congruence stability of homogenized evaluation,DensityBarriers.stable,theorem,src/lean/DensityBarriers/Elimination.lean,31,DensityBarriers
+Theorem 2.1,2,Elimination of unknown factor q from polynomial neighbors,DensityBarriers.eliminate,theorem,src/lean/DensityBarriers/Elimination.lean,44,DensityBarriers
+Theorem 2.1,2,Linear neighbor elimination identity,DensityBarriers.neighbor,theorem,src/lean/DensityBarriers/Elimination.lean,55,DensityBarriers
+Theorem 2.1,2,Conjugate gap identity for weighted prime differences,DensityBarriers.gap_identity,theorem,src/lean/DensityBarriers/Elimination.lean,61,DensityBarriers
+Theorem 2.1,2,Short-cofactor bound r squared <= 16 k U X,DensityBarriers.short_cofactor,theorem,src/lean/DensityBarriers/Elimination.lean,65,DensityBarriers
+Theorem 2.1,2,Square-address congruence equivalence modulo m squared,DensityBarriers.address,theorem,src/lean/DensityBarriers/Elimination.lean,79,DensityBarriers
+Theorem 2.1,2,Non-vanishing weighted difference for distinct primes,DensityBarriers.distinct_primes_nonzero_diff,theorem,src/lean/DensityBarriers/Elimination.lean,96,DensityBarriers
+Example 10.1,16,Worked finite witnesses and algebraic certificates,DensityBarriers.example_eliminate_neighbor,theorem,src/lean/DensityBarriers/Examples.lean,15,DensityBarriers.All
+Example 10.1,16,Worked finite witnesses and algebraic certificates,DensityBarriers.example_short_cofactor,theorem,src/lean/DensityBarriers/Examples.lean,21,DensityBarriers.All
+Example 10.1,16,Worked finite witnesses and algebraic certificates,DensityBarriers.example_clock_seventyseven,theorem,src/lean/DensityBarriers/Examples.lean,27,DensityBarriers.All
+Example 10.1,16,Worked finite witnesses and algebraic certificates,DensityBarriers.example_external_order_hit,theorem,src/lean/DensityBarriers/Examples.lean,32,DensityBarriers.All
+Example 10.1,16,Worked finite witnesses and algebraic certificates,DensityBarriers.example_jacobi_spectral_mass,theorem,src/lean/DensityBarriers/Examples.lean,57,DensityBarriers.All
+Example 10.1,16,Worked finite witnesses and algebraic certificates,DensityBarriers.example_torus_split,theorem,src/lean/DensityBarriers/Examples.lean,66,DensityBarriers.All
+Example 10.1,16,Worked finite witnesses and algebraic certificates,DensityBarriers.example_shell_and_carry,theorem,src/lean/DensityBarriers/Examples.lean,73,DensityBarriers.All
+Example 10.1,16,Worked finite witnesses and algebraic certificates,DensityBarriers.example_haar_ratio_flat,theorem,src/lean/DensityBarriers/Examples.lean,80,DensityBarriers.All
+Example 10.1,16,Worked finite witnesses and algebraic certificates,DensityBarriers.example_mod64_disjoint_residues,theorem,src/lean/DensityBarriers/Examples.lean,104,DensityBarriers.All
+Example 10.1,16,Worked finite witnesses and algebraic certificates,DensityBarriers.example_lift_erases_mod_n2,theorem,src/lean/DensityBarriers/Examples.lean,110,DensityBarriers.All
+Proposition 2.4,3,Single isolated beacon halves,DensityBarriers.detail,theorem,src/lean/DensityBarriers/Haar.lean,14,DensityBarriers
+Proposition 2.4,3,Haar detail indicator sign on split interval,DensityBarriers.isolation,theorem,src/lean/DensityBarriers/Haar.lean,18,DensityBarriers
+Proposition 2.4,3,Opposite half-turn exclusion for angular super-resolution,DensityBarriers.opposite,theorem,src/lean/DensityBarriers/Haar.lean,23,DensityBarriers
+Proposition 2.4,3,Periodic-window flatness inequalities,DensityBarriers.flat,theorem,src/lean/DensityBarriers/Haar.lean,27,DensityBarriers
+Proposition 2.4,3,Low-bit preservation under multiples of s,DensityBarriers.true_bits,theorem,src/lean/DensityBarriers/Haar.lean,31,DensityBarriers
+Proposition 2.4,3,Dyadic branch lifting modulo 2t,DensityBarriers.dyadic,theorem,src/lean/DensityBarriers/Haar.lean,35,DensityBarriers
+Proposition 2.4,3,Periodic-map Haar resolution flatness and exact uniform-half TV distance,DensityBarriers.segSum,definition,src/lean/DensityBarriers/Haar.lean,47,DensityBarriers
+Proposition 2.4,3,Periodic-map Haar resolution flatness and exact uniform-half TV distance,DensityBarriers.seg_sum_add,theorem,src/lean/DensityBarriers/Haar.lean,50,DensityBarriers
+Proposition 2.4,3,Periodic-map Haar resolution flatness and exact uniform-half TV distance,DensityBarriers.seg_sum_mono_len,theorem,src/lean/DensityBarriers/Haar.lean,59,DensityBarriers
+Proposition 2.4,3,Translation invariance of period-length sums,DensityBarriers.periodic_seg_period,theorem,src/lean/DensityBarriers/Haar.lean,66,DensityBarriers
+Proposition 2.4,3,Periodic-map Haar resolution flatness and exact uniform-half TV distance,DensityBarriers.periodic_seg_mul,theorem,src/lean/DensityBarriers/Haar.lean,82,DensityBarriers
+Proposition 2.4,3,"Periodic-window mass enclosure [kT, (k+1)T]",DensityBarriers.periodic_window_bounds,theorem,src/lean/DensityBarriers/Haar.lean,91,DensityBarriers
+Proposition 2.4,3,Exact Haar flatness bound |L - R| / (L + R) <= 1 / (2k),DensityBarriers.haar_ratio_bound,theorem,src/lean/DensityBarriers/Haar.lean,113,DensityBarriers
+Proposition 2.4,3,Periodic-map Haar resolution flatness and exact uniform-half TV distance,DensityBarriers.sum_range_interval,theorem,src/lean/DensityBarriers/Haar.lean,143,DensityBarriers
+Proposition 2.4,3,"Exact L1 residue count 2*min(r, P - r) across adjacent halves",DensityBarriers.uniform_half_tv_count,theorem,src/lean/DensityBarriers/Haar.lean,152,DensityBarriers
+Proposition 2.4,3,"Exact uniform-half total variation distance min(r, P - r) / h",DensityBarriers.uniform_half_tv,theorem,src/lean/DensityBarriers/Haar.lean,224,DensityBarriers
+Theorem 2.1,2,Steinfeld--Zheng extra-bit preservation under modular lift,DensityBarriers.lost_bit,theorem,src/lean/DensityBarriers/Layers.lean,9,DensityBarriers
+Theorem 2.1,2,Reduced discriminant update along m squared shifts,DensityBarriers.layers,theorem,src/lean/DensityBarriers/Layers.lean,21,DensityBarriers
+Theorem 2.1,2,Period-12 congruence of reduced discriminant modulo 24,DensityBarriers.layer_period,theorem,src/lean/DensityBarriers/Layers.lean,26,DensityBarriers
+Theorem 2.1,2,Divisibility by 24 for squares coprime to 6,DensityBarriers.primitive,theorem,src/lean/DensityBarriers/Layers.lean,31,DensityBarriers
+Theorem 2.1,2,Window invariant preservation under child modulus,DensityBarriers.move_to_child,theorem,src/lean/DensityBarriers/Layers.lean,46,DensityBarriers
+Theorem 2.1,2,Local layer uniqueness modulo 4,DensityBarriers.unique4,theorem,src/lean/DensityBarriers/Layers.lean,57,DensityBarriers
+Theorem 2.1,2,Local layer uniqueness modulo 3,DensityBarriers.unique3,theorem,src/lean/DensityBarriers/Layers.lean,66,DensityBarriers
+Theorem 2.1,2,CRT uniqueness across 12 layers modulo 12,DensityBarriers.one_of_twelve,theorem,src/lean/DensityBarriers/Layers.lean,75,DensityBarriers
+Theorem 2.5,3,"CRT modular-map multiplicativity, global rank invariants, and 3-row generation",DensityBarriers.localCount,definition,src/lean/DensityBarriers/MapRank.lean,12,DensityBarriers
+Theorem 2.5,3,"CRT modular-map multiplicativity, global rank invariants, and 3-row generation",DensityBarriers.localMap,definition,src/lean/DensityBarriers/MapRank.lean,17,DensityBarriers
+Theorem 2.5,3,"CRT modular-map multiplicativity, global rank invariants, and 3-row generation",DensityBarriers.localDensity,definition,src/lean/DensityBarriers/MapRank.lean,21,DensityBarriers
+Theorem 2.5,3,"CRT modular-map multiplicativity, global rank invariants, and 3-row generation",DensityBarriers.gcd_mod_right,theorem,src/lean/DensityBarriers/MapRank.lean,25,DensityBarriers
+Theorem 2.5,3,"CRT modular-map multiplicativity, global rank invariants, and 3-row generation",DensityBarriers.localAdmissibleLoop,definition,src/lean/DensityBarriers/MapRank.lean,29,DensityBarriers
+Theorem 2.5,3,"CRT modular-map multiplicativity, global rank invariants, and 3-row generation",DensityBarriers.localAdmissible,definition,src/lean/DensityBarriers/MapRank.lean,38,DensityBarriers
+Theorem 2.5,3,"CRT modular-map multiplicativity, global rank invariants, and 3-row generation",DensityBarriers.local_admissible_loop_iff,theorem,src/lean/DensityBarriers/MapRank.lean,43,DensityBarriers
+Theorem 2.5,3,Equivalence of fast boolean admissibility and witness positivity,DensityBarriers.local_admissible_iff,theorem,src/lean/DensityBarriers/MapRank.lean,68,DensityBarriers
+Theorem 2.5,3,"CRT modular-map multiplicativity, global rank invariants, and 3-row generation",DensityBarriers.isSqMod64,definition,src/lean/DensityBarriers/MapRank.lean,83,DensityBarriers
+Theorem 2.5,3,"CRT modular-map multiplicativity, global rank invariants, and 3-row generation",DensityBarriers.mod64Bit,definition,src/lean/DensityBarriers/MapRank.lean,87,DensityBarriers
+Theorem 2.5,3,"CRT modular-map multiplicativity, global rank invariants, and 3-row generation",DensityBarriers.invOdd64,definition,src/lean/DensityBarriers/MapRank.lean,97,DensityBarriers
+Theorem 2.5,3,"CRT modular-map multiplicativity, global rank invariants, and 3-row generation",DensityBarriers.henselEven64,definition,src/lean/DensityBarriers/MapRank.lean,104,DensityBarriers
+Theorem 2.5,3,"CRT modular-map multiplicativity, global rank invariants, and 3-row generation",DensityBarriers.sqrtMod64Loop,definition,src/lean/DensityBarriers/MapRank.lean,114,DensityBarriers
+Theorem 2.5,3,"CRT modular-map multiplicativity, global rank invariants, and 3-row generation",DensityBarriers.sqrtMod64,definition,src/lean/DensityBarriers/MapRank.lean,118,DensityBarriers
+Theorem 2.5,3,"CRT modular-map multiplicativity, global rank invariants, and 3-row generation",DensityBarriers.is_sq_mod64_sound,theorem,src/lean/DensityBarriers/MapRank.lean,120,DensityBarriers
+Theorem 2.5,3,"CRT modular-map multiplicativity, global rank invariants, and 3-row generation",DensityBarriers.is_sq_mod64_complete,theorem,src/lean/DensityBarriers/MapRank.lean,124,DensityBarriers
+Theorem 2.5,3,"CRT modular-map multiplicativity, global rank invariants, and 3-row generation",DensityBarriers.inv_odd64_spec,theorem,src/lean/DensityBarriers/MapRank.lean,128,DensityBarriers
+Theorem 2.5,3,"CRT modular-map multiplicativity, global rank invariants, and 3-row generation",DensityBarriers.hensel_even64_spec,theorem,src/lean/DensityBarriers/MapRank.lean,132,DensityBarriers
+Theorem 2.5,3,Exact agreement of fast mod-64 bitmask with exhaustive local admissibility,DensityBarriers.mod64_bit_spec,theorem,src/lean/DensityBarriers/MapRank.lean,139,DensityBarriers
+Theorem 2.5,3,"CRT modular-map multiplicativity, global rank invariants, and 3-row generation",DensityBarriers.localRowCount,definition,src/lean/DensityBarriers/MapRank.lean,330,DensityBarriers
+Theorem 2.5,3,"CRT modular-map multiplicativity, global rank invariants, and 3-row generation",DensityBarriers.mod64RowCount,definition,src/lean/DensityBarriers/MapRank.lean,338,DensityBarriers
+Theorem 2.5,3,Exact CRT multiplicativity of modular witness counts,DensityBarriers.crt_local_count_mul,theorem,src/lean/DensityBarriers/MapRank.lean,346,DensityBarriers
+Theorem 2.5,3,Exact CRT multiplicativity of binary admissibility map A_M,DensityBarriers.crt_local_map_mul,theorem,src/lean/DensityBarriers/MapRank.lean,424,DensityBarriers
+Theorem 2.5,3,"CRT modular-map multiplicativity, global rank invariants, and 3-row generation",DensityBarriers.hasBand64,definition,src/lean/DensityBarriers/MapRank.lean,438,DensityBarriers
+Theorem 2.5,3,"Three rows {1, 3, 5} minimally cover all mod-64 dyadic bands",DensityBarriers.mod64_three_rows_minimal,theorem,src/lean/DensityBarriers/MapRank.lean,454,DensityBarriers
+Theorem 2.5,3,"CRT modular-map multiplicativity, global rank invariants, and 3-row generation",DensityBarriers.mod64_bands_mod8,theorem,src/lean/DensityBarriers/MapRank.lean,462,DensityBarriers
+Theorem 2.5,3,"Exact mod-64 row density profile (32, 4, 8)",DensityBarriers.mod64_density_values,theorem,src/lean/DensityBarriers/MapRank.lean,467,DensityBarriers
+Theorem 2.5,3,Exact local nonzero counts on all seven CRT axes,DensityBarriers.local_nonzero_counts,theorem,src/lean/DensityBarriers/MapRank.lean,473,DensityBarriers
+Theorem 2.5,3,CRT tensor-product arithmetic combining local axis invariants (local ranks verified in Rust/Python),DensityBarriers.global_map_invariants,theorem,src/lean/DensityBarriers/MapRank.lean,491,DensityBarriers
+Proposition 2.4,3,CRT recombination of coprime coordinate congruences,DensityBarriers.common,theorem,src/lean/DensityBarriers/Meet.lean,11,DensityBarriers
+Proposition 2.4,3,Strict upper bound a*v + b*u < 2*u*v,DensityBarriers.two_terms,theorem,src/lean/DensityBarriers/Meet.lean,20,DensityBarriers
+Proposition 2.4,3,Carry decomposition existence,DensityBarriers.carry,theorem,src/lean/DensityBarriers/Meet.lean,26,DensityBarriers
+Proposition 2.4,3,Unique two-table CRT decomposition with sharp ceiling ceil(W/L),DensityBarriers.carry_unique,theorem,src/lean/DensityBarriers/Meet.lean,46,DensityBarriers
+Proposition 2.4,3,Lifting carry decomposition along stride d,DensityBarriers.branch,theorem,src/lean/DensityBarriers/Meet.lean,140,DensityBarriers
+Proposition 2.4,3,Binomial linearization modulo m squared,DensityBarriers.binlinear,theorem,src/lean/DensityBarriers/Meet.lean,147,DensityBarriers
+Proposition 2.4,3,Vanishing of linear term at exponent equal to modulus,DensityBarriers.vanish,theorem,src/lean/DensityBarriers/Meet.lean,161,DensityBarriers
+Proposition 2.4,3,Modulo-N squared erasure: a ≡ b mod N implies a^N ≡ b^N mod N^2,DensityBarriers.lift,theorem,src/lean/DensityBarriers/Meet.lean,168,DensityBarriers
+Proposition 2.4,3,Linear logarithm (1 + m)^x ≡ 1 + x*m mod m^2,DensityBarriers.near_one,theorem,src/lean/DensityBarriers/Meet.lean,179,DensityBarriers
+Theorem 2.1,2,Lower sector-screening inequality,DensityBarriers.floor_edge,theorem,src/lean/DensityBarriers/Sector.lean,9,DensityBarriers
+Theorem 2.1,2,Upper sector-screening inequality,DensityBarriers.upper_edge,theorem,src/lean/DensityBarriers/Sector.lean,16,DensityBarriers
+Theorem 2.1,2,"Two-sided sector screen on [P, R]",DensityBarriers.screen_both,theorem,src/lean/DensityBarriers/Sector.lean,23,DensityBarriers
+Theorem 2.1,2,Monotonicity exclusion of steeper weight ratios,DensityBarriers.closest,theorem,src/lean/DensityBarriers/Sector.lean,34,DensityBarriers
+Theorem 2.1,2,Rearrangement orientation inequality,DensityBarriers.reverse,theorem,src/lean/DensityBarriers/Sector.lean,47,DensityBarriers
+Theorem 2.1,2,Band tolerance cap for shifted squares,DensityBarriers.band,theorem,src/lean/DensityBarriers/Sector.lean,52,DensityBarriers
+Theorem 2.2,3,Exact shell-index equivalence without rounding error,DensityBarriers.shell,theorem,src/lean/DensityBarriers/Shell.lean,12,DensityBarriers
+Theorem 2.2,3,"Shell interval [k^2, (k+1)^2) enclosing J",DensityBarriers.interval,theorem,src/lean/DensityBarriers/Shell.lean,18,DensityBarriers
+Theorem 2.2,3,Odd shell width 2k + 1,DensityBarriers.width,theorem,src/lean/DensityBarriers/Shell.lean,24,DensityBarriers
+Theorem 2.2,3,Real conjugate gap factorization,DensityBarriers.gap_real,theorem,src/lean/DensityBarriers/Shell.lean,27,DensityBarriers
+Theorem 2.2,3,Square-root coordinate identity,DensityBarriers.coordinate,theorem,src/lean/DensityBarriers/Shell.lean,31,DensityBarriers
+Theorem 2.2,3,Exact hyperbola secant identity,DensityBarriers.secant,theorem,src/lean/DensityBarriers/Shell.lean,35,DensityBarriers
+Theorem 2.2,3,Uniform square-root Lipschitz stability of P(s),DensityBarriers.stability,theorem,src/lean/DensityBarriers/Shell.lean,39,DensityBarriers
+Theorem 2.2,3,Difference-of-squares slope bound,DensityBarriers.slope,theorem,src/lean/DensityBarriers/Shell.lean,52,DensityBarriers
+Theorem 2.3,3,Congruence-class packing bound inside a narrow strip,DensityBarriers.packed,theorem,src/lean/DensityBarriers/Shell.lean,59,DensityBarriers
+Theorem 2.3,3,Monotone-predictor strip width barrier,DensityBarriers.monotone_strip,theorem,src/lean/DensityBarriers/Shell.lean,67,DensityBarriers

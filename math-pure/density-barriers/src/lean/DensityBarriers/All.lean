@@ -1,0 +1,15 @@
+module
+
+public import DensityBarriers
+public import DensityBarriers.Examples
+
+#print axioms DensityBarriers.example_eliminate_neighbor
+#print axioms DensityBarriers.example_short_cofactor
+#print axioms DensityBarriers.example_clock_seventyseven
+#print axioms DensityBarriers.example_external_order_hit
+#print axioms DensityBarriers.example_jacobi_spectral_mass
+#print axioms DensityBarriers.example_torus_split
+#print axioms DensityBarriers.example_shell_and_carry
+#print axioms DensityBarriers.example_haar_ratio_flat
+#print axioms DensityBarriers.example_mod64_disjoint_residues
+#print axioms DensityBarriers.example_lift_erases_mod_n2

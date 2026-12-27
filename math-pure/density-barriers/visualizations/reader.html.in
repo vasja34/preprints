@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Universal Density Barriers for Small-Map Integer Factorization in an Absolute Shtuka · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="density-barriers-companion.pdf">Companion <span>PDF</span></a>
+   <a href="density-barriers.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Small-scale illusion"><span aria-hidden="true">01</span><b>Small-scale illusion</b></a>
+ <a href="#elimination" title="Elimination &amp; shell K"><span aria-hidden="true">02</span><b>Elimination &amp; shell K</b></a>
+ <a href="#crt-haar" title="CRT &amp; Haar flatness"><span aria-hidden="true">03</span><b>CRT &amp; Haar flatness</b></a>
+ <a href="#mod64" title="Mod-64 3-row bands"><span aria-hidden="true">04</span><b>Mod-64 3-row bands</b></a>
+ <a href="#spectral" title="Early hit &amp; spectra"><span aria-hidden="true">05</span><b>Early hit &amp; spectra</b></a>
+ <a href="#read" title="Read the proofs"><span aria-hidden="true">06</span><b>Read the proofs</b></a>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Why small-map integer factoring misses almost every balanced semiprime in an absolute shtuka</p>
+   <h1 id="title">How fast does a 100% small-scale rule collapse?</h1>
+   <p class="standfirst">Allow weights u, v ∈ {1, 2}, primes {2, 3, 5}, and all prime divisors of N − 1 and N + 1. On all balanced semiprimes N = pq with 256 ≤ p &lt; q ≤ 512, this small map reaches 100.0% (903 / 903) of pairs.</p>
+   <p class="guide-note">Now push the prime band up by ten bits to [262,144, 524,288]. Before revealing the 48-prime sample curve (1,128 pairs per scale for X ≥ 2<sup>10</sup>), predict what fraction of balanced semiprimes are still reachable.</p>
+   <div class="paths-in"><a href="#elimination">Compute R<sub>F</sub>(p) &amp; shell K</a><a href="#mod64">Toggle mod-64 bands</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-labelledby="puzzle">
+   <p class="cap" id="puzzle">Predict reachability at X = 262,144</p>
+   <svg viewBox="0 0 364 176" role="img" aria-label="Small-map reachability decay from 100 percent at X=256 down to X=262144 on a 48-prime sample">
+    <rect x="40" y="24" width="300" height="116" fill="#17384d" opacity="0.55"/>
+    <line x1="40" y1="82" x2="340" y2="82" stroke="#96b2bf" stroke-dasharray="3 3" opacity="0.45"/>
+    <path d="M40 140H340M40 24V140" stroke="#96b2bf" fill="none"/>
+    <path d="M58 24 L110 25.2 L162 34.3 L214 49.9 L266 62.6" fill="none" stroke="#97dbff" stroke-width="2.6"/>
+    <circle cx="58" cy="24" r="3.5" fill="#97dbff"/>
+    <circle cx="110" cy="25.2" r="3.5" fill="#97dbff"/>
+    <circle cx="162" cy="34.3" r="3.5" fill="#97dbff"/>
+    <circle cx="214" cy="49.9" r="3.5" fill="#97dbff"/>
+    <circle cx="266" cy="62.6" r="3.5" fill="#97dbff"/>
+    <g id="betReveal" visibility="hidden">
+     <path d="M266 62.6 L318 83.9" stroke="#ff9ea8" stroke-width="2.6" stroke-dasharray="4 3"/>
+     <circle cx="318" cy="83.9" r="5" fill="#ff9ea8"/>
+     <text x="318" y="73" text-anchor="middle" fill="#ff9ea8" font-size="11.5">48.4%</text>
+    </g>
+    <g fill="currentColor" font-size="10.5">
+     <text x="35" y="28" text-anchor="end">100%</text>
+     <text x="35" y="86" text-anchor="end">50%</text>
+     <text x="35" y="144" text-anchor="end">0%</text>
+     <text x="58" y="159" text-anchor="middle">2<tspan dy="-3" font-size="8.5">8</tspan></text>
+     <text x="110" y="159" text-anchor="middle">2<tspan dy="-3" font-size="8.5">10</tspan></text>
+     <text x="162" y="159" text-anchor="middle">2<tspan dy="-3" font-size="8.5">12</tspan></text>
+     <text x="214" y="159" text-anchor="middle">2<tspan dy="-3" font-size="8.5">14</tspan></text>
+     <text x="266" y="159" text-anchor="middle">2<tspan dy="-3" font-size="8.5">16</tspan></text>
+     <text x="318" y="159" text-anchor="middle">2<tspan dy="-3" font-size="8.5">18</tspan></text>
+    </g>
+   </svg>
+   <div class="live">
+    <button type="button" id="betHigh">Still &gt; 80%</button>
+    <button type="button" id="betMid">40%–60%</button>
+    <button type="button" id="betLow">Below 15%</button>
+    <button type="button" id="betReset">Reset</button>
+   </div>
+   <p id="answer" class="live" aria-live="polite">Choose a prediction to reveal the X = 262,144 sample point (1,128 pairs).</p>
+   <p class="fallback">Exhaustive at X = 256 (903/903, 100.0%) and exact on a fixed 48-prime sample (1,128 pairs per scale) for X ≥ 1,024: 98.94% at 1,024, 91.13% at 4,096, 77.66% at 16,384, 66.76% at 65,536, and 48.40% (546/1,128) at X = 262,144 — decaying to 0 as X<sup>−σ/2 + o(1)</sup>. All exact tables below are readable without scripts.</p>
+  </div>
+ </div>
+</section>
+
+<section id="elimination" tabindex="-1">
+ <p class="kicker">Exact q-elimination, shell index K, and local clock D</p>
+ <h2>Inspect any balanced semiprime N = pq</h2>
+ <p>Pick a landmark semiprime or enter two odd primes 5 ≤ p &lt; q. Every prime dividing both q − p and N − 1 is trapped inside the q-free polynomial R<sub>N−1</sub>(p) = p² − 1, while the maximal local clock divisor D ∈ {2, 4, 6, 12} divides C − J universally.</p>
+ <div class="box">
+  <div class="live settings" id="elimPresets">
+   <button type="button" data-p="5" data-q="7">35 (5×7)</button>
+   <button type="button" data-p="7" data-q="11">77 (7×11)</button>
+   <button type="button" data-p="1009" data-q="1213">1,223,917</button>
+   <button type="button" data-p="11353" data-q="14753">167,490,809</button>
+   <button type="button" data-p="10357" data-q="11443" aria-pressed="true">118,515,151</button>
+   <label for="inputP">p</label><input id="inputP" type="number" min="5" max="100000" value="10357">
+   <label for="inputQ">q</label><input id="inputQ" type="number" min="7" max="100000" value="11443">
+  </div>
+  <p id="elimSummary" class="formula" aria-live="polite">N = 10357 × 11443 = 118515151 · H = 10887 · J = 13 · shell K = 3 · clock D = 4</p>
+  <p id="elimDetail" class="result" aria-live="polite">q-Elimination (u = v = 1): gcd(q − p, N − 1) divides R<sub>N−1</sub>(p) = p² − 1 without mentioning q.</p>
+  <p id="elimWarn" class="warn" hidden></p>
+  <details><summary>Inspect all 12 landmark semiprimes (controls.csv)</summary>
+   <div class="scroll live" tabindex="0">
+    <table><thead><tr><th>p</th><th>q</th><th>N</th><th>H</th><th>J</th><th>K</th><th>C</th><th>D</th></tr></thead><tbody id="landmarkRows"></tbody></table>
+   </div>
+   <p class="fallback">Landmarks: 35 (K=0, D=12), 77 (K=0, D=6), 143 (K=0, D=12), 221 (K=0, D=6), 323 (K=0, D=12), 899 (K=0, D=12), 3953 (K=0, D=6), 12827 (K=0, D=12), 69527 (K=0, D=12), 1223917 (K=2, D=2), 167490809 (K=10, D=6), 118515151 (K=3, D=4).</p>
+  </details>
+ </div>
+</section>
+
+<section id="crt-haar" tabindex="-1">
+ <p class="kicker">Two-table CRT carry ceiling and periodic Haar flatness</p>
+ <h2>Unique carry addressing and 1/(2k) window cancellation</h2>
+ <p>For coprime table sizes U, V (L = UV), every offset 0 ≤ s &lt; 500 decomposes uniquely as s + UV = aV + bU + κUV with 0 ≤ κ ≤ ⌈500/(UV)⌉. Below, slide window length h on a nonnegative 6-periodic indicator to watch Haar contrast flatten under 1/(2k) and uniform-half TV modulo P match min(r, P−r)/h.</p>
+ <div class="box">
+  <div class="live settings">
+   <label for="crtU">U</label><input id="crtU" type="number" min="2" max="97" value="15">
+   <label for="crtV">V</label><input id="crtV" type="number" min="2" max="97" value="11">
+   <label for="crtS">Offset s (0–499)</label><input id="crtS" type="number" min="0" max="499" value="100">
+   <button type="button" id="crtReset">Reset defaults</button>
+  </div>
+  <p id="crtFormula" class="formula" aria-live="polite">s + UV = 100 + 165 = 5·11 + 3·15 + 1·165 (unique triple (a,b,κ) = (5, 3, 1), cap ⌈500/165⌉ = 4)</p>
+  <p id="crtWarn" class="warn" hidden></p>
+  <div class="live controls">
+   <label for="haarH">Haar window length h = <output id="haarHOut">31</output></label>
+   <input id="haarH" type="range" min="6" max="120" value="31">
+  </div>
+  <p id="haarResult" class="result" aria-live="polite">Period P = 6 (T = 2), window h = 31 = 5·6 + 1: L = 11, R = 10, |L − R|/(L + R) = 1/21 ≈ 0.0476 ≤ 1/10 = 0.1000; exact uniform-half TV mod 6 = 1/31 ≈ 0.0323.</p>
+  <p class="fallback">At U = 15, V = 11, s = 100: unique decomposition (a, b, κ) = (5, 3, 1) satisfies 100 + 165 = 5·11 + 3·15 + 1·165. On the 6-periodic indicator (1,0,1,0,0,0) with h = 31 (k = 5, r = 1): L = 11, R = 10, |L − R|/(L + R) = 1/21 ≤ 1/10, and TV mod 6 = 1/31.</p>
+ </div>
+</section>
+
+<section id="mod64" tabindex="-1">
+ <p class="kicker">CRT modular map modulo 16,336,320 and 3-row generation</p>
+ <h2>Why three rows {1, 3, 5} minimally span the mod-64 map</h2>
+ <p>Modulo M = 64·3·5·7·11·13·17 = 16,336,320, rank<sub>ℚ</sub>(A<sub>M</sub>) = rank<sub>ℚ</sub>(C<sub>M</sub>) = 99,792 with 2,043,595,008,000 nonzeros (density 0.76575%), invertible density rank 128 (vs. 2,187 unrestricted), and 8,423,415 linearly independent scaled tables. Toggle residue classes w mod 8 below to test dyadic harmonic-order coverage.</p>
+ <div class="box">
+  <div class="live settings" id="mod64Toggles">
+   <button type="button" data-w="0">w ≡ 0 (even)</button>
+   <button type="button" data-w="1" aria-pressed="true">w ≡ 1</button>
+   <button type="button" data-w="3" aria-pressed="true">w ≡ 3</button>
+   <button type="button" data-w="5" aria-pressed="true">w ≡ 5</button>
+   <button type="button" data-w="7">w ≡ 7</button>
+   <button type="button" id="mod64Minimal">Minimal {1, 3, 5}</button>
+   <button type="button" id="mod64Two">Try 2 rows {1, 5}</button>
+  </div>
+  <p id="mod64Formula" class="formula" aria-live="polite">Selected rows w mod 8: {1, 3, 5} · Covered 7/7 dyadic orders</p>
+  <p id="mod64Status" class="result" aria-live="polite">Complete span of ℚ<sup>64</sup>! All seven dyadic bands {1, 2, 4, 8, 16, 32, 64} are active (minimal 3-row generator).</p>
+  <details><summary>Inspect all seven CRT axes (64, 3, 5, 7, 11, 13, 17)</summary>
+   <div class="scroll live" tabindex="0">
+    <table><thead><tr><th>Axis m</th><th>ℚ-Rank</th><th>Nonzeros</th><th>Tables</th><th>Units</th><th>Min / Max row</th></tr></thead><tbody id="crtAxisRows"></tbody></table>
+   </div>
+   <p class="fallback">Local ranks (11, 2, 3, 4, 6, 7, 9) multiply to 99,792; local nonzeros (1216, 5, 14, 27, 65, 90, 152) multiply to 2,043,595,008,000; disjoint mod-64 rows w = 1 ({2,18,46,62}) and w = 9 ({6,10,54,58}) both have density 4 and zero overlap.</p>
+  </details>
+ </div>
+</section>
+
+<section id="spectral" tabindex="-1">
+ <p class="kicker">Early-hit constant C<sub>3/4</sub>, Jacobi spectra, and rank-6 torus split</p>
+ <h2>Asymptotic early hits versus special smooth-order splits</h2>
+ <p>On 4,950 sorted prime pairs drawn from 100 evenly spaced primes in [30,000, 40,000) with B = 49, empirical early hits closely track C<sub>3/4</sub>·τ (C<sub>3/4</sub> ≈ 1.276139625, τ = T/(B + 1)). Below, switch between squareful Jacobi spectra, squarefree vanishing, and the 6397-bit smooth rank-6 torus split on N = 118,515,151.</p>
+ <div class="box">
+  <div class="live settings">
+   <label for="spectralMode">Spectral / torus certificate</label>
+   <select id="spectralMode">
+    <option value="squareful">Squareful Jacobi N = 539 = 7² · 11</option>
+    <option value="squarefree">Squarefree Jacobi N = 35 = 5 · 7</option>
+    <option value="torus">Rank-6 Torus Split N = 118,515,151</option>
+   </select>
+  </div>
+  <p id="specHeadline" class="formula" aria-live="polite">Squareful N = 539 = 7² · 11: B<sub>539</sub> = 13,020 / 290,521 ≈ 0.044816</p>
+  <p id="specNote" class="result" aria-live="polite">Ten frequencies k ∈ {49, 98, …, 490} carry gcd(k, 539) = 49 and |χ̂(k)|² = 36/539.</p>
+  <div class="scroll live" tabindex="0">
+   <table><thead><tr><th>Depth τ</th><th>T</th><th>Empirical hits</th><th>Empirical %</th><th>Asymptotic C<sub>3/4</sub>·τ</th></tr></thead><tbody id="earlyHitRows"></tbody></table>
+  </div>
+  <p class="fallback">Early-hit sample (X = 40,000, B = 49, 4,950 pairs): 10% → 15.74% (asym 12.76%), 20% → 26.77% (25.52%), 30% → 39.37% (38.28%), 40% → 51.49% (51.05%). Walsh–Weil at N = 143: max |f̂(k)| = 0.08935 ≤ 1.34032. Rank-6 torus on N = 118,515,151 splits out 10,357.</p>
+ </div>
+</section>
+
+<section id="read" tabindex="-1">
+ <h2>What the proofs establish</h2>
+ <p>Inside pre-fixed polynomial-size families on the prime-branch continuum of an absolute shtuka, small modular maps with polynomial neighbors reach at most X<sup>−σ/2+o(1)</sup> of balanced semiprimes, bounded-piece monotone shell predictors hit at most X<sup>−1/2+o(1)</sup> or X<sup>−σ/2+o(1)</sup>, periodic Haar filters flatten as 1/(2k), squarefree-scaled start phases equidistribute on T<sup>h</sup>, size-interval maps up to X<sup>5/6−ε</sup> stay at 1/2 + o(1), explicit lists need n/3 − o(n) advice bits, and Walsh–Weil and Brun–Titchmarsh bounds govern Jacobi spectra and algebraic-torus returns. Conversely, knowing K to polynomial error deterministically splits N via Coppersmith–LLL.</p>
+ <p><a href="density-barriers-companion.pdf#page=1">Elimination by hand</a> · <a href="density-barriers.pdf#page=2">Small-map barrier (Theorem 2.1)</a> · <a href="density-barriers.pdf#page=3">Shell Coppersmith–LLL (Theorem 2.2)</a> · <a href="density-barriers.pdf#page=3">Monotone barrier (Theorem 2.3)</a> · <a href="density-barriers.pdf#page=3">Haar &amp; CRT (Proposition 2.4)</a> · <a href="density-barriers.pdf#page=3">Flow, maps &amp; early hit (Theorem 2.5)</a> · <a href="density-barriers.pdf#page=4">Walsh–Weil &amp; tori (Theorem 2.6)</a> · <a href="src/lean/results.csv">Lean proof index</a></p>
+ <p class="guide-note">Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a></p>
+</section>
+</main>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

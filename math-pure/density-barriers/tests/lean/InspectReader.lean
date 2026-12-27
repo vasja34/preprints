@@ -1,0 +1,27 @@
+import DensityBarriers.All
+
+set_option pp.universes true
+set_option pp.fullNames true
+set_option pp.funBinderTypes true
+set_option format.width 200
+
+#check DensityBarriers.example_eliminate_neighbor
+#print axioms DensityBarriers.example_eliminate_neighbor
+#check DensityBarriers.example_short_cofactor
+#print axioms DensityBarriers.example_short_cofactor
+#check DensityBarriers.example_clock_seventyseven
+#print axioms DensityBarriers.example_clock_seventyseven
+#check DensityBarriers.example_external_order_hit
+#print axioms DensityBarriers.example_external_order_hit
+#check DensityBarriers.example_jacobi_spectral_mass
+#print axioms DensityBarriers.example_jacobi_spectral_mass
+#check DensityBarriers.example_torus_split
+#print axioms DensityBarriers.example_torus_split
+#check DensityBarriers.example_shell_and_carry
+#print axioms DensityBarriers.example_shell_and_carry
+#check DensityBarriers.example_haar_ratio_flat
+#print axioms DensityBarriers.example_haar_ratio_flat
+#check DensityBarriers.example_mod64_disjoint_residues
+#print axioms DensityBarriers.example_mod64_disjoint_residues
+#check DensityBarriers.example_lift_erases_mod_n2
+#print axioms DensityBarriers.example_lift_erases_mod_n2
