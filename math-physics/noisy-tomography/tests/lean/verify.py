@@ -493,16 +493,28 @@ def build(work, dest, files, env):
         check_controls(controls)
 
 
-def check_controls(controls):
-    require("Rejected an unknown warning, an article warning and a proof admission." in controls and
-            "Rejected 25 source patterns, four incorrect axiom lists and a malformed entry." in controls and
-            "Positive control passed. All bad cases were rejected." in controls and
-            "Rejected six altered tomography statements." in controls and
-            all(f"Rejected {case} for the intended type mismatch." in controls
-                for case in ("WrongPenalty", "WrongFit", "WrongAxis", "WrongAnchor", "WrongDecision", "WrongGain")) and
-            all(f"Rejected {case} for the intended reason" in controls
-                for case in ("Clean", "Dependent", "Unused", "Admitted", "Native", "Runtime", "Part")),
-            "Missing control completion record")
+# Require the complete sequence at execution and again when reading saved evidence.
+CONTROL_RECORDS = (
+    "Rejected an unknown warning, an article warning and a proof admission.",
+    "Rejected 25 source patterns, four incorrect axiom lists and a malformed entry.",
+    *(f"Rejected {case} for the intended type mismatch." for case in
+      ("WrongPenalty", "WrongFit", "WrongAxis", "WrongAnchor", "WrongDecision", "WrongGain")),
+    "Rejected six altered tomography statements.",
+    *(f"Rejected {case} for the intended reason ({why})." for case, why in (
+        ("Clean", "Unloaded project module"),
+        ("Dependent", "Unexpected axiom propext"),
+        ("Unused", "Unexpected axiom propext"),
+        ("Admission", "Unexpected axiom sorryAx"),
+        ("Runtime", "Unsafe dependency Bool.ctorIdx._impl"),
+        ("Part", "Partial definition Nat.sub._unsafe_rec"),
+        ("Native", "one unapproved name in a complete report"))),
+    "Positive control passed. All bad cases were rejected.",
+)
+
+
+def check_controls(controls: str) -> None:
+    require(tuple(controls.splitlines()) == CONTROL_RECORDS,
+            "Missing, repeated or altered control record")
 
 
 def validate_build(work, dest, files):

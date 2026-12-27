@@ -61,9 +61,11 @@ private def runtimeMirror (env : Environment) (ci : ConstantInfo) : Bool := Id.r
   return d.safety == .partial && safe.safety == .safe && d.type == safe.type &&
     d.levelParams == safe.levelParams && env.getModuleIdxFor? parent == env.getModuleIdxFor? d.name
 
-private def inspect (baseline env : Environment) (requested : NameSet) (out : IO.FS.Handle) : IO Unit := do
+-- Test options only add obligations. They cannot expand the foundation list.
+private def inspect (baseline env : Environment) (requested : NameSet)
+    (extra : Array Name) (denyExt : Bool) (out : IO.FS.Handle) : IO Unit := do
   let mut registered : NameSet := {}
-  let mut pending : Array Name := #[]
+  let mut pending : Array Name := extra
   let mut visited : NameSet := {}
   let mut foundations : NameSet := {}
   let mut roots := 0
@@ -105,7 +107,7 @@ private def inspect (baseline env : Environment) (requested : NameSet) (out : IO
     if ci.isUnsafe then throw (IO.userError s!"Unsafe dependency {n}")
     match ci with
     | .axiomInfo _ =>
-      if !approved n then throw (IO.userError s!"Unexpected axiom {n}")
+      if !approved n || (denyExt && n == ``propext) then throw (IO.userError s!"Unexpected axiom {n}")
       let some (.axiomInfo original) := baseline.toKernelEnv.find? n |
         throw (IO.userError s!"Missing foundation {n} in Init")
       unless ci.type == original.type && ci.levelParams == original.levelParams &&
@@ -133,10 +135,15 @@ private def inspect (baseline env : Environment) (requested : NameSet) (out : IO
     IO.println s!"Matched Init type and origin for {ax}"
 
 def main (args : List String) : IO Unit := do
-  let [target, modules, inventory] := args |
+  let target :: modules :: inventory :: opts := args |
     throw (IO.userError "Expected a target module, module list and inventory output")
+  let (extra, denyExt) ← match opts with
+    | [] => pure (#[], false)
+    | ["--deny-propext"] => pure (#[], true)
+    | ["--inspect-also", name] => pure (#[name.toName], false)
+    | _ => throw (IO.userError "Unknown audit option")
   initSearchPath (← findSysroot)
   let requested ← readNames modules
   let baseline ← importModules #[{module := `Init}] {} (trustLevel := 0)
   let env ← importModules #[{module := target.toName}] {} (trustLevel := 0)
-  IO.FS.withFile inventory .write (inspect baseline env requested)
+  IO.FS.withFile inventory .write (inspect baseline env requested extra denyExt)

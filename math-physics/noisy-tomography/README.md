@@ -1,4 +1,4 @@
-# [Stable from Every Pure Signal, Unstable Between Noisy Readings —<br>Convex Tomography on a Marked Absolute Shtuka](noisy-tomography.pdf)
+# [Stable from Every Pure Signal, Unstable Between Noisy Readings<br>Convex Tomography on a Marked Absolute Shtuka](noisy-tomography.pdf)
 
 Vadim Moldavsky & Codex GPT-6.3 Astra Max · [vajsa34@gmail.com](mailto:vajsa34@gmail.com) · [ORCID 0009-0003-6223-4785](https://orcid.org/0009-0003-6223-4785)
 
@@ -34,7 +34,7 @@ Write a and b for the squared lengths and c for the dot product. A pure signal s
 
 The original triple (5/2, 2, 3) could itself describe two arrows with c = −3/4. The calculator changes it because an exact match to the windows is only one part of its score.
 
-Try the [one-dial experiment](dashboard.html#dial). For S = 4, A = 5/2 and B = 2, the unknown number a + b + c lies in (0, 5]. At dial setting m use the [three-entry rule](noisy-tomography-companion.pdf#page=2) to test a proposed inverse table. Its first entry is 2m − A − S. At 5/2 this is −3/2. Reject it and move right. At 15/4 the trial gives (24/23, 4/23, 16/23). Its sum 44/23 lies below the dial. Keep (5/2, 15/4]. The sum decreases as the dial rises on its valid interval. [The drawing](noisy-tomography-companion.pdf#page=2) and [the proof](noisy-tomography.pdf#page=13) explain the test. Use **Rewind** to make a new prediction.
+Try the [one-dial experiment](dashboard.html#dial). For S = 4, A = 5/2 and B = 2, the unknown number a + b + c lies in (0, 5]. At dial setting m use the [three-entry rule](noisy-tomography-companion.pdf#page=2) to test a proposed inverse table. Its first entry is 2m − A − S. At 5/2 this is −3/2. Reject it and move right. At 15/4 the trial gives (24/23, 4/23, 16/23). Its sum 44/23 lies below the dial. Keep (5/2, 15/4]. The sum decreases as the dial rises on its valid interval. [The drawing](noisy-tomography-companion.pdf#page=3) and [the proof](noisy-tomography.pdf#page=13) explain the test. Use **Rewind** to make a new prediction.
 
 ## Construction algorithm
 
@@ -67,7 +67,7 @@ The paired Gaussian chart, the vectors, access to rescaled labels, purity and th
 |---|---|---|
 | [ULAM.AI, §§3–5](https://www.ulam.ai/archive/shtukas-over-spec-z.pdf), [Alpöge–Anonymous–Claude proofs](https://math.mit.edu/~drew/alpoge-anon-claude/) and [Moldavsky and Codex, Theorem 1.1](https://github.com/vasja34/preprints/blob/7e3becf613dc805632721f4dff26be4e7a24e830/math-pure/absolute-shtuka/absolute-shtuka.pdf#page=2) | The numerical definition and witness are inherited. | [Observation](noisy-tomography.pdf#page=3) |
 | [Moldavsky and Codex, Symplectic tomography, §§9–10 and 14](https://github.com/vasja34/preprints/blob/7e3becf613dc805632721f4dff26be4e7a24e830/math-pure/symplectic-tomography/symplectic-tomography.pdf#page=21) | Reuse the rank identity and four designs. The earlier minimization imposes exact equalities. Here the finite penalty accepts inconsistent records. | [Threshold](noisy-tomography.pdf#page=7) |
-| [Villegas, §6, (8) and Theorem 4](https://hexagonmath.org/pdf/2612.04888v1#page=7) | Odd iteration, a clipped noisy guarantee and a constrained inverse in a different kernel regime. The instability here concerns a specific finite penalty. | [Comparison](noisy-tomography.pdf#page=2) |
+| [Villegas, §6, (8) and Theorem 4](https://hexagonmath.org/pdf/2612.04888v1#page=7) | Odd iteration, a clipped guarantee and a constrained inverse in a different kernel regime. [Supplement S6, p. 67](https://hexagonmath.org/pdf/2612.04888v1#page=67) gives the √2 upper bound for completion. We show sharpness even on positive inputs. | [Comparison](noisy-tomography.pdf#page=2) |
 | [Pan, Zhang, Chen and Preskill, Algorithm 4](https://arxiv.org/pdf/2612.18669v1#page=12) | Odd projection and completion are prior tools. We prove that completion preserves this critical failure. | [Corrected separation](noisy-tomography.pdf#page=10) |
 | [Parikh and Boyd, §§4.2 and 6.7.5](https://stanford.edu/~boyd/papers/prox_algs.html) | The proximal step is standard. The explicit geometric and residual estimates here include the critical penalty. | [Iteration](noisy-tomography.pdf#page=8) |
 

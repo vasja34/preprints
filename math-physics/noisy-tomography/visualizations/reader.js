@@ -272,6 +272,8 @@
     if (s.equal) notice("boundary","2ε = Δ exactly. No universal finite deterministic calibration.",true);
     else if (!/^(?:\d+\.?\d*|\.\d+)$/.test(s.epsilon) || eps<0 || eps>1)
       notice("boundary","Enter a decimal between 0 and 1.",true);
+    else if (eps===0 && /[1-9]/.test(s.epsilon))
+      notice("boundary","Positive decimal outside the numerical range. No decision.",true);
     else if (Math.abs(2*eps-gap)<1e-8)
       notice("boundary","Too close for this numerical comparison. Use the exact equality control for contact.",true);
     else if (eps===0) notice("boundary","Zero error. One exact rank suffices for a nonzero arrow.");

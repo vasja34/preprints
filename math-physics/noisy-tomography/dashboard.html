@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3QVabxb94PtL+MWxiqKqYb81vzR2Px7Syj5cTR+K/3w=' 'sha256-ZhnCJIgXBRXH7iPgH0MBoleJSy+Ultj4cIphB9mVywU='; style-src 'sha256-l9iFXMdsWWWWp4KUcKOrg5a1f8HHAKj7v/eaOLewYmc='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3QVabxb94PtL+MWxiqKqYb81vzR2Px7Syj5cTR+K/3w=' 'sha256-wz4tZX+aKVB+/wQymM/iNLsPNzCJf96e0V4UZVh5wA4='; style-src 'sha256-GWNQwutMP4SftNfgwE9Yr8ywHm3jWU26xmZ3qhQsfz4='; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
 <title>When Three Readings Disagree — A Scale Experiment on an Absolute Shtuka · Reader Lab</title>
 <style>* {box-sizing:border-box}
@@ -85,14 +85,23 @@ footer {padding:14px 0 32px}
 @media print {
  :root {--ink:#192b36;--mute:#334552;--blue:#244d88;--plum:#71426e;--rule:#a4aeae;--serif:Georgia,serif}
  header,.live,.skip,.paths-in,.first-instrument {display:none!important}
- body {font:11pt/1.38 Georgia,serif;color:#192b36}
+ body {font:10.6pt/1.28 Georgia,serif;color:#192b36}
+ @page {size:A4;margin:14mm 16mm}
+ #iteration,#limit {break-before:page}
+ #guide {break-inside:avoid;break-after:avoid}
+ footer {padding:3pt 0 0;font-size:9pt}
+ footer p {break-inside:avoid;margin-top:6pt}
+ .formula {font-size:11pt;line-height:1.3}
+ .small {font-size:10pt}
+ .note {margin:8pt 0 0}
+ .kicker {font-size:9pt}
  h1,h2,h3,.kicker {break-after:avoid}
  h1,h2 {font-size:20pt}
  h3 {font-size:14pt}
- p {orphans:3;widows:3;max-width:none}
- section {padding:12pt 0}
- .pair {display:block;margin-top:10pt}
- .lead {font-size:13pt}
+ p {orphans:3;widows:3;max-width:none;margin:6pt 0}
+ section {padding:7pt 0}
+ .pair {display:block;margin-top:7pt}
+ .lead {font-size:12pt}
  .notebook {padding:0}
  a {color:#244d88}
 }
@@ -388,7 +397,7 @@ footer {padding:14px 0 32px}
    <p>Read the reports in thousandths. Write H above 190 and L at or below 190. Sort by index k. Find an H immediately followed by L. At a crossing k, the unknown energy is between (16/9)<sup>k</sup> and four times that number. Double the lower end for your answer.</p>
    <p>For B, the five reports in arrival order are 67, 130, 23, 199 and 4. They enter at 0, −1, 1, −2 and 2. Index −2 has 199, and −1 has 130. The answer is 2 × (9/16)² = 81/128. For the sum arrow try 271, 324, 208, 366 and 139 in that same order. For A use 252, 309 and 187 at the first three positions.</p>
    <p class="small">H implies energy above (16/9)<sup>k</sup>. L at the next index implies energy below (9/4)(16/9)<sup>k+1</sup>. These implications use the noise promise. A row of arbitrary edits need not satisfy it.</p>
-   <a href="noisy-tomography-companion.pdf#page=3">See the five ranks in order ↗</a>
+   <a href="noisy-tomography-companion.pdf#page=4">See the five ranks in order ↗</a>
   </div>
   <div class="bench live">
    <label for="which">Edit a row of reports in arrival order</label>
@@ -806,6 +815,8 @@ const labData = {
     if (s.equal) notice("boundary","2ε = Δ exactly. No universal finite deterministic calibration.",true);
     else if (!/^(?:\d+\.?\d*|\.\d+)$/.test(s.epsilon) || eps<0 || eps>1)
       notice("boundary","Enter a decimal between 0 and 1.",true);
+    else if (eps===0 && /[1-9]/.test(s.epsilon))
+      notice("boundary","Positive decimal outside the numerical range. No decision.",true);
     else if (Math.abs(2*eps-gap)<1e-8)
       notice("boundary","Too close for this numerical comparison. Use the exact equality control for contact.",true);
     else if (eps===0) notice("boundary","Zero error. One exact rank suffices for a nonzero arrow.");

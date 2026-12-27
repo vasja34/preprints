@@ -76,14 +76,23 @@ footer {padding:14px 0 32px}
 @media print {
  :root {--ink:#192b36;--mute:#334552;--blue:#244d88;--plum:#71426e;--rule:#a4aeae;--serif:Georgia,serif}
  header,.live,.skip,.paths-in,.first-instrument {display:none!important}
- body {font:11pt/1.38 Georgia,serif;color:#192b36}
+ body {font:10.6pt/1.28 Georgia,serif;color:#192b36}
+ @page {size:A4;margin:14mm 16mm}
+ #iteration,#limit {break-before:page}
+ #guide {break-inside:avoid;break-after:avoid}
+ footer {padding:3pt 0 0;font-size:9pt}
+ footer p {break-inside:avoid;margin-top:6pt}
+ .formula {font-size:11pt;line-height:1.3}
+ .small {font-size:10pt}
+ .note {margin:8pt 0 0}
+ .kicker {font-size:9pt}
  h1,h2,h3,.kicker {break-after:avoid}
  h1,h2 {font-size:20pt}
  h3 {font-size:14pt}
- p {orphans:3;widows:3;max-width:none}
- section {padding:12pt 0}
- .pair {display:block;margin-top:10pt}
- .lead {font-size:13pt}
+ p {orphans:3;widows:3;max-width:none;margin:6pt 0}
+ section {padding:7pt 0}
+ .pair {display:block;margin-top:7pt}
+ .lead {font-size:12pt}
  .notebook {padding:0}
  a {color:#244d88}
 }

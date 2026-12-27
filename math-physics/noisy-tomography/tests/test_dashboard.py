@@ -180,6 +180,8 @@ def test_equality_and_numeric_guard(lab):
     assert "No universal" in p.inner_text("#boundary")
     p.fill("#epsilon","0.08066864")
     assert "Too close" in p.inner_text("#boundary")
+    p.fill("#epsilon","0."+"0"*324+"1")
+    assert "outside the numerical range" in p.inner_text("#boundary")
     p.fill("#epsilon","0")
     assert "One exact" in p.inner_text("#boundary")
     p.fill("#epsilon","-1")

@@ -16,6 +16,15 @@ python3 -IB src/python/reference.py
 - `fit g penalty readings...` uses [solver.py](solver.py) with one reading for each row of the chosen g in [labels.tsv](../data/labels.tsv). The first two numbers are parameters. For g = 1 use three readings. Both examples above recover the identity at step zero. For `--unit` divide **each** energy by the squared length of the corresponding integer vector. The admissibility check requires a strictly supercritical rational penalty, except that the raw triple also accepts exact equality. For a safe choice use a right endpoint from [thresholds.tsv](../data/thresholds.tsv). Inverting the squared pairing matrix and checking shifted positive pivots reproduces these intervals.
 - Without arguments [reference.py](reference.py) performs the internal controls. For the independent comparison see [Rust](../rust/README.md). The full [verification driver](../verify_results.sh) runs the comparison automatically.
 
+For a negative fraction, place options first and insert `--` before the positional arguments. This keeps the command parser from treating a leading minus as an option. For example,
+
+```bash
+python3 -IB src/python/reference.py triple --steps 2 -- -1/2 2 4
+python3 -IB src/python/reference.py fit --tol 1/10000 -- 1 1 -1/2 2 4
+```
+
+The two-step trial is (24/95, 4/95, 64/95). The second command continues to a certificate for the same input.
+
 ## Numerical limits
 
 The general iteration diagonalizes real symmetric matrices with cyclic Jacobi rotations in binary64. A trial is only accepted after reinterpreting its entries as exact binary fractions, checking positive definiteness and testing the exact rational stationarity residual against [Proposition 7.11](../../noisy-tomography.pdf#page=8). The default tolerance is 1/10,000,000, with a check every 25 steps and at the budget. Use `--tol` and `--limit` to change these parameters. A failure to certify a trial within the budget, a range error or a rejected penalty gives no accepted answer. The printed pure correction is a numerical illustration, separate from the error certificate on the input to that correction.

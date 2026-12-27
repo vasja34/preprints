@@ -182,3 +182,12 @@ def test_unknown_energy_query_only(band):
 def test_rejection_of_mismatched_grid():
     with pytest.raises(ValueError,match="mismatch"):
         reference.grid_check(b"deliberately different")
+
+def test_signed_fractions_on_command_line():
+    import subprocess
+    command=[sys.executable,"-IB",str(ROOT/"src/python/reference.py")]
+    data=["-1/2","2","4"]
+    trial=subprocess.check_output(command+["triple","--steps","2","--",*data],text=True)
+    assert "24/95 4/95 64/95" in trial
+    fit=subprocess.check_output(command+["fit","--tol","1/10000","--","1","1",*data],text=True)
+    assert fit.startswith("Certified at step ")

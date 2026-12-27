@@ -110,14 +110,22 @@ def test_altered_operation(tmp_path):
 
 def test_all_source_violations_are_visible(tmp_path, monkeypatch):
     project = tmp_path/"example"
-    put(project/"Bad.lean", "sorry\naxiom\nnative_decide\npartial\n")
+    # Use the real scanner with an in-memory stream of isolated deny-list
+    # tokens. Only a complete, valid declaration is present on disk.
+    probe = put(project/"Scan.lean", "theorem scanned : True := True.intro\n")
+    read = Path.read_text
+    def read_for_scanner(path, *args, **kwargs):
+        if path == probe:
+            return "\n".join(("sorry", "axiom", "native_decide", "partial"))
+        return read(path, *args, **kwargs)
+    monkeypatch.setattr(Path, "read_text", read_for_scanner)
     monkeypatch.setattr(fr.verify, "PROJECT", project)
     with pytest.raises(ValueError):
         fr.check.preflight(tmp_path, fr.verify)
     stages(tmp_path, ["sources"], 1)
     text, code = fr.report(tmp_path, "quick", 1)
     assert code and text.count("[FAIL] Source scan") == 4
-    assert all(f"Bad.lean line {i}" in text for i in range(1, 5))
+    assert all(f"Scan.lean line {i}" in text for i in range(1, 5))
     assert "[SKIP] Source hashes" in text
 
 
@@ -159,7 +167,7 @@ def sample(tmp_path, monkeypatch):
         build += f"'{name}' depends on axioms: [propext]\n"
     put(lean/"build.log", build)
     put(lean/"diagnostics.tsv", fr.verify.diagnostics(build))
-    put(lean/"controls.log", "Positive control passed. All bad cases were rejected.")
+    put(lean/"controls.log", "\n".join(fr.verify.CONTROL_RECORDS)+"\n")
     for group, root, name in [("core", "Example", "first"), ("reader", "Example.All", "second")]:
         folder = lean/group
         modules = sorted({"Example", root})
@@ -181,6 +189,35 @@ def sample(tmp_path, monkeypatch):
     stages(run, ["proofs"])
     complete(run, fr.CHECKS)
     return run
+
+
+def test_native_name_control_is_specific(monkeypatch):
+    with monkeypatch.context() as context:
+        context.syspath_prepend(str(ROOT / "tests/lean"))
+        import negative_tests as checks
+    clean = "\n".join(f"'{n}' depends on axioms: [propext]" for n in sorted(checks.EXPECTED))
+    denied = "example._native.native_decide.ax"
+    checks.check_report_name(clean, "propext", denied)
+    with pytest.raises(ValueError, match="Missing reports"):
+        checks.check_report_name("unrelated formula", "propext", denied)
+    with pytest.raises(ValueError, match="exactly one name"):
+        checks.check_report_name(clean, "absent", denied)
+    def other_error(text):
+        if denied in text:
+            raise ValueError("Missing reports")
+    monkeypatch.setattr(checks, "axiom_check", other_error)
+    with pytest.raises(ValueError, match="Wrong reason"):
+        checks.check_report_name(clean, "propext", denied)
+
+
+def test_each_control_is_required():
+    records = fr.verify.CONTROL_RECORDS
+    assert len(set(records)) == len(records) == 17
+    fr.verify.check_controls("\n".join(records))
+    for i in range(len(records)):
+        for change in ((), (records[i],) * 2, ("changed",)):
+            with pytest.raises(ValueError, match="control record"):
+                fr.verify.check_controls("\n".join(records[:i] + change + records[i+1:]))
 
 
 def test_synthetic_success_and_failure(sample):
