@@ -1,0 +1,13 @@
+module
+
+public import CacheBarriers
+public import CacheBarriers.Examples
+
+#print axioms CacheBarriers.example_monotone_rebound
+#print axioms CacheBarriers.example_shift_and_counter
+#print axioms CacheBarriers.example_newton_and_cycle_count
+#print axioms CacheBarriers.example_corridor_miss
+#print axioms CacheBarriers.example_dual_phase_landmark
+#print axioms CacheBarriers.example_four_trace_peaks
+#print axioms CacheBarriers.example_steinfeld_zheng_gap
+#print axioms CacheBarriers.example_montgomery_two_contents

@@ -1,0 +1,228 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Theorem 2.1,3,"Binomial identity `C(n, i) * i = n * C(n - 1, i - 1)` for `0 < n` and `0 < i`.",CacheBarriers.choose_mul_eq,theorem,src/lean/CacheBarriers/LinearBarrier.lean,35,CacheBarriers
+Theorem 2.1,3,"For prime `p ∣ n`, `C(n, p) ≡ n / p [MOD n]`.",CacheBarriers.row_jump,theorem,src/lean/CacheBarriers/LinearBarrier.lean,54,CacheBarriers
+Theorem 2.1,3,"Monotone GCD of the binomial row prefix `C(n, 1), ..., C(n, k)` seeded with `n`.",CacheBarriers.gcdPrefix,definition,src/lean/CacheBarriers/LinearBarrier.lean,115,CacheBarriers
+Theorem 2.1,3,Formal theorem `content_dvd` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.content_dvd,theorem,src/lean/CacheBarriers/LinearBarrier.lean,119,CacheBarriers
+Theorem 2.1,3,Formal theorem `content_before` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.content_before,theorem,src/lean/CacheBarriers/LinearBarrier.lean,124,CacheBarriers
+Theorem 2.1,3,Formal theorem `prime_drop` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.prime_drop,theorem,src/lean/CacheBarriers/LinearBarrier.lean,138,CacheBarriers
+Theorem 2.1,3,Exact monotone threshold without boundary rebounds: `gcdPrefix n k ≠ n ↔ n.minFac ≤ k`.,CacheBarriers.content_bit,theorem,src/lean/CacheBarriers/LinearBarrier.lean,143,CacheBarriers
+Theorem 2.1,3,"At `k = ⌊√n⌋`, the monotone GCD threshold characterizes compositeness.",CacheBarriers.at_root,theorem,src/lean/CacheBarriers/LinearBarrier.lean,166,CacheBarriers
+Theorem 2.1,3,Shifted factorial block `W x k = (x + 1)(x + 2)...(x + k)`.,CacheBarriers.windowProd,definition,src/lean/CacheBarriers/LinearBarrier.lean,176,CacheBarriers
+Theorem 2.1,3,Formal theorem `window_double` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.window_double,theorem,src/lean/CacheBarriers/LinearBarrier.lean,178,CacheBarriers
+Theorem 2.1,3,Formal theorem `window_safe` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.window_safe,theorem,src/lean/CacheBarriers/LinearBarrier.lean,184,CacheBarriers
+Theorem 2.1,3,Formal theorem `window_hit` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.window_hit,theorem,src/lean/CacheBarriers/LinearBarrier.lean,193,CacheBarriers
+Theorem 2.1,3,Formal theorem `window_iff` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.window_iff,theorem,src/lean/CacheBarriers/LinearBarrier.lean,204,CacheBarriers
+Theorem 2.1,3,Left-to-right block scan extracting the smallest prime divisor up to `√n`.,CacheBarriers.scan,definition,src/lean/CacheBarriers/LinearBarrier.lean,216,CacheBarriers
+Theorem 2.1,3,Formal theorem `walk_ok` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.walk_ok,theorem,src/lean/CacheBarriers/LinearBarrier.lean,227,CacheBarriers
+Theorem 2.1,3,Formal theorem `end_prime` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.end_prime,theorem,src/lean/CacheBarriers/LinearBarrier.lean,240,CacheBarriers
+Theorem 2.1,3,Formal theorem `scan_ok` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.scan_ok,theorem,src/lean/CacheBarriers/LinearBarrier.lean,247,CacheBarriers
+Theorem 2.1,3,Formal definition `blockWidth` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.blockWidth,definition,src/lean/CacheBarriers/LinearBarrier.lean,269,CacheBarriers
+Theorem 2.1,3,Formal definition `firstFactor` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.firstFactor,definition,src/lean/CacheBarriers/LinearBarrier.lean,270,CacheBarriers
+Theorem 2.1,3,Formal theorem `first_ok` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.first_ok,theorem,src/lean/CacheBarriers/LinearBarrier.lean,272,CacheBarriers
+Theorem 2.1,3,Formal theorem `size_mul_ge` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.size_mul_ge,theorem,src/lean/CacheBarriers/LinearBarrier.lean,276,CacheBarriers
+Theorem 2.1,3,Formal definition `peel` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.peel,definition,src/lean/CacheBarriers/LinearBarrier.lean,294,CacheBarriers
+Theorem 2.1,3,Formal definition `solve` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.solve,definition,src/lean/CacheBarriers/LinearBarrier.lean,298,CacheBarriers
+Theorem 2.1,3,Formal theorem `peel_ok` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.peel_ok,theorem,src/lean/CacheBarriers/LinearBarrier.lean,300,CacheBarriers
+Theorem 2.1,3,Formal theorem `complete_all` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.complete_all,theorem,src/lean/CacheBarriers/LinearBarrier.lean,323,CacheBarriers
+Theorem 2.1,3,Formal theorem `linear_lift` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.linear_lift,theorem,src/lean/CacheBarriers/LinearBarrier.lean,329,CacheBarriers
+Theorem 2.1,3,Formal theorem `scaled_choose` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.scaled_choose,theorem,src/lean/CacheBarriers/LinearBarrier.lean,342,CacheBarriers
+Theorem 2.1,3,"Tilted cyclic projection `∑_{0 ≤ i < l} C(n, j + m*i) * a^i`.",CacheBarriers.folded,definition,src/lean/CacheBarriers/LinearBarrier.lean,358,CacheBarriers
+Theorem 2.1,3,Formal theorem `twist_proj` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.twist_proj,theorem,src/lean/CacheBarriers/LinearBarrier.lean,362,CacheBarriers
+Theorem 2.1,3,Formal theorem `lift_free` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.lift_free,theorem,src/lean/CacheBarriers/LinearBarrier.lean,377,CacheBarriers
+Theorem 2.1,3,Exact recovery of every tilted `N^2` coordinate from the untilted `N^2` projection.,CacheBarriers.twist_read,theorem,src/lean/CacheBarriers/LinearBarrier.lean,383,CacheBarriers
+Theorem 2.1,3,"Coprimality indicator `U_n(x, k) = 1[gcd(n, W(x, k)) = 1]`.",CacheBarriers.unitFlag,definition,src/lean/CacheBarriers/LinearBarrier.lean,409,CacheBarriers
+Theorem 2.1,3,Formal definition `shiftOrigin` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.shiftOrigin,definition,src/lean/CacheBarriers/LinearBarrier.lean,411,CacheBarriers
+Theorem 2.1,3,Formal definition `shiftCoord` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.shiftCoord,definition,src/lean/CacheBarriers/LinearBarrier.lean,412,CacheBarriers
+Theorem 2.1,3,Formal definition `shiftEntry` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.shiftEntry,definition,src/lean/CacheBarriers/LinearBarrier.lean,413,CacheBarriers
+Theorem 2.1,3,Formal theorem `shift_diagonal` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.shift_diagonal,theorem,src/lean/CacheBarriers/LinearBarrier.lean,415,CacheBarriers
+Theorem 2.1,3,Formal theorem `shift_below_tri` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.shift_below_tri,theorem,src/lean/CacheBarriers/LinearBarrier.lean,421,CacheBarriers
+Theorem 2.1,3,Ring-valued linear combination of rows of the `(k + 1) × (k + 1)` shift matrix.,CacheBarriers.blend,definition,src/lean/CacheBarriers/LinearBarrier.lean,429,CacheBarriers
+Theorem 2.1,3,Formal theorem `isolate_ring` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.isolate_ring,theorem,src/lean/CacheBarriers/LinearBarrier.lean,433,CacheBarriers
+Theorem 2.1,3,Row linear independence over every commutative ring `R`.,CacheBarriers.independent_ring,theorem,src/lean/CacheBarriers/LinearBarrier.lean,456,CacheBarriers
+Theorem 2.1,3,Formal theorem `blend_eq_fin_sum` in `CacheBarriers/LinearBarrier.lean`,CacheBarriers.blend_eq_fin_sum,theorem,src/lean/CacheBarriers/LinearBarrier.lean,465,CacheBarriers
+Theorem 2.1,3,"Any offline separable linear cache `U(x + y) = ∑_{u < r} f_u(x) g_u(y)` over any field `K` covering `[p_* - 2k - 1, p_* - k - 1] × [0, k]` requires rank `r ≥ k ",CacheBarriers.rank_lower_bound_field,theorem,src/lean/CacheBarriers/LinearBarrier.lean,476,CacheBarriers
+Theorem 2.1,3,"Dyadic corollary: for `2^(b + 1) < p_*(n)`, any offline separable linear cache needs at least `2^b + 1` components (exponential in the bit-width `b`).",CacheBarriers.dyadic_rank_lower_bound,theorem,src/lean/CacheBarriers/LinearBarrier.lean,533,CacheBarriers
+Theorem 2.1,3,Falling factorial `Q_k(x) = x(x - 1)...(x - k + 1)` over any commutative ring `R`.,CacheBarriers.falling,definition,src/lean/CacheBarriers/NewtonClosure.lean,32,CacheBarriers
+Theorem 2.1,3,Formal theorem `falling_combine` in `CacheBarriers/NewtonClosure.lean`,CacheBarriers.falling_combine,theorem,src/lean/CacheBarriers/NewtonClosure.lean,36,CacheBarriers
+Theorem 2.1,3,Formal theorem `falling_double` in `CacheBarriers/NewtonClosure.lean`,CacheBarriers.falling_double,theorem,src/lean/CacheBarriers/NewtonClosure.lean,44,CacheBarriers
+Theorem 2.1,3,Formal theorem `falling_first` in `CacheBarriers/NewtonClosure.lean`,CacheBarriers.falling_first,theorem,src/lean/CacheBarriers/NewtonClosure.lean,48,CacheBarriers
+Theorem 2.1,3,Formal theorem `falling_delta` in `CacheBarriers/NewtonClosure.lean`,CacheBarriers.falling_delta,theorem,src/lean/CacheBarriers/NewtonClosure.lean,53,CacheBarriers
+Theorem 2.1,3,Iterated forward difference operator `Δ^j f(x)`.,CacheBarriers.diff,definition,src/lean/CacheBarriers/NewtonClosure.lean,59,CacheBarriers
+Theorem 2.1,3,Formal theorem `diff_add` in `CacheBarriers/NewtonClosure.lean`,CacheBarriers.diff_add,theorem,src/lean/CacheBarriers/NewtonClosure.lean,63,CacheBarriers
+Theorem 2.1,3,Formal theorem `diff_smul` in `CacheBarriers/NewtonClosure.lean`,CacheBarriers.diff_smul,theorem,src/lean/CacheBarriers/NewtonClosure.lean,69,CacheBarriers
+Theorem 2.1,3,Formal theorem `diff_const` in `CacheBarriers/NewtonClosure.lean`,CacheBarriers.diff_const,theorem,src/lean/CacheBarriers/NewtonClosure.lean,75,CacheBarriers
+Theorem 2.1,3,Formal theorem `higher_diff` in `CacheBarriers/NewtonClosure.lean`,CacheBarriers.higher_diff,theorem,src/lean/CacheBarriers/NewtonClosure.lean,87,CacheBarriers
+Theorem 2.1,3,Formal theorem `falling_self_eq_factorial` in `CacheBarriers/NewtonClosure.lean`,CacheBarriers.falling_self_eq_factorial,theorem,src/lean/CacheBarriers/NewtonClosure.lean,99,CacheBarriers
+Theorem 2.1,3,Formal theorem `full_diff` in `CacheBarriers/NewtonClosure.lean`,CacheBarriers.full_diff,theorem,src/lean/CacheBarriers/NewtonClosure.lean,106,CacheBarriers
+Theorem 2.1,3,Formal theorem `diff_above_degree` in `CacheBarriers/NewtonClosure.lean`,CacheBarriers.diff_above_degree,theorem,src/lean/CacheBarriers/NewtonClosure.lean,110,CacheBarriers
+Theorem 2.1,3,Every falling-factorial polynomial over `ℤ` has `d`-th difference divisible by `m` whenever `m ∣ d!` (exact Kempner shift closure in `R_m`).,CacheBarriers.newton_vanish_mod,theorem,src/lean/CacheBarriers/NewtonClosure.lean,129,CacheBarriers
+Theorem 2.1,3,Formal theorem `orbit_pair` in `CacheBarriers/NewtonClosure.lean`,CacheBarriers.orbit_pair,theorem,src/lean/CacheBarriers/NewtonClosure.lean,156,CacheBarriers
+Theorem 2.1,3,Formal theorem `exchange_rule` in `CacheBarriers/NewtonClosure.lean`,CacheBarriers.exchange_rule,theorem,src/lean/CacheBarriers/NewtonClosure.lean,160,CacheBarriers
+Theorem 2.1,3,Shifted falling-factorial polynomial `Q_k(X + u)` in `K[u]`.,CacheBarriers.shiftPoly,definition,src/lean/CacheBarriers/NewtonClosure.lean,166,CacheBarriers
+Theorem 2.1,3,Formal theorem `shift_poly_eval` in `CacheBarriers/NewtonClosure.lean`,CacheBarriers.shift_poly_eval,theorem,src/lean/CacheBarriers/NewtonClosure.lean,170,CacheBarriers
+Theorem 2.1,3,Formal theorem `shift_poly_monic` in `CacheBarriers/NewtonClosure.lean`,CacheBarriers.shift_poly_monic,theorem,src/lean/CacheBarriers/NewtonClosure.lean,179,CacheBarriers
+Theorem 2.1,3,Formal theorem `shift_poly_nat_degree` in `CacheBarriers/NewtonClosure.lean`,CacheBarriers.shift_poly_nat_degree,theorem,src/lean/CacheBarriers/NewtonClosure.lean,185,CacheBarriers
+Theorem 2.1,3,Formal theorem `falling_shift_diff` in `CacheBarriers/NewtonClosure.lean`,CacheBarriers.falling_shift_diff,theorem,src/lean/CacheBarriers/NewtonClosure.lean,193,CacheBarriers
+Theorem 2.1,3,"Over any field `K` of prime characteristic `s`, the `j + 1` iterated differences `Δ^i (t ↦ Q_j(X + t))` (`0 ≤ i ≤ j < s`) are linearly independent as functions ",CacheBarriers.field_rank_exact,theorem,src/lean/CacheBarriers/NewtonClosure.lean,207,CacheBarriers
+Theorem 2.1,3,"Block collapse over characteristic `s`: if `X^s - X = -2X`, then every block of `s` consecutive integer shifts folds to `falling (X + t) s = -2X`, yielding `fal",CacheBarriers.block_fold_field,theorem,src/lean/CacheBarriers/NewtonClosure.lean,321,CacheBarriers
+Theorem 2.1,3,Formal theorem `block_fold_iterated` in `CacheBarriers/NewtonClosure.lean`,CacheBarriers.block_fold_iterated,theorem,src/lean/CacheBarriers/NewtonClosure.lean,429,CacheBarriers
+Theorem 2.1,3,"A cyclic binary mask `w : ZMod r → Bool` has no isolated `1` (avoids `010`, i.e. forbidden transition `01 → 10`) iff every `1` has an adjacent `1` on `C_r`.",CacheBarriers.noIsolatedOne,definition,src/lean/CacheBarriers/NewtonClosure.lean,445,CacheBarriers
+Theorem 2.1,3,"Union of edges `E ⊆ ZMod r` (each `e` represents the edge `{e, e + 1}` of `C_r`).",CacheBarriers.edgeUnionMask,definition,src/lean/CacheBarriers/NewtonClosure.lean,449,CacheBarriers
+Theorem 2.1,3,Exact characterization: a cyclic binary word `w` on `C_r` is a union of cycle edges iff it has no isolated `1` (avoids `010`).,CacheBarriers.cycle_edge_union_bijection,theorem,src/lean/CacheBarriers/NewtonClosure.lean,454,CacheBarriers
+Theorem 2.1,3,"Pairwise-disjoint edges `{2*i, 2*i + 1}` (`0 ≤ i < r / 2`) inject `2^(r/2)` subsets into distinct edge-union masks, giving a nonlinear state lower bound of `⌊r/",CacheBarriers.disjoint_edges_lower_bound,theorem,src/lean/CacheBarriers/NewtonClosure.lean,486,CacheBarriers
+Theorem 2.1,3,"Beacon-mask relabelling bijection: on `ZMod r` with `2*u` invertible, the map `k ↦ j + k*(2*u)` sends `{j - u, j + u}` to an adjacent cycle edge `{e, e + 1}`.",CacheBarriers.beacon_edge_relabel,theorem,src/lean/CacheBarriers/NewtonClosure.lean,543,CacheBarriers
+Theorem 2.2,3,"Non-coprimality indicator `b_n(z) = 1[gcd(n, z) > 1]`.",CacheBarriers.badFlag,definition,src/lean/CacheBarriers/SlidingCounter.lean,23,CacheBarriers
+Theorem 2.2,3,"Sliding window bad-element counter `C_n(x, k) = ∑_{1 ≤ i ≤ k} b_n(x + i)`.",CacheBarriers.badCount,definition,src/lean/CacheBarriers/SlidingCounter.lean,26,CacheBarriers
+Theorem 2.2,3,Exact `O(1)`-state unit-shift recurrence for the sliding counter.,CacheBarriers.slide_step,theorem,src/lean/CacheBarriers/SlidingCounter.lean,31,CacheBarriers
+Theorem 2.2,3,"Zero counter value characterizes coprimality of every integer in `(x, x + k]`.",CacheBarriers.units_iff_zero,theorem,src/lean/CacheBarriers/SlidingCounter.lean,40,CacheBarriers
+Theorem 2.2,3,Formal theorem `coprime_window_iff_forall` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.coprime_window_iff_forall,theorem,src/lean/CacheBarriers/SlidingCounter.lean,54,CacheBarriers
+Theorem 2.2,3,Direct bridge: the nonlinear readout `[badCount n x k = 0]` equals `unitFlag n x k`.,CacheBarriers.counter_computes_unit_flag,theorem,src/lean/CacheBarriers/SlidingCounter.lean,83,CacheBarriers
+Theorem 2.2,3,Formal definition `corrRoot` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.corrRoot,definition,src/lean/CacheBarriers/SlidingCounter.lean,96,CacheBarriers
+Theorem 2.2,3,Formal definition `trialCell` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.trialCell,definition,src/lean/CacheBarriers/SlidingCounter.lean,98,CacheBarriers
+Theorem 2.2,3,Formal definition `corrGrid` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.corrGrid,definition,src/lean/CacheBarriers/SlidingCounter.lean,103,CacheBarriers
+Theorem 2.2,3,Formal definition `selectDivisor` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.selectDivisor,definition,src/lean/CacheBarriers/SlidingCounter.lean,106,CacheBarriers
+Theorem 2.2,3,Formal definition `fastCorridor` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.fastCorridor,definition,src/lean/CacheBarriers/SlidingCounter.lean,110,CacheBarriers
+Theorem 2.2,3,Formal theorem `select_honest` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.select_honest,theorem,src/lean/CacheBarriers/SlidingCounter.lean,112,CacheBarriers
+Theorem 2.2,3,Formal theorem `select_picks` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.select_picks,theorem,src/lean/CacheBarriers/SlidingCounter.lean,123,CacheBarriers
+Theorem 2.2,3,Formal theorem `grid_size` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.grid_size,theorem,src/lean/CacheBarriers/SlidingCounter.lean,136,CacheBarriers
+Theorem 2.2,3,Formal theorem `corridor_found` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.corridor_found,theorem,src/lean/CacheBarriers/SlidingCounter.lean,148,CacheBarriers
+Theorem 2.2,3,Formal theorem `square_hit` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.square_hit,theorem,src/lean/CacheBarriers/SlidingCounter.lean,155,CacheBarriers
+Theorem 2.2,3,Formal theorem `corridor_geo` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.corridor_geo,theorem,src/lean/CacheBarriers/SlidingCounter.lean,166,CacheBarriers
+Theorem 2.2,3,Formal theorem `pair_bound` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.pair_bound,theorem,src/lean/CacheBarriers/SlidingCounter.lean,188,CacheBarriers
+Theorem 2.2,3,Sufficient polynomial-corridor condition on `b * (b + 1)` cells.,CacheBarriers.corridor,theorem,src/lean/CacheBarriers/SlidingCounter.lean,201,CacheBarriers
+Theorem 2.2,3,Formal definition `hybrid` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.hybrid,definition,src/lean/CacheBarriers/SlidingCounter.lean,214,CacheBarriers
+Theorem 2.2,3,Formal theorem `hybrid_ok` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.hybrid_ok,theorem,src/lean/CacheBarriers/SlidingCounter.lean,218,CacheBarriers
+Theorem 2.2,3,Formal theorem `semisplit` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.semisplit,theorem,src/lean/CacheBarriers/SlidingCounter.lean,235,CacheBarriers
+Theorem 2.2,3,Formal theorem `two_primes` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.two_primes,theorem,src/lean/CacheBarriers/SlidingCounter.lean,247,CacheBarriers
+Theorem 2.2,3,Formal definition `residual` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.residual,definition,src/lean/CacheBarriers/SlidingCounter.lean,258,CacheBarriers
+Theorem 2.2,3,Formal theorem `residual_jump` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.residual_jump,theorem,src/lean/CacheBarriers/SlidingCounter.lean,260,CacheBarriers
+Theorem 2.2,3,Formal theorem `residual_jump_pair` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.residual_jump_pair,theorem,src/lean/CacheBarriers/SlidingCounter.lean,264,CacheBarriers
+Theorem 2.2,3,Formal theorem `bill_grid` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.bill_grid,theorem,src/lean/CacheBarriers/SlidingCounter.lean,268,CacheBarriers
+Theorem 2.2,3,Formal theorem `near_floor` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.near_floor,theorem,src/lean/CacheBarriers/SlidingCounter.lean,277,CacheBarriers
+Theorem 2.2,3,Formal theorem `bound_gap` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.bound_gap,theorem,src/lean/CacheBarriers/SlidingCounter.lean,284,CacheBarriers
+Theorem 2.2,3,Formal theorem `strip` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.strip,theorem,src/lean/CacheBarriers/SlidingCounter.lean,289,CacheBarriers
+Theorem 2.2,3,Formal theorem `diameter` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.diameter,theorem,src/lean/CacheBarriers/SlidingCounter.lean,309,CacheBarriers
+Theorem 2.2,3,Witness bracket certifying that `t^2 - z` is not a square without kernel `Nat.sqrt`.,CacheBarriers.gapBracket,definition,src/lean/CacheBarriers/SlidingCounter.lean,315,CacheBarriers
+Theorem 2.2,3,Formal theorem `refuse_cell` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.refuse_cell,theorem,src/lean/CacheBarriers/SlidingCounter.lean,321,CacheBarriers
+Theorem 2.2,3,Formal definition `verifyRow` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.verifyRow,definition,src/lean/CacheBarriers/SlidingCounter.lean,336,CacheBarriers
+Theorem 2.2,3,Formal theorem `valid_row` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.valid_row,theorem,src/lean/CacheBarriers/SlidingCounter.lean,340,CacheBarriers
+Theorem 2.2,3,Formal definition `rowOkay` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.rowOkay,definition,src/lean/CacheBarriers/SlidingCounter.lean,354,CacheBarriers
+Theorem 2.2,3,Formal theorem `certify_row` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.certify_row,theorem,src/lean/CacheBarriers/SlidingCounter.lean,358,CacheBarriers
+Theorem 2.2,3,Formal theorem `blank_corridor` in `CacheBarriers/SlidingCounter.lean`,CacheBarriers.blank_corridor,theorem,src/lean/CacheBarriers/SlidingCounter.lean,369,CacheBarriers
+Theorem 2.2,3,Recursive 2-adic root lift for `(l + j)^2 ≡ n [MOD 2^k]`.,CacheBarriers.roots,definition,src/lean/CacheBarriers/AddressTree.lean,24,CacheBarriers
+Theorem 2.2,3,Formal theorem `roots_iff` in `CacheBarriers/AddressTree.lean`,CacheBarriers.roots_iff,theorem,src/lean/CacheBarriers/AddressTree.lean,30,CacheBarriers
+Theorem 2.2,3,Formal theorem `window_width` in `CacheBarriers/AddressTree.lean`,CacheBarriers.window_width,theorem,src/lean/CacheBarriers/AddressTree.lean,53,CacheBarriers
+Theorem 2.2,3,Formal definition `addr` in `CacheBarriers/AddressTree.lean`,CacheBarriers.addr,definition,src/lean/CacheBarriers/AddressTree.lean,66,CacheBarriers
+Theorem 2.2,3,Formal theorem `exact_address` in `CacheBarriers/AddressTree.lean`,CacheBarriers.exact_address,theorem,src/lean/CacheBarriers/AddressTree.lean,70,CacheBarriers
+Theorem 2.2,3,Formal definition `decodeCenter` in `CacheBarriers/AddressTree.lean`,CacheBarriers.decodeCenter,definition,src/lean/CacheBarriers/AddressTree.lean,94,CacheBarriers
+Theorem 2.2,3,Formal definition `treeFast` in `CacheBarriers/AddressTree.lean`,CacheBarriers.treeFast,definition,src/lean/CacheBarriers/AddressTree.lean,95,CacheBarriers
+Theorem 2.2,3,Formal theorem `tree_split` in `CacheBarriers/AddressTree.lean`,CacheBarriers.tree_split,theorem,src/lean/CacheBarriers/AddressTree.lean,97,CacheBarriers
+Theorem 2.2,3,Formal theorem `cancel_two` in `CacheBarriers/AddressTree.lean`,CacheBarriers.cancel_two,theorem,src/lean/CacheBarriers/AddressTree.lean,120,CacheBarriers
+Theorem 2.2,3,Formal theorem `fibre_signs_aux` in `CacheBarriers/AddressTree.lean`,CacheBarriers.fibre_signs_aux,theorem,src/lean/CacheBarriers/AddressTree.lean,127,CacheBarriers
+Theorem 2.2,3,Formal theorem `fibre_signs` in `CacheBarriers/AddressTree.lean`,CacheBarriers.fibre_signs,theorem,src/lean/CacheBarriers/AddressTree.lean,142,CacheBarriers
+Theorem 2.2,3,Formal theorem `fibre_relation` in `CacheBarriers/AddressTree.lean`,CacheBarriers.fibre_relation,theorem,src/lean/CacheBarriers/AddressTree.lean,151,CacheBarriers
+Theorem 2.2,3,Formal theorem `newton_step` in `CacheBarriers/AddressTree.lean`,CacheBarriers.newton_step,theorem,src/lean/CacheBarriers/AddressTree.lean,166,CacheBarriers
+Theorem 2.2,3,Formal theorem `newton_gain` in `CacheBarriers/AddressTree.lean`,CacheBarriers.newton_gain,theorem,src/lean/CacheBarriers/AddressTree.lean,169,CacheBarriers
+Theorem 2.2,3,Formal theorem `curvature` in `CacheBarriers/AddressTree.lean`,CacheBarriers.curvature,theorem,src/lean/CacheBarriers/AddressTree.lean,176,CacheBarriers
+Theorem 2.2,3,Formal theorem `screen_mod` in `CacheBarriers/AddressTree.lean`,CacheBarriers.screen_mod,theorem,src/lean/CacheBarriers/AddressTree.lean,180,CacheBarriers
+Theorem 2.2,3,Formal theorem `mix_fermat` in `CacheBarriers/AddressTree.lean`,CacheBarriers.mix_fermat,theorem,src/lean/CacheBarriers/AddressTree.lean,185,CacheBarriers
+Theorem 2.2,3,"With `D = 2*m`, Steinfeld-Zheng's sum lift `2*a = r + r_inv * N` fixes the center `t` modulo `2*m^2 = D^2 / 2`.",CacheBarriers.lost_bit_reconciliation,theorem,src/lean/CacheBarriers/AddressTree.lean,195,CacheBarriers
+Theorem 2.2,3,Unshifted center squaring yields `t^2 ≡ N [MOD m^2]` (`m^2 = D^2 / 4`).,CacheBarriers.center_square_mod,theorem,src/lean/CacheBarriers/AddressTree.lean,207,CacheBarriers
+Theorem 2.2,3,"Whenever `2 ∣ m` (i.e. `D = 2^α, α ≥ 2`), the congruence `t^2 ≡ N [MOD m^2]` is invariant under shifting `t` by `m^2 / 2 = D^2 / 8`: unshifted squaring therefor",CacheBarriers.center_square_period_shift,theorem,src/lean/CacheBarriers/AddressTree.lean,218,CacheBarriers
+Theorem 2.2,3,"When `r mod D` is known and `k - h` is odd (publicly readable from `(N - r^2) / D mod 2`), the parity-shifted squaring equation holds modulo `8 * m^2 = 2 * D^2`",CacheBarriers.parity_shifted_square,theorem,src/lean/CacheBarriers/AddressTree.lean,231,CacheBarriers
+Theorem 2.2,3,Formal theorem `reduced_layers` in `CacheBarriers/AddressTree.lean`,CacheBarriers.reduced_layers,theorem,src/lean/CacheBarriers/AddressTree.lean,248,CacheBarriers
+Theorem 2.2,3,Formal theorem `layer_period` in `CacheBarriers/AddressTree.lean`,CacheBarriers.layer_period,theorem,src/lean/CacheBarriers/AddressTree.lean,252,CacheBarriers
+Theorem 2.2,3,Formal theorem `primitive_sq_mod` in `CacheBarriers/AddressTree.lean`,CacheBarriers.primitive_sq_mod,theorem,src/lean/CacheBarriers/AddressTree.lean,257,CacheBarriers
+Theorem 2.3,4,Formal theorem `period_shift` in `CacheBarriers/DualPhase.lean`,CacheBarriers.period_shift,theorem,src/lean/CacheBarriers/DualPhase.lean,32,CacheBarriers
+Theorem 2.3,4,Formal theorem `split_clock` in `CacheBarriers/DualPhase.lean`,CacheBarriers.split_clock,theorem,src/lean/CacheBarriers/DualPhase.lean,36,CacheBarriers
+Theorem 2.3,4,Formal theorem `crossed_identity` in `CacheBarriers/DualPhase.lean`,CacheBarriers.crossed_identity,theorem,src/lean/CacheBarriers/DualPhase.lean,39,CacheBarriers
+Theorem 2.3,4,Formal theorem `dual_left` in `CacheBarriers/DualPhase.lean`,CacheBarriers.dual_left,theorem,src/lean/CacheBarriers/DualPhase.lean,42,CacheBarriers
+Theorem 2.3,4,Formal theorem `dual_right` in `CacheBarriers/DualPhase.lean`,CacheBarriers.dual_right,theorem,src/lean/CacheBarriers/DualPhase.lean,50,CacheBarriers
+Theorem 2.3,4,Formal theorem `signed_gap` in `CacheBarriers/DualPhase.lean`,CacheBarriers.signed_gap,theorem,src/lean/CacheBarriers/DualPhase.lean,55,CacheBarriers
+Theorem 2.3,4,Formal theorem `one_of_two` in `CacheBarriers/DualPhase.lean`,CacheBarriers.one_of_two,theorem,src/lean/CacheBarriers/DualPhase.lean,60,CacheBarriers
+Theorem 2.3,4,Formal theorem `inverse_phase` in `CacheBarriers/DualPhase.lean`,CacheBarriers.inverse_phase,theorem,src/lean/CacheBarriers/DualPhase.lean,63,CacheBarriers
+Theorem 2.3,4,Formal theorem `conjugate_norm` in `CacheBarriers/DualPhase.lean`,CacheBarriers.conjugate_norm,theorem,src/lean/CacheBarriers/DualPhase.lean,68,CacheBarriers
+Theorem 2.3,4,Formal theorem `norm_mul` in `CacheBarriers/DualPhase.lean`,CacheBarriers.norm_mul,theorem,src/lean/CacheBarriers/DualPhase.lean,71,CacheBarriers
+Theorem 2.3,4,Formal theorem `norm_start` in `CacheBarriers/DualPhase.lean`,CacheBarriers.norm_start,theorem,src/lean/CacheBarriers/DualPhase.lean,75,CacheBarriers
+Theorem 2.3,4,Formal theorem `gap_identity` in `CacheBarriers/DualPhase.lean`,CacheBarriers.gap_identity,theorem,src/lean/CacheBarriers/DualPhase.lean,77,CacheBarriers
+Theorem 2.3,4,Trace equality in a field splits into exact or inverse equality (`x = y ∨ x*y = 1`).,CacheBarriers.trace_split,theorem,src/lean/CacheBarriers/DualPhase.lean,83,CacheBarriers
+Theorem 2.3,4,Formal theorem `mixed_necessary` in `CacheBarriers/DualPhase.lean`,CacheBarriers.mixed_necessary,theorem,src/lean/CacheBarriers/DualPhase.lean,91,CacheBarriers
+Theorem 2.3,4,Formal theorem `mixed_construct` in `CacheBarriers/DualPhase.lean`,CacheBarriers.mixed_construct,theorem,src/lean/CacheBarriers/DualPhase.lean,97,CacheBarriers
+Theorem 2.3,4,"Mixed-sign trace-alias criterion: when `g ∣ p - e` and `g ∣ q + e` with `q - p = 2*v` and `e ∈ {±1}`, mixed signs `(±v, ∓v)` are CRT-compatible iff `g ∣ 2`.",CacheBarriers.mixed_gate,theorem,src/lean/CacheBarriers/DualPhase.lean,104,CacheBarriers
+Theorem 2.3,4,"Exact exponent bridge for the multiplicative half-sum clock: for odd `p, q` with `2 * (H + J) = p + q` and `2 * (H + C) = p * q + 1`, both `p - 1` and `q - 1` d",CacheBarriers.half_sum_clock_exponent,theorem,src/lean/CacheBarriers/DualPhase.lean,123,CacheBarriers
+Theorem 2.3,4,"Maximal local clock divisor `D_loc ∈ {2, 4, 6, 12}` always divides `(p - 1)*(q - 1)/2`: specifically, `2 ∣ (C - J)` for all odd `p, q`; `4 ∣ (C - J)` whenever `",CacheBarriers.local_clock_divisors,theorem,src/lean/CacheBarriers/DualPhase.lean,136,CacheBarriers
+Theorem 2.3,4,"Minimal prime-branch return degree in `Ω′`: an integer power `d^k = p` forces `d = p, k = 1`.",CacheBarriers.return_degree,theorem,src/lean/CacheBarriers/WaveletFilter.lean,34,CacheBarriers
+Theorem 2.3,4,Formal theorem `orbit_bound` in `CacheBarriers/WaveletFilter.lean`,CacheBarriers.orbit_bound,theorem,src/lean/CacheBarriers/WaveletFilter.lean,38,CacheBarriers
+Theorem 2.3,4,Formal theorem `frobenius_line_test` in `CacheBarriers/WaveletFilter.lean`,CacheBarriers.frobenius_line_test,theorem,src/lean/CacheBarriers/WaveletFilter.lean,40,CacheBarriers
+Theorem 2.3,4,"Frobenius subspace descent criterion over any finite-dimensional coordinate space `Fin n → E`: for a field automorphism `σ : E ≃+* E`, the coordinatewise image ",CacheBarriers.frobenius_subspace_descent,theorem,src/lean/CacheBarriers/WaveletFilter.lean,49,CacheBarriers
+Theorem 2.3,4,Formal theorem `scaled_mass` in `CacheBarriers/WaveletFilter.lean`,CacheBarriers.scaled_mass,theorem,src/lean/CacheBarriers/WaveletFilter.lean,89,CacheBarriers
+Theorem 2.3,4,Formal theorem `orthogonal_detail` in `CacheBarriers/WaveletFilter.lean`,CacheBarriers.orthogonal_detail,theorem,src/lean/CacheBarriers/WaveletFilter.lean,93,CacheBarriers
+Theorem 2.3,4,Formal theorem `pythagoras_detail` in `CacheBarriers/WaveletFilter.lean`,CacheBarriers.pythagoras_detail,theorem,src/lean/CacheBarriers/WaveletFilter.lean,97,CacheBarriers
+Theorem 2.3,4,Formal theorem `energy_gain` in `CacheBarriers/WaveletFilter.lean`,CacheBarriers.energy_gain,theorem,src/lean/CacheBarriers/WaveletFilter.lean,107,CacheBarriers
+Theorem 2.3,4,Formal theorem `sign_bound` in `CacheBarriers/WaveletFilter.lean`,CacheBarriers.sign_bound,theorem,src/lean/CacheBarriers/WaveletFilter.lean,110,CacheBarriers
+Theorem 2.3,4,Formal theorem `corrected_mass` in `CacheBarriers/WaveletFilter.lean`,CacheBarriers.corrected_mass,theorem,src/lean/CacheBarriers/WaveletFilter.lean,113,CacheBarriers
+Theorem 2.3,4,Formal theorem `unit_lift` in `CacheBarriers/WaveletFilter.lean`,CacheBarriers.unit_lift,theorem,src/lean/CacheBarriers/WaveletFilter.lean,115,CacheBarriers
+Theorem 2.3,4,Formal theorem `lifted_three` in `CacheBarriers/WaveletFilter.lean`,CacheBarriers.lifted_three,theorem,src/lean/CacheBarriers/WaveletFilter.lean,121,CacheBarriers
+Theorem 2.3,4,Formal theorem `lift_eight_even` in `CacheBarriers/WaveletFilter.lean`,CacheBarriers.lift_eight_even,theorem,src/lean/CacheBarriers/WaveletFilter.lean,129,CacheBarriers
+Theorem 2.3,4,Formal theorem `lift_eight_odd` in `CacheBarriers/WaveletFilter.lean`,CacheBarriers.lift_eight_odd,theorem,src/lean/CacheBarriers/WaveletFilter.lean,133,CacheBarriers
+Theorem 2.3,4,Formal theorem `square_odd` in `CacheBarriers/WaveletFilter.lean`,CacheBarriers.square_odd,theorem,src/lean/CacheBarriers/WaveletFilter.lean,137,CacheBarriers
+Theorem 2.3,4,Formal theorem `square_even` in `CacheBarriers/WaveletFilter.lean`,CacheBarriers.square_even,theorem,src/lean/CacheBarriers/WaveletFilter.lean,139,CacheBarriers
+Theorem 2.3,4,Formal theorem `visit_bound` in `CacheBarriers/WaveletFilter.lean`,CacheBarriers.visit_bound,theorem,src/lean/CacheBarriers/WaveletFilter.lean,141,CacheBarriers
+Theorem 2.3,4,Formal theorem `band_representative` in `CacheBarriers/WaveletFilter.lean`,CacheBarriers.band_representative,theorem,src/lean/CacheBarriers/WaveletFilter.lean,145,CacheBarriers
+Theorem 2.3,4,Formal theorem `difference_transport` in `CacheBarriers/WaveletFilter.lean`,CacheBarriers.difference_transport,theorem,src/lean/CacheBarriers/WaveletFilter.lean,149,CacheBarriers
+Theorem 2.3,4,Formal theorem `two_children` in `CacheBarriers/WaveletFilter.lean`,CacheBarriers.two_children,theorem,src/lean/CacheBarriers/WaveletFilter.lean,152,CacheBarriers
+Theorem 2.3,4,Formal theorem `lap_identity` in `CacheBarriers/WaveletFilter.lean`,CacheBarriers.lap_identity,theorem,src/lean/CacheBarriers/WaveletFilter.lean,155,CacheBarriers
+Theorem 2.4,5,"Biquadratic coordinates `(F, T, H)` for Montgomery curve `By^2 = x^3 + Ax^2 + x`.",CacheBarriers.montF,definition,src/lean/CacheBarriers/MontgomeryContent.lean,38,CacheBarriers
+Theorem 2.4,5,Formal definition `montH` in `CacheBarriers/MontgomeryContent.lean`,CacheBarriers.montH,definition,src/lean/CacheBarriers/MontgomeryContent.lean,39,CacheBarriers
+Theorem 2.4,5,Formal definition `montT` in `CacheBarriers/MontgomeryContent.lean`,CacheBarriers.montT,definition,src/lean/CacheBarriers/MontgomeryContent.lean,40,CacheBarriers
+Theorem 2.4,5,"Unnormalized differential addition `R_+ = (e * F, d * H)`.",CacheBarriers.xaddRaw,definition,src/lean/CacheBarriers/MontgomeryContent.lean,44,CacheBarriers
+Theorem 2.4,5,"Unnormalized doubling `R_2 = ((x^2 - z^2)^2, 4xz(x^2 + Axz + z^2))`.",CacheBarriers.xdblRaw,definition,src/lean/CacheBarriers/MontgomeryContent.lean,48,CacheBarriers
+Theorem 2.4,5,Formal theorem `biquadratic_discriminant` in `CacheBarriers/MontgomeryContent.lean`,CacheBarriers.biquadratic_discriminant,theorem,src/lean/CacheBarriers/MontgomeryContent.lean,51,CacheBarriers
+Theorem 2.4,5,Formal theorem `chord_middle` in `CacheBarriers/MontgomeryContent.lean`,CacheBarriers.chord_middle,theorem,src/lean/CacheBarriers/MontgomeryContent.lean,57,CacheBarriers
+Theorem 2.4,5,Formal theorem `xadd_rescale` in `CacheBarriers/MontgomeryContent.lean`,CacheBarriers.xadd_rescale,theorem,src/lean/CacheBarriers/MontgomeryContent.lean,62,CacheBarriers
+Theorem 2.4,5,Formal theorem `xdbl_rescale` in `CacheBarriers/MontgomeryContent.lean`,CacheBarriers.xdbl_rescale,theorem,src/lean/CacheBarriers/MontgomeryContent.lean,69,CacheBarriers
+Theorem 2.4,5,"Over any field `κ` with `2 * (A^2 - 4) ≠ 0`, two nonzero projective points `(x, z)` and `(y, w)` never send `(F, T, H)` to `(0, 0, 0)`.",CacheBarriers.fth_primitive_mod_maximal,theorem,src/lean/CacheBarriers/MontgomeryContent.lean,88,CacheBarriers
+Theorem 2.4,5,"Over any field `κ` with `2 * (A^2 - 4) ≠ 0`, a nonzero projective point `(x, z)` never sends `xdblRaw A x z` to `(0, 0)`.",CacheBarriers.xdbl_primitive_mod_maximal,theorem,src/lean/CacheBarriers/MontgomeryContent.lean,160,CacheBarriers
+Theorem 2.4,5,"Abstract discrete valuation interface `(O, v, π)` on an integral domain `O` with residue-field quotient `O →+* κ` capturing `v(a) = 0 ↔ res a ≠ 0` and `v(π) = 1",CacheBarriers.LocalValuation,inductive,src/lean/CacheBarriers/MontgomeryContent.lean,202,CacheBarriers
+Theorem 2.4,5,"Content exponent `c(a, b) = min(v(a), v(b))` for nonzero coordinates (using a single coordinate's valuation when the other vanishes).",CacheBarriers.pairContent,definition,src/lean/CacheBarriers/MontgomeryContent.lean,213,CacheBarriers
+Theorem 2.4,5,Formal theorem `pair_content_scale` in `CacheBarriers/MontgomeryContent.lean`,CacheBarriers.pair_content_scale,theorem,src/lean/CacheBarriers/MontgomeryContent.lean,218,CacheBarriers
+Theorem 2.4,5,Formal theorem `pair_content_primitive` in `CacheBarriers/MontgomeryContent.lean`,CacheBarriers.pair_content_primitive,theorem,src/lean/CacheBarriers/MontgomeryContent.lean,234,CacheBarriers
+Theorem 2.4,5,"**Derived** unit proportionality: if `(F, T, H) = λ · (u*d_0, u*e_0 + v_s*d_0, v_s*e_0)` for primitive inputs `(x0, z0)` and `(y0, w0)` with `2*(A^2 - 4)` a uni",CacheBarriers.lambda_is_unit_from_primitive,theorem,src/lean/CacheBarriers/MontgomeryContent.lean,254,CacheBarriers
+Theorem 2.4,5,"Exact local content formula for unnormalized Montgomery differential addition: `c(R_+) = 2*c(P) + 2*c(Q) + c(D) + v(d_0 * e_0)`, with `v(λ) = 0` **derived** fro",CacheBarriers.content_xadd_valuation,theorem,src/lean/CacheBarriers/MontgomeryContent.lean,286,CacheBarriers
+Theorem 2.4,5,Exact local content formula for unnormalized Montgomery doubling: `c(R_2) = 4 * c(P)`.,CacheBarriers.content_xdbl_valuation,theorem,src/lean/CacheBarriers/MontgomeryContent.lean,329,CacheBarriers
+Theorem 2.4,5,Expression tree of unnormalized Montgomery differential additions and doublings.,CacheBarriers.MontChain,inductive,src/lean/CacheBarriers/MontgomeryContent.lean,356,CacheBarriers
+Theorem 2.4,5,Content accumulated at the root of an unnormalized Montgomery chain.,CacheBarriers.chainContent,definition,src/lean/CacheBarriers/MontgomeryContent.lean,362,CacheBarriers
+Theorem 2.4,5,Weighted path sum from every initial leaf and internal local difference term to the root.,CacheBarriers.chainWeightedSum,definition,src/lean/CacheBarriers/MontgomeryContent.lean,368,CacheBarriers
+Theorem 2.4,5,Formal theorem `dag_weight_propagation_aux` in `CacheBarriers/MontgomeryContent.lean`,CacheBarriers.dag_weight_propagation_aux,theorem,src/lean/CacheBarriers/MontgomeryContent.lean,377,CacheBarriers
+Theorem 2.4,5,"Path-weight propagation law: the content at the output equals the sum of initial contents and local difference terms `v(d_0 e_0)`, each weighted by the product ",CacheBarriers.dag_weight_propagation,theorem,src/lean/CacheBarriers/MontgomeryContent.lean,391,CacheBarriers
+Theorem 2.4,5,Move all items tagged `true` to the front of a window while preserving relative order.,CacheBarriers.selectFirst,definition,src/lean/CacheBarriers/ScheduleControls.lean,33,CacheBarriers
+Theorem 2.4,5,Formal theorem `select_first_length` in `CacheBarriers/ScheduleControls.lean`,CacheBarriers.select_first_length,theorem,src/lean/CacheBarriers/ScheduleControls.lean,36,CacheBarriers
+Theorem 2.4,5,Formal theorem `select_first_mem` in `CacheBarriers/ScheduleControls.lean`,CacheBarriers.select_first_mem,theorem,src/lean/CacheBarriers/ScheduleControls.lean,45,CacheBarriers
+Theorem 2.4,5,Formal definition `foundIn` in `CacheBarriers/ScheduleControls.lean`,CacheBarriers.foundIn,definition,src/lean/CacheBarriers/ScheduleControls.lean,49,CacheBarriers
+Theorem 2.4,5,Reordering a fixed window preserves whether a hit occurs by the horizon.,CacheBarriers.horizon_invariance,theorem,src/lean/CacheBarriers/ScheduleControls.lean,52,CacheBarriers
+Theorem 2.4,5,Formal definition `rankOrEnd` in `CacheBarriers/ScheduleControls.lean`,CacheBarriers.rankOrEnd,definition,src/lean/CacheBarriers/ScheduleControls.lean,56,CacheBarriers
+Theorem 2.4,5,Formal theorem `skip_misses` in `CacheBarriers/ScheduleControls.lean`,CacheBarriers.skip_misses,theorem,src/lean/CacheBarriers/ScheduleControls.lean,60,CacheBarriers
+Theorem 2.4,5,Formal theorem `unchanged_tail` in `CacheBarriers/ScheduleControls.lean`,CacheBarriers.unchanged_tail,theorem,src/lean/CacheBarriers/ScheduleControls.lean,70,CacheBarriers
+Theorem 2.4,5,Formal theorem `marked_rank` in `CacheBarriers/ScheduleControls.lean`,CacheBarriers.marked_rank,theorem,src/lean/CacheBarriers/ScheduleControls.lean,82,CacheBarriers
+Theorem 2.4,5,Formal theorem `shift_multiple` in `CacheBarriers/ScheduleControls.lean`,CacheBarriers.shift_multiple,theorem,src/lean/CacheBarriers/ScheduleControls.lean,92,CacheBarriers
+Theorem 2.4,5,Formal theorem `quotient_fiber` in `CacheBarriers/ScheduleControls.lean`,CacheBarriers.quotient_fiber,theorem,src/lean/CacheBarriers/ScheduleControls.lean,96,CacheBarriers
+Theorem 2.4,5,Formal theorem `remainder_fiber` in `CacheBarriers/ScheduleControls.lean`,CacheBarriers.remainder_fiber,theorem,src/lean/CacheBarriers/ScheduleControls.lean,102,CacheBarriers
+Theorem 2.4,5,"A sum `s` is admissible for product `w` in `K` if there exist `x, y ∈ K` (not both zero) with `x * y = w` and `x + y = s`.",CacheBarriers.admissible,definition,src/lean/CacheBarriers/ScheduleControls.lean,115,CacheBarriers
+Theorem 2.4,5,Formal theorem `orbit_flip` in `CacheBarriers/ScheduleControls.lean`,CacheBarriers.orbit_flip,theorem,src/lean/CacheBarriers/ScheduleControls.lean,118,CacheBarriers
+Theorem 2.4,5,Formal theorem `orbit_forward` in `CacheBarriers/ScheduleControls.lean`,CacheBarriers.orbit_forward,theorem,src/lean/CacheBarriers/ScheduleControls.lean,121,CacheBarriers
+Theorem 2.4,5,Formal theorem `orbit_admissible_iff` in `CacheBarriers/ScheduleControls.lean`,CacheBarriers.orbit_admissible_iff,theorem,src/lean/CacheBarriers/ScheduleControls.lean,129,CacheBarriers
+Theorem 2.4,5,Any invertible step `h` reduces to a single unit-step admissibility bank.,CacheBarriers.one_bank_reduction,theorem,src/lean/CacheBarriers/ScheduleControls.lean,140,CacheBarriers
+Theorem 2.4,5,Formal theorem `orbit_compose` in `CacheBarriers/ScheduleControls.lean`,CacheBarriers.orbit_compose,theorem,src/lean/CacheBarriers/ScheduleControls.lean,146,CacheBarriers
+Theorem 2.4,5,"Determinant of the Jacobian for the `(product, log-ratio)` chart equals `2`.",CacheBarriers.log_chart_det,theorem,src/lean/CacheBarriers/ScheduleControls.lean,153,CacheBarriers
+Theorem 2.4,5,Formal theorem `dual_clock` in `CacheBarriers/ScheduleControls.lean`,CacheBarriers.dual_clock,theorem,src/lean/CacheBarriers/ScheduleControls.lean,157,CacheBarriers
+Theorem 2.4,5,Formal theorem `reciprocal_identity` in `CacheBarriers/ScheduleControls.lean`,CacheBarriers.reciprocal_identity,theorem,src/lean/CacheBarriers/ScheduleControls.lean,163,CacheBarriers
+Theorem 2.4,5,Formal theorem `bins_bound` in `CacheBarriers/ScheduleControls.lean`,CacheBarriers.bins_bound,theorem,src/lean/CacheBarriers/ScheduleControls.lean,168,CacheBarriers
+Theorem 2.4,5,Formal theorem `bin_separation` in `CacheBarriers/ScheduleControls.lean`,CacheBarriers.bin_separation,theorem,src/lean/CacheBarriers/ScheduleControls.lean,178,CacheBarriers
+Example 10.1,14,"W1: On `N = 85 = 5 * 17`, `C(85 + 10, 10) ≡ 1 [MOD 85]` rebounds silently at `k = 2p_* = 10`, whereas the monotone GCD prefix drops at `k = 5` and stays at `17`",CacheBarriers.example_monotone_rebound,theorem,src/lean/CacheBarriers/Examples.lean,29,CacheBarriers.All
+Example 10.1,14,"W2: On `N = 77 = 7 * 11` with `k = 3` (`2k = 6 < 7`), the `4 × 4` shift matrix is upper-triangular with ones on the diagonal, and the `O(1)` sliding counter agr",CacheBarriers.example_shift_and_counter,theorem,src/lean/CacheBarriers/Examples.lean,46,CacheBarriers.All
+Example 10.1,14,W3: Kempner threshold `d(65536) = 18` and exact cycle edge-union count `U_79 = 19746989890722951446` (`2^64 < U_79 < 2^65`).,CacheBarriers.example_newton_and_cycle_count,theorem,src/lean/CacheBarriers/Examples.lean,74,CacheBarriers.All
+Example 10.1,14,W4: Machine-checked 27-bit corridor miss on `114189877 = 10007 * 11411` (`756` cells).,CacheBarriers.example_corridor_miss,theorem,src/lean/CacheBarriers/Examples.lean,134,CacheBarriers.All
+Example 10.1,14,"W5: `N = 1891 = 31 * 61` simultaneously hits the close-square corridor at `(a, j) = (2, 1)`, exhibits the multiplicative half-sum clock `C = 902, J = 2`, and th",CacheBarriers.example_dual_phase_landmark,theorem,src/lean/CacheBarriers/Examples.lean,219,CacheBarriers.All
+Example 10.1,14,"W6: On `N = 3569 = 43 * 83` with `d = 3`, `z = (28/22, 10/22) = (1948, 3245)` has local orders `44` and `82` (`g = 2`, `lcm = 1804`): all four exponents `{20, 6",CacheBarriers.example_four_trace_peaks,theorem,src/lean/CacheBarriers/Examples.lean,248,CacheBarriers.All
+Example 10.1,14,"W7: Steinfeld-Zheng vs. unshifted center squaring at `α = 3, D = 8` on `N = 183641 = 409 * 449` (`[429, 454]`): globally 4 candidates `{429, 435, 443, 453}` vs.",CacheBarriers.example_steinfeld_zheng_gap,theorem,src/lean/CacheBarriers/Examples.lean,264,CacheBarriers.All
+Example 10.1,14,"W8: Montgomery curve `10y^2 = x^3 + x` at `P = (2, 1), ℓ = 11`: primitive multiples `2P = (9, 40)`, `3P = (242, 5041)` (`11^2 ∣ 242`, `11^3 ∤ 242`), `5P = (1989",CacheBarriers.example_montgomery_two_contents,theorem,src/lean/CacheBarriers/Examples.lean,284,CacheBarriers.All

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="860" height="320" role="img" aria-label="Comparison of the 4x4 unitriangular linear cache barrier on N=77 (k=3), the O(1)-state online sliding counter escape, and four surviving structural costs.">
+  <style>
+    text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #202737; }
+    .h { font-size: 14px; font-weight: 700; }
+    .s { font-size: 12px; }
+    .m { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 12px; }
+    .blue { fill: #244d88; }
+    .plum { fill: #71426e; }
+    .garnet { fill: #842f42; }
+  </style>
+  <rect x="0" y="0" width="860" height="320" rx="8" fill="#ffffff" stroke="#d4dce8" stroke-width="1.5"/>
+
+  <!-- Panel 1: 4x4 Linear Cache Barrier -->
+  <rect x="18" y="18" width="254" height="284" rx="6" fill="#eef4fa" stroke="#244d88" stroke-width="1.2"/>
+  <text x="32" y="42" class="h blue">1. Offline Linear Cache (N = 77, k = 3)</text>
+  <text x="32" y="61" class="s">M(i,j) = U₇₇(i + 3 − j, 3), 2k &lt; p*(77)</text>
+  <!-- 4x4 matrix -->
+  <g transform="translate(46,78)">
+    <text x="20" y="0" class="m" text-anchor="middle">j=0</text>
+    <text x="64" y="0" class="m" text-anchor="middle">j=1</text>
+    <text x="108" y="0" class="m" text-anchor="middle">j=2</text>
+    <text x="152" y="0" class="m" text-anchor="middle">j=3</text>
+    <!-- Row 0 -->
+    <rect x="2" y="10" width="36" height="30" rx="4" fill="#244d88"/><text x="20" y="30" class="m" fill="#ffffff" text-anchor="middle" style="fill:#fff;font-weight:700">1</text>
+    <rect x="46" y="10" width="36" height="30" rx="4" fill="#d9e6f6" stroke="#244d88"/><text x="64" y="30" class="m" text-anchor="middle">1</text>
+    <rect x="90" y="10" width="36" height="30" rx="4" fill="#d9e6f6" stroke="#244d88"/><text x="108" y="30" class="m" text-anchor="middle">1</text>
+    <rect x="134" y="10" width="36" height="30" rx="4" fill="#d9e6f6" stroke="#244d88"/><text x="152" y="30" class="m" text-anchor="middle">1</text>
+    <!-- Row 1 -->
+    <rect x="2" y="46" width="36" height="30" rx="4" fill="#fbe9ed" stroke="#842f42"/><text x="20" y="66" class="m garnet" text-anchor="middle">0</text>
+    <rect x="46" y="46" width="36" height="30" rx="4" fill="#244d88"/><text x="64" y="66" class="m" text-anchor="middle" style="fill:#fff;font-weight:700">1</text>
+    <rect x="90" y="46" width="36" height="30" rx="4" fill="#d9e6f6" stroke="#244d88"/><text x="108" y="66" class="m" text-anchor="middle">1</text>
+    <rect x="134" y="46" width="36" height="30" rx="4" fill="#d9e6f6" stroke="#244d88"/><text x="152" y="66" class="m" text-anchor="middle">1</text>
+    <!-- Row 2 -->
+    <rect x="2" y="82" width="36" height="30" rx="4" fill="#fbe9ed" stroke="#842f42"/><text x="20" y="102" class="m garnet" text-anchor="middle">0</text>
+    <rect x="46" y="82" width="36" height="30" rx="4" fill="#fbe9ed" stroke="#842f42"/><text x="64" y="102" class="m garnet" text-anchor="middle">0</text>
+    <rect x="90" y="82" width="36" height="30" rx="4" fill="#244d88"/><text x="108" y="102" class="m" text-anchor="middle" style="fill:#fff;font-weight:700">1</text>
+    <rect x="134" y="82" width="36" height="30" rx="4" fill="#d9e6f6" stroke="#244d88"/><text x="152" y="102" class="m" text-anchor="middle">1</text>
+    <!-- Row 3 -->
+    <rect x="2" y="118" width="36" height="30" rx="4" fill="#fbe9ed" stroke="#842f42"/><text x="20" y="138" class="m garnet" text-anchor="middle">0</text>
+    <rect x="46" y="118" width="36" height="30" rx="4" fill="#fbe9ed" stroke="#842f42"/><text x="64" y="138" class="m garnet" text-anchor="middle">0</text>
+    <rect x="90" y="118" width="36" height="30" rx="4" fill="#fbe9ed" stroke="#842f42"/><text x="108" y="138" class="m garnet" text-anchor="middle">0</text>
+    <rect x="134" y="118" width="36" height="30" rx="4" fill="#244d88"/><text x="152" y="138" class="m" text-anchor="middle" style="fill:#fff;font-weight:700">1</text>
+  </g>
+  <text x="32" y="256" class="h garnet">rank_K(M) = k + 1 = 4 (every field K)</text>
+  <text x="32" y="276" class="s">0 online queries · random-access shifts y</text>
+  <text x="32" y="292" class="s">Dyadic k = 2^b forces ≥ 2^b + 1 scalars.</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M276 160 H297 M291 154 L298 160 L291 166" fill="none" stroke="#71426e" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Panel 2: O(1) Online Sliding Counter -->
+  <rect x="302" y="18" width="256" height="284" rx="6" fill="#f5ecf4" stroke="#71426e" stroke-width="1.2"/>
+  <text x="316" y="42" class="h plum">2. O(1) Online Counter Escape</text>
+  <text x="316" y="61" class="s">Unit shift x = 3 → 4 on N = 77, k = 3:</text>
+  <g transform="translate(316,80)">
+    <rect x="0" y="0" width="52" height="46" rx="4" fill="#eef4fa" stroke="#244d88"/><text x="26" y="20" class="m" text-anchor="middle">z = 4</text><text x="26" y="38" class="m blue" text-anchor="middle">b = 0</text>
+    <rect x="58" y="0" width="52" height="46" rx="4" fill="#eef4fa" stroke="#244d88"/><text x="84" y="20" class="m" text-anchor="middle">z = 5</text><text x="84" y="38" class="m blue" text-anchor="middle">b = 0</text>
+    <rect x="116" y="0" width="52" height="46" rx="4" fill="#eef4fa" stroke="#244d88"/><text x="142" y="20" class="m" text-anchor="middle">z = 6</text><text x="142" y="38" class="m blue" text-anchor="middle">b = 0</text>
+    <rect x="174" y="0" width="52" height="46" rx="4" fill="#fbe9ed" stroke="#842f42"/><text x="200" y="20" class="m" text-anchor="middle">z = 7</text><text x="200" y="38" class="m garnet" text-anchor="middle">b = 1</text>
+    <line x1="2" y1="56" x2="166" y2="56" stroke="#244d88" stroke-width="2"/>
+    <text x="84" y="72" class="s blue" text-anchor="middle">x = 3: C = 0 ⇒ U = 1</text>
+    <line x1="60" y1="84" x2="224" y2="84" stroke="#71426e" stroke-width="2"/>
+    <text x="142" y="100" class="s plum" text-anchor="middle">x = 4: C = 1 ⇒ U = 0</text>
+  </g>
+  <rect x="316" y="194" width="228" height="46" rx="5" fill="#ffffff" stroke="#71426e"/>
+  <text x="430" y="213" class="m plum" text-anchor="middle">C(4) = C(3) − b(4) + b(7) = 1</text>
+  <text x="430" y="231" class="s" text-anchor="middle">Readout: U(x,k) = 1[C(x,k) = 0]</text>
+  <text x="316" y="262" class="h plum">1 register + 2 fresh GCDs / step</text>
+  <text x="316" y="280" class="s">Breaks linear rank via sequential access,</text>
+  <text x="316" y="294" class="s">online boundary queries &amp; nonlinear test.</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M562 160 H583 M577 154 L584 160 L577 166" fill="none" stroke="#842f42" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Panel 3: Surviving Barriers & Controls -->
+  <rect x="588" y="18" width="254" height="284" rx="6" fill="#fbe9ed" stroke="#842f42" stroke-width="1.2"/>
+  <text x="602" y="42" class="h garnet">3. Surviving Barriers &amp; Controls</text>
+  <rect x="602" y="56" width="226" height="52" rx="4" fill="#ffffff" stroke="#842f42" stroke-opacity="0.5"/>
+  <text x="612" y="75" class="h garnet">Cycle Edge-Unions (Nonlinear)</text>
+  <text x="612" y="95" class="m">U₇₉ = 19,746,989,890,722,951,446</text>
+
+  <rect x="602" y="116" width="226" height="52" rx="4" fill="#ffffff" stroke="#842f42" stroke-opacity="0.5"/>
+  <text x="612" y="135" class="h blue">Corridor vs. Steinfeld–Zheng</text>
+  <text x="612" y="155" class="s">114,189,877 misses 756 cells · 1/2-bit gap</text>
+
+  <rect x="602" y="176" width="226" height="52" rx="4" fill="#ffffff" stroke="#842f42" stroke-opacity="0.5"/>
+  <text x="612" y="195" class="h plum">Dual Phase (N = 3,569, d = 3)</text>
+  <text x="612" y="215" class="s">4 trace peaks (g|2) vs. unique 1784 hit</text>
+
+  <rect x="602" y="236" width="226" height="52" rx="4" fill="#ffffff" stroke="#842f42" stroke-opacity="0.5"/>
+  <text x="612" y="255" class="h garnet">Montgomery Content (ℓ = 11)</text>
+  <text x="612" y="275" class="s">5P+2P: c=2 vs. 6P+P: c=0 (same 7P!)</text>
+</svg>

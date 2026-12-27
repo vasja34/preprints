@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2vreDr6sAJTTf3D1GiFnWftxg7pOAlGZsK157gpAYpE=' 'sha256-WIGpEbcklwuEfcpsNx19nmY/Hy1zqHxQmXzKraUXgR4='; style-src 'sha256-CN5mDOtPJrW9wwEUFxf8nR/neULBsjGu5jtDKuDSfGs='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Can One Counter Break a Linear Cache Barrier? Sliding Windows, Dual Phase Filters, and Montgomery Content for Integer Factorization in an Absolute Shtuka · Reader Lab</title>
+<style>* {box-sizing:border-box}
+[hidden], html:not(.ready) .live {display:none!important}
+html.ready .fallback {display:none!important}
+body,h1,h2,h3,p {margin:0}
+body {font:16px/1.55 system-ui,sans-serif; overflow-wrap:anywhere}
+.skip {position:absolute; left:12px; top:-99px; background:white; padding:6px 10px; z-index:99}
+.skip:focus {top:8px}
+:focus-visible {outline:3px solid #973f20; outline-offset:3px}
+section {padding:32px 0; border-bottom:1px solid var(--rule)}
+h2,.cap {font:normal 1.75rem/1.2 var(--serif); margin-bottom:10px}
+h3 {font:700 1rem/1.3 system-ui,sans-serif; color:var(--blue); margin:16px 0 6px}
+p {max-width:72ch; margin:10px 0}
+.kicker {font-size:.78rem; color:var(--plum); font-weight:700; letter-spacing:.08em; text-transform:uppercase}
+.standfirst {font-size:1.05rem; color:var(--ink)}
+.guide-note {font-size:.95rem; color:#39465c}
+.first-instrument {padding:clamp(14px,2vw,24px)}
+.first-instrument svg, .viz svg {width:100%; height:auto; display:block}
+.first-instrument :focus-visible {outline-color:#fff8cc}
+.live {display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:10px 0}
+.controls {display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:12px 0; min-width:0; max-width:100%}
+.controls label {display:inline-flex; align-items:center; gap:6px; font-size:.92rem; font-weight:600; flex-wrap:wrap; max-width:100%; min-width:0}
+button,input,select {min-height:40px; max-width:100%; min-width:0; font:inherit; cursor:pointer}
+input[type=number] {width:6.2em; padding:4px 8px; border:1px solid #9fb3c8; border-radius:4px; background:#fff; color:#202737}
+input[type=range] {accent-color:#244d88; min-width:90px; max-width:100%}
+select {padding:4px 10px; border:1px solid #9fb3c8; border-radius:4px; background:#fff; color:#202737; max-width:100%; overflow:hidden; text-overflow:ellipsis}
+button {background:transparent; color:inherit; border:1px solid #8cabb9; padding:6px 12px; border-radius:4px}
+button:hover {background:#355b72; color:#fff}
+.panel button {background:#eef4fa; color:#202737; border:1px solid #244d88}
+.panel button:hover, .panel button.active {background:#244d88; color:#fff}
+.first-instrument button {background:#244d88; color:#fff; border-color:#97dbff}
+.first-instrument button:hover {background:#71426e}
+.panel {background:#f7f9fc; border:1px solid #d4dce8; border-radius:8px; padding:16px; margin:14px 0}
+.readout {font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.9rem; background:#ffffff; border-left:4px solid #244d88; padding:10px 12px; margin:10px 0; overflow-x:auto}
+.readout.plum {border-left-color:#71426e}
+.readout.garnet {border-left-color:#842f42}
+.matrix-grid {display:inline-grid; gap:4px; margin:10px 0; max-width:100%; overflow-x:auto}
+.cell {width:28px; height:28px; display:flex; align-items:center; justify-content:center; border-radius:4px; font:700 .82rem ui-monospace,monospace}
+.cell.diag {background:#244d88; color:#fff}
+.cell.one {background:#dce8f7; color:#202737; border:1px solid #244d88}
+.cell.zero {background:#fbe9ed; color:#842f42; border:1px solid #842f42}
+.table-wrap {overflow-x:auto; max-width:100%; margin:12px 0}
+table {border-collapse:collapse; width:100%; font-size:.88rem; font-variant-numeric:tabular-nums}
+th,td {border-bottom:1px solid #d4dce8; padding:6px 8px; text-align:left; vertical-align:top}
+th {background:#eef4fa; color:#202737; font-weight:700}
+.fallback {background:#eef4fa; border-left:4px solid #244d88; padding:12px 14px; margin:12px 0; font-size:.94rem}
+.pill-row {display:flex; gap:8px; flex-wrap:wrap; margin:8px 0}
+.pill {display:inline-block; padding:3px 9px; border-radius:12px; font:600 .84rem ui-monospace,monospace; background:#eef4fa; color:#244d88; border:1px solid #244d88}
+.pill.hit {background:#71426e; color:#fff; border-color:#71426e}
+.pill.miss {background:#fbe9ed; color:#842f42; border-color:#842f42}
+#answer {font-variant-numeric:tabular-nums; margin-top:10px; min-height:2.4em}
+@media print {
+  :root {--ink:#202737; --blue:#244d88; --plum:#71426e; --serif:Georgia,serif}
+  header,.live,.controls,.skip,.paths-in {display:none!important}
+  .first-instrument,.panel {break-inside:avoid; padding:8px}
+  body {font:11pt/1.35 Georgia,serif}
+}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="cache-barriers-companion.pdf">Companion <span>PDF</span></a>
+   <a href="cache-barriers.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="The puzzle"><span aria-hidden="true">01</span><b>The puzzle</b></a>
+ <a href="#counter" title="Sliding window"><span aria-hidden="true">02</span><b>Sliding window</b></a>
+ <a href="#corridor" title="Corridor &amp; 2-adic"><span aria-hidden="true">03</span><b>Corridor &amp; 2-adic</b></a>
+ <a href="#phase" title="Dual phase"><span aria-hidden="true">04</span><b>Dual phase</b></a>
+ <a href="#montgomery" title="Montgomery"><span aria-hidden="true">05</span><b>Montgomery</b></a>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Integer factorization · Absolute shtuka Ω′</p>
+   <h1 id="title">Can one integer counter break a linear cache barrier—or does it pay a hidden bill?</h1>
+   <p class="standfirst">Slide a width-3 coprimality window across N = 77 = 7 · 11. Its 4 × 4 shifted lookup table is unitriangular, forcing any offline separable linear cache to store rank 4 (or 2^b + 1 for width 2^b) over every field.</p>
+   <p class="guide-note">Make your prediction before clicking: if you slide one integer step at a time instead of jumping randomly, can a single integer register output the exact same coprimality bit—and does it give a free factoring shortcut?</p>
+   <div class="paths-in"><a href="#counter">Explore the sliding window</a><a href="#corridor">Corridor &amp; 2-adic lift</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Opening prediction puzzle on N = 77">
+   <p class="cap">Prediction on N = 77, k = 3</p>
+   <div class="live">
+    <button type="button" id="betRank">Needs rank ≥ k + 1</button>
+    <button type="button" id="betFree">1 register, free factoring</button>
+    <button type="button" id="betOne">1 register, pays per step</button>
+    <button type="button" id="betReset">Reset</button>
+   </div>
+   <svg viewBox="0 0 340 168" role="img" aria-label="4 by 4 unitriangular shift matrix for N equals 77 and k equals 3 with hidden answer panel">
+    <text x="12" y="18" fill="#dbe9ff" font-size="11" font-family="ui-monospace,monospace">M(i,j) on N = 77, k = 3 (det = 1 over every field K):</text>
+    <g transform="translate(14,28)" font-family="ui-monospace,monospace" font-size="12" text-anchor="middle">
+     <rect x="0" y="0" width="28" height="24" rx="3" fill="#97dbff"/><text x="14" y="16" fill="#10203a" font-weight="700">1</text>
+     <rect x="32" y="0" width="28" height="24" rx="3" fill="#2e5688"/><text x="46" y="16" fill="#fff">1</text>
+     <rect x="64" y="0" width="28" height="24" rx="3" fill="#2e5688"/><text x="78" y="16" fill="#fff">1</text>
+     <rect x="96" y="0" width="28" height="24" rx="3" fill="#2e5688"/><text x="110" y="16" fill="#fff">1</text>
+     <rect x="0" y="28" width="28" height="24" rx="3" fill="#842f42"/><text x="14" y="44" fill="#fff">0</text>
+     <rect x="32" y="28" width="28" height="24" rx="3" fill="#97dbff"/><text x="46" y="44" fill="#10203a" font-weight="700">1</text>
+     <rect x="64" y="28" width="28" height="24" rx="3" fill="#2e5688"/><text x="78" y="44" fill="#fff">1</text>
+     <rect x="96" y="28" width="28" height="24" rx="3" fill="#2e5688"/><text x="110" y="44" fill="#fff">1</text>
+     <rect x="0" y="56" width="28" height="24" rx="3" fill="#842f42"/><text x="14" y="72" fill="#fff">0</text>
+     <rect x="32" y="56" width="28" height="24" rx="3" fill="#842f42"/><text x="46" y="72" fill="#fff">0</text>
+     <rect x="64" y="56" width="28" height="24" rx="3" fill="#97dbff"/><text x="78" y="72" fill="#10203a" font-weight="700">1</text>
+     <rect x="96" y="56" width="28" height="24" rx="3" fill="#2e5688"/><text x="110" y="72" fill="#fff">1</text>
+     <rect x="0" y="84" width="28" height="24" rx="3" fill="#842f42"/><text x="14" y="100" fill="#fff">0</text>
+     <rect x="32" y="84" width="28" height="24" rx="3" fill="#842f42"/><text x="46" y="100" fill="#fff">0</text>
+     <rect x="64" y="84" width="28" height="24" rx="3" fill="#842f42"/><text x="78" y="100" fill="#fff">0</text>
+     <rect x="96" y="84" width="28" height="24" rx="3" fill="#97dbff"/><text x="110" y="100" fill="#10203a" font-weight="700">1</text>
+    </g>
+    <g id="betReveal" visibility="hidden">
+     <rect x="152" y="28" width="176" height="108" rx="6" fill="#2b1e38" stroke="#f3b6e0" stroke-width="1.4"/>
+     <text x="162" y="48" fill="#f3b6e0" font-size="11" font-weight="700">O(1) Counter Escape:</text>
+     <text x="162" y="68" fill="#fff" font-size="11" font-family="ui-monospace,monospace">C(3) = 0  ({4,5,6})</text>
+     <text x="162" y="86" fill="#97dbff" font-size="11" font-family="ui-monospace,monospace">−b(4)=0, +b(7)=1</text>
+     <text x="162" y="104" fill="#fff" font-size="11" font-family="ui-monospace,monospace">C(4) = 1 ⇒ U = 0</text>
+     <text x="162" y="124" fill="#f3b6e0" font-size="10">Pays 2 fresh GCDs / step!</text>
+    </g>
+    <text x="12" y="156" fill="#dbe9ff" font-size="10.5">Select a prediction above to reveal the answer.</text>
+   </svg>
+   <p id="answer" aria-live="polite">Choose a prediction to reveal how one register compares with the rank-4 linear cache.</p>
+  </div>
+ </div>
+ <div class="fallback">
+  <strong>Static summary (no scripts):</strong> On N = 77 = 7 · 11 with k = 3, the 4 × 4 shifted coprimality matrix M(i, j) is unitriangular (rank 4 over every field K), while the online counter C₇₇(x, 3) updates from C(3) = 0 to C(4) = 1 via C(4) + b(4) = C(3) + b(7) using 1 register, a nonlinear readout 1[C = 0], and 2 fresh boundary GCDs per step.
+ </div>
+</section>
+
+<section id="counter" tabindex="-1">
+ <h2>2. Shift Matrix Rank vs. Online Sliding Counter &amp; Monotone GCD</h2>
+ <p>Compare the unitriangular linear barrier (Theorem 2.1(3)) directly against the O(1)-state online counter (Theorem 2.2(1)) and the rebound-free monotone binomial-GCD prefix (Theorem 2.1(1)).</p>
+ <div class="panel">
+  <div class="controls live" id="counterPresets">
+   <button type="button" data-p="7" data-q="11" data-k="3" data-x="3">N = 77 (7×11, k=3)</button>
+   <button type="button" data-p="5" data-q="17" data-k="2" data-x="2">N = 85 (5×17, k=2)</button>
+   <button type="button" data-p="11" data-q="13" data-k="5" data-x="5">N = 143 (11×13, k=5)</button>
+   <button type="button" data-p="31" data-q="61" data-k="6" data-x="24">N = 1891 (31×61, k=6)</button>
+  </div>
+  <div class="controls live">
+   <label for="cntP">p <input id="cntP" type="number" min="5" max="97" value="7"></label>
+   <label for="cntQ">q <input id="cntQ" type="number" min="7" max="101" value="11"></label>
+   <label for="cntK">k <input id="cntK" type="number" min="1" max="8" value="3"></label>
+   <label for="cntX">Slide x <input id="cntX" type="range" min="0" max="40" value="3"><span id="cntXVal">3</span></label>
+  </div>
+  <div id="counterFormula" class="readout">N = 77 (p* = 7), k = 3: 4×4 shift matrix has F₂-rank = 4 (lower bound k + 1 = 4).</div>
+  <div id="counterGrid" class="matrix-grid" aria-label="Shift matrix M(i, j)"></div>
+  <div id="counterSlide" class="readout plum">Slide x = 3 → 4: C(3) = 0, exiting b(4) = 0, entering b(7) = 1 ⇒ C(4) = 1, U(4) = 0.</div>
+  <div id="reboundNote" class="readout garnet">N = 85 rebound witness: C(95, 10) mod 85 = 1 (silent rebound at k = 2p* = 10), while monotone G_k(85) = [85, 17, 17, 1] at k = 4, 5, 10, 17.</div>
+ </div>
+ <div class="fallback">
+  <strong>Verified counts:</strong> Across 5 ≤ N ≤ 200 (2k &lt; p*(N)), all 551 shift matrices achieve full F₂-rank k + 1, and all 55,651 sliding-counter transitions match unitFlag with 0 mismatches. On N = 85, C(95, 10) ≡ 1 (mod 85) rebounds while monotone G₁₀(85) = 17.
+ </div>
+</section>
+
+<section id="corridor" tabindex="-1">
+ <h2>3. Close-Square Corridor, Cycle Edge-Unions &amp; Steinfeld–Zheng's Lost Bit</h2>
+ <p>Small semiprimes hide the corridor barrier: all 406 semiprimes with 101 ≤ p &lt; q ≤ 251 fall inside the b(b + 1) corridor, yet 114,189,877 misses all 756 cells. Below, compare corridor cells against the exact 1-bit global / 2-bit per-root Steinfeld–Zheng separation.</p>
+ <div class="panel">
+  <h3>Close-square corridor &amp; Kempner / cycle edge-union witnesses</h3>
+  <div class="controls live">
+   <label for="corrSelect">Target N
+    <select id="corrSelect">
+     <option value="1891">N = 1,891 = 31 × 61 (b = 11, corridor hit)</option>
+     <option value="3569">N = 3,569 = 43 × 83 (b = 12, corridor hit)</option>
+     <option value="114189877">N = 114,189,877 = 10,007 × 11,411 (b = 27, 756-cell miss)</option>
+    </select>
+   </label>
+  </div>
+  <div id="corrResult" class="readout">N = 1,891 (b = 11, 132 cells): HIT at (a = 1, j = 6) → T = 92, d = 30, gcd = 61 (also (2, 1) → 31).</div>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Cycle length r</th><th>Edge-union count U_r (no 010)</th><th>Disjoint-edge floor 2^⌊r/2⌋</th></tr></thead>
+    <tbody id="cycleRows">
+     <tr><td>3</td><td>5</td><td>2</td></tr>
+     <tr><td>4</td><td>10</td><td>4</td></tr>
+     <tr><td>5</td><td>17</td><td>4</td></tr>
+     <tr><td>6</td><td>29</td><td>8</td></tr>
+     <tr><td>20</td><td>76,725</td><td>1,024</td></tr>
+     <tr><td>79</td><td>19,746,989,890,722,951,446 (65 bits)</td><td>2³⁹ = 549,755,813,888</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <h3>Steinfeld–Zheng vs. unshifted &amp; parity-shifted 2-adic squaring (α = 3, D = 8)</h3>
+  <div class="controls live">
+   <label for="szCase">Semiprime
+    <select id="szCase">
+     <option value="183641">N = 183,641 = 409 × 449 ([429, 454])</option>
+     <option value="2993">N = 2,993 = 41 × 73 ([55, 58])</option>
+    </select>
+   </label>
+   <button type="button" id="szModeGlobal" class="active">Global 4-root</button>
+   <button type="button" id="szModeRoot">Fixed root r = 1</button>
+   <button type="button" id="szModeParity">Parity-shifted mod 128</button>
+  </div>
+  <div id="szResult" class="readout plum">N = 183,641 [429, 454] (Global 4-root): Steinfeld–Zheng keeps 4 candidates [429, 435, 443, 453]; unshifted t² ≡ N (mod 16) keeps 7 candidates [429, 435, 437, 443, 445, 451, 453] (1-bit global loss).</div>
+ </div>
+ <div class="fallback">
+  <strong>Verified sweeps:</strong> Kempner thresholds d(2⁸) = 10, d(2¹⁶) = 18, d(3⁹) = 21; U₇₉ = 19,746,989,890,722,951,446. Across 141 balanced semiprimes (p ≡ q mod 8), Steinfeld–Zheng inspects 395 global candidates vs. 752 unshifted (1.90×) and 141 fixed-root vs. 405 unshifted (2.87×).
+ </div>
+</section>
+
+<section id="phase" tabindex="-1">
+ <h2>4. Dual Phase Filters: Half-Sum Clock &amp; 4-vs.-2 Trace Aliases</h2>
+ <p>Pair the multiplicative half-sum clock 2^C ≡ 2^J (mod N) with the norm-1 quadratic-algebra phase z^{(N−1)/2} = z^{ev}. Scalar trace creates 4 peaks modulo lcm(a, b) iff g = gcd(a, b) | 2, whereas full algebra coordinates isolate the unique target.</p>
+ <div class="panel">
+  <div class="controls live">
+   <label for="phasePreset">Landmark
+    <select id="phasePreset">
+     <option value="3569">N = 3,569 = 43 × 83, d = 3 (g = 2 ⇒ 4 trace peaks!)</option>
+     <option value="1891">N = 1,891 = 31 × 61, d = −1 (g = 4 ⇒ 2 trace peaks)</option>
+    </select>
+   </label>
+  </div>
+  <div id="phaseClock" class="readout">N = 3,569: H = 60, C = 1725, J = 3, D_loc = 6; (2^C, 3^C, 5^C) mod 3569 = [8, 27, 125] = (2^J, 3^J, 5^J).</div>
+  <div id="phaseDetail" class="readout plum">Norm-1 seed z = (1948, 3245), orders a = 44, b = 82, g = 2, lcm = 1804. Trace peaks (4): [20, 636, 1168, 1784]; unique full-algebra hit: 1784 ≡ −20 (mod 1804).</div>
+  <div id="phasePills" class="pill-row"></div>
+ </div>
+ <div class="fallback">
+  <strong>Verified sweep:</strong> Across 229 balanced semiprimes (29 ≤ p &lt; q ≤ 131), 133 exhibit 4 trace peaks (g | 2) and 96 exhibit 2 peaks (g &gt; 2) with 0 exceptions; Haar-orthogonal density towers satisfy the exact integer Pythagorean split on all 12 tested levels; Algorithm C splits all 5 benchmark semiprimes including 114,189,877 and 4,845,740,243.
+ </div>
+</section>
+
+<section id="montgomery" tabindex="-1">
+ <h2>5. Montgomery Content Path Ledger &amp; Honest Limits</h2>
+ <p>On E : 10y² = x³ + x with P = (2, 1) and good prime ℓ = 11 (11 ∤ 2B(A² − 4) = −80), compare two unnormalized xADD paths that land on the exact same rational point 7P—and test the exact valuation law c(R_+) = 2c(P) + 2c(Q) + c(D) + v(d₀ e₀).</p>
+ <div class="panel">
+  <div class="controls live">
+   <button type="button" id="montPath52" class="active">Path 1: 5P + 2P (diff 3P)</button>
+   <button type="button" id="montPath61">Path 2: 6P + P (diff 5P)</button>
+  </div>
+  <div id="montWitness" class="readout garnet">Path 1: xADD(5P, 2P; diff = 3P) · 3P = (242 : 5,041) [v₁₁(242) = 2] ⇒ c₁₁(R₁) = 2.</div>
+  <h3>Interactive DAG valuation law c(R_+) = 2c(P) + 2c(Q) + c(D) + v(d₀ e₀)</h3>
+  <div class="controls live">
+   <label for="dagCP">c(P) <input id="dagCP" type="number" min="0" max="20" value="0"></label>
+   <label for="dagCQ">c(Q) <input id="dagCQ" type="number" min="0" max="20" value="0"></label>
+   <label for="dagCD">c(D) <input id="dagCD" type="number" min="0" max="20" value="0"></label>
+   <label for="dagV">v(d₀ e₀) <input id="dagV" type="number" min="0" max="20" value="2"></label>
+  </div>
+  <div id="dagResult" class="readout">c(R_+) = 2·0 + 2·0 + 0 + 2 = 2 · c(xDBL(P)) = 4·0 = 0 · Verified across 24 curves / 2,880 exact pairs (0 mismatches).</div>
+ </div>
+ <div class="fallback">
+  <strong>Verified content:</strong> On 10y² = x³ + x at ℓ = 11, unnormalized 5P + 2P gives content 2 while 6P + P gives content 0 for the exact same rational point 7P; across all 24 curves and 2,880 pairs, c(R_+) = 2c(P) + 2c(Q) + c(D) + v(d₀ e₀) holds with 0 mismatches.
+ </div>
+ <p><strong>Honest scope:</strong> None of these mechanisms yields polynomial-time general integer factorization or an unconditional complexity lower bound, and no Scholze-type identification of Ω′ is assumed.</p>
+ <p><a href="cache-barriers.pdf#page=8">Read the Construction Algorithm</a> · <a href="cache-barriers-companion.pdf#page=2">Three one-input swaps</a> · <a href="src/lean/results.csv">Lean proof index (179 theorems)</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>const DATA = {
+  cycleCounts: [
+    [3, 5], [4, 10], [5, 17], [6, 29], [7, 49], [8, 84],
+    [10, 245], [20, 76725], [79, "19,746,989,890,722,951,446 (65 bits)"]
+  ],
+  corridorPresets: {
+    "1891": {
+      n: 1891, p: 31, q: 61, b: 11, cells: 132, hit: true,
+      firstHit: "(a = 1, j = 6) → T = 92, d = 30, gcd = 61 (also (2, 1) → 31)",
+      bandSplit: "31 × 61"
+    },
+    "3569": {
+      n: 3569, p: 43, q: 83, b: 12, cells: 156, hit: true,
+      firstHit: "(a = 1, j = 7) → T = 126, d = 40, gcd = 83 (also (2, 1) → 43)",
+      bandSplit: "43 × 83"
+    },
+    "114189877": {
+      n: 114189877, p: 10007, q: 11411, b: 27, cells: 756, hit: false,
+      firstHit: "NONE — all 756 cells return 1 (machine-checked gap certificate)",
+      bandSplit: "10,007 × 11,411 (cracked by Algorithm C)"
+    }
+  },
+  lostBitCases: {
+    "183641": {
+      n: 183641, p: 409, q: 449, lo: 429, hi: 454, alpha: 3, d: 8, r: 1,
+      khOdd: true, khDiff: 5,
+      szGlobal: [429, 435, 443, 453],
+      unGlobal: [429, 435, 437, 443, 445, 451, 453],
+      szRoot: [429],
+      unRoot: [429, 437, 445, 453],
+      parityRoot: [429]
+    },
+    "2993": {
+      n: 2993, p: 41, q: 73, lo: 55, hi: 58, alpha: 3, d: 8, r: 1,
+      khOdd: false, khDiff: 4,
+      szGlobal: [57],
+      unGlobal: [55, 57],
+      szRoot: [57],
+      unRoot: [57],
+      parityRoot: [57]
+    }
+  },
+  dualPhaseCases: {
+    "1891": {
+      n: 1891, p: 31, q: 61, d: -1, h: 44, c: 902, j: 2, dloc: 4,
+      clockPowers: [4, 9, 25], z: [1601, 1455], zTarget: [1220, 1831],
+      trace2: 549, a: 32, b: 20, g: 4, lcm: 160,
+      peaks: [15, 145], uniqueHit: 145
+    },
+    "3569": {
+      n: 3569, p: 43, q: 83, d: 3, h: 60, c: 1725, j: 3, dloc: 6,
+      clockPowers: [8, 27, 125], z: [1948, 3245], zTarget: [3146, 125],
+      trace2: 2723, a: 44, b: 82, g: 2, lcm: 1804,
+      peaks: [20, 636, 1168, 1784], uniqueHit: 1784
+    }
+  },
+  montgomeryPaths: {
+    "52": {
+      title: "Path 1: xADD(5P, 2P; diff = 3P)",
+      pCoords: "5P = (19,892,544,722 : 1,273,704,721)",
+      qCoords: "2P = (9 : 40)",
+      dCoords: "3P = (242 : 5,041)  [242 = 2 · 11², so v₁₁(d₀ e₀) = 2]",
+      cOut: 2,
+      verdict: "11² | gcd(X₁, Z₁) and 11³ ∤ gcd(X₁, Z₁) — content exponent = 2."
+    },
+    "61": {
+      title: "Path 2: xADD(6P, P; diff = 5P)",
+      pCoords: "6P = (642,780,541,615,689 : 124,286,848,883,560)",
+      qCoords: "P = (2 : 1)",
+      dCoords: "5P = (19,892,544,722 : 1,273,704,721)  [11 ∤ d₀ e₀, so v₁₁ = 0]",
+      cOut: 0,
+      verdict: "11 ∤ gcd(X₂, Z₂) — content exponent = 0 for the exact same point 7P!"
+    }
+  }
+};
+</script>
+<script>"use strict";
+(() => {
+  const get = id => document.getElementById(id);
+  const gcd = (a, b) => {
+    let x = Math.abs(a), y = Math.abs(b);
+    while (y !== 0) { const t = x % y; x = y; y = t; }
+    return x;
+  };
+  const minFac = n => {
+    if (n <= 1) return n;
+    if (n % 2 === 0) return 2;
+    for (let d = 3; d * d <= n; d += 2) if (n % d === 0) return d;
+    return n;
+  };
+  const unitFlag = (n, x, k) => {
+    for (let i = 1; i <= k; i++) if (gcd(n, x + i) !== 1) return 0;
+    return 1;
+  };
+  const rankF2 = mat => {
+    const a = mat.map(r => r.slice());
+    const m = a.length, cols = a[0].length;
+    let r = 0;
+    for (let col = 0; col < cols; col += 1) {
+      let piv = -1;
+      for (let i = r; i < m; i++) if (a[i][col] === 1) { piv = i; break; }
+      if (piv < 0) continue;
+      [a[r], a[piv]] = [a[piv], a[r]];
+      for (let i = 0; i < m; i++) {
+        if (i !== r && a[i][col] === 1) {
+          for (let j = col; j < cols; j++) a[i][j] ^= a[r][j];
+        }
+      }
+      r++;
+      if (r === m) break;
+    }
+    return r;
+  };
+
+  // Instrument 1: Opening prediction puzzle (spoiler-free until clicked)
+  const reveal = get("betReveal");
+  const answer = get("answer");
+  const setBet = mode => {
+    if (!mode) {
+      reveal.setAttribute("visibility", "hidden");
+      answer.textContent = "Choose a prediction to reveal how one register compares with the rank-4 linear cache.";
+      return;
+    }
+    reveal.setAttribute("visibility", "visible");
+    if (mode === "one") {
+      answer.textContent = "Spot on! One integer counter C(x, k) updates via C(4) = C(3) − b(4) + b(7) = 0 − 0 + 1 = 1 and reads U = 1[C = 0]—breaking the rank-4 linear barrier by trading offline random access for 2 fresh boundary GCDs per step.";
+    } else if (mode === "rank") {
+      answer.textContent = "Close—the rank-4 bound holds for offline separable linear caches, but sliding sequentially breaks it in 1 register: C(4) = C(3) − b(4) + b(7) = 1 with nonlinear readout 1[C = 0], paying 2 fresh boundary GCDs per step.";
+    } else {
+      answer.textContent = "Half right! One counter C(4) = C(3) − b(4) + b(7) = 1 really breaks the rank-4 linear barrier, but there is no free factoring shortcut: sequential scanning still pays 2 fresh boundary GCDs per unit shift.";
+    }
+  };
+  get("betRank").onclick = () => setBet("rank");
+  get("betFree").onclick = () => setBet("free");
+  get("betOne").onclick = () => setBet("one");
+  get("betReset").onclick = () => setBet(null);
+
+  // Instrument 2: Shift matrix rank vs O(1) sliding counter
+  const updateCounter = () => {
+    const p = Math.max(5, Math.min(97, parseInt(get("cntP").value, 10) || 7));
+    const q = Math.max(5, Math.min(101, parseInt(get("cntQ").value, 10) || 11));
+    const n = p * q;
+    const pstar = minFac(n);
+    const maxK = Math.max(1, Math.min(8, Math.floor((pstar - 1) / 2)));
+    let k = Math.max(1, Math.min(maxK, parseInt(get("cntK").value, 10) || 1));
+    get("cntK").max = String(maxK);
+    get("cntK").value = String(k);
+    const x = parseInt(get("cntX").value, 10) || 0;
+    get("cntXVal").textContent = String(x);
+
+    const x0 = pstar - 2 * k - 1;
+    const mat = [];
+    for (let i = 0; i <= k; i++) {
+      const row = [];
+      for (let j = 0; j <= k; j++) row.push(unitFlag(n, x0 + i + (k - j), k));
+      mat.push(row);
+    }
+    const rk = rankF2(mat);
+    get("counterFormula").textContent =
+      `N = ${n.toLocaleString("en-US")} (p* = ${pstar}), k = ${k} (2k < p*): ${k + 1}×${k + 1} shift matrix has F₂-rank = ${rk} (exact lower bound k + 1 = ${k + 1}).`;
+
+    const grid = get("counterGrid");
+    grid.style.gridTemplateColumns = `repeat(${k + 1}, 28px)`;
+    grid.textContent = "";
+    for (let i = 0; i <= k; i++) {
+      for (let j = 0; j <= k; j++) {
+        const cell = document.createElement("div");
+        cell.className = "cell " + (i === j ? "diag" : mat[i][j] === 1 ? "one" : "zero");
+        cell.textContent = String(mat[i][j]);
+        grid.appendChild(cell);
+      }
+    }
+
+    const bf = z => (gcd(n, z) === 1 ? 0 : 1);
+    let cx = 0;
+    for (let i = 1; i <= k; i++) cx += bf(x + i);
+    const bOut = bf(x + 1);
+    const bIn = bf(x + k + 1);
+    const cx1 = cx - bOut + bIn;
+    get("counterSlide").textContent =
+      `Slide x = ${x} → ${x + 1}: C(${x}) = ${cx} (U = ${cx === 0 ? 1 : 0}), exiting b(${x + 1}) = ${bOut}, entering b(${x + k + 1}) = ${bIn} ⇒ C(${x + 1}) = ${cx1} (U = ${cx1 === 0 ? 1 : 0}).`;
+  };
+  get("counterPresets").querySelectorAll("button").forEach(btn => {
+    btn.onclick = () => {
+      get("cntP").value = btn.dataset.p;
+      get("cntQ").value = btn.dataset.q;
+      get("cntK").value = btn.dataset.k;
+      get("cntX").value = btn.dataset.x;
+      updateCounter();
+    };
+  });
+  ["cntP", "cntQ", "cntK", "cntX"].forEach(id => {
+    get(id).oninput = updateCounter;
+    get(id).onchange = updateCounter;
+  });
+
+  // Instrument 3: Corridor & Steinfeld-Zheng lost-bit comparator
+  let szMode = "global";
+  const updateCorridor = () => {
+    const rec = DATA.corridorPresets[get("corrSelect").value];
+    get("corrResult").textContent =
+      `N = ${rec.n.toLocaleString("en-US")} = ${rec.p.toLocaleString("en-US")} × ${rec.q.toLocaleString("en-US")} (b = ${rec.b}, ${rec.cells} cells): ` +
+      `${rec.hit ? "HIT" : "MISS"} · ${rec.firstHit} · Dual-phase Algorithm C: ${rec.bandSplit}.`;
+  };
+  const updateSZ = () => {
+    const rec = DATA.lostBitCases[get("szCase").value];
+    ["szModeGlobal", "szModeRoot", "szModeParity"].forEach(id => get(id).classList.remove("active"));
+    if (szMode === "global") {
+      get("szModeGlobal").classList.add("active");
+      get("szResult").textContent =
+        `N = ${rec.n.toLocaleString("en-US")} [${rec.lo}, ${rec.hi}] (Global 4-root): Steinfeld–Zheng keeps ${rec.szGlobal.length} candidates [${rec.szGlobal.join(", ")}]; ` +
+        `unshifted t² ≡ N (mod 16) keeps ${rec.unGlobal.length} candidates [${rec.unGlobal.join(", ")}] (1-bit global loss).`;
+    } else if (szMode === "root") {
+      get("szModeRoot").classList.add("active");
+      get("szResult").textContent =
+        `N = ${rec.n.toLocaleString("en-US")} [${rec.lo}, ${rec.hi}] (Fixed root r = ${rec.r}): Steinfeld–Zheng pins ${rec.szRoot.length} candidate [${rec.szRoot.join(", ")}]; ` +
+        `unshifted sign-filtered squaring (t ≡ 1 mod 4) leaves ${rec.unRoot.length} candidates [${rec.unRoot.join(", ")}] (2-bit per-root loss).`;
+    } else {
+      get("szModeParity").classList.add("active");
+      if (rec.khOdd) {
+        get("szResult").textContent =
+          `N = ${rec.n.toLocaleString("en-US")} [${rec.lo}, ${rec.hi}] (k − h = ${rec.khDiff} odd; parity-shifted t² ≡ N + 16 mod 128, t ≡ 1 mod 4): ` +
+          `recovers unique target [${rec.parityRoot.join(", ")}] (period D² = 64).`;
+      } else {
+        get("szResult").textContent =
+          `N = ${rec.n.toLocaleString("en-US")} [${rec.lo}, ${rec.hi}] (k − h = ${rec.khDiff} even): ` +
+          `odd-parity congruence t² ≡ N + 16 mod 128 does not apply; Steinfeld–Zheng fallback pins unique target [${rec.szRoot.join(", ")}].`;
+      }
+    }
+  };
+  get("corrSelect").onchange = updateCorridor;
+  get("szCase").onchange = updateSZ;
+  get("szModeGlobal").onclick = () => { szMode = "global"; updateSZ(); };
+  get("szModeRoot").onclick = () => { szMode = "root"; updateSZ(); };
+  get("szModeParity").onclick = () => { szMode = "parity"; updateSZ(); };
+
+  // Instrument 4: Dual phase filter & 4-vs-2 trace aliases
+  const updatePhase = () => {
+    const rec = DATA.dualPhaseCases[get("phasePreset").value];
+    get("phaseClock").textContent =
+      `N = ${rec.n.toLocaleString("en-US")} (${rec.p} × ${rec.q}): H = ${rec.h}, C = ${rec.c}, J = ${rec.j}, D_loc = ${rec.dloc}; ` +
+      `(2^C, 3^C, 5^C) mod N = [${rec.clockPowers.join(", ")}] = (2^J, 3^J, 5^J).`;
+    get("phaseDetail").textContent =
+      `Norm-1 phase d = ${rec.d}, z = (${rec.z[0]}, ${rec.z[1]}), orders a = ${rec.a}, b = ${rec.b}, g = ${rec.g}, lcm = ${rec.lcm}. ` +
+      `Trace peaks (${rec.peaks.length}): [${rec.peaks.join(", ")}]; unique full-algebra hit: ${rec.uniqueHit}.`;
+    const pills = get("phasePills");
+    pills.textContent = "";
+    rec.peaks.forEach(pk => {
+      const span = document.createElement("span");
+      span.className = "pill " + (pk === rec.uniqueHit ? "hit" : "miss");
+      span.textContent = pk === rec.uniqueHit ? `t = ${pk} (unique hit)` : `t = ${pk} (trace alias)`;
+      pills.appendChild(span);
+    });
+  };
+  get("phasePreset").onchange = updatePhase;
+
+  // Instrument 5: Montgomery content path ledger & DAG calculator
+  const setMontPath = key => {
+    const rec = DATA.montgomeryPaths[key];
+    get("montPath52").classList.toggle("active", key === "52");
+    get("montPath61").classList.toggle("active", key === "61");
+    get("montWitness").textContent = `${rec.title} · ${rec.dCoords} · ${rec.verdict}`;
+    get("dagV").value = String(rec.cOut);
+    updateDag();
+  };
+  const updateDag = () => {
+    const cp = Math.max(0, parseInt(get("dagCP").value, 10) || 0);
+    const cq = Math.max(0, parseInt(get("dagCQ").value, 10) || 0);
+    const cd = Math.max(0, parseInt(get("dagCD").value, 10) || 0);
+    const vd = Math.max(0, parseInt(get("dagV").value, 10) || 0);
+    const cAdd = 2 * cp + 2 * cq + cd + vd;
+    const cDbl = 4 * cp;
+    get("dagResult").textContent =
+      `c(R_+) = 2·${cp} + 2·${cq} + ${cd} + ${vd} = ${cAdd} · c(xDBL(P)) = 4·${cp} = ${cDbl} · Verified across 24 curves / 2,880 exact pairs (0 mismatches).`;
+  };
+  get("montPath52").onclick = () => setMontPath("52");
+  get("montPath61").onclick = () => setMontPath("61");
+  ["dagCP", "dagCQ", "dagCD", "dagV"].forEach(id => {
+    get(id).oninput = updateDag;
+    get(id).onchange = updateDag;
+  });
+
+  // Safe history state init (gracefully keeps fallback if blocked)
+  history.replaceState({ lab: "cache-barriers" }, "", location.href);
+  setBet(null);
+  updateCounter();
+  updateCorridor();
+  updateSZ();
+  updatePhase();
+  setMontPath("52");
+  document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>
