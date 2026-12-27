@@ -1,0 +1,44 @@
+<svg id="sign-map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 394 168" role="img" aria-labelledby="sign-title sign-desc" font-family="system-ui,sans-serif">
+ <title id="sign-title">Six parity questions on four bits</title>
+ <desc id="sign-desc">Flip the top left bit and questions 1, 2, 5 change. The diagonal changes all six. Each one costs one third in squared length.</desc>
+ <rect class="sky" width="394" height="168" fill="#112f40"/>
+ <g fill="#fcfaf4" font-size="15">
+  <text x="8" y="23">Question</text>
+  <text id="svg-move" x="8" y="62">Flip a</text>
+  <text x="8" y="104">Flip a, d</text>
+  <text x="8" y="149" id="svg-step" font-weight="bold" fill="#97dbff">3 changes ÷ 3 = 1</text>
+  <text x="215" y="149" font-weight="bold" fill="#f3b6e0">6 changes ÷ 3 = 2</text>
+ </g>
+ <g text-anchor="middle" font-size="16">
+  <text x="105" y="23" fill="#fcfaf4">1</text>
+  <circle id="disc-0" cx="105" cy="56" r="15" stroke="#97dbff" fill="#97dbff" stroke-width="1.6"/>
+  <text id="vote-0" x="105" y="62" fill="#112f40">1</text>
+  <rect x="90" y="83" width="30" height="30" rx="2" fill="#f3b6e0"/>
+  <text x="105" y="104" fill="#112f40">1</text>
+  <text x="154" y="23" fill="#fcfaf4">2</text>
+  <circle id="disc-1" cx="154" cy="56" r="15" stroke="#97dbff" fill="#97dbff" stroke-width="1.6"/>
+  <text id="vote-1" x="154" y="62" fill="#112f40">1</text>
+  <rect x="139" y="83" width="30" height="30" rx="2" fill="#f3b6e0"/>
+  <text x="154" y="104" fill="#112f40">1</text>
+  <text x="203" y="23" fill="#fcfaf4">3</text>
+  <circle id="disc-2" cx="203" cy="56" r="15" stroke="#97dbff" fill="none" stroke-width="1.6"/>
+  <text id="vote-2" x="203" y="62" fill="#fcfaf4">0</text>
+  <rect x="188" y="83" width="30" height="30" rx="2" fill="#f3b6e0"/>
+  <text x="203" y="104" fill="#112f40">1</text>
+  <text x="252" y="23" fill="#fcfaf4">4</text>
+  <circle id="disc-3" cx="252" cy="56" r="15" stroke="#97dbff" fill="none" stroke-width="1.6"/>
+  <text id="vote-3" x="252" y="62" fill="#fcfaf4">0</text>
+  <rect x="237" y="83" width="30" height="30" rx="2" fill="#f3b6e0"/>
+  <text x="252" y="104" fill="#112f40">1</text>
+  <text x="301" y="23" fill="#fcfaf4">5</text>
+  <circle id="disc-4" cx="301" cy="56" r="15" stroke="#97dbff" fill="#97dbff" stroke-width="1.6"/>
+  <text id="vote-4" x="301" y="62" fill="#112f40">1</text>
+  <rect x="286" y="83" width="30" height="30" rx="2" fill="#f3b6e0"/>
+  <text x="301" y="104" fill="#112f40">1</text>
+  <text x="350" y="23" fill="#fcfaf4">6</text>
+  <circle id="disc-5" cx="350" cy="56" r="15" stroke="#97dbff" fill="none" stroke-width="1.6"/>
+  <text id="vote-5" x="350" y="62" fill="#fcfaf4">0</text>
+  <rect x="335" y="83" width="30" height="30" rx="2" fill="#f3b6e0"/>
+  <text x="350" y="104" fill="#112f40">1</text>
+ </g>
+</svg>

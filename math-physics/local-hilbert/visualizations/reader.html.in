@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>A Room for Every Dimension · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="local-hilbert-companion.pdf">Companion <span>PDF</span></a>
+   <a href="local-hilbert.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Six answers"><span aria-hidden="true">01</span><b>Six answers</b></a>
+ <a href="#sphere" title="On one sphere"><span aria-hidden="true">02</span><b>On one sphere</b></a>
+ <a href="#changes" title="Count a question"><span aria-hidden="true">03</span><b>Count a question</b></a>
+ <a href="#budget" title="Change the scale"><span aria-hidden="true">04</span><b>Change the scale</b></a>
+ <a href="#axes" title="Test a plane"><span aria-hidden="true">05</span><b>Test a plane</b></a>
+ <a href="#family" title="Three shifts"><span aria-hidden="true">06</span><b>Three shifts</b></a>
+ <a href="#reading" title="Proof and limits"><span aria-hidden="true">07</span><b>Proof and limits</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">The pairing game · 16 cards</p>
+   <h1 id="title">Can every partner stay far away?</h1>
+   <p class="standfirst">Write four bits in a square. Flip both diagonal bits to find your partner. Now give every card a point in space. Can you keep all eight partner pairs more than √2 apart?</p>
+   <p class="guide-note">One rule limits your drawing. Pick any nonempty set of rows and columns. Flipping every crossing must move a point by at most one. Predict how many of the six answers change with the top left bit. What happens when both diagonal bits flip?</p>
+   <div class="paths-in"><a href="#sphere">Put the cards on a sphere</a><a href="#changes">Why this works</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Four-bit cards and six parity answers">
+   <p class="cap">A drawing with six signs</p>
+   <p class="under">Write the rows as a b and c d. Read <strong>a, a+c, d, b+d, a+b, c+d</strong>. Two ones add to zero. A 1 in a move flips that cell.</p>
+   <div class="dual live"><div><p class="label">Card</p><div class="bits" id="card"><button type="button" data-field="card" data-bit="0" aria-label="card top left" aria-pressed="false">0</button><button type="button" data-field="card" data-bit="1" aria-label="card top right" aria-pressed="false">0</button><button type="button" data-field="card" data-bit="2" aria-label="card bottom left" aria-pressed="false">0</button><button type="button" data-field="card" data-bit="3" aria-label="card bottom right" aria-pressed="false">0</button></div></div><div><p class="label">Move</p><div class="bits" id="move"><button type="button" data-field="move" data-bit="0" aria-label="move top left" aria-pressed="true">1</button><button type="button" data-field="move" data-bit="1" aria-label="move top right" aria-pressed="false">0</button><button type="button" data-field="move" data-bit="2" aria-label="move bottom left" aria-pressed="false">0</button><button type="button" data-field="move" data-bit="3" aria-label="move bottom right" aria-pressed="false">0</button></div></div>
+     <div class="presets"><button id="next" type="button">Top right</button><button id="whole" type="button">Whole card</button><button id="pair" type="button">Partner</button><button id="reset" type="button">Reset cards</button></div>
+   </div>
+   <p id="transition" class="mono">Card 00 / 00 → 10 / 00 · answers 000000 → 110010</p>
+<svg id="sign-map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 394 168" role="img" aria-labelledby="sign-title sign-desc" font-family="system-ui,sans-serif">
+ <title id="sign-title">Six parity questions on four bits</title>
+ <desc id="sign-desc">Flip the top left bit and questions 1, 2, 5 change. The diagonal changes all six. Each one costs one third in squared length.</desc>
+ <rect class="sky" width="394" height="168" fill="#112f40"/>
+ <g fill="#fcfaf4" font-size="15">
+  <text x="8" y="23">Question</text>
+  <text id="svg-move" x="8" y="62">Flip a</text>
+  <text x="8" y="104">Flip a, d</text>
+  <text x="8" y="149" id="svg-step" font-weight="bold" fill="#97dbff">3 changes ÷ 3 = 1</text>
+  <text x="215" y="149" font-weight="bold" fill="#f3b6e0">6 changes ÷ 3 = 2</text>
+ </g>
+ <g text-anchor="middle" font-size="16">
+  <text x="105" y="23" fill="#fcfaf4">1</text>
+  <circle id="disc-0" cx="105" cy="56" r="15" stroke="#97dbff" fill="#97dbff" stroke-width="1.6"/>
+  <text id="vote-0" x="105" y="62" fill="#112f40">1</text>
+  <rect x="90" y="83" width="30" height="30" rx="2" fill="#f3b6e0"/>
+  <text x="105" y="104" fill="#112f40">1</text>
+  <text x="154" y="23" fill="#fcfaf4">2</text>
+  <circle id="disc-1" cx="154" cy="56" r="15" stroke="#97dbff" fill="#97dbff" stroke-width="1.6"/>
+  <text id="vote-1" x="154" y="62" fill="#112f40">1</text>
+  <rect x="139" y="83" width="30" height="30" rx="2" fill="#f3b6e0"/>
+  <text x="154" y="104" fill="#112f40">1</text>
+  <text x="203" y="23" fill="#fcfaf4">3</text>
+  <circle id="disc-2" cx="203" cy="56" r="15" stroke="#97dbff" fill="none" stroke-width="1.6"/>
+  <text id="vote-2" x="203" y="62" fill="#fcfaf4">0</text>
+  <rect x="188" y="83" width="30" height="30" rx="2" fill="#f3b6e0"/>
+  <text x="203" y="104" fill="#112f40">1</text>
+  <text x="252" y="23" fill="#fcfaf4">4</text>
+  <circle id="disc-3" cx="252" cy="56" r="15" stroke="#97dbff" fill="none" stroke-width="1.6"/>
+  <text id="vote-3" x="252" y="62" fill="#fcfaf4">0</text>
+  <rect x="237" y="83" width="30" height="30" rx="2" fill="#f3b6e0"/>
+  <text x="252" y="104" fill="#112f40">1</text>
+  <text x="301" y="23" fill="#fcfaf4">5</text>
+  <circle id="disc-4" cx="301" cy="56" r="15" stroke="#97dbff" fill="#97dbff" stroke-width="1.6"/>
+  <text id="vote-4" x="301" y="62" fill="#112f40">1</text>
+  <rect x="286" y="83" width="30" height="30" rx="2" fill="#f3b6e0"/>
+  <text x="301" y="104" fill="#112f40">1</text>
+  <text x="350" y="23" fill="#fcfaf4">6</text>
+  <circle id="disc-5" cx="350" cy="56" r="15" stroke="#97dbff" fill="none" stroke-width="1.6"/>
+  <text id="vote-5" x="350" y="62" fill="#fcfaf4">0</text>
+  <rect x="335" y="83" width="30" height="30" rx="2" fill="#f3b6e0"/>
+  <text x="350" y="104" fill="#112f40">1</text>
+ </g>
+</svg>
+   <p class="under key">Circles for your move · squares for the diagonal. A 1 marks a changed answer. Totals are squared lengths.</p>
+   <p id="decision" class="answer" aria-live="polite">Legal rectangle. Answers 1, 2, 5 change. Squared length 3/3 = 1. Partner squared length 6/3 = 2.</p>
+  </div>
+ </div>
+ <div class="pairing">
+  <div>
+   <h2>Where did the thirds come from?</h2>
+   <p>Use +1 for a zero answer and −1 for a one. Divide each sign by 2√3. A flip moves that coordinate by 1/√3, so it pays 1/3 in squared length. The top left cell changes answers 1, 2 and 5. The whole card changes only 1 and 3. Every two-bit question then sees two changes that cancel.</p>
+   <p>The four single cells change 3, 2, 2 and 3 answers in reading order. Each row or column changes three and the whole card changes two. Every legal squared cost is at most one. The diagonal changes all six answers, giving length √2. This drawing attains the target. Can a different drawing beat it?</p>
+  </div>
+  <div>
+   <h2>Try four dots first</h2>
+   <p>Keep the off-diagonal cells fixed. Changing one diagonal cell makes a side. Changing both makes a diagonal. Read the corners in order 00, 10, 11, 01 on the two diagonal cells. The four squared sides sum to at most 4. Subtract the squared diagonals and what remains is four times the squared gap between the two diagonal midpoints. At least one squared diagonal is at most 2. You can give the recorder as many ordinary coordinates as you like.</p>
+   <p>The four-dot argument stops working for larger cards. A <a href="#changes">count of signs</a> replaces it. The marked part of an absolute shtuka supplies the same game at every size, inside one ball.</p>
+  </div>
+ </div>
+ <p class="static-note">The worked examples remain available without interactive controls. Read the two change rows above, then try the whole card with pencil and paper.</p>
+ <p class="route"><a href="local-hilbert-companion.pdf#page=1">The four-dot bet</a> · <a href="local-hilbert.pdf#page=7">Proof by squares</a> · <a href="local-hilbert.pdf#page=8">Sharp example</a></p>
+</section>
+
+<section id="sphere" tabindex="-1">
+ <p class="kicker">02 · Build a point</p>
+ <h2>What does a card measure?</h2>
+ <p>Take four fresh bits on the numerical absolute shtuka Ω′. Name them x₁, x₂, y₁, y₂. The rows a b and c d on your card ask for <strong>x₁ + a y₁ + b y₂</strong> and <strong>x₂ + c y₁ + d y₂</strong>. Each answer divides the sixteen words into groups. Both bits together give four groups of four words.</p>
+ <p>Keep a word fixed and change the card. Predict how many bits the two questions share. One observed word may fool you. Check the grouping of <em>all</em> words.</p>
+ <div class="box">
+  <div class="live row">
+   <label>Input x<select id="x"><option>00</option><option selected>10</option><option>01</option><option>11</option></select></label>
+   <label>Input y<select id="y"><option>00</option><option>10</option><option>01</option><option selected>11</option></select></label>
+   <button type="button" id="sphereTop">Top left</button><button type="button" id="sphereDiag">Diagonal</button>
+   <a href="#question">Edit cards above</a>
+  </div>
+  <p id="word" class="formula">Card 00 / 00 gives 10. Card 10 / 00 gives 00 on x = 10, y = 11.</p>
+  <div id="sharing" class="strips" role="img" aria-label="One shared bit and one private bit on each side">
+   <div><b>First</b><span class="joint">shared</span><span class="a">private A</span></div>
+   <div><b>Second</b><span class="joint">shared</span><span class="b">private B</span></div>
+  </div>
+  <p id="fibres" class="answer" aria-live="polite">8 joint answers · 2 words each. One common bit cancels. At radius 1 the squared distance is 1.</p>
+  <details><summary>See the 16-word check</summary>
+   <p class="note">Count different rows in the last two columns together. Repeated answers have the same weight.</p>
+   <table><thead><tr><th>x</th><th>y</th><th>First</th><th>Second</th></tr></thead><tbody id="wordTable">
+<tr><td>00</td><td>00</td><td>00</td><td>00</td></tr>
+<tr><td>00</td><td>10</td><td>00</td><td>10</td></tr>
+<tr><td>00</td><td>01</td><td>00</td><td>00</td></tr>
+<tr><td>00</td><td>11</td><td>00</td><td>10</td></tr>
+<tr><td>10</td><td>00</td><td>10</td><td>10</td></tr>
+<tr><td>10</td><td>10</td><td>10</td><td>00</td></tr>
+<tr><td>10</td><td>01</td><td>10</td><td>10</td></tr>
+<tr><td>10</td><td>11</td><td>10</td><td>00</td></tr>
+<tr><td>01</td><td>00</td><td>01</td><td>01</td></tr>
+<tr><td>01</td><td>10</td><td>01</td><td>11</td></tr>
+<tr><td>01</td><td>01</td><td>01</td><td>01</td></tr>
+<tr><td>01</td><td>11</td><td>01</td><td>11</td></tr>
+<tr><td>11</td><td>00</td><td>11</td><td>11</td></tr>
+<tr><td>11</td><td>10</td><td>11</td><td>01</td></tr>
+<tr><td>11</td><td>01</td><td>11</td><td>11</td></tr>
+<tr><td>11</td><td>11</td><td>11</td><td>01</td></tr>
+   </tbody></table>
+  </details>
+ </div>
+ <p>With a zero card and a top left flip the questions are (x₁, x₂) and (x₁ + y₁, x₂). They share x₂. The private bits are independent, so each costs log 2 in squared distance before scaling. The diagonal instead gives two private bits on each side. A single permutation of words puts <em>both</em> questions in shared and private blocks. The cards were fixed before the comparison.</p>
+ <p>The six-sign drawing and the sphere use different rulers. Flip the top row and the bottom left cell together. The drawing costs 1 in squared distance. The two changed rows are independent, so the sphere costs 2 at radius one.</p>
+ <p>The centre has a description on finitely many sites. Attach these new questions on disjoint sites and scale to radius one. Independence preserves their mutual distances. The zero card itself lies on the sphere. In the arithmetic model one first intersects the rational cuts. The first local layer at any chosen prime gives their measured ranks and hence the same distance.</p>
+ <p class="route"><a href="local-hilbert.pdf#page=3">Which local layer?</a> · <a href="local-hilbert.pdf#page=5">Why the permutation is reversible</a> · <a href="local-hilbert-companion.pdf#page=5">On four fresh bits</a></p>
+</section>
+<section id="changes" tabindex="-1">
+ <p class="kicker">03 · The hard step</p>
+ <h2>How many short moves detect one question?</h2>
+ <p>Choose cells for a parity question. Add their bits modulo two. The partner flips the main diagonal. If it changes the answer, how many rectangle moves must change that answer too?</p>
+ <div class="box">
+  <div class="live row">
+   <label>Card size<select id="order"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+   <button type="button" id="testTop">Top left</button><button type="button" id="testRow">Top row</button>
+   <button type="button" id="testId">Main diagonal</button><button type="button" id="testClear">Clear</button>
+  </div>
+  <div class="split">
+   <div>
+    <div id="testGrid" class="live matrix" aria-label="Choose the question cells" role="group"></div>
+    <p id="testText" class="mono">Question 10 / 00 · diagonal changes the answer.</p>
+    <p class="note">Free choices through size 4. Changing size starts a new top left question.</p>
+   </div>
+   <div>
+    <p class="label">Count row patterns u</p>
+    <p>For each chosen row set, count the selected cells in each column modulo two. Call the resulting string Bu. The empty row set counts as both killed and fixed.</p>
+    <p class="formula" id="nullities">N = 4 · killed n₀ = 2 · fixed n₁ = 2</p>
+    <p id="probeEq" class="answer" aria-live="polite">4 × (4 − 1 − 2 + 2) / 4 = 3 changes among 6 kept moves.</p>
+   </div>
+  </div>
+  <details open><summary>Check the first count by hand</summary>
+   <p>Keep a rectangle when its rows and columns have an odd number of indices in common. For each nonzero u count the kept column choices that see an odd sum in Bu.</p>
+   <table><thead><tr><th>Rows u</th><th>Bu</th><th>Case</th><th>Changes / kept</th></tr></thead><tbody id="probeTable">
+    <tr><td>10</td><td>10</td><td>fixed</td><td>2 / 2</td></tr>
+    <tr><td>01</td><td>00</td><td>killed</td><td>0 / 2</td></tr>
+    <tr><td>11</td><td>10</td><td>other</td><td>1 / 2</td></tr>
+   </tbody></table>
+  </details>
+  <p class="answer" id="cutoff">A diagonal change needs at least 3 votes. With 6 kept moves the mean squared partner length is at most 6/3 = 2 under unit cap.</p>
+ </div>
+ <h3>Try to break the count</h3>
+ <p>Select just the first diagonal cell. At size 2 the kept counts are 2 + 0 + 1. Select both diagonal cells instead. The partner then toggles two selected bits. The answer stays fixed, so a lower bound conditioned on a change says nothing about that question.</p>
+ <p>For a card of side k put N = 2ᵏ. The killed patterns have Bu = 0 and no changes. A nonzero fixed pattern has Bu = u and N/2 changes. Otherwise two independent parities leave N/4 choices. If the partner is detected, this sum is at least N(N + 2)/8. In rank one, N/2 patterns are killed. There are two fixed patterns when the trace is one and just one when it is zero. Both counts include zero. Higher rank kills at most N/4 patterns.</p>
+ <h3>Where the mean enters</h3>
+ <p>A recorder may use arbitrary coordinates. Over all starting cards, any two different parity signs cancel in pairs when multiplied. They form a perpendicular basis for columns of real values. A move reverses a whole sign column or leaves it unchanged. Averaging squares removes cross terms, so the count for each sign applies to every drawing. The direction stays fixed. The starting card of a short pair can depend on the recording.</p>
+ <p class="route"><a href="local-hilbert-companion.pdf#page=3">Work through the sign argument</a> · <a href="local-hilbert.pdf#page=7">The vote count</a> · <a href="local-hilbert.pdf#page=8">The squared mean</a></p>
+</section>
+
+<section id="budget" tabindex="-1">
+ <p class="kicker">04 · A strict inequality</p>
+ <h2>How large a deck defeats the decoder?</h2>
+ <p>Place the cards at radius δ. Partners are always √2 δ apart. A recorder promises small output for inputs <strong>strictly below</strong> τ. The rank-one step has squared length 2δ²/k. Predict whether equality with τ² will do.</p>
+ <div class="box">
+  <div class="live row">
+   <label>Radius δ<input id="radius" type="number" min="1" max="12" value="1"></label>
+   <label>Denominator of τ = 1/n<input id="denom" type="number" min="1" max="32" value="8"></label>
+   <label>Side k<input id="side" type="number" min="1" max="500000" value="128"></label>
+   <button type="button" id="boundary">Try equality</button><button type="button" id="enough">First safe order</button>
+   <button type="button" id="scaleReset">Reset scale</button>
+  </div>
+  <p class="note">Whole-number inputs only. Radius 1–12, denominator 1–32 and side 1–500,000 are calculator limits. The mathematical thresholds are arbitrary positive reals.</p>
+  <p id="limitInput" class="formula">δ = 1 · τ = 1/8 · k = 128</p>
+  <p class="answer" id="limitResult" aria-live="polite">Step² = 1/64. Threshold² = 1/64. Partner² = 2. Equality is inconclusive. First certified order 129.</p>
+  <div id="limitGraphic">
+   <svg viewBox="0 0 400 112" role="img" aria-label="Lengths as fractions of the fixed partner length">
+    <text x="8" y="20">Step</text><text x="8" y="58">Threshold</text><text x="8" y="96">Partner</text>
+    <path d="M106 8V102M386 8V102" stroke="#65788f" stroke-dasharray="2 4"/>
+    <path id="shortBar" d="M106 15h24.749" stroke="#244d88" stroke-width="5"/>
+    <circle id="shortTip" cx="130.749" cy="15" r="4" fill="#244d88"/>
+    <path id="limitBar" d="M106 53h24.749" stroke="#126965" stroke-width="4"/>
+    <path id="limitTip" d="M130.749 45v16" stroke="#126965" stroke-width="3"/>
+    <path d="M106 91h280" stroke="#71426e" stroke-width="5" stroke-dasharray="8 5"/>
+    <rect x="382" y="87" width="8" height="8" fill="#71426e"/>
+   </svg>
+   <p class="note">Length bars, drawn to scale with rounded positions. Circle for a short step, tick for τ and square for the fixed partner. Compare the exact squares above.</p>
+  </div>
+ </div>
+ <p>If the decoder requires a separation ε for partners, ask the recorder to keep all short lengths below ε/2. Choose k greater than 2δ²/τ². The mean squared length in each prescribed matching is bounded by <strong>4(N − 1)/(N + 2)</strong> times the squared short cap. That multiplier is below four, so some pair is closer than ε. Both uniform promises cannot hold on one positive sphere.</p>
+ <p>For finite quantum states ask for trace distance at most ε²/8 on short steps. Positive square roots give squared Hilbert distance at most twice that trace distance. Trace distance itself is at most the Hilbert distance after the lift. The same contradiction works even when the number of levels changes with k.</p>
+ <p class="route"><a href="local-hilbert-companion.pdf#page=6">Try the decoder</a> · <a href="local-hilbert.pdf#page=9">Uniform theorem</a> · <a href="local-hilbert.pdf#page=15">Finite states</a></p>
+</section>
+<section id="axes" tabindex="-1">
+ <p class="kicker">05 · Which points fit a plane?</p>
+ <h2>Would you trust half a ruler?</h2>
+ <p>Two perpendicular signed unit axes through the origin have been supplied. A point is hidden. You receive its squared distance s from the origin and four squared distances from the ends of the axes. Compute each reply as (s + 1 − squared distance) / 2. Predict the decision before revealing the two signed replies per axis.</p>
+ <div class="box">
+  <div class="live row">
+   <button type="button" id="flatCase">On the plane</button><button type="button" id="liftCase">Add height 2</button>
+   <button type="button" id="badCase">Corrupt one reading</button><button type="button" id="freshCase">New exercise</button>
+  </div>
+  <div class="live row entries">
+   <label>Radius²<input id="d0" type="number" min="0" max="1000000" value="25"></label>
+   <label>First +<input id="d1" type="number" min="0" max="1000000" value="20"></label>
+   <label>First −<input id="d2" type="number" min="0" max="1000000" value="32"></label>
+   <label>Second +<input id="d3" type="number" min="0" max="1000000" value="18"></label>
+   <label>Second −<input id="d4" type="number" min="0" max="1000000" value="34"></label>
+  </div>
+  <p class="note">Free input of five whole squared distances from 0 to 1,000,000. The rule also holds for exact real readings. With rounded data a near-zero residual can be inconclusive.</p>
+  <p class="formula" id="axesData">Squared tuple (25, 20, 32, 18, 34). Positive-end replies 3 and 4. Unchecked remainder 0.</p>
+  <div class="live row"><button type="button" id="reveal">Reveal both signs</button></div>
+  <div id="axesAnswer" class="answer" aria-live="polite">Replies (3, −3), (4, −4). Both sums vanish. Squared residual 25 − 9 − 16 = 0. On the plane at (3, 4).</div>
+ </div>
+ <p>For the starting exercise 20 and 32 give (3, −3). The second pair is (4, −4). The residual is 25 − 9 − 16 = 0. Add four to every input. The same coordinates leave four unaccounted for. The distance to the plane is two. Change only 32 to 34 on the original record. A zero remainder still looks convincing, yet 3 − 4 fails the first check.</p>
+ <h3>A real failure on a marked line</h3>
+ <p>A deliberately corrupted record cannot tell us what a genuine point does. Take two fresh bits x,y. Use the backward x step as the positive end of a line. Ask the parity question x + y. It has radius one. Replacing x by x + y preserves the outside of x. Replacing y by y + x preserves x. These two permutations give different readings against the two ends, −1 and 0. The first reply uses up the squared radius. Cancellation fails and the point lies off the line.</p>
+ <p class="route"><a href="local-hilbert.pdf#page=9">Why both tests suffice</a> · <a href="local-hilbert.pdf#page=10">Genuine parity point</a> · <a href="local-hilbert-companion.pdf#page=8">More exercises</a></p>
+</section>
+
+<section id="family" tabindex="-1">
+ <p class="kicker">06 · Three prescribed directions</p>
+ <h2>Can three challengers get the same price?</h2>
+ <p>The next exercise is a fixed three-bit example. A vector is a selection of places of weights 1, 2 and 4. Thus 5 means the first and third places. Addition flips bits without carries. A matrix lists its three <strong>columns</strong> in that order.</p>
+ <p>Try X = [2, 4, 3], Y = [4, 3, 6] and X + Y = [6, 7, 5]. All three are invertible. They send 5, 7 and 3 respectively to 1. Since 5 plus 7 bitwise gives 2, the inverses do not close under addition with zero. The general bound for three such directions is 2. We need two checks to learn that the best value here is smaller.</p>
+ <div class="box">
+  <p class="label">Can you find ten votes in a single row?</p>
+  <div class="live row">
+   <label>Vector u<select id="vector"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+   <label>Direction<select id="direction"><option>X</option><option>Y</option><option>X + Y</option></select></label>
+   <button type="button" id="transpose" aria-pressed="false">Transpose targets</button>
+   <button type="button" id="familyReset">Reset list</button>
+  </div>
+  <p id="listInput" class="formula">Original columns · X(1) = 2. Count masks sharing an odd number of bits with 2.</p>
+  <table id="voteTable">
+   <thead><tr><th>Mask</th><th>4</th><th>2</th><th>6</th><th>5</th><th>3</th><th>7</th></tr></thead>
+   <tbody><tr><th>Hit</th><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+    <tr><th>Copies</th><td>3</td><td>3</td><td>3</td><td>2</td><td>2</td><td>2</td></tr></tbody>
+  </table>
+  <p id="rowTotal" class="formula">3 × 2 + 2 × 2 = 10 votes in this row.</p>
+  <p id="checkLong">Long votes 70, 70, 70. Largest short count 36 over 49 steps.</p>
+  <p id="checkShort">Upper test on all 512 questions · 0 violations, 43 ties.</p>
+  <p id="listResult" class="answer" aria-live="polite">The two bounds agree. Every partner can cost 70/36 = 35/18 in squared distance, strictly below 2.</p>
+ </div>
+ <p>In the first row the masks 2, 6, 3 and 7 hit the middle bit. With the listed repetitions that makes 10. Seven such rows give 70. Every short move changes at most 36 signs. Divide each sign by 12 and every change contributes 1/36. That is the recording.</p>
+ <h3>Test the upper bound by hand</h3>
+ <p>The other list has 35 short moves. Each row uses the same u five times. A question B sends u to Bu. Score each mask on Bu as above, once per copy. Try B = [2, 2, 0]. For u = 1 it gives 2, hit by 2 and 6. For u = 3 it gives 2 + 2 = 0, hit by nothing.</p>
+ <div class="box">
+  <table id="shortTable">
+   <thead><tr><th>u</th><th>Five masks</th><th>Bu</th><th>Hits</th></tr></thead>
+   <tbody>
+    <tr><th>1</th><td>1 1 4 2 6</td><td>2</td><td>2</td></tr>
+    <tr><th>2</th><td>3 3 1 4 5</td><td>2</td><td>2</td></tr>
+    <tr><th>3</th><td>6 6 7 3 4</td><td>0</td><td>0</td></tr>
+    <tr><th>4</th><td>7 7 3 1 2</td><td>0</td><td>0</td></tr>
+    <tr><th>5</th><td>4 4 2 5 7</td><td>2</td><td>2</td></tr>
+    <tr><th>6</th><td>5 5 6 7 1</td><td>2</td><td>2</td></tr>
+    <tr><th>7</th><td>2 2 5 6 3</td><td>0</td><td>0</td></tr>
+   </tbody>
+  </table>
+  <p>For a partner shift D apply B to its three columns. Read bit 1 of the first output, bit 2 of the second and bit 4 of the third. Count a hit if an odd number of those bits are one.</p>
+  <p id="shortCase" class="answer" aria-live="polite">Partner hits 0, 0, 0. The row sum 8 covers 6 × 0 = 0.</p>
+ </div>
+ <p>For every B the original short list gives at least six times as many hits as the three partners together. The mean of the squared partner lengths is therefore at most 35/(6 × 3). Transposing the targets while keeping the lists fixed produces six failures. For B above the hits become 1, 1, 0. Eight falls short of twelve. This rejects the lists for the changed instance. The optimal value is unchanged if one also transposes the recording’s input, since transposition preserves rank.</p>
+ <p>For an additive set of m shifts including zero, with all others invertible, the general squared bound at unit cap is 2m(N − 1)/(N(m − 1) + m). It is sharp when the inverses with zero form a subspace. At the largest size m = N a direct sign construction also works without testing the inverse list.</p>
+ <p class="route"><a href="local-hilbert.pdf#page=12">All seven rows</a> · <a href="local-hilbert.pdf#page=11">Family theorem</a> · <a href="local-hilbert-companion.pdf#page=7">The second row</a></p>
+ <h3>Would you bet on the average or the shortest pair?</h3>
+ <p>Move to a card with four rows and columns. Keep the three partner rules I, X and I + X, now with X = [2, 4, 8, 3]. Predict which drawing to enter if a rival gets to pick the worst pair. In each drawing the three squared lengths are independent of the starting card.</p>
+ <div class="box">
+  <label class="live">Four-bit drawing
+   <select id="objective"><option>Maximize the mean</option><option>Protect every partner</option><option>Swap the extra sign</option></select>
+  </label>
+  <p id="costFour" class="formula">Squared costs 240, 210, 210 divided by 96. Mean 55/24. Minimum 35/16.</p>
+  <p id="capFour" class="answer" aria-live="polite">Accepted. All 225 short moves pass. Largest numerator 96.</p>
+ </div>
+ <p>For the first drawing, add 240 + 210 + 210 and divide by 3 × 96. For the second, all three numbers are 1590 with denominator 696. Its mean is smaller by 5/696, yet its least score improves to 265/116.</p>
+ <p>The third drawing keeps those three numbers but swaps the extra sign from Z = [7, 14, 15, 13] to Y = [6, 12, 11, 5]. On the short move with columns [5, 0, 0, 0] it adds 30 to 696. The cap fails. A table of partner lengths alone cannot tell you whether a drawing is legal.</p>
+ <details><summary>Rebuild the failed score of 726</summary>
+  <p>The move B = [5, 0, 0, 0] sends each odd u to 5 and each even u to 0. Read the cycle of X starting at 1. It runs through 1, 2, 4, 8, 3, 6, 12, 11, 5, 10, 7, 14, 15, 13, 9. For each odd u in increasing order rotate 5 back as many positions as it takes to reach u from 1. The resulting words are 5, 3, 1, 13, 10, 2, 7, 14.</p>
+  <p>Use masks 1 through 15 with weights 17, 17, 1, 0, 1, 0, 17, 0, 17, 17, 18, 0, 18, 17, 17. Add a weight if its mask shares an odd number of one bits with the word. For 5 the hits are masks 1, 3, 4, 6, 9, 11, 12, 14 and they pay 70. The eight words give 70 + 104 + 106 + 70 + 70 + 104 + 102 + 70 = 696.</p>
+  <p>Apply B to the columns of Z or Y. Read bits of weights 1, 2, 4, 8 along the diagonal. The parity is zero for Z and one for Y. Pay 30 times this parity. Only the swap puts the score above 696.</p>
+ </details>
+ <p class="route"><a href="local-hilbert.pdf#page=13">The two optima</a> · <a href="local-hilbert.pdf#page=14">Sign weights</a> · <a href="local-hilbert.pdf#page=14">A failed upper test</a></p>
+</section>
+
+<section id="reading" tabindex="-1">
+ <p class="kicker">07 · Reading trail</p>
+ <h2>What has the game ruled out?</h2>
+ <p>The same marked ball contains centred Euclidean patches of every finite dimension. Even one positive sphere in it admits no Hilbert recording with uniform control in both directions. No ban on individual finite tables, topological drawings or point-dependent continuity follows from the game.</p>
+ <p>The finite sign calculation is independent of the arithmetic. Ω′ supplies the common metric, arbitrary fresh bits and all radii in the very same numerical realization. The use of a presented centre matters. This is no procedure for discovering an arbitrary marking.</p>
+ <ul>
+  <li><a href="local-hilbert.pdf#page=6">Build the experiment</a> from the admitted inputs.</li>
+  <li><a href="local-hilbert.pdf#page=8">Try the wrong projection cap</a> with another partner rule.</li>
+  <li><a href="local-hilbert.pdf#page=17">Follow the proof guide</a> or open the <a href="src/lean/results.csv">declaration index</a>.</li>
+  <li><a href="tests/README.md">Reproduce the checks</a>. The examples use integer counts. The limiting claim has a separate proof.</li>
+ </ul>
+ <p><a href="#question">Return to the cards</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>
