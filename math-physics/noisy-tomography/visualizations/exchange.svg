@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 236" role="img" aria-labelledby="swapTitle swapDesc">
+ <title id="swapTitle">Two gaps and the numbers they produce</title>
+ <desc id="swapDesc">Subtract the first two readings from S. The reciprocals of the gaps are two and one, and add back to three.</desc>
+ <rect width="492" height="236" rx="6" fill="#112f40"/>
+ <g font-family="system-ui,sans-serif" fill="#f7f9f9">
+  <g font-size="15" font-weight="600" text-anchor="middle" letter-spacing="1.2">
+   <text x="78" y="26">READ</text><text x="250" y="26">GAP TO S</text><text x="422" y="26">INVERT</text>
+  </g>
+  <g fill="none" stroke-width="2">
+   <rect x="15" y="43" width="126" height="54" rx="3" stroke="#97dbff"/>
+   <rect x="15" y="111" width="126" height="54" rx="3" stroke="#f3b6e0"/>
+   <path stroke="#97dbff" d="M150 70H189l-7 -6M189 70l-7 6M309 70H352l-7 -6M352 70l-7 6"/>
+   <path stroke="#f3b6e0" stroke-dasharray="5 3" d="M150 138H189M309 138H352"/>
+   <path stroke="#f3b6e0" d="M182 132L189 138L182 144M345 132L352 138L345 144"/>
+   <path stroke="#7392a1" d="M15 184H477"/>
+  </g>
+  <g font-size="23" text-anchor="middle" font-variant="tabular-nums">
+   <text id="readA" fill="#97dbff" x="78" y="78">A  2.5</text><text id="readB" fill="#f3b6e0" x="78" y="146">B  2</text>
+   <text id="gapA" x="250" y="78">1/2</text><text id="gapB" x="250" y="146">1</text>
+   <text id="fitA" fill="#97dbff" x="422" y="80" font-size="32" font-weight="700">2</text>
+   <text id="fitB" fill="#f3b6e0" x="422" y="148" font-size="32" font-weight="700">1</text>
+   <text id="sumTest" fill="#8fecd7" x="246" y="217">2 + 1 = S = 3   ✓</text>
+  </g>
+ </g>
+</svg>

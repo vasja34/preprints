@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3QVabxb94PtL+MWxiqKqYb81vzR2Px7Syj5cTR+K/3w=' 'sha256-ZhnCJIgXBRXH7iPgH0MBoleJSy+Ultj4cIphB9mVywU='; style-src 'sha256-l9iFXMdsWWWWp4KUcKOrg5a1f8HHAKj7v/eaOLewYmc='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>When Three Readings Disagree — A Scale Experiment on an Absolute Shtuka · Reader Lab</title>
+<style>* {box-sizing:border-box}
+[hidden], html:not(.ready) .live {display:none!important}
+body,h1,h2,p,h3 {margin:0}
+body {font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+.skip {position:absolute;left:12px;top:-110px;background:white;padding:6px 12px;z-index:5}
+.skip:focus {top:8px}
+:focus-visible {outline:3px solid #a04322;outline-offset:4px}
+section {padding:clamp(28px,4vw,54px) 0;border-bottom:1px solid var(--rule);scroll-margin-top:3px}
+h2 {font:normal clamp(1.9rem,3.4vw,3.02rem)/1.12 var(--serif);letter-spacing:-.032em;text-wrap:balance}
+h3 {font:normal 1.52rem/1.25 var(--serif);letter-spacing:-.016em}
+p {max-width:72ch;margin:11px 0}
+.lead {font:normal clamp(1.16rem,1.47vw,1.38rem)/1.4 var(--serif);max-width:66ch}
+.kicker,.strap {font-size:.78rem;font-weight:700;letter-spacing:.085em;text-transform:uppercase}
+.kicker {color:var(--plum);margin-top:0}
+.strap,.row {display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.spread,.strap {justify-content:space-between}
+.strap strong {font:normal 1.06rem/1.28 var(--serif);text-transform:none;letter-spacing:0}
+main svg {width:100%;height:auto;display:block}
+.first-instrument {padding:clamp(15px,2vw,32px);font-variant-numeric:tabular-nums}
+.first-instrument .strap strong,.first-instrument output {color:#8fecd7;font-weight:700}
+.first-instrument .strap {border-bottom:1px solid #7392a1;padding-bottom:12px;margin-bottom:14px}
+.first-instrument :focus-visible {outline-color:#fff8cc}
+.first-instrument .row {margin:10px 0}
+.first-instrument input {width:100%;height:32px;accent-color:#97dbff}
+#gain {margin:6px 0 0;min-height:3.1em;color:#fcfaf4;font-weight:540}
+.pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;align-items:start;margin:24px 0 0}
+.pair>div {min-width:0}
+.bench {background:#f1f4f5;border-top:3px solid #244d88;padding:clamp(13px,1.8vw,26px);font-variant-numeric:tabular-nums}
+.bench p:first-child {margin-top:0}
+.bench p:last-child {margin-bottom:0}
+.notebook {padding-top:24px}
+.note {border-left:3px solid #71426e;padding-left:18px;margin:24px 0 0}
+.small,footer {font-size:.91rem;color:var(--mute)}
+button,input,select {min-width:0;max-width:100%;font:inherit;min-height:44px;border:1px solid #80949f;border-radius:4px;color:inherit;background:#fff;padding:6px 10px;cursor:pointer}
+button {font-weight:560;font-size:.92rem}
+button:hover,button[aria-pressed="true"] {background:#dfe9ed}
+button:disabled {opacity:.58;cursor:default}
+button.primary {background:#184e70;color:white;border-color:#184e70}
+button.primary:hover {background:#0d384e}
+.first-instrument button {border-color:#8cabb9;background:transparent}
+.first-instrument button:hover {background:#355b72}
+input[type=text] {display:block;width:100%;cursor:text;font-variant-numeric:tabular-nums}
+.bench select,.three input {display:block}
+label {font-size:.94rem;font-weight:560}
+label select,label input {font-weight:400}
+.row {margin:14px 0}
+.row label {flex:1 1 80px}
+.row label:first-child select,.two label select {min-width:min(90px,100%)}
+.row.three label,.reports label {flex:1 1 62px}
+.reports input {padding-inline:5px}
+.formula {font:normal 1.14rem/1.6 var(--serif);font-variant-numeric:tabular-nums}
+.call,#shortcut {padding:10px 0;color:#126965;font-weight:650;border-block:1px solid #bccbcc}
+#shortcut {margin-bottom:26px}
+.warning,#shortcut.warning {color:#8e3043}
+#halves {max-width:360px}
+#sorted {display:flex;list-style:none;padding:0;margin-block:15px;gap:5px;flex-wrap:wrap}
+#sorted li {flex:1 1 40px;background:var(--white);color:#244d88;text-align:center;padding:7px 2px;border-top:3px solid;font-variant-numeric:tabular-nums}
+#sorted li.low {color:#71426e;border-top-style:dashed}
+#sorted li.marked {box-shadow:inset 0 -4px #126965}
+#sorted strong,#sorted span {display:block}
+#sorted span {font-size:.82rem}
+#limit svg {max-width:430px;margin:auto}
+#which {margin-top:3px}
+footer {padding:14px 0 32px}
+@media screen and (max-width:1024px) {
+ .pair {grid-template-columns:minmax(0,1fr);gap:20px}
+ .bench {max-width:680px}
+}
+@media screen and (max-width:540px) {
+ .first-instrument {margin-inline:-6px;padding:13px 10px}
+ .row {gap:7px}
+ .guide-note {font-size:.97rem}
+ #sorted {font-size:.9rem}
+ .bench .row button {flex-grow:1}
+}
+@media print {
+ :root {--ink:#192b36;--mute:#334552;--blue:#244d88;--plum:#71426e;--rule:#a4aeae;--serif:Georgia,serif}
+ header,.live,.skip,.paths-in,.first-instrument {display:none!important}
+ body {font:11pt/1.38 Georgia,serif;color:#192b36}
+ h1,h2,h3,.kicker {break-after:avoid}
+ h1,h2 {font-size:20pt}
+ h3 {font-size:14pt}
+ p {orphans:3;widows:3;max-width:none}
+ section {padding:12pt 0}
+ .pair {display:block;margin-top:10pt}
+ .lead {font-size:13pt}
+ .notebook {padding:0}
+ a {color:#244d88}
+}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="noisy-tomography-companion.pdf">Companion <span>PDF</span></a>
+   <a href="noisy-tomography.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="The swap"><span aria-hidden="true">01</span><b>The swap</b></a>
+ <a href="#dial" title="One dial"><span aria-hidden="true">02</span><b>One dial</b></a>
+ <a href="#iteration" title="Fit and repair"><span aria-hidden="true">03</span><b>Fit and repair</b></a>
+ <a href="#cuts" title="Read the ranks"><span aria-hidden="true">04</span><b>Read the ranks</b></a>
+ <a href="#limit" title="Noise boundary"><span aria-hidden="true">05</span><b>Noise boundary</b></a>
+ <a href="#units" title="Choose units"><span aria-hidden="true">06</span><b>Choose units</b></a>
+ <a href="#guide" title="Check the result"><span aria-hidden="true">07</span><b>Check the result</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">01 &nbsp;·&nbsp; The swap &nbsp; / &nbsp; Convex tomography</p>
+   <h1>Can a swap of 0.05 move the answer by ten?</h1>
+   <p class="standfirst">Two arrows are hidden. A meter estimates their squared lengths in windows A and B, and the squared length of their sum in S. The three windows read 2.5, 2 and 3. Predict what happens if we exchange the first two readings.</p>
+   <p class="guide-note">Try this shortcut. Subtract each of A and B from S. Flip each fraction, writing 1 as 1/1. If both gaps are positive and the flipped numbers add to S, they give the first two squared lengths fitted by this calculator. The arrows then meet at a right angle.</p>
+   <div class="paths-in"><a href="#dial">When the sum fails ↓</a><a href="#cuts">Start with noisy ranks ↓</a></div>
+  </div>
+  <div class="first-instrument">
+   <div class="strap"><span>Two gaps</span><strong id="sMeter">S = 3</strong></div>
+   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 236" role="img" aria-labelledby="swapTitle swapDesc">
+ <title id="swapTitle">Two gaps and the numbers they produce</title>
+ <desc id="swapDesc">Subtract the first two readings from S. The reciprocals of the gaps are two and one, and add back to three.</desc>
+ <rect width="492" height="236" rx="6" fill="#112f40"/>
+ <g font-family="system-ui,sans-serif" fill="#f7f9f9">
+  <g font-size="15" font-weight="600" text-anchor="middle" letter-spacing="1.2">
+   <text x="78" y="26">READ</text><text x="250" y="26">GAP TO S</text><text x="422" y="26">INVERT</text>
+  </g>
+  <g fill="none" stroke-width="2">
+   <rect x="15" y="43" width="126" height="54" rx="3" stroke="#97dbff"/>
+   <rect x="15" y="111" width="126" height="54" rx="3" stroke="#f3b6e0"/>
+   <path stroke="#97dbff" d="M150 70H189l-7 -6M189 70l-7 6M309 70H352l-7 -6M352 70l-7 6"/>
+   <path stroke="#f3b6e0" stroke-dasharray="5 3" d="M150 138H189M309 138H352"/>
+   <path stroke="#f3b6e0" d="M182 132L189 138L182 144M345 132L352 138L345 144"/>
+   <path stroke="#7392a1" d="M15 184H477"/>
+  </g>
+  <g font-size="23" text-anchor="middle" font-variant="tabular-nums">
+   <text id="readA" fill="#97dbff" x="78" y="78">A  2.5</text><text id="readB" fill="#f3b6e0" x="78" y="146">B  2</text>
+   <text id="gapA" x="250" y="78">1/2</text><text id="gapB" x="250" y="146">1</text>
+   <text id="fitA" fill="#97dbff" x="422" y="80" font-size="32" font-weight="700">2</text>
+   <text id="fitB" fill="#f3b6e0" x="422" y="148" font-size="32" font-weight="700">1</text>
+   <text id="sumTest" fill="#8fecd7" x="246" y="217">2 + 1 = S = 3   ✓</text>
+  </g>
+ </g>
+</svg>
+   <div class="live">
+    <div class="row spread"><label for="scale">Scale <output id="scaleValue">1</output></label>
+     <button type="button" id="ten">Try 10</button><button type="button" id="flip">Swap A and B</button><button type="button" id="restart">Start over</button></div>
+    <input type="range" min="1" max="20" value="1" id="scale" aria-label="Scale of the swap">
+   </div>
+   <p id="gain" aria-live="polite">Each changed reading moves by 0.5. Each changed answer moves by 1. Gain ×2.</p>
+  </div>
+ </div>
+ <div class="pair explanation">
+  <div><h3>Do it on paper</h3>
+   <p>At scale 1, the gaps are 1/2 and 1. Their reciprocals are 2 and 1. Swapping 2.5 and 2 swaps those answers. At scale 10 try 29.95, 29.90 and 30. The gaps shrink to 1/20 and 1/10. Flipping now gives 20 and 10, so a change of 0.05 moves each answer by ten.</p>
+  </div>
+  <div><h3>Where is the limit?</h3>
+   <p>At scale t the gaps are 1/(2t) and 1/t, so the gain is 2t². There is no ceiling for this calculator at its critical setting. If one record comes exactly from a pure signal, the gain is at most two. Here neither record has that guarantee. For a pure example try 1, 1 and 2. Those three readings stay unchanged.</p>
+   <a href="noisy-tomography-companion.pdf#page=2">Why the reciprocal test works ↗</a>
+  </div>
+ </div>
+</section>
+
+<section id="dial" tabindex="-1">
+ <p class="kicker">02 &nbsp;·&nbsp; One dial &nbsp; / &nbsp; Raw arrows, penalty 1</p>
+ <h2>What if the reciprocals disagree?</h2>
+ <p class="lead">Keep A and B. Turn S from 3 to 4. The reciprocals now add to 2/3 + 1/2 = 7/6. Only the shortcut has failed. The fitted arrows can meet at another angle.</p>
+ <div class="pair">
+  <div>
+   <h3>One table for three readings</h3>
+   <p>The calculator balances agreement with the meter against a score favoring pure signals. Write a and b for the fitted squared lengths and c for the dot product of the arrows. The fitted windows are a, b and a + b + 2c. Set the dial to a + b + c, counting c just once. We have to find that one number.</p>
+   <div class="live">
+    <div class="row three"><label for="raw0">A<input type="text" id="raw0" value="5/2" spellcheck="false"></label><label for="raw1">B<input type="text" id="raw1" value="2" spellcheck="false"></label><label for="raw2">S<input type="text" id="raw2" value="4" spellcheck="false"></label></div>
+    <p class="small">Enter a signed number between −100 and 100. Use up to six decimal places or an integer fraction with at most six digits per part. Edits restart both solvers.</p>
+    <div class="row"><button data-raw="1">Original</button><button data-raw="2">Fresh case</button><button data-raw="3">Three zeros</button><button data-raw="0">Reset to S = 4</button></div>
+    <p id="shortcut" role="status"></p>
+   </div>
+   <h3>Test the middle before turning</h3>
+   <p>Begin above zero and at most one above the largest of zero and the readings. At the midpoint m compute</p>
+   <p class="formula">P = 2m − A − S<br>Q = 2m − B − S<br>T = m − S &nbsp; · &nbsp; D = PQ − T²</p>
+   <p>If P or D is at most zero, move right. Otherwise the trial table (a, c, b) = (Q, −T, P)/D is positive definite. Add its three entries once each. Keep the left half if their sum is at most m. Keep the right half otherwise.</p>
+  </div>
+  <div>
+   <div class="bench live">
+    <p class="strap"><span>Exact decisions</span><strong id="depth"></strong></p>
+    <div class="row"><button id="prev">−1</button><button id="next" class="primary">Next midpoint</button><button id="forty">40 steps</button><button id="rewind">Rewind</button></div>
+    <div id="dialResult" aria-live="polite">
+     <p id="midpoint"></p><p id="entries" class="formula"></p>
+     <p id="decision" class="call"></p>
+     <svg id="halves" viewBox="0 0 360 62" role="img" aria-label="Half retained in the last test">
+      <path stroke="#c4cdd2" stroke-width="12" d="M8 14H352"/>
+      <path id="retained" stroke="#126965" stroke-width="12" d="M8 14H352"/>
+      <path stroke="#192b36" stroke-width="2" d="M180 2v23"/>
+      <g fill="#192b36" font-size="14" text-anchor="middle"><text x="91" y="46">Left · include m</text><text x="268" y="46">Right · exclude m</text></g>
+     </svg>
+     <p id="bracket"></p><p id="trial"></p><p id="precision" class="small"></p>
+    </div>
+   </div>
+   <div class="notebook">
+    <h3>Check S = 4 by hand</h3>
+    <p>Start in (0, 5]. At 5/2 the first entry P is −3/2. Move right. At 15/4 we have P = 1, Q = 3/2 and T = −1/4. The trial sum is 44/23, below 15/4. Keep (5/2, 15/4]. Now change the input (A, B, S) to (11/3, 3, 4).</p>
+    <p>As m rises the trial sum drops wherever the table is valid. The two meet once. The top always gives a legal trial, even at equality.</p>
+    <a href="noisy-tomography.pdf#page=13">Proof and error bound ↗</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="iteration" tabindex="-1">
+ <p class="kicker">03 &nbsp;·&nbsp; Fit and repair</p>
+ <h2>Two steps with different jobs</h2>
+ <p class="lead">The general calculator moves the table toward the readings and keeps it positive. A separate correction makes it pure. In two dimensions purity requires determinant one.</p>
+ <div class="pair">
+  <div>
+   <p>Begin at the identity table (1, 0, 1). The penalty λ weights the measurement error. Let z = a + b + 2c − S. Compute the three entries of the matrix gradient of the quadratic part.</p>
+   <p class="formula">b + λ(a − A + z)<br>−c + λz<br>a + λ(b − B + z)</p>
+   <p>Subtract η = 1/(1 + 6λ) times these entries from (a, c, b). For a table (p, q, r), its eigenvalues are (p + r)/2 ± √(((p − r)/2)² + q²). A negative one is possible. Replace each eigenvalue u by the positive root of v² − uv = η.</p>
+   <p>Try one step with S = 4. Compare with the dial at λ = 1. Then raise λ. For λ &gt; 1 the global prediction gain is bounded by λ/(λ − 1). Changing λ changes the question the calculator answers.</p>
+   <p>The pure correction keeps the difference a − b and the entry c. It replaces the mean of a and b with √(1 + ((a − b)/2)² + c²). That is why the swap survives correction.</p>
+   <a href="noisy-tomography.pdf#page=5">Construct the general solver ↗</a>
+  </div>
+  <div class="bench live">
+   <div class="row spread"><label for="lam">Penalty λ</label><select id="lam"><option>1</option><option>2</option><option>4</option></select><button id="defaultIter">Reset iteration</button></div>
+   <p id="record"></p>
+   <div class="row"><button id="backStep">−1</button><button class="primary" id="one">One step</button><button id="more">+25</button><button id="longer">+500</button></div>
+   <div aria-live="polite"><p id="eig"></p><p id="table" class="formula"></p><p id="residual"></p><p id="pure" class="call"></p></div>
+   <p class="small">Up to 5,000 steps. Decimal trials and residuals here are illustrative. The Python program checks a stopping bound with fractions.</p>
+  </div>
+ </div>
+</section>
+
+<section id="cuts" tabindex="-1">
+ <p class="kicker">04 &nbsp;·&nbsp; Read the ranks &nbsp; / &nbsp; Marked absolute shtuka</p>
+ <h2>How did the meter get its numbers?</h2>
+ <p class="lead">On the marked numerical absolute shtuka Ω′, each arrow names a nested family of spaces. Cut at one and read a dimension at the first layer. In the chosen Gaussian chart this real number equals the area above one for a centered normal variable of variance equal to the arrow’s energy.</p>
+ <div class="pair">
+  <div>
+   <p>Large energies all give ranks near 1/2. Change the question by scaling the arrow by (3/4)<sup>k</sup>. The energy scales by its square. Here the error in a reported rank is at most 1/32. We want an estimate within a factor of two.</p>
+   <p>Read the reports in thousandths. Write H above 190 and L at or below 190. Sort by index k. Find an H immediately followed by L. At a crossing k, the unknown energy is between (16/9)<sup>k</sup> and four times that number. Double the lower end for your answer.</p>
+   <p>For B, the five reports in arrival order are 67, 130, 23, 199 and 4. They enter at 0, −1, 1, −2 and 2. Index −2 has 199, and −1 has 130. The answer is 2 × (9/16)² = 81/128. For the sum arrow try 271, 324, 208, 366 and 139 in that same order. For A use 252, 309 and 187 at the first three positions.</p>
+   <p class="small">H implies energy above (16/9)<sup>k</sup>. L at the next index implies energy below (9/4)(16/9)<sup>k+1</sup>. These implications use the noise promise. A row of arbitrary edits need not satisfy it.</p>
+   <a href="noisy-tomography-companion.pdf#page=3">See the five ranks in order ↗</a>
+  </div>
+  <div class="bench live">
+   <label for="which">Edit a row of reports in arrival order</label>
+   <select id="which"><option value="0">A · first arrow</option><option value="1" selected>B · second arrow</option><option value="2">S · sum arrow</option></select>
+   <div class="row reports"><label id="slot0">k = 0<input id="report0" type="text" inputmode="numeric" aria-label="Thousandths at index 0"></label><label id="slot1">k = -1<input id="report1" type="text" inputmode="numeric" aria-label="Thousandths at index -1"></label><label id="slot2">k = 1<input id="report2" type="text" inputmode="numeric" aria-label="Thousandths at index 1"></label><label id="slot3">k = -2<input id="report3" type="text" inputmode="numeric" aria-label="Thousandths at index -2"></label><label id="slot4">k = 2<input id="report4" type="text" inputmode="numeric" aria-label="Thousandths at index 2"></label></div>
+   <p class="small">Use whole thousandths from −31 to 531. The sample has 3, 5 and 5 positions. Each sequence ends after a complete block.</p>
+   <div class="row"><button id="eraseCross">Remove crossing</button><button id="originalRanks">Reset all ranks</button></div>
+   <p class="strap"><span>In index order</span><strong>Cutoff 190</strong></p>
+   <ol id="sorted" aria-label="Reported ranks by index"></ol>
+   <p id="crossing" class="call" role="status"></p>
+   <p id="estimates"></p>
+   <div class="row"><button class="primary" id="send">Copy estimates to dial ↑</button><button id="reveal" aria-expanded="false" aria-controls="audit">Check hidden signal</button></div>
+   <p id="audit" hidden></p>
+  </div>
+ </div>
+ <p class="note">The chart, the three arrows, access to changed scales, the promise of a pure signal and the error bound are extra data. The rank identity uses the constructed object. Its unmarked numerical data alone do not select this experiment.</p>
+</section>
+
+<section id="limit" tabindex="-1">
+ <p class="kicker">05 &nbsp;·&nbsp; Noise boundary</p>
+ <h2>How much error can scaling overcome?</h2>
+ <p class="lead">Two energies in ratio f² share just one estimate within factor f. At a slightly larger ratio there is no common answer. Can a rank question tell the two apart?</p>
+ <div class="pair">
+  <div>
+   <p>On the one-mode family with diagonal entries s and 1/s, a change of scale lets us slide the interval [x, fx] across the positive half of the bell curve. The largest area inside is Δ(f). Two errors can hide twice the permitted error ε. We need a strict gap.</p>
+   <p>At f = 2, x ≈ 0.680 and Δ ≈ 0.16134. An error of 1/32 works. An error of 0.09 is too large. At exactly half the maximum gap, the permitted reports for the extreme pair can touch.</p>
+   <p>Why is touching fatal? A deterministic rule can be made to see rational replies. Only countably many questions can then arise. Choose a scale avoiding exact contact for all those questions. Every finite history leaves slack for a slightly larger ratio. This argument allows every unary label, even if the next question depends on the previous answers.</p>
+   <a href="noisy-tomography.pdf#page=11">Equality and the order of the choices ↗</a>
+  </div>
+  <div class="bench live">
+   <div class="row two"><label>Factor f<select id="factor"><option>1.1</option><option>1.5</option><option selected>2</option><option>3</option><option>5</option><option>10</option></select></label><label>Error ε<input id="epsilon" type="text" value="0.03125" inputmode="decimal"></label></div>
+   <div class="row"><button id="equal" aria-pressed="false">Set exact equality</button><button id="tooLoud">Try 0.09</button><button id="noiseReset">Reset noise</button></div>
+   <p id="cutoff"></p>
+   <svg viewBox="0 0 360 184" role="img" aria-labelledby="curveTitle curveDesc">
+    <title id="curveTitle">The largest area between thresholds on the normal curve</title>
+    <desc id="curveDesc">Shading runs from x to f times x on the right half of the bell.</desc>
+    <path d="M14 12V142H346" stroke="#64737c" fill="none"/>
+    <path id="area" fill="#cde9e2" stroke="#126965" stroke-width="1.6"/>
+    <path id="curve" fill="none" stroke="#244d88" stroke-width="3"/>
+    <g fill="#192b36" text-anchor="middle" font-size="15"><text id="loX" y="165">x</text><text id="hiX" y="165">fx</text></g>
+   </svg>
+   <p id="boundary" class="call" aria-live="polite"></p>
+   <p class="small">The plot uses numerical integration. The equality button sets a symbolic error Δ(f)/2. A rounded decimal near contact is inconclusive here.</p>
+  </div>
+ </div>
+ <p class="note">A successful search ends after finitely many questions for each energy. With positive error no fixed number covers all scales. On a known full interval [a, b] the worst-case count grows like log log(b/a) at fixed admissible positive error and factor. These are rank calls. Converting physical observations into reliable ranks is a separate problem.</p>
+</section>
+
+<section id="units" tabindex="-1">
+ <p class="kicker">06 &nbsp;·&nbsp; Choose units</p>
+ <h2>Does penalty one still work?</h2>
+ <div class="pair">
+  <div>
+   <p>In the first design the sum arrow has length √2 in the chosen coordinates. Normalize the directions and its measured energy is halved. The penalty for the same error in that window becomes a quarter as large. The critical penalty rises from 1 to 1 + √3.</p>
+   <p>Try the other three fixed designs. For each list the threshold comes from a small matrix of squared symplectic pairings. Below it the objective loses convexity. This alone does not decide whether a particular input has a unique fit.</p>
+   <a href="noisy-tomography.pdf#page=14">Thresholds and the independent checks ↗</a>
+  </div>
+  <div class="bench live">
+   <div class="row"><label>Modes<select id="modes"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>Directions<select id="unitsChoice"><option value="raw">Raw</option><option value="unit">Unit</option></select></label><label>Penalty λ<input type="text" inputmode="decimal" id="penalty" value="1"></label></div>
+   <div class="row"><button id="changeUnits">Switch units</button><button id="safe">Try above</button><button id="resetUnit">Reset units</button></div>
+   <p id="band"></p><p id="testPenalty" class="call" role="status"></p>
+   <p class="small">Comparisons use the rational endpoints in <a href="src/data/thresholds.tsv">the interval table</a>. The displayed approximation alone cannot certify equality. These controls do not change the raw solvers above.</p>
+  </div>
+ </div>
+</section>
+<section id="guide" tabindex="-1">
+ <p class="kicker">07 &nbsp;·&nbsp; Check the result</p>
+ <h2>Which promise did you use?</h2>
+ <div class="pair">
+  <div>
+   <h3>Two records or one signal?</h3>
+   <p>At the critical penalty, two positive noisy records can separate arbitrarily in the output. One exact pure endpoint changes the bound to two. Above criticality the worst-case two-record gain is λ/(λ − γ) for threshold γ. The statements concern this fitted prediction in energy units.</p>
+   <p><a href="noisy-tomography.pdf#page=7">The pure endpoint</a> · <a href="noisy-tomography.pdf#page=9">Growth at the threshold</a></p>
+  </div>
+  <div>
+   <h3>Check three zeros</h3>
+   <p>The shortcut has zero gaps. The dial starts with its answer at the top, 1. The fitted table (2/3, −1/3, 2/3) is positive. No positive definite table can have all three measured energies zero. This is why a fit and an exact inverse are different tasks.</p>
+   <p><a href="README.md">Reproduce the checks</a> · <a href="src/lean/results.csv">Proof index</a> · <a href="noisy-tomography.pdf#page=16">Limits</a></p>
+  </div>
+ </div>
+ <p class="small">All experiments run locally. The paper exercises remain readable with scripting disabled. The two solvers share the entered triple. Copying rank estimates replaces that triple once. Browser Back and Forward revisit committed choices. Print gives the fixed worksheet.</p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>"use strict";
+// The order of arrival is different from the order on the number line.
+const labData = {
+  reports: [[252,309,187],[67,130,23,199,4],[271,324,208,366,139]],
+  order: [0,-1,1,-2,2],
+  triples: [["5/2","2","4"],["5/2","2","3"],["11/3","3","4"],["0","0","0"]],
+  // g, normalization, inclusive lower bound, exclusive upper bound.
+  thresholds: [
+   [
+    "1",
+    "raw",
+    "1",
+    "68719476737/68719476736"
+   ],
+   [
+    "1",
+    "unit",
+    "23468137739/8589934592",
+    "93872550957/34359738368"
+   ],
+   [
+    "2",
+    "raw",
+    "19508891609/1073741824",
+    "78035566437/4294967296"
+   ],
+   [
+    "2",
+    "unit",
+    "94426445585/2147483648",
+    "47213222793/1073741824"
+   ],
+   [
+    "3",
+    "raw",
+    "87008812765/4398046511104",
+    "43504406383/2199023255552"
+   ],
+   [
+    "3",
+    "unit",
+    "127453485481/16777216",
+    "63726742741/8388608"
+   ],
+   [
+    "4",
+    "raw",
+    "83484846419/2251799813685248",
+    "20871211605/562949953421312"
+   ],
+   [
+    "4",
+    "unit",
+    "105091353025/1048576",
+    "52545676513/524288"
+   ]
+  ]
+};
+</script>
+<script>"use strict";
+(() => {
+  const byId = id => document.getElementById(id);
+  const set = (id, text) => { byId(id).textContent = text; };
+  const attr = (id, key, value) => byId(id).setAttribute(key, value);
+  const notice = (id, text, bad=false) => {
+    set(id, text);
+    byId(id).classList.toggle("warning", bad);
+  };
+  const fmt = (x, digits=7) => String(Number(x.toPrecision(digits)));
+  const tuple = xs => "(" + xs.map(x => fmt(x, 8)).join(", ") + ")";
+  const start = () => ({
+    t:1, flipped:false, raw:[...labData.triples[0]], j:0, lam:1, iter:0,
+    rows:labData.reports.map(row => row.map(String)), index:1, audit:false,
+    factor:2, epsilon:"0.03125", equal:false, g:1, units:"raw", penalty:"1"
+  });
+  let s = start();
+
+  // Raw data are parsed once per render. Keep integers through every decision.
+  function rational(value, limit=6) {
+    const match = /^([+-]?)(\d+)(?:(\/|\.)(\d+))?$/.exec(value.trim());
+    if (!match || match[2].length > limit || (match[4] || "").length > limit) return null;
+    const [, sign, whole, sep, part] = match;
+    const n = BigInt(whole + (sep === "." ? part : "")) * (sign === "-" ? -1n : 1n);
+    const d = sep === "/" ? BigInt(part) : 10n ** BigInt((part || "").length);
+    return d ? [n,d] : null;
+  }
+  const ratio = (n,d) => Number(n)/Number(d);
+  function fraction(n,d) {
+    let a = n < 0n ? -n : n, b = d;
+    while (b) [a,b] = [b,a%b];
+    return d === a ? String(n/a) : String(n/a) + "/" + String(d/a);
+  }
+  const compare = (x,y) => x[0]*y[1]-x[1]*y[0];
+  function common() {
+    const qs = s.raw.map(x => rational(x));
+    if (qs.some(q => !q || q[0] > 100n*q[1] || q[0] < -100n*q[1])) return null;
+    const d = qs.reduce((a,q) => a*q[1],1n);
+    return [d,...qs.map(([a,b]) => a*(d/b))];
+  }
+
+  function showSwap() {
+    const {t, flipped} = s, top = 3*t;
+    const den = flipped ? [t, 2*t] : [2*t, t];
+    byId("scale").value = t;
+    set("scaleValue", t);
+    set("sMeter", "S = " + top);
+    const label = d => fmt(top - 1/d,5);
+    ["A","B"].forEach((letter,i) => {
+      set("read"+letter, letter+"  "+label(den[i]));
+      set("gap"+letter, fraction(1n,BigInt(den[i])));
+      set("fit"+letter, den[i]);
+    });
+    set("sumTest", den.join(" + ")+" = S = "+top+"   ✓");
+    set("swapDesc", "Subtract "+den.map(label).join(" and ")+" (rounded) from "+top+
+        ". The exact reciprocals are "+den.join(" and ")+".");
+    set("gain", "Each change of "+fraction(1n,BigInt(2*t))+" moves a fitted answer by "+t+
+        ". Gain ×"+2*t*t+". Window decimals are rounded.");
+  }
+
+  // m and h represent the dial position m/h. P, Q, T have denominator h.
+  function test(data,m,k) {
+    const [d,p,q,r] = data;
+    const h = d*k, P = 2n*m-(p+r)*k, Q = 2n*m-(q+r)*k, T = m-r*k;
+    const D = P*Q-T*T, sum = (P+Q-T)*h;
+    const ok = P>0n && D>0n;
+    return {m,h,P,Q,T,D,ok,sum,left:ok && sum*h <= m*D};
+  }
+  function bisect(data,j) {
+    const [d,p,q,r] = data;
+    const width = d + [p,q,r].reduce((a,b) => a>b ? a:b,0n);
+    let low=0n, k=1n, last=null;
+    for (let i=0; i<j; i++) {
+      k *= 2n;
+      low *= 2n;
+      last = test(data,low+width,k);
+      if (!last.left) low += width;
+    }
+    const top = test(data,low+width,k);
+    return {low,top,last,U:ratio(width,d)};
+  }
+  function shortcut([d,p,q,r]) {
+    const x = r-p, y = r-q;
+    if (x<=0n || y<=0n) {
+      notice("shortcut","A gap is zero or negative. No perpendicular fit. Use the dial.",true);
+      return;
+    }
+    const pass = d*d*(x+y) === r*x*y;
+    const text = fraction(d,x)+" + "+fraction(d,y)+" = "+fraction(d*(x+y),x*y);
+    notice("shortcut",text+(pass ? ". Sum equals S. The fit has c = 0." :
+        " ≠ "+fraction(r,d)+". The fit needs a nonzero c."),!pass);
+  }
+  function showDial(data) {
+    s.raw.forEach((x,i) => { byId("raw"+i).value = x; });
+    set("depth", "Step "+s.j+" / 64");
+    byId("dialResult").hidden = !data;
+    byId("prev").disabled = !data || !s.j;
+    byId("next").disabled = !data || s.j === 64;
+    byId("forty").disabled = !data;
+    if (!data) {
+      notice("shortcut","Incomplete or invalid triple. Check the range, fraction and denominator.",true);
+      return;
+    }
+    shortcut(data);
+    const {low,top,last,U} = bisect(data,s.j);
+    if (last) {
+      const {m,h,P,Q,T,D,left,ok,sum} = last;
+      set("midpoint","Midpoint m = "+fraction(m,h));
+      set("entries","P = "+fraction(P,h)+" · Q = "+fraction(Q,h)+" · T = "+fraction(T,h)+" · D = "+fraction(D,h*h));
+      const result = !ok ? (P<=0n ? "P ≤ 0" : "D ≤ 0") :
+        "Sum "+fraction(sum,D)+(sum*h === m*D ? " = m" : left ? " < m" : " > m");
+      notice("decision",result+(left ? ". Keep left." : ". Move right."),!ok);
+      attr("retained","d",left ? "M8 14H180" : "M180 14H352");
+      attr("halves","aria-label",left ? "Left half retained" : "Right half retained");
+    } else {
+      set("midpoint","Predict the first move. Start at m = "+fraction(top.m,2n*top.h)+".");
+      set("entries","");
+      notice("decision","The whole starting interval is available.");
+    }
+    byId("halves").toggleAttribute("hidden",!last);
+    const {m,h,P,Q,T,D} = top;
+    set("bracket","Current interval ("+fraction(low,h)+", "+fraction(m,h)+"].");
+    const trial = [Q,-T,P].map(v => ratio(v*h,D));
+    set("trial","Upper trial (a, c, b) ≈ "+tuple(trial)+".");
+    set("precision","Frobenius error bound before rounding ≈ "+
+        fmt(Math.sqrt(8/2**s.j)*U*U,5)+". The decisions and endpoints use integers.");
+  }
+
+  function force([a,c,b],[A,B,S],lambda) {
+    const diff = a+b+2*c-S;
+    return [b+lambda*(a-A+diff), -c+lambda*diff, a+lambda*(b-B+diff)];
+  }
+  function move(X,y,l) {
+    const eta = 1/(1+6*l);
+    const [a,c,b] = force(X,y,l).map((v,i) => X[i]-eta*v);
+    const m = (a+b)/2, half = (a-b)/2, h = Math.hypot(half,c);
+    const root = u => u<0 ? 2*eta/(Math.hypot(u,2*Math.sqrt(eta))-u) :
+                             (Math.hypot(u,2*Math.sqrt(eta))+u)/2;
+    const up = root(m+h), down = root(m-h);
+    // Difference quotient of the positive root, also valid at h = 0.
+    const beta = up*down/(up*down+eta), mean = (up+down)/2;
+    return {X:[mean+beta*half,beta*c,mean-beta*half],
+            before:[m-h,m+h], after:[down,up]};
+  }
+  function showIteration(data) {
+    byId("lam").value = s.lam;
+    ["one","more","longer"].forEach(id => { byId(id).disabled = !data || s.iter>=5000; });
+    byId("backStep").disabled = !data || !s.iter;
+    ["table","residual","pure","eig"].forEach(id => {byId(id).hidden=!data;});
+    if (!data) { notice("record","Enter a valid triple at the dial first.",true); return; }
+    const [d,...nums] = data, y = nums.map(n=>ratio(n,d));
+    notice("record","Record ("+s.raw.join(", ")+") · η = 1/"+(1+6*s.lam)+
+           " · step "+s.iter+" · gain "+(s.lam===1 ? "unbounded" : "≤ "+fraction(BigInt(s.lam),BigInt(s.lam-1))));
+    let step = {X:[1,0,1]};
+    for (let i=0; i<s.iter; i++) step = move(step.X,y,s.lam);
+    set("eig",s.iter ? "Last eigenvalues "+tuple(step.before)+" → "+tuple(step.after) :
+        "Start with the identity. Predict the two eigenvalues after the first move.");
+    const [a,c,b] = step.X, det=a*b-c*c;
+    if (!(det > 0) || !Number.isFinite(det)) {
+      set("table","Positivity check failed. No numerical answer.");
+      set("residual",""); set("pure",""); return;
+    }
+    set("table","(a, c, b) ≈ "+tuple(step.X)+" · determinant ≈ "+fmt(det));
+    const [p,q,r] = force(step.X,y,s.lam);
+    const err = Math.hypot(p-b/det, Math.SQRT2*(q+c/det), r-a/det);
+    set("residual","Predicted windows ≈ "+tuple([a,b,a+b+2*c])+
+          ". Stationarity residual norm ≈ "+fmt(err,4)+".");
+    const half=(a-b)/2, m=Math.hypot(1,half,c);
+    set("pure","After pure correction ≈ "+tuple([m+half,c,m-half])+".");
+  }
+
+// Only the post-decode audit below consumes a hidden energy.
+  function decode(values) {
+    if (values.some(v => !/^-?\d{1,3}$/.test(v) || +v < -31 || +v > 531)) return null;
+    const all = values.map((v,i) => ({k:labData.order[i], v:+v, high:+v>190})).sort((a,b)=>a.k-b.k);
+    const end = (all.length-1)/2;
+    for (let n=1; n<=end; n++) {
+      const block = all.filter(x=>Math.abs(x.k)<=n);
+      const hit = block.find((p,i)=>p.high && i+1<block.length && !block[i+1].high);
+      if (hit) {
+        const k = hit.k, a = k<0?9n:16n, b = k<0?16n:9n;
+        return {all,k,n,estimate:fraction(2n*a**BigInt(Math.abs(k)),b**BigInt(Math.abs(k)))};
+      }
+    }
+    return {all};
+  }
+  function area(x,y) {
+    const N = 512, h = (y-x)/N;
+    let sum = 0;
+    for (let i=0;i<=N;i++) {
+      const z = x+i*h;
+      sum += (i===0 || i===N ? 1 : i%2 ? 4 : 2)*Math.exp(-z*z/2);
+    }
+    return h*sum/(3*Math.sqrt(2*Math.PI));
+  }
+  function audit(answers) {
+    if (answers.some(row=>!row)) {
+      notice("audit","Complete all rows with valid readings to check the errors.",true); return;
+    }
+    const truth = [9/4,4/9,97/36];
+    const errors = answers.flatMap((row,i) => row.all.map(({k,v}) => {
+      const z = (4/3)**k / Math.sqrt(truth[i]);
+      return Math.abs(v/1000 - (0.5-area(0,z)));
+    }));
+    const err = Math.max(...errors);
+    const note = Math.abs(err-1/32)<1e-9 ? "Too close to decide numerically." :
+        err>1/32 ? "These reports violate the error promise for this signal." :
+                   "These reports agree with the error promise for this signal.";
+    notice("audit","Hidden energies (9/4, 4/9, 97/36). Largest error across all 13 positions ≈ "+
+        fmt(err,6)+". "+note+" The Python check encloses the original reports exactly.",err>=1/32-1e-9);
+  }
+  function showRanks() {
+    byId("which").value = s.index;
+    const values=s.rows[s.index];
+    labData.order.forEach((k,i)=>{
+      byId("slot"+i).hidden=i>=values.length;
+      byId("report"+i).value=values[i]??"";
+    });
+    const answers=s.rows.map(decode), result=answers[s.index];
+    const list=byId("sorted");
+    list.replaceChildren();
+    if (result) {
+      for (const {k,v,high} of result.all) {
+        const item = document.createElement("li");
+        if (!high) item.classList.add("low");
+        if (k===result.k || k===result.k+1) item.classList.add("marked");
+        const index = document.createElement("span"), value=document.createElement("strong");
+        index.textContent="k "+k; value.textContent=v;
+        item.append(index,value,high?"H":"L");
+        list.append(item);
+      }
+    }
+    if (result?.estimate) {
+      notice("crossing","Crossing at k = "+result.k+" in the first "+(2*result.n+1)+
+          " reports. Estimate "+result.estimate+".");
+    } else {
+      notice("crossing",result ? "No H to L crossing yet. Request a larger block. This fixed worksheet stops here." :
+          "Use whole thousandths in the indicated range.",true);
+    }
+    const success=answers.every(a=>a?.estimate);
+    set("estimates","Decoded (A, B, S) = ("+answers.map(a=>a?.estimate??"pending").join(", ")+").");
+    byId("send").disabled=!success;
+    set("reveal",s.audit ? "Cover signal" : "Check hidden signal");
+    attr("reveal","aria-expanded",s.audit);
+    byId("audit").hidden=!s.audit;
+    if (s.audit) audit(answers); else set("audit","");
+  }
+  function showNoise() {
+    const f=s.factor, x=Math.sqrt(2*Math.log(f)/(f*f-1)), right=f*x;
+    const gap=area(x,right);
+    byId("factor").value=f;
+    byId("epsilon").value=s.equal ? "Δ(f)/2" : s.epsilon;
+    byId("epsilon").disabled=s.equal;
+    attr("equal","aria-pressed",s.equal);
+    set("equal",s.equal ? "Use decimal error" : "Set exact equality");
+    set("cutoff","x ≈ "+fmt(x)+" · fx ≈ "+fmt(right)+" · Δ ≈ "+fmt(gap,10));
+    // Curve and highlighted area use the same horizontal transform.
+    const u=z=>14+104*z;
+    function path(a,b) {
+      const commands=[];
+      for (let i=0;i<=150;i++) {
+        const z=a+(b-a)*i/150;
+        commands.push(u(z).toFixed(3)+" "+(142-120*Math.exp(-z*z/2)).toFixed(3));
+      }
+      return commands.join("L");
+    }
+    attr("curve","d","M"+path(0,3.15));
+    attr("area","d","M"+u(x)+" 142L"+path(x,right)+"L"+u(right)+" 142Z");
+    attr("loX","x",u(x)-7);attr("hiX","x",u(right)+9);
+    set("curveDesc","Thresholds "+fmt(x,4)+" to "+fmt(right,4)+" enclose area "+fmt(gap,5)+".");
+    const eps=Number(s.epsilon);
+    if (s.equal) notice("boundary","2ε = Δ exactly. No universal finite deterministic calibration.",true);
+    else if (!/^(?:\d+\.?\d*|\.\d+)$/.test(s.epsilon) || eps<0 || eps>1)
+      notice("boundary","Enter a decimal between 0 and 1.",true);
+    else if (Math.abs(2*eps-gap)<1e-8)
+      notice("boundary","Too close for this numerical comparison. Use the exact equality control for contact.",true);
+    else if (eps===0) notice("boundary","Zero error. One exact rank suffices for a nonzero arrow.");
+    else if (2*eps<gap) notice("boundary","2ε ≈ "+fmt(2*eps,10)+" < Δ. A finite search works for each input.");
+    else notice("boundary","2ε ≈ "+fmt(2*eps,10)+" > Δ. No universal finite deterministic calibration.",true);
+  }
+  function bounds() {
+    const row = labData.thresholds.find(([g,units])=>Number(g)===s.g && units===s.units);
+    return row.slice(2).map(x=>rational(x,24));
+  }
+  function showUnits() {
+    byId("modes").value=s.g;
+    byId("unitsChoice").value=s.units;
+    byId("penalty").value=s.penalty;
+    const [lo,hi]=bounds(), penalty=rational(s.penalty,18);
+    const exact=s.g===1 && s.units==="raw";
+    set("band",exact ? "Critical penalty γ = 1 exactly." :
+        "γ ≈ "+fmt(ratio(...lo),8)+". Exact range ["+fraction(...lo)+", "+fraction(...hi)+").");
+    if (!penalty || penalty[0] < 0n)
+      notice("testPenalty","Enter a nonnegative decimal or fraction, up to 18 digits per part.",true);
+    else if (exact && compare(penalty,lo)===0n)
+      notice("testPenalty","Critical. Convex with a unique fit. The two-record gain is unbounded.");
+    else if (compare(penalty,lo)<0n)
+      notice("testPenalty","Below critical. The objective is nonconvex.",true);
+    else if (compare(penalty,hi)>=0n || exact)
+      notice("testPenalty","Above critical. The fit is unique and the prediction gain is finite.");
+    else notice("testPenalty","Inside the enclosure. Refine the interval before deciding equality.",true);
+  }
+  function render() {
+    const data=common();
+    showSwap();showDial(data);showIteration(data);showRanks();showNoise();showUnits();
+  }
+  // A fragment jump can create an entry with null state. Copy the current
+  // snapshot into that entry before the reader changes another control.
+  function remember(push) {
+    const method=push ? "pushState" : "replaceState";
+    history[method]({tomography:s},"",location.href);
+  }
+  function apply(changes,push=true) {
+    s={...s,...changes};
+    render();
+    remember(push);
+  }
+  function bind(id,fn) {
+    byId(id).addEventListener("click",()=>apply(fn()));
+  }
+  function select(id,fn) {
+    byId(id).addEventListener("change",e=>apply(fn(e.target.value)));
+  }
+  function edit(id,fn) {
+    const field=byId(id);
+    let fresh=true;
+    window.addEventListener("popstate",()=>{fresh=true;});
+    field.addEventListener("input",()=>{
+      const caret=field.selectionStart;
+      apply(fn(field.value),fresh);
+      field.setSelectionRange(caret,caret);
+      fresh=false;
+    });
+    field.addEventListener("blur",()=>{fresh=true;});
+  }
+  let moving=false;
+  byId("scale").addEventListener("input",e=>{
+    apply({t:Number(e.target.value)},!moving); moving=true;
+  });
+  byId("scale").addEventListener("change",()=>{moving=false;});
+  bind("ten",()=>({t:10}));
+  bind("flip",()=>({flipped:!s.flipped}));
+  bind("restart",()=>({t:1,flipped:false}));
+  const resetSolvers = raw=>({raw,j:0,iter:0});
+  document.querySelectorAll("[data-raw]").forEach(b=>{
+    b.addEventListener("click",()=>apply(resetSolvers([...labData.triples[+b.dataset.raw]])));
+  });
+  s.raw.forEach((_,i)=>edit("raw"+i,value=>{
+    const raw=s.raw.slice(); raw[i]=value; return resetSolvers(raw);
+  }));
+  bind("next",()=>({j:Math.min(64,s.j+1)}));
+  bind("prev",()=>({j:Math.max(0,s.j-1)}));
+  bind("rewind",()=>({j:0}));
+  bind("forty",()=>({j:40}));
+  select("lam",v=>({lam:+v,iter:0}));
+  for (const [id,count] of [["backStep",-1],["one",1],["more",25],["longer",500]]) {
+    bind(id,()=>({iter:Math.max(0,Math.min(5000,s.iter+count))}));
+  }
+  bind("defaultIter",()=>({lam:1,iter:0}));
+  select("which",v=>({index:+v,audit:false}));
+  function updateRow(row) {
+    const rows=s.rows.slice(); rows[s.index]=row;
+    return {rows,audit:false};
+  }
+  labData.order.forEach((_,i)=>edit("report"+i,v=>{
+    const row=s.rows[s.index].slice(); row[i]=v; return updateRow(row);
+  }));
+  bind("eraseCross",()=>updateRow(s.rows[s.index].map(()=>"100")));
+  bind("originalRanks",()=>({rows:start().rows,index:1,audit:false}));
+  bind("reveal",()=>({audit:!s.audit}));
+  byId("send").addEventListener("click",()=>{
+    const answers=s.rows.map(decode);
+    if (!answers.every(a=>a?.estimate)) return;
+    apply({...resetSolvers(answers.map(a=>a.estimate)),lam:1});
+    location.hash="dial";
+    byId("dial").focus({preventScroll:true});
+    byId("dial").scrollIntoView();
+  });
+  select("factor",v=>({factor:+v}));
+  edit("epsilon",v=>({epsilon:v}));
+  bind("equal",()=>({equal:!s.equal}));
+  bind("tooLoud",()=>({epsilon:"0.09",equal:false}));
+  bind("noiseReset",()=>({factor:2,epsilon:start().epsilon,equal:false}));
+  select("modes",v=>({g:+v}));
+  select("unitsChoice",v=>({units:v}));
+  bind("changeUnits",()=>({units:s.units==="raw"?"unit":"raw"}));
+  edit("penalty",v=>({penalty:v}));
+  bind("safe",()=>({penalty:String(Math.floor(ratio(...bounds()[1]))+1)}));
+  bind("resetUnit",()=>({g:1,units:"raw",penalty:"1"}));
+  document.querySelector(".rail .reset").addEventListener("click",()=>apply(start()));
+  window.addEventListener("popstate",e=>{
+    moving=false;
+    if (e.state?.tomography) { s=e.state.tomography; render(); }
+    else remember(false);
+  });
+  if (history.state?.tomography) s=history.state.tomography;
+  render();
+  remember(false);
+  document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>
