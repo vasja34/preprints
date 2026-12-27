@@ -1,0 +1,560 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Lemma 11.2,16,A fixed set reconstructing every channel,FourChannels.Quad.rev,definition,src/lean/FourChannels/Addresses.lean,16,FourChannels
+Lemma 11.2,16,A fixed set reconstructing every channel,FourChannels.reversal,definition,src/lean/FourChannels/Addresses.lean,18,FourChannels
+Lemma 11.2,16,A fixed set reconstructing every channel,FourChannels.Observes,definition,src/lean/FourChannels/Addresses.lean,21,FourChannels
+Lemma 11.2,16,A fixed set reconstructing every channel,FourChannels.upper,definition,src/lean/FourChannels/Addresses.lean,26,FourChannels
+Lemma 11.2,16,A fixed set reconstructing every channel,FourChannels.diagonalIndices,definition,src/lean/FourChannels/Addresses.lean,29,FourChannels
+Lemma 11.2,16,A fixed set reconstructing every channel,FourChannels.omitted,definition,src/lean/FourChannels/Addresses.lean,32,FourChannels
+Lemma 11.2,16,A fixed set reconstructing every channel,FourChannels.addresses,definition,src/lean/FourChannels/Addresses.lean,35,FourChannels
+Lemma 11.2,16,A fixed set reconstructing every channel,FourChannels.upper_mem,theorem,src/lean/FourChannels/Addresses.lean,37,FourChannels
+Lemma 11.2,16,A fixed set reconstructing every channel,FourChannels.omitted_mem,theorem,src/lean/FourChannels/Addresses.lean,40,FourChannels
+Lemma 11.2,16,A fixed set reconstructing every channel,FourChannels.address_mem,theorem,src/lean/FourChannels/Addresses.lean,46,FourChannels
+Lemma 11.2,16,A fixed set reconstructing every channel,FourChannels.count_diagonal,theorem,src/lean/FourChannels/Addresses.lean,51,FourChannels
+Lemma 11.2,16,A fixed set reconstructing every channel,FourChannels.count_upper,theorem,src/lean/FourChannels/Addresses.lean,67,FourChannels
+Lemma 11.2,16,A fixed set reconstructing every channel,FourChannels.count_addresses,theorem,src/lean/FourChannels/Addresses.lean,90,FourChannels
+Lemma 11.2,16,A fixed set reconstructing every channel,FourChannels.complete_addresses,theorem,src/lean/FourChannels/Addresses.lean,108,FourChannels
+Lemma 7.3,10,Isolating a cube edge and generating its conjugates,FourChannels.Bit,definition,src/lean/FourChannels/Bits.lean,11,FourChannels
+Lemma 7.3,10,Isolating a cube edge and generating its conjugates,FourChannels.Box,definition,src/lean/FourChannels/Bits.lean,12,FourChannels
+Lemma 7.3,10,Isolating a cube edge and generating its conjugates,FourChannels.bitLabel,definition,src/lean/FourChannels/Bits.lean,14,FourChannels
+Lemma 7.3,10,Isolating a cube edge and generating its conjugates,FourChannels.bit_label,theorem,src/lean/FourChannels/Bits.lean,17,FourChannels
+Lemma 7.3,10,Isolating a cube edge and generating its conjugates,FourChannels.bitShift,definition,src/lean/FourChannels/Bits.lean,21,FourChannels
+Lemma 7.3,10,Isolating a cube edge and generating its conjugates,FourChannels.rotate,definition,src/lean/FourChannels/Bits.lean,23,FourChannels
+Lemma 7.3,10,Isolating a cube edge and generating its conjugates,FourChannels.flip,definition,src/lean/FourChannels/Bits.lean,26,FourChannels
+Lemma 7.3,10,Isolating a cube edge and generating its conjugates,FourChannels.first,definition,src/lean/FourChannels/Bits.lean,27,FourChannels
+Lemma 7.3,10,Isolating a cube edge and generating its conjugates,FourChannels.edge,definition,src/lean/FourChannels/Bits.lean,28,FourChannels
+Lemma 7.3,10,Isolating a cube edge and generating its conjugates,FourChannels.cube_rotate,theorem,src/lean/FourChannels/Bits.lean,30,FourChannels
+Lemma 7.3,10,Isolating a cube edge and generating its conjugates,FourChannels.cube_first,theorem,src/lean/FourChannels/Bits.lean,38,FourChannels
+Lemma 7.3,10,Isolating a cube edge and generating its conjugates,FourChannels.get_flip,theorem,src/lean/FourChannels/Bits.lean,43,FourChannels
+Lemma 7.3,10,Isolating a cube edge and generating its conjugates,FourChannels.get_edge,theorem,src/lean/FourChannels/Bits.lean,47,FourChannels
+Lemma 7.3,10,Isolating a cube edge and generating its conjugates,FourChannels.move_swap,theorem,src/lean/FourChannels/Bits.lean,53,FourChannels
+Lemma 7.3,10,Isolating a cube edge and generating its conjugates,FourChannels.join_swaps,theorem,src/lean/FourChannels/Bits.lean,58,FourChannels
+Lemma 7.3,10,Isolating a cube edge and generating its conjugates,FourChannels.bit_group,theorem,src/lean/FourChannels/Bits.lean,69,FourChannels
+Lemma 7.3,10,Isolating a cube edge and generating its conjugates,FourChannels.bit_covers,theorem,src/lean/FourChannels/Bits.lean,98,FourChannels
+Proposition 9.3,12,One shared choice preserves marginals but destroys independence,FourChannels.shared,definition,src/lean/FourChannels/Boundaries.lean,16,FourChannels
+Proposition 9.3,12,One shared choice preserves marginals but destroys independence,FourChannels.halfway,theorem,src/lean/FourChannels/Boundaries.lean,19,FourChannels
+Proposition 9.3,12,One shared choice preserves marginals but destroys independence,FourChannels.discard,definition,src/lean/FourChannels/Boundaries.lean,32,FourChannels
+Proposition 9.3,12,One shared choice preserves marginals but destroys independence,FourChannels.shared_marginal,theorem,src/lean/FourChannels/Boundaries.lean,36,FourChannels
+Proposition 9.3,12,One shared choice preserves marginals but destroys independence,FourChannels.shared_base,theorem,src/lean/FourChannels/Boundaries.lean,41,FourChannels
+Proposition 9.3,12,One shared choice preserves marginals but destroys independence,FourChannels.shared_level,theorem,src/lean/FourChannels/Boundaries.lean,49,FourChannels
+Proposition 9.3,12,One shared choice preserves marginals but destroys independence,FourChannels.shared_not_product,theorem,src/lean/FourChannels/Boundaries.lean,55,FourChannels
+Proposition 9.3,12,One shared choice preserves marginals but destroys independence,FourChannels.correlation_boundary,theorem,src/lean/FourChannels/Boundaries.lean,63,FourChannels
+Proposition 9.4,12,Positivity without complete positivity,FourChannels.transposeTable,definition,src/lean/FourChannels/Boundaries.lean,71,FourChannels
+Proposition 9.4,12,Positivity without complete positivity,FourChannels.transpose_action,theorem,src/lean/FourChannels/Boundaries.lean,74,FourChannels
+Proposition 9.4,12,Positivity without complete positivity,FourChannels.transpose_universal,theorem,src/lean/FourChannels/Boundaries.lean,79,FourChannels
+Proposition 9.4,12,Positivity without complete positivity,FourChannels.positivity_boundary,theorem,src/lean/FourChannels/Boundaries.lean,89,FourChannels
+Lemma 7.1,9,Successor and conditional digit shifts on the square,FourChannels.successor,definition,src/lean/FourChannels/Carry.lean,18,FourChannels
+Lemma 7.1,9,Successor and conditional digit shifts on the square,FourChannels.successor_label,theorem,src/lean/FourChannels/Carry.lean,20,FourChannels
+Lemma 7.1,9,Successor and conditional digit shifts on the square,FourChannels.iterate_label,theorem,src/lean/FourChannels/Carry.lean,24,FourChannels
+Lemma 7.1,9,Successor and conditional digit shifts on the square,FourChannels.single_orbit,theorem,src/lean/FourChannels/Carry.lean,30,FourChannels
+Lemma 7.1,9,Successor and conditional digit shifts on the square,FourChannels.Grid,definition,src/lean/FourChannels/Carry.lean,36,FourChannels
+Lemma 7.1,9,Successor and conditional digit shifts on the square,FourChannels.gridShift,definition,src/lean/FourChannels/Carry.lean,40,FourChannels
+Lemma 7.1,9,Successor and conditional digit shifts on the square,FourChannels.moveX,definition,src/lean/FourChannels/Carry.lean,42,FourChannels
+Lemma 7.1,9,Successor and conditional digit shifts on the square,FourChannels.moveY,definition,src/lean/FourChannels/Carry.lean,43,FourChannels
+Lemma 7.1,9,Successor and conditional digit shifts on the square,FourChannels.exchange,definition,src/lean/FourChannels/Carry.lean,44,FourChannels
+Lemma 7.1,9,Successor and conditional digit shifts on the square,FourChannels.row,definition,src/lean/FourChannels/Carry.lean,46,FourChannels
+Lemma 7.1,9,Successor and conditional digit shifts on the square,FourChannels.column,definition,src/lean/FourChannels/Carry.lean,49,FourChannels
+Lemma 7.1,9,Successor and conditional digit shifts on the square,FourChannels.move_x_apply,theorem,src/lean/FourChannels/Carry.lean,52,FourChannels
+Lemma 7.1,9,Successor and conditional digit shifts on the square,FourChannels.move_y_apply,theorem,src/lean/FourChannels/Carry.lean,53,FourChannels
+Lemma 7.1,9,Successor and conditional digit shifts on the square,FourChannels.exchange_apply,theorem,src/lean/FourChannels/Carry.lean,55,FourChannels
+Lemma 7.1,9,Successor and conditional digit shifts on the square,FourChannels.row_apply,theorem,src/lean/FourChannels/Carry.lean,57,FourChannels
+Lemma 7.1,9,Successor and conditional digit shifts on the square,FourChannels.column_apply,theorem,src/lean/FourChannels/Carry.lean,61,FourChannels
+Lemma 7.1,9,Successor and conditional digit shifts on the square,FourChannels.label_mk,theorem,src/lean/FourChannels/Carry.lean,65,FourChannels
+Lemma 7.1,9,Successor and conditional digit shifts on the square,FourChannels.carry_big,theorem,src/lean/FourChannels/Carry.lean,71,FourChannels
+Lemma 7.1,9,Successor and conditional digit shifts on the square,FourChannels.free_shift,theorem,src/lean/FourChannels/Carry.lean,89,FourChannels
+Lemma 7.1,9,Successor and conditional digit shifts on the square,FourChannels.carry_step,theorem,src/lean/FourChannels/Carry.lean,96,FourChannels
+Lemma 7.1,9,Successor and conditional digit shifts on the square,FourChannels.repeated_move,theorem,src/lean/FourChannels/Carry.lean,115,FourChannels
+Lemma 7.1,9,Successor and conditional digit shifts on the square,FourChannels.repeated_row,theorem,src/lean/FourChannels/Carry.lean,123,FourChannels
+Lemma 7.1,9,Successor and conditional digit shifts on the square,FourChannels.lines,theorem,src/lean/FourChannels/Carry.lean,131,FourChannels
+Example 12.3,18,Numerical rank from the actual joint cell counts,FourChannels.Marked.wordEquiv,definition,src/lean/FourChannels/Cells.lean,15,FourChannels.All
+Example 12.3,18,Numerical rank from the actual joint cell counts,FourChannels.Marked.grouped,definition,src/lean/FourChannels/Cells.lean,24,FourChannels.All
+Example 12.3,18,Numerical rank from the actual joint cell counts,FourChannels.Marked.group_entropy,theorem,src/lean/FourChannels/Cells.lean,27,FourChannels.All
+Example 12.3,18,Numerical rank from the actual joint cell counts,FourChannels.Marked.cellEntropy,definition,src/lean/FourChannels/Cells.lean,45,FourChannels.All
+Example 12.3,18,Numerical rank from the actual joint cell counts,FourChannels.Marked.group_counts,theorem,src/lean/FourChannels/Cells.lean,48,FourChannels.All
+Example 12.3,18,Numerical rank from the actual joint cell counts,FourChannels.Marked.joint_entropy,theorem,src/lean/FourChannels/Cells.lean,77,FourChannels.All
+Example 12.3,18,Numerical rank from the actual joint cell counts,FourChannels.Marked.rank_from_cells,theorem,src/lean/FourChannels/Cells.lean,84,FourChannels.All
+Lemma 3.2,3,"Complete positivity, Kraus factors and coefficient bounds",FourChannels.Kraus,definition,src/lean/FourChannels/Choi.lean,16,FourChannels
+Lemma 3.2,3,"Complete positivity, Kraus factors and coefficient bounds",FourChannels.pos_iff_kraus,theorem,src/lean/FourChannels/Choi.lean,19,FourChannels
+Lemma 3.2,3,"Complete positivity, Kraus factors and coefficient bounds",FourChannels.amplify,definition,src/lean/FourChannels/Choi.lean,37,FourChannels
+Lemma 3.2,3,"Complete positivity, Kraus factors and coefficient bounds",FourChannels.CP,definition,src/lean/FourChannels/Choi.lean,42,FourChannels
+Lemma 3.2,3,"Complete positivity, Kraus factors and coefficient bounds",FourChannels.cp_iff_choi,theorem,src/lean/FourChannels/Choi.lean,46,FourChannels
+Lemma 3.2,3,"Complete positivity, Kraus factors and coefficient bounds",FourChannels.channel_iff,theorem,src/lean/FourChannels/Choi.lean,72,FourChannels
+Lemma 3.2,3,"Complete positivity, Kraus factors and coefficient bounds",FourChannels.Channel.gram,theorem,src/lean/FourChannels/Choi.lean,82,FourChannels
+Lemma 3.2,3,"Complete positivity, Kraus factors and coefficient bounds",FourChannels.Channel.diagonal,theorem,src/lean/FourChannels/Choi.lean,88,FourChannels
+Lemma 3.2,3,"Complete positivity, Kraus factors and coefficient bounds",FourChannels.Channel.total,theorem,src/lean/FourChannels/Choi.lean,92,FourChannels
+Lemma 3.2,3,"Complete positivity, Kraus factors and coefficient bounds",FourChannels.Channel.minor,theorem,src/lean/FourChannels/Choi.lean,98,FourChannels
+Lemma 3.2,3,"Complete positivity, Kraus factors and coefficient bounds",FourChannels.Channel.diag_le,theorem,src/lean/FourChannels/Choi.lean,106,FourChannels
+Lemma 3.2,3,"Complete positivity, Kraus factors and coefficient bounds",FourChannels.Channel.row_le,theorem,src/lean/FourChannels/Choi.lean,110,FourChannels
+Lemma 3.2,3,"Complete positivity, Kraus factors and coefficient bounds",FourChannels.Channel.bounded,theorem,src/lean/FourChannels/Choi.lean,113,FourChannels
+Lemma 3.2,3,"Complete positivity, Kraus factors and coefficient bounds",FourChannels.Channel.large,theorem,src/lean/FourChannels/Choi.lean,117,FourChannels
+Theorem 10.1,14,Entrywise estimates under exact product structure,FourChannels.stable_patterns,theorem,src/lean/FourChannels/Classification.lean,12,FourChannels
+Theorem 10.1,14,Entrywise estimates under exact product structure,FourChannels.loss_nonneg,theorem,src/lean/FourChannels/Classification.lean,42,FourChannels
+Theorem 10.1,14,Entrywise estimates under exact product structure,FourChannels.allowance_nonneg,theorem,src/lean/FourChannels/Classification.lean,48,FourChannels
+Theorem 10.1,14,Entrywise estimates under exact product structure,FourChannels.zero_radius,theorem,src/lean/FourChannels/Classification.lean,52,FourChannels
+Theorem 10.1,14,Entrywise estimates under exact product structure,FourChannels.stable_shift,theorem,src/lean/FourChannels/Classification.lean,57,FourChannels
+Theorem 4.2,4,One test on the base map and its powers,FourChannels.cyclic_iff_four,theorem,src/lean/FourChannels/Classification.lean,62,FourChannels
+Theorem 4.2,4,One test on the base map and its powers,FourChannels.cyclic_iff_all,theorem,src/lean/FourChannels/Classification.lean,71,FourChannels
+Theorem 4.2,4,One test on the base map and its powers,FourChannels.matrix_test,theorem,src/lean/FourChannels/Classification.lean,77,FourChannels
+Theorem 10.1,14,Entrywise estimates under exact product structure,FourChannels.stable_swaps,theorem,src/lean/FourChannels/Classification.lean,98,FourChannels
+Theorem 7.4,10,Two bit transpositions suffice,FourChannels.two_swaps,theorem,src/lean/FourChannels/Classification.lean,106,FourChannels
+Proposition 8.3,12,Composition of the four survivors,FourChannels.after,definition,src/lean/FourChannels/Composition.lean,12,FourChannels
+Proposition 8.3,12,Composition of the four survivors,FourChannels.composition_laws,theorem,src/lean/FourChannels/Composition.lean,19,FourChannels
+Proposition 8.3,12,Composition of the four survivors,FourChannels.composition,theorem,src/lean/FourChannels/Composition.lean,24,FourChannels
+Theorem 10.8,15,Uniform stability on a connected parameter space,FourChannels.shapes_separate,theorem,src/lean/FourChannels/Continuous.lean,13,FourChannels
+Theorem 10.8,15,Uniform stability on a connected parameter space,FourChannels.split_labels,theorem,src/lean/FourChannels/Continuous.lean,21,FourChannels
+Theorem 10.8,15,Uniform stability on a connected parameter space,FourChannels.bound,definition,src/lean/FourChannels/Continuous.lean,40,FourChannels
+Theorem 10.8,15,Uniform stability on a connected parameter space,FourChannels.bound_gap,theorem,src/lean/FourChannels/Continuous.lean,42,FourChannels
+Theorem 10.8,15,Uniform stability on a connected parameter space,FourChannels.closeTo,definition,src/lean/FourChannels/Continuous.lean,53,FourChannels
+Theorem 10.8,15,Uniform stability on a connected parameter space,FourChannels.unique_near,theorem,src/lean/FourChannels/Continuous.lean,56,FourChannels
+Theorem 10.8,15,Uniform stability on a connected parameter space,FourChannels.continuous_rigidity,theorem,src/lean/FourChannels/Continuous.lean,67,FourChannels
+Theorem 10.8,15,Uniform stability on a connected parameter space,FourChannels.exact_rigidity,theorem,src/lean/FourChannels/Continuous.lean,93,FourChannels
+Theorem 10.8,15,Uniform stability on a connected parameter space,FourChannels.escape,theorem,src/lean/FourChannels/Continuous.lean,100,FourChannels
+Theorem 9.8,13,Complete lists for weaker positivity and two binary copies,FourChannels.four_count,theorem,src/lean/FourChannels/Counts.lean,13,FourChannels
+Theorem 9.8,13,Complete lists for weaker positivity and two binary copies,FourChannels.insert_count,theorem,src/lean/FourChannels/Counts.lean,19,FourChannels
+Theorem 9.8,13,Complete lists for weaker positivity and two binary copies,FourChannels.five_count,theorem,src/lean/FourChannels/Counts.lean,25,FourChannels
+Theorem 9.8,13,Complete lists for weaker positivity and two binary copies,FourChannels.seven_count,theorem,src/lean/FourChannels/Counts.lean,28,FourChannels
+Theorem 9.8,13,Complete lists for weaker positivity and two binary copies,FourChannels.coin_outside,theorem,src/lean/FourChannels/Counts.lean,37,FourChannels
+Theorem 9.8,13,Complete lists for weaker positivity and two binary copies,FourChannels.binary_counts,theorem,src/lean/FourChannels/Counts.lean,42,FourChannels
+Theorem 9.8,13,Complete lists for weaker positivity and two binary copies,FourChannels.successor_counts,theorem,src/lean/FourChannels/Counts.lean,53,FourChannels
+Theorem 11.6,17,"Exact coverage, four-address alternatives and arbitrary finite target lists",FourChannels.seen,definition,src/lean/FourChannels/Coverage.lean,18,FourChannels
+Theorem 11.6,17,"Exact coverage, four-address alternatives and arbitrary finite target lists",FourChannels.CoversEntries,definition,src/lean/FourChannels/Coverage.lean,20,FourChannels
+Theorem 11.6,17,"Exact coverage, four-address alternatives and arbitrary finite target lists",FourChannels.Observes.seen_entry,theorem,src/lean/FourChannels/Coverage.lean,24,FourChannels
+Theorem 11.6,17,"Exact coverage, four-address alternatives and arbitrary finite target lists",FourChannels.covers_complete,theorem,src/lean/FourChannels/Coverage.lean,34,FourChannels
+Theorem 11.6,17,"Exact coverage, four-address alternatives and arbitrary finite target lists",FourChannels.Sparse,inductive,src/lean/FourChannels/Coverage.lean,49,FourChannels
+Theorem 11.6,17,"Exact coverage, four-address alternatives and arbitrary finite target lists",FourChannels.mark,definition,src/lean/FourChannels/Coverage.lean,56,FourChannels
+Theorem 11.6,17,"Exact coverage, four-address alternatives and arbitrary finite target lists",FourChannels.mark_rev,theorem,src/lean/FourChannels/Coverage.lean,59,FourChannels
+Theorem 11.6,17,"Exact coverage, four-address alternatives and arbitrary finite target lists",FourChannels.mark_hidden,theorem,src/lean/FourChannels/Coverage.lean,66,FourChannels
+Theorem 11.6,17,"Exact coverage, four-address alternatives and arbitrary finite target lists",FourChannels.uncovered_off,theorem,src/lean/FourChannels/Coverage.lean,72,FourChannels
+Theorem 11.6,17,"Exact coverage, four-address alternatives and arbitrary finite target lists",FourChannels.uncovered_diag,theorem,src/lean/FourChannels/Coverage.lean,93,FourChannels
+Theorem 11.6,17,"Exact coverage, four-address alternatives and arbitrary finite target lists",FourChannels.sparse_direction,theorem,src/lean/FourChannels/Coverage.lean,126,FourChannels
+Theorem 11.6,17,"Exact coverage, four-address alternatives and arbitrary finite target lists",FourChannels.sparse_ambiguity,theorem,src/lean/FourChannels/Coverage.lean,138,FourChannels
+Theorem 11.6,17,"Exact coverage, four-address alternatives and arbitrary finite target lists",FourChannels.Determines,definition,src/lean/FourChannels/Coverage.lean,155,FourChannels
+Theorem 11.6,17,"Exact coverage, four-address alternatives and arbitrary finite target lists",FourChannels.Distinguishes,definition,src/lean/FourChannels/Coverage.lean,158,FourChannels
+Theorem 11.6,17,"Exact coverage, four-address alternatives and arbitrary finite target lists",FourChannels.CertifiesMixed,definition,src/lean/FourChannels/Coverage.lean,161,FourChannels
+Theorem 11.6,17,"Exact coverage, four-address alternatives and arbitrary finite target lists",FourChannels.coverage_iff,theorem,src/lean/FourChannels/Coverage.lean,164,FourChannels
+Theorem 11.6,17,"Exact coverage, four-address alternatives and arbitrary finite target lists",FourChannels.coverage_on_mixed,theorem,src/lean/FourChannels/Coverage.lean,180,FourChannels
+Theorem 11.6,17,"Exact coverage, four-address alternatives and arbitrary finite target lists",FourChannels.compareList,definition,src/lean/FourChannels/Coverage.lean,192,FourChannels
+Theorem 11.6,17,"Exact coverage, four-address alternatives and arbitrary finite target lists",FourChannels.fixed_list,theorem,src/lean/FourChannels/Coverage.lean,196,FourChannels
+Theorem 11.6,17,"Exact coverage, four-address alternatives and arbitrary finite target lists",FourChannels.address_coverage,theorem,src/lean/FourChannels/Coverage.lean,215,FourChannels
+Theorem 11.6,17,"Exact coverage, four-address alternatives and arbitrary finite target lists",FourChannels.optimal_list,theorem,src/lean/FourChannels/Coverage.lean,224,FourChannels
+Theorem 11.5,16,Adaptive transcripts and the sharp verification count,FourChannels.Policy,definition,src/lean/FourChannels/Decision.lean,17,FourChannels
+Theorem 11.5,16,Adaptive transcripts and the sharp verification count,FourChannels.Run,inductive,src/lean/FourChannels/Decision.lean,19,FourChannels
+Theorem 11.5,16,Adaptive transcripts and the sharp verification count,FourChannels.Run.unique,theorem,src/lean/FourChannels/Decision.lean,26,FourChannels
+Theorem 11.5,16,Adaptive transcripts and the sharp verification count,FourChannels.Run.transfer,theorem,src/lean/FourChannels/Decision.lean,39,FourChannels
+Theorem 11.5,16,Adaptive transcripts and the sharp verification count,FourChannels.fixed,definition,src/lean/FourChannels/Decision.lean,47,FourChannels
+Theorem 11.5,16,Adaptive transcripts and the sharp verification count,FourChannels.fixed_run,theorem,src/lean/FourChannels/Decision.lean,51,FourChannels
+Theorem 11.5,16,Adaptive transcripts and the sharp verification count,FourChannels.Solves,definition,src/lean/FourChannels/Decision.lean,66,FourChannels
+Theorem 11.5,16,Adaptive transcripts and the sharp verification count,FourChannels.adaptive_lower,theorem,src/lean/FourChannels/Decision.lean,70,FourChannels
+Theorem 11.5,16,Adaptive transcripts and the sharp verification count,FourChannels.compareStandards,definition,src/lean/FourChannels/Decision.lean,86,FourChannels
+Theorem 11.5,16,Adaptive transcripts and the sharp verification count,FourChannels.verifier,definition,src/lean/FourChannels/Decision.lean,89,FourChannels
+Theorem 11.5,16,Adaptive transcripts and the sharp verification count,FourChannels.fixed_decides,theorem,src/lean/FourChannels/Decision.lean,91,FourChannels
+Theorem 11.5,16,Adaptive transcripts and the sharp verification count,FourChannels.fixed_upper,theorem,src/lean/FourChannels/Decision.lean,101,FourChannels
+Theorem 11.5,16,Adaptive transcripts and the sharp verification count,FourChannels.verification_optimal,theorem,src/lean/FourChannels/Decision.lean,114,FourChannels
+Lemma 9.1,12,"Mixtures, basis resets and the single-copy obstruction",FourChannels.mix,definition,src/lean/FourChannels/Devices.lean,13,FourChannels
+Lemma 9.1,12,"Mixtures, basis resets and the single-copy obstruction",FourChannels.relabel,definition,src/lean/FourChannels/Devices.lean,15,FourChannels
+Lemma 9.1,12,"Mixtures, basis resets and the single-copy obstruction",FourChannels.prepare,definition,src/lean/FourChannels/Devices.lean,18,FourChannels
+Lemma 9.1,12,"Mixtures, basis resets and the single-copy obstruction",FourChannels.mix_channel,theorem,src/lean/FourChannels/Devices.lean,21,FourChannels
+Lemma 9.1,12,"Mixtures, basis resets and the single-copy obstruction",FourChannels.relabel_channel,theorem,src/lean/FourChannels/Devices.lean,33,FourChannels
+Lemma 9.1,12,"Mixtures, basis resets and the single-copy obstruction",FourChannels.prepare_channel,theorem,src/lean/FourChannels/Devices.lean,45,FourChannels
+Lemma 9.1,12,"Mixtures, basis resets and the single-copy obstruction",FourChannels.relabel_action,theorem,src/lean/FourChannels/Devices.lean,60,FourChannels
+Lemma 9.1,12,"Mixtures, basis resets and the single-copy obstruction",FourChannels.power_one,theorem,src/lean/FourChannels/Devices.lean,66,FourChannels
+Lemma 9.1,12,"Mixtures, basis resets and the single-copy obstruction",FourChannels.singletonWord,definition,src/lean/FourChannels/Devices.lean,69,FourChannels
+Lemma 9.1,12,"Mixtures, basis resets and the single-copy obstruction",FourChannels.one_copy,theorem,src/lean/FourChannels/Devices.lean,73,FourChannels
+Lemma 9.1,12,"Mixtures, basis resets and the single-copy obstruction",FourChannels.partialDephase,definition,src/lean/FourChannels/Devices.lean,83,FourChannels
+Lemma 9.1,12,"Mixtures, basis resets and the single-copy obstruction",FourChannels.one_obstruction,theorem,src/lean/FourChannels/Devices.lean,86,FourChannels
+Lemma 9.1,12,"Mixtures, basis resets and the single-copy obstruction",FourChannels.applyAll,definition,src/lean/FourChannels/Devices.lean,98,FourChannels
+Lemma 9.1,12,"Mixtures, basis resets and the single-copy obstruction",FourChannels.relabel_power,theorem,src/lean/FourChannels/Devices.lean,103,FourChannels
+Lemma 9.1,12,"Mixtures, basis resets and the single-copy obstruction",FourChannels.prepare_power,theorem,src/lean/FourChannels/Devices.lean,111,FourChannels
+Lemma 9.1,12,"Mixtures, basis resets and the single-copy obstruction",FourChannels.prepare_fixed,theorem,src/lean/FourChannels/Devices.lean,119,FourChannels
+Lemma 9.1,12,"Mixtures, basis resets and the single-copy obstruction",FourChannels.relabel_commute,theorem,src/lean/FourChannels/Devices.lean,125,FourChannels
+Lemma 3.1,3,"Matrix units, trace and permutation conjugation",FourChannels.Quad,inductive,src/lean/FourChannels/Entries.lean,18,FourChannels
+Lemma 3.1,3,"Matrix units, trace and permutation conjugation",FourChannels.Table,definition,src/lean/FourChannels/Entries.lean,25,FourChannels
+Lemma 3.1,3,"Matrix units, trace and permutation conjugation",FourChannels.Quad.map,definition,src/lean/FourChannels/Entries.lean,29,FourChannels
+Lemma 3.1,3,"Matrix units, trace and permutation conjugation",FourChannels.Quad.map_map,theorem,src/lean/FourChannels/Entries.lean,31,FourChannels
+Lemma 3.1,3,"Matrix units, trace and permutation conjugation",FourChannels.Quad.map_id,theorem,src/lean/FourChannels/Entries.lean,34,FourChannels
+Lemma 3.1,3,"Matrix units, trace and permutation conjugation",FourChannels.Quad.zip,definition,src/lean/FourChannels/Entries.lean,36,FourChannels
+Lemma 3.1,3,"Matrix units, trace and permutation conjugation",FourChannels.Quad.diag,definition,src/lean/FourChannels/Entries.lean,39,FourChannels
+Lemma 3.1,3,"Matrix units, trace and permutation conjugation",FourChannels.Quad.const,definition,src/lean/FourChannels/Entries.lean,40,FourChannels
+Lemma 3.1,3,"Matrix units, trace and permutation conjugation",FourChannels.quad_card,theorem,src/lean/FourChannels/Entries.lean,42,FourChannels
+Lemma 3.1,3,"Matrix units, trace and permutation conjugation",FourChannels.Same,definition,src/lean/FourChannels/Entries.lean,49,FourChannels
+Lemma 3.1,3,"Matrix units, trace and permutation conjugation",FourChannels.Covariant,definition,src/lean/FourChannels/Entries.lean,54,FourChannels
+Lemma 3.1,3,"Matrix units, trace and permutation conjugation",FourChannels.symmetry,definition,src/lean/FourChannels/Entries.lean,56,FourChannels
+Lemma 3.1,3,"Matrix units, trace and permutation conjugation",FourChannels.act,definition,src/lean/FourChannels/Entries.lean,62,FourChannels
+Lemma 3.1,3,"Matrix units, trace and permutation conjugation",FourChannels.act_entry,theorem,src/lean/FourChannels/Entries.lean,65,FourChannels
+Lemma 3.1,3,"Matrix units, trace and permutation conjugation",FourChannels.operate,definition,src/lean/FourChannels/Entries.lean,71,FourChannels
+Lemma 3.1,3,"Matrix units, trace and permutation conjugation",FourChannels.operate_entry,theorem,src/lean/FourChannels/Entries.lean,80,FourChannels
+Lemma 3.1,3,"Matrix units, trace and permutation conjugation",FourChannels.operate_unit,theorem,src/lean/FourChannels/Entries.lean,85,FourChannels
+Lemma 3.1,3,"Matrix units, trace and permutation conjugation",FourChannels.entries,definition,src/lean/FourChannels/Entries.lean,89,FourChannels
+Lemma 3.1,3,"Matrix units, trace and permutation conjugation",FourChannels.entries_operate,theorem,src/lean/FourChannels/Entries.lean,92,FourChannels
+Lemma 3.1,3,"Matrix units, trace and permutation conjugation",FourChannels.operate_entries,theorem,src/lean/FourChannels/Entries.lean,96,FourChannels
+Lemma 3.1,3,"Matrix units, trace and permutation conjugation",FourChannels.act_unit,theorem,src/lean/FourChannels/Entries.lean,109,FourChannels
+Lemma 3.1,3,"Matrix units, trace and permutation conjugation",FourChannels.covariant_iff,theorem,src/lean/FourChannels/Entries.lean,114,FourChannels
+Lemma 3.1,3,"Matrix units, trace and permutation conjugation",FourChannels.choi,definition,src/lean/FourChannels/Entries.lean,130,FourChannels
+Lemma 3.1,3,"Matrix units, trace and permutation conjugation",FourChannels.TP,definition,src/lean/FourChannels/Entries.lean,133,FourChannels
+Lemma 3.1,3,"Matrix units, trace and permutation conjugation",FourChannels.Channel,inductive,src/lean/FourChannels/Entries.lean,135,FourChannels
+Lemma 3.1,3,"Matrix units, trace and permutation conjugation",FourChannels.tp_iff_trace,theorem,src/lean/FourChannels/Entries.lean,139,FourChannels
+Lemma 8.1,11,A common nonzero weight from trace and the pair rule,FourChannels.active,definition,src/lean/FourChannels/Exact.lean,14,FourChannels
+Lemma 8.1,11,A common nonzero weight from trace and the pair rule,FourChannels.Invariant,definition,src/lean/FourChannels/Exact.lean,16,FourChannels
+Lemma 8.1,11,A common nonzero weight from trace and the pair rule,FourChannels.invariant_zero,theorem,src/lean/FourChannels/Exact.lean,18,FourChannels
+Lemma 8.1,11,A common nonzero weight from trace and the pair rule,FourChannels.invariant_all,theorem,src/lean/FourChannels/Exact.lean,22,FourChannels
+Lemma 8.1,11,A common nonzero weight from trace and the pair rule,FourChannels.tick_patterns,theorem,src/lean/FourChannels/Exact.lean,31,FourChannels
+Lemma 8.1,11,A common nonzero weight from trace and the pair rule,FourChannels.Flat,inductive,src/lean/FourChannels/Exact.lean,41,FourChannels
+Lemma 8.1,11,A common nonzero weight from trace and the pair rule,FourChannels.diagonal_witness,theorem,src/lean/FourChannels/Exact.lean,46,FourChannels
+Lemma 8.1,11,A common nonzero weight from trace and the pair rule,FourChannels.flat_from_pairs,theorem,src/lean/FourChannels/Exact.lean,52,FourChannels
+Lemma 8.1,11,A common nonzero weight from trace and the pair rule,FourChannels.flat_from_cube,theorem,src/lean/FourChannels/Exact.lean,67,FourChannels
+Lemma 8.1,11,A common nonzero weight from trace and the pair rule,FourChannels.Flat.value,theorem,src/lean/FourChannels/Exact.lean,86,FourChannels
+Lemma 8.1,11,A common nonzero weight from trace and the pair rule,FourChannels.Flat.same,theorem,src/lean/FourChannels/Exact.lean,89,FourChannels
+Lemma 8.1,11,A common nonzero weight from trace and the pair rule,FourChannels.Flat.equal_letter,theorem,src/lean/FourChannels/Exact.lean,92,FourChannels
+Lemma 8.1,11,A common nonzero weight from trace and the pair rule,FourChannels.Flat.off_trace,theorem,src/lean/FourChannels/Exact.lean,95,FourChannels
+Lemma 8.1,11,A common nonzero weight from trace and the pair rule,FourChannels.Flat.coarser,theorem,src/lean/FourChannels/Exact.lean,112,FourChannels
+Lemma 8.1,11,A common nonzero weight from trace and the pair rule,FourChannels.Flat.diagonal_contrast,theorem,src/lean/FourChannels/Exact.lean,115,FourChannels
+Lemma 8.1,11,A common nonzero weight from trace and the pair rule,FourChannels.NoFour,definition,src/lean/FourChannels/Exact.lean,121,FourChannels
+Lemma 8.1,11,A common nonzero weight from trace and the pair rule,FourChannels.no_four_square,theorem,src/lean/FourChannels/Exact.lean,124,FourChannels
+Lemma 8.1,11,A common nonzero weight from trace and the pair rule,FourChannels.no_four_cube,theorem,src/lean/FourChannels/Exact.lean,130,FourChannels
+Example 12.1,17,The two transitions and the exact rejection,FourChannels.Examples.biased,definition,src/lean/FourChannels/Examples.lean,14,FourChannels.All
+Example 12.1,17,The two transitions and the exact rejection,FourChannels.Examples.biased_channel,theorem,src/lean/FourChannels/Examples.lean,16,FourChannels.All
+Example 12.1,17,The two transitions and the exact rejection,FourChannels.Examples.start,definition,src/lean/FourChannels/Examples.lean,18,FourChannels.All
+Example 12.1,17,The two transitions and the exact rejection,FourChannels.Examples.later,definition,src/lean/FourChannels/Examples.lean,19,FourChannels.All
+Example 12.1,17,The two transitions and the exact rejection,FourChannels.Examples.tick_pair,theorem,src/lean/FourChannels/Examples.lean,21,FourChannels.All
+Example 12.1,17,The two transitions and the exact rejection,FourChannels.Examples.diagonal_flip,theorem,src/lean/FourChannels/Examples.lean,23,FourChannels.All
+Example 12.1,17,The two transitions and the exact rejection,FourChannels.Examples.early_value,theorem,src/lean/FourChannels/Examples.lean,27,FourChannels.All
+Example 12.1,17,The two transitions and the exact rejection,FourChannels.Examples.late_value,theorem,src/lean/FourChannels/Examples.lean,32,FourChannels.All
+Example 12.1,17,The two transitions and the exact rejection,FourChannels.Examples.bias_rejected,theorem,src/lean/FourChannels/Examples.lean,38,FourChannels.All
+Example 12.2,18,Two matching answers and the cost of certification,FourChannels.Examples.tied_answers,theorem,src/lean/FourChannels/Examples.lean,45,FourChannels.All
+Example 12.2,18,Two matching answers and the cost of certification,FourChannels.Examples.seven_addresses,theorem,src/lean/FourChannels/Examples.lean,52,FourChannels.All
+Example 12.2,18,Two matching answers and the cost of certification,FourChannels.Examples.larger_table,theorem,src/lean/FourChannels/Examples.lean,57,FourChannels.All
+Example 12.2,18,Two matching answers and the cost of certification,FourChannels.Examples.tick_count,theorem,src/lean/FourChannels/Examples.lean,62,FourChannels.All
+Lemma 7.1,9,One controlled shift and one fixed label,FourChannels.Examples.column_at_six,theorem,src/lean/FourChannels/Examples.lean,64,FourChannels.All
+Lemma 7.1,9,One controlled shift and one fixed label,FourChannels.Examples.adjacent_fixed,theorem,src/lean/FourChannels/Examples.lean,66,FourChannels.All
+Proposition 9.3,12,One common choice versus two independent choices,FourChannels.Examples.common_choice,theorem,src/lean/FourChannels/Examples.lean,68,FourChannels.All
+Proposition 3.4,4,Multiplicativity on all matrices and consistency of arities,FourChannels.Chain,definition,src/lean/FourChannels/Families.lean,15,FourChannels
+Proposition 3.4,4,Multiplicativity on all matrices and consistency of arities,FourChannels.Mat,definition,src/lean/FourChannels/Families.lean,16,FourChannels
+Proposition 3.4,4,Multiplicativity on all matrices and consistency of arities,FourChannels.join,definition,src/lean/FourChannels/Families.lean,18,FourChannels
+Proposition 3.4,4,Multiplicativity on all matrices and consistency of arities,FourChannels.splitEntries,definition,src/lean/FourChannels/Families.lean,21,FourChannels
+Proposition 3.4,4,Multiplicativity on all matrices and consistency of arities,FourChannels.times,definition,src/lean/FourChannels/Families.lean,24,FourChannels
+Proposition 3.4,4,Multiplicativity on all matrices and consistency of arities,FourChannels.times_apply,theorem,src/lean/FourChannels/Families.lean,28,FourChannels
+Proposition 3.4,4,Multiplicativity on all matrices and consistency of arities,FourChannels.join_surjective,theorem,src/lean/FourChannels/Families.lean,33,FourChannels
+Proposition 3.4,4,Multiplicativity on all matrices and consistency of arities,FourChannels.split_power,theorem,src/lean/FourChannels/Families.lean,40,FourChannels
+Proposition 3.4,4,Multiplicativity on all matrices and consistency of arities,FourChannels.times_unit,theorem,src/lean/FourChannels/Families.lean,49,FourChannels
+Proposition 3.4,4,Multiplicativity on all matrices and consistency of arities,FourChannels.independent,definition,src/lean/FourChannels/Families.lean,59,FourChannels
+Proposition 3.4,4,Multiplicativity on all matrices and consistency of arities,FourChannels.split_iff,theorem,src/lean/FourChannels/Families.lean,63,FourChannels
+Proposition 3.4,4,Multiplicativity on all matrices and consistency of arities,FourChannels.Family,inductive,src/lean/FourChannels/Families.lean,99,FourChannels
+Proposition 3.4,4,Multiplicativity on all matrices and consistency of arities,FourChannels.family_iff,theorem,src/lean/FourChannels/Families.lean,103,FourChannels
+Theorem 5.8,7,The same channel label for every positive arity,FourChannels.classify_family,theorem,src/lean/FourChannels/Families.lean,122,FourChannels
+Theorem 5.7,7,Four necessary pairs and six ranks for the full orbit,FourChannels.Marked.Pair,inductive,src/lean/FourChannels/Features.lean,12,FourChannels
+Theorem 5.7,7,Four necessary pairs and six ranks for the full orbit,FourChannels.Marked.four,definition,src/lean/FourChannels/Features.lean,18,FourChannels
+Theorem 5.7,7,Four necessary pairs and six ranks for the full orbit,FourChannels.Marked.four_size,theorem,src/lean/FourChannels/Features.lean,20,FourChannels
+Theorem 5.7,7,Four necessary pairs and six ranks for the full orbit,FourChannels.Marked.feature,definition,src/lean/FourChannels/Features.lean,24,FourChannels
+Theorem 5.7,7,Four necessary pairs and six ranks for the full orbit,FourChannels.Marked.matchOn,definition,src/lean/FourChannels/Features.lean,32,FourChannels
+Theorem 5.7,7,Four necessary pairs and six ranks for the full orbit,FourChannels.Marked.factors,definition,src/lean/FourChannels/Features.lean,35,FourChannels
+Theorem 5.7,7,Four necessary pairs and six ranks for the full orbit,FourChannels.Marked.factors.mono,theorem,src/lean/FourChannels/Features.lean,38,FourChannels
+Theorem 5.7,7,Four necessary pairs and six ranks for the full orbit,FourChannels.Marked.recover,definition,src/lean/FourChannels/Features.lean,43,FourChannels
+Theorem 5.7,7,Four necessary pairs and six ranks for the full orbit,FourChannels.Marked.feature_orbit,theorem,src/lean/FourChannels/Features.lean,52,FourChannels
+Theorem 5.7,7,Four necessary pairs and six ranks for the full orbit,FourChannels.Marked.six_iff_invariant,theorem,src/lean/FourChannels/Features.lean,63,FourChannels
+Theorem 5.7,7,Four necessary pairs and six ranks for the full orbit,FourChannels.Marked.recover_all,theorem,src/lean/FourChannels/Features.lean,68,FourChannels
+Theorem 5.7,7,Four necessary pairs and six ranks for the full orbit,FourChannels.Marked.four_enough,theorem,src/lean/FourChannels/Features.lean,74,FourChannels
+Theorem 5.7,7,Four necessary pairs and six ranks for the full orbit,FourChannels.Marked.omitted,theorem,src/lean/FourChannels/Features.lean,83,FourChannels
+Theorem 5.7,7,Four necessary pairs and six ranks for the full orbit,FourChannels.Marked.precisely_four,theorem,src/lean/FourChannels/Features.lean,87,FourChannels
+Lemma 7.2,9,Three corners and coverage by even permutations,FourChannels.covers_of_alternating,theorem,src/lean/FourChannels/Grid.lean,15,FourChannels
+Lemma 7.2,9,Three corners and coverage by even permutations,FourChannels.block_move,theorem,src/lean/FourChannels/Grid.lean,41,FourChannels
+Lemma 7.2,9,Three corners and coverage by even permutations,FourChannels.primitive_lines,theorem,src/lean/FourChannels/Grid.lean,50,FourChannels
+Lemma 7.2,9,Three corners and coverage by even permutations,FourChannels.three_corners,theorem,src/lean/FourChannels/Grid.lean,82,FourChannels
+Lemma 7.2,9,Three corners and coverage by even permutations,FourChannels.grid_covers,theorem,src/lean/FourChannels/Grid.lean,105,FourChannels
+Lemma 7.2,9,Three corners and coverage by even permutations,FourChannels.square_exchange,theorem,src/lean/FourChannels/Grid.lean,121,FourChannels
+Lemma 11.3,16,Real symmetric perturbations with zero output trace,FourChannels.orient,definition,src/lean/FourChannels/Invisible.lean,15,FourChannels
+Lemma 11.3,16,Real symmetric perturbations with zero output trace,FourChannels.orient_id,theorem,src/lean/FourChannels/Invisible.lean,19,FourChannels
+Lemma 11.3,16,Real symmetric perturbations with zero output trace,FourChannels.orient_rev,theorem,src/lean/FourChannels/Invisible.lean,22,FourChannels
+Lemma 11.3,16,Real symmetric perturbations with zero output trace,FourChannels.equations,definition,src/lean/FourChannels/Invisible.lean,36,FourChannels
+Lemma 11.3,16,Real symmetric perturbations with zero output trace,FourChannels.invisible,theorem,src/lean/FourChannels/Invisible.lean,44,FourChannels
+Lemma 5.6,6,The two readings of a joint question,FourChannels.Marked.asks,definition,src/lean/FourChannels/Joint.lean,13,FourChannels
+Lemma 5.6,6,The two readings of a joint question,FourChannels.Marked.both,definition,src/lean/FourChannels/Joint.lean,16,FourChannels
+Lemma 5.6,6,The two readings of a joint question,FourChannels.Marked.asks_iff,theorem,src/lean/FourChannels/Joint.lean,18,FourChannels
+Lemma 5.6,6,The two readings of a joint question,FourChannels.Marked.both_iff,theorem,src/lean/FourChannels/Joint.lean,21,FourChannels
+Lemma 5.6,6,The two readings of a joint question,FourChannels.Marked.both_move,theorem,src/lean/FourChannels/Joint.lean,25,FourChannels
+Lemma 5.6,6,The two readings of a joint question,FourChannels.Marked.third_word,theorem,src/lean/FourChannels/Joint.lean,32,FourChannels
+Lemma 5.6,6,The two readings of a joint question,FourChannels.Marked.both_below,theorem,src/lean/FourChannels/Joint.lean,40,FourChannels
+Lemma 5.6,6,The two readings of a joint question,FourChannels.Marked.both_nontrivial,theorem,src/lean/FourChannels/Joint.lean,49,FourChannels
+Lemma 5.6,6,The two readings of a joint question,FourChannels.Marked.probe,definition,src/lean/FourChannels/Joint.lean,56,FourChannels
+Lemma 5.6,6,The two readings of a joint question,FourChannels.Marked.probe_same,theorem,src/lean/FourChannels/Joint.lean,58,FourChannels
+Lemma 5.6,6,The two readings of a joint question,FourChannels.Marked.two_values,theorem,src/lean/FourChannels/Joint.lean,66,FourChannels
+Lemma 5.6,6,The two readings of a joint question,FourChannels.Marked.probe_eq,theorem,src/lean/FourChannels/Joint.lean,71,FourChannels
+Lemma 5.6,6,The two readings of a joint question,FourChannels.Marked.zero_probe,theorem,src/lean/FourChannels/Joint.lean,83,FourChannels
+Lemma 5.6,6,The two readings of a joint question,FourChannels.Marked.two_word_limit,theorem,src/lean/FourChannels/Joint.lean,86,FourChannels
+Lemma 10.4,14,"Error budget, positive anchor and separated discs",FourChannels.floorScale,definition,src/lean/FourChannels/Margins.lean,13,FourChannels
+Lemma 10.4,14,"Error budget, positive anchor and separated discs",FourChannels.allowance,definition,src/lean/FourChannels/Margins.lean,15,FourChannels
+Lemma 10.4,14,"Error budget, positive anchor and separated discs",FourChannels.radius,definition,src/lean/FourChannels/Margins.lean,17,FourChannels
+Lemma 10.4,14,"Error budget, positive anchor and separated discs",FourChannels.PatternError,definition,src/lean/FourChannels/Margins.lean,19,FourChannels
+Lemma 10.4,14,"Error budget, positive anchor and separated discs",FourChannels.Margins,inductive,src/lean/FourChannels/Margins.lean,24,FourChannels
+Lemma 10.4,14,"Error budget, positive anchor and separated discs",FourChannels.margins,theorem,src/lean/FourChannels/Margins.lean,33,FourChannels
+Lemma 10.4,14,"Error budget, positive anchor and separated discs",FourChannels.scale_mul,theorem,src/lean/FourChannels/Margins.lean,67,FourChannels
+Lemma 10.4,14,"Error budget, positive anchor and separated discs",FourChannels.scale_twice,theorem,src/lean/FourChannels/Margins.lean,72,FourChannels
+Lemma 10.4,14,"Error budget, positive anchor and separated discs",FourChannels.Margins.half,theorem,src/lean/FourChannels/Margins.lean,76,FourChannels
+Lemma 10.4,14,"Error budget, positive anchor and separated discs",FourChannels.Margins.choinorm,theorem,src/lean/FourChannels/Margins.lean,79,FourChannels
+Lemma 10.4,14,"Error budget, positive anchor and separated discs",FourChannels.anchor_square,theorem,src/lean/FourChannels/Margins.lean,82,FourChannels
+Lemma 10.4,14,"Error budget, positive anchor and separated discs",FourChannels.anchor_cube,theorem,src/lean/FourChannels/Margins.lean,88,FourChannels
+Lemma 10.4,14,"Error budget, positive anchor and separated discs",FourChannels.dichotomy,theorem,src/lean/FourChannels/Margins.lean,97,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.Index,definition,src/lean/FourChannels/Marked.lean,16,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.Sample,definition,src/lean/FourChannels/Marked.lean,17,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.Words,definition,src/lean/FourChannels/Marked.lean,18,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.slot,definition,src/lean/FourChannels/Marked.lean,20,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.block,definition,src/lean/FourChannels/Marked.lean,21,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.read,definition,src/lean/FourChannels/Marked.lean,23,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.distinct,theorem,src/lean/FourChannels/Marked.lean,27,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.block_size,theorem,src/lean/FourChannels/Marked.lean,31,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.in_block,theorem,src/lean/FourChannels/Marked.lean,35,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.slot_mem,theorem,src/lean/FourChannels/Marked.lean,43,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.write,definition,src/lean/FourChannels/Marked.lean,47,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.read_write,theorem,src/lean/FourChannels/Marked.lean,51,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.outside,theorem,src/lean/FourChannels/Marked.lean,55,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.equal_sample,theorem,src/lean/FourChannels/Marked.lean,60,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.write_read,theorem,src/lean/FourChannels/Marked.lean,68,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.overwrite,theorem,src/lean/FourChannels/Marked.lean,71,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.point,definition,src/lean/FourChannels/Marked.lean,76,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.inhabit,theorem,src/lean/FourChannels/Marked.lean,78,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.read_onto,theorem,src/lean/FourChannels/Marked.lean,80,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.agree,theorem,src/lean/FourChannels/Marked.lean,82,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.lift,definition,src/lean/FourChannels/Marked.lean,94,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.read_lift,theorem,src/lean/FourChannels/Marked.lean,98,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.renames,theorem,src/lean/FourChannels/Marked.lean,101,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.localGroup,definition,src/lean/FourChannels/Marked.lean,110,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.supported,definition,src/lean/FourChannels/Marked.lean,112,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.global,definition,src/lean/FourChannels/Marked.lean,114,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.descend,theorem,src/lean/FourChannels/Marked.lean,117,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.induced,definition,src/lean/FourChannels/Marked.lean,121,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.induce_read,theorem,src/lean/FourChannels/Marked.lean,134,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.lift_unique,theorem,src/lean/FourChannels/Marked.lean,137,FourChannels
+Theorem 5.2,5,Supported renamings and named outcomes on the mixed alphabet,FourChannels.Marked.actionIso,definition,src/lean/FourChannels/Marked.lean,149,FourChannels
+Proposition 3.5,4,The four channels and their behaviour at every level,FourChannels.Kind,inductive,src/lean/FourChannels/Models.lean,12,FourChannels
+Proposition 3.5,4,The four channels and their behaviour at every level,FourChannels.standard,definition,src/lean/FourChannels/Models.lean,23,FourChannels
+Proposition 3.5,4,The four channels and their behaviour at every level,FourChannels.Listed,definition,src/lean/FourChannels/Models.lean,29,FourChannels
+Proposition 3.5,4,The four channels and their behaviour at every level,FourChannels.action_formulas,theorem,src/lean/FourChannels/Models.lean,31,FourChannels
+Proposition 3.5,4,The four channels and their behaviour at every level,FourChannels.standard_positive,theorem,src/lean/FourChannels/Models.lean,48,FourChannels
+Proposition 3.5,4,The four channels and their behaviour at every level,FourChannels.standard_channel,theorem,src/lean/FourChannels/Models.lean,83,FourChannels
+Proposition 3.5,4,The four channels and their behaviour at every level,FourChannels.product_indicator,theorem,src/lean/FourChannels/Models.lean,91,FourChannels
+Proposition 3.5,4,The four channels and their behaviour at every level,FourChannels.standard_power,theorem,src/lean/FourChannels/Models.lean,96,FourChannels
+Proposition 3.5,4,The four channels and their behaviour at every level,FourChannels.standard_covariant,theorem,src/lean/FourChannels/Models.lean,102,FourChannels
+Proposition 3.5,4,The four channels and their behaviour at every level,FourChannels.Listed.universal,theorem,src/lean/FourChannels/Models.lean,107,FourChannels
+Proposition 3.5,4,The four channels and their behaviour at every level,FourChannels.same_diagonal,theorem,src/lean/FourChannels/Models.lean,114,FourChannels
+Lemma 10.7,15,Weight of the retained pattern,FourChannels.Near,definition,src/lean/FourChannels/Normalization.lean,12,FourChannels
+Lemma 10.7,15,Weight of the retained pattern,FourChannels.weight,definition,src/lean/FourChannels/Normalization.lean,14,FourChannels
+Lemma 10.7,15,Weight of the retained pattern,FourChannels.standard_on,theorem,src/lean/FourChannels/Normalization.lean,18,FourChannels
+Lemma 10.7,15,Weight of the retained pattern,FourChannels.standard_off,theorem,src/lean/FourChannels/Normalization.lean,22,FourChannels
+Lemma 10.7,15,Weight of the retained pattern,FourChannels.close_weight,theorem,src/lean/FourChannels/Normalization.lean,26,FourChannels
+Lemma 10.7,15,Weight of the retained pattern,FourChannels.normalize,theorem,src/lean/FourChannels/Normalization.lean,68,FourChannels
+Lemma 10.7,15,Weight of the retained pattern,FourChannels.near_zero,theorem,src/lean/FourChannels/Normalization.lean,86,FourChannels
+Proposition 9.5,13,The one-sided maps and a single Hermitian output,FourChannels.Positive,definition,src/lean/FourChannels/Outer.lean,14,FourChannels
+Proposition 9.5,13,The one-sided maps and a single Hermitian output,FourChannels.AtOne,definition,src/lean/FourChannels/Outer.lean,17,FourChannels
+Proposition 9.5,13,The one-sided maps and a single Hermitian output,FourChannels.CP.to_positive,theorem,src/lean/FourChannels/Outer.lean,21,FourChannels
+Proposition 9.5,13,The one-sided maps and a single Hermitian output,FourChannels.Positive.at_one,theorem,src/lean/FourChannels/Outer.lean,26,FourChannels
+Proposition 9.5,13,The one-sided maps and a single Hermitian output,FourChannels.wings_action,theorem,src/lean/FourChannels/Outer.lean,36,FourChannels
+Proposition 9.5,13,The one-sided maps and a single Hermitian output,FourChannels.wings_tp,theorem,src/lean/FourChannels/Outer.lean,40,FourChannels
+Proposition 9.5,13,The one-sided maps and a single Hermitian output,FourChannels.wings_universal,theorem,src/lean/FourChannels/Outer.lean,44,FourChannels
+Proposition 9.5,13,The one-sided maps and a single Hermitian output,FourChannels.wings_forbidden,theorem,src/lean/FourChannels/Outer.lean,57,FourChannels
+Proposition 9.5,13,The one-sided maps and a single Hermitian output,FourChannels.Five,definition,src/lean/FourChannels/Outer.lean,67,FourChannels
+Proposition 9.5,13,The one-sided maps and a single Hermitian output,FourChannels.Seven,definition,src/lean/FourChannels/Outer.lean,69,FourChannels
+Proposition 9.5,13,The one-sided maps and a single Hermitian output,FourChannels.Flat.options,theorem,src/lean/FourChannels/Outer.lean,71,FourChannels
+Proposition 9.5,13,The one-sided maps and a single Hermitian output,FourChannels.Five.positive,theorem,src/lean/FourChannels/Outer.lean,88,FourChannels
+Proposition 9.5,13,The one-sided maps and a single Hermitian output,FourChannels.Seven.passes,theorem,src/lean/FourChannels/Outer.lean,93,FourChannels
+Proposition 9.5,13,The one-sided maps and a single Hermitian output,FourChannels.Seven.five,theorem,src/lean/FourChannels/Outer.lean,101,FourChannels
+Lemma 11.4,16,A positive interval of indistinguishable channels,FourChannels.small_perturbation,theorem,src/lean/FourChannels/Perturbation.lean,14,FourChannels
+Lemma 11.4,16,A positive interval of indistinguishable channels,FourChannels.drift,definition,src/lean/FourChannels/Perturbation.lean,31,FourChannels
+Lemma 11.4,16,A positive interval of indistinguishable channels,FourChannels.drift_injective,theorem,src/lean/FourChannels/Perturbation.lean,34,FourChannels
+Lemma 11.4,16,A positive interval of indistinguishable channels,FourChannels.drift_channel,theorem,src/lean/FourChannels/Perturbation.lean,42,FourChannels
+Lemma 11.4,16,A positive interval of indistinguishable channels,FourChannels.ambiguity,theorem,src/lean/FourChannels/Perturbation.lean,65,FourChannels
+Lemma 11.4,16,A positive interval of indistinguishable channels,FourChannels.lower_entries,theorem,src/lean/FourChannels/Perturbation.lean,77,FourChannels
+Lemma 3.3,3,Tensor products and extension of four labelled images,FourChannels.Word,definition,src/lean/FourChannels/Powers.lean,16,FourChannels
+Lemma 3.3,3,Tensor products and extension of four labelled images,FourChannels.power,definition,src/lean/FourChannels/Powers.lean,18,FourChannels
+Lemma 3.3,3,Tensor products and extension of four labelled images,FourChannels.square,definition,src/lean/FourChannels/Powers.lean,21,FourChannels
+Lemma 3.3,3,Tensor products and extension of four labelled images,FourChannels.cube,definition,src/lean/FourChannels/Powers.lean,23,FourChannels
+Lemma 3.3,3,Tensor products and extension of four labelled images,FourChannels.triple,definition,src/lean/FourChannels/Powers.lean,26,FourChannels
+Lemma 3.3,3,Tensor products and extension of four labelled images,FourChannels.power_two,theorem,src/lean/FourChannels/Powers.lean,30,FourChannels
+Lemma 3.3,3,Tensor products and extension of four labelled images,FourChannels.power_three,theorem,src/lean/FourChannels/Powers.lean,35,FourChannels
+Lemma 3.3,3,Tensor products and extension of four labelled images,FourChannels.square_zip,theorem,src/lean/FourChannels/Powers.lean,40,FourChannels
+Lemma 3.3,3,Tensor products and extension of four labelled images,FourChannels.cube_zip,theorem,src/lean/FourChannels/Powers.lean,43,FourChannels
+Lemma 3.3,3,Tensor products and extension of four labelled images,FourChannels.covariant_congr,theorem,src/lean/FourChannels/Powers.lean,46,FourChannels
+Lemma 3.3,3,Tensor products and extension of four labelled images,FourChannels.Universal,definition,src/lean/FourChannels/Powers.lean,57,FourChannels
+Lemma 3.3,3,Tensor products and extension of four labelled images,FourChannels.tensor,definition,src/lean/FourChannels/Powers.lean,60,FourChannels
+Lemma 3.3,3,Tensor products and extension of four labelled images,FourChannels.operate_tensor,theorem,src/lean/FourChannels/Powers.lean,66,FourChannels
+Lemma 3.3,3,Tensor products and extension of four labelled images,FourChannels.power_channel,theorem,src/lean/FourChannels/Powers.lean,75,FourChannels
+Lemma 3.3,3,Tensor products and extension of four labelled images,FourChannels.extend_rows,theorem,src/lean/FourChannels/Powers.lean,97,FourChannels
+Lemma 3.3,3,Tensor products and extension of four labelled images,FourChannels.Same.extend,theorem,src/lean/FourChannels/Powers.lean,111,FourChannels
+Lemma 3.3,3,Tensor products and extension of four labelled images,FourChannels.Covers,definition,src/lean/FourChannels/Powers.lean,124,FourChannels
+Lemma 3.3,3,Tensor products and extension of four labelled images,FourChannels.covers_of_all,theorem,src/lean/FourChannels/Powers.lean,127,FourChannels
+Lemma 10.2,14,Error propagation on a finite graph of quadruples,FourChannels.Defect,definition,src/lean/FourChannels/Propagation.lean,16,FourChannels
+Lemma 10.2,14,Error propagation on a finite graph of quadruples,FourChannels.Covariant.exact,theorem,src/lean/FourChannels/Propagation.lean,19,FourChannels
+Lemma 10.2,14,Error propagation on a finite graph of quadruples,FourChannels.Defect.weaken,theorem,src/lean/FourChannels/Propagation.lean,22,FourChannels
+Lemma 10.2,14,Error propagation on a finite graph of quadruples,FourChannels.Defect.mul,theorem,src/lean/FourChannels/Propagation.lean,25,FourChannels
+Lemma 10.2,14,Error propagation on a finite graph of quadruples,FourChannels.Defect.inv,theorem,src/lean/FourChannels/Propagation.lean,33,FourChannels
+Lemma 10.2,14,Error propagation on a finite graph of quadruples,FourChannels.Defect.pow,theorem,src/lean/FourChannels/Propagation.lean,38,FourChannels
+Lemma 10.2,14,Error propagation on a finite graph of quadruples,FourChannels.proximity,definition,src/lean/FourChannels/Propagation.lean,49,FourChannels
+Lemma 10.2,14,Error propagation on a finite graph of quadruples,FourChannels.routed,definition,src/lean/FourChannels/Propagation.lean,54,FourChannels
+Lemma 10.2,14,Error propagation on a finite graph of quadruples,FourChannels.Defect.routes,theorem,src/lean/FourChannels/Propagation.lean,60,FourChannels
+Lemma 10.2,14,Error propagation on a finite graph of quadruples,FourChannels.path_bound,theorem,src/lean/FourChannels/Propagation.lean,66,FourChannels
+Lemma 10.2,14,Error propagation on a finite graph of quadruples,FourChannels.propagated,theorem,src/lean/FourChannels/Propagation.lean,77,FourChannels
+Lemma 10.2,14,Error propagation on a finite graph of quadruples,FourChannels.grid_error,theorem,src/lean/FourChannels/Propagation.lean,88,FourChannels
+Lemma 5.3,5,"All finite questions, moved paths and the leading digit",FourChannels.Marked.question,definition,src/lean/FourChannels/Questions.lean,13,FourChannels
+Lemma 5.3,5,"All finite questions, moved paths and the leading digit",FourChannels.Marked.moved,definition,src/lean/FourChannels/Questions.lean,15,FourChannels
+Lemma 5.3,5,"All finite questions, moved paths and the leading digit",FourChannels.Marked.on_block,theorem,src/lean/FourChannels/Questions.lean,18,FourChannels
+Lemma 5.3,5,"All finite questions, moved paths and the leading digit",FourChannels.Marked.pull_injective,theorem,src/lean/FourChannels/Questions.lean,24,FourChannels
+Lemma 5.3,5,"All finite questions, moved paths and the leading digit",FourChannels.Marked.all_questions,theorem,src/lean/FourChannels/Questions.lean,34,FourChannels
+Lemma 5.3,5,"All finite questions, moved paths and the leading digit",FourChannels.Marked.question_move,theorem,src/lean/FourChannels/Questions.lean,50,FourChannels
+Lemma 5.3,5,"All finite questions, moved paths and the leading digit",FourChannels.Marked.same_entropy,theorem,src/lean/FourChannels/Questions.lean,58,FourChannels
+Lemma 5.3,5,"All finite questions, moved paths and the leading digit",FourChannels.Marked.path,definition,src/lean/FourChannels/Questions.lean,63,FourChannels
+Lemma 5.3,5,"All finite questions, moved paths and the leading digit",FourChannels.Marked.valid,theorem,src/lean/FourChannels/Questions.lean,65,FourChannels
+Lemma 5.3,5,"All finite questions, moved paths and the leading digit",FourChannels.Marked.at_one,theorem,src/lean/FourChannels/Questions.lean,68,FourChannels
+Lemma 5.3,5,"All finite questions, moved paths and the leading digit",FourChannels.Marked.path_move,theorem,src/lean/FourChannels/Questions.lean,71,FourChannels
+Lemma 5.3,5,"All finite questions, moved paths and the leading digit",FourChannels.Marked.bitMove,definition,src/lean/FourChannels/Questions.lean,84,FourChannels
+Lemma 5.3,5,"All finite questions, moved paths and the leading digit",FourChannels.Marked.leading,definition,src/lean/FourChannels/Questions.lean,86,FourChannels
+Lemma 5.3,5,"All finite questions, moved paths and the leading digit",FourChannels.Marked.carry_changes_question,theorem,src/lean/FourChannels/Questions.lean,89,FourChannels
+Theorem 5.9,7,A single prime and a single positive threshold,FourChannels.Marked.enough_words,theorem,src/lean/FourChannels/RankTest.lean,13,FourChannels
+Theorem 5.9,7,A single prime and a single positive threshold,FourChannels.Marked.zero_impossible,theorem,src/lean/FourChannels/RankTest.lean,20,FourChannels
+Theorem 5.9,7,A single prime and a single positive threshold,FourChannels.Marked.rank_classification,theorem,src/lean/FourChannels/RankTest.lean,33,FourChannels
+Lemma 5.5,6,Entropy and numerical ranks at a fixed threshold,FourChannels.Marked.entropy,definition,src/lean/FourChannels/Ranks.lean,18,FourChannels
+Lemma 5.5,6,Entropy and numerical ranks at a fixed threshold,FourChannels.Marked.reading,definition,src/lean/FourChannels/Ranks.lean,20,FourChannels
+Lemma 5.5,6,Entropy and numerical ranks at a fixed threshold,FourChannels.Marked.norm_sq,theorem,src/lean/FourChannels/Ranks.lean,23,FourChannels
+Lemma 5.5,6,Entropy and numerical ranks at a fixed threshold,FourChannels.Marked.strict_entropy,theorem,src/lean/FourChannels/Ranks.lean,26,FourChannels
+Lemma 5.5,6,Entropy and numerical ranks at a fixed threshold,FourChannels.Marked.entropy_top,theorem,src/lean/FourChannels/Ranks.lean,32,FourChannels
+Lemma 5.5,6,Entropy and numerical ranks at a fixed threshold,FourChannels.Marked.strictly_positive,theorem,src/lean/FourChannels/Ranks.lean,38,FourChannels
+Lemma 5.5,6,Entropy and numerical ranks at a fixed threshold,FourChannels.Marked.three_readings,theorem,src/lean/FourChannels/Ranks.lean,43,FourChannels
+Lemma 5.5,6,Entropy and numerical ranks at a fixed threshold,FourChannels.Marked.reading_move,theorem,src/lean/FourChannels/Ranks.lean,52,FourChannels
+Lemma 5.5,6,Entropy and numerical ranks at a fixed threshold,FourChannels.Marked.normal,definition,src/lean/FourChannels/Ranks.lean,57,FourChannels
+Lemma 5.5,6,Entropy and numerical ranks at a fixed threshold,FourChannels.Marked.calibrated,theorem,src/lean/FourChannels/Ranks.lean,59,FourChannels
+Lemma 5.5,6,Entropy and numerical ranks at a fixed threshold,FourChannels.Marked.strict_normal,theorem,src/lean/FourChannels/Ranks.lean,70,FourChannels
+Lemma 5.5,6,Entropy and numerical ranks at a fixed threshold,FourChannels.Marked.strict_reading,theorem,src/lean/FourChannels/Ranks.lean,83,FourChannels
+Lemma 5.5,6,Entropy and numerical ranks at a fixed threshold,FourChannels.Marked.zero_reading,theorem,src/lean/FourChannels/Ranks.lean,93,FourChannels
+Theorem 11.1,15,Two adaptive or three fixed coefficient reads,FourChannels.decideKind,definition,src/lean/FourChannels/Readout.lean,15,FourChannels
+Theorem 11.1,15,Two adaptive or three fixed coefficient reads,FourChannels.probes,definition,src/lean/FourChannels/Readout.lean,19,FourChannels
+Theorem 11.1,15,Two adaptive or three fixed coefficient reads,FourChannels.follow,definition,src/lean/FourChannels/Readout.lean,23,FourChannels
+Theorem 11.1,15,Two adaptive or three fixed coefficient reads,FourChannels.follow_probes,theorem,src/lean/FourChannels/Readout.lean,30,FourChannels
+Theorem 11.1,15,Two adaptive or three fixed coefficient reads,FourChannels.read_standard,theorem,src/lean/FourChannels/Readout.lean,33,FourChannels
+Theorem 11.1,15,Two adaptive or three fixed coefficient reads,FourChannels.three_probes,theorem,src/lean/FourChannels/Readout.lean,41,FourChannels
+Theorem 11.1,15,Two adaptive or three fixed coefficient reads,FourChannels.four_distinct,theorem,src/lean/FourChannels/Readout.lean,48,FourChannels
+Theorem 11.1,15,Two adaptive or three fixed coefficient reads,FourChannels.kind_count,theorem,src/lean/FourChannels/Readout.lean,52,FourChannels
+Theorem 11.1,15,Two adaptive or three fixed coefficient reads,FourChannels.no_pair,theorem,src/lean/FourChannels/Readout.lean,56,FourChannels
+Theorem 11.1,15,Two adaptive or three fixed coefficient reads,FourChannels.no_single,theorem,src/lean/FourChannels/Readout.lean,81,FourChannels
+Theorem 11.1,15,Two adaptive or three fixed coefficient reads,FourChannels.decode,theorem,src/lean/FourChannels/Readout.lean,84,FourChannels
+Lemma 10.5,14,Rounding complex coefficients and eliminating false traces,FourChannels.kept,definition,src/lean/FourChannels/Rounding.lean,13,FourChannels
+Lemma 10.5,14,Rounding complex coefficients and eliminating false traces,FourChannels.Rounded,inductive,src/lean/FourChannels/Rounding.lean,15,FourChannels
+Lemma 10.5,14,Rounding complex coefficients and eliminating false traces,FourChannels.round_two,theorem,src/lean/FourChannels/Rounding.lean,23,FourChannels
+Lemma 10.5,14,Rounding complex coefficients and eliminating false traces,FourChannels.round_three,theorem,src/lean/FourChannels/Rounding.lean,44,FourChannels
+Lemma 10.5,14,Rounding complex coefficients and eliminating false traces,FourChannels.Rounded.good,theorem,src/lean/FourChannels/Rounding.lean,74,FourChannels
+Lemma 10.5,14,Rounding complex coefficients and eliminating false traces,FourChannels.Rounded.lower,theorem,src/lean/FourChannels/Rounding.lean,78,FourChannels
+Lemma 10.5,14,Rounding complex coefficients and eliminating false traces,FourChannels.Rounded.unique_anchor,theorem,src/lean/FourChannels/Rounding.lean,85,FourChannels
+Lemma 10.5,14,Rounding complex coefficients and eliminating false traces,FourChannels.Rounded.corners,theorem,src/lean/FourChannels/Rounding.lean,94,FourChannels
+Lemma 10.5,14,Rounding complex coefficients and eliminating false traces,FourChannels.Rounded.trace_zero,theorem,src/lean/FourChannels/Rounding.lean,101,FourChannels
+Lemma 10.5,14,Rounding complex coefficients and eliminating false traces,FourChannels.Margins.trace_margin,theorem,src/lean/FourChannels/Rounding.lean,133,FourChannels
+Proposition 6.1,8,A first failed comparison or acceptance of every input,FourChannels.Point,definition,src/lean/FourChannels/Scan.lean,10,FourChannels
+Proposition 6.1,8,A first failed comparison or acceptance of every input,FourChannels.checks,definition,src/lean/FourChannels/Scan.lean,12,FourChannels
+Proposition 6.1,8,A first failed comparison or acceptance of every input,FourChannels.comparisons,theorem,src/lean/FourChannels/Scan.lean,14,FourChannels
+Proposition 6.1,8,A first failed comparison or acceptance of every input,FourChannels.violated,definition,src/lean/FourChannels/Scan.lean,20,FourChannels
+Proposition 6.1,8,A first failed comparison or acceptance of every input,FourChannels.scan,definition,src/lean/FourChannels/Scan.lean,24,FourChannels
+Proposition 6.1,8,A first failed comparison or acceptance of every input,FourChannels.scan_iff,theorem,src/lean/FourChannels/Scan.lean,26,FourChannels
+Proposition 6.1,8,A first failed comparison or acceptance of every input,FourChannels.first_failure,theorem,src/lean/FourChannels/Scan.lean,30,FourChannels
+Proposition 6.1,8,A first failed comparison or acceptance of every input,FourChannels.all_products,theorem,src/lean/FourChannels/Scan.lean,41,FourChannels
+Proposition 6.1,8,A first failed comparison or acceptance of every input,FourChannels.reverse_iff,theorem,src/lean/FourChannels/Scan.lean,46,FourChannels
+Lemma 10.6,15,Products retain the coincidence rule and exclude four distinct words,FourChannels.Gap,definition,src/lean/FourChannels/Separation.lean,13,FourChannels
+Lemma 10.6,15,Products retain the coincidence rule and exclude four distinct words,FourChannels.Gap.transport,theorem,src/lean/FourChannels/Separation.lean,16,FourChannels
+Lemma 10.6,15,Products retain the coincidence rule and exclude four distinct words,FourChannels.kept2,definition,src/lean/FourChannels/Separation.lean,30,FourChannels
+Lemma 10.6,15,Products retain the coincidence rule and exclude four distinct words,FourChannels.kept3,definition,src/lean/FourChannels/Separation.lean,33,FourChannels
+Lemma 10.6,15,Products retain the coincidence rule and exclude four distinct words,FourChannels.gap_two,theorem,src/lean/FourChannels/Separation.lean,39,FourChannels
+Lemma 10.6,15,Products retain the coincidence rule and exclude four distinct words,FourChannels.gap_three,theorem,src/lean/FourChannels/Separation.lean,53,FourChannels
+Lemma 10.6,15,Products retain the coincidence rule and exclude four distinct words,FourChannels.support_two,theorem,src/lean/FourChannels/Separation.lean,72,FourChannels
+Lemma 10.6,15,Products retain the coincidence rule and exclude four distinct words,FourChannels.support_three,theorem,src/lean/FourChannels/Separation.lean,88,FourChannels
+Theorem 9.2,12,The fair flip and the least sufficient level,FourChannels.coin,definition,src/lean/FourChannels/Sharpness.lean,11,FourChannels
+Theorem 9.2,12,The fair flip and the least sufficient level,FourChannels.coin_channel,theorem,src/lean/FourChannels/Sharpness.lean,13,FourChannels
+Theorem 9.2,12,The fair flip and the least sufficient level,FourChannels.balanced,definition,src/lean/FourChannels/Sharpness.lean,15,FourChannels
+Theorem 9.2,12,The fair flip and the least sufficient level,FourChannels.balancedDec,definition,src/lean/FourChannels/Sharpness.lean,17,FourChannels
+Theorem 9.2,12,The fair flip and the least sufficient level,FourChannels.coin_formula,theorem,src/lean/FourChannels/Sharpness.lean,19,FourChannels
+Theorem 9.2,12,The fair flip and the least sufficient level,FourChannels.coin_power,theorem,src/lean/FourChannels/Sharpness.lean,24,FourChannels
+Theorem 9.2,12,The fair flip and the least sufficient level,FourChannels.pairing,definition,src/lean/FourChannels/Sharpness.lean,29,FourChannels
+Theorem 9.2,12,The fair flip and the least sufficient level,FourChannels.pairingDec,definition,src/lean/FourChannels/Sharpness.lean,32,FourChannels
+Theorem 9.2,12,The fair flip and the least sufficient level,FourChannels.pair_test,theorem,src/lean/FourChannels/Sharpness.lean,36,FourChannels
+Theorem 9.2,12,The fair flip and the least sufficient level,FourChannels.coin_square,theorem,src/lean/FourChannels/Sharpness.lean,43,FourChannels
+Theorem 9.2,12,The fair flip and the least sufficient level,FourChannels.coin_two,theorem,src/lean/FourChannels/Sharpness.lean,49,FourChannels
+Theorem 9.2,12,The fair flip and the least sufficient level,FourChannels.coin_one,theorem,src/lean/FourChannels/Sharpness.lean,54,FourChannels
+Theorem 9.2,12,The fair flip and the least sufficient level,FourChannels.missed,definition,src/lean/FourChannels/Sharpness.lean,61,FourChannels
+Theorem 9.2,12,The fair flip and the least sufficient level,FourChannels.coin_failure,theorem,src/lean/FourChannels/Sharpness.lean,63,FourChannels
+Theorem 9.2,12,The fair flip and the least sufficient level,FourChannels.coin_not_listed,theorem,src/lean/FourChannels/Sharpness.lean,73,FourChannels
+Theorem 9.2,12,The fair flip and the least sufficient level,FourChannels.depth_sharp,theorem,src/lean/FourChannels/Sharpness.lean,80,FourChannels
+Theorem 7.4,10,Why one transposition never suffices,FourChannels.excluded_prepare,theorem,src/lean/FourChannels/Sharpness.lean,99,FourChannels
+Theorem 7.4,10,Why one transposition never suffices,FourChannels.excluded_flip,theorem,src/lean/FourChannels/Sharpness.lean,104,FourChannels
+Theorem 7.4,10,Why one transposition never suffices,FourChannels.sole_swap,theorem,src/lean/FourChannels/Sharpness.lean,109,FourChannels
+Lemma 8.2,11,Classification of the retained entries,FourChannels.shape,definition,src/lean/FourChannels/Support.lean,15,FourChannels
+Lemma 8.2,11,Classification of the retained entries,FourChannels.Apart,definition,src/lean/FourChannels/Support.lean,21,FourChannels
+Lemma 8.2,11,Classification of the retained entries,FourChannels.Apart.same,theorem,src/lean/FourChannels/Support.lean,24,FourChannels
+Lemma 8.2,11,Classification of the retained entries,FourChannels.PairRule,definition,src/lean/FourChannels/Support.lean,29,FourChannels
+Lemma 8.2,11,Classification of the retained entries,FourChannels.SupportRule,inductive,src/lean/FourChannels/Support.lean,32,FourChannels
+Lemma 8.2,11,Classification of the retained entries,FourChannels.SupportRule.coalesce,theorem,src/lean/FourChannels/Support.lean,43,FourChannels
+Lemma 8.2,11,Classification of the retained entries,FourChannels.SupportRule.rigid,theorem,src/lean/FourChannels/Support.lean,47,FourChannels
+Lemma 8.2,11,Classification of the retained entries,FourChannels.SupportRule.reset,theorem,src/lean/FourChannels/Support.lean,76,FourChannels
+Lemma 8.2,11,Classification of the retained entries,FourChannels.SupportRule.classify,theorem,src/lean/FourChannels/Support.lean,111,FourChannels
+Lemma 10.3,14,"Four prescribed images, edge costs and error factors",FourChannels.Defect.conjugate,theorem,src/lean/FourChannels/SwapCost.lean,13,FourChannels
+Lemma 10.3,14,"Four prescribed images, edge costs and error factors",FourChannels.Defect.chain,theorem,src/lean/FourChannels/SwapCost.lean,20,FourChannels
+Lemma 10.3,14,"Four prescribed images, edge costs and error factors",FourChannels.align,definition,src/lean/FourChannels/SwapCost.lean,37,FourChannels
+Lemma 10.3,14,"Four prescribed images, edge costs and error factors",FourChannels.align_here,theorem,src/lean/FourChannels/SwapCost.lean,39,FourChannels
+Lemma 10.3,14,"Four prescribed images, edge costs and error factors",FourChannels.align_fixed,theorem,src/lean/FourChannels/SwapCost.lean,41,FourChannels
+Lemma 10.3,14,"Four prescribed images, edge costs and error factors",FourChannels.swap_pattern,theorem,src/lean/FourChannels/SwapCost.lean,47,FourChannels
+Lemma 10.3,14,"Four prescribed images, edge costs and error factors",FourChannels.mirror,definition,src/lean/FourChannels/SwapCost.lean,79,FourChannels
+Lemma 10.3,14,"Four prescribed images, edge costs and error factors",FourChannels.cube_mirror,theorem,src/lean/FourChannels/SwapCost.lean,82,FourChannels
+Lemma 10.3,14,"Four prescribed images, edge costs and error factors",FourChannels.low_to_pattern,theorem,src/lean/FourChannels/SwapCost.lean,86,FourChannels
+Lemma 10.3,14,"Four prescribed images, edge costs and error factors",FourChannels.bit_error,theorem,src/lean/FourChannels/SwapCost.lean,118,FourChannels
+Lemma 10.3,14,"Four prescribed images, edge costs and error factors",FourChannels.first_error,theorem,src/lean/FourChannels/SwapCost.lean,140,FourChannels
+Lemma 10.3,14,"Four prescribed images, edge costs and error factors",FourChannels.edge_error,theorem,src/lean/FourChannels/SwapCost.lean,151,FourChannels
+Definition 4.1,4,"Place values, tested power and transport of the error",FourChannels.depth,definition,src/lean/FourChannels/Test.lean,11,FourChannels
+Definition 4.1,4,"Place values, tested power and transport of the error",FourChannels.count,definition,src/lean/FourChannels/Test.lean,13,FourChannels
+Definition 4.1,4,"Place values, tested power and transport of the error",FourChannels.count_eq,theorem,src/lean/FourChannels/Test.lean,15,FourChannels
+Definition 4.1,4,"Place values, tested power and transport of the error",FourChannels.count_neZero,theorem,src/lean/FourChannels/Test.lean,20,FourChannels
+Definition 4.1,4,"Place values, tested power and transport of the error",FourChannels.label,definition,src/lean/FourChannels/Test.lean,25,FourChannels
+Definition 4.1,4,"Place values, tested power and transport of the error",FourChannels.label_square,theorem,src/lean/FourChannels/Test.lean,31,FourChannels
+Definition 4.1,4,"Place values, tested power and transport of the error",FourChannels.label_cube,theorem,src/lean/FourChannels/Test.lean,34,FourChannels
+Definition 4.1,4,"Place values, tested power and transport of the error",FourChannels.tick,definition,src/lean/FourChannels/Test.lean,38,FourChannels
+Definition 4.1,4,"Place values, tested power and transport of the error",FourChannels.tick_number,theorem,src/lean/FourChannels/Test.lean,42,FourChannels
+Definition 4.1,4,"Place values, tested power and transport of the error",FourChannels.tick_orbit,theorem,src/lean/FourChannels/Test.lean,45,FourChannels
+Definition 4.1,4,"Place values, tested power and transport of the error",FourChannels.Passes,definition,src/lean/FourChannels/Test.lean,50,FourChannels
+Definition 4.1,4,"Place values, tested power and transport of the error",FourChannels.ErrorAtTick,definition,src/lean/FourChannels/Test.lean,52,FourChannels
+Definition 4.1,4,"Place values, tested power and transport of the error",FourChannels.loss,definition,src/lean/FourChannels/Test.lean,55,FourChannels
+Definition 4.1,4,"Place values, tested power and transport of the error",FourChannels.AllPatterns,definition,src/lean/FourChannels/Test.lean,57,FourChannels
+Definition 4.1,4,"Place values, tested power and transport of the error",FourChannels.defect_congr,theorem,src/lean/FourChannels/Test.lean,60,FourChannels
+Definition 4.1,4,"Place values, tested power and transport of the error",FourChannels.pattern_congr,theorem,src/lean/FourChannels/Test.lean,69,FourChannels
+Definition 4.1,4,"Place values, tested power and transport of the error",FourChannels.tick_square,theorem,src/lean/FourChannels/Test.lean,80,FourChannels
+Definition 4.1,4,"Place values, tested power and transport of the error",FourChannels.tick_cube,theorem,src/lean/FourChannels/Test.lean,84,FourChannels
+Definition 4.1,4,"Place values, tested power and transport of the error",FourChannels.patterns_square,theorem,src/lean/FourChannels/Test.lean,89,FourChannels
+Definition 4.1,4,"Place values, tested power and transport of the error",FourChannels.patterns_cube,theorem,src/lean/FourChannels/Test.lean,93,FourChannels
+Definition 4.1,4,"Place values, tested power and transport of the error",FourChannels.from_tick,theorem,src/lean/FourChannels/Test.lean,97,FourChannels
+Lemma 9.6,13,Possible patterns when the crossed diagonal vanishes,FourChannels.straight,definition,src/lean/FourChannels/Thin.lean,13,FourChannels
+Lemma 9.6,13,Possible patterns when the crossed diagonal vanishes,FourChannels.crossed,definition,src/lean/FourChannels/Thin.lean,14,FourChannels
+Lemma 9.6,13,Possible patterns when the crossed diagonal vanishes,FourChannels.leftWing,definition,src/lean/FourChannels/Thin.lean,15,FourChannels
+Lemma 9.6,13,Possible patterns when the crossed diagonal vanishes,FourChannels.rightWing,definition,src/lean/FourChannels/Thin.lean,16,FourChannels
+Lemma 9.6,13,Possible patterns when the crossed diagonal vanishes,FourChannels.copyRow,definition,src/lean/FourChannels/Thin.lean,18,FourChannels
+Lemma 9.6,13,Possible patterns when the crossed diagonal vanishes,FourChannels.copyCol,definition,src/lean/FourChannels/Thin.lean,20,FourChannels
+Lemma 9.6,13,Possible patterns when the crossed diagonal vanishes,FourChannels.Thin,definition,src/lean/FourChannels/Thin.lean,25,FourChannels
+Lemma 9.6,13,Possible patterns when the crossed diagonal vanishes,FourChannels.Flat.thin_scale,theorem,src/lean/FourChannels/Thin.lean,34,FourChannels
+Lemma 9.6,13,Possible patterns when the crossed diagonal vanishes,FourChannels.Flat.exclusive,theorem,src/lean/FourChannels/Thin.lean,42,FourChannels
+Lemma 9.6,13,Possible patterns when the crossed diagonal vanishes,FourChannels.Flat.thin_iff,theorem,src/lean/FourChannels/Thin.lean,58,FourChannels
+Lemma 9.6,13,Possible patterns when the crossed diagonal vanishes,FourChannels.Flat.thin,theorem,src/lean/FourChannels/Thin.lean,103,FourChannels
+Theorem 9.8,13,Complete lists for weaker positivity and two binary copies,FourChannels.seven_iff,theorem,src/lean/FourChannels/Thresholds.lean,15,FourChannels
+Theorem 9.8,13,Complete lists for weaker positivity and two binary copies,FourChannels.five_iff,theorem,src/lean/FourChannels/Thresholds.lean,38,FourChannels
+Theorem 9.8,13,Complete lists for weaker positivity and two binary copies,FourChannels.TwoBitTest,definition,src/lean/FourChannels/Thresholds.lean,53,FourChannels
+Theorem 9.8,13,Complete lists for weaker positivity and two binary copies,FourChannels.eight_iff,theorem,src/lean/FourChannels/Thresholds.lean,57,FourChannels
+Theorem 9.8,13,Complete lists for weaker positivity and two binary copies,FourChannels.six_iff,theorem,src/lean/FourChannels/Thresholds.lean,69,FourChannels
+Theorem 9.8,13,Complete lists for weaker positivity and two binary copies,FourChannels.binary_square_iff,theorem,src/lean/FourChannels/Thresholds.lean,86,FourChannels
+Theorem 5.4,6,"One witness, its realizations, reductions and numerical ranks",FourChannels.Marked.step,definition,src/lean/FourChannels/Transport.lean,17,FourChannels
+Theorem 5.4,6,"One witness, its realizations, reductions and numerical ranks",FourChannels.Marked.Transport,inductive,src/lean/FourChannels/Transport.lean,19,FourChannels
+Theorem 5.4,6,"One witness, its realizations, reductions and numerical ranks",FourChannels.Marked.transport,theorem,src/lean/FourChannels/Transport.lean,39,FourChannels
+Theorem 5.4,6,"One witness, its realizations, reductions and numerical ranks",FourChannels.Marked.one_witness,theorem,src/lean/FourChannels/Transport.lean,57,FourChannels
+Theorem 5.8,7,The channel criterion for the supported action,FourChannels.Marked.Respects,definition,src/lean/FourChannels/Transport.lean,65,FourChannels
+Theorem 5.8,7,The channel criterion for the supported action,FourChannels.Marked.respects_iff,theorem,src/lean/FourChannels/Transport.lean,68,FourChannels
+Theorem 5.8,7,The channel criterion for the supported action,FourChannels.Marked.chartShift,definition,src/lean/FourChannels/Transport.lean,76,FourChannels
+Theorem 5.8,7,The channel criterion for the supported action,FourChannels.Marked.shiftOnSamples,definition,src/lean/FourChannels/Transport.lean,78,FourChannels
+Theorem 5.8,7,The channel criterion for the supported action,FourChannels.Marked.marked_classification,theorem,src/lean/FourChannels/Transport.lean,80,FourChannels
+Proposition 3.5,4,The four channels and their behaviour at every level,FourChannels.uniformVector,definition,src/lean/FourChannels/Vector.lean,12,FourChannels
+Proposition 3.5,4,The four channels and their behaviour at every level,FourChannels.uniformState,definition,src/lean/FourChannels/Vector.lean,15,FourChannels
+Proposition 3.5,4,The four channels and their behaviour at every level,FourChannels.uniform_entry,theorem,src/lean/FourChannels/Vector.lean,20,FourChannels
+Proposition 3.5,4,The four channels and their behaviour at every level,FourChannels.uniform_norm,theorem,src/lean/FourChannels/Vector.lean,28,FourChannels
+Proposition 3.5,4,The four channels and their behaviour at every level,FourChannels.uniform_rank,theorem,src/lean/FourChannels/Vector.lean,36,FourChannels
+Proposition 3.5,4,The four channels and their behaviour at every level,FourChannels.pure_replacement,theorem,src/lean/FourChannels/Vector.lean,49,FourChannels
+Lemma 9.7,13,The two replacements and the binary exception,FourChannels.parityTable,definition,src/lean/FourChannels/Wide.lean,15,FourChannels
+Lemma 9.7,13,The two replacements and the binary exception,FourChannels.Flat.full_diag,theorem,src/lean/FourChannels/Wide.lean,23,FourChannels
+Lemma 9.7,13,The two replacements and the binary exception,FourChannels.Flat.wide_scale,theorem,src/lean/FourChannels/Wide.lean,30,FourChannels
+Lemma 9.7,13,The two replacements and the binary exception,FourChannels.Flat.wide_iff,theorem,src/lean/FourChannels/Wide.lean,36,FourChannels
+Lemma 9.7,13,The two replacements and the binary exception,FourChannels.Flat.wide,theorem,src/lean/FourChannels/Wide.lean,56,FourChannels
+Lemma 9.7,13,The two replacements and the binary exception,FourChannels.parity_coin,theorem,src/lean/FourChannels/Wide.lean,93,FourChannels

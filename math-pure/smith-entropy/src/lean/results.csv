@@ -1,0 +1,509 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.strict_step,theorem,src/lean/SmithEntropy/Adaptive.lean,15,SmithEntropy
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.bounded_search,theorem,src/lean/SmithEntropy/Adaptive.lean,41,SmithEntropy
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.adaptive_optimum,theorem,src/lean/SmithEntropy/Adaptive.lean,69,SmithEntropy
+Definition 3.3,3,One transport for the full ordered test,SmithEntropy.Gluing.Uniform,definition,src/lean/SmithEntropy/AllChains.lean,20,SmithEntropy
+Theorem 7.7,8,Best signed slack for every ordered test,SmithEntropy.Gluing.by_steps,theorem,src/lean/SmithEntropy/AllChains.lean,26,SmithEntropy
+Theorem 7.7,8,Best signed slack for every ordered test,SmithEntropy.Gluing.pay_all,theorem,src/lean/SmithEntropy/AllChains.lean,32,SmithEntropy
+Theorem 7.7,8,Best signed slack for every ordered test,SmithEntropy.Gluing.accepts,theorem,src/lean/SmithEntropy/AllChains.lean,45,SmithEntropy
+Proposition 8.1,9,The product law on named arithmetic steps,SmithEntropy.ArithmeticTest.same_transport,theorem,src/lean/SmithEntropy/Arithmetic.lean,19,SmithEntropy
+Proposition 8.1,9,The product law on named arithmetic steps,SmithEntropy.ArithmeticTest.same_price,theorem,src/lean/SmithEntropy/Arithmetic.lean,23,SmithEntropy
+Proposition 8.1,9,The product law on named arithmetic steps,SmithEntropy.ArithmeticTest.stages,definition,src/lean/SmithEntropy/Arithmetic.lean,28,SmithEntropy
+Proposition 8.1,9,The product law on named arithmetic steps,SmithEntropy.ArithmeticTest.diagonalCost,definition,src/lean/SmithEntropy/Arithmetic.lean,32,SmithEntropy
+Proposition 8.1,9,The product law on named arithmetic steps,SmithEntropy.ArithmeticTest.actual,theorem,src/lean/SmithEntropy/Arithmetic.lean,34,SmithEntropy
+Proposition 8.1,9,The product law on named arithmetic steps,SmithEntropy.ArithmeticTest.object,definition,src/lean/SmithEntropy/Arithmetic.lean,49,SmithEntropy
+Proposition 8.1,9,The product law on named arithmetic steps,SmithEntropy.ArithmeticTest.on_witness,theorem,src/lean/SmithEntropy/Arithmetic.lean,51,SmithEntropy
+Proposition 8.1,9,The product law on named arithmetic steps,SmithEntropy.ArithmeticTest.matching_pair,theorem,src/lean/SmithEntropy/Arithmetic.lean,58,SmithEntropy
+Proposition 7.8,8,Exact integer threshold and equal dimensions,SmithEntropy.cap,definition,src/lean/SmithEntropy/Cap.lean,14,SmithEntropy
+Proposition 7.8,8,Exact integer threshold and equal dimensions,SmithEntropy.log_amount,theorem,src/lean/SmithEntropy/Cap.lean,16,SmithEntropy
+Proposition 7.8,8,Exact integer threshold and equal dimensions,SmithEntropy.below_cap,theorem,src/lean/SmithEntropy/Cap.lean,26,SmithEntropy
+Proposition 7.8,8,Exact integer threshold and equal dimensions,SmithEntropy.cap_pos,theorem,src/lean/SmithEntropy/Cap.lean,40,SmithEntropy
+Proposition 7.8,8,Exact integer threshold and equal dimensions,SmithEntropy.cap_equal,theorem,src/lean/SmithEntropy/Cap.lean,46,SmithEntropy
+Proposition 7.8,8,Exact integer threshold and equal dimensions,SmithEntropy.Gluing.integer_criterion,theorem,src/lean/SmithEntropy/Cap.lean,50,SmithEntropy
+Theorem 9.1,11,The least sufficient set for an individual profile,SmithEntropy.Layers.Certifies,definition,src/lean/SmithEntropy/Certificate.lean,17,SmithEntropy
+Theorem 9.1,11,The least sufficient set for an individual profile,SmithEntropy.Layers.certificate,definition,src/lean/SmithEntropy/Certificate.lean,20,SmithEntropy
+Theorem 9.1,11,The least sufficient set for an individual profile,SmithEntropy.Layers.Valid.corner_in,theorem,src/lean/SmithEntropy/Certificate.lean,24,SmithEntropy
+Theorem 9.1,11,The least sufficient set for an individual profile,SmithEntropy.Layers.Valid.obligatory,theorem,src/lean/SmithEntropy/Certificate.lean,30,SmithEntropy
+Theorem 9.1,11,The least sufficient set for an individual profile,SmithEntropy.Layers.Valid.forced_floor,theorem,src/lean/SmithEntropy/Certificate.lean,43,SmithEntropy
+Theorem 9.1,11,The least sufficient set for an individual profile,SmithEntropy.Layers.affordable_growth,theorem,src/lean/SmithEntropy/Certificate.lean,62,SmithEntropy
+Theorem 9.1,11,The least sufficient set for an individual profile,SmithEntropy.Layers.Valid.certificate_iff,theorem,src/lean/SmithEntropy/Certificate.lean,74,SmithEntropy
+Theorem 9.1,11,The least sufficient set for an individual profile,SmithEntropy.Layers.least_certificate,theorem,src/lean/SmithEntropy/Certificate.lean,95,SmithEntropy
+Lemma 8.4,10,Kernels of multiplication and the ranks of layers,SmithEntropy.Layers.rearrange,theorem,src/lean/SmithEntropy/Classification.lean,16,SmithEntropy
+Lemma 8.4,10,Kernels of multiplication and the ranks of layers,SmithEntropy.Layers.classified,theorem,src/lean/SmithEntropy/Classification.lean,21,SmithEntropy
+Theorem 8.5,10,All admitted groups in these dimensions,SmithEntropy.Layers.smith,theorem,src/lean/SmithEntropy/Classification.lean,42,SmithEntropy
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.adaptive,theorem,src/lean/SmithEntropy/Classification.lean,49,SmithEntropy
+Theorem 9.3,11,Fixed addresses necessary and sufficient,SmithEntropy.Layers.fixed,theorem,src/lean/SmithEntropy/Classification.lean,55,SmithEntropy
+Definition 3.2,3,"Rational flags, integral arrays and their column maps",SmithEntropy.Full,definition,src/lean/SmithEntropy/Columns.lean,19,SmithEntropy
+Definition 3.2,3,"Rational flags, integral arrays and their column maps",SmithEntropy.ambientFlag,definition,src/lean/SmithEntropy/Columns.lean,21,SmithEntropy
+Definition 3.2,3,"Rational flags, integral arrays and their column maps",SmithEntropy.mem_ambient,theorem,src/lean/SmithEntropy/Columns.lean,24,SmithEntropy
+Definition 3.2,3,"Rational flags, integral arrays and their column maps",SmithEntropy.column,definition,src/lean/SmithEntropy/Columns.lean,29,SmithEntropy
+Definition 3.2,3,"Rational flags, integral arrays and their column maps",SmithEntropy.split_den,theorem,src/lean/SmithEntropy/Columns.lean,34,SmithEntropy
+Definition 3.2,3,"Rational flags, integral arrays and their column maps",SmithEntropy.into_next,theorem,src/lean/SmithEntropy/Columns.lean,54,SmithEntropy
+Definition 3.2,3,"Rational flags, integral arrays and their column maps",SmithEntropy.split_step,theorem,src/lean/SmithEntropy/Columns.lean,62,SmithEntropy
+Definition 3.2,3,"Rational flags, integral arrays and their column maps",SmithEntropy.in_lattice,theorem,src/lean/SmithEntropy/Columns.lean,69,SmithEntropy
+Lemma 7.2,7,Change of lattice and the joint-pivot kernel,SmithEntropy.Index.square,theorem,src/lean/SmithEntropy/Compare.lean,15,SmithEntropy
+Lemma 3.1,3,The index and the common quotient in projection bases,SmithEntropy.present,theorem,src/lean/SmithEntropy/Coordinates.lean,17,SmithEntropy
+Theorem 9.1,11,The least sufficient set for an individual profile,SmithEntropy.Layers.ceiling,definition,src/lean/SmithEntropy/Corners.lean,16,SmithEntropy
+Theorem 9.1,11,The least sufficient set for an individual profile,SmithEntropy.Layers.Corner,definition,src/lean/SmithEntropy/Corners.lean,20,SmithEntropy
+Theorem 9.1,11,The least sufficient set for an individual profile,SmithEntropy.Layers.raiseCell,definition,src/lean/SmithEntropy/Corners.lean,24,SmithEntropy
+Theorem 9.1,11,The least sufficient set for an individual profile,SmithEntropy.Layers.lowerCell,definition,src/lean/SmithEntropy/Corners.lean,25,SmithEntropy
+Theorem 9.1,11,The least sufficient set for an individual profile,SmithEntropy.Layers.cost_inc,theorem,src/lean/SmithEntropy/Corners.lean,27,SmithEntropy
+Theorem 9.1,11,The least sufficient set for an individual profile,SmithEntropy.Layers.Valid.cost_le,theorem,src/lean/SmithEntropy/Corners.lean,30,SmithEntropy
+Theorem 9.1,11,The least sufficient set for an individual profile,SmithEntropy.Layers.price_of_cell,theorem,src/lean/SmithEntropy/Corners.lean,33,SmithEntropy
+Theorem 9.1,11,The least sufficient set for an individual profile,SmithEntropy.Layers.Valid.raise,theorem,src/lean/SmithEntropy/Corners.lean,43,SmithEntropy
+Theorem 9.1,11,The least sufficient set for an individual profile,SmithEntropy.Layers.Valid.lower,theorem,src/lean/SmithEntropy/Corners.lean,72,SmithEntropy
+Theorem 9.3,11,Fixed addresses necessary and sufficient,SmithEntropy.Layers.count_grid,theorem,src/lean/SmithEntropy/Counting.lean,16,SmithEntropy
+Lemma 7.3,7,Counting the simultaneous increases,SmithEntropy.count_mono,theorem,src/lean/SmithEntropy/Counts.lean,20,SmithEntropy
+Lemma 7.3,7,Counting the simultaneous increases,SmithEntropy.start_rank,theorem,src/lean/SmithEntropy/Counts.lean,28,SmithEntropy
+Lemma 7.3,7,Counting the simultaneous increases,SmithEntropy.count_active,theorem,src/lean/SmithEntropy/Counts.lean,37,SmithEntropy
+Lemma 7.3,7,Counting the simultaneous increases,SmithEntropy.onlyL,definition,src/lean/SmithEntropy/Counts.lean,49,SmithEntropy
+Lemma 7.3,7,Counting the simultaneous increases,SmithEntropy.onlyR,definition,src/lean/SmithEntropy/Counts.lean,50,SmithEntropy
+Lemma 7.3,7,Counting the simultaneous increases,SmithEntropy.count_decompose,theorem,src/lean/SmithEntropy/Counts.lean,53,SmithEntropy
+Lemma 7.3,7,Counting the simultaneous increases,SmithEntropy.overlap_bounds,theorem,src/lean/SmithEntropy/Counts.lean,62,SmithEntropy
+Theorem 7.7,8,Best signed slack for every ordered test,SmithEntropy.Diagonal.axis,definition,src/lean/SmithEntropy/Diagonal.lean,15,SmithEntropy
+Theorem 7.7,8,Best signed slack for every ordered test,SmithEntropy.Diagonal.ones,definition,src/lean/SmithEntropy/Diagonal.lean,16,SmithEntropy
+Theorem 7.7,8,Best signed slack for every ordered test,SmithEntropy.Diagonal.marks,definition,src/lean/SmithEntropy/Diagonal.lean,17,SmithEntropy
+Theorem 7.7,8,Best signed slack for every ordered test,SmithEntropy.Diagonal.filled_up,theorem,src/lean/SmithEntropy/Diagonal.lean,19,SmithEntropy
+Theorem 7.7,8,Best signed slack for every ordered test,SmithEntropy.Diagonal.strict,theorem,src/lean/SmithEntropy/Diagonal.lean,34,SmithEntropy
+Theorem 7.7,8,Best signed slack for every ordered test,SmithEntropy.Diagonal.index_one,theorem,src/lean/SmithEntropy/Diagonal.lean,43,SmithEntropy
+Theorem 7.7,8,Best signed slack for every ordered test,SmithEntropy.Diagonal.no_zeros,theorem,src/lean/SmithEntropy/Diagonal.lean,55,SmithEntropy
+Theorem 7.7,8,Best signed slack for every ordered test,SmithEntropy.Diagonal.two_rows,theorem,src/lean/SmithEntropy/Diagonal.lean,58,SmithEntropy
+Theorem 7.7,8,Best signed slack for every ordered test,SmithEntropy.Diagonal.one_joint,theorem,src/lean/SmithEntropy/Diagonal.lean,61,SmithEntropy
+Theorem 7.7,8,Best signed slack for every ordered test,SmithEntropy.Diagonal.full,theorem,src/lean/SmithEntropy/Diagonal.lean,64,SmithEntropy
+Theorem 7.7,8,Best signed slack for every ordered test,SmithEntropy.Diagonal.d_eq,theorem,src/lean/SmithEntropy/Diagonal.lean,66,SmithEntropy
+Theorem 7.7,8,Best signed slack for every ordered test,SmithEntropy.Diagonal.forced,theorem,src/lean/SmithEntropy/Diagonal.lean,69,SmithEntropy
+Theorem 7.7,8,Best signed slack for every ordered test,SmithEntropy.Diagonal.order,theorem,src/lean/SmithEntropy/Diagonal.lean,79,SmithEntropy
+Proposition 8.1,9,The product law on named arithmetic steps,SmithEntropy.ArithmeticTest.endpoint,theorem,src/lean/SmithEntropy/DiagonalStage.lean,17,SmithEntropy
+Theorem 8.6,10,"Equal totals, equal first indices and isomorphism",SmithEntropy.Probe.SameTotals,definition,src/lean/SmithEntropy/Distinguish.lean,17,SmithEntropy
+Theorem 8.6,10,"Equal totals, equal first indices and isomorphism",SmithEntropy.Probe.totals_iff,theorem,src/lean/SmithEntropy/Distinguish.lean,21,SmithEntropy
+Theorem 8.6,10,"Equal totals, equal first indices and isomorphism",SmithEntropy.Probe.first_iff,theorem,src/lean/SmithEntropy/Distinguish.lean,31,SmithEntropy
+Lemma 7.2,7,Change of lattice and the joint-pivot kernel,SmithEntropy.filled,definition,src/lean/SmithEntropy/Ends.lean,18,SmithEntropy
+Lemma 7.2,7,Change of lattice and the joint-pivot kernel,SmithEntropy.count,definition,src/lean/SmithEntropy/Ends.lean,20,SmithEntropy
+Lemma 7.2,7,Change of lattice and the joint-pivot kernel,SmithEntropy.count_eq,theorem,src/lean/SmithEntropy/Ends.lean,25,SmithEntropy
+Lemma 7.2,7,Change of lattice and the joint-pivot kernel,SmithEntropy.count_compl,theorem,src/lean/SmithEntropy/Ends.lean,31,SmithEntropy
+Lemma 7.2,7,Change of lattice and the joint-pivot kernel,SmithEntropy.Gluing.start,definition,src/lean/SmithEntropy/Ends.lean,42,SmithEntropy
+Lemma 7.2,7,Change of lattice and the joint-pivot kernel,SmithEntropy.Gluing.start_vanish,theorem,src/lean/SmithEntropy/Ends.lean,44,SmithEntropy
+Lemma 7.2,7,Change of lattice and the joint-pivot kernel,SmithEntropy.Gluing.start_onto,theorem,src/lean/SmithEntropy/Ends.lean,54,SmithEntropy
+Lemma 7.2,7,Change of lattice and the joint-pivot kernel,SmithEntropy.Gluing.first_change,theorem,src/lean/SmithEntropy/Ends.lean,74,SmithEntropy
+Lemma 7.2,7,Change of lattice and the joint-pivot kernel,SmithEntropy.Gluing.last_change,theorem,src/lean/SmithEntropy/Ends.lean,90,SmithEntropy
+Example 12.2,14,The two readings of groups of order four,SmithEntropy.Examples.test,definition,src/lean/SmithEntropy/Examples.lean,16,SmithEntropy.All
+Example 12.1,14,Two lines on either side of the entropy threshold,SmithEntropy.Examples.ranks,theorem,src/lean/SmithEntropy/Examples.lean,18,SmithEntropy.All
+Example 12.1,14,Two lines on either side of the entropy threshold,SmithEntropy.Examples.one,definition,src/lean/SmithEntropy/Examples.lean,20,SmithEntropy.All
+Example 12.1,14,Two lines on either side of the entropy threshold,SmithEntropy.Examples.line,theorem,src/lean/SmithEntropy/Examples.lean,22,SmithEntropy.All
+Example 12.1,14,Two lines on either side of the entropy threshold,SmithEntropy.Examples.boundary,theorem,src/lean/SmithEntropy/Examples.lean,25,SmithEntropy.All
+Example 12.2,14,The two readings of groups of order four,SmithEntropy.Examples.ne_left,theorem,src/lean/SmithEntropy/Examples.lean,28,SmithEntropy.All
+Example 12.2,14,The two readings of groups of order four,SmithEntropy.Examples.same_order,theorem,src/lean/SmithEntropy/Examples.lean,33,SmithEntropy.All
+Example 12.2,14,The two readings of groups of order four,SmithEntropy.Examples.different_steps,theorem,src/lean/SmithEntropy/Examples.lean,39,SmithEntropy.All
+Lemma 10.1,12,Filling a nonincreasing integer sequence exactly,SmithEntropy.Escape.demand,definition,src/lean/SmithEntropy/Fill.lean,14,SmithEntropy
+Lemma 10.1,12,Filling a nonincreasing integer sequence exactly,SmithEntropy.Escape.fill,definition,src/lean/SmithEntropy/Fill.lean,15,SmithEntropy
+Lemma 10.1,12,Filling a nonincreasing integer sequence exactly,SmithEntropy.Escape.demand_mono,theorem,src/lean/SmithEntropy/Fill.lean,20,SmithEntropy
+Lemma 10.1,12,Filling a nonincreasing integer sequence exactly,SmithEntropy.Escape.demand_ge,theorem,src/lean/SmithEntropy/Fill.lean,23,SmithEntropy
+Lemma 10.1,12,Filling a nonincreasing integer sequence exactly,SmithEntropy.Escape.fill_down,theorem,src/lean/SmithEntropy/Fill.lean,26,SmithEntropy
+Lemma 10.1,12,Filling a nonincreasing integer sequence exactly,SmithEntropy.Escape.keep,theorem,src/lean/SmithEntropy/Fill.lean,35,SmithEntropy
+Lemma 10.1,12,Filling a nonincreasing integer sequence exactly,SmithEntropy.Escape.close,theorem,src/lean/SmithEntropy/Fill.lean,42,SmithEntropy
+Lemma 10.1,12,Filling a nonincreasing integer sequence exactly,SmithEntropy.Escape.cumulative,theorem,src/lean/SmithEntropy/Fill.lean,50,SmithEntropy
+Lemma 10.1,12,Filling a nonincreasing integer sequence exactly,SmithEntropy.Escape.eventually_empty,theorem,src/lean/SmithEntropy/Fill.lean,63,SmithEntropy
+Lemma 10.1,12,Filling a nonincreasing integer sequence exactly,SmithEntropy.Escape.complete,theorem,src/lean/SmithEntropy/Fill.lean,66,SmithEntropy
+Lemma 10.1,12,Filling a nonincreasing integer sequence exactly,SmithEntropy.Escape.rounded_budget,theorem,src/lean/SmithEntropy/Fill.lean,70,SmithEntropy
+Lemma 10.1,12,Filling a nonincreasing integer sequence exactly,SmithEntropy.Escape.rounded_down,theorem,src/lean/SmithEntropy/Fill.lean,79,SmithEntropy
+Lemma 10.1,12,Filling a nonincreasing integer sequence exactly,SmithEntropy.Escape.rounding_error,theorem,src/lean/SmithEntropy/Fill.lean,83,SmithEntropy
+Theorem 9.3,11,Fixed addresses necessary and sufficient,SmithEntropy.Layers.Separates,definition,src/lean/SmithEntropy/Fixed.lean,15,SmithEntropy
+Theorem 9.3,11,Fixed addresses necessary and sufficient,SmithEntropy.Layers.differ_at,theorem,src/lean/SmithEntropy/Fixed.lean,18,SmithEntropy
+Theorem 9.3,11,Fixed addresses necessary and sufficient,SmithEntropy.Layers.differ,theorem,src/lean/SmithEntropy/Fixed.lean,23,SmithEntropy
+Theorem 9.3,11,Fixed addresses necessary and sufficient,SmithEntropy.Layers.fixed_iff,theorem,src/lean/SmithEntropy/Fixed.lean,28,SmithEntropy
+Theorem 9.3,11,Fixed addresses necessary and sufficient,SmithEntropy.Layers.fixed_optimum,theorem,src/lean/SmithEntropy/Fixed.lean,44,SmithEntropy
+Theorem 9.3,11,Fixed addresses necessary and sufficient,SmithEntropy.Layers.primes_size,theorem,src/lean/SmithEntropy/Fixed.lean,50,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.Label,definition,src/lean/SmithEntropy/Flags.lean,20,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.vector,definition,src/lean/SmithEntropy/Flags.lean,22,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.rat,definition,src/lean/SmithEntropy/Flags.lean,25,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.col,definition,src/lean/SmithEntropy/Flags.lean,30,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.axis,theorem,src/lean/SmithEntropy/Flags.lean,32,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.prior,definition,src/lean/SmithEntropy/Flags.lean,37,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.space,definition,src/lean/SmithEntropy/Flags.lean,39,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.active,definition,src/lean/SmithEntropy/Flags.lean,41,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.chosen,definition,src/lean/SmithEntropy/Flags.lean,43,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.complete,definition,src/lean/SmithEntropy/Flags.lean,46,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.prior_step,theorem,src/lean/SmithEntropy/Flags.lean,49,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.chosen_step,theorem,src/lean/SmithEntropy/Flags.lean,56,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.space_step,theorem,src/lean/SmithEntropy/Flags.lean,70,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.same_span,theorem,src/lean/SmithEntropy/Flags.lean,74,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.independent,theorem,src/lean/SmithEntropy/Flags.lean,92,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.rank_chosen,theorem,src/lean/SmithEntropy/Flags.lean,120,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.gain,theorem,src/lean/SmithEntropy/Flags.lean,127,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.chosen_range,theorem,src/lean/SmithEntropy/Flags.lean,136,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.full_of_more,theorem,src/lean/SmithEntropy/Flags.lean,147,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.lift_active,theorem,src/lean/SmithEntropy/Flags.lean,156,SmithEntropy
+Lemma 3.1,3,The index and the common quotient in projection bases,SmithEntropy.Ambient,definition,src/lean/SmithEntropy/Gluing.lean,17,SmithEntropy
+Lemma 3.1,3,The index and the common quotient in projection bases,SmithEntropy.ArraySpace,definition,src/lean/SmithEntropy/Gluing.lean,18,SmithEntropy
+Lemma 3.1,3,The index and the common quotient in projection bases,SmithEntropy.Gluing,inductive,src/lean/SmithEntropy/Gluing.lean,20,SmithEntropy
+Lemma 3.1,3,The index and the common quotient in projection bases,SmithEntropy.Gluing.difference,definition,src/lean/SmithEntropy/Gluing.lean,29,SmithEntropy
+Lemma 3.1,3,The index and the common quotient in projection bases,SmithEntropy.Gluing.lattice,definition,src/lean/SmithEntropy/Gluing.lean,34,SmithEntropy
+Lemma 3.1,3,The index and the common quotient in projection bases,SmithEntropy.Gluing.aligned,theorem,src/lean/SmithEntropy/Gluing.lean,36,SmithEntropy
+Lemma 3.1,3,The index and the common quotient in projection bases,SmithEntropy.Gluing.onto,theorem,src/lean/SmithEntropy/Gluing.lean,39,SmithEntropy
+Lemma 3.1,3,The index and the common quotient in projection bases,SmithEntropy.Gluing.index,theorem,src/lean/SmithEntropy/Gluing.lean,44,SmithEntropy
+Lemma 3.1,3,The index and the common quotient in projection bases,SmithEntropy.Gluing.common,definition,src/lean/SmithEntropy/Gluing.lean,47,SmithEntropy
+Lemma 3.1,3,The index and the common quotient in projection bases,SmithEntropy.Gluing.common_onto,theorem,src/lean/SmithEntropy/Gluing.lean,52,SmithEntropy
+Lemma 3.1,3,The index and the common quotient in projection bases,SmithEntropy.Gluing.two_axes,theorem,src/lean/SmithEntropy/Gluing.lean,58,SmithEntropy
+Lemma 3.1,3,The index and the common quotient in projection bases,SmithEntropy.Gluing.defect,definition,src/lean/SmithEntropy/Gluing.lean,63,SmithEntropy
+Lemma 3.1,3,The index and the common quotient in projection bases,SmithEntropy.Gluing.defect_size,theorem,src/lean/SmithEntropy/Gluing.lean,66,SmithEntropy
+Lemma 3.1,3,The index and the common quotient in projection bases,SmithEntropy.Gluing.readRow,definition,src/lean/SmithEntropy/Gluing.lean,68,SmithEntropy
+Lemma 3.1,3,The index and the common quotient in projection bases,SmithEntropy.Gluing.rows,definition,src/lean/SmithEntropy/Gluing.lean,71,SmithEntropy
+Lemma 3.1,3,The index and the common quotient in projection bases,SmithEntropy.Gluing.integral,definition,src/lean/SmithEntropy/Gluing.lean,76,SmithEntropy
+Lemma 3.1,3,The index and the common quotient in projection bases,SmithEntropy.Gluing.integral_iff,theorem,src/lean/SmithEntropy/Gluing.lean,78,SmithEntropy
+Lemma 3.1,3,The index and the common quotient in projection bases,SmithEntropy.Gluing.onto_rows,theorem,src/lean/SmithEntropy/Gluing.lean,83,SmithEntropy
+Lemma 3.1,3,The index and the common quotient in projection bases,SmithEntropy.Gluing.global_index,theorem,src/lean/SmithEntropy/Gluing.lean,88,SmithEntropy
+Lemma 7.2,7,Change of lattice and the joint-pivot kernel,SmithEntropy.Index.enlarge,theorem,src/lean/SmithEntropy/Index.lean,16,SmithEntropy
+Lemma 7.2,7,Change of lattice and the joint-pivot kernel,SmithEntropy.Index.addition,theorem,src/lean/SmithEntropy/Index.lean,27,SmithEntropy
+Lemma 7.2,7,Change of lattice and the joint-pivot kernel,SmithEntropy.Index.copies,definition,src/lean/SmithEntropy/Index.lean,45,SmithEntropy
+Lemma 7.2,7,Change of lattice and the joint-pivot kernel,SmithEntropy.Index.mem_copies,theorem,src/lean/SmithEntropy/Index.lean,48,SmithEntropy
+Lemma 7.2,7,Change of lattice and the joint-pivot kernel,SmithEntropy.Index.power,theorem,src/lean/SmithEntropy/Index.lean,52,SmithEntropy
+Lemma 7.2,7,Change of lattice and the joint-pivot kernel,SmithEntropy.Index.pair,theorem,src/lean/SmithEntropy/Index.lean,68,SmithEntropy
+Lemma 8.4,10,Kernels of multiplication and the ranks of layers,SmithEntropy.Layers.value_cost,theorem,src/lean/SmithEntropy/Inventory.lean,15,SmithEntropy
+Lemma 8.4,10,Kernels of multiplication and the ranks of layers,SmithEntropy.Layers.takes_card,theorem,src/lean/SmithEntropy/Inventory.lean,23,SmithEntropy
+Lemma 8.4,10,Kernels of multiplication and the ranks of layers,SmithEntropy.Layers.value_levels,theorem,src/lean/SmithEntropy/Inventory.lean,28,SmithEntropy
+Theorem 8.5,10,All admitted groups in these dimensions,SmithEntropy.Layers.expense,theorem,src/lean/SmithEntropy/Inventory.lean,41,SmithEntropy
+Theorem 8.5,10,All admitted groups in these dimensions,SmithEntropy.Layers.within,theorem,src/lean/SmithEntropy/Inventory.lean,53,SmithEntropy
+Theorem 8.5,10,All admitted groups in these dimensions,SmithEntropy.Layers.attained,theorem,src/lean/SmithEntropy/Inventory.lean,65,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.seen,definition,src/lean/SmithEntropy/Limits.lean,19,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.whole,definition,src/lean/SmithEntropy/Limits.lean,22,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.Record,inductive,src/lean/SmithEntropy/Limits.lean,25,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.fixed_depth,theorem,src/lean/SmithEntropy/Limits.lean,30,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.charges,theorem,src/lean/SmithEntropy/Limits.lean,36,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.necessary,theorem,src/lean/SmithEntropy/Limits.lean,50,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.squeeze,theorem,src/lean/SmithEntropy/Limits.lean,72,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.sufficient,theorem,src/lean/SmithEntropy/Limits.lean,87,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.limit_region,theorem,src/lean/SmithEntropy/Limits.lean,93,SmithEntropy
+Definition 3.3,3,One transport for the full ordered test,SmithEntropy.term,definition,src/lean/SmithEntropy/Marginals.lean,15,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.term_zero,theorem,src/lean/SmithEntropy/Marginals.lean,17,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Matching.mass,definition,src/lean/SmithEntropy/Marginals.lean,25,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Matching.normalizer,definition,src/lean/SmithEntropy/Marginals.lean,26,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Matching.prob,definition,src/lean/SmithEntropy/Marginals.lean,27,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Matching.marginal,definition,src/lean/SmithEntropy/Marginals.lean,28,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Matching.lower,theorem,src/lean/SmithEntropy/Marginals.lean,30,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Matching.positive,theorem,src/lean/SmithEntropy/Marginals.lean,40,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Matching.mass_nonneg,theorem,src/lean/SmithEntropy/Marginals.lean,44,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Matching.prob_nonneg,theorem,src/lean/SmithEntropy/Marginals.lean,47,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Matching.total,theorem,src/lean/SmithEntropy/Marginals.lean,50,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Matching.marg_nonneg,theorem,src/lean/SmithEntropy/Marginals.lean,54,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Matching.supported,theorem,src/lean/SmithEntropy/Marginals.lean,61,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Matching.assigned,theorem,src/lean/SmithEntropy/Marginals.lean,70,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Matching.row,theorem,src/lean/SmithEntropy/Marginals.lean,77,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Matching.column,theorem,src/lean/SmithEntropy/Marginals.lean,82,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Matching.product_bound,theorem,src/lean/SmithEntropy/Marginals.lean,90,SmithEntropy
+Definition 3.3,3,One transport for the full ordered test,SmithEntropy.input,definition,src/lean/SmithEntropy/Mix.lean,19,SmithEntropy
+Definition 3.3,3,One transport for the full ordered test,SmithEntropy.rankAt,definition,src/lean/SmithEntropy/Mix.lean,22,SmithEntropy
+Definition 3.3,3,One transport for the full ordered test,SmithEntropy.increment,definition,src/lean/SmithEntropy/Mix.lean,25,SmithEntropy
+Lemma 7.6,8,One plan and the entropy contribution of a mixed row,SmithEntropy.blend,definition,src/lean/SmithEntropy/Mix.lean,28,SmithEntropy
+Definition 3.3,3,One transport for the full ordered test,SmithEntropy.bill,definition,src/lean/SmithEntropy/Mix.lean,31,SmithEntropy
+Lemma 7.6,8,One plan and the entropy contribution of a mixed row,SmithEntropy.scaled_term,theorem,src/lean/SmithEntropy/Mix.lean,34,SmithEntropy
+Lemma 7.6,8,One plan and the entropy contribution of a mixed row,SmithEntropy.concave_term,theorem,src/lean/SmithEntropy/Mix.lean,38,SmithEntropy
+Definition 3.3,3,One transport for the full ordered test,SmithEntropy.BudgetPlan,definition,src/lean/SmithEntropy/Mix.lean,49,SmithEntropy
+Definition 3.3,3,One transport for the full ordered test,SmithEntropy.price,definition,src/lean/SmithEntropy/Mix.lean,53,SmithEntropy
+Lemma 7.6,8,One plan and the entropy contribution of a mixed row,SmithEntropy.upgrade,theorem,src/lean/SmithEntropy/Mix.lean,55,SmithEntropy
+Lemma 7.6,8,One plan and the entropy contribution of a mixed row,SmithEntropy.blended_plan,theorem,src/lean/SmithEntropy/Mix.lean,64,SmithEntropy
+Lemma 7.6,8,One plan and the entropy contribution of a mixed row,SmithEntropy.silent,theorem,src/lean/SmithEntropy/Mix.lean,76,SmithEntropy
+Lemma 7.6,8,One plan and the entropy contribution of a mixed row,SmithEntropy.single,definition,src/lean/SmithEntropy/Mix.lean,83,SmithEntropy
+Lemma 7.6,8,One plan and the entropy contribution of a mixed row,SmithEntropy.surplus,theorem,src/lean/SmithEntropy/Mix.lean,85,SmithEntropy
+Theorem 8.2,9,Opposite steps on the constructed absolute shtuka,SmithEntropy.ArithmeticTest.up,definition,src/lean/SmithEntropy/Opposite.lean,18,SmithEntropy
+Theorem 8.2,9,Opposite steps on the constructed absolute shtuka,SmithEntropy.ArithmeticTest.down,definition,src/lean/SmithEntropy/Opposite.lean,19,SmithEntropy
+Theorem 8.2,9,Opposite steps on the constructed absolute shtuka,SmithEntropy.ArithmeticTest.up_finite,theorem,src/lean/SmithEntropy/Opposite.lean,21,SmithEntropy
+Theorem 8.2,9,Opposite steps on the constructed absolute shtuka,SmithEntropy.ArithmeticTest.down_finite,theorem,src/lean/SmithEntropy/Opposite.lean,24,SmithEntropy
+Theorem 8.2,9,Opposite steps on the constructed absolute shtuka,SmithEntropy.ArithmeticTest.bit,definition,src/lean/SmithEntropy/Opposite.lean,27,SmithEntropy
+Theorem 8.2,9,Opposite steps on the constructed absolute shtuka,SmithEntropy.ArithmeticTest.binary_active,theorem,src/lean/SmithEntropy/Opposite.lean,29,SmithEntropy
+Theorem 8.2,9,Opposite steps on the constructed absolute shtuka,SmithEntropy.ArithmeticTest.law,theorem,src/lean/SmithEntropy/Opposite.lean,42,SmithEntropy
+Theorem 8.2,9,Opposite steps on the constructed absolute shtuka,SmithEntropy.ArithmeticTest.complementary,theorem,src/lean/SmithEntropy/Opposite.lean,49,SmithEntropy
+Theorem 8.2,9,Opposite steps on the constructed absolute shtuka,SmithEntropy.ArithmeticTest.same_law,theorem,src/lean/SmithEntropy/Opposite.lean,58,SmithEntropy
+Theorem 8.2,9,Opposite steps on the constructed absolute shtuka,SmithEntropy.ArithmeticTest.halves,theorem,src/lean/SmithEntropy/Opposite.lean,64,SmithEntropy
+Lemma 7.2,7,Change of lattice and the joint-pivot kernel,SmithEntropy.both,definition,src/lean/SmithEntropy/Overlap.lean,18,SmithEntropy
+Lemma 7.2,7,Change of lattice and the joint-pivot kernel,SmithEntropy.Gluing.restricted,definition,src/lean/SmithEntropy/Overlap.lean,23,SmithEntropy
+Definition 3.2,3,"Rational flags, integral arrays and their column maps",SmithEntropy.Gluing.jump,definition,src/lean/SmithEntropy/Overlap.lean,25,SmithEntropy
+Lemma 7.2,7,Change of lattice and the joint-pivot kernel,SmithEntropy.Gluing.change,definition,src/lean/SmithEntropy/Overlap.lean,29,SmithEntropy
+Lemma 7.2,7,Change of lattice and the joint-pivot kernel,SmithEntropy.Gluing.change_pos,theorem,src/lean/SmithEntropy/Overlap.lean,31,SmithEntropy
+Lemma 7.2,7,Change of lattice and the joint-pivot kernel,SmithEntropy.Gluing.both_kernel,theorem,src/lean/SmithEntropy/Overlap.lean,35,SmithEntropy
+Lemma 7.2,7,Change of lattice and the joint-pivot kernel,SmithEntropy.Gluing.other_kernel,theorem,src/lean/SmithEntropy/Overlap.lean,44,SmithEntropy
+Lemma 7.2,7,Change of lattice and the joint-pivot kernel,SmithEntropy.Gluing.shift,theorem,src/lean/SmithEntropy/Overlap.lean,61,SmithEntropy
+Lemma 7.2,7,Change of lattice and the joint-pivot kernel,SmithEntropy.Gluing.update,theorem,src/lean/SmithEntropy/Overlap.lean,68,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Flag.Order.weight,definition,src/lean/SmithEntropy/Padding.lean,19,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Flag.Order.plan,definition,src/lean/SmithEntropy/Padding.lean,22,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Flag.Order.inside,theorem,src/lean/SmithEntropy/Padding.lean,24,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Flag.Order.outside,theorem,src/lean/SmithEntropy/Padding.lean,27,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Flag.Order.allowed,theorem,src/lean/SmithEntropy/Padding.lean,30,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Flag.Order.possible,theorem,src/lean/SmithEntropy/Padding.lean,38,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Flag.Order.nonnegative,theorem,src/lean/SmithEntropy/Padding.lean,41,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Flag.Order.column,theorem,src/lean/SmithEntropy/Padding.lean,49,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Flag.Order.gain_column,theorem,src/lean/SmithEntropy/Padding.lean,59,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Flag.Order.identity,theorem,src/lean/SmithEntropy/Padding.lean,65,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Flag.Order.pad_sum,theorem,src/lean/SmithEntropy/Padding.lean,77,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Flag.Order.row,theorem,src/lean/SmithEntropy/Padding.lean,86,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Flag.Order.cost,theorem,src/lean/SmithEntropy/Padding.lean,94,SmithEntropy
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.shift,definition,src/lean/SmithEntropy/Peel.lean,15,SmithEntropy
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.put,definition,src/lean/SmithEntropy/Peel.lean,18,SmithEntropy
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.restore,theorem,src/lean/SmithEntropy/Peel.lean,21,SmithEntropy
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.one_to_one,theorem,src/lean/SmithEntropy/Peel.lean,27,SmithEntropy
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.fresh,theorem,src/lean/SmithEntropy/Peel.lean,31,SmithEntropy
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.peel,theorem,src/lean/SmithEntropy/Peel.lean,36,SmithEntropy
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.affordable,theorem,src/lean/SmithEntropy/Peel.lean,45,SmithEntropy
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.From,definition,src/lean/SmithEntropy/Peel.lean,56,SmithEntropy
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.pool,definition,src/lean/SmithEntropy/Peel.lean,58,SmithEntropy
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.in_pool,theorem,src/lean/SmithEntropy/Peel.lean,60,SmithEntropy
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.Valid.in_pool_of_pos,theorem,src/lean/SmithEntropy/Peel.lean,63,SmithEntropy
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.advance,definition,src/lean/SmithEntropy/Peel.lean,69,SmithEntropy
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.lower_after,theorem,src/lean/SmithEntropy/Peel.lean,71,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.Order,inductive,src/lean/SmithEntropy/Pivot.lean,17,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.Order.block,definition,src/lean/SmithEntropy/Pivot.lean,22,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.ordered,theorem,src/lean/SmithEntropy/Pivot.lean,26,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.Order.li,theorem,src/lean/SmithEntropy/Pivot.lean,32,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.Order.int_li,theorem,src/lean/SmithEntropy/Pivot.lean,37,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.Order.nonsingular,theorem,src/lean/SmithEntropy/Pivot.lean,41,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.Order.det_product,theorem,src/lean/SmithEntropy/Pivot.lean,53,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.steps_pos,theorem,src/lean/SmithEntropy/Pivot.lean,63,SmithEntropy
+Lemma 10.4,13,Prescribing an admissible multiple of the rounded order,SmithEntropy.Escape.withOrder,definition,src/lean/SmithEntropy/Prescribe.lean,18,SmithEntropy
+Lemma 10.4,13,Prescribing an admissible multiple of the rounded order,SmithEntropy.Escape.prescribe,theorem,src/lean/SmithEntropy/Prescribe.lean,21,SmithEntropy
+Lemma 8.4,10,Kernels of multiplication and the ranks of layers,SmithEntropy.Layers.orderAt,definition,src/lean/SmithEntropy/Primary.lean,16,SmithEntropy
+Lemma 8.4,10,Kernels of multiplication and the ranks of layers,SmithEntropy.Layers.primaries,theorem,src/lean/SmithEntropy/Primary.lean,18,SmithEntropy
+Lemma 8.4,10,Kernels of multiplication and the ranks of layers,SmithEntropy.Layers.primary_count,theorem,src/lean/SmithEntropy/Primary.lean,51,SmithEntropy
+Lemma 8.4,10,Kernels of multiplication and the ranks of layers,SmithEntropy.Layers.exact_factors,theorem,src/lean/SmithEntropy/Primary.lean,63,SmithEntropy
+Theorem 7.4,7,Exact product and its finite prime expansion,SmithEntropy.Escape.support,definition,src/lean/SmithEntropy/Primes.lean,16,SmithEntropy
+Theorem 7.4,7,Exact product and its finite prime expansion,SmithEntropy.Escape.localLog,definition,src/lean/SmithEntropy/Primes.lean,18,SmithEntropy
+Theorem 7.4,7,Exact product and its finite prime expansion,SmithEntropy.Escape.log_prime,theorem,src/lean/SmithEntropy/Primes.lean,20,SmithEntropy
+Theorem 7.4,7,Exact product and its finite prime expansion,SmithEntropy.Escape.total_log,theorem,src/lean/SmithEntropy/Primes.lean,23,SmithEntropy
+Theorem 7.4,7,Exact product and its finite prime expansion,SmithEntropy.Escape.partial_log,theorem,src/lean/SmithEntropy/Primes.lean,31,SmithEntropy
+Theorem 7.4,7,Exact product and its finite prime expansion,SmithEntropy.Escape.all_steps,theorem,src/lean/SmithEntropy/Primes.lean,45,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.partial_depth,theorem,src/lean/SmithEntropy/Primes.lean,57,SmithEntropy
+Lemma 8.4,10,Kernels of multiplication and the ranks of layers,SmithEntropy.Escape.complete_depth,theorem,src/lean/SmithEntropy/Primes.lean,69,SmithEntropy
+Theorem 8.3,9,Two actual step indices and recovery of a layer,SmithEntropy.Probe.columns,definition,src/lean/SmithEntropy/Probe.lean,17,SmithEntropy
+Theorem 8.3,9,Two actual step indices and recovery of a layer,SmithEntropy.Probe.left,definition,src/lean/SmithEntropy/Probe.lean,18,SmithEntropy
+Theorem 8.3,9,Two actual step indices and recovery of a layer,SmithEntropy.Probe.right,definition,src/lean/SmithEntropy/Probe.lean,19,SmithEntropy
+Theorem 8.3,9,Two actual step indices and recovery of a layer,SmithEntropy.Probe.basis0,theorem,src/lean/SmithEntropy/Probe.lean,21,SmithEntropy
+Theorem 8.3,9,Two actual step indices and recovery of a layer,SmithEntropy.Probe.first,theorem,src/lean/SmithEntropy/Probe.lean,25,SmithEntropy
+Theorem 8.3,9,Two actual step indices and recovery of a layer,SmithEntropy.Probe.finish,theorem,src/lean/SmithEntropy/Probe.lean,57,SmithEntropy
+Theorem 8.3,9,Two actual step indices and recovery of a layer,SmithEntropy.Probe.full,theorem,src/lean/SmithEntropy/Probe.lean,73,SmithEntropy
+Theorem 8.3,9,Two actual step indices and recovery of a layer,SmithEntropy.Probe.unit_steps,theorem,src/lean/SmithEntropy/ProbeTotal.lean,17,SmithEntropy
+Theorem 8.3,9,Two actual step indices and recovery of a layer,SmithEntropy.Probe.grows,theorem,src/lean/SmithEntropy/ProbeTotal.lean,44,SmithEntropy
+Theorem 8.3,9,Two actual step indices and recovery of a layer,SmithEntropy.Probe.counts,theorem,src/lean/SmithEntropy/ProbeTotal.lean,51,SmithEntropy
+Theorem 8.3,9,Two actual step indices and recovery of a layer,SmithEntropy.Probe.two_indices,theorem,src/lean/SmithEntropy/ProbeTotal.lean,62,SmithEntropy
+Theorem 8.3,9,Two actual step indices and recovery of a layer,SmithEntropy.Probe.second_index,theorem,src/lean/SmithEntropy/ProbeTotal.lean,71,SmithEntropy
+Theorem 7.4,7,Exact product and its finite prime expansion,SmithEntropy.telescoping,theorem,src/lean/SmithEntropy/Product.lean,18,SmithEntropy
+Theorem 7.4,7,Exact product and its finite prime expansion,SmithEntropy.zeros,definition,src/lean/SmithEntropy/Product.lean,32,SmithEntropy
+Theorem 7.4,7,Exact product and its finite prime expansion,SmithEntropy.joints,definition,src/lean/SmithEntropy/Product.lean,33,SmithEntropy
+Theorem 7.4,7,Exact product and its finite prime expansion,SmithEntropy.Gluing.totalIndex,definition,src/lean/SmithEntropy/Product.lean,39,SmithEntropy
+Theorem 7.4,7,Exact product and its finite prime expansion,SmithEntropy.Gluing.count_formula,theorem,src/lean/SmithEntropy/Product.lean,41,SmithEntropy
+Theorem 7.4,7,Exact product and its finite prime expansion,SmithEntropy.Gluing.total_pos,theorem,src/lean/SmithEntropy/Product.lean,57,SmithEntropy
+Theorem 7.4,7,Exact product and its finite prime expansion,SmithEntropy.Gluing.step_pos,theorem,src/lean/SmithEntropy/Product.lean,65,SmithEntropy
+Theorem 7.4,7,Exact product and its finite prime expansion,SmithEntropy.Gluing.product_identity,theorem,src/lean/SmithEntropy/Product.lean,70,SmithEntropy
+Definition 4.1,4,"The group, intrinsic readings and allowed profile class",SmithEntropy.Layers.Prime,definition,src/lean/SmithEntropy/Profile.lean,17,SmithEntropy
+Definition 4.1,4,"The group, intrinsic readings and allowed profile class",SmithEntropy.Layers.Query,definition,src/lean/SmithEntropy/Profile.lean,18,SmithEntropy
+Definition 4.1,4,"The group, intrinsic readings and allowed profile class",SmithEntropy.Layers.Profile,definition,src/lean/SmithEntropy/Profile.lean,19,SmithEntropy
+Definition 4.1,4,"The group, intrinsic readings and allowed profile class",SmithEntropy.Layers.charge,definition,src/lean/SmithEntropy/Profile.lean,21,SmithEntropy
+Definition 4.1,4,"The group, intrinsic readings and allowed profile class",SmithEntropy.Layers.cost,definition,src/lean/SmithEntropy/Profile.lean,22,SmithEntropy
+Theorem 8.5,10,All admitted groups in these dimensions,SmithEntropy.Layers.Valid,inductive,src/lean/SmithEntropy/Profile.lean,24,SmithEntropy
+Definition 4.1,4,"The group, intrinsic readings and allowed profile class",SmithEntropy.Layers.primes,definition,src/lean/SmithEntropy/Profile.lean,29,SmithEntropy
+Definition 4.1,4,"The group, intrinsic readings and allowed profile class",SmithEntropy.Layers.grid,definition,src/lean/SmithEntropy/Profile.lean,30,SmithEntropy
+Definition 4.1,4,"The group, intrinsic readings and allowed profile class",SmithEntropy.Layers.takes,definition,src/lean/SmithEntropy/Profile.lean,31,SmithEntropy
+Definition 4.1,4,"The group, intrinsic readings and allowed profile class",SmithEntropy.Layers.declared,definition,src/lean/SmithEntropy/Profile.lean,32,SmithEntropy
+Definition 4.1,4,"The group, intrinsic readings and allowed profile class",SmithEntropy.Layers.charge_pos,theorem,src/lean/SmithEntropy/Profile.lean,37,SmithEntropy
+Definition 4.1,4,"The group, intrinsic readings and allowed profile class",SmithEntropy.Layers.cost_pos,theorem,src/lean/SmithEntropy/Profile.lean,38,SmithEntropy
+Definition 4.1,4,"The group, intrinsic readings and allowed profile class",SmithEntropy.Layers.cost_mono,theorem,src/lean/SmithEntropy/Profile.lean,41,SmithEntropy
+Definition 4.1,4,"The group, intrinsic readings and allowed profile class",SmithEntropy.Layers.order_of_support,theorem,src/lean/SmithEntropy/Profile.lean,44,SmithEntropy
+Definition 4.1,4,"The group, intrinsic readings and allowed profile class",SmithEntropy.Layers.mem_primes,theorem,src/lean/SmithEntropy/Profile.lean,51,SmithEntropy
+Definition 4.1,4,"The group, intrinsic readings and allowed profile class",SmithEntropy.Layers.one_layer,theorem,src/lean/SmithEntropy/Profile.lean,54,SmithEntropy
+Definition 4.1,4,"The group, intrinsic readings and allowed profile class",SmithEntropy.Layers.mem_grid,theorem,src/lean/SmithEntropy/Profile.lean,57,SmithEntropy
+Definition 4.1,4,"The group, intrinsic readings and allowed profile class",SmithEntropy.Layers.mem_takes,theorem,src/lean/SmithEntropy/Profile.lean,62,SmithEntropy
+Definition 4.1,4,"The group, intrinsic readings and allowed profile class",SmithEntropy.Layers.first_cost,theorem,src/lean/SmithEntropy/Profile.lean,67,SmithEntropy
+Definition 4.1,4,"The group, intrinsic readings and allowed profile class",SmithEntropy.Layers.cyclic,theorem,src/lean/SmithEntropy/Profile.lean,76,SmithEntropy
+Definition 4.1,4,"The group, intrinsic readings and allowed profile class",SmithEntropy.Layers.trivial_case,theorem,src/lean/SmithEntropy/Profile.lean,85,SmithEntropy
+Definition 4.1,4,"The group, intrinsic readings and allowed profile class",SmithEntropy.Layers.Valid.visible,theorem,src/lean/SmithEntropy/Profile.lean,88,SmithEntropy
+Definition 4.1,4,"The group, intrinsic readings and allowed profile class",SmithEntropy.Layers.Valid.outside,theorem,src/lean/SmithEntropy/Profile.lean,102,SmithEntropy
+Definition 4.1,4,"The group, intrinsic readings and allowed profile class",SmithEntropy.Layers.order,definition,src/lean/SmithEntropy/Profile.lean,105,SmithEntropy
+Theorem 8.3,9,Two actual step indices and recovery of a layer,SmithEntropy.Probe.image,theorem,src/lean/SmithEntropy/Readout.lean,16,SmithEntropy
+Theorem 8.3,9,Two actual step indices and recovery of a layer,SmithEntropy.Probe.first_index,theorem,src/lean/SmithEntropy/Readout.lean,45,SmithEntropy
+Theorem 8.3,9,Two actual step indices and recovery of a layer,SmithEntropy.Probe.reading,definition,src/lean/SmithEntropy/Readout.lean,50,SmithEntropy
+Theorem 8.3,9,Two actual step indices and recovery of a layer,SmithEntropy.Probe.observable,theorem,src/lean/SmithEntropy/Readout.lean,53,SmithEntropy
+Theorem 8.5,10,All admitted groups in these dimensions,SmithEntropy.Layers.from_quotient,theorem,src/lean/SmithEntropy/Realization.lean,18,SmithEntropy
+Theorem 8.5,10,All admitted groups in these dimensions,SmithEntropy.Layers.reduce,definition,src/lean/SmithEntropy/Realization.lean,26,SmithEntropy
+Theorem 8.5,10,All admitted groups in these dimensions,SmithEntropy.Layers.onto_reduce,theorem,src/lean/SmithEntropy/Realization.lean,31,SmithEntropy
+Theorem 8.5,10,All admitted groups in these dimensions,SmithEntropy.Layers.glue,definition,src/lean/SmithEntropy/Realization.lean,40,SmithEntropy
+Theorem 8.5,10,All admitted groups in these dimensions,SmithEntropy.Layers.width,definition,src/lean/SmithEntropy/Realization.lean,48,SmithEntropy
+Theorem 8.5,10,All admitted groups in these dimensions,SmithEntropy.Layers.limit,definition,src/lean/SmithEntropy/Realization.lean,49,SmithEntropy
+Theorem 8.5,10,All admitted groups in these dimensions,SmithEntropy.Layers.actual,theorem,src/lean/SmithEntropy/Realization.lean,53,SmithEntropy
+Theorem 8.5,10,All admitted groups in these dimensions,SmithEntropy.Layers.Realizable,definition,src/lean/SmithEntropy/Realization.lean,60,SmithEntropy
+Theorem 8.5,10,All admitted groups in these dimensions,SmithEntropy.Layers.attainable,theorem,src/lean/SmithEntropy/Realization.lean,63,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.theta,definition,src/lean/SmithEntropy/Region.lean,15,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.rho,definition,src/lean/SmithEntropy/Region.lean,16,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.Region,inductive,src/lean/SmithEntropy/Region.lean,18,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.Region.positive,theorem,src/lean/SmithEntropy/Region.lean,27,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.target,definition,src/lean/SmithEntropy/Region.lean,30,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.base,definition,src/lean/SmithEntropy/Region.lean,31,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.solve,definition,src/lean/SmithEntropy/Region.lean,32,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.Region.base_down,theorem,src/lean/SmithEntropy/Region.lean,40,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.Region.base_budget,theorem,src/lean/SmithEntropy/Region.lean,42,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.Region.close_at,theorem,src/lean/SmithEntropy/Region.lean,46,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.Region.close_layer,theorem,src/lean/SmithEntropy/Region.lean,50,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.Region.fit,theorem,src/lean/SmithEntropy/Region.lean,54,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.Region.local_sum_bound,theorem,src/lean/SmithEntropy/Region.lean,59,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.Region.weight_le,theorem,src/lean/SmithEntropy/Region.lean,81,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.Region.budget_on,theorem,src/lean/SmithEntropy/Region.lean,85,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.Region.value,theorem,src/lean/SmithEntropy/Region.lean,97,SmithEntropy
+Lemma 7.6,8,One plan and the entropy contribution of a mixed row,SmithEntropy.sideRows,definition,src/lean/SmithEntropy/Reserve.lean,20,SmithEntropy
+Lemma 7.6,8,One plan and the entropy contribution of a mixed row,SmithEntropy.count_single,theorem,src/lean/SmithEntropy/Reserve.lean,23,SmithEntropy
+Lemma 7.6,8,One plan and the entropy contribution of a mixed row,SmithEntropy.row_credit,theorem,src/lean/SmithEntropy/Reserve.lean,31,SmithEntropy
+Lemma 7.6,8,One plan and the entropy contribution of a mixed row,SmithEntropy.paid,theorem,src/lean/SmithEntropy/Reserve.lean,39,SmithEntropy
+Definition 3.3,3,One transport for the full ordered test,SmithEntropy.size,definition,src/lean/SmithEntropy/Reserve.lean,50,SmithEntropy
+Definition 3.3,3,One transport for the full ordered test,SmithEntropy.share,definition,src/lean/SmithEntropy/Reserve.lean,51,SmithEntropy
+Lemma 7.6,8,One plan and the entropy contribution of a mixed row,SmithEntropy.size_pos,theorem,src/lean/SmithEntropy/Reserve.lean,55,SmithEntropy
+Lemma 7.6,8,One plan and the entropy contribution of a mixed row,SmithEntropy.rest,theorem,src/lean/SmithEntropy/Reserve.lean,60,SmithEntropy
+Lemma 7.6,8,One plan and the entropy contribution of a mixed row,SmithEntropy.share_range,theorem,src/lean/SmithEntropy/Reserve.lean,66,SmithEntropy
+Definition 3.3,3,One transport for the full ordered test,SmithEntropy.Gluing.charge,definition,src/lean/SmithEntropy/Reserve.lean,74,SmithEntropy
+Definition 3.3,3,One transport for the full ordered test,SmithEntropy.Gluing.loss,definition,src/lean/SmithEntropy/Reserve.lean,76,SmithEntropy
+Definition 3.3,3,One transport for the full ordered test,SmithEntropy.Gluing.reserve,definition,src/lean/SmithEntropy/Reserve.lean,79,SmithEntropy
+Lemma 7.6,8,One plan and the entropy contribution of a mixed row,SmithEntropy.Gluing.charge_nonneg,theorem,src/lean/SmithEntropy/Reserve.lean,81,SmithEntropy
+Theorem 7.4,7,Exact product and its finite prime expansion,SmithEntropy.Gluing.log_formula,theorem,src/lean/SmithEntropy/Reserve.lean,84,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.sat,definition,src/lean/SmithEntropy/Scalar.lean,18,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.raw,definition,src/lean/SmithEntropy/Scalar.lean,21,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.axisMap,definition,src/lean/SmithEntropy/Scalar.lean,24,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.den,definition,src/lean/SmithEntropy/Scalar.lean,29,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.step,definition,src/lean/SmithEntropy/Scalar.lean,30,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.mem_sat,theorem,src/lean/SmithEntropy/Scalar.lean,32,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.raw_le,theorem,src/lean/SmithEntropy/Scalar.lean,34,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.step_le,theorem,src/lean/SmithEntropy/Scalar.lean,47,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.active_kernel,theorem,src/lean/SmithEntropy/Scalar.lean,59,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.passive,theorem,src/lean/SmithEntropy/Scalar.lean,68,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.raw_pivot,theorem,src/lean/SmithEntropy/Scalar.lean,74,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.scalar_update,theorem,src/lean/SmithEntropy/Scalar.lean,82,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.initial,theorem,src/lean/SmithEntropy/Scalar.lean,101,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.at_zero,theorem,src/lean/SmithEntropy/Scalar.lean,116,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.at_end,theorem,src/lean/SmithEntropy/Scalar.lean,133,SmithEntropy
+Lemma 7.1,7,"Saturated flags, retained columns and integral determinants",SmithEntropy.Flag.step_product,theorem,src/lean/SmithEntropy/Scalar.lean,136,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.rank,definition,src/lean/SmithEntropy/Scale.lean,15,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.room,definition,src/lean/SmithEntropy/Scale.lean,16,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.bound,definition,src/lean/SmithEntropy/Scale.lean,17,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.rank_pos,theorem,src/lean/SmithEntropy/Scale.lean,21,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.rank_cast,theorem,src/lean/SmithEntropy/Scale.lean,24,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.scale_theta,theorem,src/lean/SmithEntropy/Scale.lean,27,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.scale_rho,theorem,src/lean/SmithEntropy/Scale.lean,33,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.scaled_cap,theorem,src/lean/SmithEntropy/Scale.lean,43,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.schedule,theorem,src/lean/SmithEntropy/Scale.lean,47,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.finite_accuracy,theorem,src/lean/SmithEntropy/Scale.lean,60,SmithEntropy
+Definition 3.3,3,One transport for the full ordered test,SmithEntropy.Gluing.Passes,definition,src/lean/SmithEntropy/Sharp.lean,21,SmithEntropy
+Theorem 7.7,8,Best signed slack for every ordered test,SmithEntropy.Gluing.zero_slack,theorem,src/lean/SmithEntropy/Sharp.lean,27,SmithEntropy
+Theorem 7.7,8,Best signed slack for every ordered test,SmithEntropy.Gluing.sharp,theorem,src/lean/SmithEntropy/Sharp.lean,35,SmithEntropy
+Theorem 7.7,8,Best signed slack for every ordered test,SmithEntropy.Gluing.maximum,theorem,src/lean/SmithEntropy/Sharp.lean,46,SmithEntropy
+Theorem 7.7,8,Best signed slack for every ordered test,SmithEntropy.Gluing.criterion,theorem,src/lean/SmithEntropy/Sharp.lean,49,SmithEntropy
+Example 12.3,15,"Signed test with nontrivial determinants, jumps and transport",SmithEntropy.Examples.signed,definition,src/lean/SmithEntropy/Signed.lean,15,SmithEntropy.All
+Example 12.3,15,"Signed test with nontrivial determinants, jumps and transport",SmithEntropy.Examples.start_same,theorem,src/lean/SmithEntropy/Signed.lean,17,SmithEntropy.All
+Example 12.3,15,"Signed test with nontrivial determinants, jumps and transport",SmithEntropy.Examples.same_first,theorem,src/lean/SmithEntropy/Signed.lean,29,SmithEntropy.All
+Example 12.3,15,"Signed test with nontrivial determinants, jumps and transport",SmithEntropy.Examples.signed_full,theorem,src/lean/SmithEntropy/Signed.lean,43,SmithEntropy.All
+Example 12.3,15,"Signed test with nontrivial determinants, jumps and transport",SmithEntropy.Examples.fillAt,definition,src/lean/SmithEntropy/SignedBlocks.lean,15,SmithEntropy.All
+Example 12.3,15,"Signed test with nontrivial determinants, jumps and transport",SmithEntropy.Examples.signed_gains,theorem,src/lean/SmithEntropy/SignedBlocks.lean,17,SmithEntropy.All
+Example 12.3,15,"Signed test with nontrivial determinants, jumps and transport",SmithEntropy.Examples.enumeration,definition,src/lean/SmithEntropy/SignedBlocks.lean,24,SmithEntropy.All
+Example 12.3,15,"Signed test with nontrivial determinants, jumps and transport",SmithEntropy.Examples.finish_left,theorem,src/lean/SmithEntropy/SignedBlocks.lean,34,SmithEntropy.All
+Example 12.3,15,"Signed test with nontrivial determinants, jumps and transport",SmithEntropy.Examples.finish_right,theorem,src/lean/SmithEntropy/SignedBlocks.lean,37,SmithEntropy.All
+Example 12.3,15,"Signed test with nontrivial determinants, jumps and transport",SmithEntropy.Examples.both_three,theorem,src/lean/SmithEntropy/SignedBlocks.lean,40,SmithEntropy.All
+Example 12.3,15,"Signed test with nontrivial determinants, jumps and transport",SmithEntropy.Examples.signed_product,theorem,src/lean/SmithEntropy/SignedBlocks.lean,45,SmithEntropy.All
+Example 12.3,15,"Signed test with nontrivial determinants, jumps and transport",SmithEntropy.Examples.signed_jumps,theorem,src/lean/SmithEntropy/SignedBlocks.lean,60,SmithEntropy.All
+Example 12.3,15,"Signed test with nontrivial determinants, jumps and transport",SmithEntropy.Examples.Perm3,definition,src/lean/SmithEntropy/SignedWeights.lean,15,SmithEntropy.All
+Example 12.3,15,"Signed test with nontrivial determinants, jumps and transport",SmithEntropy.Examples.α,definition,src/lean/SmithEntropy/SignedWeights.lean,17,SmithEntropy.All
+Example 12.3,15,"Signed test with nontrivial determinants, jumps and transport",SmithEntropy.Examples.β,definition,src/lean/SmithEntropy/SignedWeights.lean,18,SmithEntropy.All
+Example 12.3,15,"Signed test with nontrivial determinants, jumps and transport",SmithEntropy.Examples.γ,definition,src/lean/SmithEntropy/SignedWeights.lean,19,SmithEntropy.All
+Example 12.3,15,"Signed test with nontrivial determinants, jumps and transport",SmithEntropy.Examples.six_perm,theorem,src/lean/SmithEntropy/SignedWeights.lean,21,SmithEntropy.All
+Example 12.3,15,"Signed test with nontrivial determinants, jumps and transport",SmithEntropy.Examples.expand6,theorem,src/lean/SmithEntropy/SignedWeights.lean,27,SmithEntropy.All
+Example 12.3,15,"Signed test with nontrivial determinants, jumps and transport",SmithEntropy.Examples.X,definition,src/lean/SmithEntropy/SignedWeights.lean,33,SmithEntropy.All
+Example 12.3,15,"Signed test with nontrivial determinants, jumps and transport",SmithEntropy.Examples.Y,definition,src/lean/SmithEntropy/SignedWeights.lean,34,SmithEntropy.All
+Example 12.3,15,"Signed test with nontrivial determinants, jumps and transport",SmithEntropy.Examples.masses,theorem,src/lean/SmithEntropy/SignedWeights.lean,36,SmithEntropy.All
+Example 12.3,15,"Signed test with nontrivial determinants, jumps and transport",SmithEntropy.Examples.left_plan,theorem,src/lean/SmithEntropy/SignedWeights.lean,41,SmithEntropy.All
+Example 12.3,15,"Signed test with nontrivial determinants, jumps and transport",SmithEntropy.Examples.right_plan,theorem,src/lean/SmithEntropy/SignedWeights.lean,52,SmithEntropy.All
+Example 12.3,15,"Signed test with nontrivial determinants, jumps and transport",SmithEntropy.Examples.signed_plan,theorem,src/lean/SmithEntropy/SignedWeights.lean,63,SmithEntropy.All
+Example 12.4,15,Costs and a one-query certificate at the endpoint,SmithEntropy.Examples.counts,theorem,src/lean/SmithEntropy/Small.lean,15,SmithEntropy.All
+Example 12.4,15,Costs and a one-query certificate at the endpoint,SmithEntropy.Examples.identify,theorem,src/lean/SmithEntropy/Small.lean,18,SmithEntropy.All
+Theorem 8.3,9,Two actual step indices and recovery of a layer,SmithEntropy.Probe.latent,definition,src/lean/SmithEntropy/StepKernel.lean,16,SmithEntropy
+Theorem 8.3,9,Two actual step indices and recovery of a layer,SmithEntropy.Probe.measure,definition,src/lean/SmithEntropy/StepKernel.lean,21,SmithEntropy
+Theorem 8.3,9,Two actual step indices and recovery of a layer,SmithEntropy.Probe.law,theorem,src/lean/SmithEntropy/StepKernel.lean,23,SmithEntropy
+Theorem 8.3,9,Two actual step indices and recovery of a layer,SmithEntropy.Probe.old,theorem,src/lean/SmithEntropy/StepKernel.lean,36,SmithEntropy
+Theorem 8.3,9,Two actual step indices and recovery of a layer,SmithEntropy.Probe.read_column,theorem,src/lean/SmithEntropy/StepKernel.lean,63,SmithEntropy
+Theorem 8.3,9,Two actual step indices and recovery of a layer,SmithEntropy.Probe.initial_plus,definition,src/lean/SmithEntropy/StepKernel.lean,68,SmithEntropy
+Theorem 8.3,9,Two actual step indices and recovery of a layer,SmithEntropy.Probe.kernel,theorem,src/lean/SmithEntropy/StepKernel.lean,71,SmithEntropy
+Theorem 8.5,10,All admitted groups in these dimensions,SmithEntropy.Layers.strip,definition,src/lean/SmithEntropy/Synthesis.lean,15,SmithEntropy
+Theorem 8.5,10,All admitted groups in these dimensions,SmithEntropy.Layers.factor,definition,src/lean/SmithEntropy/Synthesis.lean,17,SmithEntropy
+Theorem 8.5,10,All admitted groups in these dimensions,SmithEntropy.Layers.factors,definition,src/lean/SmithEntropy/Synthesis.lean,18,SmithEntropy
+Theorem 8.5,10,All admitted groups in these dimensions,SmithEntropy.Layers.factors_pos,theorem,src/lean/SmithEntropy/Synthesis.lean,20,SmithEntropy
+Theorem 8.5,10,All admitted groups in these dimensions,SmithEntropy.Layers.divisibility,theorem,src/lean/SmithEntropy/Synthesis.lean,23,SmithEntropy
+Theorem 8.5,10,All admitted groups in these dimensions,SmithEntropy.Layers.count_initial,theorem,src/lean/SmithEntropy/Synthesis.lean,32,SmithEntropy
+Theorem 8.5,10,All admitted groups in these dimensions,SmithEntropy.Layers.total_factors,theorem,src/lean/SmithEntropy/Synthesis.lean,38,SmithEntropy
+Theorem 8.5,10,All admitted groups in these dimensions,SmithEntropy.Layers.cells,definition,src/lean/SmithEntropy/Synthesis.lean,46,SmithEntropy
+Theorem 8.5,10,All admitted groups in these dimensions,SmithEntropy.Layers.value_factor,theorem,src/lean/SmithEntropy/Synthesis.lean,49,SmithEntropy
+Theorem 8.5,10,All admitted groups in these dimensions,SmithEntropy.Layers.reached,theorem,src/lean/SmithEntropy/Synthesis.lean,56,SmithEntropy
+Theorem 8.5,10,All admitted groups in these dimensions,SmithEntropy.Layers.synthesized,theorem,src/lean/SmithEntropy/Synthesis.lean,82,SmithEntropy
+Theorem 8.5,10,All admitted groups in these dimensions,SmithEntropy.Layers.recover_group,theorem,src/lean/SmithEntropy/Synthesis.lean,87,SmithEntropy
+Proposition 10.2,12,Pointwise profile and valuation limits on the same pair,SmithEntropy.Escape.Record.pair,theorem,src/lean/SmithEntropy/Tail.lean,17,SmithEntropy
+Theorem 10.3,13,All fixed-prime deficits and the sharp binary endpoint,SmithEntropy.Escape.mass,definition,src/lean/SmithEntropy/Tail.lean,36,SmithEntropy
+Theorem 10.3,13,All fixed-prime deficits and the sharp binary endpoint,SmithEntropy.Escape.hidden,definition,src/lean/SmithEntropy/Tail.lean,37,SmithEntropy
+Theorem 10.3,13,All fixed-prime deficits and the sharp binary endpoint,SmithEntropy.Escape.visible_bounds,theorem,src/lean/SmithEntropy/Tail.lean,39,SmithEntropy
+Theorem 10.3,13,All fixed-prime deficits and the sharp binary endpoint,SmithEntropy.Escape.loss_only,theorem,src/lean/SmithEntropy/Tail.lean,45,SmithEntropy
+Theorem 10.3,13,All fixed-prime deficits and the sharp binary endpoint,SmithEntropy.Escape.two,definition,src/lean/SmithEntropy/Tail.lean,62,SmithEntropy
+Theorem 10.3,13,All fixed-prime deficits and the sharp binary endpoint,SmithEntropy.Escape.ceiling,theorem,src/lean/SmithEntropy/Tail.lean,64,SmithEntropy
+Theorem 10.3,13,All fixed-prime deficits and the sharp binary endpoint,SmithEntropy.Escape.extreme,definition,src/lean/SmithEntropy/Tail.lean,72,SmithEntropy
+Theorem 10.3,13,All fixed-prime deficits and the sharp binary endpoint,SmithEntropy.Escape.boundary,theorem,src/lean/SmithEntropy/Tail.lean,74,SmithEntropy
+Theorem 10.3,13,All fixed-prime deficits and the sharp binary endpoint,SmithEntropy.Escape.sharp,theorem,src/lean/SmithEntropy/Tail.lean,88,SmithEntropy
+Theorem 10.5,13,Realization of simultaneous limits with one moving prime,SmithEntropy.Escape.grows,theorem,src/lean/SmithEntropy/ThreeLimits.lean,18,SmithEntropy
+Theorem 10.5,13,Realization of simultaneous limits with one moving prime,SmithEntropy.Escape.log_error,theorem,src/lean/SmithEntropy/ThreeLimits.lean,27,SmithEntropy
+Theorem 10.5,13,Realization of simultaneous limits with one moving prime,SmithEntropy.Escape.fixed_prime,theorem,src/lean/SmithEntropy/ThreeLimits.lean,40,SmithEntropy
+Theorem 10.5,13,Realization of simultaneous limits with one moving prime,SmithEntropy.Escape.realize_all,theorem,src/lean/SmithEntropy/ThreeLimits.lean,54,SmithEntropy
+Theorem 10.5,13,Realization of simultaneous limits with one moving prime,SmithEntropy.Escape.three_limits,theorem,src/lean/SmithEntropy/ThreeLimits.lean,69,SmithEntropy
+Theorem 10.5,13,Realization of simultaneous limits with one moving prime,SmithEntropy.Escape.no_fixed_trace,theorem,src/lean/SmithEntropy/ThreeLimits.lean,87,SmithEntropy
+Definition 4.1,4,"The group, intrinsic readings and allowed profile class",SmithEntropy.Layers.killed,definition,src/lean/SmithEntropy/Torsion.lean,18,SmithEntropy
+Definition 4.1,4,"The group, intrinsic readings and allowed profile class",SmithEntropy.Layers.lengthAt,definition,src/lean/SmithEntropy/Torsion.lean,21,SmithEntropy
+Definition 4.1,4,"The group, intrinsic readings and allowed profile class",SmithEntropy.Layers.layer,definition,src/lean/SmithEntropy/Torsion.lean,24,SmithEntropy
+Lemma 8.4,10,Kernels of multiplication and the ranks of layers,SmithEntropy.Layers.intrinsic,theorem,src/lean/SmithEntropy/Torsion.lean,27,SmithEntropy
+Lemma 8.4,10,Kernels of multiplication and the ranks of layers,SmithEntropy.Layers.invariant,theorem,src/lean/SmithEntropy/Torsion.lean,35,SmithEntropy
+Lemma 8.4,10,Kernels of multiplication and the ranks of layers,SmithEntropy.Layers.GroupOf,definition,src/lean/SmithEntropy/Torsion.lean,38,SmithEntropy
+Lemma 8.4,10,Kernels of multiplication and the ranks of layers,SmithEntropy.Layers.size_of_group,theorem,src/lean/SmithEntropy/Torsion.lean,42,SmithEntropy
+Lemma 8.4,10,Kernels of multiplication and the ranks of layers,SmithEntropy.Layers.split_kernel,theorem,src/lean/SmithEntropy/Torsion.lean,45,SmithEntropy
+Lemma 8.4,10,Kernels of multiplication and the ranks of layers,SmithEntropy.Layers.depth,theorem,src/lean/SmithEntropy/Torsion.lean,57,SmithEntropy
+Lemma 8.4,10,Kernels of multiplication and the ranks of layers,SmithEntropy.Layers.levels,definition,src/lean/SmithEntropy/Torsion.lean,66,SmithEntropy
+Lemma 8.4,10,Kernels of multiplication and the ranks of layers,SmithEntropy.Layers.read_levels,theorem,src/lean/SmithEntropy/Torsion.lean,68,SmithEntropy
+Lemma 8.4,10,Kernels of multiplication and the ranks of layers,SmithEntropy.Layers.presentation,theorem,src/lean/SmithEntropy/Torsion.lean,78,SmithEntropy
+Proposition 9.2,11,Deciding which finite transcripts have a unique completion,SmithEntropy.Layers.Transcript,definition,src/lean/SmithEntropy/Transcript.lean,15,SmithEntropy
+Proposition 9.2,11,Deciding which finite transcripts have a unique completion,SmithEntropy.Layers.Reads,definition,src/lean/SmithEntropy/Transcript.lean,17,SmithEntropy
+Proposition 9.2,11,Deciding which finite transcripts have a unique completion,SmithEntropy.Layers.entries,definition,src/lean/SmithEntropy/Transcript.lean,19,SmithEntropy
+Proposition 9.2,11,Deciding which finite transcripts have a unique completion,SmithEntropy.Layers.covered,definition,src/lean/SmithEntropy/Transcript.lean,20,SmithEntropy
+Proposition 9.2,11,Deciding which finite transcripts have a unique completion,SmithEntropy.Layers.extendsTo,definition,src/lean/SmithEntropy/Transcript.lean,22,SmithEntropy
+Proposition 9.2,11,Deciding which finite transcripts have a unique completion,SmithEntropy.Layers.minimum,definition,src/lean/SmithEntropy/Transcript.lean,26,SmithEntropy
+Proposition 9.2,11,Deciding which finite transcripts have a unique completion,SmithEntropy.Layers.Accept,definition,src/lean/SmithEntropy/Transcript.lean,29,SmithEntropy
+Proposition 9.2,11,Deciding which finite transcripts have a unique completion,SmithEntropy.Layers.Reads.agrees,theorem,src/lean/SmithEntropy/Transcript.lean,34,SmithEntropy
+Proposition 9.2,11,Deciding which finite transcripts have a unique completion,SmithEntropy.Layers.envelope_down,theorem,src/lean/SmithEntropy/Transcript.lean,43,SmithEntropy
+Proposition 9.2,11,Deciding which finite transcripts have a unique completion,SmithEntropy.Layers.envelope_le,theorem,src/lean/SmithEntropy/Transcript.lean,54,SmithEntropy
+Proposition 9.2,11,Deciding which finite transcripts have a unique completion,SmithEntropy.Layers.finite_envelope,theorem,src/lean/SmithEntropy/Transcript.lean,67,SmithEntropy
+Proposition 9.2,11,Deciding which finite transcripts have a unique completion,SmithEntropy.Layers.Accept.valid,theorem,src/lean/SmithEntropy/Transcript.lean,76,SmithEntropy
+Proposition 9.2,11,Deciding which finite transcripts have a unique completion,SmithEntropy.Layers.accept_iff,theorem,src/lean/SmithEntropy/Transcript.lean,86,SmithEntropy
+Proposition 9.2,11,Deciding which finite transcripts have a unique completion,SmithEntropy.Layers.unique_iff,theorem,src/lean/SmithEntropy/Transcript.lean,95,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Matching.joint,definition,src/lean/SmithEntropy/Transport.lean,16,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Matching.score,definition,src/lean/SmithEntropy/Transport.lean,17,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Matching.compare_prob,theorem,src/lean/SmithEntropy/Transport.lean,19,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Matching.one_permutation,theorem,src/lean/SmithEntropy/Transport.lean,25,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Matching.one_row,theorem,src/lean/SmithEntropy/Transport.lean,45,SmithEntropy
+Lemma 7.5,8,Entropy of a weighted matching and its marginals,SmithEntropy.Matching.entropy_bound,theorem,src/lean/SmithEntropy/Transport.lean,59,SmithEntropy
+Theorem 10.5,13,Realization of simultaneous limits with one moving prime,SmithEntropy.Escape.overall,definition,src/lean/SmithEntropy/Travel.lean,18,SmithEntropy
+Theorem 10.5,13,Realization of simultaneous limits with one moving prime,SmithEntropy.Escape.Triple,inductive,src/lean/SmithEntropy/Travel.lean,21,SmithEntropy
+Theorem 10.5,13,Realization of simultaneous limits with one moving prime,SmithEntropy.Escape.base_log,theorem,src/lean/SmithEntropy/Travel.lean,26,SmithEntropy
+Theorem 10.5,13,Realization of simultaneous limits with one moving prime,SmithEntropy.Escape.enlarge,definition,src/lean/SmithEntropy/Travel.lean,43,SmithEntropy
+Theorem 10.5,13,Realization of simultaneous limits with one moving prime,SmithEntropy.Escape.enlarge_price,theorem,src/lean/SmithEntropy/Travel.lean,46,SmithEntropy
+Theorem 10.5,13,Realization of simultaneous limits with one moving prime,SmithEntropy.Escape.enlarge_factors,theorem,src/lean/SmithEntropy/Travel.lean,63,SmithEntropy
+Theorem 10.5,13,Realization of simultaneous limits with one moving prime,SmithEntropy.Escape.Approx,inductive,src/lean/SmithEntropy/Travel.lean,70,SmithEntropy
+Theorem 10.5,13,Realization of simultaneous limits with one moving prime,SmithEntropy.Escape.one_prime,theorem,src/lean/SmithEntropy/Travel.lean,79,SmithEntropy
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.Tree,inductive,src/lean/SmithEntropy/Tree.lean,15,SmithEntropy
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.Tree.run,definition,src/lean/SmithEntropy/Tree.lean,22,SmithEntropy
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.Tree.path,definition,src/lean/SmithEntropy/Tree.lean,26,SmithEntropy
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.Tree.path_le,theorem,src/lean/SmithEntropy/Tree.lean,30,SmithEntropy
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.Tree.replay,theorem,src/lean/SmithEntropy/Tree.lean,35,SmithEntropy
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.Tree.translate,definition,src/lean/SmithEntropy/Tree.lean,43,SmithEntropy
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.Tree.translation,theorem,src/lean/SmithEntropy/Tree.lean,48,SmithEntropy
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.Tree.recovers,definition,src/lean/SmithEntropy/Tree.lean,55,SmithEntropy
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.Tree.all_first,theorem,src/lean/SmithEntropy/Tree.lean,57,SmithEntropy
+Theorem 9.4,11,Optimal adaptive cost in units of layer replies,SmithEntropy.Layers.Tree.lower,theorem,src/lean/SmithEntropy/Tree.lean,71,SmithEntropy
+Theorem 10.5,13,Realization of simultaneous limits with one moving prime,SmithEntropy.Escape.unweighted,theorem,src/lean/SmithEntropy/Unweighted.lean,18,SmithEntropy
+Theorem 10.5,13,Realization of simultaneous limits with one moving prime,SmithEntropy.Escape.vanishing,theorem,src/lean/SmithEntropy/Unweighted.lean,27,SmithEntropy
+Theorem 8.2,9,Opposite steps on the constructed absolute shtuka,SmithEntropy.ArithmeticTest.cuts,definition,src/lean/SmithEntropy/Witness.lean,17,SmithEntropy
+Theorem 8.2,9,Opposite steps on the constructed absolute shtuka,SmithEntropy.ArithmeticTest.named,theorem,src/lean/SmithEntropy/Witness.lean,20,SmithEntropy
+Theorem 8.2,9,Opposite steps on the constructed absolute shtuka,SmithEntropy.ArithmeticTest.sizes,theorem,src/lean/SmithEntropy/Witness.lean,25,SmithEntropy
+Theorem 8.2,9,Opposite steps on the constructed absolute shtuka,SmithEntropy.ArithmeticTest.named_pair,theorem,src/lean/SmithEntropy/Witness.lean,34,SmithEntropy
+Theorem 8.2,9,Opposite steps on the constructed absolute shtuka,SmithEntropy.ArithmeticTest.on_bit,theorem,src/lean/SmithEntropy/Witness.lean,45,SmithEntropy

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>The Clock That Catches a Coin Flip · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="four-quantum-channels-companion.pdf">Companion <span>PDF</span></a>
+   <a href="four-quantum-channels.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="One tick"><span aria-hidden="true">01</span><b>One tick</b></a>
+ <a href="#pairs" title="Two trips"><span aria-hidden="true">02</span><b>Two trips</b></a>
+ <a href="#carry" title="The carry"><span aria-hidden="true">03</span><b>The carry</b></a>
+ <a href="#columns" title="Same rows"><span aria-hidden="true">04</span><b>Same rows</b></a>
+ <a href="#ranks" title="Joint ranks"><span aria-hidden="true">05</span><b>Joint ranks</b></a>
+ <a href="#identify" title="Two reads"><span aria-hidden="true">06</span><b>Two reads</b></a>
+ <a href="#addresses" title="Seven groups"><span aria-hidden="true">07</span><b>Seven groups</b></a>
+ <a href="#independence" title="Whose coin?"><span aria-hidden="true">08</span><b>Whose coin?</b></a>
+ <a href="#limits" title="Exact limits"><span aria-hidden="true">09</span><b>Exact limits</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">01 &nbsp; Eight labels · Three switches</p>
+   <h1 id="title">Does one tick change the odds?</h1>
+   <p class="standfirst">A clock goes from 0 to 7 and back to 0. Compare two trips, 0 to 5 and 1 to 6. Each goes five steps. Which is more likely?</p>
+   <p class="guide-note">Write the start and target with switches worth 4, 2 and 1. So 5 is <b>101</b>. Each switch draws once from its own four equally likely tickets. One says flip and three say stay. Predict how many of the 64 ticket triples take 0 to 5. Advance <em>both</em> ends one tick. How many take 1 to 6?</p>
+   <div class="paths-in"><a href="#pairs">Try two trips at once</a><a href="#ranks">Find the absolute shtuka</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Count winning tickets">
+   <div class="cap"><span>Trip recorder</span><span>base two</span></div>
+   <div class="live tools"><label>Start<select id="start" data-key="start" ><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label><label>Target<select id="end" data-key="end" ><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label><label>Flip chance<select id="coin" data-key="coin" ><option value="1">1 / 4</option><option value="2">1 / 2</option><option value="3">3 / 4</option><option value="0">0</option><option value="4">1</option></select></label></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 217" role="img" aria-labelledby="ticketTitle ticketDesc" id="ticketChart">
+<title id="ticketTitle">One tick, three independent switches</title>
+<desc id="ticketDesc">Before the tick 000 to 101 needs flip, stay, flip and wins 3 of 64. After the tick 001 to 110 needs three flips and wins 1 of 64.</desc>
+<rect width="384" height="217" fill="#112f40" rx="4"/>
+<g font-family="system-ui,sans-serif" text-anchor="middle" fill="#fffdf6">
+ <g font-size="12" fill="#c4d9e5"><text x="50" y="17">Trip</text><text x="127" y="17">4</text><text x="192" y="17">2</text><text x="257" y="17">1</text><text x="334" y="17">Chance</text></g>
+ <g transform="translate(0 26)">
+  <rect x="2" y="0" width="380" height="75" fill="none" stroke="#97dbff" stroke-width="1.6" rx="5"/>
+  <g fill="#97dbff"><text x="50" y="21" font-weight="600" font-size="13">Before</text>
+   <text id="trip0" x="50" y="50" font-size="15" font-family="monospace">000→101</text>
+   <text id="chance0" x="334" y="45" font-size="22" font-family="Georgia,serif">3/64</text></g>
+  <g transform="translate(127 0)" fill="#112f40">
+   <rect id="tile00" x="-25" y="11" width="50" height="53" rx="4" fill="#ffcabe"/>
+   <text id="op00" y="31" font-size="13">Flip</text>
+   <text id="ways00" y="53" font-size="17" font-weight="600">1</text>
+  </g>
+  <g transform="translate(192 0)" fill="#112f40">
+   <rect id="tile01" x="-25" y="11" width="50" height="53" rx="4" fill="#a9eadb"/>
+   <text id="op01" y="31" font-size="13">Stay</text>
+   <text id="ways01" y="53" font-size="17" font-weight="600">3</text>
+  </g>
+  <g transform="translate(257 0)" fill="#112f40">
+   <rect id="tile02" x="-25" y="11" width="50" height="53" rx="4" fill="#ffcabe"/>
+   <text id="op02" y="31" font-size="13">Flip</text>
+   <text id="ways02" y="53" font-size="17" font-weight="600">1</text>
+  </g>
+  <g font-size="14"><text x="159" y="43">×</text><text x="224" y="43">×</text></g>
+ </g>
+ <g transform="translate(0 112)">
+  <rect x="2" y="0" width="380" height="75" fill="none" stroke="#f3b6e0" stroke-width="1.6" stroke-dasharray="6 4" rx="5"/>
+  <g fill="#f3b6e0"><text x="50" y="21" font-weight="600" font-size="13">After</text>
+   <text id="trip1" x="50" y="50" font-size="15" font-family="monospace">001→110</text>
+   <text id="chance1" x="334" y="45" font-size="22" font-family="Georgia,serif">1/64</text></g>
+  <g transform="translate(127 0)" fill="#112f40">
+   <rect id="tile10" x="-25" y="11" width="50" height="53" rx="4" fill="#ffcabe"/>
+   <text id="op10" y="31" font-size="13">Flip</text>
+   <text id="ways10" y="53" font-size="17" font-weight="600">1</text>
+  </g>
+  <g transform="translate(192 0)" fill="#112f40">
+   <rect id="tile11" x="-25" y="11" width="50" height="53" rx="4" fill="#ffcabe"/>
+   <text id="op11" y="31" font-size="13">Flip</text>
+   <text id="ways11" y="53" font-size="17" font-weight="600">1</text>
+  </g>
+  <g transform="translate(257 0)" fill="#112f40">
+   <rect id="tile12" x="-25" y="11" width="50" height="53" rx="4" fill="#ffcabe"/>
+   <text id="op12" y="31" font-size="13">Flip</text>
+   <text id="ways12" y="53" font-size="17" font-weight="600">1</text>
+  </g>
+  <g font-size="14"><text x="159" y="43">×</text><text x="224" y="43">×</text></g>
+ </g>
+ <text id="perWindow" x="192" y="209" font-size="13" fill="#d8e7ee">1 flip ticket and 3 stay tickets per switch</text>
+</g>
+</svg>
+   <div id="answer" role="status">3 of 64 before, 1 of 64 after. The middle switch now flips.</div>
+   <div class="live tools"><button type="button" data-action="tick" >Advance one tick</button><button type="button" data-action="fair" >Fair coins</button><button type="button" data-action="reset" aria-label="Reset one tick">Reset</button></div>
+  </div>
+ </div>
+ <div class="aside"><p><b>By hand.</b> The first trip <span class="before">000 → 101</span> needs flip, stay, flip. It wins 1 × 3 × 1 = 3 triples. Look at the carry in 101 + 1 = 110. The middle switch changes its job. Now <span class="after">001 → 110</span> needs three flips, just 1 triple. Both trips cover five steps. Distance misses the difference.</p>
+ <p><b>Make it harder.</b> With equal odds of staying and flipping, every single trip wins 8 of 64. Try asking about two trips that have to share a pattern. This will test a hidden part of a quantum device. The theorem says that only four channels pass <em>every</em> such entry comparison on this dial when we use independent copies of the same device.</p></div>
+ <p class="go"><a href="four-quantum-channels-companion.pdf#page=1">Start on paper</a> · <a href="four-quantum-channels.pdf#page=4">Theorem 4.2</a> · <a href="#limits">What the comparison assumes</a></p>
+ <p id="fallback">The controls need JavaScript. You can follow the worked cases here and vary the inputs on the <a href="four-quantum-channels-companion.pdf#page=8">paper worksheet</a>.</p>
+</section>
+<section id="pairs" tabindex="-1" aria-labelledby="h1">
+ <p class="kicker">02 &nbsp; Two trips</p>
+ <h2 id="h1">Can one pattern serve both trips?</h2>
+ <div class="two">
+ <div class="prompt"><p>A fixed flip moves a row and a column of a matrix together. To get the entry at output <i>a,b</i> from a single 1 at input <i>i,j</i>, ask for <i>i → a</i> and <i>j → b</i> with one common flip pattern. Each bit has its own coin. Compare the two patterns before multiplying anything.</p>
+ <p class="task">Predict the effect of the carry at 3 → 4. Change the second trip freely or try the four-label dial. Can it catch a fair flip?</p>
+ <p>For 2 → 0 and 3 → 1 both need 010. After the tick they need 010 and 110. The fair answer falls from 1/8 to zero. On four labels that first pattern is just 10. It always goes to the opposite label. All 256 entry comparisons tie there.</p>
+ <p>The single off-diagonal 1 is a computational input. It cannot by itself be a quantum state.</p><p class="go"><a href="four-quantum-channels.pdf#page=17">See the two failures</a></p></div>
+ <div class="instrument"><div class="live tools"><label>Labels<select id="level" data-key="level" ><option value="8">8</option><option value="4">4</option></select></label><label>Flip chance<select id="twoCoin" data-key="twoCoin" ><option value="1">1 / 4</option><option value="2">1 / 2</option><option value="3">3 / 4</option><option value="0">0</option><option value="4">1</option></select></label><button type="button" data-action="second" >Try 1 → 2 and 4 → 7</button><button type="button" data-action="reset" aria-label="Reset two trips">Reset</button></div>
+ <div class="live duos"><div class="live tools"><label>From i<select id="pi" data-key="pi" ><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label><label>To a<select id="pa" data-key="pa" ><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label></div><div class="live tools"><label>From j<select id="pj" data-key="pj" ><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label><label>To b<select id="pb" data-key="pb" ><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label></div></div>
+ <div class="live readout " id="together" aria-live="polite" aria-atomic="true"></div>
+ <div class="static"><p>Before, both trips need stay, flip, stay. After, the first trip needs to keep the leading bit and the second must flip it. No ticket can do both.</p></div>
+ <h3>Check every address</h3>
+ <p>The scan uses the same dial and coin. It advances all four names together. Count unequal coefficients, including the ones between different basis labels.</p>
+ <div class="live readout " id="pairScan" aria-live="polite" aria-atomic="true"></div>
+ <p class="static">With fair coins all 64 ordinary trips tie on eight labels. Of 4,096 addresses, 384 fail. On four labels none fail. Try 0 → 1 and 2 → 3 on the larger dial.</p></div></div>
+</section>
+<section id="carry" tabindex="-1" aria-labelledby="h2">
+ <p class="kicker">03 &nbsp; The carry</p>
+ <h2 id="h2">Can a clock move just two labels?</h2>
+ <div class="two">
+ <div class="prompt"><p>Moving the same digit positions in four names just reorders identical-device factors. Combine that freedom with the tick. Can you swap 000 and 001 while fixing the other six words?</p>
+ <p class="task">Follow 2 as well as 0 through each step. Predict who moves. Then change the leading two bits of the edge or use a square of three-valued digits.</p>
+ <p>For prefix 00, turn back two ticks, move the last bit to the front, tick once and undo the rotation. Other prefixes use the same trick between two toggles of the prefix bits. Such toggles come from a four-tick move and a change of bit positions.</p>
+ <p>On the square, lower the final digit modulo three and tick. Only words ending in 0 move. For example, 20 → 22 → 00 but 21 → 20 → 21.</p><p class="go"><a href="four-quantum-channels.pdf#page=9">How a carry isolates a move</a></p></div>
+ <div class="instrument"><div class="live tools"><label>Board<select id="board" data-key="board" ><option value="8">8 · Binary cube</option><option value="9">9 · Ternary square</option></select></label><label>Prefix<select id="prefix" data-key="prefix" ><option value="0">00</option><option value="1">01</option><option value="2">10</option><option value="3">11</option></select></label><label>Track label<select id="follow" data-key="follow" ><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label></div><div class="live tools"><button type="button" data-action="prev" >Back a step</button><button type="button" data-action="next" >Next step</button><button type="button" data-action="finish" >See result</button><button type="button" data-action="reset" aria-label="Reset the carry">Reset</button></div><div class="live readout " id="route" aria-live="polite" aria-atomic="true"></div><div class="static"><h3>Trace in ordinary numbers</h3><p>0 → 6 → 3 → 4 → 1<br>1 → 7 → 7 → 0 → 0<br>2 → 0 → 0 → 1 → 2</p><p>Check 3 through 7 in the <a href="four-quantum-channels-companion.pdf#page=4">complete table</a>. For the square try 10, 11 and 12. Only 10 moves.</p></div>
+ <p>On the cube, moving this exchange to every edge gives every permutation. On the square the proof needs only enough permutations to match four names.</p></div></div>
+</section>
+<section id="columns" tabindex="-1" aria-labelledby="h3">
+ <p class="kicker">04 &nbsp; Same rows</p>
+ <h2 id="h3">Why can all nonzero entries have only one value?</h2>
+ <div class="two">
+ <div class="prompt"><p>Choose a column <i>x = abij</i> and a device. Put two copies of the column next to an all-zero column. Now replace the middle column by zeros. Which rows remain equal?</p>
+ <p class="task">Predict both products for 0101. Try each survivor, then the half-sum of identity and dephasing. Check whether one successful comparison proves acceptance.</p>
+ <p>The first column already decides every tie. If the full test passes, the products agree. With <i>w = T(0000)</i> this says T(x)²w = T(x)w². Some column <i>u</i> must be nonzero by trace. Comparing uuu and uu0 gives T(u)³ = T(u)²w, so w is nonzero. Cancel to get T(x) = 0 or w.</p>
+ <p>Keeping an off-diagonal output from two trips requires both ordinary trips to be possible. Together with trace and the product rule this leaves identity, dephasing, mixed replacement and uniform replacement.</p><p class="go"><a href="four-quantum-channels.pdf#page=11">The common value and its support</a></p></div>
+ <div class="instrument"><div class="live tools"><label>Device or control<select id="map" data-key="map" ><option value="I">I · Identity</option><option value="D">D · Dephase</option><option value="M">M · Mixed</option><option value="U">U · Uniform</option><option value="F">F · Fair flip</option><option value="B">One-in-four flip</option><option value="H">Half identity, half dephase</option><option value="T">Transpose (fails CP)</option></select></label><label>Column<select id="column" data-key="column" ><option value="0">0000</option><option value="1">0001</option><option value="2">0010</option><option value="3">0011</option><option value="4">0100</option><option value="5">0101</option><option value="6">0110</option><option value="7">0111</option><option value="8">1000</option><option value="9">1001</option><option value="10">1010</option><option value="11">1011</option><option value="12">1100</option><option value="13">1101</option><option value="14">1110</option><option value="15">1111</option></select></label><button type="button" data-action="reset" aria-label="Reset same rows">Reset</button></div><div class="live readout " id="arrays" aria-live="polite" aria-atomic="true"></div><div class="static"><p>Read down the columns. For 0101 the four rows 000, 110, 000, 110 turn into 000, 100, 000, 100. Both have a = i, b = j and a ≠ b.</p><p>The half-sum gives T(x) = 1/2 with w = 1, hence 1/4 versus 1/2. For the fair flip both products are 1/8. The two-trip test still rejects it.</p></div>
+ <h3>The complete eight-label scan</h3><p>One address has four word labels. Seek the first failure with j changing fastest, then i, b and a. One match may hide other failures.</p><div class="live readout " id="mapScan" aria-live="polite" aria-atomic="true"></div><p>Transpose passes the equalities. Its Choi matrix has a negative eigenvalue, so complete positivity (CP) excludes it.</p></div></div>
+</section>
+<section id="ranks" tabindex="-1" aria-labelledby="h4">
+ <p class="kicker">05 &nbsp; Joint ranks</p>
+ <h2 id="h4">What does the absolute shtuka measure?</h2>
+ <div class="two">
+ <div class="prompt"><p>Mark an ordered block on the numerical absolute shtuka Ω′. Its words are equally likely. Pick two names. For each outcome ask whether it is the first name and whether it is the second. Group equal pairs of answers <em>before</em> taking one rank. Two separate ranks would always agree.</p>
+ <p class="task">At eight labels, ask twice about 0, then about 0 and 1. Predict which grouping has the greater rank. Keep the threshold at 1. Now change b from 5 to 6 in (5,5,0,0). Which device notices?</p>
+ <p>A group of size c among m labels contributes −(c/m) log(c/m) to the entropy H. Sum over nonempty groups. At the chosen prime the rank equals the Gaussian probability of reaching t/√H or more. Changing the prime leaves it fixed. The displayed decimals are rounded. Decisions use exact splits at positive t.</p>
+ <p><b>Use low for equal.</b> Identity needs ai and bj low. Dephasing also needs ij low. Return 1 when the condition holds. Mixed needs ij and ab low, uniform just ij. Return 1/m for either replacement when its condition holds. Each failed condition gives 0.</p>
+ <p>Four comparisons determine the entries of the four <em>known</em> formulas. To test an unknown device compare its supplied products at all addresses with identical readings. Two product values in one box disprove the condition. No rank tells us the unknown device.</p>
+ <p><a href="four-quantum-channels.pdf#page=5">How Ω′ supplies the same rank at each prime</a> · <a href="four-quantum-channels-companion.pdf#page=6">Group the eight labels by hand</a></p><p class="go"><a href="four-quantum-channels.pdf#page=7">Theorem 5.9 · One prime suffices</a></p></div>
+ <div class="instrument"><div class="live tools"><label>Words m<select id="size" data-key="size" ><option value="8">8</option><option value="9">9</option><option value="3">3</option><option value="2">2</option></select></label><label>Prime<select id="prime" data-key="prime" ><option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="7">7</option></select></label><label>Threshold t<select id="threshold" data-key="threshold" ><option value="1">1</option><option value="2">2</option><option value="0">0</option></select></label></div><div class="live tools"><label>a<select id="slot0" data-key="slot0" ><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label><label>b<select id="slot1" data-key="slot1" ><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label><label>i<select id="slot2" data-key="slot2" ><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label><label>j<select id="slot3" data-key="slot3" ><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label><button type="button" data-action="changeB" >Set b to 6</button><button type="button" data-action="reset" aria-label="Reset joint ranks">Reset</button></div><div class="live readout " id="readings" aria-live="polite" aria-atomic="true"></div><div class="static"><p>At m = 8, t = 1, groups 1 + 7 give 0.05164037 and 1 + 1 + 6 give 0.12182127. Mark equality as low, difference as high.</p>
+ <p>Read ai, bj, ij, ab. The tuple (5,5,0,0) gives high, high, low, low. Changing b to 6 changes only ab. Mixed drops from 1/8 to 0. Uniform stays at 1/8. Both identity and dephasing give 0 twice.</p>
+ <p>At t = 0 all readings are 1/2. At m = 2 both partitions have sizes 1 + 1. Neither case separates equality.</p></div>
+ <h3>Can we omit one pair?</h3>
+ <p>Use any three distinct names 0, 1, 2. The two addresses agree on every other comparison, even aj and bi. Test each omission.</p>
+ <div class="live tools"><label>Hide<select id="omit" data-key="omit" ><option value="ab">ab</option><option value="ai">ai</option><option value="bj">bj</option><option value="ij">ij</option></select></label></div><div class="live readout " id="omission" aria-live="polite" aria-atomic="true"></div>
+ <p class="static">1100 and 1200 differ only in ab, yet mixed gives 1/m and 0. For ai try 0101 and 0121. For bj try 0101 and 0102. For ij try 0011 and 0012.</p>
+ <h3>Try the boxes on a device</h3><p>Use eight labels at the chosen prime and threshold 1. Make one box per four-reading pattern. Test each supplied product against the first in its box.</p>
+ <div class="live tools"><label>Eight-label device<select id="rankMap" data-key="rankMap" ><option value="I">I · Identity</option><option value="D">D · Dephase</option><option value="M">M · Mixed</option><option value="U">U · Uniform</option><option value="F">F · Fair flip</option><option value="B">One-in-four flip</option><option value="H">Half identity, half dephase</option></select></label></div><div class="live readout " id="bucket" aria-live="polite" aria-atomic="true"></div>
+ <p class="static">The one-in-four flip has the same readings on 5500 and 6611, but gives 3/64 and 1/64. The mixed replacement gives 1/8 on both.</p></div></div>
+</section>
+<section id="identify" tabindex="-1" aria-labelledby="h5">
+ <p class="kicker">06 &nbsp; Two reads</p>
+ <h2 id="h5">How many questions name the device?</h2>
+ <div class="two">
+ <div class="prompt"><p>The device is hidden. This time ask for an exact coefficient of its original two-label table. An address abij gives the output entry in row a, column b from the matrix with a single 1 in row i, column j.</p>
+ <p class="task">Trust the promise that the device is one of the four. Predict what 0000 can tell you. Choose the next question <em>after</em> the answer. Then try the trap, which breaks the promise.</p>
+ <p>Identity keeps all entries. Dephasing erases the off-diagonal ones. Both replacements use only the input trace. Mixed prepares 1/2 on the diagonal and zero elsewhere. Uniform prepares 1/2 everywhere, the pure uniform superposition.</p>
+ <p>One query can give only 0, 1/2 or 1 on this list. If both addresses are fixed in advance, separating the first two devices and the last two can leave dephasing tied with mixed. Three fixed reads suffice.</p><p class="go"><a href="four-quantum-channels.pdf#page=15">Theorem 11.1 · Why questions adapt</a></p></div>
+ <div class="instrument"><div class="live tools"><button type="button" data-action="deal" >Deal a hidden device</button><button type="button" data-action="trap" >Try the trap</button><button type="button" data-action="reset" aria-label="Reset two reads">Reset</button></div><div class="live branch"><button type="button" id="first" data-action="first">Read 0000</button>
+ <div id="fork" aria-live="polite"></div><div class="live tools"><button type="button" data-action="left" >Read 0101</button><button type="button" data-action="right" >Read 0100</button><button type="button" data-action="reveal" >Reveal device</button></div></div>
+ <div class="static"><p>Ask 0000. If 1, ask 0101. A 1 gives identity, a 0 dephasing. If 1/2, ask 0100. A 0 gives mixed, a 1/2 uniform.</p></div>
+ <p>On a 1 at 0000 read 0101. On a 1/2 read 0100. The first branch separates identity from dephasing. The second separates mixed from uniform.</p>
+ <p><b>Trap to check on paper.</b> The fair flip answers 1/2 and 0 at 0000 and 0100. The tree says mixed. At 0101 it answers 1/2, which none of the four can give there.</p></div></div>
+</section>
+<section id="addresses" tabindex="-1" aria-labelledby="h6">
+ <p class="kicker">07 &nbsp; Seven groups</p>
+ <h2 id="h6">Can fourteen answers leave a gap?</h2>
+ <div class="two">
+ <div class="prompt"><p>Now the device can be any quantum channel on two labels. A read costs one even for a complex answer. Choose a set of addresses in advance. Can its answers decide membership for every channel?</p>
+ <p class="task">Leave out 0101 and 1010. Predict the outcome. Can seven well-chosen checks do better? Change any set by hand. For a missed group compare mixed with the displayed second channel.</p>
+ <p>In groups 1 to 4 each pair gives conjugate values. In groups 5 and 6 each pair sums to one. For group 7, swapping the input digits gives a conjugate and switching the repeated output digit changes the sign. One observation per group determines all entries.</p>
+ <p>Exactly 2⁶ × 4 = 256 minimum sets work. More generally one needs (d⁴ − d)/2 exact queries in the worst case, even with adaptive choices. An adversary can answer like mixed and change unseen entries afterwards.</p><p class="go"><a href="four-quantum-channels.pdf#page=17">Which sets decide membership?</a></p></div>
+ <div class="instrument"><div class="live tools"><button type="button" data-action="seven" >Seven sufficient</button><button type="button" data-action="fourteen" >Fourteen with a gap</button><button type="button" data-action="sheet" >Worksheet</button><button type="button" data-action="clear" >Clear</button><button type="button" data-action="reset" aria-label="Reset seven groups">Reset</button></div><div class="groups"><div class="group" role="group" aria-label="Group 1"><b>1</b><label><input class="live" type="checkbox" value="0100" id="q0100"><span>0100</span></label><label><input class="live" type="checkbox" value="1000" id="q1000"><span>1000</span></label></div>
+<div class="group" role="group" aria-label="Group 2"><b>2</b><label><input class="live" type="checkbox" value="0101" id="q0101"><span>0101</span></label><label><input class="live" type="checkbox" value="1010" id="q1010"><span>1010</span></label></div>
+<div class="group" role="group" aria-label="Group 3"><b>3</b><label><input class="live" type="checkbox" value="0110" id="q0110"><span>0110</span></label><label><input class="live" type="checkbox" value="1001" id="q1001"><span>1001</span></label></div>
+<div class="group" role="group" aria-label="Group 4"><b>4</b><label><input class="live" type="checkbox" value="0111" id="q0111"><span>0111</span></label><label><input class="live" type="checkbox" value="1011" id="q1011"><span>1011</span></label></div>
+<div class="group" role="group" aria-label="Group 5"><b>5</b><label><input class="live" type="checkbox" value="0000" id="q0000"><span>0000</span></label><label><input class="live" type="checkbox" value="1100" id="q1100"><span>1100</span></label></div>
+<div class="group" role="group" aria-label="Group 6"><b>6</b><label><input class="live" type="checkbox" value="0011" id="q0011"><span>0011</span></label><label><input class="live" type="checkbox" value="1111" id="q1111"><span>1111</span></label></div>
+<div class="group" role="group" aria-label="Group 7"><b>7</b><label><input class="live" type="checkbox" value="0001" id="q0001"><span>0001</span></label><label><input class="live" type="checkbox" value="0010" id="q0010"><span>0010</span></label><label><input class="live" type="checkbox" value="1101" id="q1101"><span>1101</span></label><label><input class="live" type="checkbox" value="1110" id="q1110"><span>1110</span></label></div></div>
+ <div class="live readout " id="coverage" aria-live="polite" aria-atomic="true"></div>
+ <p class="static">Miss both addresses of group 2. Change just these two values of mixed from 0 to 1/4. Every sampled value stays unchanged. Taking 0100, 0101, 0110, 0111, 1100, 1111, 1101 instead sees all seven groups.</p>
+ <p><b>Why the alternative is a channel.</b> The Choi matrix of mixed is diagonal with entries 1/2. A missed group permits a diagonal transfer of 1/4 or one or two disjoint symmetric pairs of size 1/4. The affected blocks have eigenvalues 1/4 and 3/4. Each trace sum stays unchanged. A quarter in the table excludes all four models.</p>
+ <p><a href="four-quantum-channels-companion.pdf#page=9">Check a two-by-two block on paper</a></p></div></div>
+</section>
+<section id="independence" tabindex="-1" aria-labelledby="h7">
+ <p class="kicker">08 &nbsp; Whose coin?</p>
+ <h2 id="h7">What if one coin controls every copy?</h2>
+ <div class="two">
+ <div class="prompt"><p>Each switch either keeps an entry or erases it if its two input labels differ. Use each choice with probability 1/2. Compare independent choices with one choice shared across the word.</p>
+ <p class="task">Try 000 and 011. What fraction of the entry between them survives? Find two different words for which the two answers agree.</p>
+ <p>For the two unequal positions both must keep the entry. With separate coins the fraction is 1/4. One shared coin gives 1/2. One unequal position gives 1/2 both ways. With none the entry always survives.</p><p class="go"><a href="four-quantum-channels.pdf#page=12">The common coin counterexample</a></p></div>
+ <div class="instrument"><div class="live tools"><label>Row i<select id="w1" data-key="w1" ><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label><label>Column j<select id="w2" data-key="w2" ><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label><button type="button" data-action="reset" aria-label="Reset whose coin?">Reset</button></div><div class="live readout " id="share" aria-live="polite" aria-atomic="true"></div><p>With one coin for the entire word every permutation preserves this rule at every level. The single-copy map, half identity and half dephasing, lies outside the four. Its independent powers behave differently.</p></div></div>
+</section>
+<section id="limits" tabindex="-1" aria-labelledby="h8">
+ <p class="kicker">09 &nbsp; Exact limits</p>
+ <h2 id="h8">Where does the test stop?</h2>
+ <div class="two">
+ <div class="prompt"><p>The marked coordinates, order, complex basis and independent copies are supplied. The numerical absolute shtuka gives a supported action and the rank law. The matrix proof can be read on its own. Knowing only ordinary transition probabilities cannot distinguish mixed from uniform.</p>
+ <p>All scans here are exact on the displayed finite choices. The dial uses three bits or a two-bit counterexample, and the square uses two ternary digits. The general theorem covers every dimension d ≥ 2. The cost counts coefficient lookups, with no statistical model for physical measurements.</p>
+ <p><a href="four-quantum-channels.pdf#page=8">Construction Algorithm</a> · <a href="four-quantum-channels.pdf#page=19">Proof checks</a> · <a href="src/lean/results.csv">Index</a> · <a href="tests/README.md">Run locally</a></p><p class="go"><a href="four-quantum-channels.pdf#page=14">Read the error bound</a></p></div>
+ <div class="instrument"><h3>Near equality</h3><p>Suppose the channel keeps a coherence with weight 1 − λ, otherwise it dephases. Exact independence is retained. A one-tick defect is the largest absolute change over all 4,096 entries.</p>
+ <p class="task">Can a tiny nonzero defect certify exact passage? Try two nearby weights. The bound in the paper is sufficient.</p>
+ <div class="live tools"><label>Dephasing weight λ<select id="lambda" data-key="lambda" ><option value="0">0</option><option value="26">1 / 2²⁶</option><option value="25">1 / 2²⁵</option><option value="20">1 / 2²⁰</option><option value="1">1 / 2</option></select></label><button type="button" data-action="reset" aria-label="Reset exact limits">Reset</button></div>
+ <div class="live readout " id="bound" aria-live="polite" aria-atomic="true"></div>
+ <p class="static">At λ = 0 the device is identity. At λ = 1/2 the two coherences from 0 to 1 and from 1 to 2 retain 1/2 and 1/4. The change already exceeds the sufficient budget.</p>
+ <p>The binary budget is 1 / 4,587,520. Within it a unique label lies within 8,960 times the defect in maximum entry distance. The test allows error in covariance alone. It says nothing about a noisy estimate of the ranks.</p></div></div>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>One Yes-or-No Test That Splits Any Composite Number in an Absolute Shtuka · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="binomial-predicates-companion.pdf">Companion <span>PDF</span></a>
+   <a href="binomial-predicates.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Bet on the edge"><span aria-hidden="true">01</span><b>Bet on the edge</b></a>
+ <a href="#staircase" title="Safe staircase"><span aria-hidden="true">02</span><b>Safe staircase</b></a>
+ <a href="#factor" title="Factor in 2(b-1)"><span aria-hidden="true">03</span><b>Factor in 2(b-1)</b></a>
+ <a href="#packing" title="Three channels, two wires"><span aria-hidden="true">04</span><b>Three channels, two wires</b></a>
+ <a href="#walsh" title="Known support: 9 bits"><span aria-hidden="true">05</span><b>Known support: 9 bits</b></a>
+ <a href="#read" title="Read the proofs"><span aria-hidden="true">06</span><b>Read the proofs</b></a>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">One yes-or-no test that splits any composite number in an absolute shtuka</p>
+   <h1 id="title">Which number drops silent at k = 2p?</h1>
+   <p class="standfirst">For any integer N ≥ 2, check whether the binomial probe C(N, k) = comb(N + k, k) satisfies C(N, k) ≢ 1 (mod N). Inside 0 ≤ k &lt; 2p*(N), the alarm rings if and only if k ≥ p*(N).</p>
+   <p class="guide-note">Both N = 35 = 5 × 7 and N = 85 = 5 × 17 have smallest prime factor p* = 5 and hit the boundary at k = 10. Before revealing the remainders, predict which one collapses silently back to 1.</p>
+   <div class="paths-in"><a href="#staircase">Test any integer N</a><a href="#factor">Trace 2(b−1) factoring</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-labelledby="puzzle">
+   <p class="cap" id="puzzle">Predict the k = 10 boundary</p>
+   <svg viewBox="0 0 360 176" role="img" aria-label="Staircase for N=35 and N=85 from k=0 to k=10 with boundary at k=10">
+    <rect x="28" y="18" width="258" height="122" fill="#17384d" opacity="0.55"/>
+    <rect x="286" y="18" width="52" height="122" fill="#5e2130" opacity="0.65"/>
+    <path d="M28 140H338M28 18V140" stroke="#96b2bf" fill="none"/>
+    <path d="M286 18V140" stroke="#f2a6b6" stroke-dasharray="4 3"/>
+    <path d="M28 128H156V84H210V46H282" fill="none" stroke="#97dbff" stroke-width="2.6"/>
+    <path d="M28 124H156V66H282" fill="none" stroke="#f6bd77" stroke-width="2.3"/>
+    <g id="betReveal" visibility="hidden">
+     <path d="M282 46L312 96" stroke="#97dbff" stroke-width="2.2" stroke-dasharray="3 3"/>
+     <circle cx="312" cy="96" r="5" fill="#97dbff"/>
+     <path d="M282 66L312 128" stroke="#f6bd77" stroke-width="2.2" stroke-dasharray="3 3"/>
+     <circle cx="312" cy="128" r="5.5" fill="#ff9ea8"/>
+     <text x="312" y="88" text-anchor="middle" fill="#97dbff" font-size="11">35 → 6</text>
+     <text x="312" y="118" text-anchor="middle" fill="#ff9ea8" font-size="11">85 → 1</text>
+    </g>
+    <g fill="currentColor" font-size="11.5">
+     <text x="34" y="32">Safe window (k &lt; 10)</text>
+     <text x="312" y="32" text-anchor="middle">k = 10</text>
+     <text x="28" y="158">0</text><text x="156" y="158" text-anchor="middle">5</text>
+     <text x="210" y="158" text-anchor="middle">7</text><text x="312" y="158" text-anchor="middle">10</text>
+     <text x="214" y="42" fill="#97dbff">N = 35</text><text x="164" y="60" fill="#f6bd77">N = 85</text>
+    </g>
+   </svg>
+   <div class="live">
+    <button type="button" id="bet35">Only 35</button>
+    <button type="button" id="bet85">Only 85</button>
+    <button type="button" id="betBoth">Both</button>
+    <button type="button" id="betReset">Reset</button>
+   </div>
+   <p id="answer" class="live" aria-live="polite">Choose a prediction to reveal C(35, 10) mod 35 and C(85, 10) mod 85.</p>
+   <p class="fallback">Only 85 collapses: C(85, 10) ≡ 1 (mod 85) because no prime divides 85 in (5, 10) and 5 divides 17 + 3. For N = 35, the extra divisor 7 in (5, 10) keeps C(35, 10) ≡ 6 (mod 35). All exact tables below are readable without scripts.</p>
+  </div>
+ </div>
+</section>
+
+<section id="staircase" tabindex="-1">
+ <p class="kicker">Exact modular staircase and boundary cliff</p>
+ <h2>Inspect the safe window for any integer N</h2>
+ <p>Enter any integer from 2 to 500 or pick a landmark. Move k across the safe window [0, 2p* − 1] and step onto the boundary k = 2p*. Inside the safe window, C(N, k) mod N equals 1 + mass(N, k) exactly and never wraps back to 1.</p>
+ <div class="box">
+  <div class="live settings" id="presets">
+   <button type="button" data-n="9">9</button>
+   <button type="button" data-n="10">10</button>
+   <button type="button" data-n="14">14</button>
+   <button type="button" data-n="35">35</button>
+   <button type="button" data-n="77">77</button>
+   <button type="button" data-n="85">85</button>
+   <button type="button" data-n="221">221</button>
+   <label for="inputN">Custom N</label>
+   <input id="inputN" type="number" min="2" max="500" value="35">
+  </div>
+  <div class="live controls">
+   <label for="sliderK">Threshold k = <output id="valK">5</output></label>
+   <input id="sliderK" type="range" min="0" max="10" value="5">
+   <button type="button" id="tryUnsafe">Try unsafe skip k = 2p*</button>
+  </div>
+  <p id="stairSummary" class="formula" aria-live="polite">N = 35 · p* = 5 · safe window 0 ≤ k &lt; 10 · C(35, 5) ≡ 8 (mod 35)</p>
+  <p id="stairStatus" class="result" aria-live="polite">Safe probe inside [0, 9]: mass(35, 5) = 7, gcd(35, 5!) = 5, binomial bit = 1 (agrees with p* ≤ k).</p>
+  <p id="unsafeMsg" class="warn" hidden></p>
+  <svg id="stairSvg" class="plot live" viewBox="0 0 600 180" role="img" aria-label="Interactive modular staircase plot of C(N,k) mod N"></svg>
+  <details><summary>Inspect every k from 0 to 2p*</summary>
+   <div class="scroll live" tabindex="0">
+    <table><thead><tr><th>k</th><th>C(N,k) mod N</th><th>mass(N,k)</th><th>gcd(N,k!)</th><th class="txt">Binomial bit</th><th class="txt">Zone</th></tr></thead><tbody id="stairRows"></tbody></table>
+   </div>
+   <p class="fallback">For N = 35 (p* = 5): k = 0..4 give residue 1 (mass 0); k = 5..6 give 8 (mass 7); k = 7..9 give 13 (mass 12); at the boundary k = 10, C(35, 10) ≡ 6 (mod 35). For N = 85: k = 0..4 give 1; k = 5..9 give 18; at k = 10, C(85, 10) ≡ 1 (silent collapse).</p>
+  </details>
+ </div>
+</section>
+
+<section id="factor" tabindex="-1">
+ <p class="kicker">Safe doubling-minus-one vs. baseline</p>
+ <h2>Factor any integer in at most 2(b − 1) safe queries</h2>
+ <p>Every "no" answer at k = 2^(t+1) − 1 proves p*(J) ≥ 2^(t+1), keeping the next query strictly inside the safe window. Compare the sharp doubling-minus-one trace against the 3(b − 1) power-of-two baseline.</p>
+ <div class="box">
+  <div class="live settings">
+   <label for="factorInput">Integer N (2–12000)</label>
+   <input id="factorInput" type="number" min="2" max="12000" value="35">
+   <button type="button" id="fac35">35</button>
+   <button type="button" id="fac85">85</button>
+   <button type="button" id="fac243">243</button>
+   <button type="button" id="fac1001">1001</button>
+   <button type="button" id="fac8137">8137</button>
+  </div>
+  <p id="factorHeadline" class="formula" aria-live="polite">35 = 5 × 7 · 8 sharp queries (cap 10) · direct tariff 40</p>
+  <p id="factorCompare" class="result" aria-live="polite">Baseline power-of-two schedule needs 10 queries (tariff 52). Sharp doubling-minus-one saves 2 queries and never exceeds 2(b−1).</p>
+  <div class="live controls">
+   <button type="button" id="stepPrev">Previous step</button>
+   <label for="stepSlider">Query <output id="stepOut">1</output></label>
+   <input id="stepSlider" type="range" min="1" max="8" value="1">
+   <button type="button" id="stepNext">Next step</button>
+  </div>
+  <p id="stepDetail" aria-live="polite">Step 1 on J = 35: query k = 3 (safe ceiling 2p* = 10) → No, proving p*(35) ≥ 4.</p>
+  <details><summary>Inspect full query trace</summary>
+   <div class="scroll live" tabindex="0">
+    <table><thead><tr><th>Step</th><th>Cofactor J</th><th>Query k</th><th>Safe limit 2p*</th><th class="txt">Reply</th><th class="txt">Action</th></tr></thead><tbody id="factorRows"></tbody></table>
+   </div>
+   <p class="fallback">For N = 35: queries 3 (No), 7 (Yes), 5 (Yes), 4 (No) find p = 5; then on J = 7, queries 3 (No), 7 (Yes), 5 (No), 6 (No) find p = 7. Total: 8 safe queries (cap 10), direct tariff 40. See the <a href="binomial-predicates.pdf#page=15">worked example</a>.</p>
+  </details>
+ </div>
+</section>
+
+<section id="packing" tabindex="-1">
+ <p class="kicker">Linear receiver capacity on prime branches of an absolute shtuka</p>
+ <h2>Why three channels on two wires cap at 1/2, not 2/3</h2>
+ <p>A discrete budget table with row sums 1 allows equal column sums d/M (2/3 at M = 3, d = 2). Yet genuine linear geometry in the dual space C(W)* of an absolute shtuka's compact prime-branch continuum W forces a d-block partition of the M branches, capping equal visibility strictly at 1/⌈M/d⌉ (1/2 at M = 3, d = 2).</p>
+ <div class="box">
+  <div class="live settings">
+   <label for="branchesM">Branches M = <output id="outM">3</output></label>
+   <input id="branchesM" type="range" min="2" max="12" value="3">
+   <label for="wiresD">Linear wires d = <output id="outD">2</output></label>
+   <input id="wiresD" type="range" min="1" max="6" value="2">
+   <button type="button" id="packReset">Reset (3, 2)</button>
+  </div>
+  <p id="packFormula" class="formula" aria-live="polite">M = 3, d = 2 · Sensitivity bound 2/3 ≈ 0.6667 vs. linear packing cap 1/2 = 0.5000</p>
+  <p id="packExplain" class="result" aria-live="polite">Strict packing gap (1/2 &lt; 2/3): any 3 × 3 matrix with row sums ≤ 1 and diagonal &gt; 1/2 is strictly diagonally dominant and invertible (rank 3), impossible inside a 2-dimensional wire space.</p>
+  <svg id="packSvg" class="plot live" viewBox="0 0 600 130" role="img" aria-label="Block partition of M prime branches across d linear wires"></svg>
+  <p class="fallback">At (M, d) = (3, 2), the sensitivity matrix with rows (2/3, 1/3, 0) and (0, 1/3, 2/3) reaches column sum 2/3, whereas the best 2-block partition puts two branches on Wire 1 (1/2 each) and one on Wire 2 (1), capping equal visibility at 1/2.</p>
+ </div>
+</section>
+
+<section id="walsh" tabindex="-1">
+ <p class="kicker">Known-support contrast: exact sK-bit recovery</p>
+ <h2>Decode any 9-bit fraction on S = (2, 5, 7) with zero waste</h2>
+ <p>When the candidate prime support S = (2, 5, 7) is known in advance, three calibration primes (401, 449, 641) recover all 512 exponent triples in [-4, 3]³ using exactly 9 binary answers — lifting the modulus to 2^(k+2) = 4, 8, 16 to avoid the Grunwald–Wang trap at p = 2.</p>
+ <div class="box">
+  <div class="live settings">
+   <label for="selE2">e₂</label><select id="selE2"></select>
+   <label for="selE5">e₅</label><select id="selE5"></select>
+   <label for="selE7">e₇</label><select id="selE7"></select>
+   <button type="button" id="walsh20_7">Reset to 20/7</button>
+  </div>
+  <p id="walshTarget" class="formula" aria-live="polite">Target a = 20/7 = 2² · 5¹ · 7⁻¹ → recovered (2, 1, −1) in 9 bits</p>
+  <p id="walshCode" class="result" aria-live="polite">9-bit codeword: 100 · 010 · 101 (unique among 512 codewords; lifted modulus 16 separates 2⁴ mod 401).</p>
+  <div class="scroll live" tabindex="0">
+   <table><thead><tr><th>Round k</th><th>Modulus m_k</th><th class="txt">Current divisor d</th><th class="txt">Bits at (401, 449, 641)</th><th class="txt">Decoded M⁻¹·b</th><th class="txt">Accumulated u</th></tr></thead><tbody id="walshRows"></tbody></table>
+  </div>
+  <p class="fallback">For a = 20/7 = 2² · 5¹ · 7⁻¹: round 0 (m = 4, d = 1) reads bits (1,0,0) → (0,1,1); round 1 (m = 8, d = 35) reads (0,1,0) → (1,0,1); round 2 (m = 16) reads (1,0,1) → (0,0,1), yielding u = (2, 1, 7) ≡ (2, 1, −1) mod 8 in 9 queries.</p>
+ </div>
+</section>
+
+<section id="read" tabindex="-1">
+ <h2>What the proofs establish</h2>
+ <p>Safe-window binomial predicates reduce complete integer factorization to at most 2(b(N) − 1) one-bit queries, and the underlying safe-window query bound is sharp. Evaluating one safe query in polynomial bit-time remains open: direct-step tariffs are super-polynomial on balanced semiprimes, cyclic projections cannot see palindromic cancellations of the first Pascal peak, and d-dimensional linear receivers in C(W)* are governed exactly by d-block packing. Fixing the prime support collapses the barrier to exact sK-bit recovery.</p>
+ <p><a href="binomial-predicates-companion.pdf#page=2">Boundary cliff by hand</a> · <a href="binomial-predicates.pdf#page=2">Safe staircase (Theorem 2.1)</a> · <a href="binomial-predicates.pdf#page=3">Boundary laws (Theorem 2.3)</a> · <a href="binomial-predicates.pdf#page=3">Minimax query depth (Theorem 2.4)</a> · <a href="binomial-predicates.pdf#page=4">Receiver capacity (Theorem 2.6)</a> · <a href="binomial-predicates.pdf#page=4">Walsh–Hadamard recovery (Theorem 2.7)</a> · <a href="src/lean/results.csv">Lean proof index</a></p>
+ <p class="guide-note">Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a></p>
+</section>
+</main>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

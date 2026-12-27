@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>How Much Can the First Two Layers Hide? · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="smith-entropy-companion.pdf">Companion <span>PDF</span></a>
+   <a href="smith-entropy.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="A hidden number"><span aria-hidden="true">01</span><b>A hidden number</b></a>
+ <a href="#rise" title="The diagonal"><span aria-hidden="true">02</span><b>The diagonal</b></a>
+ <a href="#flags" title="Two flags"><span aria-hidden="true">03</span><b>Two flags</b></a>
+ <a href="#split" title="Split the four"><span aria-hidden="true">04</span><b>Split the four</b></a>
+ <a href="#solve" title="Missing replies"><span aria-hidden="true">05</span><b>Missing replies</b></a>
+ <a href="#strategy" title="Choose in order"><span aria-hidden="true">06</span><b>Choose in order</b></a>
+ <a href="#length" title="Two losses"><span aria-hidden="true">07</span><b>Two losses</b></a>
+ <a href="#cuts" title="Actual cuts"><span aria-hidden="true">08</span><b>Actual cuts</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">01 &nbsp; / &nbsp; A divisibility puzzle</p>
+   <h1 id="title">Is the hidden number four?</h1>
+   <p class="standfirst">A friend picks a whole number from 1 to 16. You can ask whether a power of a prime divides it. Two and four both got a yes. If eight gets a no, do you know the number?</p>
+   <p class="guide-note">List the multiples of four. Predict which rows survive a no at 8, then enter a yes at 3. Which single yes could settle a different case?</p>
+   <div class="paths-in"><a href="#rise">Why sixteen?</a><a href="#split">Two kinds of four</a><a href="#length">What gets lost?</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Filter the four possible numbers">
+   <div class="cap"><span>Does it divide?</span><small>Four candidates</small></div>
+   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368 184" role="img" aria-labelledby="sheet-title sheet-desc">
+<title id="sheet-title">Which divisors work?</title>
+<desc id="sheet-desc">The columns ask about 2, 4, 8, 16 and 3, in that order. Row 4 reads yes yes no no no. Row 8 reads yes yes yes no no. Row 12 reads yes yes no no yes. Row 16 reads yes yes yes yes no.</desc>
+<rect width="368" height="184" fill="#112f40"/>
+<g fill="#fcfaf4" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15">
+<text x="28" y="20" font-size="13">Order</text>
+<text x="86" y="20">2</text><text x="145" y="20">4</text><text x="204" y="20">8</text><text x="263" y="20">16</text><text x="322" y="20">3</text>
+<path d="M4 29H362M292 5V178" fill="none" stroke="#8cabb9" stroke-dasharray="4 4"/>
+<rect x="55" y="32" width="121" height="148" rx="6" fill="none" stroke="#8fecd7" stroke-width="1.8"/>
+<g data-candidate="4" transform="translate(0 51)">
+<text x="28" y="5" font-size="17" font-weight="600">4</text>
+<rect x="62" y="-14" width="48" height="28" rx="4" stroke="#97dbff" fill="#97dbff"/>
+<text x="86" y="5" fill="#112f40">yes</text>
+<rect x="121" y="-14" width="48" height="28" rx="4" stroke="#97dbff" fill="#97dbff"/>
+<text x="145" y="5" fill="#112f40">yes</text>
+<rect x="180" y="-14" width="48" height="28" rx="4" stroke="#7c99ab" fill="none"/>
+<text x="204" y="5" fill="#e3eef3">no</text>
+<rect x="239" y="-14" width="48" height="28" rx="4" stroke="#7c99ab" fill="none"/>
+<text x="263" y="5" fill="#e3eef3">no</text>
+<rect x="298" y="-14" width="48" height="28" rx="0" stroke="#7c99ab" fill="none"/>
+<text x="322" y="5" fill="#e3eef3">no</text>
+</g>
+<g data-candidate="8" transform="translate(0 87)">
+<text x="28" y="5" font-size="17" font-weight="600">8</text>
+<rect x="62" y="-14" width="48" height="28" rx="4" stroke="#97dbff" fill="#97dbff"/>
+<text x="86" y="5" fill="#112f40">yes</text>
+<rect x="121" y="-14" width="48" height="28" rx="4" stroke="#97dbff" fill="#97dbff"/>
+<text x="145" y="5" fill="#112f40">yes</text>
+<rect x="180" y="-14" width="48" height="28" rx="4" stroke="#97dbff" fill="#97dbff"/>
+<text x="204" y="5" fill="#112f40">yes</text>
+<rect x="239" y="-14" width="48" height="28" rx="4" stroke="#7c99ab" fill="none"/>
+<text x="263" y="5" fill="#e3eef3">no</text>
+<rect x="298" y="-14" width="48" height="28" rx="0" stroke="#7c99ab" fill="none"/>
+<text x="322" y="5" fill="#e3eef3">no</text>
+</g>
+<g data-candidate="12" transform="translate(0 123)">
+<text x="28" y="5" font-size="17" font-weight="600">12</text>
+<rect x="62" y="-14" width="48" height="28" rx="4" stroke="#97dbff" fill="#97dbff"/>
+<text x="86" y="5" fill="#112f40">yes</text>
+<rect x="121" y="-14" width="48" height="28" rx="4" stroke="#97dbff" fill="#97dbff"/>
+<text x="145" y="5" fill="#112f40">yes</text>
+<rect x="180" y="-14" width="48" height="28" rx="4" stroke="#7c99ab" fill="none"/>
+<text x="204" y="5" fill="#e3eef3">no</text>
+<rect x="239" y="-14" width="48" height="28" rx="4" stroke="#7c99ab" fill="none"/>
+<text x="263" y="5" fill="#e3eef3">no</text>
+<rect x="298" y="-14" width="48" height="28" rx="0" stroke="#f3b6e0" fill="#f3b6e0" stroke-dasharray="3 2"/>
+<text x="322" y="5" fill="#112f40">yes</text>
+</g>
+<g data-candidate="16" transform="translate(0 159)">
+<text x="28" y="5" font-size="17" font-weight="600">16</text>
+<rect x="62" y="-14" width="48" height="28" rx="4" stroke="#97dbff" fill="#97dbff"/>
+<text x="86" y="5" fill="#112f40">yes</text>
+<rect x="121" y="-14" width="48" height="28" rx="4" stroke="#97dbff" fill="#97dbff"/>
+<text x="145" y="5" fill="#112f40">yes</text>
+<rect x="180" y="-14" width="48" height="28" rx="4" stroke="#97dbff" fill="#97dbff"/>
+<text x="204" y="5" fill="#112f40">yes</text>
+<rect x="239" y="-14" width="48" height="28" rx="4" stroke="#97dbff" fill="#97dbff"/>
+<text x="263" y="5" fill="#112f40">yes</text>
+<rect x="298" y="-14" width="48" height="28" rx="0" stroke="#7c99ab" fill="none"/>
+<text x="322" y="5" fill="#e3eef3">no</text>
+</g>
+</g>
+</svg>
+   <div class="live actions">
+    <label for="ask">Divisor</label>
+    <select id="ask"><option>8</option><option>3</option><option>16</option><option>4</option><option>2</option></select>
+    <button type="button" id="yes">Yes</button><button type="button" id="no">No</button>
+    <button type="button" id="undo">Undo</button><button type="button" data-reset="question">Reset</button>
+   </div>
+   <p id="answer" role="status">Yes at 2 and 4. Possible numbers are 4, 8, 12 and 16.</p>
+  </div>
+ </div>
+ <div class="live actions hint"><button type="button" id="explain" aria-expanded="false" aria-controls="pencil">Check my reasoning</button></div>
+ <div class="twins opening-answers" id="pencil">
+  <div><h3>Check with a pencil</h3><p>Cross out 8 and 16 after a no at 8. Both 4 and 12 remain. Even all the higher powers of two give the same answers on these two numbers. Only 12 has a factor of three. A yes at 16 by itself would force 16.</p></div>
+  <div><h3>Where the puzzle stops</h3><p>Imagine a dial whose number of positions is the hidden number. A yes at 4 leaves room for a further factor of at most 16 ÷ 4 = 4. With several dials the answer counts how many sizes the power divides. Even knowing the product can leave the individual sizes in doubt.</p></div>
+ </div>
+ <p class="route">The hidden number counts remainders on a grid. Its upper bound comes from the product inequality for absolute shtukas. Your replies here are hypotheses. The <a href="#strategy">hidden group experiment</a> supplies its own replies. <a href="smith-entropy-companion.pdf#page=1">Companion puzzle</a> · <a href="smith-entropy.pdf#page=15">Worked cases</a></p>
+</section>
+
+<section id="rise" tabindex="-1" aria-labelledby="rise-title">
+ <p class="kicker">02 &nbsp; / &nbsp; Free input</p>
+ <h2 id="rise-title">How high can one move rise?</h2>
+ <p class="intro">On an integer grid you may go one step right, or one step right and <i>D</i> up. Reverses are allowed. For a rise of four, can you reach (7, 6) from the origin? How about (7, 8)?</p>
+ <div class="split">
+  <div class="explain">
+   <h3>Count the remainders</h3>
+   <p>The height changes by multiples of four. Six fails. Eight takes two slopes and five steps right. There are four possible height remainders. Their count is the index <i>D</i>.</p>
+   <p>Put one point on each of two rows. Allow horizontal moves on the first and sloping moves on the second. A diagonal move adds the same point to both. Subtract the two points and the diagonal cancels. The same <i>D</i> classes remain.</p>
+   <h3>Pay for the diagonal</h3>
+   <p>Each row is half full. Its two shares of one half give −½ log(½) − ½ log(½) = log 2. So log(<i>D</i>)/2 ≤ 2 log 2, or <i>D</i> ≤ 16. Try 17. Then change the second dimension to two.</p>
+  </div>
+  <div class="instrument">
+   <div class="cap"><span>Index budget</span><small>Natural logarithms</small></div>
+   <div class="live fields">
+    <label>Dimension p<input id="p" type="number" value="1" min="1" max="8"></label>
+    <label>Dimension q<input id="q" type="number" value="1" min="1" max="8"></label>
+    <label>Order D<input id="order" type="number" value="16" min="1" max="1000000"></label>
+   </div>
+   <div class="live actions">
+    <button type="button" id="rise-fail">Two lines at 17</button><button type="button" id="rise-change">Set p = 1, q = 2, D = 17</button><button type="button" data-reset="rise">Reset</button>
+   </div>
+   <div id="budget" role="status" class="result">
+    <h3>Boundary at 16</h3>
+    <p>For p = q = 1 the exact comparison is 16 × 1 ≤ 2⁴. Cost and allowance are both 2 log 2. The signed slack is zero.</p>
+    <p>For 17 the same comparison fails. At p = 1, q = 2 the new bound is ⌊729/16⌋ = 45, so 17 passes.</p>
+   </div>
+   <p class="note">Dimensions 1–8. Orders 1–1,000,000. The decision uses integers. Decimal logarithms are rounded.</p>
+  </div>
+ </div>
+ <p>In higher dimensions write <i>N</i> = p + q. The two shares are p/N and q/N. Their entropy <i>h</i> is the sum of −<i>t</i> log <i>t</i> over those shares. The cap is the integer part of N<sup>2N</sup>/(p<sup>2p</sup>q<sup>2q</sup>). The hard step is proving that no longer list of the four allowed row types tightens this bound.</p>
+ <p class="route"><a href="smith-entropy-companion.pdf#page=2">Grid drawing</a> · <a href="smith-entropy.pdf#page=8">Sharp slack</a> · <a href="src/lean/SmithEntropy/Cap.lean">Integer comparison</a></p>
+</section>
+
+<section id="flags" tabindex="-1" aria-labelledby="flags-title">
+ <p class="kicker">03 &nbsp; / &nbsp; Free ordered columns</p>
+ <h2 id="flags-title">Do the same moves cost the same in reverse?</h2>
+ <p class="intro">The array begins with partial rows. For each direction keep a list of independent columns, called a flag. A column earns a place only if it increases the rational rank. Predict whether reversing two columns changes the product.</p>
+ <div class="twins">
+  <div><h3><span class="first">X</span> &nbsp; U already filled</h3><p>Write U for a row holding the first space, W for the second, 0 for empty and V for both. Start X with unit vectors at the U and V positions. For UW, this leaves the second position to fill. The first column with nonzero second entry wins.</p></div>
+  <div><h3><span class="second">Y</span> &nbsp; W already filled</h3><p>Begin Y at the W and V positions. For UW, take the first column with nonzero first entry. If (1,1) comes first, both lists take it. If (1,0) comes first, only Y takes it and X still needs (1,1).</p></div>
+ </div>
+ <div class="instrument wide">
+  <div class="cap"><span>Build both flags</span><small>One row per letter</small></div>
+  <div class="live fields">
+   <label>Rows<input id="rows" value="UW" spellcheck="false"></label>
+   <label class="stretch">Columns in order<input id="cols" value="1,1 | 1,0" spellcheck="false" aria-describedby="syntax"></label>
+   <label>p<input id="left-dim" type="number" min="1" max="3" value="1"></label>
+   <label>q<input id="right-dim" type="number" min="1" max="3" value="1"></label>
+   <label>D<input id="d" type="number" min="1" max="256" value="4"></label>
+  </div>
+  <p id="syntax" class="note">Use 1–4 letters from 0, U, W, V. Separate entries by commas and columns by a vertical line. Up to four columns, entries −6 to 6, dimensions 1–3, order 1–256. An empty list works if every row is V.</p>
+  <div class="live actions">
+   <button type="button" id="reverse">Reverse columns</button><button type="button" id="signed">Signed example</button>
+   <button type="button" id="short">Omit last column</button><button type="button" data-reset="flags">Reset</button>
+  </div>
+  <div class="result" id="choice" role="status">
+   <h3>One common choice</h3>
+   <p>For UW and D = 4, take (1,1) then (1,0). X and Y keep the first column and skip the last. The determinants have absolute value one. The product is four. Reverse the columns and the product becomes one. With only (1,0), X stays unfinished.</p>
+   <p>For UW0 with p = q = 2 and D = 4, use (1,1,2) then (2,−1,1). Both determinants have absolute value 3. Matching weights add to 3 in X and 5 in Y. The last row receives 11/15 and 4/15. The full product is 324.</p>
+  </div>
+ </div>
+ <div class="twins">
+  <div><h3>The joint charge</h3><p>Let <i>c</i> count columns both flags keep. Let <i>z</i> count empty rows. The exact total is D<sup>c−z</sup>|det X|<sup>p</sup>|det Y|<sup>q</sup>. Each initially empty row cancels one common factor when the endpoint is filled. Even when D = 1 the two flags still matter for the volumes.</p></div>
+  <div><h3>The hard step by hand</h3><p>In the signed example, cross out the initial unit columns and their forced rows. A matching uses one entry in each remaining row and column. Multiply absolute entries, then add the weights. In X the weights are 1, 2. In Y they are 1, 4. The last row sends half of 2/3 plus half of 4/5 to the first column, giving 11/15. The difference |1 − 4| would give the volume, 3.</p></div>
+ </div>
+ <p>Divide each matching weight by the sum in its flag. Add the shares using a given entry, omit the forced columns and insert zeros for skipped columns. Average the two tables with weights p/N and q/N. When the diagonal passes, this single transport covers the sum over all primes. Above the cap the guaranteed signed slack is negative. Try UW with just (1,1), p = q = 1 and D = 17. The diagonal price falls short.</p>
+ <p class="route"><a href="smith-entropy-companion.pdf#page=4">Draw the matches</a> · <a href="smith-entropy.pdf#page=7">Product identity</a> · <a href="smith-entropy.pdf#page=15">Signed calculation</a> · <a href="src/python/lattice.py">Independent jumps</a></p>
+</section>
+
+<section id="split" tabindex="-1" aria-labelledby="split-title">
+ <p class="kicker">04 &nbsp; / &nbsp; Pause after one column</p>
+ <h2 id="split-title">Which four do you have?</h2>
+ <p class="intro">System A has one dial with four positions. System B has two bits. Add by wrapping around each dial separately. How many states return to zero if you add a state to itself? Include zero.</p>
+ <div class="split">
+  <div class="explain">
+   <h3>Ask the lattice</h3>
+   <p>Take p = q = 2 and rows UW0. Send a common input to the first two rows and <i>m</i> times it to the third. Next, free only the third row. The columns are (1,1,<i>m</i>) and (0,0,1).</p>
+   <p>Two lifts of the input may disagree by a remainder <i>g</i>. The third row allows exactly the mismatches with <i>mg</i> = 0. That is why the first index counts these states. The second index restores the product.</p>
+   <p>Try 4 instead of 2. The first index becomes four on both systems. An increase in the multiplier can erase a distinction. For a dial of size <i>d</i>, the count is gcd(<i>d</i>, <i>m</i>). Multiply the counts for separate dials.</p>
+  </div>
+  <div class="instrument">
+   <div class="cap"><span>States sent to zero</span><small>Underlined</small></div>
+   <div class="live fields">
+    <label>Multiplier m<input id="mult" type="number" min="0" max="256" value="2"></label>
+    <label>Your d₁<input id="d1" type="number" min="1" max="256" value="12"></label>
+    <label>Your d₂<input id="d2" type="number" min="1" max="256" value="3"></label>
+   </div>
+   <div class="live actions"><button type="button" id="erase">Try 4</button><button type="button" id="zero">Try 0</button><button type="button" data-reset="split">Reset</button></div>
+   <div class="result" id="readings" role="status">
+    <p>A gives 0, 2, 0, 2 after doubling. The indices are 2 × 2. In B all four states double to zero. The indices are 4 × 1. With sizes 12 and 3, doubling gives gcd(12,2) × gcd(3,2) = 2 and a second index of 18.</p>
+   </div>
+   <p class="note">Your two sizes are 1–256 and the second must divide the first. A unit adds no information. The formula for the indices also works above the cap. Multipliers run from zero to 256.</p>
+  </div>
+ </div>
+ <p>At multipliers 1, 2, 4 the first counts are 1, 2, 4 for A and 1, 4, 4 for B. Count how many extra factors of two appear at each step. This gives widths (1, 1) and (2, 0). A single layer reply means one such width.</p>
+ <p class="route"><a href="smith-entropy-companion.pdf#page=3">Four states</a> · <a href="smith-entropy.pdf#page=9">The intermediate index</a> · <a href="src/lean/SmithEntropy/StepKernel.lean">Kernel proof</a></p>
+</section>
+
+<section id="solve" tabindex="-1" aria-labelledby="solve-title">
+ <p class="kicker">05 &nbsp; / &nbsp; Free replies</p>
+ <h2 id="solve-title">Which question is still missing?</h2>
+ <p class="intro">Suppose you know the largest possible order <i>B</i> and the most dials allowed, <i>r</i>. Each reply gives the number of dial sizes divisible by one prime power. Given yes at 2 and 4, would a no at 8 identify the number?</p>
+ <div class="instrument wide">
+  <div class="cap"><span>Complete a partial record</span><small>All supplied answers count</small></div>
+  <div class="live fields">
+   <label>Bound B<input id="b" type="number" min="1" max="256" value="16"></label>
+   <label>Dials r<select id="r"><option>1</option><option>2</option></select></label>
+   <label class="stretch">Your replies<textarea id="record" rows="2" spellcheck="false" aria-describedby="notation">2=1 4=1</textarea></label>
+  </div>
+  <p class="note" id="notation">Use power=width separated by spaces. For example, 8=1 means one dial size is divisible by 8. Empty input is allowed. B from 1 to 256, r one or two, positive prime powers up to 4096. This small table accepts abstract bounds as well as bounds coming from dimensions.</p>
+  <div class="live actions"><button type="button" id="deny">Add 8=0</button><button type="button" id="third">Add 3=1</button><button type="button" id="point">One yes at 16</button>
+   <button type="button" id="clash">Contradiction</button><button type="button" id="dual">Two dials</button><button type="button" data-reset="solve">Reset</button>
+  </div>
+  <div id="completion" class="result" role="status">
+   <h3>Four possible groups</h3>
+   <p>At B = 16 and r = 1, answers 2=1 and 4=1 force the least size 4. Possible sizes are 4, 8, 12 and 16. A no at 8 leaves 4 and 12. A yes at 3 then gives 12. A no at 4 followed by a yes at 8 is impossible. A yes at 16 alone certifies 16.</p>
+  </div>
+ </div>
+ <div class="twins">
+  <div><h3>Start with the least</h3><p>Every dial counted at 8 also counts at 4 and 2. Fill each earlier layer with the greatest answer yet to come at this prime, using zero if none was supplied. Compare with the answers and the cap. Rebuild dial number <i>i</i> by multiplying one copy of a prime for each layer reaching width <i>i</i>.</p></div>
+  <div><h3>Test a corner</h3><p>Lower one positive width by one if it stays above or equal to the next. Raise it by one if it stays at or below the previous width and the order times this prime fits. The ceiling before the first layer is <i>r</i>. Each such address is essential. If every essential address has been asked, no rival remains.</p></div>
+ </div>
+ <p>A least certificate belongs to a particular completed group. It can be much shorter than a plan that identifies every group. The table lists invariant factors in decreasing divisibility order. It cannot recover the maps to this group.</p>
+ <p class="route"><a href="smith-entropy.pdf#page=11">Completion proof</a> · <a href="smith-entropy.pdf#page=11">Least certificate</a> · <a href="src/python/layers.py">Finite oracle</a></p>
+</section>
+
+<section id="strategy" tabindex="-1" aria-labelledby="strategy-title">
+ <p class="kicker">06 &nbsp; / &nbsp; Simulated observer</p>
+ <h2 id="strategy-title">Can you spend fewer questions?</h2>
+ <p class="intro">Now the group is hidden. Start with the smallest prime. Ask about consecutive powers until the first zero or until the budget runs out. Predict what a positive reply does to the other primes still worth testing.</p>
+ <div class="split">
+  <div class="explain">
+   <h3>Try the first deal</h3>
+   <p>At a bound of 16, yes at 2 leaves 8. Yes at 4 secures just one extra two, leaving 4. A no at 8 rules out higher twos. The algorithm can still ask about 3. Which final reply would give 12?</p>
+   <p>In general a reply <i>w</i> at a power of a prime <i>ℓ</i> spends a factor ℓ<sup>w</sup>. Divide the remaining integer budget by this factor and round down. On a zero move to the next prime. Stop when the current prime itself no longer fits.</p>
+   <h3>Beat the fixed list</h3>
+   <p>One positive reply at least halves the budget, removing at least one prime from its upper end. Each zero settles a prime. On the trivial group every reply is zero and every prime must be tried. A fixed schedule must also separate each prime power from its predecessor. At 16 that is six questions versus ten.</p>
+  </div>
+  <div class="instrument">
+   <div class="cap"><span>One reply at a time</span><small>Deterministic strategy</small></div>
+   <div class="live fields">
+    <label>Bound B<input id="bound" type="number" min="1" max="256" value="16"></label>
+    <label>Dials r<select id="rank"><option>1</option><option>2</option></select></label>
+   </div>
+   <p class="note">B from 1 to 256. Change either setting or deal again for a fresh hidden group. Each deal is a simulation. The optional worst case is the group of order one.</p>
+   <div class="live actions">
+    <button type="button" class="strong" id="step">Ask next</button><button type="button" id="finish">Finish</button><button type="button" id="back-step">Undo</button>
+    <button type="button" id="deal">Deal again</button><button type="button" id="worst">Worst case</button><button type="button" data-reset="strategy">Reset</button>
+   </div>
+   <div class="result" id="queries" role="status">
+    <p>For the opening deal the replies at 2, 4, 8, 3 are 1, 1, 0, 1. The budget goes from 16 to 8, 4, 4, 1. The forced size is 2 × 2 × 3 = 12.</p>
+    <p>For the trivial group the six replies at 2, 3, 5, 7, 11, 13 are all zero. Omitting any prime leaves the cyclic group of that order indistinguishable.</p>
+   </div>
+  </div>
+ </div>
+ <p class="route"><a href="smith-entropy-companion.pdf#page=5">Repeat at 45</a> · <a href="smith-entropy.pdf#page=11">Exact worst case</a> · <a href="src/rust/src/profiles.rs">Independent profile search</a></p>
+</section>
+
+<section id="length" tabindex="-1" aria-labelledby="length-title">
+ <p class="kicker">07 &nbsp; / &nbsp; Construct a sequence</p>
+ <h2 id="length-title">Where did the length go?</h2>
+ <p class="intro">Take equal dimensions. A cyclic group of order 2<sup>2N</sup> has 2N binary layers, all of width one. Divide each width by the rank N. Looking just two layers deep shows 2/N. Looking all the way down gives 2. What happens if you double N?</p>
+ <div class="instrument wide">
+  <div class="cap"><span>See the cutoff move</span><small>Exact integer floors</small></div>
+  <div class="live fields">
+   <label>Rank N<input id="n" type="number" min="4" max="64" step="4" value="8"></label>
+   <label>Cutoff K<input id="cut" type="number" min="0" max="128" value="2"></label>
+   <label class="stretch">Three widths in quarters<input id="shape" value="1,1,0" aria-describedby="quarters"></label>
+   <label>Length × 4<input id="length4" type="number" min="0" max="8" value="4"></label>
+   <label>Bits × 4<input id="bits" type="number" min="0" max="8" value="8"></label>
+  </div>
+  <p class="note" id="quarters">Ranks 4–64 by fours. Cutoffs 0–128. Give limiting widths at two in quarters, e.g. 1,1,0 for ¼, ¼, 0, then zeros. Each entry is 0, 1 or 2. Length and log₂ order per rank also use quarter units from 0 to 8. Set all other fixed prime targets to zero.</p>
+  <div class="live actions">
+   <button type="button" id="deep">Deep twos</button><button type="button" id="moving">Moving prime</button><button type="button" id="double">Double N</button>
+   <button type="button" id="bad-loss">Overspend</button><button type="button" data-reset="length">Reset mixed case</button>
+  </div>
+  <div class="result" id="loss" role="status">
+   <h3>Rank eight with two kinds of loss</h3>
+   <p>Use binary widths 2, 2, 1, 1, 1, 1. The first two show 4/8. The entire binary length gives 8/8. The order so far is 256. Choose the next prime after eight, which is 11. There is room for two copies since 256 × 121 ≤ 65536 &lt; 256 × 1331.</p>
+   <p>The two dial sizes are 7744 and 4. Their product is 30976. The target log₂ order per rank is two. The missing fixed-prime contribution tends to one bit per rank as the extra prime moves away.</p>
+  </div>
+ </div>
+ <div class="twins">
+  <div><h3>Send width to greater depths</h3><p>Convert the target widths to counts. They must decrease weakly. Drop trailing zeros, then append ones until the prescribed binary length is used. The zeros describe limits. At any fixed additional layer, a single unit divided by rank disappears. The sum of those omitted units can still be large.</p></div>
+  <div><h3>Send cost to larger primes</h3><p>Take the first prime R above N and add factors R while the target order permits. Since R ≤ 2N, the missed log order per rank is less than or equal to log(2N)/N. Every fixed list of primes eventually misses R. The order uses natural logarithms in the paper. Multiply bits by log 2 to obtain nats.</p></div>
+ </div>
+ <p>This family takes only three prescribed widths at two. The theorem treats infinitely many depths and primes and arbitrary fixed positive rank proportions. It requires exact real targets. Finite runs illustrate the estimate.</p>
+ <p class="route"><a href="smith-entropy-companion.pdf#page=6">Build the dials</a> · <a href="smith-entropy.pdf#page=13">The sharp loss</a> · <a href="smith-entropy.pdf#page=13">All three limits</a> · <a href="src/lean/SmithEntropy/ThreeLimits.lean">Realization proof</a></p>
+</section>
+
+<section id="cuts" tabindex="-1" aria-labelledby="cuts-title">
+ <p class="kicker">08 &nbsp; / &nbsp; Absolute shtukas</p>
+ <h2 id="cuts-title">Which part holds on the arithmetic object?</h2>
+ <p class="intro">A filtration supplies nested spaces, with one space at each threshold. A cut picks a space. On a constructed absolute shtuka, use the two opposite paths of one binary coordinate and take both cuts at zero.</p>
+ <div class="split">
+  <div class="explain">
+   <h3>One actual pair</h3>
+   <p>The upward rank measure is a centered Gaussian of positive scale. Symmetry gives half the mass on each side of zero. The threshold itself has no mass. Oppositeness supplies two complementary cuts of rank one half in the same object.</p>
+   <p>The diagonal fills their two-row test. The product law assigns one weight table to the local discrepancies at all primes. The row sums force two weights of one half. The diagonal cost of the arithmetic pair is at most 2 log 2.</p>
+   <p>Take away the product law and the rank argument still gives halves. It no longer bounds the sum of the integral discrepancies.</p>
+  </div>
+  <div class="instrument">
+   <div class="cap"><span>What follows?</span><small>Check an inference</small></div>
+   <div class="live fields"><label class="stretch">Choose an assertion
+    <select id="claim"><option value="bound">A bound on the actual pair</option><option value="value">Its exact cost is 2 log 2</option><option value="match">A separate comparison is supplied</option><option value="all">Every passing group occurs</option></select>
+   </label><button type="button" data-reset="cuts">Reset</button></div>
+   <div class="result" role="status" id="deduce">
+    <h3>An upper bound</h3>
+    <p>The diagonal cost C satisfies C ≤ 2 log 2. This leaves its exact value undetermined.</p>
+   </div>
+   <p class="note">We can infer log(D)/N ≤ C ≤ 2 log 2 when an ordinary equal-rank pair is independently compared to these cuts. The comparison requires separate evidence.</p>
+  </div>
+ </div>
+ <p>The fixed-lattice converse uses just 0, U, W and U + W. Realizing a group in a lattice leaves open whether it can occur under all the arithmetic laws. A rise of 17 fails the two-line model. It gives no contradiction to the existence of the absolute shtuka.</p>
+ <p class="route"><a href="smith-entropy.pdf#page=9">Opposite cuts</a> · <a href="smith-entropy-companion.pdf#page=7">Dictionary</a> · <a href="src/lean/SmithEntropy/Witness.lean">The constructed witness</a> · <a href="src/lean/results.csv">Proof index</a></p>
+ <h3>Check the mathematics locally</h3>
+ <p>From the directory containing this page, run <code>python3 -IB src/python/reference.py</code> with Python and Cargo. Look for the signed products 324 and the 163512 ordered comparisons. The local computations and this page illustrate finite cases. For proofs, use the <a href="tests/README.md">verification guide</a> and <a href="smith-entropy.pdf#page=5">the full construction</a>.</p>
+ <p class="note">The worksheets above are usable without scripts. Interactive changes stay in this tab. Back and Forward revisit your choices. Reset all restores the opening cases.</p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+import BinomialPredicates.All
+
+set_option pp.universes true
+set_option pp.fullNames true
+set_option pp.funBinderTypes true
+set_option format.width 200
+
+#check BinomialPredicates.example_nine_boundary
+#print axioms BinomialPredicates.example_nine_boundary
+#check BinomialPredicates.example_ten_even_collapse
+#print axioms BinomialPredicates.example_ten_even_collapse
+#check BinomialPredicates.example_fourteen_even_survives
+#print axioms BinomialPredicates.example_fourteen_even_survives
+#check BinomialPredicates.example_thirtyfive_boundary_survives
+#print axioms BinomialPredicates.example_thirtyfive_boundary_survives
+#check BinomialPredicates.example_eightyfive_semiprime_collapse
+#print axioms BinomialPredicates.example_eightyfive_semiprime_collapse
+#check BinomialPredicates.example_factor_thirtyfive
+#print axioms BinomialPredicates.example_factor_thirtyfive
+#check BinomialPredicates.example_factor_twelve
+#print axioms BinomialPredicates.example_factor_twelve
+#check BinomialPredicates.example_locate_seventyseven
+#print axioms BinomialPredicates.example_locate_seventyseven
+#check BinomialPredicates.example_matrix_three_two
+#print axioms BinomialPredicates.example_matrix_three_two
+#check BinomialPredicates.example_walsh_twenty_sevenths
+#print axioms BinomialPredicates.example_walsh_twenty_sevenths

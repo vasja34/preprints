@@ -1,0 +1,45 @@
+module
+
+public import SmithEntropy.Distinguish
+public import SmithEntropy.Counting
+public import SmithEntropy.Unweighted
+public import SmithEntropy.Witness
+
+#print axioms SmithEntropy.Gluing.defect
+#print axioms SmithEntropy.present
+#print axioms SmithEntropy.Gluing.product_identity
+#print axioms SmithEntropy.overlap_bounds
+#print axioms SmithEntropy.Matching.entropy_bound
+#print axioms SmithEntropy.Gluing.sharp
+#print axioms SmithEntropy.Gluing.maximum
+#print axioms SmithEntropy.Gluing.integer_criterion
+#print axioms SmithEntropy.Escape.all_steps
+#print axioms SmithEntropy.ArithmeticTest.actual
+#print axioms SmithEntropy.ArithmeticTest.matching_pair
+#print axioms SmithEntropy.ArithmeticTest.named_pair
+#print axioms SmithEntropy.ArithmeticTest.on_bit
+#print axioms SmithEntropy.Probe.first_index
+#print axioms SmithEntropy.Probe.second_index
+#print axioms SmithEntropy.Probe.observable
+#print axioms SmithEntropy.Probe.totals_iff
+#print axioms SmithEntropy.Probe.first_iff
+#print axioms SmithEntropy.Layers.attainable
+#print axioms SmithEntropy.Layers.smith
+#print axioms SmithEntropy.Layers.classified
+#print axioms SmithEntropy.Layers.least_certificate
+#print axioms SmithEntropy.Layers.fixed
+#print axioms SmithEntropy.Layers.adaptive
+#print axioms SmithEntropy.Escape.limit_region
+#print axioms SmithEntropy.Escape.Record.pair
+#print axioms SmithEntropy.Escape.loss_only
+#print axioms SmithEntropy.Escape.sharp
+#print axioms SmithEntropy.Escape.prescribe
+#print axioms SmithEntropy.Escape.one_prime
+#print axioms SmithEntropy.Escape.realize_all
+#print axioms SmithEntropy.Escape.three_limits
+#print axioms SmithEntropy.Escape.no_fixed_trace
+#print axioms SmithEntropy.Layers.count_grid
+#print axioms SmithEntropy.Layers.accept_iff
+#print axioms SmithEntropy.Layers.unique_iff
+#print axioms SmithEntropy.Escape.unweighted
+#print axioms SmithEntropy.Escape.vanishing

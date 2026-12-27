@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 217" role="img" aria-labelledby="ticketTitle ticketDesc" id="ticketChart">
+<title id="ticketTitle">One tick, three independent switches</title>
+<desc id="ticketDesc">Before the tick 000 to 101 needs flip, stay, flip and wins 3 of 64. After the tick 001 to 110 needs three flips and wins 1 of 64.</desc>
+<rect width="384" height="217" fill="#112f40" rx="4"/>
+<g font-family="system-ui,sans-serif" text-anchor="middle" fill="#fffdf6">
+ <g font-size="12" fill="#c4d9e5"><text x="50" y="17">Trip</text><text x="127" y="17">4</text><text x="192" y="17">2</text><text x="257" y="17">1</text><text x="334" y="17">Chance</text></g>
+ <g transform="translate(0 26)">
+  <rect x="2" y="0" width="380" height="75" fill="none" stroke="#97dbff" stroke-width="1.6" rx="5"/>
+  <g fill="#97dbff"><text x="50" y="21" font-weight="600" font-size="13">Before</text>
+   <text id="trip0" x="50" y="50" font-size="15" font-family="monospace">000→101</text>
+   <text id="chance0" x="334" y="45" font-size="22" font-family="Georgia,serif">3/64</text></g>
+  <g transform="translate(127 0)" fill="#112f40">
+   <rect id="tile00" x="-25" y="11" width="50" height="53" rx="4" fill="#ffcabe"/>
+   <text id="op00" y="31" font-size="13">Flip</text>
+   <text id="ways00" y="53" font-size="17" font-weight="600">1</text>
+  </g>
+  <g transform="translate(192 0)" fill="#112f40">
+   <rect id="tile01" x="-25" y="11" width="50" height="53" rx="4" fill="#a9eadb"/>
+   <text id="op01" y="31" font-size="13">Stay</text>
+   <text id="ways01" y="53" font-size="17" font-weight="600">3</text>
+  </g>
+  <g transform="translate(257 0)" fill="#112f40">
+   <rect id="tile02" x="-25" y="11" width="50" height="53" rx="4" fill="#ffcabe"/>
+   <text id="op02" y="31" font-size="13">Flip</text>
+   <text id="ways02" y="53" font-size="17" font-weight="600">1</text>
+  </g>
+  <g font-size="14"><text x="159" y="43">×</text><text x="224" y="43">×</text></g>
+ </g>
+ <g transform="translate(0 112)">
+  <rect x="2" y="0" width="380" height="75" fill="none" stroke="#f3b6e0" stroke-width="1.6" stroke-dasharray="6 4" rx="5"/>
+  <g fill="#f3b6e0"><text x="50" y="21" font-weight="600" font-size="13">After</text>
+   <text id="trip1" x="50" y="50" font-size="15" font-family="monospace">001→110</text>
+   <text id="chance1" x="334" y="45" font-size="22" font-family="Georgia,serif">1/64</text></g>
+  <g transform="translate(127 0)" fill="#112f40">
+   <rect id="tile10" x="-25" y="11" width="50" height="53" rx="4" fill="#ffcabe"/>
+   <text id="op10" y="31" font-size="13">Flip</text>
+   <text id="ways10" y="53" font-size="17" font-weight="600">1</text>
+  </g>
+  <g transform="translate(192 0)" fill="#112f40">
+   <rect id="tile11" x="-25" y="11" width="50" height="53" rx="4" fill="#ffcabe"/>
+   <text id="op11" y="31" font-size="13">Flip</text>
+   <text id="ways11" y="53" font-size="17" font-weight="600">1</text>
+  </g>
+  <g transform="translate(257 0)" fill="#112f40">
+   <rect id="tile12" x="-25" y="11" width="50" height="53" rx="4" fill="#ffcabe"/>
+   <text id="op12" y="31" font-size="13">Flip</text>
+   <text id="ways12" y="53" font-size="17" font-weight="600">1</text>
+  </g>
+  <g font-size="14"><text x="159" y="43">×</text><text x="224" y="43">×</text></g>
+ </g>
+ <text id="perWindow" x="192" y="209" font-size="13" fill="#d8e7ee">1 flip ticket and 3 stay tickets per switch</text>
+</g>
+</svg>

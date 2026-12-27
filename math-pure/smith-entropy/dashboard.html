@@ -1,0 +1,1246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CAInSfkRGjCNQ+aaB9dZHvNfCDnlJsU4SxLKaNuyrho=' 'sha256-Oo9Vu6Dv6BvsBMXtY7ID4r1DHIN4fOdr84DsTQ6pbH4='; style-src 'sha256-6ni+IhbC1d1vSyb0o2Os6oq2D2EUpMxajwSv0d1hxSg='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>How Much Can the First Two Layers Hide? · Reader Lab</title>
+<style>* { box-sizing:border-box }
+:root { --x:#244d88; --y:#71426e; --joint:#126965; --bad:#8e3043; --mist:#e9eff6; --sand:#f1e7f0; --pale:#e2f1ee }
+[hidden], html:not(.ready) .live { display:none!important }
+body,h1,h2,h3,p { margin:0 }
+body { overflow-wrap:anywhere; font:16px/1.55 system-ui,sans-serif }
+.skip { position:absolute; top:-150px; left:10px; padding:.45em 1em; background:#fff }
+.skip:focus { top:6px }
+:focus-visible { outline:3px solid #a04322; outline-offset:3px }
+section { padding:clamp(35px,4.2vw,65px) 0; border-bottom:1px solid var(--rule) }
+#question { padding-top:clamp(18px,2.4vw,39px) }
+h2 { font:normal clamp(1.9rem,3.3vw,3.1rem)/1.1 var(--serif); max-width:29ch; letter-spacing:-.028em; text-wrap:balance }
+h3 { margin:1.2em 0 .35em; font:normal 1.48rem/1.2 var(--serif); letter-spacing:-.012em }
+p { margin:.75em 0; max-width:75ch }
+p:last-child { margin-bottom:0 }
+p.kicker { font:700 .76rem/1.5 var(--sans); letter-spacing:.125em; color:var(--plum); text-transform:uppercase; margin:0 0 .9em }
+.intro { font:normal clamp(1.13rem,1.6vw,1.36rem)/1.43 var(--serif); max-width:72ch; color:#38404f }
+.twins,.split { display:grid; gap:clamp(1rem,4vw,64px); grid-template-columns:repeat(2,minmax(0,1fr)) }
+.split { grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); margin:1.7rem 0 1.25rem; align-items:start }
+.explain h3:first-child { margin-top:0 }
+.twins p,.explain p { max-width:67ch }
+@media screen { html.ready #question:not(.shown) .opening-answers { display:none } }
+#question .hint { margin:.5em 0 0 }
+#question .twins { padding-top:.5em }
+#question .twins h3, .explain h3 { color:var(--blue) }
+.route { font-size:.89rem; margin-top:1.6em; max-width:100%; line-height:1.85 }
+.note { font-size:.9rem; color:var(--mute); max-width:78ch }
+sup { line-height:0 }
+code { font-size:.93em }
+.first-instrument,.instrument { padding:clamp(18px,2.05vw,32px); min-width:0; font-variant-numeric:tabular-nums }
+.first-instrument { max-width:650px }
+.instrument { border-top:2px solid var(--blue); border-bottom:1px solid var(--rule); background:var(--white) }
+.instrument.wide { margin:1.6em 0 .6em }
+.cap { font:normal 1.64rem/1.24 var(--serif); display:flex; flex-wrap:wrap; justify-content:space-between; gap:.3em .6em; align-items:baseline }
+.cap small { font:550 .75rem/1.4 var(--sans); text-transform:uppercase; color:var(--mute); letter-spacing:.065em }
+.first-instrument .cap small { color:#b4ddd8 }
+.first-instrument svg { margin:.8rem auto .9rem; width:100%; height:auto; display:block }
+.first-instrument g.dim { opacity:.37 }
+.first-instrument :focus-visible { outline-color:#fff8cc }
+.first-instrument select,.first-instrument button { color:#fcfaf4; background:transparent; border-color:#8cabb9 }
+.first-instrument select option { background:var(--instrument); color:#fcfaf4 }
+.first-instrument button:enabled:hover { background:#204c60 }
+.first-instrument #answer { border-top:1px solid #587586; padding-top:.8rem; line-height:1.52; font-size:.99rem }
+.first-instrument strong { color:#8fecd7 }
+.first-instrument .warning { color:#ffc0c7 }
+.first-instrument .actions { margin:1em 0; gap:7px }
+.actions,.fields { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem; margin:.95rem 0 }
+.fields { align-items:flex-end; gap:.8rem }
+.fields label { flex:1 1 5.4em; min-width:0; font:600 .86rem/1.35 var(--sans); color:var(--mute) }
+.fields label.stretch { flex:4 1 16em }
+.fields input,.fields select,.fields textarea { margin-top:6px; width:100%; min-width:0 }
+input,select,textarea,button { font:550 1rem/1.25 var(--sans); border:1px solid #778690; border-radius:4px; color:var(--ink); background:#fff; min-height:44px; max-width:100%; padding:7px 10px }
+button,select { cursor:pointer }
+button { color:var(--blue); border-color:var(--blue); background:transparent; font-size:.93rem }
+button.strong { background:var(--blue); color:#fff }
+button:disabled { opacity:.58; cursor:default }
+button:enabled:hover { background:var(--mist); color:#112f40 }
+.first-instrument button:enabled:hover { color:#fff }
+button[data-reset] { text-decoration:underline; text-underline-offset:3px; border-color:transparent }
+textarea { display:block; resize:vertical; min-height:3.6em }
+input:invalid { border-color:var(--bad) }
+.result { border-top:1px solid var(--rule); padding-top:.95em; margin-top:1em }
+.result h3,.result h4 { margin:.05em 0 .5em; color:var(--joint) }
+.result h4 { margin-top:1.3em; font-size:1.04em }
+.result .warning,.warning { color:var(--bad) }
+.result p { margin:.58em 0 }
+.result p:first-child { margin-top:0 }
+.result p:last-child { margin-bottom:0 }
+.result .wide-number { font:1.26rem/1.38 var(--serif); letter-spacing:.005em }
+table { width:100%; border-collapse:collapse; text-align:center; font-size:.95rem; line-height:1.4; margin:.85em 0; table-layout:fixed; break-inside:avoid }
+th,td { padding:.45em .35em; border-bottom:1px solid var(--rule); vertical-align:middle }
+th { font-weight:590; color:var(--mute) }
+tr>*:first-child { text-align:left }
+.first,.second,.both,.omit { font-weight:640 }
+.first { color:var(--x) }
+.second { color:var(--y) }
+.both { color:var(--joint) }
+.omit { color:var(--bad) }
+td.first { background:var(--mist) }
+td.second { background:var(--sand) }
+td.both { background:var(--pale); box-shadow:inset 0 -2px var(--joint) }
+caption { text-align:left; font-size:.9rem; font-weight:640; margin-bottom:.5em }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.3rem }
+.list { display:flex; flex-wrap:wrap; gap:.35em .5em; margin:.4em 0 .85em; align-items:baseline; font-variant-numeric:tabular-nums }
+.list span { padding:.15em .45em; background:var(--mist); border-bottom:2px solid var(--x); color:var(--x); min-width:2em; text-align:center }
+.list span.hole { border:1px dashed var(--bad); color:var(--bad); background:#fbe9ed }
+.states { margin-top:.6em }
+.states .list { margin-top:.2em }
+.states .list span { background:transparent; border-color:transparent; padding:.14em .2em; min-width:1.95em }
+.states .second span { color:var(--y) }
+.states .first .killed { background:var(--mist); border-color:currentColor }
+.states .second .killed { background:var(--sand); border-color:currentColor; border-bottom-style:double; border-bottom-width:4px }
+.bars { display:block; margin:.45rem 0 .7rem; width:min(100%,530px); height:auto; overflow:visible }
+.bars text { font:15px var(--sans); fill:var(--ink) }
+.bars .solid { fill:var(--x) }
+.bars .ghost { fill:#fbe9ed; stroke:var(--bad); stroke-dasharray:4 3; stroke-width:1.5 }
+.bars .outline { fill:var(--sand); stroke:var(--y); stroke-width:2 }
+.bars .track { stroke:#65788f; stroke-width:1 }
+.barinfo { font-size:.92rem; color:var(--mute) }
+.readout { color:var(--blue); font:normal clamp(1.3rem,2vw,1.75rem)/1.3 var(--serif) }
+footer { padding:1.6rem 0 2.4rem; color:var(--mute); font-size:.86rem }
+footer p { max-width:none }
+@media screen and (max-width:1080px) {
+ .split { grid-template-columns:1fr; gap:1rem }
+ .instrument { padding:1.4rem }
+ .twins { gap:1.35rem }
+}
+@media screen and (max-width:780px) {
+ .twins,.pair { grid-template-columns:1fr; gap:0 }
+ .twins h3 { margin-top:.9em }
+ .instrument,.first-instrument { padding:1rem }
+ .fields .stretch { flex-basis:100% }
+ section h2 { max-width:21ch }
+}
+@media screen and (max-width:540px) {
+ .first-instrument,.instrument { padding:.9rem .7rem }
+ .cap { font-size:1.38rem }
+ .cap small { font-size:.69rem }
+ .first-instrument .actions,.actions { gap:6px }
+ .fields { gap:.55rem }
+ input,select,textarea,button { padding:6px 7px }
+ table { font-size:.86rem }
+ th,td { padding:.36em .13em }
+ .result table.dense { font-size:.79rem }
+ .result .list { gap:.33em }
+}
+@media screen and (max-width:350px) {
+ .first-instrument,.instrument { padding:.8rem .5rem }
+ .result table { font-size:.78rem }
+ .result table.dense { font-size:.73rem }
+}
+@media print {
+ :root { --ink:#202737; --mute:#202737; --blue:#244d88; --plum:#71426e; --joint:#196e70; --rule:#adb9c5; --serif:Georgia,serif; --sans:system-ui,sans-serif }
+ header,.live,.skip,.paths-in,.rail { display:none!important }
+ body { font:11pt/1.34 var(--serif) }
+ section { padding:.95em 0; break-before:auto }
+ h1,h2,h3,h4,caption,.cap { break-after:avoid-page }
+ h1,h2 { font-size:20pt }
+ h3,.cap,.result h3 { font-size:14pt }
+ .twins,.split,.pair { display:block; margin:.5em 0 }
+ p,.result p { max-width:100%; orphans:3; widows:3; margin:.4em 0 }
+ .first-instrument,.instrument { border:0; padding:0; margin:.7em 0 }
+ .first-instrument,.result,.bars,table { break-inside:avoid-page }
+ .first-instrument svg,.result svg { max-width:330px; margin:.25em auto; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+ .first-instrument strong,.first-instrument .cap small { color:var(--ink) }
+ .route,.note { font-size:9pt }
+ a { color:var(--blue) }
+ footer { border-top:1px solid var(--rule); padding:.5em 0 }
+}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="smith-entropy-companion.pdf">Companion <span>PDF</span></a>
+   <a href="smith-entropy.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="A hidden number"><span aria-hidden="true">01</span><b>A hidden number</b></a>
+ <a href="#rise" title="The diagonal"><span aria-hidden="true">02</span><b>The diagonal</b></a>
+ <a href="#flags" title="Two flags"><span aria-hidden="true">03</span><b>Two flags</b></a>
+ <a href="#split" title="Split the four"><span aria-hidden="true">04</span><b>Split the four</b></a>
+ <a href="#solve" title="Missing replies"><span aria-hidden="true">05</span><b>Missing replies</b></a>
+ <a href="#strategy" title="Choose in order"><span aria-hidden="true">06</span><b>Choose in order</b></a>
+ <a href="#length" title="Two losses"><span aria-hidden="true">07</span><b>Two losses</b></a>
+ <a href="#cuts" title="Actual cuts"><span aria-hidden="true">08</span><b>Actual cuts</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">01 &nbsp; / &nbsp; A divisibility puzzle</p>
+   <h1 id="title">Is the hidden number four?</h1>
+   <p class="standfirst">A friend picks a whole number from 1 to 16. You can ask whether a power of a prime divides it. Two and four both got a yes. If eight gets a no, do you know the number?</p>
+   <p class="guide-note">List the multiples of four. Predict which rows survive a no at 8, then enter a yes at 3. Which single yes could settle a different case?</p>
+   <div class="paths-in"><a href="#rise">Why sixteen?</a><a href="#split">Two kinds of four</a><a href="#length">What gets lost?</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Filter the four possible numbers">
+   <div class="cap"><span>Does it divide?</span><small>Four candidates</small></div>
+   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368 184" role="img" aria-labelledby="sheet-title sheet-desc">
+<title id="sheet-title">Which divisors work?</title>
+<desc id="sheet-desc">The columns ask about 2, 4, 8, 16 and 3, in that order. Row 4 reads yes yes no no no. Row 8 reads yes yes yes no no. Row 12 reads yes yes no no yes. Row 16 reads yes yes yes yes no.</desc>
+<rect width="368" height="184" fill="#112f40"/>
+<g fill="#fcfaf4" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15">
+<text x="28" y="20" font-size="13">Order</text>
+<text x="86" y="20">2</text><text x="145" y="20">4</text><text x="204" y="20">8</text><text x="263" y="20">16</text><text x="322" y="20">3</text>
+<path d="M4 29H362M292 5V178" fill="none" stroke="#8cabb9" stroke-dasharray="4 4"/>
+<rect x="55" y="32" width="121" height="148" rx="6" fill="none" stroke="#8fecd7" stroke-width="1.8"/>
+<g data-candidate="4" transform="translate(0 51)">
+<text x="28" y="5" font-size="17" font-weight="600">4</text>
+<rect x="62" y="-14" width="48" height="28" rx="4" stroke="#97dbff" fill="#97dbff"/>
+<text x="86" y="5" fill="#112f40">yes</text>
+<rect x="121" y="-14" width="48" height="28" rx="4" stroke="#97dbff" fill="#97dbff"/>
+<text x="145" y="5" fill="#112f40">yes</text>
+<rect x="180" y="-14" width="48" height="28" rx="4" stroke="#7c99ab" fill="none"/>
+<text x="204" y="5" fill="#e3eef3">no</text>
+<rect x="239" y="-14" width="48" height="28" rx="4" stroke="#7c99ab" fill="none"/>
+<text x="263" y="5" fill="#e3eef3">no</text>
+<rect x="298" y="-14" width="48" height="28" rx="0" stroke="#7c99ab" fill="none"/>
+<text x="322" y="5" fill="#e3eef3">no</text>
+</g>
+<g data-candidate="8" transform="translate(0 87)">
+<text x="28" y="5" font-size="17" font-weight="600">8</text>
+<rect x="62" y="-14" width="48" height="28" rx="4" stroke="#97dbff" fill="#97dbff"/>
+<text x="86" y="5" fill="#112f40">yes</text>
+<rect x="121" y="-14" width="48" height="28" rx="4" stroke="#97dbff" fill="#97dbff"/>
+<text x="145" y="5" fill="#112f40">yes</text>
+<rect x="180" y="-14" width="48" height="28" rx="4" stroke="#97dbff" fill="#97dbff"/>
+<text x="204" y="5" fill="#112f40">yes</text>
+<rect x="239" y="-14" width="48" height="28" rx="4" stroke="#7c99ab" fill="none"/>
+<text x="263" y="5" fill="#e3eef3">no</text>
+<rect x="298" y="-14" width="48" height="28" rx="0" stroke="#7c99ab" fill="none"/>
+<text x="322" y="5" fill="#e3eef3">no</text>
+</g>
+<g data-candidate="12" transform="translate(0 123)">
+<text x="28" y="5" font-size="17" font-weight="600">12</text>
+<rect x="62" y="-14" width="48" height="28" rx="4" stroke="#97dbff" fill="#97dbff"/>
+<text x="86" y="5" fill="#112f40">yes</text>
+<rect x="121" y="-14" width="48" height="28" rx="4" stroke="#97dbff" fill="#97dbff"/>
+<text x="145" y="5" fill="#112f40">yes</text>
+<rect x="180" y="-14" width="48" height="28" rx="4" stroke="#7c99ab" fill="none"/>
+<text x="204" y="5" fill="#e3eef3">no</text>
+<rect x="239" y="-14" width="48" height="28" rx="4" stroke="#7c99ab" fill="none"/>
+<text x="263" y="5" fill="#e3eef3">no</text>
+<rect x="298" y="-14" width="48" height="28" rx="0" stroke="#f3b6e0" fill="#f3b6e0" stroke-dasharray="3 2"/>
+<text x="322" y="5" fill="#112f40">yes</text>
+</g>
+<g data-candidate="16" transform="translate(0 159)">
+<text x="28" y="5" font-size="17" font-weight="600">16</text>
+<rect x="62" y="-14" width="48" height="28" rx="4" stroke="#97dbff" fill="#97dbff"/>
+<text x="86" y="5" fill="#112f40">yes</text>
+<rect x="121" y="-14" width="48" height="28" rx="4" stroke="#97dbff" fill="#97dbff"/>
+<text x="145" y="5" fill="#112f40">yes</text>
+<rect x="180" y="-14" width="48" height="28" rx="4" stroke="#97dbff" fill="#97dbff"/>
+<text x="204" y="5" fill="#112f40">yes</text>
+<rect x="239" y="-14" width="48" height="28" rx="4" stroke="#97dbff" fill="#97dbff"/>
+<text x="263" y="5" fill="#112f40">yes</text>
+<rect x="298" y="-14" width="48" height="28" rx="0" stroke="#7c99ab" fill="none"/>
+<text x="322" y="5" fill="#e3eef3">no</text>
+</g>
+</g>
+</svg>
+   <div class="live actions">
+    <label for="ask">Divisor</label>
+    <select id="ask"><option>8</option><option>3</option><option>16</option><option>4</option><option>2</option></select>
+    <button type="button" id="yes">Yes</button><button type="button" id="no">No</button>
+    <button type="button" id="undo">Undo</button><button type="button" data-reset="question">Reset</button>
+   </div>
+   <p id="answer" role="status">Yes at 2 and 4. Possible numbers are 4, 8, 12 and 16.</p>
+  </div>
+ </div>
+ <div class="live actions hint"><button type="button" id="explain" aria-expanded="false" aria-controls="pencil">Check my reasoning</button></div>
+ <div class="twins opening-answers" id="pencil">
+  <div><h3>Check with a pencil</h3><p>Cross out 8 and 16 after a no at 8. Both 4 and 12 remain. Even all the higher powers of two give the same answers on these two numbers. Only 12 has a factor of three. A yes at 16 by itself would force 16.</p></div>
+  <div><h3>Where the puzzle stops</h3><p>Imagine a dial whose number of positions is the hidden number. A yes at 4 leaves room for a further factor of at most 16 ÷ 4 = 4. With several dials the answer counts how many sizes the power divides. Even knowing the product can leave the individual sizes in doubt.</p></div>
+ </div>
+ <p class="route">The hidden number counts remainders on a grid. Its upper bound comes from the product inequality for absolute shtukas. Your replies here are hypotheses. The <a href="#strategy">hidden group experiment</a> supplies its own replies. <a href="smith-entropy-companion.pdf#page=1">Companion puzzle</a> · <a href="smith-entropy.pdf#page=15">Worked cases</a></p>
+</section>
+
+<section id="rise" tabindex="-1" aria-labelledby="rise-title">
+ <p class="kicker">02 &nbsp; / &nbsp; Free input</p>
+ <h2 id="rise-title">How high can one move rise?</h2>
+ <p class="intro">On an integer grid you may go one step right, or one step right and <i>D</i> up. Reverses are allowed. For a rise of four, can you reach (7, 6) from the origin? How about (7, 8)?</p>
+ <div class="split">
+  <div class="explain">
+   <h3>Count the remainders</h3>
+   <p>The height changes by multiples of four. Six fails. Eight takes two slopes and five steps right. There are four possible height remainders. Their count is the index <i>D</i>.</p>
+   <p>Put one point on each of two rows. Allow horizontal moves on the first and sloping moves on the second. A diagonal move adds the same point to both. Subtract the two points and the diagonal cancels. The same <i>D</i> classes remain.</p>
+   <h3>Pay for the diagonal</h3>
+   <p>Each row is half full. Its two shares of one half give −½ log(½) − ½ log(½) = log 2. So log(<i>D</i>)/2 ≤ 2 log 2, or <i>D</i> ≤ 16. Try 17. Then change the second dimension to two.</p>
+  </div>
+  <div class="instrument">
+   <div class="cap"><span>Index budget</span><small>Natural logarithms</small></div>
+   <div class="live fields">
+    <label>Dimension p<input id="p" type="number" value="1" min="1" max="8"></label>
+    <label>Dimension q<input id="q" type="number" value="1" min="1" max="8"></label>
+    <label>Order D<input id="order" type="number" value="16" min="1" max="1000000"></label>
+   </div>
+   <div class="live actions">
+    <button type="button" id="rise-fail">Two lines at 17</button><button type="button" id="rise-change">Set p = 1, q = 2, D = 17</button><button type="button" data-reset="rise">Reset</button>
+   </div>
+   <div id="budget" role="status" class="result">
+    <h3>Boundary at 16</h3>
+    <p>For p = q = 1 the exact comparison is 16 × 1 ≤ 2⁴. Cost and allowance are both 2 log 2. The signed slack is zero.</p>
+    <p>For 17 the same comparison fails. At p = 1, q = 2 the new bound is ⌊729/16⌋ = 45, so 17 passes.</p>
+   </div>
+   <p class="note">Dimensions 1–8. Orders 1–1,000,000. The decision uses integers. Decimal logarithms are rounded.</p>
+  </div>
+ </div>
+ <p>In higher dimensions write <i>N</i> = p + q. The two shares are p/N and q/N. Their entropy <i>h</i> is the sum of −<i>t</i> log <i>t</i> over those shares. The cap is the integer part of N<sup>2N</sup>/(p<sup>2p</sup>q<sup>2q</sup>). The hard step is proving that no longer list of the four allowed row types tightens this bound.</p>
+ <p class="route"><a href="smith-entropy-companion.pdf#page=2">Grid drawing</a> · <a href="smith-entropy.pdf#page=8">Sharp slack</a> · <a href="src/lean/SmithEntropy/Cap.lean">Integer comparison</a></p>
+</section>
+
+<section id="flags" tabindex="-1" aria-labelledby="flags-title">
+ <p class="kicker">03 &nbsp; / &nbsp; Free ordered columns</p>
+ <h2 id="flags-title">Do the same moves cost the same in reverse?</h2>
+ <p class="intro">The array begins with partial rows. For each direction keep a list of independent columns, called a flag. A column earns a place only if it increases the rational rank. Predict whether reversing two columns changes the product.</p>
+ <div class="twins">
+  <div><h3><span class="first">X</span> &nbsp; U already filled</h3><p>Write U for a row holding the first space, W for the second, 0 for empty and V for both. Start X with unit vectors at the U and V positions. For UW, this leaves the second position to fill. The first column with nonzero second entry wins.</p></div>
+  <div><h3><span class="second">Y</span> &nbsp; W already filled</h3><p>Begin Y at the W and V positions. For UW, take the first column with nonzero first entry. If (1,1) comes first, both lists take it. If (1,0) comes first, only Y takes it and X still needs (1,1).</p></div>
+ </div>
+ <div class="instrument wide">
+  <div class="cap"><span>Build both flags</span><small>One row per letter</small></div>
+  <div class="live fields">
+   <label>Rows<input id="rows" value="UW" spellcheck="false"></label>
+   <label class="stretch">Columns in order<input id="cols" value="1,1 | 1,0" spellcheck="false" aria-describedby="syntax"></label>
+   <label>p<input id="left-dim" type="number" min="1" max="3" value="1"></label>
+   <label>q<input id="right-dim" type="number" min="1" max="3" value="1"></label>
+   <label>D<input id="d" type="number" min="1" max="256" value="4"></label>
+  </div>
+  <p id="syntax" class="note">Use 1–4 letters from 0, U, W, V. Separate entries by commas and columns by a vertical line. Up to four columns, entries −6 to 6, dimensions 1–3, order 1–256. An empty list works if every row is V.</p>
+  <div class="live actions">
+   <button type="button" id="reverse">Reverse columns</button><button type="button" id="signed">Signed example</button>
+   <button type="button" id="short">Omit last column</button><button type="button" data-reset="flags">Reset</button>
+  </div>
+  <div class="result" id="choice" role="status">
+   <h3>One common choice</h3>
+   <p>For UW and D = 4, take (1,1) then (1,0). X and Y keep the first column and skip the last. The determinants have absolute value one. The product is four. Reverse the columns and the product becomes one. With only (1,0), X stays unfinished.</p>
+   <p>For UW0 with p = q = 2 and D = 4, use (1,1,2) then (2,−1,1). Both determinants have absolute value 3. Matching weights add to 3 in X and 5 in Y. The last row receives 11/15 and 4/15. The full product is 324.</p>
+  </div>
+ </div>
+ <div class="twins">
+  <div><h3>The joint charge</h3><p>Let <i>c</i> count columns both flags keep. Let <i>z</i> count empty rows. The exact total is D<sup>c−z</sup>|det X|<sup>p</sup>|det Y|<sup>q</sup>. Each initially empty row cancels one common factor when the endpoint is filled. Even when D = 1 the two flags still matter for the volumes.</p></div>
+  <div><h3>The hard step by hand</h3><p>In the signed example, cross out the initial unit columns and their forced rows. A matching uses one entry in each remaining row and column. Multiply absolute entries, then add the weights. In X the weights are 1, 2. In Y they are 1, 4. The last row sends half of 2/3 plus half of 4/5 to the first column, giving 11/15. The difference |1 − 4| would give the volume, 3.</p></div>
+ </div>
+ <p>Divide each matching weight by the sum in its flag. Add the shares using a given entry, omit the forced columns and insert zeros for skipped columns. Average the two tables with weights p/N and q/N. When the diagonal passes, this single transport covers the sum over all primes. Above the cap the guaranteed signed slack is negative. Try UW with just (1,1), p = q = 1 and D = 17. The diagonal price falls short.</p>
+ <p class="route"><a href="smith-entropy-companion.pdf#page=4">Draw the matches</a> · <a href="smith-entropy.pdf#page=7">Product identity</a> · <a href="smith-entropy.pdf#page=15">Signed calculation</a> · <a href="src/python/lattice.py">Independent jumps</a></p>
+</section>
+
+<section id="split" tabindex="-1" aria-labelledby="split-title">
+ <p class="kicker">04 &nbsp; / &nbsp; Pause after one column</p>
+ <h2 id="split-title">Which four do you have?</h2>
+ <p class="intro">System A has one dial with four positions. System B has two bits. Add by wrapping around each dial separately. How many states return to zero if you add a state to itself? Include zero.</p>
+ <div class="split">
+  <div class="explain">
+   <h3>Ask the lattice</h3>
+   <p>Take p = q = 2 and rows UW0. Send a common input to the first two rows and <i>m</i> times it to the third. Next, free only the third row. The columns are (1,1,<i>m</i>) and (0,0,1).</p>
+   <p>Two lifts of the input may disagree by a remainder <i>g</i>. The third row allows exactly the mismatches with <i>mg</i> = 0. That is why the first index counts these states. The second index restores the product.</p>
+   <p>Try 4 instead of 2. The first index becomes four on both systems. An increase in the multiplier can erase a distinction. For a dial of size <i>d</i>, the count is gcd(<i>d</i>, <i>m</i>). Multiply the counts for separate dials.</p>
+  </div>
+  <div class="instrument">
+   <div class="cap"><span>States sent to zero</span><small>Underlined</small></div>
+   <div class="live fields">
+    <label>Multiplier m<input id="mult" type="number" min="0" max="256" value="2"></label>
+    <label>Your d₁<input id="d1" type="number" min="1" max="256" value="12"></label>
+    <label>Your d₂<input id="d2" type="number" min="1" max="256" value="3"></label>
+   </div>
+   <div class="live actions"><button type="button" id="erase">Try 4</button><button type="button" id="zero">Try 0</button><button type="button" data-reset="split">Reset</button></div>
+   <div class="result" id="readings" role="status">
+    <p>A gives 0, 2, 0, 2 after doubling. The indices are 2 × 2. In B all four states double to zero. The indices are 4 × 1. With sizes 12 and 3, doubling gives gcd(12,2) × gcd(3,2) = 2 and a second index of 18.</p>
+   </div>
+   <p class="note">Your two sizes are 1–256 and the second must divide the first. A unit adds no information. The formula for the indices also works above the cap. Multipliers run from zero to 256.</p>
+  </div>
+ </div>
+ <p>At multipliers 1, 2, 4 the first counts are 1, 2, 4 for A and 1, 4, 4 for B. Count how many extra factors of two appear at each step. This gives widths (1, 1) and (2, 0). A single layer reply means one such width.</p>
+ <p class="route"><a href="smith-entropy-companion.pdf#page=3">Four states</a> · <a href="smith-entropy.pdf#page=9">The intermediate index</a> · <a href="src/lean/SmithEntropy/StepKernel.lean">Kernel proof</a></p>
+</section>
+
+<section id="solve" tabindex="-1" aria-labelledby="solve-title">
+ <p class="kicker">05 &nbsp; / &nbsp; Free replies</p>
+ <h2 id="solve-title">Which question is still missing?</h2>
+ <p class="intro">Suppose you know the largest possible order <i>B</i> and the most dials allowed, <i>r</i>. Each reply gives the number of dial sizes divisible by one prime power. Given yes at 2 and 4, would a no at 8 identify the number?</p>
+ <div class="instrument wide">
+  <div class="cap"><span>Complete a partial record</span><small>All supplied answers count</small></div>
+  <div class="live fields">
+   <label>Bound B<input id="b" type="number" min="1" max="256" value="16"></label>
+   <label>Dials r<select id="r"><option>1</option><option>2</option></select></label>
+   <label class="stretch">Your replies<textarea id="record" rows="2" spellcheck="false" aria-describedby="notation">2=1 4=1</textarea></label>
+  </div>
+  <p class="note" id="notation">Use power=width separated by spaces. For example, 8=1 means one dial size is divisible by 8. Empty input is allowed. B from 1 to 256, r one or two, positive prime powers up to 4096. This small table accepts abstract bounds as well as bounds coming from dimensions.</p>
+  <div class="live actions"><button type="button" id="deny">Add 8=0</button><button type="button" id="third">Add 3=1</button><button type="button" id="point">One yes at 16</button>
+   <button type="button" id="clash">Contradiction</button><button type="button" id="dual">Two dials</button><button type="button" data-reset="solve">Reset</button>
+  </div>
+  <div id="completion" class="result" role="status">
+   <h3>Four possible groups</h3>
+   <p>At B = 16 and r = 1, answers 2=1 and 4=1 force the least size 4. Possible sizes are 4, 8, 12 and 16. A no at 8 leaves 4 and 12. A yes at 3 then gives 12. A no at 4 followed by a yes at 8 is impossible. A yes at 16 alone certifies 16.</p>
+  </div>
+ </div>
+ <div class="twins">
+  <div><h3>Start with the least</h3><p>Every dial counted at 8 also counts at 4 and 2. Fill each earlier layer with the greatest answer yet to come at this prime, using zero if none was supplied. Compare with the answers and the cap. Rebuild dial number <i>i</i> by multiplying one copy of a prime for each layer reaching width <i>i</i>.</p></div>
+  <div><h3>Test a corner</h3><p>Lower one positive width by one if it stays above or equal to the next. Raise it by one if it stays at or below the previous width and the order times this prime fits. The ceiling before the first layer is <i>r</i>. Each such address is essential. If every essential address has been asked, no rival remains.</p></div>
+ </div>
+ <p>A least certificate belongs to a particular completed group. It can be much shorter than a plan that identifies every group. The table lists invariant factors in decreasing divisibility order. It cannot recover the maps to this group.</p>
+ <p class="route"><a href="smith-entropy.pdf#page=11">Completion proof</a> · <a href="smith-entropy.pdf#page=11">Least certificate</a> · <a href="src/python/layers.py">Finite oracle</a></p>
+</section>
+
+<section id="strategy" tabindex="-1" aria-labelledby="strategy-title">
+ <p class="kicker">06 &nbsp; / &nbsp; Simulated observer</p>
+ <h2 id="strategy-title">Can you spend fewer questions?</h2>
+ <p class="intro">Now the group is hidden. Start with the smallest prime. Ask about consecutive powers until the first zero or until the budget runs out. Predict what a positive reply does to the other primes still worth testing.</p>
+ <div class="split">
+  <div class="explain">
+   <h3>Try the first deal</h3>
+   <p>At a bound of 16, yes at 2 leaves 8. Yes at 4 secures just one extra two, leaving 4. A no at 8 rules out higher twos. The algorithm can still ask about 3. Which final reply would give 12?</p>
+   <p>In general a reply <i>w</i> at a power of a prime <i>ℓ</i> spends a factor ℓ<sup>w</sup>. Divide the remaining integer budget by this factor and round down. On a zero move to the next prime. Stop when the current prime itself no longer fits.</p>
+   <h3>Beat the fixed list</h3>
+   <p>One positive reply at least halves the budget, removing at least one prime from its upper end. Each zero settles a prime. On the trivial group every reply is zero and every prime must be tried. A fixed schedule must also separate each prime power from its predecessor. At 16 that is six questions versus ten.</p>
+  </div>
+  <div class="instrument">
+   <div class="cap"><span>One reply at a time</span><small>Deterministic strategy</small></div>
+   <div class="live fields">
+    <label>Bound B<input id="bound" type="number" min="1" max="256" value="16"></label>
+    <label>Dials r<select id="rank"><option>1</option><option>2</option></select></label>
+   </div>
+   <p class="note">B from 1 to 256. Change either setting or deal again for a fresh hidden group. Each deal is a simulation. The optional worst case is the group of order one.</p>
+   <div class="live actions">
+    <button type="button" class="strong" id="step">Ask next</button><button type="button" id="finish">Finish</button><button type="button" id="back-step">Undo</button>
+    <button type="button" id="deal">Deal again</button><button type="button" id="worst">Worst case</button><button type="button" data-reset="strategy">Reset</button>
+   </div>
+   <div class="result" id="queries" role="status">
+    <p>For the opening deal the replies at 2, 4, 8, 3 are 1, 1, 0, 1. The budget goes from 16 to 8, 4, 4, 1. The forced size is 2 × 2 × 3 = 12.</p>
+    <p>For the trivial group the six replies at 2, 3, 5, 7, 11, 13 are all zero. Omitting any prime leaves the cyclic group of that order indistinguishable.</p>
+   </div>
+  </div>
+ </div>
+ <p class="route"><a href="smith-entropy-companion.pdf#page=5">Repeat at 45</a> · <a href="smith-entropy.pdf#page=11">Exact worst case</a> · <a href="src/rust/src/profiles.rs">Independent profile search</a></p>
+</section>
+
+<section id="length" tabindex="-1" aria-labelledby="length-title">
+ <p class="kicker">07 &nbsp; / &nbsp; Construct a sequence</p>
+ <h2 id="length-title">Where did the length go?</h2>
+ <p class="intro">Take equal dimensions. A cyclic group of order 2<sup>2N</sup> has 2N binary layers, all of width one. Divide each width by the rank N. Looking just two layers deep shows 2/N. Looking all the way down gives 2. What happens if you double N?</p>
+ <div class="instrument wide">
+  <div class="cap"><span>See the cutoff move</span><small>Exact integer floors</small></div>
+  <div class="live fields">
+   <label>Rank N<input id="n" type="number" min="4" max="64" step="4" value="8"></label>
+   <label>Cutoff K<input id="cut" type="number" min="0" max="128" value="2"></label>
+   <label class="stretch">Three widths in quarters<input id="shape" value="1,1,0" aria-describedby="quarters"></label>
+   <label>Length × 4<input id="length4" type="number" min="0" max="8" value="4"></label>
+   <label>Bits × 4<input id="bits" type="number" min="0" max="8" value="8"></label>
+  </div>
+  <p class="note" id="quarters">Ranks 4–64 by fours. Cutoffs 0–128. Give limiting widths at two in quarters, e.g. 1,1,0 for ¼, ¼, 0, then zeros. Each entry is 0, 1 or 2. Length and log₂ order per rank also use quarter units from 0 to 8. Set all other fixed prime targets to zero.</p>
+  <div class="live actions">
+   <button type="button" id="deep">Deep twos</button><button type="button" id="moving">Moving prime</button><button type="button" id="double">Double N</button>
+   <button type="button" id="bad-loss">Overspend</button><button type="button" data-reset="length">Reset mixed case</button>
+  </div>
+  <div class="result" id="loss" role="status">
+   <h3>Rank eight with two kinds of loss</h3>
+   <p>Use binary widths 2, 2, 1, 1, 1, 1. The first two show 4/8. The entire binary length gives 8/8. The order so far is 256. Choose the next prime after eight, which is 11. There is room for two copies since 256 × 121 ≤ 65536 &lt; 256 × 1331.</p>
+   <p>The two dial sizes are 7744 and 4. Their product is 30976. The target log₂ order per rank is two. The missing fixed-prime contribution tends to one bit per rank as the extra prime moves away.</p>
+  </div>
+ </div>
+ <div class="twins">
+  <div><h3>Send width to greater depths</h3><p>Convert the target widths to counts. They must decrease weakly. Drop trailing zeros, then append ones until the prescribed binary length is used. The zeros describe limits. At any fixed additional layer, a single unit divided by rank disappears. The sum of those omitted units can still be large.</p></div>
+  <div><h3>Send cost to larger primes</h3><p>Take the first prime R above N and add factors R while the target order permits. Since R ≤ 2N, the missed log order per rank is less than or equal to log(2N)/N. Every fixed list of primes eventually misses R. The order uses natural logarithms in the paper. Multiply bits by log 2 to obtain nats.</p></div>
+ </div>
+ <p>This family takes only three prescribed widths at two. The theorem treats infinitely many depths and primes and arbitrary fixed positive rank proportions. It requires exact real targets. Finite runs illustrate the estimate.</p>
+ <p class="route"><a href="smith-entropy-companion.pdf#page=6">Build the dials</a> · <a href="smith-entropy.pdf#page=13">The sharp loss</a> · <a href="smith-entropy.pdf#page=13">All three limits</a> · <a href="src/lean/SmithEntropy/ThreeLimits.lean">Realization proof</a></p>
+</section>
+
+<section id="cuts" tabindex="-1" aria-labelledby="cuts-title">
+ <p class="kicker">08 &nbsp; / &nbsp; Absolute shtukas</p>
+ <h2 id="cuts-title">Which part holds on the arithmetic object?</h2>
+ <p class="intro">A filtration supplies nested spaces, with one space at each threshold. A cut picks a space. On a constructed absolute shtuka, use the two opposite paths of one binary coordinate and take both cuts at zero.</p>
+ <div class="split">
+  <div class="explain">
+   <h3>One actual pair</h3>
+   <p>The upward rank measure is a centered Gaussian of positive scale. Symmetry gives half the mass on each side of zero. The threshold itself has no mass. Oppositeness supplies two complementary cuts of rank one half in the same object.</p>
+   <p>The diagonal fills their two-row test. The product law assigns one weight table to the local discrepancies at all primes. The row sums force two weights of one half. The diagonal cost of the arithmetic pair is at most 2 log 2.</p>
+   <p>Take away the product law and the rank argument still gives halves. It no longer bounds the sum of the integral discrepancies.</p>
+  </div>
+  <div class="instrument">
+   <div class="cap"><span>What follows?</span><small>Check an inference</small></div>
+   <div class="live fields"><label class="stretch">Choose an assertion
+    <select id="claim"><option value="bound">A bound on the actual pair</option><option value="value">Its exact cost is 2 log 2</option><option value="match">A separate comparison is supplied</option><option value="all">Every passing group occurs</option></select>
+   </label><button type="button" data-reset="cuts">Reset</button></div>
+   <div class="result" role="status" id="deduce">
+    <h3>An upper bound</h3>
+    <p>The diagonal cost C satisfies C ≤ 2 log 2. This leaves its exact value undetermined.</p>
+   </div>
+   <p class="note">We can infer log(D)/N ≤ C ≤ 2 log 2 when an ordinary equal-rank pair is independently compared to these cuts. The comparison requires separate evidence.</p>
+  </div>
+ </div>
+ <p>The fixed-lattice converse uses just 0, U, W and U + W. Realizing a group in a lattice leaves open whether it can occur under all the arithmetic laws. A rise of 17 fails the two-line model. It gives no contradiction to the existence of the absolute shtuka.</p>
+ <p class="route"><a href="smith-entropy.pdf#page=9">Opposite cuts</a> · <a href="smith-entropy-companion.pdf#page=7">Dictionary</a> · <a href="src/lean/SmithEntropy/Witness.lean">The constructed witness</a> · <a href="src/lean/results.csv">Proof index</a></p>
+ <h3>Check the mathematics locally</h3>
+ <p>From the directory containing this page, run <code>python3 -IB src/python/reference.py</code> with Python and Cargo. Look for the signed products 324 and the 163512 ordered comparisons. The local computations and this page illustrate finite cases. For proofs, use the <a href="tests/README.md">verification guide</a> and <a href="smith-entropy.pdf#page=5">the full construction</a>.</p>
+ <p class="note">The worksheets above are usable without scripts. Interactive changes stay in this tab. Back and Forward revisit your choices. Reset all restores the opening cases.</p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>"use strict";
+// Pure finite model. Counts, determinants and every branch below are integral.
+// Floating-point values appear only in the optional displays of logarithms.
+const SmithModel = (() => {
+  class InputError extends Error {}
+  function requireInput(ok, message) { if (!ok) throw new InputError(message); }
+  function int(raw, min, max, label) {
+    raw = String(raw).replaceAll('−','-');
+    const num = Number(raw);
+    requireInput(/^-?\d+$/.test(String(raw).trim()) && Number.isSafeInteger(num) && min <= num && num <= max,
+      `Use a whole number from ${min} to ${max} for ${label}.`);
+    return num;
+  }
+  const range = n => Array.from({ length:n }, (_, i) => i);
+  const sum = xs => xs.reduce((a, b) => a + b, 0);
+  const product = xs => xs.reduce((a, b) => a * b, 1);
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  const pow = (base, n) => BigInt(base) ** BigInt(n);
+  function frac(a, b) {
+    const d = gcd(a, b);
+    return d === b ? String(a / b) : (a / d) + "/" + (b / d);
+  }
+
+  function budget(p, q, d) {
+    const n = p + q;
+    const bottom = pow(p, 2*p) * pow(q, 2*q), top = pow(n, 2*n);
+    const left = BigInt(d) * bottom;
+    const entropy = x => -x * Math.log(x);
+    const allowance = 2 * (entropy(p/n) + entropy(q/n));
+    const cost = Math.log(d)/n;
+    return {n, bottom, top, left, cap: top/bottom, allowance, cost,
+            sign: left === top ? 0 : left < top ? 1 : -1,
+            slack: left === top ? 0 : (allowance-cost)/2};
+  }
+
+  // m <= 4, |a| <= 6. Even the sum of all absolute products is <= 31104.
+  // A common denominator of at most 6 * 31104^2 is safe as an integer Number.
+  function assignments(block) {
+    const m = block.length, used = new Set(), perm = [], weights = [];
+    function visit(i, inversions, value) {
+      if (i === m) {
+        weights.push({perm:perm.slice(), signed:inversions%2 ? -value : value});
+        return;
+      }
+      for (let j=0; j<m; ++j) {
+        if (used.has(j) || !block[i][j]) continue;
+        const count = perm.filter(k => k > j).length;
+        perm.push(j); used.add(j);
+        visit(i+1, inversions+count, value*block[i][j]);
+        perm.pop(); used.delete(j);
+      }
+    }
+    visit(0, 0, 1);
+    return weights;
+  }
+  function det(block) { return sum(assignments(block).map(w => w.signed)); }
+
+  function flag(rows, columns, side) {
+    const m = rows.length, basis = [], keep = [];
+    rows.forEach((r,j) => {
+      if (r === side || r === 'V') basis.push(range(m).map(k => +(k === j)));
+    });
+    const start = basis.length;
+    columns.forEach((v,i) => {
+      if (basis.length === m) return;
+      const block = [...basis, v];
+      for (let mask=1; mask < (1 << m); ++mask) {
+        const on = (_,j) => mask & (1 << j);
+        if (range(m).filter(on).length !== block.length) continue;
+        if (det(block.map(col => col.filter(on)))) {
+          keep.push(i); basis.push(v); break;
+        }
+      }
+    });
+    const rank = basis.length;
+    if (rank !== m) return {rank, keep};
+    const weights = assignments(basis);
+    const volume = Math.abs(det(basis));
+    const total = sum(weights.map(w => Math.abs(w.signed)));
+    const table = range(m).map(() => columns.map(() => 0));
+    for (const {perm, signed} of weights)
+      keep.forEach((ix,k) => { table[perm[start+k]][ix] += Math.abs(signed); });
+    return {rank, keep, basis, volume, total, table, weights:weights.map(w => Math.abs(w.signed))};
+  }
+  function flags(rowInput, columnInput, p, q, d) {
+    const rows = [...rowInput.toUpperCase().trim()];
+    requireInput(/^[0UWV]{1,4}$/.test(rows.join('')), 'Write one to four row letters from 0, U, W, V.');
+    const m = rows.length, n = p + q;
+    const cols = columnInput.trim() ? columnInput.split('|').map(c => {
+      const parts = c.split(',');
+      requireInput(parts.length === m, 'Each column needs one entry per row.');
+      return parts.map(a => int(a, -6, 6, 'each entry'));
+    }) : [];
+    requireInput(cols.length <= 4, 'This instrument takes at most four columns.');
+    const x = flag(rows, cols, 'U'), y = flag(rows, cols, 'W');
+    const z = rows.filter(s => s === '0').length;
+    const c = x.keep.filter(k => y.keep.includes(k)).length;
+    const full = x.rank === m && y.rank === m;
+    const header = {rows, cols, x, y, c, z, full, m, n};
+    if (!full) return header;
+    const total = pow(d,c-z) * pow(x.volume,p) * pow(y.volume,q);
+    const den = n*x.total*y.total;
+    const pay = rows.map((_,j) => cols.map((_,i) => p*y.total*x.table[j][i] + q*x.total*y.table[j][i]));
+    const left = rows.map(r => ({'0':n,U:q,W:p,V:0})[r]);
+    const gained = cols.map((_,i) => p*x.keep.includes(i) + q*y.keep.includes(i));
+    if (!pay.every((a,j) => sum(a)*n === den*left[j] && a.every((v,i) => !v || cols[i][j])) ||
+        !gained.every((v,i) => sum(pay.map(a => a[i]))*n === den*v))
+      throw Error('Unsupported entry or incorrect marginal');
+    const eta = t => t === 0 ? 0 : -t*Math.log(t);
+    const price = sum(left.map(v => eta(1-v/n))) + sum(pay.map((a,j) =>
+      sum(a.map((v,i) => v ? eta(v/den) + v/den*Math.log(Math.abs(cols[i][j])) : 0))));
+    return {...header, total, pay, den, left, gained, price, cost: Math.log(Number(total))/n};
+  }
+
+function reading(m, d1, d2) {
+    requireInput(d1 % d2 === 0, "The second size must divide the first. Reorder or change the sizes.");
+    const index = (a,b) => {
+      const first = gcd(a,m) * gcd(b,m);
+      return [first,a*b/first];
+    };
+    const a = range(4).filter(i => m*i % 4 === 0);
+    const b = ['00','01','10','11'].filter((_,i) => !i || m%2 === 0);
+    return {a, b, first:index(4,1), second:index(2,2), user:index(d1,d2)};
+  }
+
+  function grid(b) {
+    const out = [];
+    const used = new Set();
+    for (let p=2; p<=b; p++) {
+      if (used.has(p)) continue;
+      for (let i=p*p; i<=b; i+=p) used.add(i);
+      for (let u=p; u<=b; u*=p) out.push({p,u});
+    }
+    return out;
+  }
+  const powers = new Map(grid(4096).map(({p,u})=>[u,p]));
+  function candidates(b,r) {
+    const sets = [];
+    for (let a=1; a<=b; a++) {
+      if (r === 1) sets.push([a]);
+      else for (let d=1; d<=a && d*a<=b; ++d)
+        if (a%d === 0) sets.push([a,d]);
+    }
+    return sets;
+  }
+  const answer = (ds,u) => ds.filter(d => d%u === 0).length;
+  function makeFactors(cells,x,r) {
+    return range(r).map(i => product(cells.filter(({u})=>x.get(u)>i).map(a=>a.p)));
+  }
+  function complete(b,r,record) {
+    const obs = new Map(), cells = grid(b);
+    for (const token of record.split(/\s+/).filter(Boolean)) {
+      requireInput(/^\d+=\d+$/.test(token), 'Each reply needs a prime power, an equals sign and a width. Try 8=1.');
+      const [u,v] = token.split('=').map(Number);
+      requireInput(powers.has(u), 'Choose a positive power of a prime from 2 to 4096. Six, for example, has two distinct primes.');
+      requireInput(v <= r, 'A width cannot exceed the number of dials.');
+      requireInput(!obs.has(u) || obs.get(u) === v, `Two replies disagree at ${u}.`);
+      requireInput(u<=b || v===0, `A positive width at ${u} forces the order above ${b}.`);
+      obs.set(u,v);
+    }
+    const x = new Map();
+    for (const {p,u} of cells) {
+      let h = 0;
+      for (let v=u; v<=b; v*=p) h = Math.max(h,obs.get(v) || 0);
+      requireInput(!obs.has(u) || obs.get(u) === h,
+        `At ${u} the recorded width is ${obs.get(u)}. A deeper reply already forces at least ${h}.`);
+      x.set(u,h);
+    }
+    let order = 1n;
+    for (const {p,u} of cells) order *= pow(p,x.get(u));
+    requireInput(order<=BigInt(b), `Even the least order, ${order}, exceeds the bound ${b}.`);
+    const ds = makeFactors(cells,x,r), mandatory = [], missing = [];
+    for (const {p,u} of cells) {
+      const h = x.get(u);
+      const down = h > (x.get(u*p) ?? 0);
+      const up = h < (x.get(u/p) ?? r) && BigInt(p)*order <= BigInt(b);
+      if (!down && !up) continue;
+      mandatory.push(u);
+      if (!obs.has(u)) missing.push(u);
+    }
+    let rival;
+    if (missing.length) {
+      const changed = new Map(x), u = missing[0];
+      changed.set(u, x.get(u)+1);
+      rival = makeFactors(cells,changed,r);
+    }
+    const matches = candidates(b,r).filter(a => [...obs].every(([u,w]) => answer(a,u) === w));
+    if ((matches.length === 1) !== !missing.length || !matches.some(a=>String(a)===String(ds)) ||
+        (rival && !matches.some(a=>String(a)===String(rival))))
+      throw Error("Envelope and exhaustive readings disagree");
+    return {ds, order, x, mandatory, missing, matches, rival, obs};
+  }
+
+  // Decide from what the observer has seen. Only the callback can access the group.
+  function follow(b,r,count,read) {
+    const cells = grid(b);
+    const primes = cells.filter(a => a.p === a.u).map(a => a.p);
+    let remaining = b, i = 0, u = primes[0];
+    const transcript = [];
+    while (primes[i] <= remaining && transcript.length < count) {
+      const p = primes[i], h = read(u);
+      remaining = Math.floor(remaining/(p**h));
+      transcript.push({u,p,h,remaining});
+      u = h ? u*p : primes[++i];
+    }
+    const done = !(primes[i] <= remaining);
+    const next = done ? null : u;
+    const record = transcript.map(a=>a.u+'='+a.h).join(' ');
+    const inferred = complete(b,r,record);
+    if (done && inferred.matches.length !== 1) throw Error('Stopped too soon');
+    return {transcript, next, remaining, done, inferred, fixed:cells.length, maximum:primes.length};
+  }
+
+  // Exact restricted family with ranks divisible by four, in quarter units.
+  function loss(n,k,shape,l,s) {
+    requireInput(n%4===0, 'This experiment uses ranks divisible by four.');
+    const h = shape.split(',').map(x => int(x,0,2,'each width in quarters'));
+    requireInput(h.length===3, 'Supply three widths in quarters. For example, 1,1,0.');
+    requireInput(h[0]>=h[1] && h[1]>=h[2], 'Widths cannot increase with depth.');
+    requireInput(sum(h)<=l, 'The three prescribed widths already exceed the specified binary length.');
+    requireInput(l<=s, 'The requested binary length would cost more bits than the entire target.');
+    const m = n*l/4;
+    const profile = h.map(t => t*n/4).filter(Boolean);
+    while (sum(profile)<m) profile.push(1);
+    const seen = sum(profile.slice(0,k)), first = pow(2,m), target = pow(2,n*s/4);
+    const prime = grid(2*n).find(a=>a.p>n).p;
+    let order = first, j = 0;
+    while (order*BigInt(prime)<=target) { order *= BigInt(prime); j++; }
+    const ds = range(n/2).map(i=>pow(2, profile.filter(v=>v>i).length)*(i?1n:pow(prime,j))).filter(a=>a>1n);
+    if (ds.reduce((a,b)=>a*b,1n)!==order || target>pow(4,n)) throw Error("Size or cap inconsistency");
+    return {h,m,profile,seen,first,target,prime,j,order,ds,depth:l-sum(h),residual:s-l};
+  }
+  return {InputError,int,frac,gcd,pow,range,budget,flags,reading,answer,candidates,complete,follow,loss};
+})();
+</script>
+<script>"use strict";
+(() => {
+  const byId = id => document.getElementById(id);
+  const all = selector => Array.from(document.querySelectorAll(selector));
+  const rail = document.querySelector('.rail');
+  const fields = all('section input,section select,section textarea');
+  const initial = Object.fromEntries(fields.map(el => [el.id,el.value]));
+  const defaults = {fields:initial, guesses:[], seed:null, count:0, solution:false};
+  let state;
+  const prior = new Map(all('.result,#answer').map(el => [el,el.innerHTML]));
+  const M = typeof SmithModel === "undefined" ? null : SmithModel;
+  const dec = x => x.toFixed(6);
+  const value = id => state.fields[id];
+  const get = (id,lo,hi,title) => M.int(value(id),lo,hi,title);
+  const set = (id,v) => { state.fields[id] = String(v); };
+  const group = ds => ds.length ? ds.join(' × ') : '1';
+  const entries = xs => xs.length ? xs.join(', ') : 'none';
+  const pieces = xs => xs.map(x => '<span>'+x+'</span>').join('');
+  const parts = (a,b) => '<span class="first">'+a+'</span> and <span class="second">'+b+'</span>';
+  const safe = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  const row = cells => '<tr>'+cells.map((v,i) => i ? '<td>'+v+'</td>' : '<th scope="row">'+v+'</th>').join('')+'</tr>';
+  const table = (caption,labels,body) => '<table'+(labels.length>4?' class="dense"':'')+'><caption>'+caption+
+    '</caption><thead><tr>'+labels.map(s => '<th scope="col">'+s+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
+  const bars = (first,second,description) => `<svg class="bars" role="img" aria-label="${description}" viewBox="0 0 348 71">
+   <text x="0" y="22">Cost</text><text x="0" y="56">Allowed</text>
+   <path d="M79 5V62M79 30H345M79 64H345" class="track" fill="none"/>
+   <rect class="solid" id="cost-bar" x="79" y="9" width="${266*first}" height="17"/>
+   <rect class="outline" id="limit-bar" x="79" y="43" width="${266*second}" height="17"/>
+   </svg>`;
+
+  function opening() {
+    byId('question').classList.toggle('shown',state.solution);
+    byId('explain').setAttribute('aria-expanded',String(state.solution));
+    byId('explain').textContent=state.solution?'Hide the pencil check':'Check my reasoning';
+    const rows = all('g[data-candidate]');
+    const viable = rows.filter(g => state.guesses.every(([u,yes]) => (Number(g.dataset.candidate)%u===0) === yes));
+    rows.forEach(g => g.classList.toggle('dim', !viable.includes(g)));
+    byId('undo').disabled = !state.guesses.length;
+    const options = viable.map(g => g.dataset.candidate);
+    const history = state.guesses.map(([u,yes]) => u+(yes?' yes':' no')).join(' · ');
+    const shown = '2 yes · 4 yes'+(history?' · '+history:'');
+    const report = options.length>1 ? 'Still possible — '+entries(options)+'.' :
+      options.length === 1 ? 'Only '+options[0]+' fits.' : 'No number fits. Undo a reply.';
+    byId('answer').innerHTML = shown+'<br><strong'+(!options.length?' class="warning"':'')+'>'+report+'</strong>';
+  }
+
+  function diagonal() {
+    const p=get('p',1,8,'p'), q=get('q',1,8,'q'), d=get('order',1,1000000,'D');
+    const v = M.budget(p,q,d), scale = Math.max(v.cost,v.allowance);
+    const verdict = v.sign===0 ? 'Equality' : v.sign>0 ? 'Pass' : 'Fails on the diagonal';
+    const title = v.sign<0 ? ' class="warning"' : '';
+    return `<h3${title}>${verdict} · cap ${v.cap}</h3>
+     <p>Rank ${v.n}. The two shares are ${parts(M.frac(p,v.n),M.frac(q,v.n))}.</p>
+     <p class="wide-number">${d} × ${v.bottom} ${v.sign<0?'&gt;':v.sign===0?'=':'&lt;'} ${v.top}</p>
+     <p>Exact integer test of D p<sup>2p</sup> q<sup>2q</sup> ≤ N<sup>2N</sup>.</p>
+     ${bars(v.cost/scale,v.allowance/scale, verdict+' for order '+d)}
+     <p class="barinfo">Log cost ${dec(v.cost)}, allowance ${dec(v.allowance)} nats.</p>
+     <p>Best signed slack per U or W row, (allowance − cost) / 2, is <b>${dec(v.slack)}</b>.</p>`;
+  }
+
+  function pivots() {
+    const p=get('left-dim',1,3,'p'), q=get('right-dim',1,3,'q'), d=get('d',1,256,'D');
+    const v=M.flags(value('rows'),value('cols'),p,q,d);
+    const {x,y,rows,cols,m,c,z,n}=v;
+    const flagRow = (item,key,css) => '<tr><th scope="row">'+key+'</th>'+cols.map((_,i)=>{
+      const kept=item.keep.includes(i);
+      const mark=(x.keep.includes(i)&&y.keep.includes(i))?'both':css;
+      return kept?'<td class="'+mark+'">keep</td>':'<td>skip</td>';
+    }).join('')+'</tr>';
+    let result=`<p>Rows <b>${rows.join('')}</b> with p = ${p}, q = ${q}, D = ${d}. ${cols.length} columns.</p>`;
+    result+=cols.length ? table('Choices in order. An underline marks a joint choice.',
+      ['Flag',...cols.map(col=>'('+col.join(',')+')')],flagRow(x,'X','first')+flagRow(y,'Y','second'))
+      : '<p>No new columns.</p>';
+    if (!v.full) return result+`<h3 class="warning">Incomplete list</h3><p>Ranks X = ${x.rank}, Y = ${y.rank}. Both must reach ${m}. Add an independent column before taking a full product.</p>`;
+    const unpack = (f,tag,cls) => `<div><h4><span class="${cls}">${tag} · absolute determinant ${f.volume}</span></h4>
+      <p>Columns ${f.basis.map(a=>'('+a.join(',')+')').join(' ')}</p>
+      <p>Nonzero weights ${f.weights.join(' + ')} = <b>${f.total}</b>.</p></div>`;
+    const marginal = (matrix,den) => rows.map((r,j)=>row([(j+1)+' · '+r,...matrix[j].map(a=>M.frac(a,den))])).join('');
+    const labels = ['Row',...cols.map((_,i)=>'C'+(i+1))];
+    result+=`<p>Joint decisions ${c}, empty rows ${z}. Exponent ${c} − ${z} = ${c-z}.</p>
+      <div class="pair">${unpack(x,'X','first')}${unpack(y,'Y','second')}</div>
+      <p class="readout">${d}<sup>${c-z}</sup> × ${x.volume}<sup>${p}</sup> × ${y.volume}<sup>${q}</sup> = <b>${v.total}</b></p>`;
+    if (cols.length) {
+      result+=`<div class="pair">
+       ${table('X · normalized shares',labels,marginal(x.table,x.total))}
+       ${table('Y · normalized shares',labels,marginal(y.table,y.total))}</div>
+       ${table('Transport with weights '+M.frac(p,n)+' and '+M.frac(q,n),labels,
+          marginal(v.pay,v.den)+row(['Sum',...v.gained.map(g=>M.frac(g,n))]))}
+       <p>Row sums in order — ${entries(v.left.map(t=>M.frac(t,n)))}. Each column sum is its rank gain divided by ${n}.</p>`;
+    }
+    const allowance = M.budget(p,q,d);
+    const adds = rows.filter(r=>r==='U'||r==='W').length;
+    result+=`<p>Cost ${dec(v.cost)}, transport price ${dec(v.price)} nats. Uniform signed slack for ${adds} one-space rows combined, ${dec(adds*allowance.slack)} nats.</p>
+     <p class="${allowance.sign<0?'warning':'both'}">${allowance.sign<0?'The diagonal fails at this order. The signed bound still holds.':'The diagonal passes. This transport covers the cost.'}</p>
+     <p class="note">The price adds the entropy of the initial shares and of the transport entries, plus each positive entry times the logarithm of the absolute column coefficient. Log values are rounded. A single list can cost less than the worst case.</p>`;
+    return result;
+  }
+
+function measure() {
+    const m=get('mult',0,256,'the multiplier'), d1=get('d1',1,256,'the first size'), d2=get('d2',1,256,'the second size');
+    const v = M.reading(m,d1,d2);
+    const states = (key,tag,total,yes,ix) => `<div class="states"><b class="${key}">${tag} · ${ix[0]} × ${ix[1]} = 4</b>
+       <div class="list ${key}">${total.map(t=>'<span'+(yes.includes(t)?' class="killed"':'')+'>'+t+'</span>').join('')}</div>
+       <p>Sent to zero — ${entries(yes)}.</p></div>`;
+    let text=`<h3>First column (1, 1, ${m})</h3>
+      ${states('first','A',M.range(4),v.a,v.first)}${states('second','B',['00','01','10','11'],v.b,v.second)}
+      <p>${v.first[0]===v.second[0]?'The first readings agree.':'The first readings distinguish the groups.'} ${m===0?'Multiplication by zero kills every element.':''}</p>
+      <h4>Your sizes ${d1} and ${d2}</h4>
+      <p>gcd(${d1}, ${m}) × gcd(${d2}, ${m}) = ${M.gcd(d1,m)} × ${M.gcd(d2,m)} = ${v.user[0]}.</p>
+      <p class="readout">${v.user[0]} × ${v.user[1]} = ${d1*d2}</p>
+      <p>${d1*d2<=256?'Within the cap 256.':'Above 256. The diagonal fails even though the reading exists.'}</p>`;
+    return text;
+  }
+
+  function solve() {
+    const b=get('b',1,256,'the bound'), r=get('r',1,2,'the number of dials');
+    const v=M.complete(b,r,value('record'));
+    const entered = [...v.obs].map(([u,h])=>u+'='+h);
+    const profile = [...v.x].filter(([u,w])=>w>0).map(([u,w])=>u+'='+w);
+    const tag = v.matches.length===1 ? 'Unique completion' : v.matches.length+' possible groups';
+    const display = v.matches.slice(0,12).map(group);
+    const missing = v.missing.length;
+    return `<h3>${tag}</h3>
+      <p>Bound ${b}, up to ${r} dials. Distinct replies — ${entries(entered)}.</p>
+      <div class="pair">
+       <div><h4>Least completion</h4>
+        <p>Positive widths — ${entries(profile)}. Every other width is zero.</p>
+        <p class="readout">Sizes ${group(v.ds)} · order ${v.order}</p>
+        <p>Essential powers for this completion — ${entries(v.mandatory)}.</p></div>
+       <div><h4>${missing?'Still missing':'All corners covered'}</h4>
+        ${missing?'<div class="list">'+v.missing.map(a=>'<span class="hole">'+a+'</span>').join('')+'</div>':
+         '<p>Every essential power has an answer. Extra answers can be removed from the certificate.</p>'}
+        <p>${missing?`Increase the width at ${v.missing[0]} by one. The sizes ${group(v.rival)} give the same recorded answers.`:'The given replies determine the group.'}</p>
+       </div>
+      </div>
+      <h4>Independent check by listing sizes${v.matches.length>12?' · first 12 shown':''}</h4><div class="list">${pieces(display)}</div>`;
+  }
+
+  function strategy() {
+    const controls = ['step','finish','back-step','deal','worst'];
+    controls.forEach(id=>{ byId(id).disabled=true; });
+    const b=get('bound',1,256,'the bound'), r=get('rank',1,2,'the number of dials');
+    const choices = M.candidates(b,r);
+    const hidden = state.seed === null ? [12] : choices[state.seed%choices.length];
+    if (state.seed === null && (r!==1 || b!==16)) throw new Error('Inconsistent initial deal');
+    const v=M.follow(b,r,state.count,power=>M.answer(hidden,power));
+    const rows = v.transcript.map(t=>row([t.u,t.h,t.p**t.h,t.remaining])).join('');
+    byId('step').disabled=byId('finish').disabled=v.done;
+    byId('back-step').disabled=!v.transcript.length;
+    byId('deal').disabled=byId('worst').disabled=false;
+    const count=v.transcript.length;
+    state.count=count;
+    const budget = v.done ? 'No further prime fits.' : 'Next power '+v.next+'.';
+    return `<h3>${v.done?'Recovered sizes '+group(v.inferred.ds):budget}</h3>
+     <p>Bound ${b}, up to ${r} dials. Remaining budget <b>${v.remaining}</b>. Replies used <b>${count}</b>.</p>
+     ${count?table('Each divisor secures only new factors.',['Ask','Width','Spent','Left'],rows):'<p>No replies yet.</p>'}
+     <p>${v.done?`${budget} Order ${v.inferred.order}. The least certificate uses ${v.inferred.mandatory.length} powers.`:
+       `There are ${v.inferred.matches.length} compatible groups. Only the recorded replies enter the decision.`}</p>
+     <p>Worst case <b>${v.maximum}</b> adaptive and <b>${v.fixed}</b> fixed.</p>`;
+  }
+
+  function limits() {
+    const n=get('n',4,64,'rank'), k=get('cut',0,128,'the cutoff');
+    const l=get('length4',0,8,'the length in quarters'), s=get('bits',0,8,'the bits in quarters');
+    const v=M.loss(n,k,value('shape'),l,s);
+    byId('double').disabled=n>32;
+    const display = (seen,total) => {
+      const left=262*seen/(2*n), right=262*(total-seen)/(2*n);
+      return `<svg class="bars" viewBox="0 0 348 69" role="img" aria-label="${seen} of ${total} binary factors counted. Maximum ${2*n}.">
+       <text x="0" y="22">At 2</text><path d="M75 7V36H337V7" class="track" fill="none"/>
+       <rect class="solid" id="seen" x="75" y="8" height="23" width="${left}"/>
+       <rect class="ghost" id="omitted" x="${75+left}" y="8" height="23" width="${right}"/>
+       <text x="75" y="57" text-anchor="middle">0</text><text x="206" y="57" text-anchor="middle">1</text><text x="337" y="57" text-anchor="middle">2</text>
+       </svg>`;
+    };
+    const expanded = v.profile.length ? v.profile.slice(0,16).map((w,i)=>'<span'+(i>=k?' class="hole"':'')+'>'+w+'</span>').join('') : 'No binary layers';
+    const costs = Math.log2(Number(v.order))/n;
+    return `<h3>Rank ${n} · cutoff ${k}</h3>
+      <p>Width targets ${v.h.map(a=>M.frac(a,4)).join(', ')}, binary length ${M.frac(l,4)}, target ${M.frac(s,4)} bits per rank.</p>
+      <div class="pair">
+       <div><h4>1. Count the binary layers</h4><div class="list">${expanded}</div>
+       ${v.profile.length>16?'<p>The next '+(v.profile.length-16)+' widths are all one.</p>':''}
+       ${display(v.seen,v.m)}
+       <p><span class="first">Solid</span> counts ${v.seen}/${n}. <span class="omit">Dashed</span> omits ${v.m-v.seen}/${n}. Total ${v.m}/${n}. The scale is length per rank.</p>
+       <p>Limiting length hidden at increasing depth — <b>${M.frac(v.depth,4)}</b>.</p></div>
+       <div><h4>2. Fill the remaining budget</h4>
+       <p>Start with 2<sup>${v.m}</sup> = ${v.first}. Add ${v.j} factors of ${v.prime}, the first prime after ${n}.</p>
+       <p class="wide-number">D = ${v.order}</p>
+       <p>Target ${v.target}. One more factor would give ${v.order*BigInt(v.prime)}, too large.</p>
+       <p>Bits per rank ${dec(costs)}. Error ${dec(s/4-costs)}, bounded by ${dec(Math.log2(2*n)/n)}.</p>
+       <p>Moving part in the limit — <b>${M.frac(v.residual,4)}</b> bits per rank.</p></div>
+      </div>
+      <h4>3. Form the group in decreasing divisibility order</h4>
+      <p>One copy of the prime for each column reaching a dial. Nonunit sizes — ${entries(v.ds)}.</p>`;
+  }
+
+function cuts() {
+    return {
+      bound:'<h3>Proved for the actual cuts</h3><p>The diagonal cost C is bounded by 2 log 2. Both weights are one half. No ordinary lattice index is required.</p>',
+      value:'<h3 class="warning">Equality is undetermined</h3><p>The ranks force the price. The product law only compares C with that price from above. Knowing the price leaves the exact cost open.</p>',
+      match:'<h3>A conditional consequence</h3><p>Supply an independent comparison log(D)/N ≤ C for an ordinary pair with equal dimensions. The arithmetic bound then implies a pass for every four-input test on this lattice. The comparison is additional data.</p>',
+      all:'<h3 class="warning">An open realization question</h3><p>Every passing profile has an ordinary lattice. That construction alone says nothing about the simultaneous Gaussian laws or the required comparisons at other cuts.</p>'
+    }[value('claim')];
+  }
+
+  const writers={budget:diagonal,choice:pivots,readings:measure,completion:solve,queries:strategy,loss:limits,deduce:cuts};
+  function render(focus) {
+    fields.forEach(el=>{ if (el!==focus && el.value!==value(el.id)) el.value=value(el.id); });
+    opening();
+    byId('double').disabled=false;
+    for (const [key,write] of Object.entries(writers)) {
+      const el = byId(key);
+      try {
+        const html=write();
+        if (el.innerHTML!==html) el.innerHTML=html;
+      } catch (e) {
+        if (!(e instanceof M.InputError)) throw e;
+        el.innerHTML='<h3 class="warning">Check this input</h3><p>'+safe(e.message)+'</p>';
+      }
+    }
+  }
+
+  function save(replace=false) {
+    if (replace) history.replaceState({smith:state},'');
+    else history.pushState({smith:state},'');
+  }
+  function commit() { render(); save(); }
+  function patch(changes) {
+    Object.entries(changes).forEach(([key,val])=>set(key,val));
+    commit();
+  }
+  function newDeal() {
+    state.seed=Math.floor(Math.random()*1000000000);
+    state.count=0;
+  }
+
+  function init() {
+    if (!M || typeof window.ResizeObserver !== "function" || typeof window.structuredClone !== "function") return;
+    state = structuredClone(defaults);
+    const on=(id,fn)=>byId(id).addEventListener('click',fn);
+    const restore = () => {
+      if (history.state?.smith) state=structuredClone(history.state.smith);
+      else save(true);
+      render();
+    };
+    for (const el of fields) {
+      const update=()=>{
+        if (value(el.id)===el.value) return;
+        set(el.id,el.value);
+        if (['bound','rank'].includes(el.id)) newDeal();
+        render(el);
+      };
+      el.addEventListener('input',update);
+      el.addEventListener('change',()=>{update();save();});
+    }
+    all('button[data-reset]').forEach(btn=>btn.addEventListener('click',()=>{
+      const target=btn.dataset.reset;
+      for (const el of all('#'+target+' input,#'+target+' select,#'+target+' textarea')) set(el.id,initial[el.id]);
+      if (target==='question') { state.guesses=[]; state.solution=false; }
+      if (target==='strategy') {state.seed=null; state.count=0;}
+      commit();
+    }));
+    rail.querySelector('.reset').addEventListener('click',()=>{
+      state=structuredClone(defaults); commit();
+    });
+    for (const option of ['yes','no']) on(option,()=>{
+      state.guesses.push([Number(value('ask')),option==='yes']);
+      set('ask',value('ask')==='8'?'3':'8');
+      commit();
+    });
+    on('explain',()=>{state.solution=!state.solution;commit();});
+    on('undo',()=>{
+      const last=state.guesses.pop();
+      if (last) set('ask',last[0]);
+      commit();
+    });
+    on('rise-fail',()=>patch({p:1,q:1,order:17}));
+    on('rise-change',()=>patch({p:1,q:2,order:17}));
+    on('reverse',()=>patch({cols:value('cols').split('|').reverse().map(c=>c.trim()).join(' | ')}));
+    on('short',()=>patch({cols:value('cols').split('|').slice(0,-1).join('|').trim()}));
+    on('signed',()=>patch({rows:'UW0',cols:'1,1,2 | 2,-1,1','left-dim':2,'right-dim':2,d:4}));
+    on('erase',()=>patch({mult:4}));
+    on('zero',()=>patch({mult:0}));
+    on('deny',()=>patch({record:(value('record')+' 8=0').trim()}));
+    on('third',()=>patch({record:(value('record')+' 3=1').trim()}));
+    on('point',()=>patch({b:16,r:1,record:'16=1'}));
+    on('clash',()=>patch({b:16,r:1,record:'4=0 8=1'}));
+    on('dual',()=>patch({b:256,r:2,record:'2=2 4=1 8=0 3=2 9=0'}));
+    on('step',()=>{state.count++;commit();});
+    on('finish',()=>{state.count=256;commit();});
+    on('back-step',()=>{state.count=Math.max(0,state.count-1);commit();});
+    on('deal',()=>{newDeal();commit();});
+    on('worst',()=>{state.seed=0;state.count=0;commit();});
+    on('deep',()=>patch({shape:'0,0,0',length4:8,bits:8}));
+    on('moving',()=>patch({shape:'0,0,0',length4:0,bits:8}));
+    on('double',()=>patch({n:2*Number(value('n'))}));
+    on('bad-loss',()=>patch({shape:'2,2,1',length4:4,bits:8}));
+    window.addEventListener('popstate',restore);
+    window.addEventListener('hashchange',()=>{if (!history.state?.smith) save(true);});
+    restore();
+    document.documentElement.classList.add('ready');
+  }
+  try { init(); }
+  catch (err) {
+    document.documentElement.classList.remove('ready');
+    prior.forEach((html,el)=>{el.innerHTML=html;});
+    all('g[data-candidate]').forEach(g=>g.classList.remove('dim'));
+    console.warn("Interactive initialization stopped. The static worksheet is available.",err);
+  }
+})();
+
+if (typeof window.ResizeObserver === "function") {
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+
+}
+</script>
+</body>
+</html>

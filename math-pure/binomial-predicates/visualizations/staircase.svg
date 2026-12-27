@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 264" role="img" aria-labelledby="t d">
+  <title id="t">Normalized safe-window binomial staircase C(N,k)/N for N=35 and N=85</title>
+  <desc id="d">Normalized remainders C(N,k)/N on k from 0 to 10 for N=35 and N=85 (both with smallest prime factor 5). Inside k from 0 to 9 both stay above baseline after k=5; at k=10, N=35 stays at 6/35 while N=85 drops to 1/85 (silent collapse).</desc>
+  <rect width="640" height="264" fill="#ffffff"/>
+  <rect x="56" y="28" width="448" height="176" fill="#EEF4FA"/>
+  <rect x="504" y="28" width="112" height="176" fill="#FBE9ED"/>
+  <line x1="504" y1="28" x2="504" y2="204" stroke="#842F42" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <line x1="52" y1="204" x2="622" y2="204" stroke="#65788F" stroke-width="1.4"/>
+  <line x1="56" y1="208" x2="56" y2="22" stroke="#65788F" stroke-width="1.4"/>
+  <!-- y scale: 0 -> 204, 0.40 -> 44 (400 px per unit) -->
+  <g font-family="system-ui,sans-serif" font-size="11.5" fill="#65788F" text-anchor="end">
+    <text x="48" y="208">0</text>
+    <text x="48" y="128">0.2</text>
+    <text x="48" y="48">0.4</text>
+  </g>
+  <line x1="52" y1="124" x2="56" y2="124" stroke="#65788F"/>
+  <line x1="52" y1="44" x2="56" y2="44" stroke="#65788F"/>
+  <text x="280" y="19" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#244D88">Safe window: 0 ≤ k &lt; 2p = 10</text>
+  <text x="560" y="19" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#842F42">k = 2p</text>
+  <!-- x coords: k=0..10 at x = 56 + 48*k (56,104,152,200,248,296,344,392,440,488,536) -->
+  <g font-family="system-ui,sans-serif" font-size="12" fill="#202737" text-anchor="middle">
+    <text x="56" y="222">0</text><text x="104" y="222">1</text><text x="152" y="222">2</text>
+    <text x="200" y="222">3</text><text x="248" y="222">4</text><text x="296" y="222">5</text>
+    <text x="344" y="222">6</text><text x="392" y="222">7</text><text x="440" y="222">8</text>
+    <text x="488" y="222">9</text><text x="536" y="222" font-weight="700" fill="#842F42">10</text>
+  </g>
+  <text x="336" y="246" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#65788F">threshold k (normalized C(N,k)/N; both N = 35 and N = 85 have smallest prime factor p = 5)</text>
+  <!-- N = 35 (ocean): 1/35 -> y=192.6, 8/35 -> y=112.6, 13/35 -> y=55.4, 6/35 -> y=135.4 -->
+  <path d="M56 192.6 H292 M296 112.6 H388 M392 55.4 H488" fill="none" stroke="#244D88" stroke-width="2.8"/>
+  <path d="M296 192.6 V112.6 M392 112.6 V55.4 M488 55.4 L536 135.4" fill="none" stroke="#244D88" stroke-width="1.9" stroke-dasharray="3 3"/>
+  <g fill="#244D88">
+    <circle cx="56" cy="192.6" r="3.2"/><circle cx="104" cy="192.6" r="3.2"/><circle cx="152" cy="192.6" r="3.2"/>
+    <circle cx="200" cy="192.6" r="3.2"/><circle cx="248" cy="192.6" r="3.2"/><circle cx="296" cy="112.6" r="3.8"/>
+    <circle cx="344" cy="112.6" r="3.2"/><circle cx="392" cy="55.4" r="3.8"/><circle cx="440" cy="55.4" r="3.2"/>
+    <circle cx="488" cy="55.4" r="3.2"/><circle cx="536" cy="135.4" r="4.5"/>
+  </g>
+  <!-- N = 85 (plum): 1/85 -> y=199.3, 18/85 -> y=119.3, 1/85 -> y=199.3 -->
+  <path d="M56 199.3 H292 M296 119.3 H488" fill="none" stroke="#71426E" stroke-width="2.4"/>
+  <path d="M296 199.3 V119.3 M488 119.3 L536 199.3" fill="none" stroke="#71426E" stroke-width="1.8" stroke-dasharray="3 3"/>
+  <g fill="#71426E">
+    <circle cx="296" cy="119.3" r="3.5"/><circle cx="344" cy="119.3" r="3"/><circle cx="392" cy="119.3" r="3"/>
+    <circle cx="440" cy="119.3" r="3"/><circle cx="488" cy="119.3" r="3"/>
+  </g>
+  <circle cx="536" cy="199.3" r="4.6" fill="#842F42"/>
+  <circle cx="536" cy="199.3" r="8.5" fill="none" stroke="#842F42" stroke-width="1.8"/>
+  <!-- Clean upper-left legend with zero curve overlap -->
+  <line x1="72" y1="54" x2="100" y2="54" stroke="#244D88" stroke-width="2.8"/>
+  <text x="108" y="58" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#244D88">N = 35: 1 → 8 → 13 → 6 (survives)</text>
+  <line x1="72" y1="80" x2="100" y2="80" stroke="#71426E" stroke-width="2.4"/>
+  <text x="108" y="84" font-family="system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#71426E">N = 85: 1 → 18 → 1 (collapse)</text>
+  <text x="546" y="139" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#244D88">6 mod 35</text>
+  <text x="546" y="191" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#842F42">1 mod 85</text>
+</svg>

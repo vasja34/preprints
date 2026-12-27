@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ajgzprX6YJy24di6ZHy5fCaiyhzFq6XEyaC91ryrvFc=' 'sha256-dMcb7Ry7cy6tXn1XglRUkFg3HpQ52v4SNIo5rqSe6BQ='; style-src 'sha256-etHIlyW1rklEfFgzLWC6p8QLwbpovYIorhpO5Um/Xrg='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>One Yes-or-No Test That Splits Any Composite Number in an Absolute Shtuka · Reader Lab</title>
+<style>* {box-sizing:border-box}
+[hidden], html:not(.ready) .live {display:none!important}
+body,h1,h2,p {margin:0}
+body {font:16px/1.55 system-ui,sans-serif; overflow-wrap:anywhere}
+.skip {position:absolute; left:12px; top:-99px; background:white}
+.skip:focus {top:8px}
+:focus-visible {outline:3px solid #973f20; outline-offset:3px}
+section {padding:32px 0; border-bottom:1px solid var(--rule)}
+h2,.cap {font:normal 2rem/1.18 var(--serif)}
+p {max-width:72ch; margin:12px 0}
+.kicker {font-size:.78rem; color:var(--plum); font-weight:700; letter-spacing:.08em; text-transform:uppercase}
+.first-instrument {padding:clamp(14px,2vw,32px)}
+.first-instrument svg {width:100%; display:block}
+.first-instrument :focus-visible {outline-color:#fff8cc}
+.live {display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+button,input,select {min-height:44px; max-width:100%; font:inherit; cursor:pointer}
+input[type=range] {accent-color:#244d88}
+input[type=number] {width:6.2em; padding:6px 10px; border:1px solid #768f9e; border-radius:3px; background:#fffefb; color:var(--ink)}
+button {background:transparent; color:inherit; border:1px solid #8cabb9; padding:6px 12px; border-radius:3px}
+button:hover {background:#355b72}
+#answer {font-variant-numeric:tabular-nums}
+.ready .fallback {display:none}
+.box {padding:clamp(14px,2.4vw,28px); background:#fffefb; border:1px solid var(--rule); margin:20px 0; max-width:900px}
+.plot {display:block; width:100%; max-width:680px; margin:0 auto 18px}
+select {border:1px solid #768f9e; color:var(--ink); background:#fffefb; border-radius:3px; padding:6px 10px}
+.box button {border-color:#74868d}
+.box button:hover,.box button[aria-pressed=true] {background:#244d88; color:white}
+.first-instrument button[aria-pressed=true] {background:#d5f2ee; color:#112f40}
+button:disabled {opacity:.52; cursor:default}
+.settings,.controls {margin:14px 0}
+label,output,summary {font-weight:650}
+summary {cursor:pointer; padding:10px 0; color:#244d88}
+.formula {font:normal clamp(1.18rem,2.1vw,1.58rem)/1.25 var(--serif); color:#244d88}
+#answer,.box {font-variant-numeric:tabular-nums}
+.result {border-left:3px solid var(--plum); padding:8px 12px; background:#f5ecf4}
+.warn {border-left:3px solid #842f42; padding:8px 12px; background:#fbe9ed; color:#4f1622}
+.scroll {overflow:auto; max-height:24em}
+table {width:100%; border-collapse:collapse; text-align:right; white-space:nowrap}
+th,td {padding:8px 10px; border-bottom:1px solid #d6d3cd}
+th {text-align:right}
+td.txt,th.txt {text-align:left}
+tr[aria-current=true] {background:#e4f0f0}
+tr.cliff {background:#fbe9ed}
+@media(max-width:520px) {
+  .box {padding:12px}
+  .plot {margin-bottom:8px}
+  input[type=range] {max-width:130px}
+}
+@media print {
+  :root {--ink:#202737; --blue:#244d88; --plum:#71426e; --serif:Georgia,serif}
+  header,.rail,.fallback,.live,.skip,.paths-in {display:none!important}
+  body {font:11pt/1.35 Georgia,serif; color:black}
+  .first-instrument,.box {break-inside:avoid; padding:0; border:0}
+  svg {max-height:185px}
+  details {display:none}
+  .first-instrument {color:black}
+  .first-instrument path,.first-instrument circle {stroke:#244d88}
+}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="binomial-predicates-companion.pdf">Companion <span>PDF</span></a>
+   <a href="binomial-predicates.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Bet on the edge"><span aria-hidden="true">01</span><b>Bet on the edge</b></a>
+ <a href="#staircase" title="Safe staircase"><span aria-hidden="true">02</span><b>Safe staircase</b></a>
+ <a href="#factor" title="Factor in 2(b-1)"><span aria-hidden="true">03</span><b>Factor in 2(b-1)</b></a>
+ <a href="#packing" title="Three channels, two wires"><span aria-hidden="true">04</span><b>Three channels, two wires</b></a>
+ <a href="#walsh" title="Known support: 9 bits"><span aria-hidden="true">05</span><b>Known support: 9 bits</b></a>
+ <a href="#read" title="Read the proofs"><span aria-hidden="true">06</span><b>Read the proofs</b></a>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">One yes-or-no test that splits any composite number in an absolute shtuka</p>
+   <h1 id="title">Which number drops silent at k = 2p?</h1>
+   <p class="standfirst">For any integer N ≥ 2, check whether the binomial probe C(N, k) = comb(N + k, k) satisfies C(N, k) ≢ 1 (mod N). Inside 0 ≤ k &lt; 2p*(N), the alarm rings if and only if k ≥ p*(N).</p>
+   <p class="guide-note">Both N = 35 = 5 × 7 and N = 85 = 5 × 17 have smallest prime factor p* = 5 and hit the boundary at k = 10. Before revealing the remainders, predict which one collapses silently back to 1.</p>
+   <div class="paths-in"><a href="#staircase">Test any integer N</a><a href="#factor">Trace 2(b−1) factoring</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-labelledby="puzzle">
+   <p class="cap" id="puzzle">Predict the k = 10 boundary</p>
+   <svg viewBox="0 0 360 176" role="img" aria-label="Staircase for N=35 and N=85 from k=0 to k=10 with boundary at k=10">
+    <rect x="28" y="18" width="258" height="122" fill="#17384d" opacity="0.55"/>
+    <rect x="286" y="18" width="52" height="122" fill="#5e2130" opacity="0.65"/>
+    <path d="M28 140H338M28 18V140" stroke="#96b2bf" fill="none"/>
+    <path d="M286 18V140" stroke="#f2a6b6" stroke-dasharray="4 3"/>
+    <path d="M28 128H156V84H210V46H282" fill="none" stroke="#97dbff" stroke-width="2.6"/>
+    <path d="M28 124H156V66H282" fill="none" stroke="#f6bd77" stroke-width="2.3"/>
+    <g id="betReveal" visibility="hidden">
+     <path d="M282 46L312 96" stroke="#97dbff" stroke-width="2.2" stroke-dasharray="3 3"/>
+     <circle cx="312" cy="96" r="5" fill="#97dbff"/>
+     <path d="M282 66L312 128" stroke="#f6bd77" stroke-width="2.2" stroke-dasharray="3 3"/>
+     <circle cx="312" cy="128" r="5.5" fill="#ff9ea8"/>
+     <text x="312" y="88" text-anchor="middle" fill="#97dbff" font-size="11">35 → 6</text>
+     <text x="312" y="118" text-anchor="middle" fill="#ff9ea8" font-size="11">85 → 1</text>
+    </g>
+    <g fill="currentColor" font-size="11.5">
+     <text x="34" y="32">Safe window (k &lt; 10)</text>
+     <text x="312" y="32" text-anchor="middle">k = 10</text>
+     <text x="28" y="158">0</text><text x="156" y="158" text-anchor="middle">5</text>
+     <text x="210" y="158" text-anchor="middle">7</text><text x="312" y="158" text-anchor="middle">10</text>
+     <text x="214" y="42" fill="#97dbff">N = 35</text><text x="164" y="60" fill="#f6bd77">N = 85</text>
+    </g>
+   </svg>
+   <div class="live">
+    <button type="button" id="bet35">Only 35</button>
+    <button type="button" id="bet85">Only 85</button>
+    <button type="button" id="betBoth">Both</button>
+    <button type="button" id="betReset">Reset</button>
+   </div>
+   <p id="answer" class="live" aria-live="polite">Choose a prediction to reveal C(35, 10) mod 35 and C(85, 10) mod 85.</p>
+   <p class="fallback">Only 85 collapses: C(85, 10) ≡ 1 (mod 85) because no prime divides 85 in (5, 10) and 5 divides 17 + 3. For N = 35, the extra divisor 7 in (5, 10) keeps C(35, 10) ≡ 6 (mod 35). All exact tables below are readable without scripts.</p>
+  </div>
+ </div>
+</section>
+
+<section id="staircase" tabindex="-1">
+ <p class="kicker">Exact modular staircase and boundary cliff</p>
+ <h2>Inspect the safe window for any integer N</h2>
+ <p>Enter any integer from 2 to 500 or pick a landmark. Move k across the safe window [0, 2p* − 1] and step onto the boundary k = 2p*. Inside the safe window, C(N, k) mod N equals 1 + mass(N, k) exactly and never wraps back to 1.</p>
+ <div class="box">
+  <div class="live settings" id="presets">
+   <button type="button" data-n="9">9</button>
+   <button type="button" data-n="10">10</button>
+   <button type="button" data-n="14">14</button>
+   <button type="button" data-n="35">35</button>
+   <button type="button" data-n="77">77</button>
+   <button type="button" data-n="85">85</button>
+   <button type="button" data-n="221">221</button>
+   <label for="inputN">Custom N</label>
+   <input id="inputN" type="number" min="2" max="500" value="35">
+  </div>
+  <div class="live controls">
+   <label for="sliderK">Threshold k = <output id="valK">5</output></label>
+   <input id="sliderK" type="range" min="0" max="10" value="5">
+   <button type="button" id="tryUnsafe">Try unsafe skip k = 2p*</button>
+  </div>
+  <p id="stairSummary" class="formula" aria-live="polite">N = 35 · p* = 5 · safe window 0 ≤ k &lt; 10 · C(35, 5) ≡ 8 (mod 35)</p>
+  <p id="stairStatus" class="result" aria-live="polite">Safe probe inside [0, 9]: mass(35, 5) = 7, gcd(35, 5!) = 5, binomial bit = 1 (agrees with p* ≤ k).</p>
+  <p id="unsafeMsg" class="warn" hidden></p>
+  <svg id="stairSvg" class="plot live" viewBox="0 0 600 180" role="img" aria-label="Interactive modular staircase plot of C(N,k) mod N"></svg>
+  <details><summary>Inspect every k from 0 to 2p*</summary>
+   <div class="scroll live" tabindex="0">
+    <table><thead><tr><th>k</th><th>C(N,k) mod N</th><th>mass(N,k)</th><th>gcd(N,k!)</th><th class="txt">Binomial bit</th><th class="txt">Zone</th></tr></thead><tbody id="stairRows"></tbody></table>
+   </div>
+   <p class="fallback">For N = 35 (p* = 5): k = 0..4 give residue 1 (mass 0); k = 5..6 give 8 (mass 7); k = 7..9 give 13 (mass 12); at the boundary k = 10, C(35, 10) ≡ 6 (mod 35). For N = 85: k = 0..4 give 1; k = 5..9 give 18; at k = 10, C(85, 10) ≡ 1 (silent collapse).</p>
+  </details>
+ </div>
+</section>
+
+<section id="factor" tabindex="-1">
+ <p class="kicker">Safe doubling-minus-one vs. baseline</p>
+ <h2>Factor any integer in at most 2(b − 1) safe queries</h2>
+ <p>Every "no" answer at k = 2^(t+1) − 1 proves p*(J) ≥ 2^(t+1), keeping the next query strictly inside the safe window. Compare the sharp doubling-minus-one trace against the 3(b − 1) power-of-two baseline.</p>
+ <div class="box">
+  <div class="live settings">
+   <label for="factorInput">Integer N (2–12000)</label>
+   <input id="factorInput" type="number" min="2" max="12000" value="35">
+   <button type="button" id="fac35">35</button>
+   <button type="button" id="fac85">85</button>
+   <button type="button" id="fac243">243</button>
+   <button type="button" id="fac1001">1001</button>
+   <button type="button" id="fac8137">8137</button>
+  </div>
+  <p id="factorHeadline" class="formula" aria-live="polite">35 = 5 × 7 · 8 sharp queries (cap 10) · direct tariff 40</p>
+  <p id="factorCompare" class="result" aria-live="polite">Baseline power-of-two schedule needs 10 queries (tariff 52). Sharp doubling-minus-one saves 2 queries and never exceeds 2(b−1).</p>
+  <div class="live controls">
+   <button type="button" id="stepPrev">Previous step</button>
+   <label for="stepSlider">Query <output id="stepOut">1</output></label>
+   <input id="stepSlider" type="range" min="1" max="8" value="1">
+   <button type="button" id="stepNext">Next step</button>
+  </div>
+  <p id="stepDetail" aria-live="polite">Step 1 on J = 35: query k = 3 (safe ceiling 2p* = 10) → No, proving p*(35) ≥ 4.</p>
+  <details><summary>Inspect full query trace</summary>
+   <div class="scroll live" tabindex="0">
+    <table><thead><tr><th>Step</th><th>Cofactor J</th><th>Query k</th><th>Safe limit 2p*</th><th class="txt">Reply</th><th class="txt">Action</th></tr></thead><tbody id="factorRows"></tbody></table>
+   </div>
+   <p class="fallback">For N = 35: queries 3 (No), 7 (Yes), 5 (Yes), 4 (No) find p = 5; then on J = 7, queries 3 (No), 7 (Yes), 5 (No), 6 (No) find p = 7. Total: 8 safe queries (cap 10), direct tariff 40. See the <a href="binomial-predicates.pdf#page=15">worked example</a>.</p>
+  </details>
+ </div>
+</section>
+
+<section id="packing" tabindex="-1">
+ <p class="kicker">Linear receiver capacity on prime branches of an absolute shtuka</p>
+ <h2>Why three channels on two wires cap at 1/2, not 2/3</h2>
+ <p>A discrete budget table with row sums 1 allows equal column sums d/M (2/3 at M = 3, d = 2). Yet genuine linear geometry in the dual space C(W)* of an absolute shtuka's compact prime-branch continuum W forces a d-block partition of the M branches, capping equal visibility strictly at 1/⌈M/d⌉ (1/2 at M = 3, d = 2).</p>
+ <div class="box">
+  <div class="live settings">
+   <label for="branchesM">Branches M = <output id="outM">3</output></label>
+   <input id="branchesM" type="range" min="2" max="12" value="3">
+   <label for="wiresD">Linear wires d = <output id="outD">2</output></label>
+   <input id="wiresD" type="range" min="1" max="6" value="2">
+   <button type="button" id="packReset">Reset (3, 2)</button>
+  </div>
+  <p id="packFormula" class="formula" aria-live="polite">M = 3, d = 2 · Sensitivity bound 2/3 ≈ 0.6667 vs. linear packing cap 1/2 = 0.5000</p>
+  <p id="packExplain" class="result" aria-live="polite">Strict packing gap (1/2 &lt; 2/3): any 3 × 3 matrix with row sums ≤ 1 and diagonal &gt; 1/2 is strictly diagonally dominant and invertible (rank 3), impossible inside a 2-dimensional wire space.</p>
+  <svg id="packSvg" class="plot live" viewBox="0 0 600 130" role="img" aria-label="Block partition of M prime branches across d linear wires"></svg>
+  <p class="fallback">At (M, d) = (3, 2), the sensitivity matrix with rows (2/3, 1/3, 0) and (0, 1/3, 2/3) reaches column sum 2/3, whereas the best 2-block partition puts two branches on Wire 1 (1/2 each) and one on Wire 2 (1), capping equal visibility at 1/2.</p>
+ </div>
+</section>
+
+<section id="walsh" tabindex="-1">
+ <p class="kicker">Known-support contrast: exact sK-bit recovery</p>
+ <h2>Decode any 9-bit fraction on S = (2, 5, 7) with zero waste</h2>
+ <p>When the candidate prime support S = (2, 5, 7) is known in advance, three calibration primes (401, 449, 641) recover all 512 exponent triples in [-4, 3]³ using exactly 9 binary answers — lifting the modulus to 2^(k+2) = 4, 8, 16 to avoid the Grunwald–Wang trap at p = 2.</p>
+ <div class="box">
+  <div class="live settings">
+   <label for="selE2">e₂</label><select id="selE2"></select>
+   <label for="selE5">e₅</label><select id="selE5"></select>
+   <label for="selE7">e₇</label><select id="selE7"></select>
+   <button type="button" id="walsh20_7">Reset to 20/7</button>
+  </div>
+  <p id="walshTarget" class="formula" aria-live="polite">Target a = 20/7 = 2² · 5¹ · 7⁻¹ → recovered (2, 1, −1) in 9 bits</p>
+  <p id="walshCode" class="result" aria-live="polite">9-bit codeword: 100 · 010 · 101 (unique among 512 codewords; lifted modulus 16 separates 2⁴ mod 401).</p>
+  <div class="scroll live" tabindex="0">
+   <table><thead><tr><th>Round k</th><th>Modulus m_k</th><th class="txt">Current divisor d</th><th class="txt">Bits at (401, 449, 641)</th><th class="txt">Decoded M⁻¹·b</th><th class="txt">Accumulated u</th></tr></thead><tbody id="walshRows"></tbody></table>
+  </div>
+  <p class="fallback">For a = 20/7 = 2² · 5¹ · 7⁻¹: round 0 (m = 4, d = 1) reads bits (1,0,0) → (0,1,1); round 1 (m = 8, d = 35) reads (0,1,0) → (1,0,1); round 2 (m = 16) reads (1,0,1) → (0,0,1), yielding u = (2, 1, 7) ≡ (2, 1, −1) mod 8 in 9 queries.</p>
+ </div>
+</section>
+
+<section id="read" tabindex="-1">
+ <h2>What the proofs establish</h2>
+ <p>Safe-window binomial predicates reduce complete integer factorization to at most 2(b(N) − 1) one-bit queries, and the underlying safe-window query bound is sharp. Evaluating one safe query in polynomial bit-time remains open: direct-step tariffs are super-polynomial on balanced semiprimes, cyclic projections cannot see palindromic cancellations of the first Pascal peak, and d-dimensional linear receivers in C(W)* are governed exactly by d-block packing. Fixing the prime support collapses the barrier to exact sK-bit recovery.</p>
+ <p><a href="binomial-predicates-companion.pdf#page=2">Boundary cliff by hand</a> · <a href="binomial-predicates.pdf#page=2">Safe staircase (Theorem 2.1)</a> · <a href="binomial-predicates.pdf#page=3">Boundary laws (Theorem 2.3)</a> · <a href="binomial-predicates.pdf#page=3">Minimax query depth (Theorem 2.4)</a> · <a href="binomial-predicates.pdf#page=4">Receiver capacity (Theorem 2.6)</a> · <a href="binomial-predicates.pdf#page=4">Walsh–Hadamard recovery (Theorem 2.7)</a> · <a href="src/lean/results.csv">Lean proof index</a></p>
+ <p class="guide-note">Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a></p>
+</section>
+</main>
+<script>"use strict";
+const initialLabState = {
+  bet: "",
+  n: 35,
+  k: 5,
+  unsafeAttempt: false,
+  factorN: 35,
+  stepIdx: 1,
+  branchesM: 3,
+  wiresD: 2,
+  e2: 2,
+  e5: 1,
+  e7: -1
+};
+const WALSH_SUPPORT = [2, 5, 7];
+const WALSH_PRIMES = [401, 449, 641];
+const WALSH_MATRIX = [[1, 0, 1], [1, 0, 0], [1, 1, 1]];
+const WALSH_INV = [[0, 1, 0], [1, 0, 1], [1, 1, 0]];
+const LANDMARK_PRESETS = [9, 10, 14, 35, 77, 85, 221];
+</script>
+<script>"use strict";
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const get = id => document.getElementById(id);
+  const set = (id, text) => { get(id).textContent = text; };
+  const attr = (id, k, v) => get(id).setAttribute(k, v);
+  const el = (tag, attrs = {}, text = null) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+    if (text !== null) n.textContent = text;
+    return n;
+  };
+  const h = (tag, text, cls = "") => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== null && text !== undefined) n.textContent = String(text);
+    return n;
+  };
+
+  let state = history.state?.bp ? { ...initialLabState, ...history.state.bp } : { ...initialLabState };
+
+  function minFac(n) {
+    if (n <= 1) return 1;
+    if (n % 2 === 0) return 2;
+    for (let d = 3; d * d <= n; d += 2) if (n % d === 0) return d;
+    return n;
+  }
+  function gcd(a, b) {
+    a = Math.abs(a); b = Math.abs(b);
+    while (b) { const t = a % b; a = b; b = t; }
+    return a;
+  }
+  function binomModBig(n, k) {
+    const N = BigInt(n);
+    let num = 1n, den = 1n;
+    for (let j = 1n; j <= BigInt(k); j++) {
+      num *= N + j;
+      den *= j;
+    }
+    return Number((num / den) % N);
+  }
+  function divisorMass(n, k) {
+    let s = 0;
+    for (let i = 2; i <= k; i++) if (n % i === 0) s += Math.floor(n / i);
+    return s;
+  }
+  function facGcd(n, k) {
+    let a = 1;
+    for (let i = 1; i <= k; i++) a = (a * i) % n;
+    return gcd(n, a);
+  }
+  function bitLen(n) { return n.toString(2).length; }
+  function modPow(base, exp, mod) {
+    let b = BigInt(((base % mod) + mod) % mod), e = BigInt(exp), m = BigInt(mod), acc = 1n;
+    while (e > 0n) {
+      if (e & 1n) acc = (acc * b) % m;
+      b = (b * b) % m;
+      e >>= 1n;
+    }
+    return Number(acc);
+  }
+  function modInv(a, p) { return modPow(a, p - 2, p); }
+
+  function traceSharp(n) {
+    let cur = n;
+    const factors = [], steps = [];
+    let bill = 0;
+    while (cur >= 2) {
+      const p = minFac(cur);
+      let t = 1;
+      while (true) {
+        const k = (1 << (t + 1)) - 1;
+        const yes = p <= k;
+        bill += k;
+        steps.push({
+          j: cur, k, lim: 2 * p, yes,
+          action: yes ? `Sweep hit: p*(${cur}) ∈ [${1 << t}, ${k}]` : `Sweep miss: p*(${cur}) ≥ ${k + 1}`
+        });
+        if (yes) break;
+        t++;
+      }
+      let lo = 1 << t, hi = (1 << (t + 1)) - 1;
+      while (lo < hi) {
+        const mid = lo + Math.floor((hi - lo) / 2);
+        const yes = p <= mid;
+        bill += mid;
+        if (yes) hi = mid; else lo = mid + 1;
+        steps.push({
+          j: cur, k: mid, lim: 2 * p, yes,
+          action: lo === hi ? `Found prime factor ${lo}; divide ${cur}/${lo} = ${cur / lo}` : `Bisect: p*(${cur}) ∈ [${lo}, ${hi}]`
+        });
+      }
+      factors.push(lo);
+      cur /= lo;
+    }
+    return { factors, steps, queries: steps.length, bill };
+  }
+
+  function traceBaseline(n) {
+    let cur = n, queries = 0, bill = 0;
+    while (cur >= 2) {
+      const p = minFac(cur);
+      let a = 1;
+      while (true) {
+        const k = 2 * a;
+        queries++; bill += k;
+        if (p <= k) break;
+        a = k;
+      }
+      for (let step = Math.floor(a / 2); step > 0; step = Math.floor(step / 2)) {
+        const k = a + step;
+        queries++; bill += k;
+        if (p > k) a = k;
+      }
+      cur /= a + 1;
+    }
+    return { queries, bill };
+  }
+
+  function renderBet() {
+    const b = state.bet;
+    attr("betReveal", "visibility", b ? "visible" : "hidden");
+    for (const [id, key] of [["bet35", "35"], ["bet85", "85"], ["betBoth", "both"]]) {
+      attr(id, "aria-pressed", String(b === key));
+    }
+    if (!b) {
+      set("answer", "Choose a prediction to reveal C(35, 10) mod 35 and C(85, 10) mod 85.");
+    } else if (b === "85") {
+      set("answer", "Yes — only 85 collapses! C(85, 10) ≡ 1 (mod 85) because no prime lies in (5, 10) and 5 | (17 + 3). Meanwhile C(35, 10) ≡ 6 (mod 35) survives thanks to the extra factor 7 in (5, 10).");
+    } else {
+      set("answer", "Not quite — only 85 collapses. For N = 35, the second prime factor 7 lies in (5, 10) and keeps C(35, 10) ≡ 6 (mod 35), whereas C(85, 10) ≡ 1 (mod 85) falls silent.");
+    }
+  }
+
+  function renderStaircase() {
+    const n = Math.max(2, Math.min(500, Math.round(Number(state.n) || 35)));
+    state.n = n;
+    const p = minFac(n);
+    const maxK = 2 * p;
+    const k = Math.max(0, Math.min(maxK, Math.round(Number(state.k) || 0)));
+    state.k = k;
+    get("inputN").value = String(n);
+    get("sliderK").max = String(maxK);
+    get("sliderK").value = String(k);
+    set("valK", String(k));
+    for (const btn of get("presets").querySelectorAll("button[data-n]")) {
+      btn.setAttribute("aria-pressed", String(Number(btn.dataset.n) === n));
+    }
+
+    const rows = [];
+    for (let i = 0; i <= maxK; i++) {
+      const res = binomModBig(n, i);
+      const mass = divisorMass(n, i);
+      const g = facGcd(n, i);
+      rows.push({ k: i, res, mass, g, bit: res !== 1 ? 1 : 0, safe: i < maxK });
+    }
+    const cur = rows[k];
+    const bdry = rows[maxK];
+    const isComposite = p < n;
+    const collapsed = isComposite && bdry.res === 1;
+
+    set("stairSummary", `N = ${n} (${isComposite ? "composite, p* = " + p : "prime"}) · safe window 0 ≤ k < ${maxK} · C(${n}, ${k}) ≡ ${cur.res} (mod ${n})`);
+    if (cur.safe) {
+      set("stairStatus", `Safe probe inside [0, ${maxK - 1}]: mass(${n}, ${k}) = ${cur.mass} < ${n}, gcd(${n}, ${k}!) = ${cur.g}, binomial bit = ${cur.bit} (${cur.bit === (k >= p ? 1 : 0) ? "matches p* ≤ k exactly" : "mismatch"}).`);
+    } else if (collapsed) {
+      set("stairStatus", `Boundary k = 2p* = ${maxK}: SILENT COLLAPSE! C(${n}, ${maxK}) ≡ 1 (mod ${n}) gives bit 0 even though gcd(${n}, ${maxK}!) = ${cur.g} > 1.`);
+    } else if (isComposite) {
+      set("stairStatus", `Boundary k = 2p* = ${maxK}: survives with C(${n}, ${maxK}) ≡ ${cur.res} (mod ${n}) (excess ${(cur.res + n - 1) % n}), though unsafe skips are disallowed in general.`);
+    } else {
+      set("stairStatus", `Prime N = ${n}: at k = 2p* = ${maxK}, C(${n}, ${maxK}) ≡ ${cur.res} (mod ${n}).`);
+    }
+
+    const warn = get("unsafeMsg");
+    if (state.unsafeAttempt) {
+      warn.hidden = false;
+      warn.textContent = collapsed
+        ? `Rejected unsafe skip to k = ${maxK}: on N = ${n}, C(${n}, ${maxK}) ≡ 1 (mod ${n}) silently returns 0 and would misdirect an unbounded search past p* = ${p}.`
+        : `Unsafe skip to k = ${maxK} is outside [0, ${maxK - 1}]: even though N = ${n} happens to give residue ${bdry.res}, the same jump k = 2p* fails silently on composites like 9, 10, and 85.`;
+    } else {
+      warn.hidden = true;
+    }
+
+    const svg = get("stairSvg");
+    svg.replaceChildren();
+    const x0 = 42, x1 = 568, y0 = 148, y1 = 22;
+    const dx = (x1 - x0) / Math.max(1, maxK);
+    const boundaryX = x0 + (maxK - 0.35) * dx;
+    svg.append(
+      el("rect", { x: x0, y: y1, width: Math.max(8, boundaryX - x0), height: y0 - y1, fill: "#eef4fa" }),
+      el("rect", { x: boundaryX, y: y1, width: x1 - boundaryX + 14, height: y0 - y1, fill: "#fbe9ed" }),
+      el("line", { x1: boundaryX, y1: y1, x2: boundaryX, y2: y0, stroke: "#842f42", "stroke-dasharray": "5 3", "stroke-width": 1.6 }),
+      el("line", { x1: x0, y1: y0, x2: x1 + 14, y2: y0, stroke: "#65788f" }),
+      el("line", { x1: x0, y1: y0, x2: x0, y2: y1 - 4, stroke: "#65788f" })
+    );
+    const maxVal = Math.max(2, ...rows.map(r => r.res));
+    const py = v => y0 - 10 - (v / maxVal) * (y0 - y1 - 24);
+    svg.append(el("line", { x1: x0, y1: py(1), x2: x1 + 12, y2: py(1), stroke: "#196e70", "stroke-dasharray": "3 3" }));
+    let dPath = "";
+    rows.forEach((r, idx) => {
+      const cx = x0 + idx * dx, cy = py(r.res);
+      dPath += (idx === 0 ? `M${cx.toFixed(1)} ${cy.toFixed(1)}` : `L${cx.toFixed(1)} ${cy.toFixed(1)}`);
+    });
+    svg.append(el("path", { d: dPath, fill: "none", stroke: "#244d88", "stroke-width": 2.2 }));
+    rows.forEach((r, idx) => {
+      const cx = x0 + idx * dx, cy = py(r.res);
+      const isSelected = idx === k;
+      const fill = !r.safe && collapsed ? "#842f42" : isSelected ? "#71426e" : "#244d88";
+      svg.append(el("circle", { cx, cy, r: isSelected ? 5.5 : 3.2, fill }));
+      if (maxK <= 16 || idx === 0 || idx === p || idx === maxK || idx === k) {
+        svg.append(el("text", { x: cx, y: 166, "text-anchor": "middle", "font-size": 11, fill: idx === maxK ? "#842f42" : "#202737" }, String(idx)));
+      }
+    });
+    svg.append(
+      el("text", { x: x0 + 6, y: 15, "font-size": 11.5, fill: "#244d88", "font-weight": 700 }, `Safe window 0 ≤ k < ${maxK}`),
+      el("text", { x: x1 + 10, y: 15, "text-anchor": "end", "font-size": 11.5, fill: "#842f42", "font-weight": 700 }, `2p* = ${maxK}`)
+    );
+
+    const tbody = get("stairRows");
+    tbody.replaceChildren();
+    for (const r of rows) {
+      const tr = document.createElement("tr");
+      if (r.k === k) tr.setAttribute("aria-current", "true");
+      if (!r.safe) tr.className = "cliff";
+      tr.append(
+        h("td", r.k), h("td", r.res), h("td", r.mass), h("td", r.g),
+        h("td", r.bit ? "1 (ringing)" : "0 (silent)", "txt"),
+        h("td", r.safe ? "Safe" : !isComposite ? "Cliff (prime)" : collapsed ? "Cliff: collapse" : "Cliff: survives", "txt")
+      );
+      tbody.append(tr);
+    }
+  }
+
+  function renderFactor() {
+    const n = Math.max(2, Math.min(12000, Math.round(Number(state.factorN) || 35)));
+    state.factorN = n;
+    get("factorInput").value = String(n);
+    const sharp = traceSharp(n);
+    const base = traceBaseline(n);
+    const cap = 2 * (bitLen(n) - 1);
+    const idx = Math.max(1, Math.min(sharp.queries, Math.round(Number(state.stepIdx) || 1)));
+    state.stepIdx = idx;
+    get("stepSlider").max = String(sharp.queries);
+    get("stepSlider").value = String(idx);
+    set("stepOut", `${idx} / ${sharp.queries}`);
+    get("stepPrev").disabled = idx <= 1;
+    get("stepNext").disabled = idx >= sharp.queries;
+
+    set("factorHeadline", `${n} = ${sharp.factors.join(" × ")} · ${sharp.queries} sharp queries (cap ${cap}) · direct tariff ${sharp.bill}`);
+    const diff = base.queries - sharp.queries;
+    const cmpText = diff > 0
+      ? `saves ${diff} ${diff === 1 ? "query" : "queries"}`
+      : diff < 0
+        ? `uses ${-diff} more ${-diff === 1 ? "query" : "queries"} on even factors to protect worst-case 2(b−1)`
+        : "ties on query count";
+    set("factorCompare", `Baseline power-of-two schedule needs ${base.queries} queries (tariff ${base.bill}). Sharp doubling-minus-one ${cmpText} and satisfies ${sharp.queries} ≤ 2(${bitLen(n)}−1) = ${cap}.`);
+
+    const st = sharp.steps[idx - 1];
+    set("stepDetail", `Step ${idx} on J = ${st.j}: query k = ${st.k} (safe limit 2p* = ${st.lim}) → ${st.yes ? "Yes" : "No"}. ${st.action}.`);
+
+    const tbody = get("factorRows");
+    tbody.replaceChildren();
+    sharp.steps.forEach((s, i) => {
+      const tr = document.createElement("tr");
+      if (i + 1 === idx) tr.setAttribute("aria-current", "true");
+      tr.append(h("td", i + 1), h("td", s.j), h("td", s.k), h("td", s.lim), h("td", s.yes ? "Yes (1)" : "No (0)", "txt"), h("td", s.action, "txt"));
+      tbody.append(tr);
+    });
+  }
+
+  function renderPacking() {
+    const M = Math.max(2, Math.min(12, Math.round(Number(state.branchesM) || 3)));
+    const d = Math.max(1, Math.min(6, Math.round(Number(state.wiresD) || 2)));
+    state.branchesM = M; state.wiresD = d;
+    get("branchesM").value = String(M);
+    get("wiresD").value = String(d);
+    set("outM", String(M));
+    set("outD", String(d));
+
+    const maxBlock = Math.ceil(M / d);
+    const sens = Math.min(1, d / M);
+    const pack = 1 / maxBlock;
+    const g = gcd(d, M);
+    const sensStr = d >= M ? "1" : `${d / g}/${M / g}`;
+    set("packFormula", `M = ${M}, d = ${d} · Sensitivity bound ${sensStr} ≈ ${sens.toFixed(4)} vs. linear packing cap 1/${maxBlock} ≈ ${pack.toFixed(4)}`);
+    if (pack < sens - 1e-12) {
+      set("packExplain", `Strict packing gap (1/${maxBlock} < ${sensStr}): partitioning ${M} branches across ${d} linear wires forces at least one block of size ${maxBlock}, capping simultaneous visibility at 1/${maxBlock} by Lavi's vector-packing theorem.`);
+    } else {
+      set("packExplain", `Exact match (${sensStr} = 1/${maxBlock}): ${M} branches divide evenly across ${d} wires with ${maxBlock} branch${maxBlock > 1 ? "es" : ""} per wire.`);
+    }
+
+    const svg = get("packSvg");
+    svg.replaceChildren();
+    const usedWires = Math.min(d, M);
+    const baseSize = Math.floor(M / usedWires);
+    const rem = M % usedWires;
+    const boxW = Math.min(165, (576 - (usedWires - 1) * 10) / usedWires);
+    let nextP = 1;
+    for (let w = 0; w < usedWires; w++) {
+      const sz = baseSize + (w < rem ? 1 : 0);
+      const x = 12 + w * (boxW + 10);
+      const color = w % 2 === 0 ? "#244d88" : "#71426e";
+      const fill = w % 2 === 0 ? "#eef4fa" : "#f5ecf4";
+      svg.append(el("rect", { x, y: 18, width: boxW, height: 92, rx: 4, fill, stroke: color, "stroke-width": 1.6 }));
+      svg.append(el("text", { x: x + boxW / 2, y: 38, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: color }, `Wire ${w + 1} (cap 1/${sz})`));
+      const names = [];
+      for (let j = 0; j < sz; j++) names.push(`p${nextP++}`);
+      svg.append(el("text", { x: x + boxW / 2, y: 74, "text-anchor": "middle", "font-size": 12, fill: "#202737" }, `{${names.join(", ")}}`));
+    }
+  }
+
+  function renderWalsh() {
+    const e = [state.e2, state.e5, state.e7].map(v => Math.max(-4, Math.min(3, Math.round(Number(v) || 0))));
+    [state.e2, state.e5, state.e7] = e;
+    get("selE2").value = String(e[0]);
+    get("selE5").value = String(e[1]);
+    get("selE7").value = String(e[2]);
+
+    let num = 1, den = 1;
+    for (let j = 0; j < 3; j++) {
+      if (e[j] >= 0) num *= WALSH_SUPPORT[j] ** e[j];
+      else den *= WALSH_SUPPORT[j] ** (-e[j]);
+    }
+    const fracStr = den === 1 ? String(num) : `${num}/${den}`;
+
+    const acc = [0, 0, 0];
+    const groups = [];
+    const tbody = get("walshRows");
+    tbody.replaceChildren();
+    for (let k = 0; k < 3; k++) {
+      const m = 1 << (k + 2);
+      let dNum = 1;
+      for (let j = 0; j < 3; j++) dNum *= WALSH_SUPPORT[j] ** acc[j];
+      const delta = [e[0] - acc[0], e[1] - acc[1], e[2] - acc[2]];
+      const rawBits = WALSH_PRIMES.map(p => {
+        let u = 1;
+        for (let j = 0; j < 3; j++) {
+          const r = WALSH_SUPPORT[j];
+          if (delta[j] >= 0) u = (u * modPow(r, delta[j], p)) % p;
+          else u = (u * modPow(modInv(r, p), -delta[j], p)) % p;
+        }
+        return modPow(u, (p - 1) / m, p) === 1 ? 0 : 1;
+      });
+      const decoded = WALSH_INV.map(row => (row[0] * rawBits[0] + row[1] * rawBits[1] + row[2] * rawBits[2]) & 1);
+      for (let j = 0; j < 3; j++) acc[j] += decoded[j] << k;
+      groups.push(rawBits.join(""));
+      const tr = document.createElement("tr");
+      tr.append(
+        h("td", k), h("td", m), h("td", `2^${acc[0] - (decoded[0] << k)}·5^${acc[1] - (decoded[1] << k)}·7^${acc[2] - (decoded[2] << k)} = ${dNum}`, "txt"),
+        h("td", `(${rawBits.join(", ")})`, "txt"), h("td", `(${decoded.join(", ")})`, "txt"), h("td", `(${acc.join(", ")})`, "txt")
+      );
+      tbody.append(tr);
+    }
+    const signed = acc.map(v => (v >= 4 ? v - 8 : v));
+    set("walshTarget", `Target a = ${fracStr} = 2^(${e[0]}) · 5^(${e[1]}) · 7^(${e[2]}) → recovered (${signed.join(", ")}) in 9 bits`);
+    set("walshCode", `9-bit codeword: ${groups.join(" · ")} (all 512 codewords distinct; lifted modulus m_k = 2^(k+2) avoids Grunwald–Wang collapse at p = 401).`);
+  }
+
+  function renderAll(push = false) {
+    renderBet();
+    renderStaircase();
+    renderFactor();
+    renderPacking();
+    renderWalsh();
+    if (push) history.pushState({ bp: state }, "");
+    else history.replaceState({ bp: state }, "");
+  }
+
+  for (const id of ["selE2", "selE5", "selE7"]) {
+    const sel = get(id);
+    for (let v = -4; v <= 3; v++) {
+      const opt = document.createElement("option");
+      opt.value = String(v);
+      opt.textContent = String(v);
+      sel.append(opt);
+    }
+  }
+
+  get("bet35").onclick = () => { state.bet = "35"; renderAll(true); };
+  get("bet85").onclick = () => { state.bet = "85"; renderAll(true); };
+  get("betBoth").onclick = () => { state.bet = "both"; renderAll(true); };
+  get("betReset").onclick = () => { state.bet = ""; renderAll(true); };
+
+  for (const btn of get("presets").querySelectorAll("button[data-n]")) {
+    btn.onclick = () => {
+      const n = Number(btn.dataset.n);
+      state.n = n; state.k = minFac(n); state.unsafeAttempt = false;
+      renderAll(true);
+    };
+  }
+  get("inputN").onchange = () => {
+    const n = Math.max(2, Math.min(500, Math.round(Number(get("inputN").value) || 35)));
+    state.n = n; state.k = minFac(n); state.unsafeAttempt = false;
+    renderAll(true);
+  };
+  get("sliderK").oninput = () => {
+    state.k = Number(get("sliderK").value);
+    state.unsafeAttempt = false;
+    renderStaircase();
+  };
+  get("sliderK").onchange = () => renderAll(true);
+  get("tryUnsafe").onclick = () => {
+    state.k = 2 * minFac(state.n);
+    state.unsafeAttempt = true;
+    renderAll(true);
+  };
+
+  get("factorInput").onchange = () => { state.factorN = Number(get("factorInput").value); state.stepIdx = 1; renderAll(true); };
+  for (const [id, val] of [["fac35", 35], ["fac85", 85], ["fac243", 243], ["fac1001", 1001], ["fac8137", 8137]]) {
+    get(id).onclick = () => { state.factorN = val; state.stepIdx = 1; renderAll(true); };
+  }
+  get("stepPrev").onclick = () => { state.stepIdx = Math.max(1, state.stepIdx - 1); renderAll(true); };
+  get("stepNext").onclick = () => { state.stepIdx = state.stepIdx + 1; renderAll(true); };
+  get("stepSlider").oninput = () => { state.stepIdx = Number(get("stepSlider").value); renderFactor(); };
+  get("stepSlider").onchange = () => renderAll(true);
+
+  get("branchesM").oninput = () => { state.branchesM = Number(get("branchesM").value); renderPacking(); };
+  get("branchesM").onchange = () => renderAll(true);
+  get("wiresD").oninput = () => { state.wiresD = Number(get("wiresD").value); renderPacking(); };
+  get("wiresD").onchange = () => renderAll(true);
+  get("packReset").onclick = () => { state.branchesM = 3; state.wiresD = 2; renderAll(true); };
+
+  get("selE2").onchange = () => { state.e2 = Number(get("selE2").value); renderAll(true); };
+  get("selE5").onchange = () => { state.e5 = Number(get("selE5").value); renderAll(true); };
+  get("selE7").onchange = () => { state.e7 = Number(get("selE7").value); renderAll(true); };
+  get("walsh20_7").onclick = () => { state.e2 = 2; state.e5 = 1; state.e7 = -1; renderAll(true); };
+
+  window.addEventListener("popstate", ev => {
+    state = ev.state?.bp ? { ...initialLabState, ...ev.state.bp } : { ...initialLabState };
+    renderAll(false);
+  });
+
+  renderAll(false);
+  document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+module
+
+public import BinomialPredicates.Boundary
+public import BinomialPredicates.Capacity
+public import BinomialPredicates.Cost
+public import BinomialPredicates.Pascal
+public import BinomialPredicates.Walsh
+
+#print axioms BinomialPredicates.staircase
+#print axioms BinomialPredicates.threshold_iff
+#print axioms BinomialPredicates.jet_decode
+#print axioms BinomialPredicates.boundary_formula
+#print axioms BinomialPredicates.boundary_odd_iff
+#print axioms BinomialPredicates.boundary_even_iff
+#print axioms BinomialPredicates.prime_square_collapse_iff
+#print axioms BinomialPredicates.semiprime_collapse_iff
+#print axioms BinomialPredicates.locate_sharp_spec
+#print axioms BinomialPredicates.locate_bounded_spec
+#print axioms BinomialPredicates.factor_sharp_complete
+#print axioms BinomialPredicates.safe_bounded_lower
+#print axioms BinomialPredicates.safe_unbounded_lower
+#print axioms BinomialPredicates.conditional_poly_cost
+#print axioms BinomialPredicates.any_tree_direct_cost
+#print axioms BinomialPredicates.no_direct_poly
+#print axioms BinomialPredicates.pascal_row_joint
+#print axioms BinomialPredicates.stencil_invisible
+#print axioms BinomialPredicates.stencil_separate
+#print axioms BinomialPredicates.symmetric_perturbation_cancel
+#print axioms BinomialPredicates.matrix_capacity_sharp
+#print axioms BinomialPredicates.row_diag_dom_kernel_trivial
+#print axioms BinomialPredicates.packing_gap_three_two
+#print axioms BinomialPredicates.discrete_variation_bound
+#print axioms BinomialPredicates.probe_weighted_bound
+#print axioms BinomialPredicates.charge_exact_distance
+#print axioms BinomialPredicates.charge_simulate
+#print axioms BinomialPredicates.walsh_exact_recovery
+#print axioms BinomialPredicates.walsh_query_lower_bound
+#print axioms BinomialPredicates.gw_lift_distinguishes_two_pow

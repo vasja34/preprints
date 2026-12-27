@@ -1,0 +1,15 @@
+module
+
+public import BinomialPredicates
+public import BinomialPredicates.Examples
+
+#print axioms BinomialPredicates.example_nine_boundary
+#print axioms BinomialPredicates.example_ten_even_collapse
+#print axioms BinomialPredicates.example_fourteen_even_survives
+#print axioms BinomialPredicates.example_thirtyfive_boundary_survives
+#print axioms BinomialPredicates.example_eightyfive_semiprime_collapse
+#print axioms BinomialPredicates.example_factor_thirtyfive
+#print axioms BinomialPredicates.example_factor_twelve
+#print axioms BinomialPredicates.example_locate_seventyseven
+#print axioms BinomialPredicates.example_matrix_three_two
+#print axioms BinomialPredicates.example_walsh_twenty_sevenths

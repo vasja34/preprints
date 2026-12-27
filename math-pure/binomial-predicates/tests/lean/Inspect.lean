@@ -1,0 +1,389 @@
+import BinomialPredicates
+
+set_option pp.universes true
+set_option pp.fullNames true
+set_option pp.funBinderTypes true
+set_option format.width 200
+
+#print BinomialPredicates.extraMass
+#print axioms BinomialPredicates.extraMass
+#check BinomialPredicates.mass_monotone
+#print axioms BinomialPredicates.mass_monotone
+#check BinomialPredicates.mass_split_extra
+#print axioms BinomialPredicates.mass_split_extra
+#print BinomialPredicates.upperMass
+#print axioms BinomialPredicates.upperMass
+#check BinomialPredicates.divisor_mass_eq_base_add_upper
+#print axioms BinomialPredicates.divisor_mass_eq_base_add_upper
+#check BinomialPredicates.extra_mass_eq_upper
+#print axioms BinomialPredicates.extra_mass_eq_upper
+#check BinomialPredicates.minfac_dvd_upper_mass
+#print axioms BinomialPredicates.minfac_dvd_upper_mass
+#check BinomialPredicates.minfac_dvd_extra_mass
+#print axioms BinomialPredicates.minfac_dvd_extra_mass
+#check BinomialPredicates.boundary_formula
+#print axioms BinomialPredicates.boundary_formula
+#check BinomialPredicates.upper_mass_zero_iff
+#print axioms BinomialPredicates.upper_mass_zero_iff
+#check BinomialPredicates.prime_pow_dvd_upper_except
+#print axioms BinomialPredicates.prime_pow_dvd_upper_except
+#check BinomialPredicates.boundary_odd_iff
+#print axioms BinomialPredicates.boundary_odd_iff
+#check BinomialPredicates.boundary_even_iff
+#print axioms BinomialPredicates.boundary_even_iff
+#check BinomialPredicates.prime_square_collapse_iff
+#print axioms BinomialPredicates.prime_square_collapse_iff
+#check BinomialPredicates.semiprime_collapse_iff
+#print axioms BinomialPredicates.semiprime_collapse_iff
+#print BinomialPredicates.listMass
+#print axioms BinomialPredicates.listMass
+#check BinomialPredicates.list_mass_add
+#print axioms BinomialPredicates.list_mass_add
+#check BinomialPredicates.list_mass_const
+#print axioms BinomialPredicates.list_mass_const
+#check BinomialPredicates.list_mass_append
+#print axioms BinomialPredicates.list_mass_append
+#check BinomialPredicates.list_mass_le
+#print axioms BinomialPredicates.list_mass_le
+#check BinomialPredicates.list_mass_subset
+#print axioms BinomialPredicates.list_mass_subset
+#check BinomialPredicates.list_mass_transpose
+#print axioms BinomialPredicates.list_mass_transpose
+#print BinomialPredicates.signedResponse
+#print axioms BinomialPredicates.signedResponse
+#check BinomialPredicates.signed_response_le
+#print axioms BinomialPredicates.signed_response_le
+#print BinomialPredicates.MatrixReach
+#print axioms BinomialPredicates.MatrixReach
+#check BinomialPredicates.matrix_reach_le
+#print axioms BinomialPredicates.matrix_reach_le
+#check BinomialPredicates.signed_response_align
+#print axioms BinomialPredicates.signed_response_align
+#check BinomialPredicates.matrix_reach_iff
+#print axioms BinomialPredicates.matrix_reach_iff
+#check BinomialPredicates.matrix_weighted_bound
+#print axioms BinomialPredicates.matrix_weighted_bound
+#check BinomialPredicates.matrix_uniform_bound
+#print axioms BinomialPredicates.matrix_uniform_bound
+#print BinomialPredicates.intervalTaken
+#print axioms BinomialPredicates.intervalTaken
+#print BinomialPredicates.intervalOverlap
+#print axioms BinomialPredicates.intervalOverlap
+#check BinomialPredicates.interval_overlap_symm
+#print axioms BinomialPredicates.interval_overlap_symm
+#check BinomialPredicates.interval_row_total
+#print axioms BinomialPredicates.interval_row_total
+#check BinomialPredicates.interval_col_total
+#print axioms BinomialPredicates.interval_col_total
+#check BinomialPredicates.matrix_capacity_sharp
+#print axioms BinomialPredicates.matrix_capacity_sharp
+#check BinomialPredicates.row_diag_dom_kernel_trivial
+#print axioms BinomialPredicates.row_diag_dom_kernel_trivial
+#check BinomialPredicates.rank_two_has_nontrivial_kernel
+#print axioms BinomialPredicates.rank_two_has_nontrivial_kernel
+#check BinomialPredicates.packing_gap_three_two
+#print axioms BinomialPredicates.packing_gap_three_two
+#check BinomialPredicates.scalar_max_le_variation
+#print axioms BinomialPredicates.scalar_max_le_variation
+#check BinomialPredicates.discrete_variation_bound
+#print axioms BinomialPredicates.discrete_variation_bound
+#print BinomialPredicates.traceBill
+#print axioms BinomialPredicates.traceBill
+#print BinomialPredicates.CheapOracle
+#print axioms BinomialPredicates.CheapOracle
+#check BinomialPredicates.trace_bill_append
+#print axioms BinomialPredicates.trace_bill_append
+#check BinomialPredicates.trace_bill_le
+#print axioms BinomialPredicates.trace_bill_le
+#check BinomialPredicates.conditional_poly_cost
+#print axioms BinomialPredicates.conditional_poly_cost
+#print BinomialPredicates.ThresholdTree.directBill
+#print axioms BinomialPredicates.ThresholdTree.directBill
+#check BinomialPredicates.any_tree_direct_cost
+#print axioms BinomialPredicates.any_tree_direct_cost
+#check BinomialPredicates.pow_two_ge_succ
+#print axioms BinomialPredicates.pow_two_ge_succ
+#check BinomialPredicates.exp_beats_poly
+#print axioms BinomialPredicates.exp_beats_poly
+#check BinomialPredicates.sweep_sharp_crosses
+#print axioms BinomialPredicates.sweep_sharp_crosses
+#check BinomialPredicates.paid_ge_member
+#print axioms BinomialPredicates.paid_ge_member
+#check BinomialPredicates.locate_sharp_direct_cost
+#print axioms BinomialPredicates.locate_sharp_direct_cost
+#check BinomialPredicates.total_bill_ge_locate
+#print axioms BinomialPredicates.total_bill_ge_locate
+#check BinomialPredicates.semiprime_minfac
+#print axioms BinomialPredicates.semiprime_minfac
+#check BinomialPredicates.no_direct_poly
+#print axioms BinomialPredicates.no_direct_poly
+#check BinomialPredicates.pascal_coef_eq
+#print axioms BinomialPredicates.pascal_coef_eq
+#check BinomialPredicates.pascal_row_unit
+#print axioms BinomialPredicates.pascal_row_unit
+#check BinomialPredicates.pascal_row_jump
+#print axioms BinomialPredicates.pascal_row_jump
+#print BinomialPredicates.pascalRowPrefix
+#print axioms BinomialPredicates.pascalRowPrefix
+#check BinomialPredicates.pascal_row_mass
+#print axioms BinomialPredicates.pascal_row_mass
+#check BinomialPredicates.pascal_row_joint
+#print axioms BinomialPredicates.pascal_row_joint
+#print BinomialPredicates.diffStencil
+#print axioms BinomialPredicates.diffStencil
+#check BinomialPredicates.stencil_preserve
+#print axioms BinomialPredicates.stencil_preserve
+#check BinomialPredicates.stencil_invisible
+#print axioms BinomialPredicates.stencil_invisible
+#print BinomialPredicates.unitImpulse
+#print axioms BinomialPredicates.unitImpulse
+#check BinomialPredicates.stencil_separate
+#print axioms BinomialPredicates.stencil_separate
+#print BinomialPredicates.mulOneSub
+#print axioms BinomialPredicates.mulOneSub
+#print BinomialPredicates.applyShifts
+#print axioms BinomialPredicates.applyShifts
+#check BinomialPredicates.apply_shifts_support_hi
+#print axioms BinomialPredicates.apply_shifts_support_hi
+#check BinomialPredicates.apply_shifts_low
+#print axioms BinomialPredicates.apply_shifts_low
+#print BinomialPredicates.symPerturb
+#print axioms BinomialPredicates.symPerturb
+#check BinomialPredicates.sym_perturb_symm
+#print axioms BinomialPredicates.sym_perturb_symm
+#check BinomialPredicates.symmetric_perturbation_cancel
+#print axioms BinomialPredicates.symmetric_perturbation_cancel
+#print BinomialPredicates.Decodes
+#print axioms BinomialPredicates.Decodes
+#print BinomialPredicates.OnFibers
+#print axioms BinomialPredicates.OnFibers
+#check BinomialPredicates.decoder_iff
+#print axioms BinomialPredicates.decoder_iff
+#print BinomialPredicates.QueryTree
+#print axioms BinomialPredicates.QueryTree
+#print BinomialPredicates.QueryTree.run
+#print axioms BinomialPredicates.QueryTree.run
+#check BinomialPredicates.tree_adaptive_congr
+#print axioms BinomialPredicates.tree_adaptive_congr
+#print BinomialPredicates.walkMoves
+#print axioms BinomialPredicates.walkMoves
+#print BinomialPredicates.observeMoves
+#print axioms BinomialPredicates.observeMoves
+#check BinomialPredicates.path_trees_iff
+#print axioms BinomialPredicates.path_trees_iff
+#check BinomialPredicates.generators_on_fibers_iff
+#print axioms BinomialPredicates.generators_on_fibers_iff
+#print BinomialPredicates.QueryTree.depth
+#print axioms BinomialPredicates.QueryTree.depth
+#print BinomialPredicates.QueryTree.leaves
+#print axioms BinomialPredicates.QueryTree.leaves
+#check BinomialPredicates.query_tree_leaf_output
+#print axioms BinomialPredicates.query_tree_leaf_output
+#check BinomialPredicates.query_tree_leaf_bound
+#print axioms BinomialPredicates.query_tree_leaf_bound
+#print BinomialPredicates.partialCover
+#print axioms BinomialPredicates.partialCover
+#check BinomialPredicates.partial_cover_length
+#print axioms BinomialPredicates.partial_cover_length
+#check BinomialPredicates.partial_cover_mem
+#print axioms BinomialPredicates.partial_cover_mem
+#check BinomialPredicates.filter_subset_length
+#print axioms BinomialPredicates.filter_subset_length
+#check BinomialPredicates.probe_weighted_bound
+#print axioms BinomialPredicates.probe_weighted_bound
+#print BinomialPredicates.CostBound
+#print axioms BinomialPredicates.CostBound
+#print BinomialPredicates.PolyBound
+#print axioms BinomialPredicates.PolyBound
+#check BinomialPredicates.poly_bound_mono
+#print axioms BinomialPredicates.poly_bound_mono
+#check BinomialPredicates.poly_bound_subst
+#print axioms BinomialPredicates.poly_bound_subst
+#print BinomialPredicates.MachineModel
+#print axioms BinomialPredicates.MachineModel
+#print BinomialPredicates.iterStep
+#print axioms BinomialPredicates.iterStep
+#check BinomialPredicates.iter_step_add
+#print axioms BinomialPredicates.iter_step_add
+#check BinomialPredicates.iter_at_rest
+#print axioms BinomialPredicates.iter_at_rest
+#check BinomialPredicates.iter_padding
+#print axioms BinomialPredicates.iter_padding
+#check BinomialPredicates.visible_projection_bound
+#print axioms BinomialPredicates.visible_projection_bound
+#print BinomialPredicates.unitWalk
+#print axioms BinomialPredicates.unitWalk
+#check BinomialPredicates.unit_walk_eq
+#print axioms BinomialPredicates.unit_walk_eq
+#check BinomialPredicates.charge_exact_distance
+#print axioms BinomialPredicates.charge_exact_distance
+#print BinomialPredicates.AbstractTrace
+#print axioms BinomialPredicates.AbstractTrace
+#print BinomialPredicates.LocalSimulation
+#print axioms BinomialPredicates.LocalSimulation
+#print BinomialPredicates.simBudget
+#print axioms BinomialPredicates.simBudget
+#check BinomialPredicates.sim_budget_poly
+#print axioms BinomialPredicates.sim_budget_poly
+#check BinomialPredicates.sim_trajectory
+#print axioms BinomialPredicates.sim_trajectory
+#check BinomialPredicates.charge_simulate
+#print axioms BinomialPredicates.charge_simulate
+#print BinomialPredicates.QueryTrace
+#print axioms BinomialPredicates.QueryTrace
+#print BinomialPredicates.SearchPath
+#print axioms BinomialPredicates.SearchPath
+#print BinomialPredicates.askStep
+#print axioms BinomialPredicates.askStep
+#print BinomialPredicates.bisect
+#print axioms BinomialPredicates.bisect
+#print BinomialPredicates.sweepSharp
+#print axioms BinomialPredicates.sweepSharp
+#print BinomialPredicates.locateSharp
+#print axioms BinomialPredicates.locateSharp
+#print BinomialPredicates.sweepBounded
+#print axioms BinomialPredicates.sweepBounded
+#print BinomialPredicates.locateBounded
+#print axioms BinomialPredicates.locateBounded
+#print BinomialPredicates.TraceInRange
+#print axioms BinomialPredicates.TraceInRange
+#check BinomialPredicates.prepend_in_range
+#print axioms BinomialPredicates.prepend_in_range
+#check BinomialPredicates.bisect_spec
+#print axioms BinomialPredicates.bisect_spec
+#check BinomialPredicates.sweep_sharp_spec
+#print axioms BinomialPredicates.sweep_sharp_spec
+#check BinomialPredicates.locate_sharp_spec
+#print axioms BinomialPredicates.locate_sharp_spec
+#check BinomialPredicates.sweep_bounded_spec
+#print axioms BinomialPredicates.sweep_bounded_spec
+#check BinomialPredicates.locate_bounded_spec
+#print axioms BinomialPredicates.locate_bounded_spec
+#print BinomialPredicates.FactorResult
+#print axioms BinomialPredicates.FactorResult
+#print BinomialPredicates.runFactor
+#print axioms BinomialPredicates.runFactor
+#print BinomialPredicates.factorSharp
+#print axioms BinomialPredicates.factorSharp
+#check BinomialPredicates.size_mul_le
+#print axioms BinomialPredicates.size_mul_le
+#print BinomialPredicates.CorrectSharp
+#print axioms BinomialPredicates.CorrectSharp
+#check BinomialPredicates.run_factor_spec
+#print axioms BinomialPredicates.run_factor_spec
+#check BinomialPredicates.factor_sharp_complete
+#print axioms BinomialPredicates.factor_sharp_complete
+#check BinomialPredicates.factor_sharp_fac_complete
+#print axioms BinomialPredicates.factor_sharp_fac_complete
+#print BinomialPredicates.ThresholdTree
+#print axioms BinomialPredicates.ThresholdTree
+#print BinomialPredicates.ThresholdTree.eval
+#print axioms BinomialPredicates.ThresholdTree.eval
+#print BinomialPredicates.ThresholdTree.depthOn
+#print axioms BinomialPredicates.ThresholdTree.depthOn
+#print BinomialPredicates.ThresholdTree.maxDepth
+#print axioms BinomialPredicates.ThresholdTree.maxDepth
+#print BinomialPredicates.ThresholdTree.safeOn
+#print axioms BinomialPredicates.ThresholdTree.safeOn
+#print BinomialPredicates.ThresholdTree.leavesAtMost
+#print axioms BinomialPredicates.ThresholdTree.leavesAtMost
+#check BinomialPredicates.leaves_at_most_length
+#print axioms BinomialPredicates.leaves_at_most_length
+#check BinomialPredicates.eval_mem_leaves_at_most
+#print axioms BinomialPredicates.eval_mem_leaves_at_most
+#check BinomialPredicates.list_nodup_subset_length
+#print axioms BinomialPredicates.list_nodup_subset_length
+#print BinomialPredicates.ThresholdTree.spine
+#print axioms BinomialPredicates.ThresholdTree.spine
+#check BinomialPredicates.spine_step_lower
+#print axioms BinomialPredicates.spine_step_lower
+#check BinomialPredicates.leaves_at_most_lt_of_missing
+#print axioms BinomialPredicates.leaves_at_most_lt_of_missing
+#check BinomialPredicates.safe_bounded_lower
+#print axioms BinomialPredicates.safe_bounded_lower
+#check BinomialPredicates.safe_unbounded_lower
+#print axioms BinomialPredicates.safe_unbounded_lower
+#print BinomialPredicates.binomProbe
+#print axioms BinomialPredicates.binomProbe
+#print BinomialPredicates.divisorMass
+#print axioms BinomialPredicates.divisorMass
+#check BinomialPredicates.nonunit_lt_double_minfac
+#print axioms BinomialPredicates.nonunit_lt_double_minfac
+#check BinomialPredicates.binom_step
+#print axioms BinomialPredicates.binom_step
+#check BinomialPredicates.unit_step
+#print axioms BinomialPredicates.unit_step
+#check BinomialPredicates.divisor_jump
+#print axioms BinomialPredicates.divisor_jump
+#check BinomialPredicates.future_prime_dvd_mass
+#print axioms BinomialPredicates.future_prime_dvd_mass
+#check BinomialPredicates.staircase
+#print axioms BinomialPredicates.staircase
+#check BinomialPredicates.mass_below_minfac
+#print axioms BinomialPredicates.mass_below_minfac
+#check BinomialPredicates.mass_at_minfac
+#print axioms BinomialPredicates.mass_at_minfac
+#check BinomialPredicates.mass_bounds
+#print axioms BinomialPredicates.mass_bounds
+#check BinomialPredicates.mass_no_wrap
+#print axioms BinomialPredicates.mass_no_wrap
+#check BinomialPredicates.threshold_iff
+#print axioms BinomialPredicates.threshold_iff
+#print BinomialPredicates.Sensor
+#print axioms BinomialPredicates.Sensor
+#print BinomialPredicates.binomSensor
+#print axioms BinomialPredicates.binomSensor
+#print BinomialPredicates.facSensor
+#print axioms BinomialPredicates.facSensor
+#print BinomialPredicates.SafeValid
+#print axioms BinomialPredicates.SafeValid
+#check BinomialPredicates.binom_sensor_valid
+#print axioms BinomialPredicates.binom_sensor_valid
+#check BinomialPredicates.fac_sensor_all
+#print axioms BinomialPredicates.fac_sensor_all
+#check BinomialPredicates.fac_sensor_valid
+#print axioms BinomialPredicates.fac_sensor_valid
+#check BinomialPredicates.sensor_agreement
+#print axioms BinomialPredicates.sensor_agreement
+#print BinomialPredicates.jetTangent
+#print axioms BinomialPredicates.jetTangent
+#check BinomialPredicates.jet_congruence
+#print axioms BinomialPredicates.jet_congruence
+#check BinomialPredicates.split_factorial_safe
+#print axioms BinomialPredicates.split_factorial_safe
+#check BinomialPredicates.jet_decode
+#print axioms BinomialPredicates.jet_decode
+#print BinomialPredicates.f2Dot
+#print axioms BinomialPredicates.f2Dot
+#print BinomialPredicates.f2MulVec
+#print axioms BinomialPredicates.f2MulVec
+#print BinomialPredicates.f2Mul
+#print axioms BinomialPredicates.f2Mul
+#print BinomialPredicates.f2Id
+#print axioms BinomialPredicates.f2Id
+#check BinomialPredicates.f2_mul_vec_assoc
+#print axioms BinomialPredicates.f2_mul_vec_assoc
+#check BinomialPredicates.f2_mul_vec_id
+#print axioms BinomialPredicates.f2_mul_vec_id
+#check BinomialPredicates.walsh_round_recovery
+#print axioms BinomialPredicates.walsh_round_recovery
+#print BinomialPredicates.toUnsigned
+#print axioms BinomialPredicates.toUnsigned
+#print BinomialPredicates.toSigned
+#print axioms BinomialPredicates.toSigned
+#check BinomialPredicates.to_signed_to_unsigned
+#print axioms BinomialPredicates.to_signed_to_unsigned
+#print BinomialPredicates.bitAt
+#print axioms BinomialPredicates.bitAt
+#print BinomialPredicates.assembleBits
+#print axioms BinomialPredicates.assembleBits
+#check BinomialPredicates.assemble_bits_mod
+#print axioms BinomialPredicates.assemble_bits_mod
+#print BinomialPredicates.walshDecode
+#print axioms BinomialPredicates.walshDecode
+#check BinomialPredicates.walsh_exact_recovery
+#print axioms BinomialPredicates.walsh_exact_recovery
+#check BinomialPredicates.walsh_query_lower_bound
+#print axioms BinomialPredicates.walsh_query_lower_bound
+#check BinomialPredicates.gw_lift_distinguishes_two_pow
+#print axioms BinomialPredicates.gw_lift_distinguishes_two_pow

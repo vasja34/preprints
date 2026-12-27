@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ov22oLToqm4ePaWT1YGvpJNFloQKLwiuKtqxg7d/mK8=' 'sha256-pIjvFl8n3o8c7ojpIy5/Zm/AbSTBRY8dyvEEjwrHjq8='; style-src 'sha256-9lou6IfkxuYiSeRDJQt1o9Z2HIeFQz0tTDuo/kvCivk='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>The Clock That Catches a Coin Flip · Reader Lab</title>
+<style>* {box-sizing:border-box}
+[hidden],html:not(.ready) .live,.ready .static,.ready #fallback {display:none!important}
+body,h1,h2,h3,p {margin:0}
+body {overflow-wrap:anywhere;font-variant-numeric:lining-nums}
+.skip {position:absolute;left:12px;top:-99px;padding:5px;background:white}
+.skip:focus {top:8px}
+:focus-visible {outline:3px solid #a63d17;outline-offset:3px}
+section:focus {outline:none}
+section {padding:clamp(28px,4vw,55px) 0;border-bottom:1px solid var(--rule)}
+section:first-child {padding-top:clamp(15px,2.6vw,38px)}
+h2 {font:normal clamp(1.82rem,3.1vw,2.7rem)/1.09 var(--serif);letter-spacing:-.024em;margin:.28em 0 .68em;text-wrap:balance}
+h3 {font:normal 1.48rem/1.2 var(--serif);margin:1em 0 .5em}
+h3:first-child {margin-top:0}
+p {max-width:69ch;margin:0 0 1em}
+p:last-child {margin-bottom:0}
+.kicker,.cap {font-size:.75rem;color:var(--plum);font-weight:690;letter-spacing:.116em;text-transform:uppercase;margin:0}
+.cap {display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;color:#a9eadb;margin-bottom:13px}
+.cap span+span {color:#c4d9e5;font-weight:500}
+.lab-opening>*,.two>*,.aside>* {min-width:0}
+.first-instrument,.instrument {padding:clamp(14px,1.85vw,26px);font-size:.93rem}
+.first-instrument svg {max-width:520px;width:100%;display:block;margin:14px auto 9px}
+.first-instrument :focus-visible {outline-color:#fff8cc}
+.first-instrument {background:#112f40;color:#fffdf6}
+#answer {font-variant-numeric:tabular-nums;color:#f4f4ef;margin:.4rem 0 .9rem;min-height:2.9em}
+.two,.aside {display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);gap:5%;align-items:start}
+.aside {grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);border-top:1px solid var(--rule);padding-top:20px;margin-top:24px}
+.aside b,.task b {color:#196268}
+.go {font-size:.91rem;line-height:2;font-weight:520}
+.task {padding:.9em 1em;border-left:3px solid #196e70;background:#e6f0ee;color:#183c41}
+.instrument {background:#fffefa;border:1px solid var(--rule);border-top:3px solid #244d88;min-width:0}
+button,input,select {max-width:100%;font:inherit;cursor:pointer;color:inherit}
+button,select {min-height:42px;padding:6px 10px;font-size:.92rem;border:1px solid #8999a3;background:#fff;border-radius:4px}
+select {display:block;min-width:4rem;color:#112f40;font-weight:540;margin-top:3px;letter-spacing:0}
+button {color:var(--blue);font-weight:570}
+button:hover:enabled {background:#deebf1}
+button:disabled,select:disabled {cursor:default;opacity:.64}
+button[data-action="reset"] {background:transparent;text-decoration:underline;text-underline-offset:.25em;border-color:transparent;font-weight:450}
+.tools {display:flex;align-items:flex-end;gap:.56rem;flex-wrap:wrap;margin:0 0 15px}
+.tools:last-child {margin-bottom:0}
+.tools label {font-size:.78rem;font-weight:600;max-width:100%;letter-spacing:.025em}
+.first-instrument select {border-color:#93becf;background:#f4fafa}
+.first-instrument button {color:#e6f5fa;border-color:#8cabb9;background:transparent}
+.first-instrument button:first-child {color:#0b3243;border-color:#a9eadb;background:#a9eadb}
+.first-instrument button:hover:enabled {color:#112f40;background:white}
+.first-instrument label {color:#d2e3e9}
+.duos {display:flex;align-items:flex-start;gap:8px 16px;flex-wrap:wrap}
+.duos .tools {padding-left:9px;margin:0 0 8px;border-left:3px solid #244d88}
+.duos .tools+.tools {border-left:3px dashed #71426e}
+code,.strip,.groups,.before,.after,.cells {font-family:"DejaVu Sans Mono",monospace;font-size:.94em;letter-spacing:.015em}
+.before {color:#244d88;border-bottom:2px solid}
+.after {color:#71426e;border-bottom:2px dashed}
+.readout {font-variant-numeric:tabular-nums;margin:15px 0 1em}
+.readout:last-child {margin-bottom:0}
+table {border-collapse:collapse;text-align:left;width:100%;margin:.9em 0;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td {padding:.43em .48em;border-bottom:1px solid #d6d3cd;vertical-align:middle}
+thead th {border-top:1px solid #536777;border-bottom-color:#536777;font-size:.84rem;color:#30516a}
+tbody th {font-weight:540}
+th:first-child,td:first-child {padding-left:0}
+td:last-child {padding-right:0}
+.note {border-left:3px solid #244d88;background:#edf2f8;padding:.74em .9em;margin:.85em 0;line-height:1.62}
+.note:last-child {margin-bottom:0}
+.warn {background:#fbede8;color:#632e25;border-color:#963b26;border-left-style:dashed}
+.pass {background:#e6f0ee;color:#154f4b;border-color:#196e70}
+.strip {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;text-align:center}
+.strip.nines {grid-template-columns:repeat(3,minmax(0,1fr))}
+.strip>div {padding:5px 0;background:#ecf2fa;border-bottom:2px solid #244d88}
+.strip>.active {outline:2px dashed #71426e;background:#f6edf4;color:#62335d}
+.cells {display:flex;flex-wrap:wrap;gap:5px}
+.cells span {padding:4px 9px;border-radius:4px}
+.alone {border:2px solid #71426e;background:#f6edf4}
+.other {border:2px dashed #196e70;background:#e6f0ee}
+.groups {margin:.8em 0}
+.group {display:flex;align-items:center;gap:3px;flex-wrap:wrap;padding:4px 0 4px 9px;border-top:1px solid #d9d8d5;border-left:3px solid #196e70}
+.group.miss {border-left:3px dashed #963b26;background:#fbede8}
+.group b {width:1.3em}
+.group label {display:flex;gap:6px;align-items:center;min-height:40px;margin-right:5px;cursor:pointer;padding:0 5px}
+.group input {margin:0;width:18px;height:18px;accent-color:#196e70}
+.group input:checked+span {font-weight:700;color:#17525d;text-decoration:underline;text-underline-offset:4px}
+html:not(.ready) .group {border-left:1px solid #8999a3}
+#fork,.branch {margin:12px 0}
+footer {font-size:.89rem;padding:32px 0 56px}
+@media screen and (max-width:1110px) {
+  .lab-opening .first-instrument {max-width:680px;width:100%;margin:auto}
+  .two,.aside {grid-template-columns:minmax(0,1fr);gap:14px}
+  .prompt p,.aside p {max-width:79ch}
+  .instrument {max-width:720px;width:100%;margin:auto}
+}
+@media screen and (max-width:570px) {
+  .two,.aside {gap:12px}
+  .strip {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .instrument,.first-instrument {padding:12px}
+  .readout table,thead th {font-size:.8rem}
+  th,td {padding:6px 3px}
+  .tools {gap:6px}
+  .tools label {font-size:.75rem}
+  select,button {font-size:.86rem;padding:5px 7px}
+  .tools select {min-width:3.5rem}
+  .kicker,.cap {font-size:.69rem}
+  #answer {font-size:.9rem}
+}
+@media screen and (max-width:410px) {
+  .first-instrument svg {width:calc(100% + 12px);margin-inline:-6px}
+  .readout table thead {display:none}
+  .readout tr {display:flex;flex-direction:column;padding:5px 0;border-bottom:1px solid var(--rule)}
+  .readout td,.readout th {padding:1px 0;border:0;display:grid;grid-template-columns:40% minmax(0,1fr);gap:4px}
+  .readout td:before,.readout th:before {content:attr(data-title);font-weight:620;color:var(--blue)}
+}
+@page {size:A4;margin:15mm 17mm}
+@media print {
+  :root {--ink:#192b36;--rule:#c4ccce;--blue:#184e70;--plum:#943d2b;--serif:Georgia,serif}
+  body {font:10.5pt/1.34 Georgia,serif;color:#132430}
+  header,.rail,.skip,.paths-in,.tools,.live button,button,.group input,select {display:none!important}
+  .lab-opening,.two,.aside {display:block}
+  section,section:first-child {padding:4mm 0 0;border:0;break-before:page}
+  section:first-child {break-before:auto}
+  h1 {font:normal 27pt/1.1 Georgia,serif;margin:.45em 0}
+  h2 {font:normal 20pt/1.15 Georgia,serif}
+  h3 {font-size:14pt}
+  .task,.instrument,.aside,.first-instrument {padding:1.5mm 0;margin:2mm 0;font-size:10.5pt;background:white;color:#132430;border:0}
+  .first-instrument svg {margin:0;width:105mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .cap {display:none}
+  #answer {color:#132430;min-height:0}
+  p,.aside p {max-width:none;margin-bottom:.65em}
+  .readout,table,.note,.group,.strip,svg {break-inside:avoid;font:inherit;margin:.4em 0}
+  #ranks .two {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:4mm}
+  #ranks .instrument,#ranks .readout {margin:0;padding:0}
+  #ranks table,#ranks thead th {font-size:9pt}
+  #ranks h3 {font-size:12pt}
+  #ranks th,#ranks td {padding:1mm}
+  .groups {display:grid;grid-template-columns:1fr 1fr}
+  .group {padding:0 0 0 4px}
+  .group label {min-height:1.45em}
+  .group input:checked+span:after {content:" ✓"}
+  .note {padding:1.5mm 2mm}
+  h2,h3,.go,.kicker {break-after:avoid}
+  .go,footer {font:9pt/1.3 Georgia,serif}
+  footer {padding:4mm 0}
+  a {color:#184e70;text-decoration:none}
+}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="four-quantum-channels-companion.pdf">Companion <span>PDF</span></a>
+   <a href="four-quantum-channels.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="One tick"><span aria-hidden="true">01</span><b>One tick</b></a>
+ <a href="#pairs" title="Two trips"><span aria-hidden="true">02</span><b>Two trips</b></a>
+ <a href="#carry" title="The carry"><span aria-hidden="true">03</span><b>The carry</b></a>
+ <a href="#columns" title="Same rows"><span aria-hidden="true">04</span><b>Same rows</b></a>
+ <a href="#ranks" title="Joint ranks"><span aria-hidden="true">05</span><b>Joint ranks</b></a>
+ <a href="#identify" title="Two reads"><span aria-hidden="true">06</span><b>Two reads</b></a>
+ <a href="#addresses" title="Seven groups"><span aria-hidden="true">07</span><b>Seven groups</b></a>
+ <a href="#independence" title="Whose coin?"><span aria-hidden="true">08</span><b>Whose coin?</b></a>
+ <a href="#limits" title="Exact limits"><span aria-hidden="true">09</span><b>Exact limits</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">01 &nbsp; Eight labels · Three switches</p>
+   <h1 id="title">Does one tick change the odds?</h1>
+   <p class="standfirst">A clock goes from 0 to 7 and back to 0. Compare two trips, 0 to 5 and 1 to 6. Each goes five steps. Which is more likely?</p>
+   <p class="guide-note">Write the start and target with switches worth 4, 2 and 1. So 5 is <b>101</b>. Each switch draws once from its own four equally likely tickets. One says flip and three say stay. Predict how many of the 64 ticket triples take 0 to 5. Advance <em>both</em> ends one tick. How many take 1 to 6?</p>
+   <div class="paths-in"><a href="#pairs">Try two trips at once</a><a href="#ranks">Find the absolute shtuka</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Count winning tickets">
+   <div class="cap"><span>Trip recorder</span><span>base two</span></div>
+   <div class="live tools"><label>Start<select id="start" data-key="start" ><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label><label>Target<select id="end" data-key="end" ><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label><label>Flip chance<select id="coin" data-key="coin" ><option value="1">1 / 4</option><option value="2">1 / 2</option><option value="3">3 / 4</option><option value="0">0</option><option value="4">1</option></select></label></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 217" role="img" aria-labelledby="ticketTitle ticketDesc" id="ticketChart">
+<title id="ticketTitle">One tick, three independent switches</title>
+<desc id="ticketDesc">Before the tick 000 to 101 needs flip, stay, flip and wins 3 of 64. After the tick 001 to 110 needs three flips and wins 1 of 64.</desc>
+<rect width="384" height="217" fill="#112f40" rx="4"/>
+<g font-family="system-ui,sans-serif" text-anchor="middle" fill="#fffdf6">
+ <g font-size="12" fill="#c4d9e5"><text x="50" y="17">Trip</text><text x="127" y="17">4</text><text x="192" y="17">2</text><text x="257" y="17">1</text><text x="334" y="17">Chance</text></g>
+ <g transform="translate(0 26)">
+  <rect x="2" y="0" width="380" height="75" fill="none" stroke="#97dbff" stroke-width="1.6" rx="5"/>
+  <g fill="#97dbff"><text x="50" y="21" font-weight="600" font-size="13">Before</text>
+   <text id="trip0" x="50" y="50" font-size="15" font-family="monospace">000→101</text>
+   <text id="chance0" x="334" y="45" font-size="22" font-family="Georgia,serif">3/64</text></g>
+  <g transform="translate(127 0)" fill="#112f40">
+   <rect id="tile00" x="-25" y="11" width="50" height="53" rx="4" fill="#ffcabe"/>
+   <text id="op00" y="31" font-size="13">Flip</text>
+   <text id="ways00" y="53" font-size="17" font-weight="600">1</text>
+  </g>
+  <g transform="translate(192 0)" fill="#112f40">
+   <rect id="tile01" x="-25" y="11" width="50" height="53" rx="4" fill="#a9eadb"/>
+   <text id="op01" y="31" font-size="13">Stay</text>
+   <text id="ways01" y="53" font-size="17" font-weight="600">3</text>
+  </g>
+  <g transform="translate(257 0)" fill="#112f40">
+   <rect id="tile02" x="-25" y="11" width="50" height="53" rx="4" fill="#ffcabe"/>
+   <text id="op02" y="31" font-size="13">Flip</text>
+   <text id="ways02" y="53" font-size="17" font-weight="600">1</text>
+  </g>
+  <g font-size="14"><text x="159" y="43">×</text><text x="224" y="43">×</text></g>
+ </g>
+ <g transform="translate(0 112)">
+  <rect x="2" y="0" width="380" height="75" fill="none" stroke="#f3b6e0" stroke-width="1.6" stroke-dasharray="6 4" rx="5"/>
+  <g fill="#f3b6e0"><text x="50" y="21" font-weight="600" font-size="13">After</text>
+   <text id="trip1" x="50" y="50" font-size="15" font-family="monospace">001→110</text>
+   <text id="chance1" x="334" y="45" font-size="22" font-family="Georgia,serif">1/64</text></g>
+  <g transform="translate(127 0)" fill="#112f40">
+   <rect id="tile10" x="-25" y="11" width="50" height="53" rx="4" fill="#ffcabe"/>
+   <text id="op10" y="31" font-size="13">Flip</text>
+   <text id="ways10" y="53" font-size="17" font-weight="600">1</text>
+  </g>
+  <g transform="translate(192 0)" fill="#112f40">
+   <rect id="tile11" x="-25" y="11" width="50" height="53" rx="4" fill="#ffcabe"/>
+   <text id="op11" y="31" font-size="13">Flip</text>
+   <text id="ways11" y="53" font-size="17" font-weight="600">1</text>
+  </g>
+  <g transform="translate(257 0)" fill="#112f40">
+   <rect id="tile12" x="-25" y="11" width="50" height="53" rx="4" fill="#ffcabe"/>
+   <text id="op12" y="31" font-size="13">Flip</text>
+   <text id="ways12" y="53" font-size="17" font-weight="600">1</text>
+  </g>
+  <g font-size="14"><text x="159" y="43">×</text><text x="224" y="43">×</text></g>
+ </g>
+ <text id="perWindow" x="192" y="209" font-size="13" fill="#d8e7ee">1 flip ticket and 3 stay tickets per switch</text>
+</g>
+</svg>
+   <div id="answer" role="status">3 of 64 before, 1 of 64 after. The middle switch now flips.</div>
+   <div class="live tools"><button type="button" data-action="tick" >Advance one tick</button><button type="button" data-action="fair" >Fair coins</button><button type="button" data-action="reset" aria-label="Reset one tick">Reset</button></div>
+  </div>
+ </div>
+ <div class="aside"><p><b>By hand.</b> The first trip <span class="before">000 → 101</span> needs flip, stay, flip. It wins 1 × 3 × 1 = 3 triples. Look at the carry in 101 + 1 = 110. The middle switch changes its job. Now <span class="after">001 → 110</span> needs three flips, just 1 triple. Both trips cover five steps. Distance misses the difference.</p>
+ <p><b>Make it harder.</b> With equal odds of staying and flipping, every single trip wins 8 of 64. Try asking about two trips that have to share a pattern. This will test a hidden part of a quantum device. The theorem says that only four channels pass <em>every</em> such entry comparison on this dial when we use independent copies of the same device.</p></div>
+ <p class="go"><a href="four-quantum-channels-companion.pdf#page=1">Start on paper</a> · <a href="four-quantum-channels.pdf#page=4">Theorem 4.2</a> · <a href="#limits">What the comparison assumes</a></p>
+ <p id="fallback">The controls need JavaScript. You can follow the worked cases here and vary the inputs on the <a href="four-quantum-channels-companion.pdf#page=8">paper worksheet</a>.</p>
+</section>
+<section id="pairs" tabindex="-1" aria-labelledby="h1">
+ <p class="kicker">02 &nbsp; Two trips</p>
+ <h2 id="h1">Can one pattern serve both trips?</h2>
+ <div class="two">
+ <div class="prompt"><p>A fixed flip moves a row and a column of a matrix together. To get the entry at output <i>a,b</i> from a single 1 at input <i>i,j</i>, ask for <i>i → a</i> and <i>j → b</i> with one common flip pattern. Each bit has its own coin. Compare the two patterns before multiplying anything.</p>
+ <p class="task">Predict the effect of the carry at 3 → 4. Change the second trip freely or try the four-label dial. Can it catch a fair flip?</p>
+ <p>For 2 → 0 and 3 → 1 both need 010. After the tick they need 010 and 110. The fair answer falls from 1/8 to zero. On four labels that first pattern is just 10. It always goes to the opposite label. All 256 entry comparisons tie there.</p>
+ <p>The single off-diagonal 1 is a computational input. It cannot by itself be a quantum state.</p><p class="go"><a href="four-quantum-channels.pdf#page=17">See the two failures</a></p></div>
+ <div class="instrument"><div class="live tools"><label>Labels<select id="level" data-key="level" ><option value="8">8</option><option value="4">4</option></select></label><label>Flip chance<select id="twoCoin" data-key="twoCoin" ><option value="1">1 / 4</option><option value="2">1 / 2</option><option value="3">3 / 4</option><option value="0">0</option><option value="4">1</option></select></label><button type="button" data-action="second" >Try 1 → 2 and 4 → 7</button><button type="button" data-action="reset" aria-label="Reset two trips">Reset</button></div>
+ <div class="live duos"><div class="live tools"><label>From i<select id="pi" data-key="pi" ><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label><label>To a<select id="pa" data-key="pa" ><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label></div><div class="live tools"><label>From j<select id="pj" data-key="pj" ><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label><label>To b<select id="pb" data-key="pb" ><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label></div></div>
+ <div class="live readout " id="together" aria-live="polite" aria-atomic="true"></div>
+ <div class="static"><p>Before, both trips need stay, flip, stay. After, the first trip needs to keep the leading bit and the second must flip it. No ticket can do both.</p></div>
+ <h3>Check every address</h3>
+ <p>The scan uses the same dial and coin. It advances all four names together. Count unequal coefficients, including the ones between different basis labels.</p>
+ <div class="live readout " id="pairScan" aria-live="polite" aria-atomic="true"></div>
+ <p class="static">With fair coins all 64 ordinary trips tie on eight labels. Of 4,096 addresses, 384 fail. On four labels none fail. Try 0 → 1 and 2 → 3 on the larger dial.</p></div></div>
+</section>
+<section id="carry" tabindex="-1" aria-labelledby="h2">
+ <p class="kicker">03 &nbsp; The carry</p>
+ <h2 id="h2">Can a clock move just two labels?</h2>
+ <div class="two">
+ <div class="prompt"><p>Moving the same digit positions in four names just reorders identical-device factors. Combine that freedom with the tick. Can you swap 000 and 001 while fixing the other six words?</p>
+ <p class="task">Follow 2 as well as 0 through each step. Predict who moves. Then change the leading two bits of the edge or use a square of three-valued digits.</p>
+ <p>For prefix 00, turn back two ticks, move the last bit to the front, tick once and undo the rotation. Other prefixes use the same trick between two toggles of the prefix bits. Such toggles come from a four-tick move and a change of bit positions.</p>
+ <p>On the square, lower the final digit modulo three and tick. Only words ending in 0 move. For example, 20 → 22 → 00 but 21 → 20 → 21.</p><p class="go"><a href="four-quantum-channels.pdf#page=9">How a carry isolates a move</a></p></div>
+ <div class="instrument"><div class="live tools"><label>Board<select id="board" data-key="board" ><option value="8">8 · Binary cube</option><option value="9">9 · Ternary square</option></select></label><label>Prefix<select id="prefix" data-key="prefix" ><option value="0">00</option><option value="1">01</option><option value="2">10</option><option value="3">11</option></select></label><label>Track label<select id="follow" data-key="follow" ><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label></div><div class="live tools"><button type="button" data-action="prev" >Back a step</button><button type="button" data-action="next" >Next step</button><button type="button" data-action="finish" >See result</button><button type="button" data-action="reset" aria-label="Reset the carry">Reset</button></div><div class="live readout " id="route" aria-live="polite" aria-atomic="true"></div><div class="static"><h3>Trace in ordinary numbers</h3><p>0 → 6 → 3 → 4 → 1<br>1 → 7 → 7 → 0 → 0<br>2 → 0 → 0 → 1 → 2</p><p>Check 3 through 7 in the <a href="four-quantum-channels-companion.pdf#page=4">complete table</a>. For the square try 10, 11 and 12. Only 10 moves.</p></div>
+ <p>On the cube, moving this exchange to every edge gives every permutation. On the square the proof needs only enough permutations to match four names.</p></div></div>
+</section>
+<section id="columns" tabindex="-1" aria-labelledby="h3">
+ <p class="kicker">04 &nbsp; Same rows</p>
+ <h2 id="h3">Why can all nonzero entries have only one value?</h2>
+ <div class="two">
+ <div class="prompt"><p>Choose a column <i>x = abij</i> and a device. Put two copies of the column next to an all-zero column. Now replace the middle column by zeros. Which rows remain equal?</p>
+ <p class="task">Predict both products for 0101. Try each survivor, then the half-sum of identity and dephasing. Check whether one successful comparison proves acceptance.</p>
+ <p>The first column already decides every tie. If the full test passes, the products agree. With <i>w = T(0000)</i> this says T(x)²w = T(x)w². Some column <i>u</i> must be nonzero by trace. Comparing uuu and uu0 gives T(u)³ = T(u)²w, so w is nonzero. Cancel to get T(x) = 0 or w.</p>
+ <p>Keeping an off-diagonal output from two trips requires both ordinary trips to be possible. Together with trace and the product rule this leaves identity, dephasing, mixed replacement and uniform replacement.</p><p class="go"><a href="four-quantum-channels.pdf#page=11">The common value and its support</a></p></div>
+ <div class="instrument"><div class="live tools"><label>Device or control<select id="map" data-key="map" ><option value="I">I · Identity</option><option value="D">D · Dephase</option><option value="M">M · Mixed</option><option value="U">U · Uniform</option><option value="F">F · Fair flip</option><option value="B">One-in-four flip</option><option value="H">Half identity, half dephase</option><option value="T">Transpose (fails CP)</option></select></label><label>Column<select id="column" data-key="column" ><option value="0">0000</option><option value="1">0001</option><option value="2">0010</option><option value="3">0011</option><option value="4">0100</option><option value="5">0101</option><option value="6">0110</option><option value="7">0111</option><option value="8">1000</option><option value="9">1001</option><option value="10">1010</option><option value="11">1011</option><option value="12">1100</option><option value="13">1101</option><option value="14">1110</option><option value="15">1111</option></select></label><button type="button" data-action="reset" aria-label="Reset same rows">Reset</button></div><div class="live readout " id="arrays" aria-live="polite" aria-atomic="true"></div><div class="static"><p>Read down the columns. For 0101 the four rows 000, 110, 000, 110 turn into 000, 100, 000, 100. Both have a = i, b = j and a ≠ b.</p><p>The half-sum gives T(x) = 1/2 with w = 1, hence 1/4 versus 1/2. For the fair flip both products are 1/8. The two-trip test still rejects it.</p></div>
+ <h3>The complete eight-label scan</h3><p>One address has four word labels. Seek the first failure with j changing fastest, then i, b and a. One match may hide other failures.</p><div class="live readout " id="mapScan" aria-live="polite" aria-atomic="true"></div><p>Transpose passes the equalities. Its Choi matrix has a negative eigenvalue, so complete positivity (CP) excludes it.</p></div></div>
+</section>
+<section id="ranks" tabindex="-1" aria-labelledby="h4">
+ <p class="kicker">05 &nbsp; Joint ranks</p>
+ <h2 id="h4">What does the absolute shtuka measure?</h2>
+ <div class="two">
+ <div class="prompt"><p>Mark an ordered block on the numerical absolute shtuka Ω′. Its words are equally likely. Pick two names. For each outcome ask whether it is the first name and whether it is the second. Group equal pairs of answers <em>before</em> taking one rank. Two separate ranks would always agree.</p>
+ <p class="task">At eight labels, ask twice about 0, then about 0 and 1. Predict which grouping has the greater rank. Keep the threshold at 1. Now change b from 5 to 6 in (5,5,0,0). Which device notices?</p>
+ <p>A group of size c among m labels contributes −(c/m) log(c/m) to the entropy H. Sum over nonempty groups. At the chosen prime the rank equals the Gaussian probability of reaching t/√H or more. Changing the prime leaves it fixed. The displayed decimals are rounded. Decisions use exact splits at positive t.</p>
+ <p><b>Use low for equal.</b> Identity needs ai and bj low. Dephasing also needs ij low. Return 1 when the condition holds. Mixed needs ij and ab low, uniform just ij. Return 1/m for either replacement when its condition holds. Each failed condition gives 0.</p>
+ <p>Four comparisons determine the entries of the four <em>known</em> formulas. To test an unknown device compare its supplied products at all addresses with identical readings. Two product values in one box disprove the condition. No rank tells us the unknown device.</p>
+ <p><a href="four-quantum-channels.pdf#page=5">How Ω′ supplies the same rank at each prime</a> · <a href="four-quantum-channels-companion.pdf#page=6">Group the eight labels by hand</a></p><p class="go"><a href="four-quantum-channels.pdf#page=7">Theorem 5.9 · One prime suffices</a></p></div>
+ <div class="instrument"><div class="live tools"><label>Words m<select id="size" data-key="size" ><option value="8">8</option><option value="9">9</option><option value="3">3</option><option value="2">2</option></select></label><label>Prime<select id="prime" data-key="prime" ><option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="7">7</option></select></label><label>Threshold t<select id="threshold" data-key="threshold" ><option value="1">1</option><option value="2">2</option><option value="0">0</option></select></label></div><div class="live tools"><label>a<select id="slot0" data-key="slot0" ><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label><label>b<select id="slot1" data-key="slot1" ><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label><label>i<select id="slot2" data-key="slot2" ><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label><label>j<select id="slot3" data-key="slot3" ><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label><button type="button" data-action="changeB" >Set b to 6</button><button type="button" data-action="reset" aria-label="Reset joint ranks">Reset</button></div><div class="live readout " id="readings" aria-live="polite" aria-atomic="true"></div><div class="static"><p>At m = 8, t = 1, groups 1 + 7 give 0.05164037 and 1 + 1 + 6 give 0.12182127. Mark equality as low, difference as high.</p>
+ <p>Read ai, bj, ij, ab. The tuple (5,5,0,0) gives high, high, low, low. Changing b to 6 changes only ab. Mixed drops from 1/8 to 0. Uniform stays at 1/8. Both identity and dephasing give 0 twice.</p>
+ <p>At t = 0 all readings are 1/2. At m = 2 both partitions have sizes 1 + 1. Neither case separates equality.</p></div>
+ <h3>Can we omit one pair?</h3>
+ <p>Use any three distinct names 0, 1, 2. The two addresses agree on every other comparison, even aj and bi. Test each omission.</p>
+ <div class="live tools"><label>Hide<select id="omit" data-key="omit" ><option value="ab">ab</option><option value="ai">ai</option><option value="bj">bj</option><option value="ij">ij</option></select></label></div><div class="live readout " id="omission" aria-live="polite" aria-atomic="true"></div>
+ <p class="static">1100 and 1200 differ only in ab, yet mixed gives 1/m and 0. For ai try 0101 and 0121. For bj try 0101 and 0102. For ij try 0011 and 0012.</p>
+ <h3>Try the boxes on a device</h3><p>Use eight labels at the chosen prime and threshold 1. Make one box per four-reading pattern. Test each supplied product against the first in its box.</p>
+ <div class="live tools"><label>Eight-label device<select id="rankMap" data-key="rankMap" ><option value="I">I · Identity</option><option value="D">D · Dephase</option><option value="M">M · Mixed</option><option value="U">U · Uniform</option><option value="F">F · Fair flip</option><option value="B">One-in-four flip</option><option value="H">Half identity, half dephase</option></select></label></div><div class="live readout " id="bucket" aria-live="polite" aria-atomic="true"></div>
+ <p class="static">The one-in-four flip has the same readings on 5500 and 6611, but gives 3/64 and 1/64. The mixed replacement gives 1/8 on both.</p></div></div>
+</section>
+<section id="identify" tabindex="-1" aria-labelledby="h5">
+ <p class="kicker">06 &nbsp; Two reads</p>
+ <h2 id="h5">How many questions name the device?</h2>
+ <div class="two">
+ <div class="prompt"><p>The device is hidden. This time ask for an exact coefficient of its original two-label table. An address abij gives the output entry in row a, column b from the matrix with a single 1 in row i, column j.</p>
+ <p class="task">Trust the promise that the device is one of the four. Predict what 0000 can tell you. Choose the next question <em>after</em> the answer. Then try the trap, which breaks the promise.</p>
+ <p>Identity keeps all entries. Dephasing erases the off-diagonal ones. Both replacements use only the input trace. Mixed prepares 1/2 on the diagonal and zero elsewhere. Uniform prepares 1/2 everywhere, the pure uniform superposition.</p>
+ <p>One query can give only 0, 1/2 or 1 on this list. If both addresses are fixed in advance, separating the first two devices and the last two can leave dephasing tied with mixed. Three fixed reads suffice.</p><p class="go"><a href="four-quantum-channels.pdf#page=15">Theorem 11.1 · Why questions adapt</a></p></div>
+ <div class="instrument"><div class="live tools"><button type="button" data-action="deal" >Deal a hidden device</button><button type="button" data-action="trap" >Try the trap</button><button type="button" data-action="reset" aria-label="Reset two reads">Reset</button></div><div class="live branch"><button type="button" id="first" data-action="first">Read 0000</button>
+ <div id="fork" aria-live="polite"></div><div class="live tools"><button type="button" data-action="left" >Read 0101</button><button type="button" data-action="right" >Read 0100</button><button type="button" data-action="reveal" >Reveal device</button></div></div>
+ <div class="static"><p>Ask 0000. If 1, ask 0101. A 1 gives identity, a 0 dephasing. If 1/2, ask 0100. A 0 gives mixed, a 1/2 uniform.</p></div>
+ <p>On a 1 at 0000 read 0101. On a 1/2 read 0100. The first branch separates identity from dephasing. The second separates mixed from uniform.</p>
+ <p><b>Trap to check on paper.</b> The fair flip answers 1/2 and 0 at 0000 and 0100. The tree says mixed. At 0101 it answers 1/2, which none of the four can give there.</p></div></div>
+</section>
+<section id="addresses" tabindex="-1" aria-labelledby="h6">
+ <p class="kicker">07 &nbsp; Seven groups</p>
+ <h2 id="h6">Can fourteen answers leave a gap?</h2>
+ <div class="two">
+ <div class="prompt"><p>Now the device can be any quantum channel on two labels. A read costs one even for a complex answer. Choose a set of addresses in advance. Can its answers decide membership for every channel?</p>
+ <p class="task">Leave out 0101 and 1010. Predict the outcome. Can seven well-chosen checks do better? Change any set by hand. For a missed group compare mixed with the displayed second channel.</p>
+ <p>In groups 1 to 4 each pair gives conjugate values. In groups 5 and 6 each pair sums to one. For group 7, swapping the input digits gives a conjugate and switching the repeated output digit changes the sign. One observation per group determines all entries.</p>
+ <p>Exactly 2⁶ × 4 = 256 minimum sets work. More generally one needs (d⁴ − d)/2 exact queries in the worst case, even with adaptive choices. An adversary can answer like mixed and change unseen entries afterwards.</p><p class="go"><a href="four-quantum-channels.pdf#page=17">Which sets decide membership?</a></p></div>
+ <div class="instrument"><div class="live tools"><button type="button" data-action="seven" >Seven sufficient</button><button type="button" data-action="fourteen" >Fourteen with a gap</button><button type="button" data-action="sheet" >Worksheet</button><button type="button" data-action="clear" >Clear</button><button type="button" data-action="reset" aria-label="Reset seven groups">Reset</button></div><div class="groups"><div class="group" role="group" aria-label="Group 1"><b>1</b><label><input class="live" type="checkbox" value="0100" id="q0100"><span>0100</span></label><label><input class="live" type="checkbox" value="1000" id="q1000"><span>1000</span></label></div>
+<div class="group" role="group" aria-label="Group 2"><b>2</b><label><input class="live" type="checkbox" value="0101" id="q0101"><span>0101</span></label><label><input class="live" type="checkbox" value="1010" id="q1010"><span>1010</span></label></div>
+<div class="group" role="group" aria-label="Group 3"><b>3</b><label><input class="live" type="checkbox" value="0110" id="q0110"><span>0110</span></label><label><input class="live" type="checkbox" value="1001" id="q1001"><span>1001</span></label></div>
+<div class="group" role="group" aria-label="Group 4"><b>4</b><label><input class="live" type="checkbox" value="0111" id="q0111"><span>0111</span></label><label><input class="live" type="checkbox" value="1011" id="q1011"><span>1011</span></label></div>
+<div class="group" role="group" aria-label="Group 5"><b>5</b><label><input class="live" type="checkbox" value="0000" id="q0000"><span>0000</span></label><label><input class="live" type="checkbox" value="1100" id="q1100"><span>1100</span></label></div>
+<div class="group" role="group" aria-label="Group 6"><b>6</b><label><input class="live" type="checkbox" value="0011" id="q0011"><span>0011</span></label><label><input class="live" type="checkbox" value="1111" id="q1111"><span>1111</span></label></div>
+<div class="group" role="group" aria-label="Group 7"><b>7</b><label><input class="live" type="checkbox" value="0001" id="q0001"><span>0001</span></label><label><input class="live" type="checkbox" value="0010" id="q0010"><span>0010</span></label><label><input class="live" type="checkbox" value="1101" id="q1101"><span>1101</span></label><label><input class="live" type="checkbox" value="1110" id="q1110"><span>1110</span></label></div></div>
+ <div class="live readout " id="coverage" aria-live="polite" aria-atomic="true"></div>
+ <p class="static">Miss both addresses of group 2. Change just these two values of mixed from 0 to 1/4. Every sampled value stays unchanged. Taking 0100, 0101, 0110, 0111, 1100, 1111, 1101 instead sees all seven groups.</p>
+ <p><b>Why the alternative is a channel.</b> The Choi matrix of mixed is diagonal with entries 1/2. A missed group permits a diagonal transfer of 1/4 or one or two disjoint symmetric pairs of size 1/4. The affected blocks have eigenvalues 1/4 and 3/4. Each trace sum stays unchanged. A quarter in the table excludes all four models.</p>
+ <p><a href="four-quantum-channels-companion.pdf#page=9">Check a two-by-two block on paper</a></p></div></div>
+</section>
+<section id="independence" tabindex="-1" aria-labelledby="h7">
+ <p class="kicker">08 &nbsp; Whose coin?</p>
+ <h2 id="h7">What if one coin controls every copy?</h2>
+ <div class="two">
+ <div class="prompt"><p>Each switch either keeps an entry or erases it if its two input labels differ. Use each choice with probability 1/2. Compare independent choices with one choice shared across the word.</p>
+ <p class="task">Try 000 and 011. What fraction of the entry between them survives? Find two different words for which the two answers agree.</p>
+ <p>For the two unequal positions both must keep the entry. With separate coins the fraction is 1/4. One shared coin gives 1/2. One unequal position gives 1/2 both ways. With none the entry always survives.</p><p class="go"><a href="four-quantum-channels.pdf#page=12">The common coin counterexample</a></p></div>
+ <div class="instrument"><div class="live tools"><label>Row i<select id="w1" data-key="w1" ><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label><label>Column j<select id="w2" data-key="w2" ><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label><button type="button" data-action="reset" aria-label="Reset whose coin?">Reset</button></div><div class="live readout " id="share" aria-live="polite" aria-atomic="true"></div><p>With one coin for the entire word every permutation preserves this rule at every level. The single-copy map, half identity and half dephasing, lies outside the four. Its independent powers behave differently.</p></div></div>
+</section>
+<section id="limits" tabindex="-1" aria-labelledby="h8">
+ <p class="kicker">09 &nbsp; Exact limits</p>
+ <h2 id="h8">Where does the test stop?</h2>
+ <div class="two">
+ <div class="prompt"><p>The marked coordinates, order, complex basis and independent copies are supplied. The numerical absolute shtuka gives a supported action and the rank law. The matrix proof can be read on its own. Knowing only ordinary transition probabilities cannot distinguish mixed from uniform.</p>
+ <p>All scans here are exact on the displayed finite choices. The dial uses three bits or a two-bit counterexample, and the square uses two ternary digits. The general theorem covers every dimension d ≥ 2. The cost counts coefficient lookups, with no statistical model for physical measurements.</p>
+ <p><a href="four-quantum-channels.pdf#page=8">Construction Algorithm</a> · <a href="four-quantum-channels.pdf#page=19">Proof checks</a> · <a href="src/lean/results.csv">Index</a> · <a href="tests/README.md">Run locally</a></p><p class="go"><a href="four-quantum-channels.pdf#page=14">Read the error bound</a></p></div>
+ <div class="instrument"><h3>Near equality</h3><p>Suppose the channel keeps a coherence with weight 1 − λ, otherwise it dephases. Exact independence is retained. A one-tick defect is the largest absolute change over all 4,096 entries.</p>
+ <p class="task">Can a tiny nonzero defect certify exact passage? Try two nearby weights. The bound in the paper is sufficient.</p>
+ <div class="live tools"><label>Dephasing weight λ<select id="lambda" data-key="lambda" ><option value="0">0</option><option value="26">1 / 2²⁶</option><option value="25">1 / 2²⁵</option><option value="20">1 / 2²⁰</option><option value="1">1 / 2</option></select></label><button type="button" data-action="reset" aria-label="Reset exact limits">Reset</button></div>
+ <div class="live readout " id="bound" aria-live="polite" aria-atomic="true"></div>
+ <p class="static">At λ = 0 the device is identity. At λ = 1/2 the two coherences from 0 to 1 and from 1 to 2 retain 1/2 and 1/4. The change already exceeds the sufficient budget.</p>
+ <p>The binary budget is 1 / 4,587,520. Within it a unique label lies within 8,960 times the defect in maximum entry distance. The test allows error in covariance alone. It says nothing about a noisy estimate of the ranks.</p></div></div>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>"use strict";
+// All finite coefficients use integer numerators. Only the Gaussian display is rounded.
+const ClockMath = (() => {
+  const range = n => Array.from({length:n}, (_,i) => i);
+  const bits = (x,k=3) => x.toString(2).padStart(k,"0");
+  const digits = s => [...s].map(Number);
+  const tick = (x,n) => (x+1)%n;
+  const names = {I:"Identity",D:"Dephasing",M:"Mixed",U:"Uniform",F:"Fair flip",
+    B:"One-in-four flip",H:"Half identity, half dephasing",T:"Transpose",X:"Chosen coin"};
+  const listed = ["I","D","M","U"];
+  const questions = ["ai","bj","ij","ab"];
+  const addresses = [["0100","1000"],["0101","1010"],["0110","1001"],["0111","1011"],["0000","1100"],["0011","1111"],["0001","0010","1101","1110"]];
+  function fraction(n,d) {
+    n = BigInt(n); d = BigInt(d);
+    let a = n<0n ? -n : n, b = d;
+    while (b) [a,b] = [b,a%b];
+    return d===a ? String(n/a) : `${n/a}/${d/a}`;
+  }
+  function coinRow(a,i,k,count) {
+    const mask = bits(a^i,k);
+    const ways = digits(mask).map(bit => bit ? count : 4-count);
+    return {mask, ways, wins:ways.reduce((u,v)=>u*v,1)};
+  }
+  // Common denominator 4 per position, including the two extreme coins.
+  function letter(name,[a,b,i,j],heads=2) {
+    const keep = a===i && b===j;
+    switch (name) {
+      case "I": return keep ? 4 : 0;
+      case "D": return keep && i===j ? 4 : 0;
+      case "M": return a===b && i===j ? 2 : 0;
+      case "U": return i===j ? 2 : 0;
+      case "T": return a===j && b===i ? 4 : 0;
+      case "H": return keep ? (i===j?4:2) : 0;
+      case "F": case "B": case "X": {
+        const p = name==="F"?2:name==="B"?1:heads;
+        if ((i^a)!==(j^b)) return 0;
+        return a===i ? 4-p : p;
+      }
+      default: throw new Error("Unknown table");
+    }
+  }
+  function factors(name,q,k,heads) {
+    return range(k).map(l=>letter(name,q.map(x=>x>>(k-1-l)&1),heads));
+  }
+  function product(name,q,k,heads) {
+    return factors(name,q,k,heads).reduce((u,v)=>u*v,1);
+  }
+  function flags(q) {
+    const [a,b,i,j] = q;
+    return [a===i,b===j,i===j,a===b];
+  }
+  function formulas(q,m) {
+    const [A,B,C,D]=flags(q);
+    return [+!!(A&&B),+!!(A&&B&&C),C&&D?"1/"+m:0,C?"1/"+m:0];
+  }
+  const cache = new Map();
+  function scan(name,k=3,heads=2) {
+    const key=[name,k,heads].join("/");
+    if (cache.has(key)) return cache.get(key);
+    const n=2**k, total=n**4, boxes=new Map();
+    let bad=0, ordinary=0, first=null, collision=null, peak=0;
+    for (let index=0; index<total; index++) {
+      const q=range(4).map(i=>index>>((3-i)*k)&(n-1));
+      const next=q.map(w=>tick(w,n));
+      const x=product(name,q,k,heads), y=product(name,next,k,heads);
+      if (x!==y) {
+        bad++;
+        if (!first) first={q,next,x,y};
+        if (q[0]===q[1] && q[2]===q[3]) ordinary++;
+        peak=Math.max(peak,Math.abs(x-y));
+      }
+      const code=flags(q).map(Number).join("");
+      if (!boxes.has(code)) boxes.set(code,{q,x});
+      else if (boxes.get(code).x!==x && !collision) {
+        const old=boxes.get(code);
+        collision={q:old.q,x:old.x,next:q,y:x,code};
+      }
+    }
+    const result={total,bad,ordinary,first,peak,boxCount:boxes.size,collision};
+    cache.set(key,result);
+    return result;
+  }
+  function route(n,prefix) {
+    const rows=[{title:"Start",row:range(n)}];
+    function apply(title,fn) {rows.push({title,row:rows.at(-1).row.map(fn)});}
+    if (n===8) {
+      if (prefix) apply("Toggle prefix",x=>x^(prefix*2));
+      apply("Back two",x=>(x+6)%8);
+      apply("Last bit to front",x=>(x>>1)+4*(x%2));
+      apply("Tick",x=>tick(x,8));
+      apply("Undo rotation",x=>(x*2)%8+(x>>2));
+      if (prefix) apply("Restore prefix",x=>x^(prefix*2));
+    } else {
+      apply("Decrease last digit",x=>x%3===0 ? x+2 : x-1);
+      apply("Tick",x=>tick(x,9));
+    }
+    return rows;
+  }
+  function rank(m,s,t) {
+    const cells=Array(s).fill(1);
+    if (m>s) cells.push(m-s);
+    const h=-cells.reduce((acc,c)=>acc+(c/m)*Math.log(c/m),0);
+    // Integrated exponential series for t in {0,1,2}, 2 to 9 words.
+    const z=t/Math.sqrt(2*h);
+    let power=z, acc=power;
+    for(let j=1;j<70;j++) {
+      power*= -z*z/j;
+      acc+=power/(2*j+1);
+    }
+    return {cells,h,tail:0.5-acc/Math.sqrt(Math.PI)};
+  }
+  function alternative(group) {
+    return addresses[group].map(q=>{
+      const base=letter("M",digits(q));
+      const delta=group>=4 && q[0]==="1" ? -1 : 1;
+      return [q,fraction(base,4),fraction(base+delta,4)];
+    });
+  }
+  // An entry survives only at the same output pair. For all other outputs both terms vanish.
+  function stability(power) {
+    const D=1n<<BigInt(power), keep=power===0 ? D : D-1n;
+    const den=D**3n;
+    function numerator(i,j) {
+      const distance=BigInt(digits(bits(i^j)).reduce((a,b)=>a+b,0));
+      return keep**distance * D**(3n-distance);
+    }
+    let defect=0n, pair=[0,0];
+    for(const i of range(8)) for(const j of range(8)) {
+      const delta=numerator(i,j)-numerator(tick(i,8),tick(j,8));
+      const abs=delta<0n?-delta:delta;
+      if (abs>defect) {defect=abs; pair=[i,j];}
+    }
+    return {pair,defect,den,inBudget:defect*4587520n<=den};
+  }
+  return {range,bits,digits,tick,names,listed,questions,addresses,fraction,coinRow,letter,
+    factors,product,flags,formulas,scan,route,rank,alternative,stability};
+})();
+</script>
+<script>"use strict";
+(() => {
+  const el=id=>document.getElementById(id);
+  const all=s=>Array.from(document.querySelectorAll(s));
+  const html=(id,markup)=>{if(el(id).innerHTML!==markup) el(id).innerHTML=markup;};
+  const text=(id,value)=>{el(id).textContent=String(value);};
+  const panel=(type,summary,rest="")=>`<div class="note ${type}"><strong>${summary}</strong>${rest?"<br>"+rest:""}</div>`;
+  const table=(heads,rows,name)=>`<table aria-label="${name}"><thead><tr>${heads.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map((v,i)=>i?`<td data-title="${heads[i]}"><span>${v}</span></td>`:`<th data-title="${heads[i]}" scope="row"><span>${v}</span></th>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const code=x=>`<code>${x}</code>`;
+  try {
+    const {range,bits,digits,tick,names,listed,questions,addresses,fraction,coinRow,letter,
+      factors,flags,formulas,scan,route,rank,alternative,stability}=ClockMath;
+    const randomMap=()=>listed[Math.floor(Math.random()*listed.length)];
+    const seven=["0100","0101","0110","0111","1100","1101","1111"];
+    const sheet=["0100","0101","1010","0111","1100","1111","1101"];
+    const fourteen=addresses.filter((_,i)=>i!==1).flat();
+    const defaults={
+      question:{start:0,end:5,coin:1},
+      pairs:{level:8,twoCoin:2,pi:2,pa:0,pj:3,pb:1},
+      carry:{board:8,prefix:0,follow:0,step:0},
+      columns:{map:"H",column:5},
+      ranks:{size:8,prime:2,threshold:1,slot0:5,slot1:5,slot2:0,slot3:0,omit:"ab",rankMap:"B"},
+      identify:{secret:randomMap(),asked:[],shown:false},
+      addresses:{chosen:fourteen},
+      independence:{w1:0,w2:3},limits:{lambda:25}
+    };
+    const fresh=()=>Object.assign({},...Object.values(defaults));
+    const flipText=n=>fraction(n,4);
+    const setLimit=(id,n)=>Array.from(el(id).options).forEach(opt=>{
+      opt.disabled=Number(opt.value)>=n; opt.hidden=opt.disabled;
+    });
+    function trip(s) {
+      let a=s.end,i=s.start;
+      const counts=[],descs=[],masks=[];
+      for (const r of [0,1]) {
+        const {mask,ways,wins}=coinRow(a,i,3,s.coin);
+        counts.push(wins); masks.push(mask);
+        const trip=bits(i)+"→"+bits(a);
+        text("trip"+r,trip); text("chance"+r,wins+"/64");
+        const moves=digits(mask).map(b=>b?"Flip":"Stay");
+        for (const j of range(3)) {
+          text("op"+r+j,moves[j]); text("ways"+r+j,ways[j]);
+          el("tile"+r+j).setAttribute("fill",moves[j]==="Stay"?"#a9eadb":"#ffcabe");
+        }
+        descs.push(`${trip} needs ${moves.join(", ")} and wins ${wins} of 64.`);
+        a=tick(a,8); i=tick(i,8);
+      }
+      const ticket=n=>n===1?" ticket":" tickets";
+      text("perWindow",`${s.coin} flip${ticket(s.coin)} and ${4-s.coin} stay${ticket(4-s.coin)} per switch`);
+      text("ticketDesc",descs.join(" "));
+      const changes=["left","middle","right"].filter((_,j)=>masks[0][j]!==masks[1][j]);
+      const win=counts[0]===counts[1]?"Tie on this trip":(counts[0]>counts[1]?"Before wins":"After wins");
+      text("answer",`${win}. ${counts[0]}/64 → ${counts[1]}/64. ${changes.length?"Required action changed on "+changes.join(", "):"The same pattern is required"}.`);
+    }
+    function productText(q,k,map,coin) {
+      const nums=factors(map,q,k,coin);
+      return code(q.join(""))+" &nbsp; "+nums.map(flipText).join(" × ")+" = <b>"+fraction(nums.reduce((a,b)=>a*b),4**k)+"</b>";
+    }
+    function scanPanel(map,k,coin) {
+      const r=scan(map,k,coin);
+      const txt=`${r.bad} of ${r.total} entries fail · ${r.ordinary} of ${4**k} ordinary trips fail`;
+      let result="Every comparison ties on this dial.";
+      if (r.first) result="First failure, order abij<br>"+productText(r.first.q,k,map,coin)+"<br>"+productText(r.first.next,k,map,coin);
+      if (map==="T") result+=" Excluded by complete positivity.";
+      if (k===2 && coin===2) result+=" Three bits are needed to reject this flip.";
+      return panel(r.bad||map==="T"?"warn":"pass",txt,result);
+    }
+    function paired(s) {
+      const k=s.level===8?3:2;
+      let q=[s.pa,s.pb,s.pi,s.pj];
+      const rows=[],wins=[];
+      for (const t of ["Before","After"]) {
+        const [a,b,i,j]=q;
+        const f=coinRow(a,i,k,s.twoCoin),g=coinRow(b,j,k,s.twoCoin);
+        const w=f.mask===g.mask?f.wins:0;
+        rows.push([t,code(bits(i,k)+"→"+bits(a,k))+"<br>"+code(bits(j,k)+"→"+bits(b,k)),
+          code(f.mask)+"<br>"+code(g.mask),fraction(w,4**k)]);
+        wins.push(w); q=q.map(x=>tick(x,s.level));
+      }
+      html("together",table(["Tick","Trips","Masks","Entry"],rows,"Two trips in binary")+
+        panel(wins[0]===wins[1]?"":"warn",`${s.level} labels · flip chance ${flipText(s.twoCoin)}`,
+        `Joint ticket counts ${wins[0]} → ${wins[1]} out of ${4**k}. ${wins[0]===wins[1]?"This address ties.":"This address rejects the shift."}`));
+      html("pairScan",scanPanel("X",k,s.twoCoin));
+    }
+    function moves(s) {
+      const rows=route(s.board,s.prefix), selected=rows[s.step], moved=rows.at(-1).row;
+      const word=x=>s.board===8?bits(x):x.toString(3).padStart(2,"0");
+      el("prefix").disabled=s.board!==8;
+      const seq=rows.slice(0,s.step+1).map(x=>[x.title,code(word(x.row[s.follow])),x.row[s.follow]]);
+      const row=selected.row.map((x,i)=>`<div class="${i===s.follow?"active":""}">${word(i)}<br>↓<br><b>${word(x)}</b></div>`).join("");
+      const done=s.step===rows.length-1;
+      for(const id of ["prev","next","finish"]) document.querySelector('[data-action="'+id+'"]').disabled=id==="prev"?s.step===0:done;
+      const final=done?"Moved labels "+moved.map((x,i)=>x!==i?word(i):"").filter(Boolean).join(", ")+". All others return.":"Read down each column from the start to this step.";
+      html("route",`<p>${s.board===8?"Binary cube · prefix "+bits(s.prefix,2):"Ternary square"} · Step ${s.step} of ${rows.length-1} · <b>${selected.title}</b></p><div class="strip ${s.board===9?"nines":""}">${row}</div>`+
+        table(["Move","Word","Number"],seq,"Route of the selected word")+panel(done?"pass":"",final));
+    }
+    function duplicate(s) {
+      const x=bits(s.column,4),v=letter(s.map,digits(x)),w=letter(s.map,[0,0,0,0]);
+      const before=v*v*w, after=v*w*w;
+      const rows=digits(x).map((b,i)=>["abij"[i],code(b+'<span class="before">'+b+"</span>0"),code(b+'<span class="after">0</span>0')]);
+      const values=`T(${x}) = ${flipText(v)} &nbsp; w = ${flipText(w)}`;
+      const products=`(${flipText(v)})² × ${flipText(w)} = ${fraction(before,64)}<br>${flipText(v)} × (${flipText(w)})² = ${fraction(after,64)}`;
+      html("arrays",`<p>${names[s.map]} · ${values}</p>`+table(["Slot","Duplicate","Replace"],rows,"Four equalities before and after replacing a column")
+        +panel(before===after?"":"warn",before===after?"Products tie here":"Different products on the same ties",products));
+      html("mapScan",scanPanel(s.map,3));
+    }
+
+function ranks(s) {
+      const q=[s.slot0,s.slot1,s.slot2,s.slot3];
+      const valid=s.size>=3 && s.threshold>0;
+      const classify=bool=>valid?(bool?"low":"high"):"same rank";
+      const entries=flags(q).map((same,i)=>{
+        const {cells,h,tail}=rank(s.size,same?1:2,s.threshold);
+        const pair=questions[i],labels=[...pair].map(l=>q["abij".indexOf(l)]);
+        return [pair+" · "+labels.join(","),cells.join(" + "),h.toFixed(5),tail.toFixed(8)+"<br>"+classify(same)];
+      });
+      const outputs=formulas(q,s.size);
+      el("omit").disabled=!valid;
+      document.querySelector('[data-action="changeB"]').disabled=s.size<7;
+      const split=range(s.size).map(x=>{
+        const same=x===q[0]||x===q[1];
+        return `<span class="${same?"alone":"other"}">${x}</span>`;
+      }).join("");
+      const reason=s.threshold===0?"At zero every rank is 1/2.":"With two words both partitions are discrete.";
+      html("readings",`<p><b>Prime ${s.prime} · t = ${s.threshold} · (${q.join(", ")})</b></p>
+        <p>Pair ab · Each solid border singles out a word. All dashed words form one group.</p><div class="cells">${split}</div>`+
+        table(["Pair","Sizes","H, nats","Rank ≈"],entries,"Joint questions in the order ai, bj, ij, ab")+
+        (valid?panel("pass","Entries from the four readings",listed.map((name,i)=>names[name]+" "+outputs[i]).join(" · ")):
+          panel("warn","No rank decoder",reason+" No equality flags were used.")));
+      if(valid) {
+        const examples={ai:["0101","0121",0],bj:["0101","0102",0],ij:["0011","0012",3],ab:["1100","1200",2]};
+        const [u,v,idx]=examples[s.omit];
+        const row=w=>[code(w),flags(digits(w)).map((x,i)=>questions[i]===s.omit?"·":classify(x)).join(" / "),formulas(digits(w),s.size)[idx]];
+        html("omission",table(["abij","ai / bj / ij / ab",names[listed[idx]]],[row(u),row(v)],"Two addresses with one reading omitted")+
+          panel("warn","Hiding "+s.omit+" loses information.","The remaining three readings match. So do aj and bi."));
+      } else html("omission",panel("warn","The omission test needs m ≥ 3 and t > 0.",reason));
+      const r=scan(s.rankMap),c=r.collision;
+      const info=`${names[s.rankMap]} · m = 8, t = 1, prime ${s.prime}. ${r.boxCount} boxes used in ${r.total} entries.`;
+      const collision=c?`${digits(c.code).map(bit=>bit?"low":"high").join(", ")}<br>${productText(c.q,3,s.rankMap)}<br>${productText(c.next,3,s.rankMap)}`:"Each occupied box has one common product.";
+      html("bucket",panel(c?"warn":"pass",info,collision));
+    }
+    function questionsAsked(s) {
+      const actual=s.secret;
+      const left=document.querySelector('[data-action="left"]'),right=document.querySelector('[data-action="right"]');
+      const first=s.asked.length>0;
+      el("first").disabled=first||s.shown;
+      left.disabled=!first||s.asked.includes("0101")||s.shown;
+      right.disabled=!first||s.asked.includes("0100")||s.shown;
+      document.querySelector('[data-action="reveal"]').disabled=s.shown;
+      const value=(m,q)=>letter(m,digits(q));
+      const possible=listed.filter(m=>s.asked.every(q=>value(m,q)===value(actual,q)));
+      const rows=s.asked.map((q,i)=>[i+1,code(q),flipText(value(actual,q))]);
+      const message=possible.length?"Under the promise — "+possible.map(x=>names[x]).join(" or "):"No listed device fits these answers.";
+      const mode=actual==="F"?"Trap · the promise is withdrawn":"Four-rule promise";
+      let hint="Start with one read. Choose a second only after the answer.";
+      if (first) hint=possible.length>1?"Which address separates these choices?":"Check the other branch or reveal the device.";
+      if (s.asked.length===3) hint="All three entries are known. Reveal the device.";
+      if (s.shown) hint="Device revealed — "+names[actual]+".";
+      html("fork",`<p><b>${mode}</b></p>`+(first?table(["Read","Address","Answer"],rows,"Answers received"):"")+
+        panel(possible.length===0?"warn":"",message,hint));
+    }
+    function checks(s) {
+      const missing=[];
+      addresses.forEach((group,i)=>{
+        const present=group.some(q=>s.chosen.includes(q));
+        if (!present) missing.push(i);
+        const row=el("q"+group[0]).closest(".group");
+        row.classList.toggle("miss",!present);
+        row.setAttribute("aria-label",`Group ${i+1}, ${present?"covered":"missed"}`);
+        group.forEach(q=>{el("q"+q).checked=s.chosen.includes(q);});
+      });
+      const info=`${s.chosen.length} reads · ${7-missing.length} of 7 groups covered`;
+      html("coverage",missing.length?
+        panel("warn",info,"Missed groups — "+missing.map(i=>i+1).join(", ")+". Change only group "+(missing[0]+1)+". All other entries agree.")+
+        table(["Changed","Mixed","Alternative"],alternative(missing[0]),"A distinct channel agreeing on every selected address"):
+        panel("pass",info,s.chosen.length===7?"Minimum. The seven answers determine the whole table.":"Complete. Remove repetitions within a group until seven remain."));
+    }
+    function sharing(s) {
+      const mask=bits(s.w1^s.w2), count=digits(mask).reduce((x,y)=>x+y,0);
+      const u=fraction(1,2**count),v=count?"1/2":"1";
+      html("share",`<p>Input entry between ${s.w1} and ${s.w2}</p>`+table(["Label","4","2","1"],[["i",...bits(s.w1)],["j",...bits(s.w2)],["Must keep",...digits(mask).map(x=>x?"yes":"–")]],"Positions that must retain a coherence")+
+        panel(u===v?"":"warn",count+" unequal positions",`Separate coins retain ${u}. One coin retains ${v}.`));
+    }
+    function approximate(s) {
+      const {pair,defect,den,inBudget}=stability(s.lambda);
+      const l=s.lambda?fraction(1,1n<<BigInt(s.lambda)):"0";
+      const result=defect===0n?"Exact passage.":inBudget?"Fails exactly. Stability bound applies.":"Fails exactly. Outside the sufficient budget.";
+      const where=defect===0n?"All comparisons agree.":`A maximum occurs at ${code(pair.concat(pair).join(""))}.`;
+      const extra=inBudget?" Distance to identity is "+l+". Guaranteed upper bound "+fraction(8960n*defect,den)+".":" No conclusion about proximity from this bound.";
+      html("bound",panel(inBudget?"pass":"warn",result,`λ = ${l}. Exact defect ${fraction(defect,den)} (about ${(Number(defect)/Number(den)).toPrecision(4)}). ${where}${extra}`));
+    }
+
+    let current;
+    function render(s) {
+      const n=s.level;
+      for (const key of ["pa","pb","pi","pj"]) setLimit(key,n);
+      for (const key of ["slot0","slot1","slot2","slot3"]) setLimit(key,s.size);
+      setLimit("follow",s.board);
+      for (const input of all("[data-key]")) {
+        input.value=String(s[input.dataset.key]);
+        if (input.selectedIndex<0||input.selectedOptions[0].disabled) throw Error("Invalid choice");
+      }
+      trip(s); paired(s); moves(s); duplicate(s); ranks(s); questionsAsked(s); checks(s); sharing(s); approximate(s);
+      current=s;
+    }
+    // A navigation by fragment also gets a snapshot. Back/Forward restore all sections together.
+    const stored=()=>history.state?.clockVersion===1 ? history.state.data : null;
+    const snapshot=()=>({clockVersion:1,data:current});
+    function save(changes) {
+      render({...current,...changes});
+      history.pushState(snapshot(),"",location.href);
+    }
+    function onSelect(e) {
+      const key=e.target.dataset.key;
+      const value=typeof current[key]==="number"?Number(e.target.value):e.target.value;
+      const patch={[key]:value};
+      if (key==="size") for (const k of range(4)) patch["slot"+k]=current["slot"+k]%value;
+      if (key==="level") for (const k of ["pi","pa","pj","pb"]) patch[k]=current[k]%value;
+      if (key==="board") patch.follow=current.follow%value;
+      if (key==="board"||key==="prefix") patch.step=0;
+      save(patch);
+    }
+    function click(action,node) {
+      const s=current;
+      switch (action) {
+        case "reset": return save(defaults[node.closest("section").id]);
+        case "tick": return save({start:tick(s.start,8),end:tick(s.end,8)});
+        case "fair": return save({coin:2});
+        case "second": return save({level:8,pi:1,pa:2,pj:4,pb:7});
+        case "prev": return save({step:s.step-1});
+        case "next": return save({step:s.step+1});
+        case "finish": return save({step:route(s.board,s.prefix).length-1});
+        case "changeB": return save({slot1:6});
+        case "deal": return save({secret:randomMap(),asked:[],shown:false});
+        case "trap": return save({secret:"F",asked:[],shown:false});
+        case "first": return save({asked:["0000"]});
+        case "left": return save({asked:[...s.asked,"0101"]});
+        case "right": return save({asked:[...s.asked,"0100"]});
+        case "reveal": return save({shown:true});
+        case "seven": return save({chosen:seven});
+        case "sheet": return save({chosen:sheet});
+        case "fourteen": return save({chosen:fourteen});
+        case "clear": return save({chosen:[]});
+      }
+    }
+    const initial=stored()||fresh();
+    render(initial);
+    history.replaceState(snapshot(),"",location.href);
+    for (const input of all("[data-key]")) input.addEventListener("change",onSelect);
+    for (const input of all(".groups input")) input.addEventListener("change",()=>{
+      save({chosen:all(".groups input:checked").map(b=>b.value)});
+    });
+    for (const b of all("[data-action]")) b.addEventListener("click",()=>click(b.dataset.action,b));
+    document.querySelector(".rail .reset").addEventListener("click",()=>save(fresh()));
+    addEventListener("popstate",()=>{
+      if (stored()) render(stored());
+      else history.replaceState(snapshot(),"",location.href);
+    });
+    // Native history may restore control values after the event. Reconcile them with the snapshot.
+    addEventListener("pageshow",()=>render(current));
+    addEventListener("hashchange",()=>render(current));
+    document.documentElement.classList.add("ready");
+  } catch (err) {
+    document.documentElement.classList.remove("ready");
+    console.warn("The interactive controls are unavailable. Use the printed cases.",err.message);
+  }
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>
