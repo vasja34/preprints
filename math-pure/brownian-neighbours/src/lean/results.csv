@@ -1,0 +1,83 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Equation 7.1,6,Split cut into the two component intersections,BrownianNeighbours.Splits,definition,src/lean/BrownianNeighbours/Heat.lean,14,BrownianNeighbours
+Equation 7.1,6,Rank missing from both intersections,BrownianNeighbours.missing,definition,src/lean/BrownianNeighbours/Heat.lean,16,BrownianNeighbours
+Equation 7.1,6,Disjoint component rank additivity,BrownianNeighbours.subcells,theorem,src/lean/BrownianNeighbours/Heat.lean,18,BrownianNeighbours
+Equation 7.1,6,Nonnegative rank loss,BrownianNeighbours.missing_nonneg,theorem,src/lean/BrownianNeighbours/Heat.lean,25,BrownianNeighbours
+Equation 7.1,6,Equality precisely when the cut splits,BrownianNeighbours.zero_iff_split,theorem,src/lean/BrownianNeighbours/Heat.lean,30,BrownianNeighbours
+Equation 5.3,5,Sum of the high cut and one sector of the low cut,BrownianNeighbours.slice,definition,src/lean/BrownianNeighbours/Heat.lean,41,BrownianNeighbours
+Equation 5.3,5,Form of a slice under splitting,BrownianNeighbours.slice_eq,theorem,src/lean/BrownianNeighbours/Heat.lean,43,BrownianNeighbours
+Equation 5.3,5,Join and meet of the two sign slices,BrownianNeighbours.two_slices,theorem,src/lean/BrownianNeighbours/Heat.lean,50,BrownianNeighbours
+Equation 5.3,5,Portion of the older cut spanned by the two slices,BrownianNeighbours.admitted,definition,src/lean/BrownianNeighbours/Heat.lean,72,BrownianNeighbours
+Equation 5.3,5,Exact rank identity and sign for the averaged slices,BrownianNeighbours.one_step,theorem,src/lean/BrownianNeighbours/Heat.lean,74,BrownianNeighbours
+Equation 5.3,5,Exhaustion when the older intersection splits,BrownianNeighbours.adjacent,theorem,src/lean/BrownianNeighbours/Heat.lean,90,BrownianNeighbours
+Equation 7.1,6,Supermodularity of an intersection rank,BrownianNeighbours.supercell,theorem,src/lean/BrownianNeighbours/Heat.lean,100,BrownianNeighbours
+Equation 7.1,6,Closure of split cuts under a meet,BrownianNeighbours.intersection_split,theorem,src/lean/BrownianNeighbours/Heat.lean,110,BrownianNeighbours
+Equation 5.3,5,Exact averaged heat term for a split older cut,BrownianNeighbours.exact_adjacent,theorem,src/lean/BrownianNeighbours/Heat.lean,120,BrownianNeighbours
+Equation 7.1,6,Bounds on conditional losses,BrownianNeighbours.growth,theorem,src/lean/BrownianNeighbours/Profile.lean,14,BrownianNeighbours
+Equation 7.1,6,Bounds on conditional losses,BrownianNeighbours.nested_bound,theorem,src/lean/BrownianNeighbours/Profile.lean,20,BrownianNeighbours
+Equation 7.1,6,Bounds on conditional losses,BrownianNeighbours.bottom_missing,theorem,src/lean/BrownianNeighbours/Profile.lean,27,BrownianNeighbours
+Equation 4.2,4,Upper and lower bounds on each rank interval,BrownianNeighbours.profile_bounds,theorem,src/lean/BrownianNeighbours/Profile.lean,30,BrownianNeighbours
+Definition 4.1,4,Nonnegative unit Lipschitz section on the unit interval,BrownianNeighbours.admissible,definition,src/lean/BrownianNeighbours/Profile.lean,39,BrownianNeighbours
+Definition 4.1,4,Endpoint and increment tests on a candidate diagonal,BrownianNeighbours.diagonal,definition,src/lean/BrownianNeighbours/Profile.lean,43,BrownianNeighbours
+Definition 4.1,4,Equivalence of the section and diagonal inequalities,BrownianNeighbours.diagonal_form,theorem,src/lean/BrownianNeighbours/Profile.lean,47,BrownianNeighbours
+Definition 4.1,4,Upper envelope from both endpoints,BrownianNeighbours.section_bound,theorem,src/lean/BrownianNeighbours/Profile.lean,62,BrownianNeighbours
+Equation 4.2,4,Two equal sector ranks give the tent profile,BrownianNeighbours.opposite_gate,theorem,src/lean/BrownianNeighbours/Profile.lean,68,BrownianNeighbours
+Equation 4.2,4,Scalar selector fraction for an interior conditional probability,BrownianNeighbours.select_loss,theorem,src/lean/BrownianNeighbours/Profile.lean,76,BrownianNeighbours
+Equation 13.1,12,Pointwise two-cut obstruction before averaging,BrownianNeighbours.orbit_obstruction,theorem,src/lean/BrownianNeighbours/Profile.lean,82,BrownianNeighbours
+Equation 6.1,5,Integer height from a shared phase,BrownianNeighbours.level,definition,src/lean/BrownianNeighbours/Walk.lean,11,BrownianNeighbours
+Equation 6.1,5,Both ends of every rounded section,BrownianNeighbours.endpoints,theorem,src/lean/BrownianNeighbours/Walk.lean,13,BrownianNeighbours
+Equation 6.1,5,A rounded height is nonnegative,BrownianNeighbours.no_debt,theorem,src/lean/BrownianNeighbours/Walk.lean,18,BrownianNeighbours
+Equation 6.1,5,One step changes height by at most one,BrownianNeighbours.one_jump,theorem,src/lean/BrownianNeighbours/Walk.lean,23,BrownianNeighbours
+Equation 6.1,5,"Only rise, rest and fall are possible",BrownianNeighbours.unit_alternatives,theorem,src/lean/BrownianNeighbours/Walk.lean,38,BrownianNeighbours
+Equation 6.1,5,Two rounding outcomes and their common phase threshold,BrownianNeighbours.phase_partition,theorem,src/lean/BrownianNeighbours/Walk.lean,43,BrownianNeighbours
+Equation 6.1,5,Weighted mean of the two outcomes,BrownianNeighbours.unbiased_height,theorem,src/lean/BrownianNeighbours/Walk.lean,54,BrownianNeighbours
+Equation 6.1,5,Sum of all admitted increments,BrownianNeighbours.prefix_height,theorem,src/lean/BrownianNeighbours/Walk.lean,57,BrownianNeighbours
+Equation 6.1,5,Contribution from one pair of cells,BrownianNeighbours.separated_pair,theorem,src/lean/BrownianNeighbours/Walk.lean,61,BrownianNeighbours
+Equation 9.3,9,Pass from a second moment estimate to a table-entry estimate,BrownianNeighbours.table_error,theorem,src/lean/BrownianNeighbours/Walk.lean,66,BrownianNeighbours
+Equation 11.4,10,Logarithmic slope in the integral formula,BrownianNeighbours.tilt,definition,src/lean/BrownianNeighbours/Prediction.lean,13,BrownianNeighbours
+Equation 11.4,10,Scalar differential equation for the slope,BrownianNeighbours.slope,definition,src/lean/BrownianNeighbours/Prediction.lean,14,BrownianNeighbours
+Equation 11.4,10,Slope identity from the integral equation,BrownianNeighbours.integral_ode,theorem,src/lean/BrownianNeighbours/Prediction.lean,16,BrownianNeighbours
+Equation 11.4,10,Riccati equation given the transform derivative,BrownianNeighbours.tilt_derivative,theorem,src/lean/BrownianNeighbours/Prediction.lean,22,BrownianNeighbours
+Equation 11.4,10,Derivative bound below one half,BrownianNeighbours.low_slope,theorem,src/lean/BrownianNeighbours/Prediction.lean,35,BrownianNeighbours
+Equation 11.4,10,Derivative sign between one half and one,BrownianNeighbours.middle_slope,theorem,src/lean/BrownianNeighbours/Prediction.lean,42,BrownianNeighbours
+Equation 11.4,10,Strictly negative curvature at any stationary point above one,BrownianNeighbours.peak_curvature,theorem,src/lean/BrownianNeighbours/Prediction.lean,51,BrownianNeighbours
+Equation 11.2,10,Prediction multiplier with square root lag ratio as parameter,BrownianNeighbours.ratio,definition,src/lean/BrownianNeighbours/Prediction.lean,60,BrownianNeighbours
+Equation 11.2,10,Derivative in terms of the two slopes given both integral equations,BrownianNeighbours.ratio_derivative,theorem,src/lean/BrownianNeighbours/Prediction.lean,62,BrownianNeighbours
+Equation 11.2,10,Upper bound given monotonicity of the transform,BrownianNeighbours.forward_bound,theorem,src/lean/BrownianNeighbours/Prediction.lean,77,BrownianNeighbours
+Equation 11.2,10,Strict decrease of the slope difference on the middle interval given a peak,BrownianNeighbours.crossing_decreases,theorem,src/lean/BrownianNeighbours/Prediction.lean,84,BrownianNeighbours
+Equation 12.1,11,Cancellation for a normalized increment,BrownianNeighbours.projection_square,theorem,src/lean/BrownianNeighbours/Budget.lean,13,BrownianNeighbours
+Equation 12.1,11,Bessel bound given orthonormality and projection moments,BrownianNeighbours.projection_budget,theorem,src/lean/BrownianNeighbours/Budget.lean,21,BrownianNeighbours
+Equation 12.1,11,Lower bound for a geometric grid,BrownianNeighbours.width_third,theorem,src/lean/BrownianNeighbours/Budget.lean,32,BrownianNeighbours
+Equation 12.1,11,Finite grid excludes the indicated projection moments for bounded residual,BrownianNeighbours.finite_obstruction,theorem,src/lean/BrownianNeighbours/Budget.lean,37,BrownianNeighbours
+Equation 12.1,11,Projection from two adjacent moment values,BrownianNeighbours.covariance_difference,theorem,src/lean/BrownianNeighbours/Budget.lean,51,BrownianNeighbours
+Equation 12.1,11,Orthogonality of disjoint increments from cross moments,BrownianNeighbours.disjoint_steps,theorem,src/lean/BrownianNeighbours/Budget.lean,54,BrownianNeighbours
+Equation 12.4,11,Indicator of unequal signs,BrownianNeighbours.unlike,definition,src/lean/BrownianNeighbours/Cards.lean,10,BrownianNeighbours
+Equation 12.4,11,Twice the number of units demanded in a row,BrownianNeighbours.demand2,definition,src/lean/BrownianNeighbours/Cards.lean,12,BrownianNeighbours
+Equation 12.4,11,Number of credits used under a band rule,BrownianNeighbours.charge,definition,src/lean/BrownianNeighbours/Cards.lean,14,BrownianNeighbours
+Equation 12.4,11,Exact half-sum formula for three signs,BrownianNeighbours.colour_cases,theorem,src/lean/BrownianNeighbours/Cards.lean,17,BrownianNeighbours
+Equation 12.4,11,Inequality on each possible row,BrownianNeighbours.band_count,theorem,src/lean/BrownianNeighbours/Cards.lean,21,BrownianNeighbours
+Equation 12.4,11,Consistency test on arbitrary finite weighted rows,BrownianNeighbours.any_album,theorem,src/lean/BrownianNeighbours/Cards.lean,25,BrownianNeighbours
+Equation 12.6,12,Distance outside the band,BrownianNeighbours.excess,definition,src/lean/BrownianNeighbours/Cards.lean,36,BrownianNeighbours
+Equation 12.6,12,Distance bound from two endpoint excesses,BrownianNeighbours.charge_pair,theorem,src/lean/BrownianNeighbours/Cards.lean,38,BrownianNeighbours
+Equation 12.6,12,Inequality for three real numbers around any centre,BrownianNeighbours.clip_range,theorem,src/lean/BrownianNeighbours/Cards.lean,45,BrownianNeighbours
+Equation 12.5,12,Certified margin conditional on the stated interval bounds and midpoint error,BrownianNeighbours.measured_gap,theorem,src/lean/BrownianNeighbours/Cards.lean,60,BrownianNeighbours
+Equation 12.5,12,Minimum change of one of nine readings given aggregate error,BrownianNeighbours.nine_cells,theorem,src/lean/BrownianNeighbours/Cards.lean,66,BrownianNeighbours
+Equation 12.6,12,Repair lower bound given the expectation gap and Lipschitz sum,BrownianNeighbours.euclidean_repair,theorem,src/lean/BrownianNeighbours/Cards.lean,74,BrownianNeighbours
+Proposition 12.2,11,Nine readings at four times,BrownianNeighbours.Reader.demand,definition,src/lean/BrownianNeighbours/Examples.lean,13,BrownianNeighbours.All
+Proposition 12.2,11,Nine readings at four times,BrownianNeighbours.Reader.available,definition,src/lean/BrownianNeighbours/Examples.lean,14,BrownianNeighbours.All
+Proposition 12.2,11,Nine readings at four times,BrownianNeighbours.Reader.gap,definition,src/lean/BrownianNeighbours/Examples.lean,15,BrownianNeighbours.All
+Proposition 12.2,11,Nine readings at four times,BrownianNeighbours.Reader.narrow,definition,src/lean/BrownianNeighbours/Examples.lean,16,BrownianNeighbours.All
+Proposition 12.2,11,Nine readings at four times,BrownianNeighbours.Reader.wide,definition,src/lean/BrownianNeighbours/Examples.lean,17,BrownianNeighbours.All
+Proposition 12.2,11,Nine readings at four times,BrownianNeighbours.Reader.uncut,definition,src/lean/BrownianNeighbours/Examples.lean,18,BrownianNeighbours.All
+Proposition 12.2,11,Nine readings at four times,BrownianNeighbours.Reader.demand_value,theorem,src/lean/BrownianNeighbours/Examples.lean,20,BrownianNeighbours.All
+Proposition 12.2,11,Nine readings at four times,BrownianNeighbours.Reader.available_value,theorem,src/lean/BrownianNeighbours/Examples.lean,21,BrownianNeighbours.All
+Proposition 12.2,11,Nine readings at four times,BrownianNeighbours.Reader.gap_value,theorem,src/lean/BrownianNeighbours/Examples.lean,22,BrownianNeighbours.All
+Proposition 12.2,11,Nine readings at four times,BrownianNeighbours.Reader.narrow_value,theorem,src/lean/BrownianNeighbours/Examples.lean,23,BrownianNeighbours.All
+Proposition 12.2,11,Nine readings at four times,BrownianNeighbours.Reader.wide_value,theorem,src/lean/BrownianNeighbours/Examples.lean,24,BrownianNeighbours.All
+Proposition 12.2,11,Nine readings at four times,BrownianNeighbours.Reader.uncut_value,theorem,src/lean/BrownianNeighbours/Examples.lean,25,BrownianNeighbours.All
+Proposition 12.2,11,Nine readings at four times,BrownianNeighbours.Reader.test_outcomes,theorem,src/lean/BrownianNeighbours/Examples.lean,27,BrownianNeighbours.All
+Proposition 12.2,11,Nine readings at four times,BrownianNeighbours.Reader.decimal_robust,theorem,src/lean/BrownianNeighbours/Examples.lean,30,BrownianNeighbours.All
+Equation 9.1,8,Example profile for the four-cell walk,BrownianNeighbours.Reader.arch,definition,src/lean/BrownianNeighbours/Examples.lean,34,BrownianNeighbours.All
+Equation 9.1,8,All five heights at phase 0.30,BrownianNeighbours.Reader.first_walk,theorem,src/lean/BrownianNeighbours/Examples.lean,35,BrownianNeighbours.All
+Equation 9.1,8,All five heights at phase 0.10,BrownianNeighbours.Reader.changed_walk,theorem,src/lean/BrownianNeighbours/Examples.lean,39,BrownianNeighbours.All
+Equation 9.1,8,No legal phase supports the proposed jump from zero to two,BrownianNeighbours.Reader.impossible,theorem,src/lean/BrownianNeighbours/Examples.lean,43,BrownianNeighbours.All

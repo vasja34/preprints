@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Can One Choice Keep Every Pair of Dials Together? · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="common-factors-companion.pdf">Companion <span>PDF</span></a>
+   <a href="common-factors.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Two matching bins"><span aria-hidden="true">01</span><b>Two matching bins</b></a>
+ <a href="#bill" title="Change the lines"><span aria-hidden="true">02</span><b>Change the lines</b></a>
+ <a href="#match" title="Force exact matches"><span aria-hidden="true">03</span><b>Force exact matches</b></a>
+ <a href="#price" title="What is shared?"><span aria-hidden="true">04</span><b>What is shared?</b></a>
+ <a href="#link" title="One legal operation"><span aria-hidden="true">05</span><b>One legal operation</b></a>
+ <a href="#copy" title="Move one bit"><span aria-hidden="true">06</span><b>Move one bit</b></a>
+ <a href="#limits" title="Results and proofs"><span aria-hidden="true">07</span><b>Results and proofs</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Two uniform dials · A prediction</p>
+   <h1 id="title">Can one choice keep the dials together?</h1>
+   <p class="standfirst">Select half of a square of pairs. Keep each dial uniform. Ordinary selection gives covariance at most 12/192. Can a subspace of the Absolute Shtuka do better?</p>
+   <p class="guide-note">Make the dials agree on which side of ½ and ¾ they land. Inside each upper bin, let them disagree as much as possible. Predict the smallest covariance the diagram still guarantees.</p>
+   <div class="paths-in"><a href="#bill">Test a subdivision</a><a href="#link">How selection works</a></div>
+  </div>
+  <div class="first-instrument">
+   <p class="caption">One selected law · two common lines</p>
+   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 267" role="img" aria-labelledby="picture-name picture-alt">
+<title id="picture-name">Which matching square contains the pair?</title>
+<desc id="picture-alt">Half the readings are spread independently in the lower square. A quarter go to each of two upper squares. No pair can be in different bins.</desc>
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#215572" stroke-width="1.5"/></pattern></defs>
+<rect x="0.5" y="0.5" width="479" height="266" fill="#fcfbf6" rx="5"/>
+<g font-family="system-ui,sans-serif" fill="#152f42" font-size="16">
+<g transform="translate(46,17)">
+<rect width="212" height="212" fill="white" stroke="#163043" stroke-width="2"/>
+<path d="M0 106H212 M0 53H212 M106 0V212 M159 0V212" stroke="#606c72" stroke-dasharray="4 4"/>
+<rect y="106" width="106" height="106" fill="#c1e8dc" stroke="#206654" stroke-width="2"/>
+<path d="M106 53h53v53h-53z M159 0h53v53h-53z" fill="url(#hatch)" stroke="#215572" stroke-width="2"/>
+<g text-anchor="middle">
+<text x="53" y="166" font-size="23">½</text>
+<circle cx="132.5" cy="79.5" r="16" fill="white"/><text x="132.5" y="86" font-size="20">¼</text>
+<circle cx="185.5" cy="26.5" r="16" fill="white"/><text x="185.5" y="33" font-size="20">¼</text>
+<text x="-16" y="111">½</text><text x="-16" y="58">¾</text><text x="-16" y="11">1</text>
+<text y="234">0</text><text x="106" y="234">½</text><text x="159" y="234">¾</text><text x="212" y="234">1</text>
+</g></g>
+<g transform="translate(282,48)"><text font-weight="bold">Lower square</text>
+<text y="24">Independent draws</text>
+<text y="66" font-weight="bold">Two upper bins</text><text y="90">Uniform margins</text><text y="113">inside each bin</text>
+<text y="155" font-weight="bold">Blank regions</text><text y="179">No readings here</text></g>
+</g></svg>
+   <p>Two bins guarantee <strong>13/192</strong>. One more unit than the best ordinary event. Can we reach 14?</p>
+  </div>
+ </div>
+</section>
+<section id="bill" tabindex="-1">
+ <h2>How much does a new line buy?</h2>
+ <p>Choose a retained fraction p. The first shared line is p. Add or remove upper lines on the sixteenth grid. Each extra line costs at most fourteen more input columns in the graph construction.</p>
+ <div class="live presets"><button type="button" id="two">Two equal</button><button type="button" id="one">Erase the line</button><button type="button" id="unequal">Six and two</button><button type="button" id="fine">All eight</button></div>
+ <div class="split">
+  <div class="live adjust">
+   <label for="start">First line p <output id="mass" for="start">8/16</output></label>
+   <input id="start" type="range" min="1" max="15" value="8">
+   <div id="stack" aria-hidden="true"></div>
+   <p>The first block is the lower square. Numbers show widths in sixteenths. A pressed button adds a line at the indicated sixteenth.</p>
+   <div id="cuts" role="group" aria-label="Lines above the retained fraction"></div>
+  </div>
+  <div class="note live account" aria-live="polite">
+   <p id="sizes"></p><p id="units"></p><p id="cov"></p><p id="verdict"></p>
+  </div>
+ </div>
+ <p>In integer units, cube every <em>upper</em> width and add. A single width of 8 costs 512. Two widths of 4 cost 128. A split into 6 and 2 costs 224. Divide this charge by 24,576 to bound the covariance loss below the ceiling (1 − p³)/12. The bound assumes the worst coupling within each upper bin. The measured covariance may be higher.</p>
+ <table><caption>Retain half and subdivide the upper half equally</caption><thead><tr><th>Bins</th><th>Column budget</th><th>Loss at most</th><th>Covariance at least</th></tr></thead>
+ <tbody><tr><th>1</th><td>16</td><td>1/48</td><td>10/192</td></tr><tr><th>2</th><td>30</td><td>1/192</td><td>13/192</td></tr><tr><th>4</th><td>58</td><td>1/768</td><td>55/768</td></tr><tr><th>8</th><td>114</td><td>1/3072</td><td>223/3072</td></tr></tbody></table>
+ <p>With one bin the estimate falls below the benchmark. The experiment then gives no verdict about beating it. For p other than ½ we use a conservative cap from the proof. A negative lower bound can also be inconclusive.</p>
+</section>
+<section id="match" tabindex="-1">
+ <h2>Which lines agree exactly?</h2>
+ <p>The grid guarantees agreement on every listed line. There might be more. To make precisely the listed ones agree, mix a small square into each upper bin using an independent third bit. The mixture keeps both dials uniform but prevents any interior line from working perfectly.</p>
+ <div class="split">
+  <div class="live adjust">
+   <label for="where">Probe the selected grid <output id="probe" for="where"></output></label><input type="range" id="where" min="0" max="64" value="40">
+   <div class="live"><button type="button" id="middle">Two bins · probe ⅝</button><button type="button" id="boundary">Probe ¾</button></div>
+  </div>
+  <div class="note live account" aria-live="polite"><p id="window"></p><p id="strict"></p><p id="paid"></p></div>
+ </div>
+ <p>For the exact version, the one-sided mismatch is the probability that the first dial is below the line while the second is above. In a gap of width w at distance r from the left edge it is at least r(w − r)/2. At ⅝ in the first upper gap the bound is 1/128. At ¾ the mismatch is exactly zero. Inside the initial square the value at level s is s − s²/p.</p>
+ <p>For arbitrary allowable closed sets, the proof also gives a construction entirely on the original two sites by approximating bands with rectangles. Its input width can grow without bound.</p>
+</section>
+<section id="price" tabindex="-1">
+ <h2>How much information can both sides read?</h2>
+ <p>Send the name of the common bin. The first example gives three possibilities, with probabilities ½, ¼ and ¼. Use the words 0, 10 and 11. They need 1½ bits on average. A subdivision changes the information even when it adds just one mark.</p>
+ <div class="note live account"><p id="bits"></p><p id="list"></p></div>
+ <p>For the graph recipe this entropy is a lower bound. For the exact version the same label captures all the information that both parties can recover by nondecreasing functions of their own dial. General decoders are a different question.</p>
+</section>
+<section id="link" tabindex="-1">
+ <h2>How can the graph beat ordinary selection?</h2>
+ <p>A line in the plane can meet both coordinate axes only at zero. Its vectors b + c have two parts, but neither part has to belong to the line on its own. This is the freedom that ordinary selection lacks.</p>
+ <p>The construction stores b and c in two separate strips of the original square and keeps their linked sums. In a third description of the same two bits, one question asks whether the bits match. Two projections of its cuts identify the strips. The argument checks that those projections have no kernel and have the same rank as their targets. Equal areas alone would not give an allowed operation.</p>
+ <p>The opening diagram describes the <strong>observed law</strong>. The sums producing one upper square are supported in two off-diagonal strips of the carrier. <a href="common-factors.pdf#page=5">See the two projections</a> · <a href="common-factors.pdf#page=5">Build a graph</a></p>
+</section>
+<section id="copy" tabindex="-1">
+ <h2>What stops us at the last unit?</h2>
+ <p>Imagine agreement at every upper threshold. Copy one fixed selection recipe q times, synchronously, and normalize. In eight versions change only the last bit behind the first dial. Keep the second dial intact. By the copy law each version has the original readings.</p>
+ <div class="split">
+  <div class="live adjust"><label for="power">Copies q <output id="copies" for="power"></output></label><input type="range" id="power" min="1" max="12" value="8" step="1"><p>Use the column budget of the graph recipe above as a trial bound for this hypothetical selector.</p></div>
+  <div class="note live account"><p id="cost"></p><p id="reason"></p></div>
+ </div>
+ <p>At p = ½, width at most 30 and a hundred million copies, the common part loses at most 0.01337 of the original rank. It must gain more than 0.236 across the upper half. In very narrow bins that gain can be at most ⅛, because the first of eight exchangeable and almost surely distinct dials must be the largest. The two requirements contradict each other.</p>
+ <p>Hold q fixed while shrinking the bins, then increase q. For other masses eight versions can give no verdict. The paper varies their number and treats arbitrary fixed limits of recipes using approximation. No simulation of the ambient subspaces is needed.</p>
+</section>
+<section id="limits" tabindex="-1">
+ <h2>What does the proof cover?</h2>
+ <p>In the rank completion, the shared lines form exactly a closed set of length zero containing 0 and 1, with no point between 0 and p. At finite input width L, there are at most a constant times L shared lines on each fixed compact interval inside (0,1). They can accumulate only at 1. The best covariance loss has order 1/L², while the best uniform loss of cumulative probabilities has order 1/L. At fixed p the greatest shared ordered entropy grows as (1 − p) log₂ L up to a bounded term.</p>
+ <p>Lean checks the rank and numerical inequalities, including the single loss budget over any ordered list of strips. The Gaussian chart, the simultaneous copying argument, the classification and asymptotic conclusions are proved on paper. The interactive bounds use finite grids. The two independent implementations compare integer outputs on every grid.</p>
+ <p><a href="common-factors.pdf#page=3">Theorems</a> · <a href="common-factors.pdf#page=9">One budget for many bins</a> · <a href="common-factors-companion.pdf#page=2">Read the explanation</a> · <a href="src/lean/results.csv">Proof index</a> · <a href="tests/README.md">Run locally</a> · <a href="#question">Return to the prediction</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

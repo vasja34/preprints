@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 230" role="img" aria-labelledby="drawing-title drawing-desc">
+<title id="drawing-title">Two ways to fill the same triangle</title>
+<desc id="drawing-desc">Masked parity. At time R minus one the rank rule has filled the triangle. The one-path rule still leaves a hole.</desc>
+<rect width="480" height="230" rx="3" fill="#112f40"/>
+<g text-anchor="middle" font-family="Georgia,serif" font-size="21" fill="#fffaf1">
+<text x="118" y="27">By rare events</text><text x="362" y="27">By one path</text>
+<path d="M240 8V214" stroke="#476474"/>
+<g stroke-width="2.5" stroke="#91e5cf"><path id="rankFace" fill="#326957" d="M42 160L118 72L194 160Z"/><path id="oneFace" fill="none" d="M286 160L362 72L438 160Z"/></g>
+<g fill="#fff6dc"><circle cx="42" cy="160" r="5"/><circle cx="118" cy="72" r="5"/><circle cx="194" cy="160" r="5"/><circle cx="286" cy="160" r="5"/><circle cx="362" cy="72" r="5"/><circle cx="438" cy="160" r="5"/></g>
+<g font-style="italic" font-size="18"><text x="22" y="165">U</text><text x="118" y="57">D</text><text x="211" y="165">V</text><text x="266" y="165">U</text><text x="362" y="57">D</text><text x="455" y="165">V</text></g>
+<text x="118" y="143" font-size="19">filled</text><text x="362" y="143" fill="#ffe3b6" font-size="19" id="faceLabel">hole</text>
+<g font-family="system-ui,sans-serif" font-size="16"><text x="118" y="200" id="rankTime">R − 1</text><text x="362" y="200" id="oneTime">b &gt; R − 1</text></g>
+</g>
+</svg>

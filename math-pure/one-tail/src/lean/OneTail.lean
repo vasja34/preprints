@@ -1,0 +1,44 @@
+module
+
+public import OneTail.Decision
+
+#print axioms OneTail.allocate
+#print axioms OneTail.allocation_total
+#print axioms OneTail.arithmetic
+#print axioms OneTail.budget
+#print axioms OneTail.common_image
+#print axioms OneTail.directed_triangle
+#print axioms OneTail.entropy_floor
+#print axioms OneTail.envelope
+#print axioms OneTail.estimate
+#print axioms OneTail.factor_three
+#print axioms OneTail.greedy_step
+#print axioms OneTail.image_loss
+#print axioms OneTail.independence
+#print axioms OneTail.intersection_cost
+#print axioms OneTail.inverse
+#print axioms OneTail.join_bound
+#print axioms OneTail.joint
+#print axioms OneTail.lattice_gap
+#print axioms OneTail.lift_scalar
+#print axioms OneTail.loss_pos
+#print axioms OneTail.lower_cell
+#print axioms OneTail.many
+#print axioms OneTail.margin
+#print axioms OneTail.min_score
+#print axioms OneTail.ordered_bound
+#print axioms OneTail.plan
+#print axioms OneTail.reduction
+#print axioms OneTail.release
+#print axioms OneTail.repair
+#print axioms OneTail.rounding
+#print axioms OneTail.row_map
+#print axioms OneTail.row_point
+#print axioms OneTail.scalar_image
+#print axioms OneTail.shrink
+#print axioms OneTail.switch
+#print axioms OneTail.total_variation
+#print axioms OneTail.transfer
+#print axioms OneTail.uniform
+#print axioms OneTail.upper_cell
+#print axioms OneTail.upper_coordinate

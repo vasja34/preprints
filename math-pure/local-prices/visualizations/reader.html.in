@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Can Four Observers Hide a Difference from Every Triple? · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="local-prices-companion.pdf">Companion <span>PDF</span></a>
+   <a href="local-prices.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Two rooms"><span aria-hidden="true">01</span><b>Two rooms</b></a>
+ <a href="#change" title="Change one line"><span aria-hidden="true">02</span><b>Change one line</b></a>
+ <a href="#vote" title="Spend five votes"><span aria-hidden="true">03</span><b>Spend five votes</b></a>
+ <a href="#prices" title="What it costs"><span aria-hidden="true">04</span><b>What it costs</b></a>
+ <a href="#graph" title="Turn to the graph"><span aria-hidden="true">05</span><b>Turn to the graph</b></a>
+ <a href="#limits" title="Evidence and scope"><span aria-hidden="true">06</span><b>Evidence and scope</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">The Absolute Shtuka Ω′ · Predict a rare event</p>
+   <h1 id="title">What changes when a partner leaves?</h1>
+   <p class="standfirst">Four observers each read two symbols from one five-symbol word. In both rooms any pair recovers four symbols. Any triple recovers all five. Will the four high readings have the same chance of occurring together?</p>
+   <p class="guide-note">Each triple has one relation among its six answers. Look only at the first observer’s part of that relation. Keep observers 1 and 2. Replace observer 3 by 4. Which room preserves the first observer’s line?</p>
+   <div class="paths-in"><a href="#change">Change partners</a><a href="#graph">Predict a graph cost</a></div>
+  </div>
+  <div class="first-instrument">
+   <p class="caption">The view from observer 1</p>
+   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 474 244" role="img" aria-labelledby="picture-name picture-alt">
+<title id="picture-name">Switch the last partner at observer one</title>
+<desc id="picture-alt">The triples 123 and 124 select the same line in the first room. They select two independent directions in the other room.</desc>
+<rect width="474" height="244" fill="#fcfbf7" rx="6"/>
+<path d="M237 24V220" stroke="#cbc7be"/>
+<g fill="#132640" font-family="sans-serif" text-anchor="middle" font-size="17">
+<text x="119" y="31">Room A</text><text x="354" y="31">Room B</text>
+<g fill="#edf3f4" stroke="#839bad" stroke-width="1.2"><rect x="35" y="61" width="166" height="123"/><rect x="271" y="61" width="166" height="123"/></g>
+<g fill="none" stroke-linecap="round">
+<path d="M45 171L191 73M281 171L427 73" stroke="#216790" stroke-width="7"/>
+<path d="M45 171L191 73M281 73L427 171" stroke="#a53d23" stroke-width="3.8" stroke-dasharray="9 7"/>
+</g>
+<g fill="#15547d"><text x="69" y="93">123</text><text x="402" y="102">123</text></g>
+<g fill="#933012"><text x="168" y="162">124</text><text x="305" y="102">124</text></g>
+<text x="118" y="218">One line</text><text x="354" y="218">Two lines</text>
+</g></svg>
+   <p>Solid for 123, dashed for 124. The drawing records coincidence. Angles have no meaning here.</p>
+  </div>
+ </div>
+</section>
+<section id="change" tabindex="-1">
+ <h2>Move just the fourth line</h2>
+ <p>The four letters are 0, 1, α and α², with α² = 1 + α and 1 + 1 = 0. Write the three independent relations using coordinates u, v, w. Each observer forgets one line of relations. The first three forget u, v and u + v. There are eighteen choices left for the fourth.</p>
+ <div class="split">
+  <div class="live adjust">
+   <label for="line">Choice <output id="index"></output></label><input id="line" type="range" min="0" max="17" value="0">
+   <div class="presets live"><button id="inside">In the plane</button><button id="outside">Outside</button></div>
+  </div>
+  <div class="note live account" aria-live="polite"><p id="l4"></p><p id="lines"></p></div>
+ </div>
+ <p>Deleting the first coordinate sends u + v to v. Choices 1 and 2 both give the same line as v after deletion. Choices 3 to 18 retain a w coordinate. No two observers can each recover the same nonconstant symbol from their own answers alone. The line belongs to a relation among three observers.</p>
+</section>
+<section id="vote" tabindex="-1">
+ <h2>Can five equal heights pay every claim?</h2>
+ <p>Distribute two units of height over five dimensions in decreasing order. For every subspace of dimension j, count how many of each observer’s dimensions lie inside. The first j heights must pay the weighted average of the four counts. A vote is a unit of weight.</p>
+ <div class="split">
+  <div class="live adjust">
+   <label for="height">Heights <output id="heights"></output></label><input type="range" id="height" min="8" max="14" value="8">
+   <div class="live presets"><button id="flat">All equal</button><button id="tilt">First two sum to 1</button></div>
+   <p id="ballot"></p>
+   <div class="live presets" role="group" aria-label="Give one extra vote to an observer"><button id="equal">No extra vote</button><button id="v1">+1 to 1</button><button id="v2">+1 to 2</button><button id="v3">+1 to 3</button><button id="v4">+1 to 4</button></div>
+  </div>
+  <div class="note live account" aria-live="polite"><p id="result"></p><p id="why"></p><p id="hint"></p></div>
+ </div>
+ <table><thead><tr><th>Flat test</th><th>Four counts</th><th>Needed</th><th>Paid</th></tr></thead>
+ <tbody><tr><td>A, any vote</td><td>1, 1, 1, 1</td><td>1</td><td>4/5</td></tr>
+ <tr><td>B, equal</td><td>1, 1, 1, 2</td><td>5/4</td><td>6/5</td></tr>
+ <tr><td>B, extra to 4</td><td>1, 1, 1, 2</td><td>7/5</td><td>6/5</td></tr>
+ <tr><td>B, extra to 3</td><td>1, 1, 1, 2</td><td>6/5</td><td>6/5</td></tr></tbody></table>
+ <p>Room A forces a two-dimensional claim of one. Spread it evenly and share what remains equally among three dimensions. Room B has a three-dimensional claim that counts observer 4 twice. Give the extra vote to any of the first three. The full count checks every other claim too.</p>
+</section>
+<section id="prices" tabindex="-1">
+ <h2>Translate the vote into a prediction</h2>
+ <p>The smallest squared sum of the heights divided by two is ρ. Its reciprocal R measures the leading decay of the simultaneous upper tail in Ω′. At a large common threshold t its log rank is approximately −Rt²/2. Four independent readings would give R = 4.</p>
+ <div class="note live account" aria-live="polite"><p id="price"></p><p id="gap"></p></div>
+ <p>A uses two halves and three thirds, so ρ = 5/12. B uses five times 2/5, so ρ = 2/5. The exact exponents are 12/5 and 5/2. The best single explanation has common correlation √ρ. Its cost in the convention of the article is R − 1.</p>
+</section>
+<section id="graph" tabindex="-1">
+ <h2>What does the geometry predict for four yes-or-no tests?</h2>
+ <p>Keep two comparisons fixed. Every pair has full dimension 2d, every triple spans D. Vary the dimensions. The smallest possible ρ also determines the smallest total joint yes probability in the synchronous quantum test on four vertices. Equal questions must give equal answers. Count both orders for different vertices.</p>
+ <div class="split">
+  <div class="live adjust">
+   <label for="rank">Dimension d <output id="person"></output></label><input type="range" id="rank" min="1" max="25" value="5">
+   <label for="extra">Beyond 2d <output id="ambient"></output></label><input type="range" id="extra" min="0" max="5" value="3">
+   <div class="live presets"><button id="five">2 in 5</button><button id="thirteen">5 in 13</button><button id="edge">D = 2d</button></div>
+  </div>
+  <div class="note live account" aria-live="polite"><p id="qvalue"></p><p id="qgap"></p><p id="gcost"></p></div>
+ </div>
+ <p>Five dimensions in thirteen expose a gap. Equal heights suggest 5/13. The true lower value is 77/200, larger by 1/2600. Multiply by 16, subtract 4 and multiply by 5/13. The graph answer is 54/65. At two in five the lower value equals 2/5 and the graph answer is 24/25.</p>
+</section>
+<section id="limits" tabindex="-1">
+ <h2>What the controls verify</h2>
+ <p>The first controls use maximal rows of an exhaustive finite calculation. The changing dimensions use the proven interval over sufficiently large finite fields of characteristic two. Its endpoints equal the two room values at 2 in 5. The graph comparison concerns the lower endpoint. This page does not simulate a quantum experiment or evaluate a tail at finite t.</p>
+ <p><a href="local-prices-companion.pdf#page=2">Build the rooms</a> · <a href="local-prices.pdf#page=4">Test all the heights</a> · <a href="local-prices.pdf#page=6">One weight vector</a> · <a href="local-prices.pdf#page=4">Sharp range</a> · <a href="local-prices.pdf#page=5">Graph comparison</a> · <a href="src/lean/results.csv">Formal statements</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jE5gROzOZg5Gnam/ny+4Q6nl11WwT7jbrVlod7XMm8k=' 'sha256-CCgRLDcTevDvdRgSPmVD+g78tfquUAD4PEsp8PAB29U='; style-src 'sha256-AxuPNJrl6/zx7WnifSoG29knfsS9+3uZUxjMDg53qvQ='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Can Two Extra Questions Reveal the Value of a Message? · Reader Lab</title>
+<style>*{box-sizing:border-box}
+[hidden],html:not(.ready) .live{display:none!important}
+body,h1,h2,p{margin:0}
+body{font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+.skip{position:absolute;left:12px;top:-99px;background:white}
+.skip:focus{top:8px}
+:focus-visible{outline:3px solid #b45330;outline-offset:3px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+h2{font:normal clamp(1.7rem,3vw,2.45rem)/1.15 var(--serif);letter-spacing:-.02em}
+p{max-width:74ch;margin:14px 0}
+.kicker,.caption{font-size:.77rem;color:var(--plum);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.first-instrument{padding:clamp(13px,2vw,28px)}
+.first-instrument svg{width:100%;max-width:540px;display:block;margin:auto}
+.first-instrument :focus-visible{outline-color:#fff8cc}
+.caption{color:#a9e5db;text-align:center;font-size:.72rem}
+.live{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button,input,select{min-height:42px;max-width:100%;font:inherit;cursor:pointer;border-radius:3px}
+select{background:#fffdf4;color:#162f43;padding:5px;border:none}
+input{accent-color:#184e70;width:100%;margin:-8px 0 4px}
+button{background:transparent;color:var(--blue);border:1px solid #8cabb9;padding:6px 11px}
+button:hover,button[aria-pressed=true]{background:#215572;color:white}
+
+output{font-weight:650;color:var(--plum)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:24px;margin:24px 0}
+.note{padding:4px 22px;border-left:3px solid #217060;background:#eff3ef;font-variant-numeric:tabular-nums}
+.note p:nth-child(2){font-weight:560}
+.sliderbox{padding:8px 0}
+.sliderbox label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;width:100%}
+table{width:100%;max-width:48em;border-collapse:collapse;margin:18px 0;table-layout:fixed;font-variant-numeric:tabular-nums}
+caption{text-align:left;color:var(--mute);font-size:.88rem;padding-bottom:8px}
+th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--rule)}
+thead{border-top:1px solid var(--ink)}
+tbody th{font-weight:550}
+
+
+footer{font-size:.83rem;padding:20px 0}
+@media screen{.ready .static{display:none}}
+@media screen and (max-width:1050px){.split{grid-template-columns:1fr;gap:12px}}
+@media screen and (max-width:760px){table{font-size:.87rem}td,th{padding:7px 3px}.note{padding:2px 12px}.rail .reset{font-size:.74rem;padding:5px 2px;width:100%;overflow-wrap:anywhere}}
+@media print{
+:root{--ink:#162232;--rule:#bbb;--plum:#722f22;--serif:Georgia,serif}
+body{font:11pt/1.4 Georgia,serif}
+header,.live,.skip,.paths-in,.rail,.paper-route{display:none!important}
+section{padding:14px 0}
+.split{display:block}
+table,.first-instrument,.note{break-inside:avoid}
+h1,h2,.kicker{break-after:avoid}
+.caption{text-align:left;color:#183d52}
+.first-instrument{padding:0}
+.first-instrument svg{width:86mm;margin:0;print-color-adjust:exact}
+a{color:inherit}
+.note{border-color:#222}
+}
+
+.live.account{display:block;padding:5px 18px}
+.live.adjust{display:block;align-self:start;min-width:0}
+.adjust label{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;font-weight:600}
+.adjust input{margin:4px 0}
+.presets{margin:16px 0}
+.first-instrument p:last-child{text-align:center;color:#eef6fd;font-size:.95rem;margin-bottom:0}
+@media print{.first-instrument p:last-child{color:#162232}.live.account,.live.adjust{display:none!important}}
+#curves{width:100%;max-width:440px;margin:5px auto;display:block}
+#price,#compare,#nonrate{font-weight:700}
+#plot-caption{font-size:.91em}
+#hold .live.presets{display:flex;align-items:center;gap:6px}
+.account p{overflow-wrap:anywhere}
+#scan .account p{margin:.75em auto}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="message-curve-companion.pdf">Companion <span>PDF</span></a>
+   <a href="message-curve.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="One public bit"><span aria-hidden="true">01</span><b>One public bit</b></a>
+ <a href="#allocate" title="Buy information"><span aria-hidden="true">02</span><b>Buy information</b></a>
+ <a href="#scan" title="Count hidden slopes"><span aria-hidden="true">03</span><b>Count hidden slopes</b></a>
+ <a href="#hold" title="Fix the thresholds"><span aria-hidden="true">04</span><b>Fix the thresholds</b></a>
+ <a href="#multiply" title="Change the alphabet"><span aria-hidden="true">05</span><b>Change the alphabet</b></a>
+ <a href="#limits" title="What is proved"><span aria-hidden="true">06</span><b>What is proved</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">The Absolute Shtuka Ω′ · A four-bit experiment</p>
+   <h1 id="title">Which bit is worth making public?</h1>
+   <p class="standfirst">Four people want different pairs from the same four fair bits. You can publish one bit for everyone. In list A, revealing bit 0 earns eight points. Which bit would you choose in list B?</p>
+   <p class="guide-note">Read 02 as “bits zero and two”. Add the points offered by the people who want your bit. Every pair of people has the same overlap in both lists. Can a rare reading still distinguish the lists?</p>
+   <div class="paths-in"><a href="#allocate">Try a budget</a><a href="#scan">Read the hidden values</a></div>
+  </div>
+  <div class="first-instrument">
+   <p class="caption">One column per receiver</p>
+   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 474 246" role="img" aria-labelledby="picture-name picture-alt">
+<title id="picture-name">The requests for bit zero in the two lists</title>
+<desc id="picture-alt">From left to right the four receivers offer two, two, four and two points per bit. List A includes bit zero in the first three requests. In list B only the fourth includes it.</desc>
+<rect width="474" height="246" rx="7" fill="#fcfbf7"/>
+<g font-family="sans-serif" font-size="18" text-anchor="middle" fill="#102c44">
+<text x="237" y="32">Points per bit</text>
+<g font-size="22" font-weight="600"><text x="116" y="71">2</text><text x="208" y="71">2</text><text x="300" y="71">4</text><text x="392" y="71">2</text></g>
+<path d="M28 86H446" stroke="#b8c9d4"/>
+<g fill="#d9ede5" stroke="#357b6c"><rect x="79" y="97" width="74" height="40" rx="4"/><rect x="171" y="97" width="74" height="40" rx="4"/><rect x="263" y="97" width="74" height="40" rx="4"/><rect x="355" y="150" width="74" height="40" rx="4"/></g>
+<text x="46" y="124">A</text><text x="46" y="177">B</text>
+<g font-family="monospace" font-size="23" font-weight="600">
+<text x="116" y="125">01</text><text x="208" y="125">02</text><text x="300" y="125">03</text><text x="392" y="125">12</text>
+<text x="116" y="178">12</text><text x="208" y="178">13</text><text x="300" y="178">23</text><text x="392" y="178">01</text></g>
+<text x="237" y="225" font-size="16">The boxes show who wants bit 0.</text>
+</g></svg>
+   <p>In B, look for the best substitute for bit 0.</p>
+  </div>
+ </div>
+</section>
+<section id="allocate" tabindex="-1">
+ <h2>Buy information one bit at a time</h2>
+ <p>A budget of 1.5 bits lets you publish one answer and announce the next one on heads of a public coin. The best strategy here takes the most valuable bit first. The article proves that a complicated randomized message cannot do better.</p>
+ <div class="split">
+  <div class="live adjust">
+    <label for="w1">Receiver 1 · A 01 · B 12 <output id="w1val"></output></label><input type="range" id="w1" value="2" min="0" max="4">
+    <label for="w2">Receiver 2 · A 02 · B 13 <output id="w2val"></output></label><input type="range" id="w2" value="2" min="0" max="4">
+    <label for="w3">Receiver 3 · A 03 · B 23 <output id="w3val"></output></label><input type="range" id="w3" value="4" min="0" max="4">
+    <label for="w4">Receiver 4 · A 12 · B 01 <output id="w4val"></output></label><input type="range" id="w4" value="2" min="0" max="4">
+    <label for="budget">Budget <output id="bill"></output></label><input id="budget" type="range" min="0" max="8" value="2">
+    <div class="live presets"><button id="start">Original</button><button id="same">Equal points</button><button id="last">Only 4</button></div>
+  </div>
+  <div class="live note account" aria-live="polite">
+    <p id="price"></p>
+    <svg id="curves" viewBox="0 0 405 200" role="img" aria-labelledby="plot-caption">
+     <rect x="24" y="27" width="360" height="143" fill="#fff"/>
+     <path d="M24 27V170H384 M114 27V170M204 27V170M294 27V170M384 27V170" stroke="#b9c5c5" fill="none"/>
+     <line id="budgetLine" y1="18" y2="170" stroke="#5b544b" stroke-width="1.5"/>
+     <polyline id="curveA" fill="none" stroke="#1e577c" stroke-width="5"/>
+     <polyline id="curveB" fill="none" stroke="#b34427" stroke-width="3" stroke-dasharray="9 5"/>
+     <g font-size="14" font-family="sans-serif" text-anchor="middle" fill="#203345"><text x="24" y="188">0</text><text x="114" y="188">1</text><text x="204" y="188">2</text><text x="294" y="188">3</text><text x="384" y="188">4</text></g>
+    </svg>
+    <p id="plot-caption"></p><p id="loadsA"></p><p id="loadsB"></p><p id="old"></p>
+  </div>
+ </div>
+ <table><thead><tr><th>Budget in bits</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+ <tbody><tr><td>A at start</td><td>0</td><td>8</td><td>12</td><td>16</td><td>20</td></tr>
+ <tr><td>B at start</td><td>0</td><td>6</td><td>12</td><td>18</td><td>20</td></tr></tbody></table>
+ <p>The first bit is worth eight for A and six for B. Now imagine reading a separate standard normal score on each bit. Add the two scores requested by each person. The four sums have the same joint distribution in A and B, because their covariances are the pair overlaps. In these coordinate examples, Ω′ reproduces the simultaneous upper-cut probabilities exactly. Those readings always tie, even when the rewards differ.</p>
+</section>
+<section id="scan" tabindex="-1">
+ <h2>Recover a missing value with two new questions</h2>
+ <p>Add a fresh four-bit word and the bitwise sum of the two words modulo two. Each extra answer alone is independent of the original word. Give the two extra questions the same weight, for a combined weight t.</p>
+ <p>For an old bit worth r, use the pair r and t if r ≥ t. Otherwise use two copies of their average. Sum all eight squares. That is the new energy measured by the rate formula. Its curvature counts how many old values exceed t.</p>
+ <div class="split">
+  <div class="live adjust">
+   <label for="gap">Probe interval <output id="interval"></output></label><input type="range" id="gap" min="0" max="12" value="7">
+   <div class="live presets"><button id="at5">5 to 6</button><button id="at7">7 to 8</button></div>
+   <p id="arguments"></p>
+   <p id="valuesA"></p><p id="valuesB"></p>
+  </div>
+  <div class="live note account" aria-live="polite"><p id="countA"></p><p id="countB"></p><p id="slopesA"></p><p id="slopesB"></p></div>
+ </div>
+ <p>To check, subtract twice the middle value from the sum of the other two, multiply by 16 and subtract four. The step is a quarter, so 16 is its inverse square. At the original weights A has one value above 7.5. B has zero. Above 5.5 the counts are one and three. Reading the changes gives the full list in decreasing order.</p>
+</section>
+<section id="hold" tabindex="-1">
+ <h2>Fix the thresholds before comparing the rates</h2>
+ <p>Return to the original requests and points for this test. At combined new weight six, A has energy 250. Its matching six thresholds are 13, 13, 13, 10, 21 and 21. B at the same weights has energy 248. Does that mean the joint event is more frequent for B at A’s thresholds?</p>
+ <div class="live presets"><button id="weights">Same weights</button><button id="thresholds">Same thresholds</button></div>
+ <div class="note live account" aria-live="polite"><p id="basis"></p><p id="inputs"></p><p id="receipts"></p><p id="compare"></p></div>
+ <p>The number 248 answers another question. At that choice the thresholds are 12, 12, 12, 10, 22 and 22. Matching A’s thresholds takes the energy of B to 760/3, greater than 250. A higher exponent means faster decay when all six thresholds are multiplied by the same large number.</p>
+</section>
+<section id="multiply" tabindex="-1">
+ <h2>Does the argument survive a change of alphabet?</h2>
+ <p>Take three independent uniform symmetries U, V and W of a square. Each is a rotation or a reflection. Write UV for composition in that order. Ask for (W,U), (W,V), (W,UV) and (U,V). Each pair among U, V, UV determines the third. There is no simultaneous additive relabelling because the order of composition matters.</p>
+ <div class="split">
+  <div class="live adjust">
+    <label for="x">First three thresholds <output id="xval"></output></label><input type="range" min="1" max="6" value="2" id="x">
+    <label for="y">Last threshold <output id="yval"></output></label><input type="range" min="1" max="6" value="2" id="y">
+    <div class="live presets"><button id="symmetric">All equal</button><button id="expensive">Raise the last one</button></div>
+  </div>
+  <div class="note live account" aria-live="polite"><p id="marks"></p><p id="nonrate"></p><p id="active"></p></div>
+ </div>
+ <p>Use one group symbol as the unit. At equal thresholds of two, each height is one. The joint exponent is three and independent factorization would predict eight. The message theorem applies to these questions. The group inverse requires compatible quotients, a separate hypothesis.</p>
+</section>
+<section id="limits" tabindex="-1">
+ <h2>Where the calculation ends</h2>
+ <p>The browser calculates energies from the known lists. When the lists are hidden, the article recovers the curve using exact comparisons about asymptotic rates. The number of such comparisons does not give a sample size for a noisy laboratory.</p>
+ <p><a href="message-curve-companion.pdf#page=1">One-bit bound</a> · <a href="message-curve.pdf#page=7">Actual marked cuts</a> · <a href="message-curve.pdf#page=10">Recover the slopes</a> · <a href="message-curve.pdf#page=11">Fixed thresholds</a> · <a href="message-curve.pdf#page=12">Noncommuting example</a> · <a href="src/lean/results.csv">Formal scope</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>"use strict";
+function privateCurve(b,[a1,a2,a3,a4]) {
+  const loads=b?[a4,a1+a2+a4,a1+a3,a2+a3]:[a1+a2+a3,a1+a4,a2+a4,a3];
+  const slopes=[...loads].sort((x,y)=>y-x);
+  const curve=[0];
+  for(const v of slopes)curve.push(curve.at(-1)+v);
+  return {loads,slopes,curve,e:loads.reduce((s,x)=>s+x*x,0)};
+}
+function reward(p,j){
+  return (p.curve[Math.floor(j/2)]+p.curve[Math.ceil(j/2)])/2;
+}
+function scanProbe(p,j) {
+  const es=[1,2,3].map(k=>j+k/4).map(t=>p.slopes.reduce((s,r)=>
+    s+(r>=t ? r*r+t*t : (r+t)**2/2),0));
+  return {es,n:(es[0]-2*es[1]+es[2])*16-4};
+}
+function reduced(a,b) {
+  let x=a,y=b;
+  while(y) {const t=x%y;x=y;y=t;}
+  return b===x?String(a/x):a/x+"/"+b/x;
+}
+function commonContact(fixed) {
+  const w=fixed?[16,16,23,7]:[12,12,24,12];
+  const t=fixed?35:36;
+  const loads=privateCurve(true,w).loads;
+  const x=loads.map(v=>Math.max(v,(v+t)/2)),y=loads.map((r,i)=>r+t-x[i]);
+  const joint=y.reduce((s,v)=>s+v,0);
+  const [a,b,c,d]=x;
+  return {paid:[b+c,b+d,c+d,a+b,joint,joint].map(v=>v/6),
+    value:reduced([...x,...y].reduce((s,v)=>s+v*v,0),36)};
+}
+function diamondRate(x,y) {
+  const k=Math.max(2*x,3*y),z=Math.max(6*x-k,0);
+  const note=(2*k>6*y?"The fourth cut has slack.":k+z>6*x?"The first three cuts have slack.":"All four cuts meet their requested levels.");
+  return {k:reduced(k,6),z:reduced(z,6),total:reduced(2*k*k+z*z,36),prod:reduced(3*x*x+y*y,2),note};
+}
+</script>
+<script>"use strict";
+(() => {
+  const get=id=>document.getElementById(id);
+  const text=(id,value)=>{get(id).textContent=String(value);};
+  const initial={"w1":2,"w2":2,"w3":4,"w4":2,"budget":2,"gap":7,"fix":0,"x":2,"y":2};
+  const version="message-curve-1";
+  const valid=s=>s && s.v===version && (["w1","w2","w3","w4"].every(k=>Number.isInteger(s[k])&&s[k]>=0&&s[k]<=4)&&
+    [s.budget,s.gap,s.fix,s.x,s.y].every(Number.isInteger)&&s.budget>=0&&s.budget<=8&&s.gap>=0&&s.gap<=12&&
+    s.fix>=0&&s.fix<=1&&s.x>=1&&s.x<=6&&s.y>=1&&s.y<=6);
+  let current, committed;
+  
+  function render(state) {
+    current=state;
+    const {w1,w2,w3,w4,budget,gap,fix,x,y}=state;
+    for(const id of ["w1","w2","w3","w4","budget","gap","x","y"])get(id).value=state[id];
+    for(const id of ["w1","w2","w3","w4","x","y"])text(id+"val",state[id]);
+    const w=[w1,w2,w3,w4];
+    const lists=[false,true].map(b=>privateCurve(b,w));
+    const top=Math.max(1,lists[0].curve[4]);
+    const units=budget===2?" bit":" bits";
+    text("bill",budget/2+units);
+    text("price","At "+budget/2+units+", A earns "+reward(lists[0],budget)+" and B earns "+reward(lists[1],budget)+".");
+    for(const [i,p] of lists.entries()){
+      const letter="AB"[i];
+      text("loads"+letter,letter+" · "+p.loads.join(" · ")+" in bit order");
+      text("slopes"+letter,letter+" · "+p.slopes.join(" → ")+" in order of disclosure");
+      get("curve"+letter).setAttribute("points",p.curve.map((y,x)=>(24+x*90)+","+(170-143*y/top)).join(" "));
+      const row=scanProbe(p,gap);
+      text("values"+letter,letter+" · "+row.es.join("  /  "));
+      text("count"+letter,letter+" has "+row.n+" above "+(gap+0.5)+".");
+    }
+    text("plot-caption","The curves end at "+lists[0].curve[4]+". Solid for A, dashed for B.");
+    get("budgetLine").setAttribute("x1",24+45*budget);
+    get("budgetLine").setAttribute("x2",24+45*budget);
+    text("old","Squared sums · A = "+lists[0].e+" and B = "+lists[1].e);
+    text("interval",gap+" to "+(gap+1));
+    text("arguments","Read the three energies at "+[1,2,3].map(j=>gap+j/4).join(", ")+".");
+    for(const [j,id] of ["weights","thresholds"].entries())get(id).setAttribute("aria-pressed",String(j===fix));
+    const c=commonContact(fix);
+    text("basis",fix?"Keep all six thresholds · Change B’s weights":"Keep the weights · Allow the thresholds to move");
+    text("inputs","B’s weights including the combined new weight are "+(fix?"(16, 16, 23, 7, 35) / 6.":"(2, 2, 4, 2, 6)."));
+    text("receipts","B pays "+c.paid.join(", ")+".");
+    text("compare",fix?"Exponents at this cut · A = 250, B = "+c.value+". The B event is rarer on the exponential scale.":"Energies at these weights · A = 250, B = "+c.value+". These belong to different cuts.");
+    const v=diamondRate(x,y);
+    text("marks","Two heights of "+v.k+" and a third of "+v.z+".");
+    text("nonrate","Joint exponent "+v.total+" · Product prediction "+v.prod+".");
+    text("active",v.note);
+  }
+  function update(change,save=true) {
+    const next={...current,...change,v:version};
+    if(!valid(next))return;
+    if(save&&JSON.stringify(next)!==JSON.stringify(committed)){
+      history.pushState(next,"",location.href);committed=next;
+    }
+    render(next);
+  }
+  function slider(id,key=id){
+    get(id).oninput=e=>update({[key]:e.target.valueAsNumber},false);
+    get(id).onchange=e=>update({[key]:e.target.valueAsNumber});
+  }
+  function restore(state){
+    const data=valid(state)?state:committed??{...initial,v:version};
+    if(!valid(state))history.replaceState(data,"",location.href);
+    committed=data;render(data);
+  }
+  for(const id of ["w1","w2","w3","w4","budget","gap","x","y"])slider(id);
+  const actions={start:{w1:2,w2:2,w3:4,w4:2,budget:2,gap:7},same:{w1:1,w2:1,w3:1,w4:1,budget:2,gap:2},last:{w1:0,w2:0,w3:0,w4:4,budget:2,gap:3},at5:{gap:5},at7:{gap:7},weights:{fix:0},thresholds:{fix:1},symmetric:{x:2,y:2},expensive:{x:2,y:5}};
+  for(const [id,change] of Object.entries(actions))get(id).onclick=()=>update(change);
+  document.querySelector(".rail .reset").onclick=()=>update(initial);
+  restore(history.state);
+  window.addEventListener("popstate",e=>restore(e.state));
+  
+  document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

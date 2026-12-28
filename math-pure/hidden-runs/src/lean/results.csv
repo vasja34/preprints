@@ -1,0 +1,93 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Equation 5.4,5,Sum bound on lost rank inside a reference cut,HiddenRuns.intersect_loss,theorem,src/lean/HiddenRuns/Chart.lean,14,HiddenRuns
+Equation 5.4,5,Any finite list of tests on the same reference,HiddenRuns.simultaneous,theorem,src/lean/HiddenRuns/Chart.lean,21,HiddenRuns
+Equation 5.4,5,Half the reference rank remains under the stated loss budget,HiddenRuns.half_remains,theorem,src/lean/HiddenRuns/Chart.lean,29,HiddenRuns
+Equation 5.3,5,Scalar support majorization after completing a square,HiddenRuns.support_penalty,theorem,src/lean/HiddenRuns/Chart.lean,34,HiddenRuns
+Equation 5.3,5,Weighted level less half the interpolated squared norm,HiddenRuns.mixValue,definition,src/lean/HiddenRuns/Chart.lean,38,HiddenRuns
+Equation 5.3,5,Exact potential identity for a binary merge,HiddenRuns.tree_update,theorem,src/lean/HiddenRuns/Chart.lean,41,HiddenRuns
+Equation 5.3,5,Lower bound from leaf selection and a squared diameter bound,HiddenRuns.tree_lower,theorem,src/lean/HiddenRuns/Chart.lean,46,HiddenRuns
+Equation 5.3,5,Accumulate the inequalities with the number of leaves as multiplier,HiddenRuns.potential_sum,theorem,src/lean/HiddenRuns/Chart.lean,52,HiddenRuns
+Equation 6.2,6,Binary costs and role counts,HiddenRuns.priv,definition,src/lean/HiddenRuns/Word.lean,10,HiddenRuns
+Equation 6.2,6,Binary costs and role counts,HiddenRuns.center,definition,src/lean/HiddenRuns/Word.lean,11,HiddenRuns
+Equation 6.2,6,Binary costs and role counts,HiddenRuns.leaf,definition,src/lean/HiddenRuns/Word.lean,12,HiddenRuns
+Equation 6.2,6,Binary costs and role counts,HiddenRuns.inputBits,definition,src/lean/HiddenRuns/Word.lean,13,HiddenRuns
+Equation 6.2,6,Binary costs and role counts,HiddenRuns.bits,definition,src/lean/HiddenRuns/Word.lean,14,HiddenRuns
+Equation 4.2,4,Sum of all off-diagonal contributions before scaling,HiddenRuns.overlap,definition,src/lean/HiddenRuns/Word.lean,15,HiddenRuns
+Equation 4.1,4,Occurrence weight for one pattern type,HiddenRuns.edge,definition,src/lean/HiddenRuns/Word.lean,16,HiddenRuns
+Equation 6.2,6,Binary costs and role counts,HiddenRuns.count_center,theorem,src/lean/HiddenRuns/Word.lean,18,HiddenRuns
+Equation 6.2,6,Binary costs and role counts,HiddenRuns.count_leaf,theorem,src/lean/HiddenRuns/Word.lean,19,HiddenRuns
+Equation 6.2,6,Binary costs and role counts,HiddenRuns.count_date,theorem,src/lean/HiddenRuns/Word.lean,20,HiddenRuns
+Equation 6.2,6,Binary costs and role counts,HiddenRuns.positive_data,theorem,src/lean/HiddenRuns/Word.lean,22,HiddenRuns
+Equation 4.2,4,Diagonal surplus per type from ordered pair counts,HiddenRuns.dominance,theorem,src/lean/HiddenRuns/Word.lean,28,HiddenRuns
+Equation 7.1,7,Cleared difference of squared comparison terms at the center,HiddenRuns.match_gap,theorem,src/lean/HiddenRuns/Word.lean,30,HiddenRuns
+Equation 7.1,7,Strict inequality for every real size at least three,HiddenRuns.match_strict,theorem,src/lean/HiddenRuns/Word.lean,34,HiddenRuns
+Equation 7.1,7,The scaled center dominates the leaf comparison,HiddenRuns.weighted_strict,theorem,src/lean/HiddenRuns/Word.lean,39,HiddenRuns
+Equation 11.1,12,At least a twelfth of the energy comes from private squares,HiddenRuns.private_fraction,theorem,src/lean/HiddenRuns/Word.lean,42,HiddenRuns
+Equation 11.1,12,Uniform upper bound for the row estimate,HiddenRuns.upper_row,theorem,src/lean/HiddenRuns/Word.lean,48,HiddenRuns
+Equation 7.4,7,Water level and local correction,HiddenRuns.deficit,definition,src/lean/HiddenRuns/Level.lean,12,HiddenRuns
+Equation 7.4,7,Water level and local correction,HiddenRuns.water,definition,src/lean/HiddenRuns/Level.lean,14,HiddenRuns
+Equation 7.5,7,Local correction with an explicitly chosen water level,HiddenRuns.delta,definition,src/lean/HiddenRuns/Level.lean,17,HiddenRuns
+Equation 7.4,7,Water level and local correction,HiddenRuns.water_equivalence,theorem,src/lean/HiddenRuns/Level.lean,19,HiddenRuns
+Equation 7.7,7,Pointwise decomposition into omissions and heavy remainders,HiddenRuns.omission,theorem,src/lean/HiddenRuns/Level.lean,32,HiddenRuns
+Equation 7.4,7,Water level and local correction,HiddenRuns.level_lower,theorem,src/lean/HiddenRuns/Level.lean,42,HiddenRuns
+Equation 7.4,7,Water level and local correction,HiddenRuns.level_upper,theorem,src/lean/HiddenRuns/Level.lean,51,HiddenRuns
+Equation 7.4,7,Water level and local correction,HiddenRuns.positive_level,theorem,src/lean/HiddenRuns/Level.lean,60,HiddenRuns
+Equation 7.6,7,Weighted bound by the extrema times the water level,HiddenRuns.local_bounds,theorem,src/lean/HiddenRuns/Level.lean,70,HiddenRuns
+Equation 7.6,7,Two-sided local correction bound for any positive solution of the water equation,HiddenRuns.local_correction,theorem,src/lean/HiddenRuns/Level.lean,81,HiddenRuns
+Equation 7.5,7,Rewrite the correction using the sum of the light entries,HiddenRuns.light_square,theorem,src/lean/HiddenRuns/Level.lean,99,HiddenRuns
+Equation 4.1,4,Integer translates of an anchored pattern inside the date set,HiddenRuns.stamps,definition,src/lean/HiddenRuns/Calendar.lean,10,HiddenRuns
+Equation 4.1,4,Translate test for any pattern containing zero,HiddenRuns.complete_iff,theorem,src/lean/HiddenRuns/Calendar.lean,12,HiddenRuns
+Equation 4.1,4,Monotonicity on adding observations,HiddenRuns.more_dates,theorem,src/lean/HiddenRuns/Calendar.lean,17,HiddenRuns
+Equation 4.1,4,No complete origin precisely when every origin misses a role,HiddenRuns.recode_criterion,theorem,src/lean/HiddenRuns/Calendar.lean,23,HiddenRuns
+Equation 4.1,4,Incidence count at one integer date,HiddenRuns.occurrence_bound,theorem,src/lean/HiddenRuns/Calendar.lean,29,HiddenRuns
+Equation 8.3,8,Active-coordinate bounds given the complementary equations and the row estimate,HiddenRuns.active,theorem,src/lean/HiddenRuns/Charge.lean,10,HiddenRuns
+Equation 8.5,9,Complete one square under a capacity bound,HiddenRuns.vertex_charge,theorem,src/lean/HiddenRuns/Charge.lean,17,HiddenRuns
+Equation 8.5,9,Total assigned occurrence weight at a vertex,HiddenRuns.assigned,definition,src/lean/HiddenRuns/Charge.lean,30,HiddenRuns
+Equation 8.5,9,Regroup finite charges by the chosen vertices,HiddenRuns.regroup,theorem,src/lean/HiddenRuns/Charge.lean,33,HiddenRuns
+Equation 8.5,9,Conservation of total weight under assignment,HiddenRuns.total_charge,theorem,src/lean/HiddenRuns/Charge.lean,39,HiddenRuns
+Equation 8.5,9,Assigned weight bounded by incident weight,HiddenRuns.capacity,theorem,src/lean/HiddenRuns/Charge.lean,44,HiddenRuns
+Equation 8.5,9,Global lower bound from coercivity and the assigned local cost estimates,HiddenRuns.occurrence_lower,theorem,src/lean/HiddenRuns/Charge.lean,55,HiddenRuns
+Equation 8.4,8,Upper gap bound by summing individual upper estimates,HiddenRuns.occurrence_upper,theorem,src/lean/HiddenRuns/Charge.lean,71,HiddenRuns
+Equation 8.4,8,Expansion around the flat optimizer given a symmetric matrix with the indicated row product,HiddenRuns.flat_completion,theorem,src/lean/HiddenRuns/Charge.lean,76,HiddenRuns
+Equation 9.4,10,Cancellation of the terms on complete dates under the Gaussian shift,HiddenRuns.shift_cost,theorem,src/lean/HiddenRuns/Tail.lean,10,HiddenRuns
+Equation 9.3,9,Solve the optimizer perturbation bound from the contraction estimate,HiddenRuns.weight_change,theorem,src/lean/HiddenRuns/Tail.lean,14,HiddenRuns
+Equation 9.7,10,Scalar implication of the two operator bounds under conjugation,HiddenRuns.tilted_quadratic,theorem,src/lean/HiddenRuns/Tail.lean,19,HiddenRuns
+Equation 9.7,10,Consequence of integration by parts and a weighted norm estimate,HiddenRuns.weighted_moment,theorem,src/lean/HiddenRuns/Tail.lean,28,HiddenRuns
+Equation 4.4,4,Ratio estimate from both remainder bounds and the background bound,HiddenRuns.cancel_background,theorem,src/lean/HiddenRuns/Tail.lean,34,HiddenRuns
+Equation 4.4,4,Positive single-level test for any positive weight under the error bound,HiddenRuns.one_level,theorem,src/lean/HiddenRuns/Tail.lean,45,HiddenRuns
+Equation 4.4,4,Equality when both gap and error bounds are zero,HiddenRuns.zero_weight,theorem,src/lean/HiddenRuns/Tail.lean,52,HiddenRuns
+Equation 11.4,12,Costs per observation and thinning,HiddenRuns.longPriceD,definition,src/lean/HiddenRuns/Limit.lean,10,HiddenRuns
+Equation 11.4,12,Costs per observation and thinning,HiddenRuns.longPriceT,definition,src/lean/HiddenRuns/Limit.lean,11,HiddenRuns
+Equation 11.4,12,Strict order of the two run formulas for all sizes at least three,HiddenRuns.long_order,theorem,src/lean/HiddenRuns/Limit.lean,13,HiddenRuns
+Equation 11.1,12,Uniform contraction factor from the two spectral bounds,HiddenRuns.condition_bound,theorem,src/lean/HiddenRuns/Limit.lean,24,HiddenRuns
+Equation 11.2,12,Propagation of any geometric one-step contraction,HiddenRuns.iterate_norm,theorem,src/lean/HiddenRuns/Limit.lean,29,HiddenRuns
+Equation 12.1,13,Cancellation of the number of rooted placements,HiddenRuns.roots_cancel,theorem,src/lean/HiddenRuns/Limit.lean,39,HiddenRuns
+Equation 12.1,13,Error after division by the first power of the observation density,HiddenRuns.exponent_readout,theorem,src/lean/HiddenRuns/Limit.lean,42,HiddenRuns
+Equation 6.2,6,Size of the input at three roles,HiddenRuns.Reader.word,definition,src/lean/HiddenRuns/Examples.lean,13,HiddenRuns.All
+Equation 6.2,6,Bits arriving at each date in the example,HiddenRuns.Reader.volume,definition,src/lean/HiddenRuns/Examples.lean,14,HiddenRuns.All
+Equation 11.4,12,Price for a full calendar with the coordinate rule,HiddenRuns.Reader.longD,definition,src/lean/HiddenRuns/Examples.lean,15,HiddenRuns.All
+Equation 11.4,12,Price for a full calendar with the circuit rule,HiddenRuns.Reader.longT,definition,src/lean/HiddenRuns/Examples.lean,16,HiddenRuns.All
+Equation 6.2,6,Thirteen input bits,HiddenRuns.Reader.word_size,theorem,src/lean/HiddenRuns/Examples.lean,18,HiddenRuns.All
+Equation 6.2,6,Twenty-four bits observed at a date,HiddenRuns.Reader.total_size,theorem,src/lean/HiddenRuns/Examples.lean,19,HiddenRuns.All
+Equation 11.4,12,Exact first run price at size three,HiddenRuns.Reader.run_flat,theorem,src/lean/HiddenRuns/Examples.lean,20,HiddenRuns.All
+Equation 11.4,12,Exact second run price at size three,HiddenRuns.Reader.run_circuit,theorem,src/lean/HiddenRuns/Examples.lean,21,HiddenRuns.All
+Equation 10.1,11,Quadratic form on the three dates with the flat rule,HiddenRuns.Reader.flatForm,definition,src/lean/HiddenRuns/Examples.lean,23,HiddenRuns.All
+Equation 10.2,11,Corrected quadratic expression before the heavy excess,HiddenRuns.Reader.lightForm,definition,src/lean/HiddenRuns/Examples.lean,25,HiddenRuns.All
+Equation 10.2,11,Positive violation of a triangle inequality,HiddenRuns.Reader.unbalanced,definition,src/lean/HiddenRuns/Examples.lean,27,HiddenRuns.All
+Equation 10.2,11,Three-role corrected expression including the heavy case,HiddenRuns.Reader.circuitForm,definition,src/lean/HiddenRuns/Examples.lean,29,HiddenRuns.All
+Equation 10.3,11,Three-date objective at arbitrary weights,HiddenRuns.Reader.dual,definition,src/lean/HiddenRuns/Examples.lean,31,HiddenRuns.All
+Equation 10.3,11,Flat objective at its stationary weights,HiddenRuns.Reader.flat,definition,src/lean/HiddenRuns/Examples.lean,32,HiddenRuns.All
+Equation 10.3,11,Circuit objective at its stationary weights,HiddenRuns.Reader.circuit,definition,src/lean/HiddenRuns/Examples.lean,33,HiddenRuns.All
+Equation 10.3,11,Rational value of the flat certificate,HiddenRuns.Reader.flat_price,theorem,src/lean/HiddenRuns/Examples.lean,35,HiddenRuns.All
+Equation 10.3,11,Rational value of the circuit certificate,HiddenRuns.Reader.circuit_price,theorem,src/lean/HiddenRuns/Examples.lean,36,HiddenRuns.All
+Equation 10.2,11,Reduction to twice the product of the smaller weights when the first is heavy,HiddenRuns.Reader.heavy_formula,theorem,src/lean/HiddenRuns/Examples.lean,39,HiddenRuns.All
+Equation 10.2,11,Nonnegativity of the full flat form,HiddenRuns.Reader.flat_nonneg,theorem,src/lean/HiddenRuns/Examples.lean,49,HiddenRuns.All
+Equation 10.2,11,Nonnegativity of the light expression,HiddenRuns.Reader.light_nonneg,theorem,src/lean/HiddenRuns/Examples.lean,53,HiddenRuns.All
+Equation 10.3,11,Global upper certificate for the flat objective on all real triples,HiddenRuns.Reader.flat_global,theorem,src/lean/HiddenRuns/Examples.lean,57,HiddenRuns.All
+Equation 10.3,11,Global upper certificate for the corrected objective on all real triples,HiddenRuns.Reader.circuit_global,theorem,src/lean/HiddenRuns/Examples.lean,65,HiddenRuns.All
+Equation 10.3,11,Value and strict sign of the difference,HiddenRuns.Reader.date_difference,theorem,src/lean/HiddenRuns/Examples.lean,74,HiddenRuns.All
+§10,11,Offsets of the three-date experiment,HiddenRuns.Reader.pattern,definition,src/lean/HiddenRuns/Examples.lean,77,HiddenRuns.All
+§10,11,Consecutive triple misses the pattern,HiddenRuns.Reader.fail,theorem,src/lean/HiddenRuns/Examples.lean,79,HiddenRuns.All
+§10,11,The shifted third date completes one word,HiddenRuns.Reader.first,theorem,src/lean/HiddenRuns/Examples.lean,80,HiddenRuns.All
+§10,11,Adding date four alone yields no new occurrence,HiddenRuns.Reader.altered,theorem,src/lean/HiddenRuns/Examples.lean,81,HiddenRuns.All
+§10,11,Five consecutive dates yield two overlapping words,HiddenRuns.Reader.overlapping,theorem,src/lean/HiddenRuns/Examples.lean,82,HiddenRuns.All

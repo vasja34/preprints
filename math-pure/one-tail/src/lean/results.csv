@@ -1,0 +1,58 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Equation 3.2,3,Rank removed by imposing one constraint,OneTail.loss,definition,src/lean/OneTail/Rank.lean,14,OneTail
+Equation 3.2,3,A directed loss is nonnegative,OneTail.loss_pos,theorem,src/lean/OneTail/Rank.lean,16,OneTail
+Equation 3.2,3,Restriction of the first input decreases the loss,OneTail.shrink,theorem,src/lean/OneTail/Rank.lean,19,OneTail
+Equation 3.2,3,Directed triangle inequality,OneTail.directed_triangle,theorem,src/lean/OneTail/Rank.lean,24,OneTail
+Equation 3.2,3,Subadditivity over two constraints,OneTail.intersection_cost,theorem,src/lean/OneTail/Rank.lean,30,OneTail
+Equation 3.2,3,Symmetry at equal original ranks,OneTail.switch,theorem,src/lean/OneTail/Rank.lean,36,OneTail
+Equation 3.2,3,A monotone rank-preserving map contracts the loss,OneTail.reduction,theorem,src/lean/OneTail/Rank.lean,40,OneTail
+Equation 8.1,9,Rank-nullity difference from two given kernel costs,OneTail.transfer,theorem,src/lean/OneTail/Rank.lean,49,OneTail
+Equation 3.2,3,Difference of kernel losses bounded by the rank difference under inclusion,OneTail.image_loss,theorem,src/lean/OneTail/Rank.lean,56,OneTail
+§9,10,Cost of replacing an equal-rank product domain under a common kernel,OneTail.common_image,theorem,src/lean/OneTail/Rank.lean,63,OneTail
+Equation 3.2,3,Common rank remaining after a finite family of constraints,OneTail.many,theorem,src/lean/OneTail/Rank.lean,73,OneTail
+Equation 5.3,6,One reference gives a lower bound on a joint rank under separate pair losses,OneTail.joint,theorem,src/lean/OneTail/Rank.lean,85,OneTail
+Equation 5.5,6,One unit of weighted increments bounds the loss on one axis,OneTail.allocate,theorem,src/lean/OneTail/Ledger.lean,12,OneTail
+Equation 5.5,6,Subtract the retained energy from the sum of squared weights,OneTail.allocation_total,theorem,src/lean/OneTail/Ledger.lean,26,OneTail
+Equation 5.5,6,Bound total loss by the weighted loss and the smallest weight squared,OneTail.ordered_bound,theorem,src/lean/OneTail/Ledger.lean,33,OneTail
+Equation 7.6,8,Sum of one-sided costs under the supplied per-axis bounds,OneTail.envelope,theorem,src/lean/OneTail/Ledger.lean,41,OneTail
+Theorem 4.1,4,R at most B and B equal to S minus d imply d at most S minus R,OneTail.budget,theorem,src/lean/OneTail/Ledger.lean,53,OneTail
+Theorem 4.1,4,Zero scalar deficit under calibration and the supplied budget inequality,OneTail.independence,theorem,src/lean/OneTail/Ledger.lean,56,OneTail
+Equation 7.1,7,Potential change on assigning one weighted atom,OneTail.greedy_step,theorem,src/lean/OneTail/Bins.lean,13,OneTail
+Equation 6.2,7,A minimum of finitely many scores is at most their arithmetic mean,OneTail.min_score,theorem,src/lean/OneTail/Bins.lean,32,OneTail
+Equation 7.1,7,One weighted increment given the atom cap and nonpositive linear contribution,OneTail.release,theorem,src/lean/OneTail/Bins.lean,41,OneTail
+§7,7,Move excess words from the larger of two bins to the other,OneTail.repair,theorem,src/lean/OneTail/Bins.lean,52,OneTail
+Equation 8.4,10,Charge the additional cuts once on a common cell,OneTail.lower_cell,theorem,src/lean/OneTail/Grid.lean,17,OneTail
+Equation 8.4,10,Rank of a finite join is at most the sum of its ranks,OneTail.join_bound,theorem,src/lean/OneTail/Grid.lean,29,OneTail
+Equation 8.4,10,Bound the join of projected inputs by the comparison images and directed losses,OneTail.upper_cell,theorem,src/lean/OneTail/Grid.lean,42,OneTail
+Equation 8.2,9,Sums of adjacent bin differences telescope,OneTail.rounding,theorem,src/lean/OneTail/Grid.lean,55,OneTail
+Equation 4.4,4,Sum coordinate certificates over cells and divide by output arity,OneTail.uniform,theorem,src/lean/OneTail/Grid.lean,70,OneTail
+Equation 4.4,4,Combine the two rounded tests and the bound on their scalar gap,OneTail.estimate,theorem,src/lean/OneTail/Grid.lean,80,OneTail
+Equation 3.3,3,Compare errors across two scalar fields with possibly distinct reference ranks,OneTail.arithmetic,theorem,src/lean/OneTail/Grid.lean,86,OneTail
+Equation 9.1,11,An unequal integer count and product differ by at least one unit,OneTail.lattice_gap,theorem,src/lean/OneTail/Decision.lean,11,OneTail
+Equation 9.1,11,Four absolute discrepancies of at least h give total variation at least twice h,OneTail.total_variation,theorem,src/lean/OneTail/Decision.lean,14,OneTail
+Equation 9.1,11,Conditional transfer of a cell discrepancy through Pinsker's inequality,OneTail.entropy_floor,theorem,src/lean/OneTail/Decision.lean,18,OneTail
+Equation 4.5,4,Chosen scale separates the two standardized arguments by at least two,OneTail.plan,theorem,src/lean/OneTail/Decision.lean,24,OneTail
+Equation 9.2,11,Numerical margin under the supplied elementary density estimate,OneTail.factor_three,theorem,src/lean/OneTail/Decision.lean,30,OneTail
+Theorem 4.3,4,One noisy observation suffices under two separated hypotheses,OneTail.margin,theorem,src/lean/OneTail/Decision.lean,39,OneTail
+Equation 4.3,4,Recover a budget from an upper quantile estimate,OneTail.inverse,theorem,src/lean/OneTail/Decision.lean,44,OneTail
+§11,13,Numerator for a common central cut,OneTail.Reader.both,definition,src/lean/OneTail/Examples.lean,11,OneTail.All
+§11,13,Numerator for the union on the scalar chart,OneTail.Reader.either,definition,src/lean/OneTail/Examples.lean,12,OneTail.All
+§11,13,Numerator of the repeated test,OneTail.Reader.later,definition,src/lean/OneTail/Examples.lean,13,OneTail.All
+§11,13,Matrix total over the residue field,OneTail.Reader.image,definition,src/lean/OneTail/Examples.lean,14,OneTail.All
+§11,13,Left load summed across two groups,OneTail.Reader.left,definition,src/lean/OneTail/Examples.lean,15,OneTail.All
+§11,13,Common cut count at thirty degrees,OneTail.Reader.overlap,theorem,src/lean/OneTail/Examples.lean,17,OneTail.All
+§11,13,Union count at thirty degrees,OneTail.Reader.sum,theorem,src/lean/OneTail/Examples.lean,18,OneTail.All
+§11,13,Repeated cut count at thirty degrees,OneTail.Reader.repeat_test,theorem,src/lean/OneTail/Examples.lean,19,OneTail.All
+§11,13,Residue matrix count at thirty degrees,OneTail.Reader.changed,theorem,src/lean/OneTail/Examples.lean,20,OneTail.All
+§11,13,Five words on the left before repair,OneTail.Reader.unbalanced,theorem,src/lean/OneTail/Examples.lean,21,OneTail.All
+§11,13,Baseline rank difference when the comparison itself changes,OneTail.Reader.baseline,theorem,src/lean/OneTail/Examples.lean,22,OneTail.All
+Equation 10.2,12,Angular controls under a given scalar chart,OneTail.Reader.price,theorem,src/lean/OneTail/Examples.lean,24,OneTail.All
+§11,13,Both one-word moves give the same total despite unequal class counts,OneTail.Reader.small_table,theorem,src/lean/OneTail/Examples.lean,38,OneTail.All
+Equation 8.1,9,One matrix row on vector variables,OneTail.apply_row,definition,src/lean/OneTail/Witness.lean,12,OneTail
+§8,9,Definition of a system of vector equations with constrained variables,OneTail.solution,definition,src/lean/OneTail/Witness.lean,15,OneTail
+§8,9,Scalar system with prescribed inactive coordinates,OneTail.scalar,definition,src/lean/OneTail/Witness.lean,18,OneTail
+§8,9,Commutation of one row with a linear map,OneTail.row_map,theorem,src/lean/OneTail/Witness.lean,21,OneTail
+§8,9,A vector multiple of a scalar assignment factors through each row,OneTail.row_point,theorem,src/lean/OneTail/Witness.lean,26,OneTail
+Equation 8.4,10,A surviving vector lifts all equations of a scalar solution,OneTail.lift_scalar,theorem,src/lean/OneTail/Witness.lean,30,OneTail
+§8,9,Scalar image of a solution annihilating every inactive input,OneTail.scalar_image,theorem,src/lean/OneTail/Witness.lean,44,OneTail
+Equation 8.4,10,A scalar output relation holds modulo a subspace killing inactive inputs,OneTail.upper_coordinate,theorem,src/lean/OneTail/Witness.lean,55,OneTail

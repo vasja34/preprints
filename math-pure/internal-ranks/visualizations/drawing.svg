@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 295" role="img" aria-labelledby="picture-name picture-alt">
+<title id="picture-name">Reversing the order of two reports</title>
+<desc id="picture-alt">On card 28 the first report sees both letters 1 and 3. The second sees position one, letter 1 and spare bit 0. The reversed deck shows those two reports in the opposite order.</desc>
+<rect x="1" y="1" width="486" height="293" rx="18" fill="#f8f7ef"/>
+<g font-family="system-ui,sans-serif" text-anchor="middle" fill="#143350">
+<text x="244" y="32" font-size="19" font-weight="600">Card 28 · choose the first letter</text>
+<g font-size="16"><text x="169" y="70">First report</text><text x="367" y="70">Second report</text></g>
+<g font-weight="700" font-size="15"><text x="44" y="118">Direct</text><text x="44" y="232">Reverse</text></g>
+<path d="M169 146L367 193 M367 146L169 193" stroke="#63778b" stroke-dasharray="6,4" stroke-width="2.5" fill="none"/>
+<defs>
+<g id="both-letters">
+  <rect x="-87" y="0" width="174" height="66" fill="#dbeaff" stroke="#224d81" rx="10"/>
+  <g font-size="14"><text x="-34" y="21">Letter 1</text><text x="34" y="21">Letter 2</text></g>
+  <g font-weight="700" font-size="28"><text x="-34" y="52">1</text><text x="34" y="52">3</text></g>
+</g>
+<g id="picked-letter">
+ <path d="M-73 0H73L87 16V50L73 66H-73L-87 50V16Z" fill="#d7f2e5" stroke="#087556"/>
+ <g font-size="14"><text x="-52" y="21">Place</text><text x="0" y="21">Letter</text><text x="52" y="21">Spare</text></g>
+ <g font-weight="700" font-size="26"><text x="-52" y="52">1</text><text x="0" y="52">1</text><text x="52" y="52">0</text></g>
+</g>
+</defs>
+<use href="#both-letters" x="169" y="80"/><use href="#picked-letter" x="367" y="80"/>
+<use href="#picked-letter" x="169" y="193"/><use href="#both-letters" x="367" y="193"/>
+<text x="244" y="283" font-size="14">One shuffle must serve both comparisons.</text>
+</g></svg>

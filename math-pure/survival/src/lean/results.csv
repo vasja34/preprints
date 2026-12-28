@@ -1,0 +1,172 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Equation 3.3,3,Rank of an image in a fixed measured window via the intersection with the kernel,Survival.windowImage,definition,src/lean/Survival/Ranks.lean,14,Survival
+Equation 3.3,3,Rank of an image in a fixed measured window via the intersection with the kernel,Survival.source_kernel,theorem,src/lean/Survival/Ranks.lean,16,Survival
+Equation 3.3,3,Nonnegativity of the image length,Survival.image_nonneg,theorem,src/lean/Survival/Ranks.lean,20,Survival
+Equation 3.4,3,Diagonal length and subtraction of the new quotient,Survival.diagonal,theorem,src/lean/Survival/Ranks.lean,23,Survival
+Equation 3.4,3,Diagonal length and subtraction of the new quotient,Survival.adjacent,theorem,src/lean/Survival/Ranks.lean,26,Survival
+Equation 3.8,4,Rank gain decreases when the same subspace is added,Survival.add_loses,theorem,src/lean/Survival/Ranks.lean,31,Survival
+Equation 3.8,4,"Rank estimate under nested increases, with supplied window increments",Survival.window_compare,theorem,src/lean/Survival/Ranks.lean,36,Survival
+Equation 3.8,4,"Rank estimate under nested increases, with supplied window increments",Survival.window_lipschitz,theorem,src/lean/Survival/Ranks.lean,49,Survival
+Equation 3.8,4,Triangular comparison through the shared subspace,Survival.through_intersection,theorem,src/lean/Survival/Ranks.lean,54,Survival
+Equation 10.1,8,Rank equality gives equality of nested subobjects and certifies a supplied sum in one window,Survival.full_subobject,theorem,src/lean/Survival/Ranks.lean,61,Survival
+Equation 10.1,8,Rank equality gives equality of nested subobjects and certifies a supplied sum in one window,Survival.marked_split,theorem,src/lean/Survival/Ranks.lean,65,Survival
+Equation 6.3,6,Induced map on the two cokernels for composable linear maps,Survival.comparison,definition,src/lean/Survival/Quotients.lean,15,Survival
+Equation 6.3,6,Induced map on the two cokernels for composable linear maps,Survival.comparison_at,theorem,src/lean/Survival/Quotients.lean,20,Survival
+Equation 6.3,6,The image of the comparison is the projection of the second image,Survival.image_nested,theorem,src/lean/Survival/Quotients.lean,23,Survival
+Equation 6.3,6,The image of the comparison is the projection of the second image,Survival.comparison_image,theorem,src/lean/Survival/Quotients.lean,27,Survival
+Equation 6.3,6,The kernel of the comparison is the projection of the kernel of the second map,Survival.comparison_zero,theorem,src/lean/Survival/Quotients.lean,37,Survival
+Equation 6.3,6,The kernel of the comparison is the projection of the kernel of the second map,Survival.comparison_kernel,theorem,src/lean/Survival/Quotients.lean,42,Survival
+Equation 6.1,5,Equality of kernel and quotient lengths for a supplied pair of additive length identities,Survival.layer_kernel,theorem,src/lean/Survival/Quotients.lean,59,Survival
+Equation 6.6,6,Subtraction of two consecutive readings and control by the layer envelope,Survival.old_layer,theorem,src/lean/Survival/Quotients.lean,63,Survival
+Equation 6.4,6,Length bounds assuming the two short exact sequence identities,Survival.quotient_lengths,theorem,src/lean/Survival/Quotients.lean,66,Survival
+Equation 6.5,6,Lower endpoint and midpoint for totals,Survival.bottom,definition,src/lean/Survival/Totals.lean,9,Survival
+Equation 6.5,6,Lower endpoint and midpoint for totals,Survival.middle,definition,src/lean/Survival/Totals.lean,11,Survival
+Equation 6.5,6,Bounds on the total given image lengths and the charge estimate,Survival.total_in_range,theorem,src/lean/Survival/Totals.lean,13,Survival
+Equation 6.5,6,Width and quarter bound for the midpoint,Survival.width,theorem,src/lean/Survival/Totals.lean,19,Survival
+Equation 6.5,6,Width and quarter bound for the midpoint,Survival.centre_bound,theorem,src/lean/Survival/Totals.lean,24,Survival
+Equation 6.5,6,Width and quarter bound for the midpoint,Survival.total_quarter,theorem,src/lean/Survival/Totals.lean,29,Survival
+Equation 14.2,12,A common estimate has worst error at least half the distance,Survival.two_endpoints,theorem,src/lean/Survival/Totals.lean,34,Survival
+Equation 6.5,6,The interval collapses if the final size equals the charge and the first size is bounded,Survival.same_total,theorem,src/lean/Survival/Totals.lean,39,Survival
+Equation 6.5,6,An interval of half the charge for balanced data,Survival.room_at_half,theorem,src/lean/Survival/Totals.lean,43,Survival
+Equation 5.2,5,Sum the pointwise absolute errors with a summable majorant and fixed divisor,Survival.sum_control,theorem,src/lean/Survival/Totals.lean,47,Survival
+Equation 7.1,6,Clipping and the choice between the two estimates at one layer,Survival.clip,definition,src/lean/Survival/Profiles.lean,10,Survival
+Equation 7.1,6,Clipping and the choice between the two estimates at one layer,Survival.estimate,definition,src/lean/Survival/Profiles.lean,12,Survival
+Equation 6.6,6,Subtraction of two consecutive readings and control by the layer envelope,Survival.envelope,theorem,src/lean/Survival/Profiles.lean,15,Survival
+Equation 7.1,6,Clipping never increases error on the interval and its midpoint costs half the width,Survival.clipping,theorem,src/lean/Survival/Profiles.lean,18,Survival
+Equation 7.1,6,Clipping never increases error on the interval and its midpoint costs half the width,Survival.point_half,theorem,src/lean/Survival/Profiles.lean,32,Survival
+Equation 6.7,6,Clipped second estimate compared with both distances to the common lower profile,Survival.via_middle,theorem,src/lean/Survival/Profiles.lean,36,Survival
+Equation 7.2,7,The smaller of the two bounds obeys the one-third estimate,Survival.compete,theorem,src/lean/Survival/Profiles.lean,43,Survival
+Equation 6.6,6,Summing the difference of two summable profiles,Survival.layer_sum,theorem,src/lean/Survival/Profiles.lean,47,Survival
+Equation 7.2,7,A summable upper bound controls the entire absolute error,Survival.dominated_error,theorem,src/lean/Survival/Profiles.lean,50,Survival
+Equation 7.2,7,"All depths at one place, assuming the summable layer laws, order relations and charge identities",Survival.profile_third,theorem,src/lean/Survival/Profiles.lean,58,Survival
+Equation 20.2,20,Exact second estimate when the final arrow preserves the intermediate loss,Survival.exact_second,theorem,src/lean/Survival/Profiles.lean,85,Survival
+Equation 4.2,4,Unassigned mass when one entry fills a row of prescribed demand,Survival.remainder,definition,src/lean/Survival/Prices.lean,10,Survival
+Equation 4.2,4,Unassigned mass when one entry fills a row of prescribed demand,Survival.forced_entry,theorem,src/lean/Survival/Prices.lean,12,Survival
+Equation 4.3,4,Cost of all other coefficients after the forced row has been paid,Survival.price_under_forcing,theorem,src/lean/Survival/Prices.lean,16,Survival
+Equation 11.1,9,Conversion between prescribed masses and conditional cut proportions,Survival.residual_frequency,theorem,src/lean/Survival/Prices.lean,26,Survival
+Equation 11.1,9,Conversion between prescribed masses and conditional cut proportions,Survival.outer_split,theorem,src/lean/Survival/Prices.lean,31,Survival
+Equation 11.4,9,Last coefficient on a long or a short part after the auxiliary equation is solved,Survival.active_output,theorem,src/lean/Survival/Prices.lean,34,Survival
+Equation 11.4,9,Last coefficient on a long or a short part after the auxiliary equation is solved,Survival.default_output,theorem,src/lean/Survival/Prices.lean,37,Survival
+Equation 12.3,10,Sum of the four supplied public gains,Survival.unit_gains,theorem,src/lean/Survival/Prices.lean,40,Survival
+Equation 12.4,11,Leading price with complementary proportions and its excess over the insertion price,Survival.cost_of_pair,theorem,src/lean/Survival/Prices.lean,42,Survival
+Equation 12.4,11,Leading price with complementary proportions and its excess over the insertion price,Survival.cost_increase,theorem,src/lean/Survival/Prices.lean,45,Survival
+Equation 12.4,11,Weighted estimate with distinct upper-bounded cut masses,Survival.two_small_weights,theorem,src/lean/Survival/Prices.lean,48,Survival
+Equation 4.4,5,Dropping a nonnegative prefix from the product inequality,Survival.sum_of_public_costs,theorem,src/lean/Survival/Prices.lean,55,Survival
+Equation 11.6,10,Metric bound from a supplied shared dimension on unchanged cells,Survival.rank_outside_bands,theorem,src/lean/Survival/Prices.lean,58,Survival
+Equation 4.3,4,A scalar lower bound on a remaining root weight,Survival.root_reserve,theorem,src/lean/Survival/Prices.lean,62,Survival
+Equation 8.3,7,Cumulative ranks for a cyclic host and a shifted subobject,Survival.present,definition,src/lean/Survival/Blocks.lean,10,Survival
+Equation 8.3,7,Cumulative ranks for a cyclic host and a shifted subobject,Survival.shiftedLength,definition,src/lean/Survival/Blocks.lean,13,Survival
+Equation 8.3,7,Difference between successive cyclic window lengths,Survival.layerHit,definition,src/lean/Survival/Blocks.lean,15,Survival
+Equation 8.3,7,"Closed formula before, during and after the active layers",Survival.shift_formula,theorem,src/lean/Survival/Blocks.lean,17,Survival
+Equation 8.3,7,"Closed formula before, during and after the active layers",Survival.delay_zero,theorem,src/lean/Survival/Blocks.lean,22,Survival
+Equation 8.3,7,"Closed formula before, during and after the active layers",Survival.visible,theorem,src/lean/Survival/Blocks.lean,25,Survival
+Equation 8.3,7,"Closed formula before, during and after the active layers",Survival.plateau,theorem,src/lean/Survival/Blocks.lean,28,Survival
+Equation 8.3,7,Difference between successive cyclic window lengths,Survival.light_step,theorem,src/lean/Survival/Blocks.lean,31,Survival
+Equation 8.3,7,Finite reconstruction of a shifted image and its total,Survival.sum_lights,theorem,src/lean/Survival/Blocks.lean,37,Survival
+Equation 8.3,7,Finite reconstruction of a shifted image and its total,Survival.all_lights,theorem,src/lean/Survival/Blocks.lean,43,Survival
+Equation 9.2,8,Cumulative image in a host of fixed height,Survival.remaining,definition,src/lean/Survival/Blocks.lean,48,Survival
+Equation 9.2,8,Cumulative image in a host of fixed height,Survival.remaining_eq,theorem,src/lean/Survival/Blocks.lean,50,Survival
+Equation 9.2,8,"Vanishing, first differences and the plateau in a fixed host",Survival.remaining_dead,theorem,src/lean/Survival/Blocks.lean,55,Survival
+Equation 9.2,8,"Vanishing, first differences and the plateau in a fixed host",Survival.remaining_lights,theorem,src/lean/Survival/Blocks.lean,58,Survival
+Equation 9.2,8,"Vanishing, first differences and the plateau in a fixed host",Survival.remaining_total,theorem,src/lean/Survival/Blocks.lean,64,Survival
+Equation 8.5,7,Agreement through K and the first distinction at K plus one,Survival.first_separation,theorem,src/lean/Survival/Blocks.lean,68,Survival
+§20,20,Increasing height alone fails to delay a slope of one,Survival.first_layer,theorem,src/lean/Survival/Blocks.lean,78,Survival
+Equation 8.4,7,Complementary fractions cancel in the stage-three and new-loss histories,Survival.mix,definition,src/lean/Survival/Pairs.lean,12,Survival
+Equation 8.4,7,Complementary fractions cancel in the stage-three and new-loss histories,Survival.complementary_fractions,theorem,src/lean/Survival/Pairs.lean,14,Survival
+Equation 8.4,7,Complementary fractions cancel in the stage-three and new-loss histories,Survival.swapped_history,theorem,src/lean/Survival/Pairs.lean,17,Survival
+Equation 8.4,7,The preceding image from the host and cokernel curves,Survival.preceding_image,theorem,src/lean/Survival/Pairs.lean,25,Survival
+Equation 8.5,7,The old profile obtained by taking first differences of the mixed image,Survival.oldProfile,definition,src/lean/Survival/Pairs.lean,28,Survival
+Equation 8.5,7,The old profile obtained by taking first differences of the mixed image,Survival.profile_increment,theorem,src/lean/Survival/Pairs.lean,31,Survival
+Equation 8.4,7,Both slope assignments have the same final old length,Survival.fixed_old_total,theorem,src/lean/Survival/Pairs.lean,39,Survival
+Equation 8.5,7,Agreement through K and the first distinction at K plus one,Survival.before_first,theorem,src/lean/Survival/Pairs.lean,45,Survival
+Equation 8.5,7,Agreement through K and the first distinction at K plus one,Survival.after_first,theorem,src/lean/Survival/Pairs.lean,51,Survival
+Equation 8.5,7,Exact sum of absolute differences of the two unit profiles,Survival.outside_overlap,theorem,src/lean/Survival/Pairs.lean,59,Survival
+Equation 8.5,7,Exact sum of absolute differences of the two unit profiles,Survival.relocation_distance,theorem,src/lean/Survival/Pairs.lean,65,Survival
+Equation 9.2,8,Weighted total when a part of the old line disappears,Survival.disappearance,theorem,src/lean/Survival/Pairs.lean,74,Survival
+Equation 9.2,8,Endpoint half-distance in the zero-delay case,Survival.quarter_example,theorem,src/lean/Survival/Pairs.lean,80,Survival
+Equation 13.4,12,Deletion and rescaling bound given the deleted mass,Survival.retained,definition,src/lean/Survival/Widths.lean,11,Survival
+Equation 13.4,12,Deletion and rescaling bound given the deleted mass,Survival.trim_bound,theorem,src/lean/Survival/Widths.lean,13,Survival
+Equation 13.2,11,Normalization and total-vector leading cost,Survival.normalized_coeff,theorem,src/lean/Survival/Widths.lean,19,Survival
+Equation 13.2,11,Normalization and total-vector leading cost,Survival.total_price,theorem,src/lean/Survival/Widths.lean,25,Survival
+Equation 13.3,11,Paired leading cost including the delay correction,Survival.profile_price,theorem,src/lean/Survival/Widths.lean,32,Survival
+Equation 13.1,11,Affine dependence on a centred cube coordinate,Survival.cube_step,theorem,src/lean/Survival/Widths.lean,38,Survival
+Equation 13.1,11,Affine dependence on a centred cube coordinate,Survival.reverse_fraction,theorem,src/lean/Survival/Widths.lean,43,Survival
+Equation 13.1,11,Affine dependence on a centred cube coordinate,Survival.cube_range,theorem,src/lean/Survival/Widths.lean,45,Survival
+Equation 13.1,11,The endpoint gap from the direct one-third and one-quarter prices at finite delay,Survival.agreement_loss,theorem,src/lean/Survival/Widths.lean,48,Survival
+Equation 13.1,11,The endpoint gap from the direct one-third and one-quarter prices at finite delay,Survival.total_loss,theorem,src/lean/Survival/Widths.lean,51,Survival
+Equation 13.4,12,A layer retained on a later strip is outside an earlier strip,Survival.disjoint_after_trim,theorem,src/lean/Survival/Widths.lean,54,Survival
+Equation 14.1,12,Pure coordinates supply their count to the sum of absolute values,Survival.count_pure,theorem,src/lean/Survival/Widths.lean,57,Survival
+Equation 14.2,12,Final lower estimate given enough pure signs and the distance comparison,Survival.antipodal_bound,theorem,src/lean/Survival/Widths.lean,68,Survival
+Equation 14.2,12,A common estimate has worst error at least half the distance,Survival.common_output,theorem,src/lean/Survival/Widths.lean,77,Survival
+Equation 15.2,13,Bounded perturbations keep the point in the cube and close to the signs,Survival.perturb_cube,theorem,src/lean/Survival/Recovery.lean,12,Survival
+Equation 15.5,13,A scalar sign identity and the finite sum of the perturbed absolute losses,Survival.sign_miss,theorem,src/lean/Survival/Recovery.lean,22,Survival
+Equation 15.5,13,A scalar sign identity and the finite sum of the perturbed absolute losses,Survival.miss_lower,theorem,src/lean/Survival/Recovery.lean,31,Survival
+Equation 15.5,13,Normalize the absolute loss and compare it with an overlap bound,Survival.normalized_loss,theorem,src/lean/Survival/Recovery.lean,37,Survival
+Equation 15.5,13,A scalar sign identity and the finite sum of the perturbed absolute losses,Survival.sum_losses,theorem,src/lean/Survival/Recovery.lean,43,Survival
+Equation 16.1,14,Subtract the probability exponent from the supplied logarithmic volume estimate,Survival.ratio_log_bound,theorem,src/lean/Survival/Recovery.lean,52,Survival
+Equation 15.5,13,Normalize the absolute loss and compare it with an overlap bound,Survival.norm_price,theorem,src/lean/Survival/Recovery.lean,55,Survival
+Equation 15.6,13,Transfer by summation of the individual and joint norm inequalities,Survival.transfer_error,theorem,src/lean/Survival/Recovery.lean,60,Survival
+Equation 16.1,14,Exact absolute error of the sign reconstruction in a single group,Survival.group_loss,theorem,src/lean/Survival/Recovery.lean,69,Survival
+Equation 16.1,14,Second moment lower estimate from the supplied fourth moment and interpolation inequalities,Survival.moment_gain,theorem,src/lean/Survival/Recovery.lean,77,Survival
+Equation 16.2,14,Cancellation of input dependence in the mixed upper bound,Survival.randomized_choice,theorem,src/lean/Survival/Recovery.lean,85,Survival
+Equation 15.1,13,Converse inequality from a coordinate reading upper bound,Survival.coordinate_ceiling,theorem,src/lean/Survival/Recovery.lean,91,Survival
+Equation 15.5,13,Scalar contribution of a good event of known probability,Survival.success_part,theorem,src/lean/Survival/Recovery.lean,97,Survival
+Equation 20.1,20,The two old images at depth two with height three,Survival.Reader.early,definition,src/lean/Survival/Examples.lean,11,Survival.All
+Equation 20.1,20,The two old images at depth two with height three,Survival.Reader.early_reading,theorem,src/lean/Survival/Examples.lean,13,Survival.All
+Equation 20.1,20,The two old images at depth two with height three,Survival.Reader.late,definition,src/lean/Survival/Examples.lean,15,Survival.All
+Equation 20.1,20,The two old images at depth two with height three,Survival.Reader.late_reading,theorem,src/lean/Survival/Examples.lean,17,Survival.All
+Equation 20.1,20,Sum of the two old and new arrivals at depth four,Survival.Reader.merged,definition,src/lean/Survival/Examples.lean,19,Survival.All
+Equation 20.1,20,Sum of the two old and new arrivals at depth four,Survival.Reader.both_at_four,theorem,src/lean/Survival/Examples.lean,21,Survival.All
+§20,20,Cyclic image of size four and the other image killed by a zero slope,Survival.Reader.shifted,definition,src/lean/Survival/Examples.lean,23,Survival.All
+§20,20,Cyclic image of size four and the other image killed by a zero slope,Survival.Reader.eliminate,theorem,src/lean/Survival/Examples.lean,25,Survival.All
+Equation 20.1,20,Four half-unit errors add to two,Survival.Reader.half,definition,src/lean/Survival/Examples.lean,27,Survival.All
+Equation 20.1,20,Four half-unit errors add to two,Survival.Reader.two_errors,theorem,src/lean/Survival/Examples.lean,29,Survival.All
+Equation 8.2,7,"Reader exercise on the size-sixteen input and multiplier four, truncated to four layers",Survival.Reader.delay,definition,src/lean/Survival/Examples.lean,31,Survival.All
+Equation 8.2,7,"Reader exercise on the size-sixteen input and multiplier four, truncated to four layers",Survival.Reader.no_light,theorem,src/lean/Survival/Examples.lean,33,Survival.All
+Equation 8.2,7,"Reader exercise on the size-sixteen input and multiplier four, truncated to four layers",Survival.Reader.next_light,theorem,src/lean/Survival/Examples.lean,35,Survival.All
+Equation 20.1,20,The interval midpoint at the displayed history,Survival.Reader.total_is_known,theorem,src/lean/Survival/Examples.lean,37,Survival.All
+Equation 20.1,20,First branch of the estimator at the fourth layer,Survival.Reader.fourth_layer,theorem,src/lean/Survival/Examples.lean,40,Survival.All
+Equation 20.2,20,Exact second estimate when the final arrow preserves the intermediate loss,Survival.Reader.second_branch,theorem,src/lean/Survival/Examples.lean,43,Survival.All
+Equation 20.1,20,Equality of the totals after the sixth layer,Survival.Reader.end_early,theorem,src/lean/Survival/Examples.lean,46,Survival.All
+Equation 20.1,20,Equality of the totals after the sixth layer,Survival.Reader.end_late,theorem,src/lean/Survival/Examples.lean,48,Survival.All
+§20,20,Cyclic image of size four and the other image killed by a zero slope,Survival.Reader.second_example,theorem,src/lean/Survival/Examples.lean,50,Survival.All
+Equation 20.1,20,Total distance four for the two extreme profiles,Survival.Reader.endpoint_distance,theorem,src/lean/Survival/Examples.lean,52,Survival.All
+Equation 20.1,20,Insertion price in local units in the first example,Survival.Reader.pair_charge,theorem,src/lean/Survival/Examples.lean,58,Survival.All
+Equation 11.4,9,The long coefficient for eight and a slope of two,Survival.Reader.shift_coefficient,theorem,src/lean/Survival/Examples.lean,60,Survival.All
+Equation 16.1,14,Error of reading one coordinate and setting the other ninety-nine to zero,Survival.Reader.short_gain,theorem,src/lean/Survival/Examples.lean,62,Survival.All
+Equation 18.1,16,Subtract two image lengths in a measured lattice after adding a common kernel,Survival.projected_difference,theorem,src/lean/Survival/Probe.lean,12,Survival
+Equation 18.2,16,Disagreement probability from two margins and their intersection,Survival.disagree,definition,src/lean/Survival/Probe.lean,20,Survival
+Equation 18.2,16,The one-graph bit computed from the two supplied length proportions,Survival.graphBit,definition,src/lean/Survival/Probe.lean,23,Survival
+Equation 18.2,16,The input dimension cancels in the graph table,Survival.graph_probability,theorem,src/lean/Survival/Probe.lean,25,Survival
+Equation 18.2,16,Mix the two graph readings after reversing one sign on the first branch,Survival.hidden_choice,theorem,src/lean/Survival/Probe.lean,29,Survival
+Equation 18.2,16,A nested pair gives disagreement equal to the difference of the margins,Survival.nested_probability,theorem,src/lean/Survival/Probe.lean,34,Survival
+Equation 18.2,16,Variance from the three atom weights for the sum of symmetrized signs,Survival.paired_variance,theorem,src/lean/Survival/Probe.lean,38,Survival
+Equation 18.3,16,Difference of the early and late cumulative ranks,Survival.depthGap,definition,src/lean/Survival/Probe.lean,43,Survival
+Equation 18.4,16,Reconstruction of the early rank from the late rank and the nonnegative gap,Survival.early_minus_late,theorem,src/lean/Survival/Probe.lean,45,Survival
+Equation 18.3,16,Endpoint gap in unweighted ranks at the first differing depth,Survival.gap_at_first,theorem,src/lean/Survival/Probe.lean,51,Survival
+Equation 18.3,16,Gap in unweighted ranks at height h,Survival.gap_at_peak,theorem,src/lean/Survival/Probe.lean,56,Survival
+Equation 18.4,16,Integer comparison allowing room for the late contribution,Survival.gap_bound,theorem,src/lean/Survival/Probe.lean,61,Survival
+Equation 18.4,16,Probability of retaining the old disagreement bit,Survival.retain,definition,src/lean/Survival/Probe.lean,90,Survival
+Equation 18.4,16,The residual probability dominates the normalized late length,Survival.retain_room,theorem,src/lean/Survival/Probe.lean,93,Survival
+Equation 18.4,16,The three actions of the simulator have admissible probabilities under the stated scalar assumptions,Survival.forced_bit,theorem,src/lean/Survival/Probe.lean,106,Survival
+Equation 18.4,16,The random transformation reproduces the output parameter at every depth,Survival.simulate_depth,theorem,src/lean/Survival/Probe.lean,115,Survival
+Equation 18.5,17,Equalizing the endpoint errors as functions of the no-event probability,Survival.joint_error,theorem,src/lean/Survival/Probe.lean,128,Survival
+Equation 18.9,18,"Normalized affine interpolation between two positive depth nodes, with admissible weights",Survival.node_weights,theorem,src/lean/Survival/Probe.lean,133,Survival
+Equation 18.3,16,Strict loss in normalized signal away from h at positive initial delay,Survival.peak_unique,theorem,src/lean/Survival/Probe.lean,147,Survival
+Equation 18.5,17,Every decision probability on the all-agreement record has worst error at least the equalizer,Survival.joint_minimax,theorem,src/lean/Survival/Probe.lean,168,Survival
+Proposition 18.3,18,The height matrix is constant from the diagonal to the right in each row,Survival.height_row,theorem,src/lean/Survival/Probe.lean,176,Survival
+Proposition 18.3,18,Column subtraction produces a positive diagonal when the heights increase,Survival.positive_diagonal,theorem,src/lean/Survival/Probe.lean,182,Survival
+Equation 18.7,17,At half delay the separation and the leading two price terms have fixed ratios,Survival.separation_scale,theorem,src/lean/Survival/Probe.lean,188,Survival
+Equation 19.3,19,The replacement probability lies strictly between zero and one on the late interval,Survival.endpoint_weight,theorem,src/lean/Survival/Probe.lean,197,Survival
+Equation 19.3,19,Equality of the two affine laws when a depth is replaced using a deeper setting and a constant bit,Survival.patch_law,theorem,src/lean/Survival/Probe.lean,206,Survival
+Equation 19.3,19,The endpoint replacement is admissible at equality as well as below the threshold,Survival.threshold_test,theorem,src/lean/Survival/Probe.lean,219,Survival
+Equation 19.4,19,A proper mixture with a smaller term is strictly below the maximal value,Survival.outside_plateau,theorem,src/lean/Survival/Probe.lean,223,Survival
+Equation 21.1,21,"Surviving length for the relation with a prime power coefficient, extended by zero at depth zero",Survival.loopCarry,definition,src/lean/Survival/Probe.lean,229,Survival
+Equation 21.1,21,Exact subtraction converting two loop readings to the delayed finite image length,Survival.delay_from_loops,theorem,src/lean/Survival/Probe.lean,231,Survival
+Equation 21.1,21,"Projected loop law, using a neutral convention at the unused zero depth",Survival.loopProbability,definition,src/lean/Survival/Probe.lean,238,Survival
+Equation 21.1,21,For each slope the randomized selection and sign reversal yield the separate graph probability,Survival.graph_from_loops,theorem,src/lean/Survival/Probe.lean,241,Survival
+Equation 21.1,21,The probabilities of the two alternative requests are nonnegative and sum to at most one,Survival.loop_choice,theorem,src/lean/Survival/Probe.lean,260,Survival
+Equation 21.1,21,Conditional bit probabilities defining simulation of a family in one trial,Survival.bitSimulation,definition,src/lean/Survival/Probe.lean,270,Survival
+Equation 21.1,21,Both candidate laws take values in the unit interval on the given parameters,Survival.peak_laws_are_probabilities,theorem,src/lean/Survival/Probe.lean,274,Survival
+Equation 21.1,21,"A single joint bit simulates the loop mixture at the height exactly for mass at least a quarter, assuming a positive normalized gap",Survival.joint_to_loop,theorem,src/lean/Survival/Probe.lean,283,Survival
+Equation 21.1,21,The reverse simulation of the family by one loop bit is impossible for positive mass and gap,Survival.loop_cannot_simulate_joint,theorem,src/lean/Survival/Probe.lean,301,Survival

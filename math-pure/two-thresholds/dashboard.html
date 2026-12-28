@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1Ck1JA/cs7jZGOSeOra26Nmu8n+pXlqGRgqvPZ3qdiI=' 'sha256-igAap+ubWEmn+E5jN8CK4gTb4YbecIzwbv5Nde3ovUU='; style-src 'sha256-RUddm/SVoFUXcbjceCnZ//KpGodCMfkGwMredy0+JJM='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Can Every Street Get Its Best Repair at Once? · Reader Lab</title>
+<style>*{box-sizing:border-box}
+[hidden],html:not(.ready) .live{display:none!important}
+body,h1,h2,p{margin:0}
+body{font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+.skip{position:absolute;left:12px;top:-99px;background:white}
+.skip:focus{top:8px}
+:focus-visible{outline:3px solid #b45330;outline-offset:3px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+h2{font:normal clamp(1.7rem,3vw,2.45rem)/1.15 var(--serif);letter-spacing:-.02em}
+p{max-width:74ch;margin:14px 0}
+.kicker,.caption{font-size:.77rem;color:var(--plum);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.first-instrument{padding:clamp(13px,2vw,28px)}
+.first-instrument svg{width:100%;max-width:540px;display:block;margin:auto}
+.first-instrument :focus-visible{outline-color:#fff8cc}
+.caption{color:#a9e5db;text-align:center;font-size:.72rem}
+.live{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button,input,select{min-height:42px;max-width:100%;font:inherit;cursor:pointer;border-radius:3px}
+select{background:#fffdf4;color:#162f43;padding:5px;border:none}
+input{accent-color:#184e70;width:100%;margin:-8px 0 4px}
+button{background:transparent;color:var(--blue);border:1px solid #8cabb9;padding:6px 11px}
+button:hover,button[aria-pressed=true]{background:#215572;color:white}
+
+output{font-weight:650;color:var(--plum)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:24px;margin:24px 0}
+.note{padding:4px 22px;border-left:3px solid #217060;background:#eff3ef;font-variant-numeric:tabular-nums}
+.note p:nth-child(2){font-weight:560}
+.sliderbox{padding:8px 0}
+.sliderbox label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;width:100%}
+table{width:100%;max-width:48em;border-collapse:collapse;margin:18px 0;table-layout:fixed;font-variant-numeric:tabular-nums}
+caption{text-align:left;color:var(--mute);font-size:.88rem;padding-bottom:8px}
+th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--rule)}
+thead{border-top:1px solid var(--ink)}
+tbody th{font-weight:550}
+
+
+footer{font-size:.83rem;padding:20px 0}
+@media screen{.ready .static{display:none}}
+@media screen and (max-width:1050px){.split{grid-template-columns:1fr;gap:12px}}
+@media screen and (max-width:760px){table{font-size:.87rem}td,th{padding:7px 3px}.note{padding:2px 12px}.rail .reset{font-size:.74rem;padding:5px 2px;width:100%;overflow-wrap:anywhere}}
+@media print{
+:root{--ink:#162232;--rule:#bbb;--plum:#722f22;--serif:Georgia,serif}
+body{font:11pt/1.4 Georgia,serif}
+header,.live,.skip,.paths-in,.rail,.paper-route{display:none!important}
+section{padding:14px 0}
+.split{display:block}
+table,.first-instrument,.note{break-inside:avoid}
+h1,h2,.kicker{break-after:avoid}
+.caption{text-align:left;color:#183d52}
+.first-instrument{padding:0}
+.first-instrument svg{width:86mm;margin:0;print-color-adjust:exact}
+a{color:inherit}
+.note{border-color:#222}
+}
+
+.live.account{display:block;padding:5px 18px}
+.live.adjust{display:block;align-self:start;min-width:0}
+.adjust label{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;font-weight:600}
+.adjust input{margin:4px 0}
+.presets{margin:16px 0}
+.first-instrument p:last-child{text-align:center;color:#eef6fd;font-size:.95rem;margin-bottom:0}
+@media print{.first-instrument p:last-child{color:#162232}.live.account,.live.adjust{display:none!important}}
+.lights{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:200px;margin:12px auto}
+.lights button{padding:4px 0;font-size:1.2rem;border:1px solid #568399;line-height:1.25;min-height:44px}
+.lights button[aria-pressed=true]{background:#145c47;color:white}
+.rate{font-size:1.12rem;font-weight:650;line-height:1.35}
+#regionchart{display:block;width:100%;max-width:345px;margin:12px auto;background:#fff;border-radius:10px}
+.stack{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;align-items:end;height:112px;margin:10px auto}
+.stack span{display:block;box-sizing:border-box;background:#1c664e;color:white;font:600 17px/21px system-ui;text-align:center;min-height:24px;border-radius:3px}
+.stack span.empty{color:#15283b;background:#dde3e9}
+.costrow{display:flex;overflow:hidden;height:22px;border-radius:4px;background:#e9e9e9}
+#localbar{background:#325d9f}#extra{background:#9f3655}
+#labkey,#where{font-size:.96rem}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="two-thresholds-companion.pdf">Companion <span>PDF</span></a>
+   <a href="two-thresholds.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Six street reports"><span aria-hidden="true">01</span><b>Six street reports</b></a>
+ <a href="#window" title="Try a window"><span aria-hidden="true">02</span><b>Try a window</b></a>
+ <a href="#high" title="Choose eight cards"><span aria-hidden="true">03</span><b>Choose eight cards</b></a>
+ <a href="#map" title="Find the gap"><span aria-hidden="true">04</span><b>Find the gap</b></a>
+ <a href="#price" title="Price a repair"><span aria-hidden="true">05</span><b>Price a repair</b></a>
+ <a href="#limits" title="What changes"><span aria-hidden="true">06</span><b>What changes</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Absolute Shtuka Ω′ · One grid, two tests</p>
+   <h1 id="title">Can every street get its best repair?</h1>
+   <p class="standfirst">Each lamp belongs to a row and a column. A row must have zero, one or three lights on. A column must have zero or two. The cards show how often each kind of picture occurs.</p>
+   <p class="guide-note">Each picture gets a score. Choose eight of the sixteen cards for the highest scores. Can you put more than 28 lights on those eight cards?</p>
+   <div class="paths-in"><a href="#high">Choose eight</a><a href="#map">Change the readings</a></div>
+  </div>
+  <div class="first-instrument">
+   <p class="caption">Nine lamps · sixteen score positions</p>
+   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 274" role="img" aria-labelledby="picture-name picture-alt">
+<title id="picture-name">Sixteen cards for the six streets</title>
+<desc id="picture-alt">Four blank cards, nine ways to place a vertical pair and three ways to fill two entire rows. A sample of each is shown.</desc>
+<rect width="496" height="274" rx="16" fill="#f8f7ee" />
+<g font-family="system-ui,sans-serif" text-anchor="middle" fill="#1a3650">
+<text x="248" y="32" font-size="20" font-weight="600">Three types of picture</text>
+<g transform="translate(24 49)">
+<rect width="130" height="142" rx="15" fill="#fff" stroke="#acbcc5"/>
+<circle cx="31" cy="33" r="9" fill="#f3f6f8" stroke="#8099ab" stroke-width="1.5"/>
+<circle cx="65" cy="33" r="9" fill="#f3f6f8" stroke="#8099ab" stroke-width="1.5"/>
+<circle cx="99" cy="33" r="9" fill="#f3f6f8" stroke="#8099ab" stroke-width="1.5"/>
+<circle cx="31" cy="69" r="9" fill="#f3f6f8" stroke="#8099ab" stroke-width="1.5"/>
+<circle cx="65" cy="69" r="9" fill="#f3f6f8" stroke="#8099ab" stroke-width="1.5"/>
+<circle cx="99" cy="69" r="9" fill="#f3f6f8" stroke="#8099ab" stroke-width="1.5"/>
+<circle cx="31" cy="105" r="9" fill="#f3f6f8" stroke="#8099ab" stroke-width="1.5"/>
+<circle cx="65" cy="105" r="9" fill="#f3f6f8" stroke="#8099ab" stroke-width="1.5"/>
+<circle cx="99" cy="105" r="9" fill="#f3f6f8" stroke="#8099ab" stroke-width="1.5"/>
+<text x="65" y="174" font-size="20" font-weight="600">0 lit</text>
+<text x="65" y="198" font-size="17">4 cards</text></g>
+<g transform="translate(183 49)">
+<rect width="130" height="142" rx="15" fill="#fff" stroke="#acbcc5"/>
+<circle cx="31" cy="33" r="9" fill="#f3f6f8" stroke="#8099ab" stroke-width="1.5"/>
+<circle cx="65" cy="33" r="9" fill="#f3f6f8" stroke="#8099ab" stroke-width="1.5"/>
+<circle cx="99" cy="33" r="9" fill="#f3f6f8" stroke="#8099ab" stroke-width="1.5"/>
+<circle cx="31" cy="69" r="9" fill="#f3f6f8" stroke="#8099ab" stroke-width="1.5"/>
+<circle cx="65" cy="69" r="12" fill="#166f57" stroke="#053d34" stroke-width="1.5"/>
+<circle cx="99" cy="69" r="9" fill="#f3f6f8" stroke="#8099ab" stroke-width="1.5"/>
+<circle cx="31" cy="105" r="9" fill="#f3f6f8" stroke="#8099ab" stroke-width="1.5"/>
+<circle cx="65" cy="105" r="12" fill="#166f57" stroke="#053d34" stroke-width="1.5"/>
+<circle cx="99" cy="105" r="9" fill="#f3f6f8" stroke="#8099ab" stroke-width="1.5"/>
+<text x="65" y="174" font-size="20" font-weight="600">2 lit</text>
+<text x="65" y="198" font-size="17">9 cards</text></g>
+<g transform="translate(342 49)">
+<rect width="130" height="142" rx="15" fill="#fff" stroke="#acbcc5"/>
+<circle cx="31" cy="33" r="9" fill="#f3f6f8" stroke="#8099ab" stroke-width="1.5"/>
+<circle cx="65" cy="33" r="9" fill="#f3f6f8" stroke="#8099ab" stroke-width="1.5"/>
+<circle cx="99" cy="33" r="9" fill="#f3f6f8" stroke="#8099ab" stroke-width="1.5"/>
+<circle cx="31" cy="69" r="12" fill="#166f57" stroke="#053d34" stroke-width="1.5"/>
+<circle cx="65" cy="69" r="12" fill="#166f57" stroke="#053d34" stroke-width="1.5"/>
+<circle cx="99" cy="69" r="12" fill="#166f57" stroke="#053d34" stroke-width="1.5"/>
+<circle cx="31" cy="105" r="12" fill="#166f57" stroke="#053d34" stroke-width="1.5"/>
+<circle cx="65" cy="105" r="12" fill="#166f57" stroke="#053d34" stroke-width="1.5"/>
+<circle cx="99" cy="105" r="12" fill="#166f57" stroke="#053d34" stroke-width="1.5"/>
+<text x="65" y="174" font-size="20" font-weight="600">6 lit</text>
+<text x="65" y="198" font-size="17">3 cards</text></g>
+</g></svg>
+   <p>The best eight hold 28 lights. This solves the counting problem. Reproducing the same measurements in a different arithmetic has a stricter limit.</p>
+  </div>
+ </div>
+</section>
+<section id="window" tabindex="-1">
+ <h2>Which pictures are possible?</h2>
+ <p>Switch a lamp. There can never be exactly two lights in a row or an odd number in a column. Try to find a legal picture with four lights.</p>
+ <div class="split">
+  <div class="live adjust">
+   <div id="board" class="lights" role="group" aria-label="Nine lamps"></div>
+   <div class="presets"><button id="next" type="button">Next legal grid</button><button id="bad" type="button">Try four</button><button id="off" type="button">All dark</button></div>
+  </div>
+  <div class="note live account" aria-live="polite"><p class="rate" id="counts"></p><p id="rule"></p><p id="enumeration"></p></div>
+ </div>
+ <table>
+  <thead><tr><th>In 16 rounds</th><th>0 lit</th><th>1 lit</th><th>2 lit</th><th>3 lit</th></tr></thead>
+  <tbody><tr><th>One row</th><td>8</td><td>6</td><td>0</td><td>2</td></tr><tr><th>One column</th><td>10</td><td>0</td><td>6</td><td>0</td></tr></tbody>
+ </table>
+ <p>Each position of a single light is equally frequent, as is each position of a pair. The total is even, so either zero or two rows have an odd number. In the second case the rows coincide. This gives 13 pictures. Each nonempty one occurs once and the blank one four times. The reports fix the chances of whole windows, even when windows overlap.</p>
+</section>
+<section id="high" tabindex="-1">
+ <h2>Choose the high-scoring half</h2>
+ <p>You have three cards with six lights, nine with two and four with none. Fill the eight high places. Any spare places use blank cards. Check the supply as well as the total.</p>
+ <div class="split">
+  <div class="live adjust">
+   <label for="six">Six-light cards <output id="sixN"></output></label><input id="six" type="range" min="0" max="3" value="3">
+   <label for="two">Two-light cards <output id="twoN"></output></label><input id="two" type="range" min="0" max="8" value="5">
+   <div class="presets"><button type="button" id="best">Best eight</button><button type="button" id="trade">Trade one away</button><button type="button" id="short">Too few lit cards</button></div>
+  </div>
+  <div class="note live account" aria-live="polite"><p id="used"></p><div class="stack" id="bars" aria-hidden="true"></div><p class="rate" id="score"></p></div>
+ </div>
+ <p>There are 36 lights in the full deck. Even the best eight score positions can take just 28 of them, a share of 7/9. Going from three bright cards to two while replacing one with a pair costs four lights. A street on its own could put all of its lights among the high scores.</p>
+</section>
+<section id="map" tabindex="-1">
+ <h2>Where do the two tests disagree?</h2>
+ <p>The first reading r requests a fraction of all lit outcomes in the high half. The second reading s sets an upper limit of 1 − s for a cheapest repair. Choose r and s with sum at most one. Moving a slider beyond the total adjusts the other. The old score is common to every site in this experiment.</p>
+ <div class="split">
+  <div class="live adjust">
+   <label for="r">First reading r <output id="rv"></output></label><input id="r" type="range" min="0" max="2520" value="1890">
+   <label for="s">Second reading s <output id="sv"></output></label><input id="s" type="range" min="0" max="2520" value="0">
+   <div class="presets"><button id="start" type="button">Between the tests</button><button id="enter" type="button">Raise s to 1/8</button><button id="mirror" type="button">Exchange r and s</button></div>
+   <div class="presets"><button id="scalar" type="button">r = 7/9</button><button id="linear" type="button">r = 5/7</button><button id="corner" type="button">No missing mass</button></div>
+   <p id="labkey">Green with a solid edge allows both. The narrow blue strips up to the dashed edges require no extra transport but fail in characteristic two. Pink requires extra transport.</p>
+  </div>
+  <div class="note live account" aria-live="polite">
+   <svg id="regionchart" role="img" aria-label="Position in the triangle of the two readings" viewBox="0 0 328 311">
+    <path d="M36 276V24L288 276Z" fill="#ffe1db" stroke="#6d7f8a"/>
+    <path d="M36 276V80H92L232 220V276Z" fill="#91beec" stroke="#254578" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M36 276V96L92 80 232 220 216 276Z" fill="#d3f1df" stroke="#11624a" stroke-width="2"/>
+    <g fill="#17374d" font-size="16" font-family="system-ui,sans-serif"><text x="18" y="22">s</text><text x="298" y="282">r</text><text x="17" y="290">0</text><text x="181" y="298">5/7</text><text x="233" y="298">7/9</text><text x="8" y="77">7/9</text><text x="5" y="111">5/7</text><text x="87" y="195">Both tests</text></g>
+    <circle id="point" cx="225" cy="276" r="6" stroke="#fff" stroke-width="2" fill="#40224c"/>
+   </svg>
+   <p class="rate" id="answer"></p><p id="where"></p>
+  </div>
+ </div>
+ <p>Along the bottom edge put θ = 1 − r. At θ = 2/9 the streets first agree on their best repair. At θ = 2/7 the original measurements first admit a common linear construction in characteristic two, the arithmetic in which 1 + 1 = 0. At r = 3/4 and s = 0 only the first test passes. Raising s to 1/8 brings the point onto the solid edge.</p>
+</section>
+<section id="price" tabindex="-1">
+ <h2>Price the repair at every score</h2>
+ <p>The score has a standard normal distribution. A threshold keeps the top fraction t of all scores. The minus tail is the fraction of all trials that both pass this threshold and light a specified lamp. The two readings above prescribe the cheapest interval for that fraction. One shared rule must work for every threshold.</p>
+ <div class="split">
+  <div class="live adjust">
+   <div class="presets"><button id="loss" type="button">r = 9/10</button><button id="full" type="button">r = 1</button><button id="switch" type="button">s = 1</button></div>
+   <label for="fraction">Top share t <output id="tv"></output></label><input id="fraction" type="range" min="0" max="2520" value="1260">
+   <div class="presets"><button id="middle" type="button">Top half</button><button id="quarter" type="button">Top quarter</button></div>
+   <p id="parameters"></p><p id="allowed"></p><p id="picked"></p>
+  </div>
+  <div class="note live account" aria-live="polite"><p class="rate" id="charges"></p><div class="costrow" aria-hidden="true"><div id="localbar"></div><div id="extra"></div></div><p id="summary"></p><p id="wherecost"></p></div>
+ </div>
+ <p>At r = 9/10 and s = 0, the cheapest street costs about 0.03989. The grid adds about 0.02420. The extra cost integrates twice the distance of the shared tail from the allowed interval, along the score axis. Moving the threshold changes the reading at one level. The bill sums over all levels.</p>
+</section>
+<section id="limits" tabindex="-1">
+ <h2>How far does the conclusion reach?</h2>
+ <p>A repair may reassign scores to lamps. Exact linear factorization has to retain every original intersection rank. In characteristic two the street laws force thirteen simultaneous subspaces in a window. Placing one old half among them gives the extra pair of inequalities. The score fractions alone need not determine an arbitrary collection of tails. The two pentagons concern the two-slope family used here.</p>
+ <p>For moving scores the separate and joint prices approach the ones in this experiment. The gap survives at large finite range. The exact finite-range boundaries remain open.</p>
+ <p><a href="two-thresholds-companion.pdf#page=2">The best eight</a> · <a href="two-thresholds.pdf#page=4">Region map</a> · <a href="two-thresholds.pdf#page=5">Every stationary tail</a> · <a href="two-thresholds.pdf#page=7">Rigidity</a> · <a href="two-thresholds.pdf#page=9">Integral constructions</a> · <a href="two-thresholds.pdf#page=4">Moving fields</a> · <a href="src/lean/results.csv">Lean index</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>"use strict";
+const Streets=(()=>{
+  const n=2520;
+  function info(w){
+    const a=Array(3).fill(0),b=a.slice();
+    for(let i=0;i<9;i++)if((w>>i)&1){a[Math.floor(i/3)]++;b[i%3]++;}
+    const k=a.indexOf(2),l=b.findIndex(v=>v%2);
+    return {a,b,k,l,count:a[0]+a[1]+a[2],legal:k===-1&&l===-1};
+  }
+  function deck(){
+    return Array.from({length:512},(_,v)=>v).filter(v=>info(v).legal);
+  }
+  function choose(a,b){
+    const c=8-a-b,ok=c>=0&&c<=4;
+    return {c,ok,total:6*a+2*b};
+  }
+  function area(r,s,d=n){
+    return Math.max(7*r-2*s,7*s-2*r)<=5*d?2:9*Math.max(r,s)<=7*d?1:0;
+  }
+  const z0=1/Math.sqrt(2*Math.PI);
+  function densityAt(t){
+    let lo=-1,hi=1;
+    for(let j=0;j<55;j++){
+      const x=(lo+hi)/2;
+      let term=x,integral=term;
+      for(let k=1;k<=22;k++){
+        term*=-x*x/(2*k);
+        integral+=term/(2*k+1);
+      }
+      if(0.5+integral*z0<t)lo=x;else hi=x;
+    }
+    return z0*Math.exp(-Math.pow((lo+hi)/2,2)/2);
+  }
+  function price(r,s,d=n){
+    const w=Math.max(r,s)/d;
+    const J=(d-r-s)*z0/d;
+    if(9*Math.max(r,s)<=7*d)return {J,D:0};
+    const a=9*w-4,b=9*w-5,p=1.5/a,q=1-1/b;
+    const D=Math.max(0,(2*w-1)*z0-(a*densityAt(p)+b*densityAt(q))/9);
+    return {J,D,p,q};
+  }
+  function tail(w,t){return (t+(2*w-1)*Math.min(t,1-t))/4;}
+  function clip(w,t){
+    const p=1.5/(9*w-4),q=1-1/(9*w-5);
+    return w/2*Math.min(t,p)+2/9*Math.max(0,Math.min(q,t)-p)+(1-w)/2*Math.max(0,t-q);
+  }
+  function profile(r,s,t,d=n){
+    let low=tail(r/d,t),high=tail(1-s/d,t),value;
+    if(9*r>7*d)value=clip(r/d,t);
+    else if(9*s>7*d)value=0.25-clip(s/d,1-t);
+    else value=tail(Math.max(2/9,r/d),t);
+    const err=2*Math.max(0,value-high,low-value);
+    return {low,high,value,err};
+  }
+  return {info,deck,choose,area,price,profile,clip,n};
+})();
+</script>
+<script>"use strict";
+(() => {
+  const get=id=>document.getElementById(id);
+  const text=(id,value)=>{get(id).textContent=String(value);};
+  const initial={"word":144,"six":3,"two":5,"r":1890,"s":0,"fraction":1260};
+  const version="streets-1";
+  const valid=s=>s && s.v===version && (["word","six","two","r","s","fraction"].every(k=>Number.isInteger(s[k])&&s[k]>=0)&&s.word<512&&s.six<=3&&s.two<=8&&s.r+s.s<=2520&&s.fraction<=2520);
+  let current, committed;
+  const n=Streets.n,legal=Streets.deck();
+  function pretty(a){
+    let b=n,x=a;
+    while(b){[x,b]=[b,x%b];}
+    return n===x?String(a/n):a/x+"/"+(n/x);
+  }
+  const tiles=Array.from({length:9},(_,i)=>{
+    const btn=document.createElement("button");
+    btn.type="button";btn.setAttribute("aria-label","Lamp in row "+(Math.floor(i/3)+1)+", column "+(i%3+1));
+    btn.onclick=()=>update({word:current.word^(1<<i)});
+    get("board").appendChild(btn);return btn;
+  });
+  const price=x=>x.toFixed(6);
+  function render(state) {
+    current=state;
+    const {word,six,two,r,s,fraction}=state;
+    tiles.forEach((btn,i)=>{
+      let on=Boolean((word>>i)&1);
+      btn.setAttribute("aria-pressed",on);btn.textContent=on?"●":"○";
+    });
+    const q=Streets.info(word);
+    text("counts",q.count+" lit · "+(q.legal?"legal window":"a street fails"));
+    text("rule",q.legal?(q.count===0?"The dark window occupies four cards.":"This picture is on one card."):(q.k>=0?"Row "+(q.k+1)+" has exactly two lights.":"Column "+(q.l+1)+" has odd weight."));
+    text("enumeration","Rows ("+q.a.join(", ")+"), columns ("+q.b.join(", ")+"). "+legal.length+" of the 512 windows work.");
+    for(let id of ["six","two","r","s","fraction"])get(id).value=state[id];
+    text("sixN",six);text("twoN",two);
+    const top=Streets.choose(six,two);
+    get("bars").replaceChildren();
+    if(top.ok){
+      text("used",six+" bright, "+two+" with a pair, "+top.c+" dark.");
+      for(let i=0;i<8;i++){
+        let el=document.createElement("span"),k=i<six?6:i<six+two?2:0;
+        el.style.height=(25+12*k)+"px";el.textContent=String(k);
+        if(!k)el.className="empty";
+        get("bars").appendChild(el);
+      }
+      text("score",top.total+" of 36 lights · "+(top.total===28?"best possible":"room for "+(28-top.total)+" more"));
+    }else{
+      text("used",top.c<0?"You selected more than eight cards.":"You would need "+top.c+" blank cards. Only four exist.");
+      text("score","Try a different selection.");
+    }
+    text("rv",pretty(r));text("sv",pretty(s));text("tv",pretty(fraction));
+    let zone=Streets.area(r,s);
+    get("point").setAttribute("cx",36+r/10);get("point").setAttribute("cy",276-s/10);
+    text("answer",["Extra cost and no exact realization","No extra cost. Exact realization fails.","Both tests pass."][zone]);
+    text("where","Larger reading "+(Math.max(r,s)/n).toFixed(5)+" vs 7/9. Larger of 7r − 2s and 7s − 2r is "+(Math.max(7*r-2*s,7*s-2*r)/n).toFixed(5)+" vs 5. Rounded for display.");
+    let a=Streets.price(r,s),b=Streets.profile(r,s,fraction/n);
+    text("parameters","Current readings r = "+pretty(r)+", s = "+pretty(s)+".");
+    text("allowed","Cheapest interval ["+price(b.low)+", "+price(b.high)+"].");
+    text("picked","Chosen common tail "+price(b.value)+". "+(b.err>1e-12?"Charge above minimum at this level "+price(b.err)+".":"Within the interval here."));
+    text("charges","Street "+price(a.J)+" · extra "+price(a.D));
+    let total=a.J+a.D;
+    text("summary","Grid price "+price(total)+" in score units. Blue gives the separate charge and red gives the excess. All decimals are rounded.");
+    get("localbar").style.width=(total?100*a.J/total:0)+"%";get("extra").style.width=(total?100*a.D/total:0)+"%";
+    text("wherecost",zone===0?"Extra charge occurs for t between "+price(r>s?a.p:1-a.q)+" and "+price(r>s?a.q:1-a.p)+".":"The chosen rule works at every threshold without extra cost.");
+  }
+  function update(change,save=true) {
+    const next={...current,...change,v:version};
+    if(!valid(next))return;
+    if(save&&JSON.stringify(next)!==JSON.stringify(committed)){
+      history.pushState(next,"",location.href);committed=next;
+    }
+    render(next);
+  }
+  function slider(id,key=id){
+    get(id).oninput=e=>update({[key]:e.target.valueAsNumber},false);
+    get(id).onchange=e=>update({[key]:e.target.valueAsNumber});
+  }
+  function restore(state){
+    const data=valid(state)?state:committed??{...initial,v:version};
+    if(!valid(state))history.replaceState(data,"",location.href);
+    committed=data;render(data);
+  }
+  for(const key of ["six","two","fraction"])slider(key);
+  for(const id of ["r","s"]){
+    const other=id==="r"?"s":"r";
+    function move(e,save){
+      let v=e.target.valueAsNumber;
+      update({[id]:v,[other]:Math.min(current[other],n-v)},save);
+    }
+    get(id).oninput=e=>move(e,false);get(id).onchange=e=>move(e,true);
+  }
+  get("next").onclick=()=>update({word:legal.find(v=>v>current.word)??legal[0]});
+  get("mirror").onclick=()=>update({r:current.s,s:current.r});
+  const actions={off:{word:0},bad:{word:27},best:{six:3,two:5},trade:{six:2,two:6},short:{six:1,two:1},start:{r:1890,s:0},enter:{r:1890,s:315},scalar:{r:1960,s:0},linear:{r:1800,s:0},corner:{r:1960,s:560},loss:{r:2268,s:0},full:{r:2520,s:0},switch:{r:0,s:2520},middle:{fraction:1260},quarter:{fraction:630}};
+  for(const [id,change] of Object.entries(actions))get(id).onclick=()=>update(change);
+  document.querySelector(".rail .reset").onclick=()=>update(initial);
+  restore(history.state);
+  window.addEventListener("popstate",e=>restore(e.state));
+  
+  document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

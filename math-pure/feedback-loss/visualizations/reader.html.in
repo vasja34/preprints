@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>How Far Can Three Fair Switches Drift? · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="feedback-loss-companion.pdf">Companion <span>PDF</span></a>
+   <a href="feedback-loss.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Three switches"><span aria-hidden="true">01</span><b>Three switches</b></a>
+ <a href="#deck" title="Trace the cards"><span aria-hidden="true">02</span><b>Trace the cards</b></a>
+ <a href="#target" title="Set the error"><span aria-hidden="true">03</span><b>Set the error</b></a>
+ <a href="#branch" title="Match two signs"><span aria-hidden="true">04</span><b>Match two signs</b></a>
+ <a href="#walk" title="Move one score"><span aria-hidden="true">05</span><b>Move one score</b></a>
+ <a href="#limits" title="What is proved"><span aria-hidden="true">06</span><b>What is proved</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Absolute Shtuka Ω′ · Gaussian feedback</p>
+   <h1 id="title">How far can three fair switches drift?</h1>
+   <p class="standfirst">All eight sign patterns occur equally often. Each switch has the same prediction at a given score. Sort yesterday’s scores and the average sign can track them very well. How far can you move that prediction?</p>
+   <p class="guide-note">Keep one ordinary joint law. Then require the same observations to arise from a linear gate in Ω′. The gate imposes a running-total rule. Try to reverse all three predictions without breaking it.</p>
+   <div class="paths-in"><a href="#deck">Read the cards</a><a href="#target">Try a full reversal</a></div>
+  </div>
+  <div class="first-instrument"><p class="caption">The limiting deck at three switches</p>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 263" role="img" aria-labelledby="picture-name picture-alt">
+<title id="picture-name">Forty-eight changes, from low scores to high</title>
+<desc id="picture-alt">The top row begins with three readings of minus one and three of plus one. It continues with five at minus three, twelve at one, and one at three. The bottom row is reflected with signs reversed. Each row of the four-block table has total zero.</desc>
+<rect width="500" height="263" rx="12" fill="#faf9f0"/>
+<g font-family="system-ui,sans-serif" text-anchor="middle" fill="#16314a">
+<text x="250" y="30" font-size="19" font-weight="650">Three times each prediction</text>
+<path d="M20 66h111m5 0h342M20 169h342m5 0h111" fill="none" stroke="#325575" stroke-width="2.3"/>
+<g font-size="15" font-weight="600"><text x="76" y="56">Old −3</text><text x="307" y="56">Old −1</text><text x="191" y="159">Old +1</text><text x="423" y="159">Old +3</text></g>
+<g transform="translate(20.00 78)"><rect width="17" height="42" rx="3" fill="#195884"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">−1</text></g><g transform="translate(39.15 78)"><rect width="17" height="42" rx="3" fill="#195884"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">−1</text></g><g transform="translate(58.30 78)"><rect width="17" height="42" rx="3" fill="#195884"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">−1</text></g><g transform="translate(77.45 78)"><rect width="17" height="42" rx="3" fill="#0f7568"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">+1</text></g><g transform="translate(96.60 78)"><rect width="17" height="42" rx="3" fill="#0f7568"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">+1</text></g><g transform="translate(115.75 78)"><rect width="17" height="42" rx="3" fill="#0f7568"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">+1</text></g><g transform="translate(134.90 78)"><rect width="17" height="42" rx="3" fill="#195884"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">−3</text></g><g transform="translate(154.05 78)"><rect width="17" height="42" rx="3" fill="#195884"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">−3</text></g><g transform="translate(173.20 78)"><rect width="17" height="42" rx="3" fill="#195884"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">−3</text></g><g transform="translate(192.35 78)"><rect width="17" height="42" rx="3" fill="#195884"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">−3</text></g><g transform="translate(211.50 78)"><rect width="17" height="42" rx="3" fill="#195884"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">−3</text></g><g transform="translate(230.65 78)"><rect width="17" height="42" rx="3" fill="#0f7568"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">+1</text></g><g transform="translate(249.80 78)"><rect width="17" height="42" rx="3" fill="#0f7568"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">+1</text></g><g transform="translate(268.95 78)"><rect width="17" height="42" rx="3" fill="#0f7568"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">+1</text></g><g transform="translate(288.10 78)"><rect width="17" height="42" rx="3" fill="#0f7568"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">+1</text></g><g transform="translate(307.25 78)"><rect width="17" height="42" rx="3" fill="#0f7568"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">+1</text></g><g transform="translate(326.40 78)"><rect width="17" height="42" rx="3" fill="#0f7568"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">+1</text></g><g transform="translate(345.55 78)"><rect width="17" height="42" rx="3" fill="#0f7568"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">+1</text></g><g transform="translate(364.70 78)"><rect width="17" height="42" rx="3" fill="#0f7568"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">+1</text></g><g transform="translate(383.85 78)"><rect width="17" height="42" rx="3" fill="#0f7568"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">+1</text></g><g transform="translate(403.00 78)"><rect width="17" height="42" rx="3" fill="#0f7568"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">+1</text></g><g transform="translate(422.15 78)"><rect width="17" height="42" rx="3" fill="#0f7568"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">+1</text></g><g transform="translate(441.30 78)"><rect width="17" height="42" rx="3" fill="#0f7568"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">+1</text></g><g transform="translate(460.45 78)"><rect width="17" height="42" rx="3" fill="#0f7568"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">+3</text></g><g transform="translate(20.00 181)"><rect width="17" height="42" rx="3" fill="#195884"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">−3</text></g><g transform="translate(39.15 181)"><rect width="17" height="42" rx="3" fill="#195884"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">−1</text></g><g transform="translate(58.30 181)"><rect width="17" height="42" rx="3" fill="#195884"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">−1</text></g><g transform="translate(77.45 181)"><rect width="17" height="42" rx="3" fill="#195884"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">−1</text></g><g transform="translate(96.60 181)"><rect width="17" height="42" rx="3" fill="#195884"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">−1</text></g><g transform="translate(115.75 181)"><rect width="17" height="42" rx="3" fill="#195884"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">−1</text></g><g transform="translate(134.90 181)"><rect width="17" height="42" rx="3" fill="#195884"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">−1</text></g><g transform="translate(154.05 181)"><rect width="17" height="42" rx="3" fill="#195884"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">−1</text></g><g transform="translate(173.20 181)"><rect width="17" height="42" rx="3" fill="#195884"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">−1</text></g><g transform="translate(192.35 181)"><rect width="17" height="42" rx="3" fill="#195884"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">−1</text></g><g transform="translate(211.50 181)"><rect width="17" height="42" rx="3" fill="#195884"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">−1</text></g><g transform="translate(230.65 181)"><rect width="17" height="42" rx="3" fill="#195884"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">−1</text></g><g transform="translate(249.80 181)"><rect width="17" height="42" rx="3" fill="#195884"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">−1</text></g><g transform="translate(268.95 181)"><rect width="17" height="42" rx="3" fill="#0f7568"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">+3</text></g><g transform="translate(288.10 181)"><rect width="17" height="42" rx="3" fill="#0f7568"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">+3</text></g><g transform="translate(307.25 181)"><rect width="17" height="42" rx="3" fill="#0f7568"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">+3</text></g><g transform="translate(326.40 181)"><rect width="17" height="42" rx="3" fill="#0f7568"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">+3</text></g><g transform="translate(345.55 181)"><rect width="17" height="42" rx="3" fill="#0f7568"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">+3</text></g><g transform="translate(364.70 181)"><rect width="17" height="42" rx="3" fill="#195884"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">−1</text></g><g transform="translate(383.85 181)"><rect width="17" height="42" rx="3" fill="#195884"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">−1</text></g><g transform="translate(403.00 181)"><rect width="17" height="42" rx="3" fill="#195884"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">−1</text></g><g transform="translate(422.15 181)"><rect width="17" height="42" rx="3" fill="#0f7568"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">+1</text></g><g transform="translate(441.30 181)"><rect width="17" height="42" rx="3" fill="#0f7568"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">+1</text></g><g transform="translate(460.45 181)"><rect width="17" height="42" rx="3" fill="#0f7568"/><text x="8.5" y="25" fill="white" font-size="11.2" font-weight="600">+1</text></g>
+<text x="250" y="249" font-size="14">New readings · all four blocks add to zero</text>
+</g></svg>
+  <p>The average change in this arrangement is 112 ÷ 144 = 7/9. An ordinary joint law alone allows 1.</p></div>
+ </div>
+</section>
+<section id="deck" tabindex="-1">
+ <h2>Where does the running total go?</h2>
+ <p>One card stands for 1/48 of the scores. The old prediction is the average sign when the sign words are ordered by their means. Read the new values in the picture from left to right. Everything is tripled to avoid thirds.</p>
+ <div class="split">
+  <div class="live adjust">
+   <label for="position">Cards read <output id="positionValue"></output></label><input type="range" min="1" max="48" step="1" value="11" id="position">
+   <div class="presets"><button id="first" type="button">First card</button><button id="second" type="button">End of block two</button><button id="all" type="button">All 48</button></div>
+   <div class="presets"><button id="pass" type="button">Best joint deck</button><button id="reverse" type="button">Reverse every sign</button><button id="base" type="button">Original deck</button></div>
+  </div>
+  <div class="note live account" aria-live="polite"><p class="rate" id="running"></p><p id="card"></p><p id="changes"></p></div>
+ </div>
+ <div id="cards" class="live cards-grid" aria-hidden="true"></div>
+ <div class="live">
+  <svg id="follow-plot" width="620" height="151" viewBox="0 0 620 151" role="img" aria-label="Curve of the running total in tripled units"><path stroke="#697582" d="M29 75H598M100 18V134M313 18V134M527 18V134" stroke-dasharray="3 3" fill="none"/><g fill="#1a344c" font-size="13"><text x="3" y="24">36</text><text x="8" y="80">0</text><text x="0" y="137">−36</text></g><polyline id="trail" stroke-width="3" fill="none"/><circle id="where" r="5" fill="#b95014"/></svg>
+  <p>Above zero the running rule fails. Vertical marks separate the four old predictions. The dot is the card you reached.</p>
+ </div>
+ <table><thead><tr><th>Old × 3</th><th>−3</th><th>−1</th><th>1</th><th>3</th><th>Change</th></tr></thead><tbody>
+  <tr><th>−3</th><td>0</td><td>3</td><td>3</td><td>0</td><td>18</td></tr>
+  <tr><th>−1</th><td>5</td><td>0</td><td>12</td><td>1</td><td>38</td></tr>
+  <tr><th>1</th><td>1</td><td>12</td><td>0</td><td>5</td><td>38</td></tr>
+  <tr><th>3</th><td>0</td><td>3</td><td>3</td><td>0</td><td>18</td></tr>
+ </tbody></table>
+ <p>The table always shows the best joint deck. The second row counts five −3s, twelve 1s and one 3. It adds to zero, but the 18 changes from −1 add to 38 in tripled units. The four rows add up to 112 units of change.</p>
+</section>
+<section id="target" tabindex="-1">
+ <h2>Set a target for the whole deck</h2>
+ <p>Rather than change individual switches, mix each block with unchanged cards and sort it again. Fractional cards are allowed. Can a target of 5/6 pass both tests?</p>
+ <div class="split">
+  <div class="live adjust">
+   <label for="units">Requested change <output id="fraction"></output></label><input id="units" type="range" min="0" max="144" value="120" step="1">
+   <div class="presets"><button id="mix" type="button">7/12</button><button id="edge" type="button">7/9</button><button id="bad" type="button">5/6</button><button id="max" type="button">Full reversal</button></div>
+  </div>
+  <div class="note live account" aria-live="polite"><p class="rate" id="answer"></p><p id="recipe"></p><p id="short"></p></div>
+ </div>
+ <p>At 5/6, mix five parts of the reversed table with one unchanged part. This works for the ordinary experiment. To pass both, even the strongest joint deck falls short by 1/18. At 7/12, use three parts of the best joint deck and one original part.</p>
+</section>
+<section id="branch" tabindex="-1">
+ <h2>How two unequal readings balance</h2>
+ <p>With many switches, scale all changes by the square root of the number of switches. The largest marked change tends to about 1.385315. To construct one example, fix a positive score a. Below about 1.33532 the rule uses just two possible values for the new score. Predict which is more frequent.</p>
+ <div class="split">
+  <div class="live adjust">
+   <label for="at">Score magnitude a <output id="atValue"></output></label><input id="at" type="range" min="0" max="180" value="65">
+   <div class="presets"><button id="tied" type="button">At zero</button><button id="unequal" type="button">At 1.20</button><button id="tail" type="button">At 1.50</button></div>
+  </div>
+  <div class="note live account" aria-live="polite"><p class="rate" id="branches"></p><p id="balance"></p><p id="moment"></p></div>
+ </div>
+ <p>The less frequent observation has the larger magnitude. Two products cancel in the conditional average. Beyond the boundary one can instead draw a fresh normal score restricted to a narrow central interval. For negative starting scores reverse all signs. These are the limiting joint values. The finite deterministic response curves need not converge as functions of the score.</p>
+</section>
+<section id="walk" tabindex="-1">
+ <h2>Can a Gaussian score move exactly one step?</h2>
+ <p>Require the new and old scores to have the same normal distribution. A step of exactly c in either direction cannot preserve this distribution. The smallest mean square error in step length is C(c). A new obstacle is visible if the mean new score above the old median is negative.</p>
+ <div class="split">
+  <div class="live adjust">
+   <label for="step">Step target c <output id="stepValue"></output></label><input type="range" min="80" max="200" step="1" id="step" value="134">
+   <div class="presets"><button id="shorter" type="button">0.80</button><button id="one" type="button">1.00</button><button id="gap" type="button">1.34</button></div>
+  </div>
+  <div class="note live account" aria-live="polite"><p class="rate" id="price"></p><p id="median"></p><p id="gapNote"></p></div>
+ </div>
+ <p>At c = 1, C(c) is about 0.0000419231. At 1.34 the minimizing walk fails the median test. The displayed upper bound concerns the integral over the upper half, with probability weight included. A positive upper bound leaves the sign undecided. The step target c differs from the attained mean distance d(c) and from the error in the three-switch test.</p>
+</section>
+<section id="limits" tabindex="-1">
+ <h2>What the two tests distinguish</h2>
+ <p>A linear gate uses two complementary subspaces. A score cut can contain directions missed by both pieces. It cannot count the same direction twice. This explains the running rule. A scalar factorization requires one joint law with the specified signs and pair measurements. Neither requirement implies the other. The exact marked response construction uses limits on a countable reserve of old coordinates.</p>
+ <p>Prices are known on the whole common interior through a constrained optimization. The complete set of distances where the prices differ remains open. No experiment here is a statistical test on a finite sample.</p>
+ <p><a href="feedback-loss-companion.pdf#page=2">Hand calculation</a> · <a href="feedback-loss.pdf#page=10">The unique table</a> · <a href="feedback-loss.pdf#page=4">Fixed score</a> · <a href="feedback-loss.pdf#page=12">The Gaussian walk</a> · <a href="feedback-loss.pdf#page=15">The limiting endpoint</a> · <a href="feedback-loss.pdf#page=18">A strict gap</a> · <a href="src/lean/results.csv">Formal index</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

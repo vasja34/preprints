@@ -1,0 +1,60 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Lemma 7.1,5,Equality of the restricted sum from modularity and the numerical product identity,TwoCopies.restrict_sum,theorem,src/lean/TwoCopies/Sectors.lean,14,TwoCopies
+Equation 7.1,5,Rank of the denominator from its two parts and their intersection,TwoCopies.denominator,theorem,src/lean/TwoCopies/Sectors.lean,26,TwoCopies
+Equation 7.2,6,Modular bound for projecting a sum modulo its second term,TwoCopies.project_bound,theorem,src/lean/TwoCopies/Sectors.lean,34,TwoCopies
+Equation 7.2,6,Loss of intersection under a nested restriction,TwoCopies.restrict_image,theorem,src/lean/TwoCopies/Sectors.lean,43,TwoCopies
+Equation 7.2,6,Combine input and residual losses given the inclusions and estimates,TwoCopies.pay,theorem,src/lean/TwoCopies/Sectors.lean,48,TwoCopies
+Equation 7.2,6,Inclusion and arbitrarily small excess give equality,TwoCopies.close,theorem,src/lean/TwoCopies/Sectors.lean,56,TwoCopies
+Equation 10.3,10,Subtraction of the witness dimension after rank-nullity,TwoCopies.projection,theorem,src/lean/TwoCopies/Sectors.lean,62,TwoCopies
+Equation 4.1,3,Sum of weights of blocks above a given zero-based level,TwoCopies.layer,definition,src/lean/TwoCopies/Heights.lean,12,TwoCopies
+Equation 5.1,4,Common levels of two lengths counted by a minimum,TwoCopies.count,theorem,src/lean/TwoCopies/Heights.lean,15,TwoCopies
+Equation 4.1,3,Finite sum of layers equals total weighted length,TwoCopies.mass,theorem,src/lean/TwoCopies/Heights.lean,29,TwoCopies
+Equation 5.1,4,Weyr square formula for every finite array of weighted lengths,TwoCopies.weyr,theorem,src/lean/TwoCopies/Heights.lean,42,TwoCopies
+Equation 5.1,4,Block probabilities times normalized joint nullity,TwoCopies.normalize,theorem,src/lean/TwoCopies/Heights.lean,53,TwoCopies
+Equation 8.2,7,Cancellation of successive scalar differences on a fixed list,TwoCopies.telescope,theorem,src/lean/TwoCopies/Heights.lean,58,TwoCopies
+Equation 9.1,8,Squared Euclidean discrepancy of a finite vector from a constant,TwoCopies.variance,definition,src/lean/TwoCopies/Bias.lean,12,TwoCopies
+Equation 9.1,8,Variance identity on a single root set,TwoCopies.bias,theorem,src/lean/TwoCopies/Bias.lean,14,TwoCopies
+Equation 9.1,8,Squared discrepancy is nonnegative,TwoCopies.var_pos,theorem,src/lean/TwoCopies/Bias.lean,24,TwoCopies
+Equation 9.1,8,Zero discrepancy forces every coordinate uniform,TwoCopies.uniform,theorem,src/lean/TwoCopies/Bias.lean,27,TwoCopies
+Equation 9.1,8,Uniformity at two consecutive tails forces the removed root frequency,TwoCopies.remove_tail,theorem,src/lean/TwoCopies/Bias.lean,34,TwoCopies
+Equation 9.1,8,Conditional coincidence identity for a finite probability sum,TwoCopies.average,theorem,src/lean/TwoCopies/Bias.lean,41,TwoCopies
+§10.2,9,Quadratic bound for the array of valuations given its mass and cap,TwoCopies.profile,theorem,src/lean/TwoCopies/Bias.lean,54,TwoCopies
+§10.2,9,Finite Cauchy bound for the resulting pairing,TwoCopies.pair_cost,theorem,src/lean/TwoCopies/Bias.lean,67,TwoCopies
+Equation 10.2,9,Count contribution of a valuation up to the chosen length,TwoCopies.truncated,theorem,src/lean/TwoCopies/Bias.lean,75,TwoCopies
+Equation 10.2,9,Block length cancels in the Smith loss,TwoCopies.cancellation,theorem,src/lean/TwoCopies/Bias.lean,82,TwoCopies
+Equation 10.1,8,Number of previous columns summed over all columns,TwoCopies.pairs,theorem,src/lean/TwoCopies/Shift.lean,10,TwoCopies
+Equation 10.1,8,Upper bound on the sum of supplied diagonal nullities,TwoCopies.triangular,theorem,src/lean/TwoCopies/Shift.lean,18,TwoCopies
+Equation 10.1,8,Difference between the two composition losses costs their maximum,TwoCopies.compare,theorem,src/lean/TwoCopies/Shift.lean,24,TwoCopies
+Equation 10.1,8,Normalized comparison of a pair of amplified ranks,TwoCopies.block_estimate,theorem,src/lean/TwoCopies/Shift.lean,30,TwoCopies
+Equation 10.1,8,Error of rounding the optimizing scale upward,TwoCopies.rounded,theorem,src/lean/TwoCopies/Shift.lean,43,TwoCopies
+Equation 10.1,8,Rescaled squared error from the exact residual normalization,TwoCopies.scale_residual,theorem,src/lean/TwoCopies/Shift.lean,53,TwoCopies
+Equation 4.2,4,Quadratic estimate separating the two nonnegative errors,TwoCopies.combine,theorem,src/lean/TwoCopies/Shift.lean,59,TwoCopies
+Equation 4.2,4,Square-root comparison yielding the stated constant,TwoCopies.bounded,theorem,src/lean/TwoCopies/Shift.lean,64,TwoCopies
+Equation 11.1,10,Finite sum of squares of the quadratic layers under a common cap,TwoCopies.layer_cap,theorem,src/lean/TwoCopies/Bounds.lean,12,TwoCopies
+Equation 11.1,10,Upper inequality given the simultaneous rank bound for six summands,TwoCopies.six,theorem,src/lean/TwoCopies/Bounds.lean,20,TwoCopies
+Equation 11.1,10,Convexity step reducing the quadratic upper bound to its endpoints,TwoCopies.chord,theorem,src/lean/TwoCopies/Bounds.lean,27,TwoCopies
+Equation 4.3,4,Seven-eighths lower bound from the normalized estimate,TwoCopies.cover,theorem,src/lean/TwoCopies/Bounds.lean,36,TwoCopies
+Equation 4.3,4,Scalar equality criterion from the two bounds,TwoCopies.end_iff,theorem,src/lean/TwoCopies/Bounds.lean,40,TwoCopies
+Equation 4.3,4,Recovering a range of simple masses from the observed rank,TwoCopies.inverse,theorem,src/lean/TwoCopies/Bounds.lean,51,TwoCopies
+Corollary 11.1,10,Linear estimate on the mass outside the repeated simple sector,TwoCopies.missing,theorem,src/lean/TwoCopies/Bounds.lean,59,TwoCopies
+Corollary 11.1,10,Error between actual and predicted rank under the two given bounds,TwoCopies.bracket,theorem,src/lean/TwoCopies/Bounds.lean,68,TwoCopies
+§11,10,The quadratic is invariant under the root switch,TwoCopies.switch,theorem,src/lean/TwoCopies/Bounds.lean,77,TwoCopies
+§11,10,Complete list of finite fixed-point possibilities in characteristic zero,TwoCopies.fixed,theorem,src/lean/TwoCopies/Bounds.lean,79,TwoCopies
+§12,11,Six independent degree-seven contributions,TwoCopies.Reader.tensor,definition,src/lean/TwoCopies/Examples.lean,16,TwoCopies.All
+§12,11,Coincidence for a common field,TwoCopies.Reader.joined,definition,src/lean/TwoCopies/Examples.lean,17,TwoCopies.All
+§12,11,Excess in the second assembly,TwoCopies.Reader.gap,definition,src/lean/TwoCopies/Examples.lean,18,TwoCopies.All
+§12,11,Three independent conjugate labels,TwoCopies.Reader.third,definition,src/lean/TwoCopies/Examples.lean,19,TwoCopies.All
+§12,11,Three choices in the same assembly field,TwoCopies.Reader.shared,definition,src/lean/TwoCopies/Examples.lean,20,TwoCopies.All
+§12,11,Span rank at the fair quadratic law,TwoCopies.Reader.top,definition,src/lean/TwoCopies/Examples.lean,21,TwoCopies.All
+§12,11,Independent value on two copies,TwoCopies.Reader.rational,theorem,src/lean/TwoCopies/Examples.lean,23,TwoCopies.All
+§12,11,Common-field value on two copies,TwoCopies.Reader.common,theorem,src/lean/TwoCopies/Examples.lean,24,TwoCopies.All
+§12,11,Difference is one seventh,TwoCopies.Reader.excess,theorem,src/lean/TwoCopies/Examples.lean,25,TwoCopies.All
+§12,11,Three-copy coincidence in rational units,TwoCopies.Reader.triple,theorem,src/lean/TwoCopies/Examples.lean,26,TwoCopies.All
+§12,11,Three-copy coincidence in the common field,TwoCopies.Reader.repeated,theorem,src/lean/TwoCopies/Examples.lean,27,TwoCopies.All
+§12,11,Seven eighths at a fair two-root law,TwoCopies.Reader.coin,theorem,src/lean/TwoCopies/Examples.lean,28,TwoCopies.All
+§12,11,Span from the independent coincidence,TwoCopies.Reader.span_rational,theorem,src/lean/TwoCopies/Examples.lean,30,TwoCopies.All
+§12,11,Span from the common-field coincidence,TwoCopies.Reader.span_shared,theorem,src/lean/TwoCopies/Examples.lean,31,TwoCopies.All
+§12,11,Ratio of the two coincidences,TwoCopies.Reader.seven,theorem,src/lean/TwoCopies/Examples.lean,32,TwoCopies.All
+§12,11,Residual excess when the primary sum is zero,TwoCopies.Reader.residual,theorem,src/lean/TwoCopies/Examples.lean,33,TwoCopies.All
+§12,11,Equality of two fair binary choices,TwoCopies.Reader.two_coins,theorem,src/lean/TwoCopies/Examples.lean,34,TwoCopies.All
+§12,11,Uniform agreement calculation for any positive number of choices,TwoCopies.Reader.all_equal,theorem,src/lean/TwoCopies/Examples.lean,35,TwoCopies.All

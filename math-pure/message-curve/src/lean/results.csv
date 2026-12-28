@@ -1,0 +1,77 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Equation 7.8,7,Supermodularity of the rank of intersection with a fixed cut,MessageCurve.intersect_super,theorem,src/lean/MessageCurve/Rank.lean,16,MessageCurve
+Equation 7.8,7,Total relative losses bound the loss from imposing all cuts on one reference,MessageCurve.meet_charge,theorem,src/lean/MessageCurve/Rank.lean,26,MessageCurve
+Equation 7.8,7,At least half the reference survives under the supplied upper bounds on losses,MessageCurve.surviving,theorem,src/lean/MessageCurve/Rank.lean,42,MessageCurve
+Equation 3.1,2,Valuation identity required of the entropy function,MessageCurve.additive,definition,src/lean/MessageCurve/Chain.lean,11,MessageCurve
+Equation 5.2,4,Supermodularity of a general objective as a predicate,MessageCurve.super,definition,src/lean/MessageCurve/Chain.lean,14,MessageCurve
+Equation 5.1,4,Definition of optimality at a support slope,MessageCurve.best,definition,src/lean/MessageCurve/Chain.lean,17,MessageCurve
+Equation 5.2,4,The value of intersection with one question is supermodular,MessageCurve.meet_super,theorem,src/lean/MessageCurve/Chain.lean,20,MessageCurve
+Equation 5.2,4,A finite nonnegative weighted sum of meet values is supermodular,MessageCurve.weighted_super,theorem,src/lean/MessageCurve/Chain.lean,30,MessageCurve
+Equation 5.3,5,Subtracting a submodular conditional entropy function gives supermodularity,MessageCurve.info_super,theorem,src/lean/MessageCurve/Chain.lean,41,MessageCurve
+Equation 5.1,4,Joins of maximizers maximize,MessageCurve.join_best,theorem,src/lean/MessageCurve/Chain.lean,48,MessageCurve
+Equation 5.1,4,Two arbitrary maximizers at distinct ordered slopes are nested,MessageCurve.nested,theorem,src/lean/MessageCurve/Chain.lean,54,MessageCurve
+Equation 5.2,4,One increment bounded at a maximizing price,MessageCurve.layer,theorem,src/lean/MessageCurve/Chain.lean,63,MessageCurve
+Equation 5.3,5,Summation by parts with both boundary terms,MessageCurve.intervals,theorem,src/lean/MessageCurve/Chain.lean,72,MessageCurve
+Equation 5.3,5,One supplied maximizing chain dominates a target value by a weighted combination of meets,MessageCurve.replacement,theorem,src/lean/MessageCurve/Chain.lean,82,MessageCurve
+Equation 5.3,5,Telescoping on the vertices recovers the original cost,MessageCurve.exact_cost,theorem,src/lean/MessageCurve/Chain.lean,97,MessageCurve
+Equation 5.3,5,The index and the trivial question together have total weight one,MessageCurve.total_weight,theorem,src/lean/MessageCurve/Chain.lean,105,MessageCurve
+Equation 7.4,7,Squared-distance recurrence from convexity and the variance inequality,MessageCurve.mean_step,theorem,src/lean/MessageCurve/Dual.lean,10,MessageCurve
+Equation 7.4,7,Iterated mean-square estimate from the recurrence,MessageCurve.mean_rate,theorem,src/lean/MessageCurve/Dual.lean,16,MessageCurve
+Equation 7.6,7,Distance bounded by the weighted change after the crossed estimate,MessageCurve.lip,theorem,src/lean/MessageCurve/Dual.lean,25,MessageCurve
+Equation 7.6,7,First-order remainder is quadratic given the two supporting bounds and the metric estimate,MessageCurve.bracket,theorem,src/lean/MessageCurve/Dual.lean,28,MessageCurve
+Equation 7.6,7,Weighted evaluation on a finite family,MessageCurve.dot,definition,src/lean/MessageCurve/Dual.lean,37,MessageCurve
+Equation 7.7,7,Coordinate contact implies aggregate contact,MessageCurve.touch,theorem,src/lean/MessageCurve/Dual.lean,39,MessageCurve
+Equation 7.7,7,Upper bound on every quotient from the threshold and squared pairing bounds,MessageCurve.quotient,theorem,src/lean/MessageCurve/Dual.lean,44,MessageCurve
+Equation 7.7,7,Two variational objectives at a positive contact,MessageCurve.contact_rate,theorem,src/lean/MessageCurve/Dual.lean,56,MessageCurve
+Equation 4.2,3,Energy excess as the sum of the squared deviations on the intervals,MessageCurve.layer_loss,theorem,src/lean/MessageCurve/Dual.lean,64,MessageCurve
+Equation 4.2,3,Energy equality under balance forces every positive-length slope to be one and conversely,MessageCurve.balanced,theorem,src/lean/MessageCurve/Dual.lean,71,MessageCurve
+Equation 8.2,8,Leading height on the old axis,MessageCurve.headHeight,definition,src/lean/MessageCurve/Diamond.lean,9,MessageCurve
+Equation 8.2,8,Second height on a layer,MessageCurve.footHeight,definition,src/lean/MessageCurve/Diamond.lean,11,MessageCurve
+Equation 8.2,8,Squared energy for one layer,MessageCurve.charge,definition,src/lean/MessageCurve/Diamond.lean,13,MessageCurve
+Equation 8.2,8,The first height dominates the second,MessageCurve.ordered,theorem,src/lean/MessageCurve/Diamond.lean,15,MessageCurve
+Equation 8.2,8,Order of both heights across layers,MessageCurve.assemble,theorem,src/lean/MessageCurve/Diamond.lean,19,MessageCurve
+Equation 8.2,8,Sum of the two heights,MessageCurve.total,theorem,src/lean/MessageCurve/Diamond.lean,24,MessageCurve
+Equation 8.2,8,Equality between pairing and squared norm on the layer,MessageCurve.tight,theorem,src/lean/MessageCurve/Diamond.lean,28,MessageCurve
+Equation 4.4,4,Truncated square expression for the curvature calculation,MessageCurve.hinge,theorem,src/lean/MessageCurve/Diamond.lean,33,MessageCurve
+Equation 8.2,8,Admissible ordered heights on the old axis cannot improve the optimum,MessageCurve.old_axis,theorem,src/lean/MessageCurve/Diamond.lean,43,MessageCurve
+Equation 8.2,8,Admissible ordered heights on either new axis cannot improve the optimum,MessageCurve.new_axis,theorem,src/lean/MessageCurve/Diamond.lean,52,MessageCurve
+Equation 8.7,9,Pairwise costs imply two upper bounds on the two new information values,MessageCurve.cap,theorem,src/lean/MessageCurve/Diamond.lean,59,MessageCurve
+Equation 8.7,9,"Two possible budget ranges bound the augmented reward, including zero additional weight",MessageCurve.split_cost,theorem,src/lean/MessageCurve/Diamond.lean,62,MessageCurve
+Equation 9.2,10,Second difference strictly below a slope with equality allowed at the right endpoint,MessageCurve.high_gap,theorem,src/lean/MessageCurve/Scan.lean,9,MessageCurve
+Equation 9.2,10,Second difference above a slope,MessageCurve.low_gap,theorem,src/lean/MessageCurve/Scan.lean,16,MessageCurve
+Equation 9.2,10,Total energy with unit length entries,MessageCurve.response,definition,src/lean/MessageCurve/Scan.lean,26,MessageCurve
+Equation 9.2,10,A central difference counts all entries above the probe point in a gap,MessageCurve.recover_count,theorem,src/lean/MessageCurve/Scan.lean,28,MessageCurve
+Equation 9.2,10,Every integer grid value lies outside the three evaluation points in a gap,MessageCurve.zero_gap,theorem,src/lean/MessageCurve/Scan.lean,46,MessageCurve
+Equation 9.2,10,Error less than half a unit from three energy errors of at most one grid square over 200,MessageCurve.tolerance,theorem,src/lean/MessageCurve/Scan.lean,56,MessageCurve
+Equation 9.3,10,Passing from a support approximation to its square on a bounded interval,MessageCurve.square_precision,theorem,src/lean/MessageCurve/Scan.lean,64,MessageCurve
+Equation 11.3,12,Polynomial identity for the three-point conditional operator,MessageCurve.operator_gap,theorem,src/lean/MessageCurve/Gap.lean,9,MessageCurve
+Equation 11.3,12,Contractive norm inequality on normalized nonnegative inputs,MessageCurve.cube_bound,theorem,src/lean/MessageCurve/Gap.lean,13,MessageCurve
+Equation 11.2,12,Error polynomial for a pair,MessageCurve.discrepancy,definition,src/lean/MessageCurve/Gap.lean,18,MessageCurve
+Equation 11.3,12,Elimination of the common unknown covariance,MessageCurve.cancel,theorem,src/lean/MessageCurve/Gap.lean,20,MessageCurve
+Equation 11.3,12,At least one error is large under the two integral deficit bounds,MessageCurve.two_readings,theorem,src/lean/MessageCurve/Gap.lean,25,MessageCurve
+Equation 11.2,12,Equality at two weights constrains the two deficits,MessageCurve.force,theorem,src/lean/MessageCurve/Gap.lean,35,MessageCurve
+§10.2,11,Read the four loads in A with a common probe coefficient,MessageCurve.Reader.billA,definition,src/lean/MessageCurve/Examples.lean,15,MessageCurve.All
+§10.2,11,Read the four loads in B with a common probe coefficient,MessageCurve.Reader.billB,definition,src/lean/MessageCurve/Examples.lean,18,MessageCurve.All
+Equation 10.1,10,Polynomial equality of unprobed energies for all four weights,MessageCurve.Reader.unchanged,theorem,src/lean/MessageCurve/Examples.lean,21,MessageCurve.All
+Equation 10.1,10,Energy of A at the original weights,MessageCurve.Reader.oldA,definition,src/lean/MessageCurve/Examples.lean,25,MessageCurve.All
+Equation 10.1,10,Energy of B at the original weights,MessageCurve.Reader.oldB,definition,src/lean/MessageCurve/Examples.lean,26,MessageCurve.All
+Equation 10.1,10,Largest of the four coordinate loads in A,MessageCurve.Reader.firstA,definition,src/lean/MessageCurve/Examples.lean,27,MessageCurve.All
+Equation 10.1,10,Largest of the four coordinate loads in B,MessageCurve.Reader.firstB,definition,src/lean/MessageCurve/Examples.lean,28,MessageCurve.All
+§10.2,11,Augmented energy in A at the first weights,MessageCurve.Reader.newA,definition,src/lean/MessageCurve/Examples.lean,29,MessageCurve.All
+§10.2,11,Augmented energy in B at the same weights,MessageCurve.Reader.newB,definition,src/lean/MessageCurve/Examples.lean,30,MessageCurve.All
+Equation 10.2,11,Energy in B at the alternative weights for the same fixed cut,MessageCurve.Reader.rateB,definition,src/lean/MessageCurve/Examples.lean,31,MessageCurve.All
+Equation 9.2,10,Central difference experiment on list A,MessageCurve.Reader.aboveA,definition,src/lean/MessageCurve/Examples.lean,33,MessageCurve.All
+Equation 9.2,10,Central difference experiment on list B,MessageCurve.Reader.aboveB,definition,src/lean/MessageCurve/Examples.lean,36,MessageCurve.All
+Equation 10.1,10,Exact unprobed squared slope integral in A,MessageCurve.Reader.unprobed,theorem,src/lean/MessageCurve/Examples.lean,39,MessageCurve.All
+Equation 10.1,10,Equality of the two original readings,MessageCurve.Reader.unprobed_b,theorem,src/lean/MessageCurve/Examples.lean,42,MessageCurve.All
+Equation 10.1,10,Largest load in A is eight,MessageCurve.Reader.announcement,theorem,src/lean/MessageCurve/Examples.lean,46,MessageCurve.All
+Equation 10.1,10,Largest load in B is six,MessageCurve.Reader.other,theorem,src/lean/MessageCurve/Examples.lean,47,MessageCurve.All
+§10.2,11,Augmented energy in B at coefficient six,MessageCurve.Reader.probed,theorem,src/lean/MessageCurve/Examples.lean,48,MessageCurve.All
+§10.2,11,Augmented energy in A at coefficient six,MessageCurve.Reader.full_a,theorem,src/lean/MessageCurve/Examples.lean,49,MessageCurve.All
+Equation 10.2,11,Exact squared sum in B at the second weight certificate,MessageCurve.Reader.separated,theorem,src/lean/MessageCurve/Examples.lean,50,MessageCurve.All
+Equation 10.2,11,Changing weights to fix the thresholds reverses the numerical ordering,MessageCurve.Reader.reversal,theorem,src/lean/MessageCurve/Examples.lean,51,MessageCurve.All
+Equation 9.2,10,One slope of A exceeds seven,MessageCurve.Reader.left_scan,theorem,src/lean/MessageCurve/Examples.lean,53,MessageCurve.All
+Equation 9.2,10,No slope of B exceeds seven,MessageCurve.Reader.right_scan,theorem,src/lean/MessageCurve/Examples.lean,55,MessageCurve.All
+Equation 10.2,11,All distinct threshold sums in A,MessageCurve.Reader.payments_a,theorem,src/lean/MessageCurve/Examples.lean,58,MessageCurve.All
+Equation 10.2,11,All distinct threshold sums in B,MessageCurve.Reader.payments_b,theorem,src/lean/MessageCurve/Examples.lean,63,MessageCurve.All
+Equation 10.4,12,"Nonnegative weights, four primal contacts and the nonlinear cost calculation",MessageCurve.Reader.nonlinear,theorem,src/lean/MessageCurve/Examples.lean,69,MessageCurve.All

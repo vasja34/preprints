@@ -1,0 +1,64 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Equation 3.4,3,Increment of rank after adjoining one cut.,IndependentGroups.gain,definition,src/lean/IndependentGroups/Payment.lean,16,IndependentGroups
+Equation 3.4,3,The increment equals the cut rank less the rank already seen.,IndependentGroups.gain_identity,theorem,src/lean/IndependentGroups/Payment.lean,18,IndependentGroups
+Equation 3.4,3,Faithfulness gives nonnegative charges.,IndependentGroups.gain_nonnegative,theorem,src/lean/IndependentGroups/Payment.lean,22,IndependentGroups
+Equation 3.4,3,Deletion of earlier conditions cannot decrease the gain.,IndependentGroups.gain_antitone,theorem,src/lean/IndependentGroups/Payment.lean,25,IndependentGroups
+Equation 3.4,3,A common reference and the sum of the marginal misses dominate the enlarged join.,IndependentGroups.one_reference,theorem,src/lean/IndependentGroups/Payment.lean,29,IndependentGroups
+Equation 3.4,3,An arbitrary finite fractional cover dominates the rank of the full join.,IndependentGroups.fractional,theorem,src/lean/IndependentGroups/Payment.lean,40,IndependentGroups
+Equation 3.4,3,Fractional weighted sum of common references and separate misses bounds the join.,IndependentGroups.payment,theorem,src/lean/IndependentGroups/Payment.lean,73,IndependentGroups
+Equation 3.4,3,A common lower bound for normalized group bills transfers to the total using covered mass.,IndependentGroups.price_floor,theorem,src/lean/IndependentGroups/Payment.lean,81,IndependentGroups
+Equation 4.2,3,"Piecewise price at perfect correlation, parametrized by the reference tail.",IndependentGroups.perfect,definition,src/lean/IndependentGroups/Price.lean,10,IndependentGroups
+Equation 4.2,3,Both branches have the positive lower endpoint.,IndependentGroups.perfect_floor,theorem,src/lean/IndependentGroups/Price.lean,12,IndependentGroups
+Equation 4.2,3,The minimum is attained only at tail one over n.,IndependentGroups.only_minimum,theorem,src/lean/IndependentGroups/Price.lean,22,IndependentGroups
+Equation 6.3,5,"Given the full angular integral identity, subtraction leaves the positive endpoint term.",IndependentGroups.backwards,theorem,src/lean/IndependentGroups/Price.lean,36,IndependentGroups
+Equation 5.1,4,Summing tested budgets when the weighted multiplicities are supplied.,IndependentGroups.angle_average,theorem,src/lean/IndependentGroups/Price.lean,42,IndependentGroups
+Equation 7.1,5,Tangent inequalities and the mean angle budget imply the sum bound.,IndependentGroups.tangent_total,theorem,src/lean/IndependentGroups/Price.lean,52,IndependentGroups
+Equation 7.1,5,With strict support away from the contact point every coordinate must agree at equality.,IndependentGroups.tangent_equality,theorem,src/lean/IndependentGroups/Price.lean,61,IndependentGroups
+Equation 7.1,5,A strict positive reference charge excludes equality on a proper group under the tangent bound.,IndependentGroups.group_size,theorem,src/lean/IndependentGroups/Price.lean,73,IndependentGroups
+Equation 9.4,7,From the smallest partial deficits and their covering of all excess to the scaled comparison.,IndependentGroups.top_segment,theorem,src/lean/IndependentGroups/Stability.lean,10,IndependentGroups
+Equation 9.5,7,The cross-multiplied total defect bound from the ordered comparison and the price slack.,IndependentGroups.imbalance,theorem,src/lean/IndependentGroups/Stability.lean,14,IndependentGroups
+Equation 9.4,7,Quantitative loss from leaving out questions.,IndependentGroups.cropped,theorem,src/lean/IndependentGroups/Stability.lean,22,IndependentGroups
+Equation 9.5,7,Nonnegative sums bound the number of large individual errors.,IndependentGroups.exceptional,theorem,src/lean/IndependentGroups/Stability.lean,25,IndependentGroups
+Equation 9.2,7,"For a nonnegative correlation, removing the square preserves the error upper bound.",IndependentGroups.root_error,theorem,src/lean/IndependentGroups/Stability.lean,36,IndependentGroups
+Equation 8.1,6,Metric triangle calculation giving the factor four in the correlation loss.,IndependentGroups.rectangle,theorem,src/lean/IndependentGroups/Stability.lean,47,IndependentGroups
+Equation 8.2,6,Convert normalized information to conditional entropy loss at a common entropy scale.,IndependentGroups.information_defect,theorem,src/lean/IndependentGroups/Stability.lean,51,IndependentGroups
+Equation 10.4,8,Finite weighted logarithmic concavity derived from the logarithm tangent.,IndependentGroups.mean_log,theorem,src/lean/IndependentGroups/Information.lean,12,IndependentGroups
+Equation 10.4,8,Bound the divergence of a positive support by the logarithm of the collision mass times alphabet size.,IndependentGroups.symbol_entropy,theorem,src/lean/IndependentGroups/Information.lean,28,IndependentGroups
+Equation 10.9,9,Total probability of the tilted event for a normalized alternative law.,IndependentGroups.posterior_lift,theorem,src/lean/IndependentGroups/Information.lean,40,IndependentGroups
+Equation 10.9,9,A dominated likelihood ratio produces a valid acceptance probability and the required point mass.,IndependentGroups.posterior_accept,theorem,src/lean/IndependentGroups/Information.lean,46,IndependentGroups
+Equation 10.9,9,A conditional density bound gives the upper estimate by the negative logarithm of the message mass.,IndependentGroups.message_log_cost,theorem,src/lean/IndependentGroups/Information.lean,52,IndependentGroups
+Equation 10.2,8,The atom cap and linear estimate average to the capped entropy comparison.,IndependentGroups.aux_information,theorem,src/lean/IndependentGroups/Information.lean,58,IndependentGroups
+Equation 10.11,9,The chain rule recursion increases the denominator by the entropy of the conditioned coordinate.,IndependentGroups.conditional_step,theorem,src/lean/IndependentGroups/Information.lean,69,IndependentGroups
+Equation 10.11,9,Combine the below-threshold chord estimate with the unconditional entropy cap.,IndependentGroups.chord_cap,theorem,src/lean/IndependentGroups/Information.lean,75,IndependentGroups
+Equation 10.4,8,A subprobability version of the quadratic mean bound.,IndependentGroups.weighted_square,theorem,src/lean/IndependentGroups/Energy.lean,12,IndependentGroups
+Equation 10.8,9,The chain has squared positive average at most the reciprocal denominator given its increment bounds.,IndependentGroups.chain_bound,theorem,src/lean/IndependentGroups/Energy.lean,24,IndependentGroups
+Equation 10.4,8,A bounded event score with the displayed first and second moments controls total conditional energy.,IndependentGroups.atom_energy,theorem,src/lean/IndependentGroups/Energy.lean,41,IndependentGroups
+Equation 10.10,9,Averaging atom energy over positive message probabilities costs at most their count minus one.,IndependentGroups.message_energy,theorem,src/lean/IndependentGroups/Energy.lean,59,IndependentGroups
+Equation 10.10,9,"With the binary divergence estimate, the sum is at most the atom count minus one in bits.",IndependentGroups.bits_bound,theorem,src/lean/IndependentGroups/Energy.lean,66,IndependentGroups
+§12,10,Fourth answer of the binary parity array in the companion.,IndependentGroups.fourth,definition,src/lean/IndependentGroups/Parity.lean,10,IndependentGroups
+§12,10,The last three answers recover the first.,IndependentGroups.recover_first,theorem,src/lean/IndependentGroups/Parity.lean,12,IndependentGroups
+§12,10,"The first, third and fourth answers recover the second.",IndependentGroups.recover_second,theorem,src/lean/IndependentGroups/Parity.lean,13,IndependentGroups
+§12,10,"The first, second and fourth answers recover the third.",IndependentGroups.recover_third,theorem,src/lean/IndependentGroups/Parity.lean,14,IndependentGroups
+Equation 10.10,9,Nonzero linear questions on a word of three fair bits.,IndependentGroups.form,definition,src/lean/IndependentGroups/Parity.lean,16,IndependentGroups
+Equation 10.10,9,The eight equiprobable input words.,IndependentGroups.rows,definition,src/lean/IndependentGroups/Parity.lean,21,IndependentGroups
+Equation 10.10,9,Count cells for two linear answers.,IndependentGroups.countPair,definition,src/lean/IndependentGroups/Parity.lean,23,IndependentGroups
+Equation 10.10,9,All ordered pairs of distinct forms have two rows per joint answer.,IndependentGroups.pair_uniform,theorem,src/lean/IndependentGroups/Parity.lean,28,IndependentGroups
+§12,10,The word with only the final bit set cannot occur.,IndependentGroups.nonindependent,theorem,src/lean/IndependentGroups/Parity.lean,31,IndependentGroups
+Theorem 4.1,4,Cancel the probability of the common coordinates in two factorizations.,IndependentGroups.exchange_mass,theorem,src/lean/IndependentGroups/Parity.lean,33,IndependentGroups
+Theorem 4.1,4,All pairs of symbols matching the same opposite support force equal masses.,IndependentGroups.shared_mass,theorem,src/lean/IndependentGroups/Parity.lean,36,IndependentGroups
+Theorem 4.1,4,Equal positive atom sizes imply equal support counts.,IndependentGroups.equal_alphabet,theorem,src/lean/IndependentGroups/Parity.lean,41,IndependentGroups
+Equation 3.2,3,Mass outside an independent reference of size one quarter.,IndependentGroups.Reader.miss,definition,src/lean/IndependentGroups/Examples.lean,16,IndependentGroups.All
+Equation 3.2,3,Four triple charges at weight one third each.,IndependentGroups.Reader.triples,definition,src/lean/IndependentGroups/Examples.lean,17,IndependentGroups.All
+Equation 3.2,3,Shared reference price for the four questions.,IndependentGroups.Reader.fullGroup,definition,src/lean/IndependentGroups/Examples.lean,18,IndependentGroups.All
+Equation 3.2,3,Difference between triple and full charges.,IndependentGroups.Reader.gap,definition,src/lean/IndependentGroups/Examples.lean,19,IndependentGroups.All
+Equation 3.1,3,Independent comparison for four events of size one quarter.,IndependentGroups.Reader.independent,definition,src/lean/IndependentGroups/Examples.lean,20,IndependentGroups.All
+Equation 4.2,3,Perfect price in the four-answer experiment.,IndependentGroups.Reader.endPrice,definition,src/lean/IndependentGroups/Examples.lean,21,IndependentGroups.All
+Equation 3.2,3,The independent miss is three sixteenths.,IndependentGroups.Reader.missing,theorem,src/lean/IndependentGroups/Examples.lean,23,IndependentGroups.All
+Equation 3.2,3,The four discounted charges sum to thirteen twelfths.,IndependentGroups.Reader.discounted,theorem,src/lean/IndependentGroups/Examples.lean,24,IndependentGroups.All
+Equation 3.2,3,One shared reference gives total charge one in the worksheet.,IndependentGroups.Reader.total,theorem,src/lean/IndependentGroups/Examples.lean,25,IndependentGroups.All
+Equation 3.2,3,The excess in the worksheet is one twelfth.,IndependentGroups.Reader.extra,theorem,src/lean/IndependentGroups/Examples.lean,26,IndependentGroups.All
+Equation 3.1,3,The product comparison has mass 175 over 256.,IndependentGroups.Reader.four_independent,theorem,src/lean/IndependentGroups/Examples.lean,27,IndependentGroups.All
+Equation 4.2,3,The endpoint in this experiment is one quarter.,IndependentGroups.Reader.finish,theorem,src/lean/IndependentGroups/Examples.lean,28,IndependentGroups.All
+§12,10,All three recovery rules hold for every input.,IndependentGroups.Reader.every_deletion,theorem,src/lean/IndependentGroups/Examples.lean,30,IndependentGroups.All
+Equation 10.10,9,Every nonzero form has four positive answers.,IndependentGroups.Reader.one_coordinate,theorem,src/lean/IndependentGroups/Examples.lean,35,IndependentGroups.All
+§12,10,The all-zero word is feasible.,IndependentGroups.Reader.empty_row,theorem,src/lean/IndependentGroups/Examples.lean,38,IndependentGroups.All

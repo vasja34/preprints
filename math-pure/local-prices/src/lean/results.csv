@@ -1,0 +1,63 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Equation 5.8,7,Supermodularity of intersection with a fixed subspace,LocalPrices.intersect_super,theorem,src/lean/LocalPrices/Rank.lean,16,LocalPrices
+Equation 7.1,8,Monotonicity of the difference between the separate and joined ranks,LocalPrices.join_contract,theorem,src/lean/LocalPrices/Rank.lean,26,LocalPrices
+Equation 7.1,8,Restriction cannot create more kernel dimensions than the original list,LocalPrices.first_incidence,theorem,src/lean/LocalPrices/Rank.lean,41,LocalPrices
+Equation 7.1,8,Intersection bound inside the comparison subspace,LocalPrices.meet_charge,theorem,src/lean/LocalPrices/Rank.lean,48,LocalPrices
+Equation 7.1,8,Codimension bound from imposing many intersections,LocalPrices.second_incidence,theorem,src/lean/LocalPrices/Rank.lean,64,LocalPrices
+Equation 5.3,6,At least half the reference rank lies inside the full intersection under the given loss caps,LocalPrices.surviving,theorem,src/lean/LocalPrices/Rank.lean,70,LocalPrices
+Equation 5.8,7,Weighted incidence with a given subspace,LocalPrices.mass,definition,src/lean/LocalPrices/Flag.lean,15,LocalPrices
+Equation 5.8,7,Nonnegative weighted sum is supermodular,LocalPrices.mass_super,theorem,src/lean/LocalPrices/Flag.lean,18,LocalPrices
+Equation 5.8,7,Maximality of the affine objective at a given height,LocalPrices.best,definition,src/lean/LocalPrices/Flag.lean,27,LocalPrices
+Equation 5.8,7,Every two optimizers at strictly ordered levels are nested,LocalPrices.nested,theorem,src/lean/LocalPrices/Flag.lean,31,LocalPrices
+Equation 5.8,7,Nestedness for the actual incidence objective,LocalPrices.optimize_chain,theorem,src/lean/LocalPrices/Flag.lean,44,LocalPrices
+Equation 5.8,7,At a tie the optimizer set is closed under join and meet,LocalPrices.tied,theorem,src/lean/LocalPrices/Flag.lean,50,LocalPrices
+Equation 5.8,7,The gain in weighted incidence lies between zero and the rank gain,LocalPrices.gain,theorem,src/lean/LocalPrices/Flag.lean,58,LocalPrices
+Equation 5.6,7,Sum of the squares of a finite family of heights,LocalPrices.energy,definition,src/lean/LocalPrices/Certificate.lean,11,LocalPrices
+Equation 5.6,7,A given integrated layer comparison controls the entire squared difference,LocalPrices.slack,theorem,src/lean/LocalPrices/Certificate.lean,16,LocalPrices
+Equation 5.6,7,Energy lower bound from the integrated inequality,LocalPrices.minimal,theorem,src/lean/LocalPrices/Certificate.lean,26,LocalPrices
+Equation 5.6,7,Each coordinate agrees in the equal-energy case under that inequality,LocalPrices.unique_heights,theorem,src/lean/LocalPrices/Certificate.lean,34,LocalPrices
+Equation 5.7,7,Cauchy and a positive pairing give the lower certificate,LocalPrices.supporting,theorem,src/lean/LocalPrices/Certificate.lean,43,LocalPrices
+Equation 7.2,8,Pair the two maxima under the supplied incidence bounds,LocalPrices.node,theorem,src/lean/LocalPrices/Certificate.lean,48,LocalPrices
+§7.1,9,Twice the area removed on inserting one more reciprocal knot,LocalPrices.insert_knot,theorem,src/lean/LocalPrices/Certificate.lean,55,LocalPrices
+Equation 8.1,10,Read a slope and intercept at two consecutive nodes,LocalPrices.forced_slope,theorem,src/lean/LocalPrices/Certificate.lean,60,LocalPrices
+Equation 4.1,4,The energy lower bound from the sum of heights,LocalPrices.flat_floor,theorem,src/lean/LocalPrices/Certificate.lean,67,LocalPrices
+Equation 5.4,6,Metric bound from a supplied pairing lower bound,LocalPrices.closeness,theorem,src/lean/LocalPrices/Certificate.lean,73,LocalPrices
+Equation 5.4,6,Distance vanishes in the equality case,LocalPrices.unique_mark,theorem,src/lean/LocalPrices/Certificate.lean,79,LocalPrices
+Equation 8.2,10,A direct family uses at most the dimension of the restricted space,LocalPrices.line_sum,theorem,src/lean/LocalPrices/Planes.lean,16,LocalPrices
+Equation 8.2,10,Three independent lines give twice the relation dimension in projected coordinates,LocalPrices.triple,theorem,src/lean/LocalPrices/Planes.lean,23,LocalPrices
+Equation 8.2,10,Projected relation inequalities imply the plane certificate,LocalPrices.flat_test,theorem,src/lean/LocalPrices/Planes.lean,33,LocalPrices
+Equation 9.8,13,Propagate the uniform dimension bound after the relation-space estimate,LocalPrices.average_step,theorem,src/lean/LocalPrices/Planes.lean,41,LocalPrices
+§13.1,17,Feasibility on a plane precludes a uniform height of two fifths in the first list,LocalPrices.flat_failure,theorem,src/lean/LocalPrices/Planes.lean,46,LocalPrices
+Equation 8.3,10,Collect dimensions in the forward weight transformation,LocalPrices.reverse_forward,theorem,src/lean/LocalPrices/Planes.lean,50,LocalPrices
+Equation 8.3,10,Convert the transformed bound to the original incidence inequality,LocalPrices.reverse_back,theorem,src/lean/LocalPrices/Planes.lean,55,LocalPrices
+Equation 8.3,10,Deduce d s at most m from the weighted projection sum and the reflected bound,LocalPrices.reflected_test,theorem,src/lean/LocalPrices/Planes.lean,60,LocalPrices
+§8.4,11,The plane and line restrictions determine the fourth weight,LocalPrices.fourth_weight,theorem,src/lean/LocalPrices/Planes.lean,64,LocalPrices
+§8.4,11,Unequal average and flat prediction on three dimensions,LocalPrices.wrong_average,theorem,src/lean/LocalPrices/Planes.lean,67,LocalPrices
+Equation 9.4,12,Integer dimension transformation,LocalPrices.advance,definition,src/lean/LocalPrices/Steps.lean,9,LocalPrices
+Equation 9.4,12,Consecutive oriented determinant,LocalPrices.wedge,definition,src/lean/LocalPrices/Steps.lean,12,LocalPrices
+Equation 9.4,12,Transforming both pairs preserves their determinant,LocalPrices.det,theorem,src/lean/LocalPrices/Steps.lean,14,LocalPrices
+Equation 9.4,12,The two initial determinants are minus one,LocalPrices.start,theorem,src/lean/LocalPrices/Steps.lean,20,LocalPrices
+Equation 9.5,12,The two integer coefficients recover the supplied vector,LocalPrices.resolve,theorem,src/lean/LocalPrices/Steps.lean,24,LocalPrices
+Equation 9.5,12,Transformation of the two dimensions in a forced subspace,LocalPrices.step_relation,theorem,src/lean/LocalPrices/Steps.lean,32,LocalPrices
+Equation 9.4,12,Inverse dimension transformation,LocalPrices.backwards,theorem,src/lean/LocalPrices/Steps.lean,37,LocalPrices
+Equation 4.5,4,A strict gap above the reciprocal between consecutive endpoints,LocalPrices.chord_gap,theorem,src/lean/LocalPrices/Steps.lean,41,LocalPrices
+Equation 8.5,11,The deficit is a square,LocalPrices.parabola,theorem,src/lean/LocalPrices/Steps.lean,54,LocalPrices
+Equation 8.5,11,Optimize the scalar expression after applying the endpoint inequalities,LocalPrices.relative_bound,theorem,src/lean/LocalPrices/Steps.lean,57,LocalPrices
+Equation 10.1,14,Two-block trace lower bound increases beyond the uniform split,LocalPrices.block_mono,theorem,src/lean/LocalPrices/Trace.lean,10,LocalPrices
+Equation 10.3,14,Cauchy suffices for a block outside the interval,LocalPrices.chord_lower,theorem,src/lean/LocalPrices/Trace.lean,18,LocalPrices
+Equation 10.3,14,Average the affine lower bound over normalized trace blocks,LocalPrices.mix_trace,theorem,src/lean/LocalPrices/Trace.lean,24,LocalPrices
+Equation 10.3,14,Transform the reciprocal chord to the two-moment line,LocalPrices.change_coordinates,theorem,src/lean/LocalPrices/Trace.lean,34,LocalPrices
+§8.4,11,Inversion of a supplied numerator and denominator,LocalPrices.Reader.price,definition,src/lean/LocalPrices/Examples.lean,13,LocalPrices.All
+§9.2,12,One inverse transformation of an integer dimension pair,LocalPrices.Reader.step,definition,src/lean/LocalPrices/Examples.lean,15,LocalPrices.All
+Equation 9.9,13,Five and eight dimensions with different heights,LocalPrices.Reader.low,definition,src/lean/LocalPrices/Examples.lean,17,LocalPrices.All
+Equation 4.7,5,Ordered graph sum predicted from the reciprocal,LocalPrices.Reader.graph,definition,src/lean/LocalPrices/Examples.lean,19,LocalPrices.All
+Equation 4.6,5,Relative difference divided by the larger exponent,LocalPrices.Reader.relative,definition,src/lean/LocalPrices/Examples.lean,21,LocalPrices.All
+§8.4,11,Numerical evaluation of the first exponent,LocalPrices.Reader.inside,theorem,src/lean/LocalPrices/Examples.lean,23,LocalPrices.All
+§8.4,11,Numerical evaluation of the second exponent,LocalPrices.Reader.outside,theorem,src/lean/LocalPrices/Examples.lean,24,LocalPrices.All
+Equation 9.9,13,"Numerical evaluation of the backward transformation at (5,13)",LocalPrices.Reader.backward,theorem,src/lean/LocalPrices/Examples.lean,25,LocalPrices.All
+Equation 9.9,13,Normalized sum of squared heights,LocalPrices.Reader.square,theorem,src/lean/LocalPrices/Examples.lean,26,LocalPrices.All
+§10.2,15,Numerical evaluation of the ordered graph sum at five thirteenths,LocalPrices.Reader.quantum,theorem,src/lean/LocalPrices/Examples.lean,27,LocalPrices.All
+Equation 4.6,5,One twenty-fifth at four observers,LocalPrices.Reader.lost,theorem,src/lean/LocalPrices/Examples.lean,28,LocalPrices.All
+§10.2,15,Both numerical gaps and the upper endpoint comparison with Example 9.2 on page 13,LocalPrices.Reader.three_cases,theorem,src/lean/LocalPrices/Examples.lean,30,LocalPrices.All
+§8.4,11,Reciprocal costs from the two height lists,LocalPrices.Reader.tilted,theorem,src/lean/LocalPrices/Examples.lean,33,LocalPrices.All
+Equation 12.2,16,Evaluate the shift and the shortfall formula at u equal to one third,LocalPrices.Reader.rise,theorem,src/lean/LocalPrices/Examples.lean,36,LocalPrices.All

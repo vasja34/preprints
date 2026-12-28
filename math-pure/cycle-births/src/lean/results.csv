@@ -1,0 +1,117 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Lemma 5.1,5,Image ranks of nested cycles and boundaries and nonnegative length diagrams,CycleBirths.across,definition,src/lean/CycleBirths/Images.lean,14,CycleBirths
+Lemma 5.1,5,Image ranks of nested cycles and boundaries and nonnegative length diagrams,CycleBirths.across_eq,theorem,src/lean/CycleBirths/Images.lean,17,CycleBirths
+Lemma 5.1,5,Image ranks of nested cycles and boundaries and nonnegative length diagrams,CycleBirths.projection_kernel,theorem,src/lean/CycleBirths/Images.lean,21,CycleBirths
+Lemma 5.1,5,Image ranks of nested cycles and boundaries and nonnegative length diagrams,CycleBirths.three_images,theorem,src/lean/CycleBirths/Images.lean,26,CycleBirths
+Lemma 5.1,5,Image ranks of nested cycles and boundaries and nonnegative length diagrams,CycleBirths.gain_drops,theorem,src/lean/CycleBirths/Images.lean,33,CycleBirths
+Equation 3.2,3,Nonnegativity from nested cycles and boundaries in a modular lattice,CycleBirths.positive_bar,theorem,src/lean/CycleBirths/Images.lean,38,CycleBirths
+Equation 3.2,3,Terminal difference when the next group vanishes,CycleBirths.positive_last,theorem,src/lean/CycleBirths/Images.lean,45,CycleBirths
+Equation 5.3,5,The three-length expression for the persistent rank,CycleBirths.rankFormula,definition,src/lean/CycleBirths/Images.lean,50,CycleBirths
+Lemma 5.1,5,Image ranks of nested cycles and boundaries and nonnegative length diagrams,CycleBirths.layer,definition,src/lean/CycleBirths/Images.lean,52,CycleBirths
+Equation 5.2,5,Subtract consecutive table entries and one rational copy,CycleBirths.rank_change,theorem,src/lean/CycleBirths/Images.lean,54,CycleBirths
+Equation 5.2,5,Nonnegative sum of the absolute losses,CycleBirths.diagonal_change,theorem,src/lean/CycleBirths/Images.lean,61,CycleBirths
+Equation 5.2,5,At zero diagonal a zero corner forces zero projected loss,CycleBirths.all_layers_vanish,theorem,src/lean/CycleBirths/Images.lean,64,CycleBirths
+Equation 7.5,6,A comparison of consecutive window lengths and a telescoping charge,CycleBirths.vertical,definition,src/lean/CycleBirths/Layers.lean,14,CycleBirths
+Equation 7.5,6,A comparison of consecutive window lengths and a telescoping charge,CycleBirths.lateral,definition,src/lean/CycleBirths/Layers.lean,18,CycleBirths
+Equation 7.5,6,A comparison of consecutive window lengths and a telescoping charge,CycleBirths.drop_identity,theorem,src/lean/CycleBirths/Layers.lean,21,CycleBirths
+Equation 7.5,6,A comparison of consecutive window lengths and a telescoping charge,CycleBirths.smaller_drop,theorem,src/lean/CycleBirths/Layers.lean,26,CycleBirths
+Equation 7.5,6,One positive part assuming descent of the lateral lengths,CycleBirths.one_rise,theorem,src/lean/CycleBirths/Layers.lean,33,CycleBirths
+Equation 7.5,6,Finite depth sum assuming descent of the lateral lengths,CycleBirths.ordered_charge,theorem,src/lean/CycleBirths/Layers.lean,41,CycleBirths
+Equation 7.5,6,A comparison of consecutive window lengths and a telescoping charge,CycleBirths.total_finite_cost,theorem,src/lean/CycleBirths/Layers.lean,52,CycleBirths
+Equation 7.4,6,Column variation and weighted transport from ordered increases,CycleBirths.variation,definition,src/lean/CycleBirths/Variations.lean,11,CycleBirths
+Equation 7.4,6,Column variation and weighted transport from ordered increases,CycleBirths.increases,definition,src/lean/CycleBirths/Variations.lean,13,CycleBirths
+Equation 7.4,6,Column variation and weighted transport from ordered increases,CycleBirths.variation_telescope,theorem,src/lean/CycleBirths/Variations.lean,15,CycleBirths
+Equation 7.4,6,Column variation and weighted transport from ordered increases,CycleBirths.column,definition,src/lean/CycleBirths/Variations.lean,27,CycleBirths
+Equation 7.4,6,Column variation and weighted transport from ordered increases,CycleBirths.difference_variation,theorem,src/lean/CycleBirths/Variations.lean,29,CycleBirths
+Equation 7.4,6,Column variation and weighted transport from ordered increases,CycleBirths.endpoint_account,theorem,src/lean/CycleBirths/Variations.lean,37,CycleBirths
+Equation 4.4,4,Weighted final summation conditional on the column bounds,CycleBirths.weighted_bound,theorem,src/lean/CycleBirths/Variations.lean,42,CycleBirths
+Equation 7.3,6,Telescope the rank of the right endpoint moves,CycleBirths.movement_recovers,theorem,src/lean/CycleBirths/Variations.lean,56,CycleBirths
+Equation 7.2,6,"Finite partial plans, lifetime and maximum overlap",CycleBirths.life,definition,src/lean/CycleBirths/Matching.lean,11,CycleBirths
+Equation 7.2,6,"Finite partial plans, lifetime and maximum overlap",CycleBirths.overlap,definition,src/lean/CycleBirths/Matching.lean,13,CycleBirths
+Equation 7.2,6,"Finite partial plans, lifetime and maximum overlap",CycleBirths.move,definition,src/lean/CycleBirths/Matching.lean,15,CycleBirths
+Equation 7.2,6,"Finite partial plans, lifetime and maximum overlap",CycleBirths.endpoint_price,theorem,src/lean/CycleBirths/Matching.lean,18,CycleBirths
+Equation 7.2,6,"Finite partial plans, lifetime and maximum overlap",CycleBirths.containment,theorem,src/lean/CycleBirths/Matching.lean,41,CycleBirths
+Equation 7.2,6,Sum the prices of a supplied finite partial plan with empty intervals,CycleBirths.sum_prices,theorem,src/lean/CycleBirths/Matching.lean,54,CycleBirths
+Equation 7.2,6,Cost optimality iff overlap optimality on a given set of plans,CycleBirths.best_overlap,theorem,src/lean/CycleBirths/Matching.lean,64,CycleBirths
+Equation 7.2,6,"Finite partial plans, lifetime and maximum overlap",CycleBirths.mismatch_price,theorem,src/lean/CycleBirths/Matching.lean,71,CycleBirths
+Equation 7.3,6,Endpoint price of a move with fixed birth,CycleBirths.near_identity,theorem,src/lean/CycleBirths/Matching.lean,75,CycleBirths
+Equation 8.3,7,Flow t from the first short bar to the long bar at unit price v,CycleBirths.square,definition,src/lean/CycleBirths/Pairs.lean,11,CycleBirths
+Equation 8.3,7,Closed formula for the price of the square flow,CycleBirths.price,definition,src/lean/CycleBirths/Pairs.lean,14,CycleBirths
+Equation 8.3,7,One-edge absolute value bound for the two routes,CycleBirths.short_cost,theorem,src/lean/CycleBirths/Pairs.lean,17,CycleBirths
+Equation 8.3,7,Coverage and the two-stage exchange calculation,CycleBirths.square_lower,theorem,src/lean/CycleBirths/Pairs.lean,24,CycleBirths
+Equation 8.3,7,One minimizing flow when the long mass difference is nonnegative,CycleBirths.forward_flow,theorem,src/lean/CycleBirths/Pairs.lean,36,CycleBirths
+Equation 8.3,7,Exact minimization of the real flow cost on the four bar states,CycleBirths.square_minimum,theorem,src/lean/CycleBirths/Pairs.lean,51,CycleBirths
+Equation 8.1,7,Change in the union score for a pair of times,CycleBirths.cover_difference,theorem,src/lean/CycleBirths/Pairs.lean,73,CycleBirths
+Equation 8.5,7,Specialization of the two-stage cost to the pure swap,CycleBirths.pure_exchange,theorem,src/lean/CycleBirths/Pairs.lean,76,CycleBirths
+Equation 12.2,12,"Balanced signs, inversion and sensitivity to error",CycleBirths.agree,definition,src/lean/CycleBirths/Signs.lean,10,CycleBirths
+Equation 12.2,12,"Balanced signs, inversion and sensitivity to error",CycleBirths.fluctuation,definition,src/lean/CycleBirths/Signs.lean,12,CycleBirths
+Equation 12.1,12,Room for the complementary coordinates given the size bound,CycleBirths.padding_feasible,theorem,src/lean/CycleBirths/Signs.lean,14,CycleBirths
+Equation 12.1,12,Agreement from the two intersection lengths and doubling,CycleBirths.sign_law,theorem,src/lean/CycleBirths/Signs.lean,17,CycleBirths
+Equation 12.1,12,Probability range under the arity bound,CycleBirths.probability_range,theorem,src/lean/CycleBirths/Signs.lean,23,CycleBirths
+Equation 12.2,12,"Balanced signs, inversion and sensitivity to error",CycleBirths.restore_loss,theorem,src/lean/CycleBirths/Signs.lean,30,CycleBirths
+Equation 12.2,12,"Balanced signs, inversion and sensitivity to error",CycleBirths.recover_across,theorem,src/lean/CycleBirths/Signs.lean,36,CycleBirths
+Equation 12.2,12,"Balanced signs, inversion and sensitivity to error",CycleBirths.table_tolerance,theorem,src/lean/CycleBirths/Signs.lean,45,CycleBirths
+§13,12,From a uniform rank error to four times that error for bar masses,CycleBirths.diagram_tolerance,theorem,src/lean/CycleBirths/Signs.lean,52,CycleBirths
+Equation 14.3,15,Mixture probability at a threshold with half-normal CDF value F,CycleBirths.tailBit,definition,src/lean/CycleBirths/Signs.lean,58,CycleBirths
+Equation 14.3,15,Tail probability at the median of the half-normal,CycleBirths.median_reply,theorem,src/lean/CycleBirths/Signs.lean,60,CycleBirths
+Equation 14.3,15,Maximum difference of the two conditional threshold probabilities,CycleBirths.largest_split,theorem,src/lean/CycleBirths/Signs.lean,64,CycleBirths
+Equation 13.3,13,Isolation of one time and depth and the statistical lower bound arithmetic,CycleBirths.response,definition,src/lean/CycleBirths/Switches.lean,10,CycleBirths
+Equation 13.3,13,Isolation of one time and depth and the statistical lower bound arithmetic,CycleBirths.signal_step,theorem,src/lean/CycleBirths/Switches.lean,13,CycleBirths
+Equation 14.2,14,Difference of the two consecutive response differences,CycleBirths.isolated,definition,src/lean/CycleBirths/Switches.lean,26,CycleBirths
+Equation 14.2,14,Two successive responses with opposite signs isolate one depth,CycleBirths.isolate_depth,theorem,src/lean/CycleBirths/Switches.lean,30,CycleBirths
+Equation 13.3,13,Isolation of one time and depth and the statistical lower bound arithmetic,CycleBirths.decision_separation,theorem,src/lean/CycleBirths/Switches.lean,36,CycleBirths
+Equation 14.1,14,Matching shifts at two readings cancel in the earlier row,CycleBirths.diagonal_cancellation,theorem,src/lean/CycleBirths/Switches.lean,42,CycleBirths
+Equation 13.4,13,Quadratic upper bound after the Bernoulli divergence estimate,CycleBirths.information_per_flip,theorem,src/lean/CycleBirths/Switches.lean,47,CycleBirths
+Equation 13.4,13,Remove the additive entropy term given the confidence bound,CycleBirths.adaptive_factor,theorem,src/lean/CycleBirths/Switches.lean,56,CycleBirths
+§13,12,Cancellation of the extra image length in the subdivision example,CycleBirths.subdivision_counts,theorem,src/lean/CycleBirths/Switches.lean,60,CycleBirths
+Theorem 17.1,18,"Integral splitting, activity bounds and the graph construction",CycleBirths.equal_copies,theorem,src/lean/CycleBirths/Graphs.lean,13,CycleBirths
+Theorem 17.1,18,"Integral splitting, activity bounds and the graph construction",CycleBirths.graph_kernel,theorem,src/lean/CycleBirths/Graphs.lean,17,CycleBirths
+Theorem 17.1,18,"Integral splitting, activity bounds and the graph construction",CycleBirths.first_projection,theorem,src/lean/CycleBirths/Graphs.lean,20,CycleBirths
+Theorem 17.1,18,"Integral splitting, activity bounds and the graph construction",CycleBirths.duplicated_edge,theorem,src/lean/CycleBirths/Graphs.lean,23,CycleBirths
+Equation 19.1,20,Rank bound on the three common pullbacks,CycleBirths.three_pieces,theorem,src/lean/CycleBirths/Graphs.lean,26,CycleBirths
+Equation 19.1,20,Complementary mass in the proof of the three-flag construction,CycleBirths.reflected_gap,theorem,src/lean/CycleBirths/Graphs.lean,32,CycleBirths
+Equation 11.1,11,Residual equations over the integers,CycleBirths.incidence_elimination,theorem,src/lean/CycleBirths/Graphs.lean,37,CycleBirths
+Equation 11.1,11,Residual equations modulo an arbitrary period,CycleBirths.incidence_residue,theorem,src/lean/CycleBirths/Graphs.lean,40,CycleBirths
+Equation 19.1,20,Recurrence in the binary circuit,CycleBirths.binary_step,theorem,src/lean/CycleBirths/Graphs.lean,48,CycleBirths
+Equation 19.1,20,Number of edges from digit and one counts,CycleBirths.binary_size,theorem,src/lean/CycleBirths/Graphs.lean,51,CycleBirths
+Equation 18.2,19,Small activity constant from the two weight bounds,CycleBirths.sparse_estimate,theorem,src/lean/CycleBirths/Graphs.lean,54,CycleBirths
+Equation 18.3,20,Arithmetic of the mean row sum,CycleBirths.dense_average,theorem,src/lean/CycleBirths/Graphs.lean,57,CycleBirths
+Equation 21.1,22,Ordered schedules and height costs,CycleBirths.erasure_order,theorem,src/lean/CycleBirths/Schedule.lean,13,CycleBirths
+Equation 21.1,22,Ordered schedules and height costs,CycleBirths.value_of_projection,theorem,src/lean/CycleBirths/Schedule.lean,16,CycleBirths
+Equation 21.1,22,Ordered schedules and height costs,CycleBirths.earned,definition,src/lean/CycleBirths/Schedule.lean,22,CycleBirths
+Equation 21.1,22,Ordered schedules and height costs,CycleBirths.after_first,theorem,src/lean/CycleBirths/Schedule.lean,25,CycleBirths
+Equation 21.2,22,Bound for a decreasing sequence with a supplied first paying plateau,CycleBirths.schedule_ceiling,theorem,src/lean/CycleBirths/Schedule.lean,33,CycleBirths
+Equation 21.2,22,Contribution of a nonterminal independent maximizer,CycleBirths.separate_optima,theorem,src/lean/CycleBirths/Schedule.lean,51,CycleBirths
+Equation 21.1,22,Ordered schedules and height costs,CycleBirths.separate_upper,theorem,src/lean/CycleBirths/Schedule.lean,54,CycleBirths
+Equation 20.1,21,Determinant expansion assuming unit-bounded coefficients,CycleBirths.minors_bound,theorem,src/lean/CycleBirths/Schedule.lean,61,CycleBirths
+§22,23,First diagonal increase in the displayed table,CycleBirths.Reader.rise,definition,src/lean/CycleBirths/Examples.lean,13,CycleBirths.All
+§22,23,The first increase is one,CycleBirths.Reader.rows,theorem,src/lean/CycleBirths/Examples.lean,15,CycleBirths.All
+§22,23,"Three-image formula at (1,2) and depth three",CycleBirths.Reader.lengthAtThree,definition,src/lean/CycleBirths/Examples.lean,17,CycleBirths.All
+§22,23,The long mass at depth three is one,CycleBirths.Reader.image,theorem,src/lean/CycleBirths/Examples.lean,19,CycleBirths.All
+Equation 8.3,7,The price with unit exchange and durations five and two,CycleBirths.Reader.swap,definition,src/lean/CycleBirths/Examples.lean,21,CycleBirths.All
+Equation 8.3,7,Two moves of length two suffice in the unit price formula,CycleBirths.Reader.matching,theorem,src/lean/CycleBirths/Examples.lean,23,CycleBirths.All
+Equation 11.1,11,The determinant of the two residual signed equations,CycleBirths.Reader.residual,definition,src/lean/CycleBirths/Examples.lean,25,CycleBirths.All
+Equation 11.1,11,The residual determinant is two,CycleBirths.Reader.pivot,theorem,src/lean/CycleBirths/Examples.lean,27,CycleBirths.All
+Equation 12.1,12,"Agreement at size eight, depth three and length one",CycleBirths.Reader.flash,definition,src/lean/CycleBirths/Examples.lean,29,CycleBirths.All
+Equation 12.1,12,The agreement is eleven over twenty-four,CycleBirths.Reader.instrument,theorem,src/lean/CycleBirths/Examples.lean,31,CycleBirths.All
+Equation 14.2,14,Normalized response at depth four to a unit signal at three,CycleBirths.Reader.isolation,definition,src/lean/CycleBirths/Examples.lean,33,CycleBirths.All
+Equation 14.2,14,The fourth layer receives zero,CycleBirths.Reader.second,theorem,src/lean/CycleBirths/Examples.lean,35,CycleBirths.All
+Equation 14.2,14,The third layer receives one,CycleBirths.Reader.selected,theorem,src/lean/CycleBirths/Examples.lean,37,CycleBirths.All
+§5,5,Negative multiplicity of the middle singleton in the final example,CycleBirths.Reader.corner,theorem,src/lean/CycleBirths/Examples.lean,39,CycleBirths.All
+Equation 13.3,13,The response at depth five with height one and half weight,CycleBirths.Reader.unit_direction,theorem,src/lean/CycleBirths/Examples.lean,41,CycleBirths.All
+Equation 15.3,16,Minimum sums in the unit change at depth two,CycleBirths.Reader.rearrangement,theorem,src/lean/CycleBirths/Examples.lean,43,CycleBirths.All
+§21,22,The unattainable sum of three separate maxima in the final example,CycleBirths.Reader.closed_choice,theorem,src/lean/CycleBirths/Examples.lean,46,CycleBirths.All
+§21,22,Income from retaining the second choice on the last two plateaux,CycleBirths.Reader.split_late,theorem,src/lean/CycleBirths/Examples.lean,48,CycleBirths.All
+Equation 12.1,12,Variance difference at depths three and one for equal length one,CycleBirths.Reader.variance_excess,theorem,src/lean/CycleBirths/Examples.lean,50,CycleBirths.All
+Equation 14.3,15,The median threshold probability for the agreement above,CycleBirths.Reader.last_test,theorem,src/lean/CycleBirths/Examples.lean,53,CycleBirths.All
+Equation 15.2,15,Difference between neighbouring depths,CycleBirths.slope,definition,src/lean/CycleBirths/Inverse.lean,11,CycleBirths
+Equation 15.2,15,Second difference with the indicated sign,CycleBirths.curvature,definition,src/lean/CycleBirths/Inverse.lean,13,CycleBirths
+Equation 15.2,15,Expand curvature at the positive depth i plus one,CycleBirths.exact_depth,theorem,src/lean/CycleBirths/Inverse.lean,15,CycleBirths
+Equation 15.2,15,Exact remainder for a finite cutoff,CycleBirths.partial_inverse,theorem,src/lean/CycleBirths/Inverse.lean,20,CycleBirths
+Equation 15.2,15,Finite inversion with the zero boundary values,CycleBirths.inverse_finite,theorem,src/lean/CycleBirths/Inverse.lean,37,CycleBirths
+Equation 15.2,15,Cancellation of the signed first moment,CycleBirths.first_moment_zero,theorem,src/lean/CycleBirths/Inverse.lean,43,CycleBirths
+Equation 15.4,16,Shared exact-depth mass at a single depth,CycleBirths.common_mass,theorem,src/lean/CycleBirths/Inverse.lean,53,CycleBirths
+Equation 15.4,16,Sum of depth-weighted exact masses,CycleBirths.charge,definition,src/lean/CycleBirths/Inverse.lean,61,CycleBirths
+Equation 15.4,16,Equal weighted charges and common remainder for finite realized sequences,CycleBirths.price_identity,theorem,src/lean/CycleBirths/Inverse.lean,63,CycleBirths
+Equation 15.4,16,Exact positive and negative parts without common mass,CycleBirths.minimal_split,theorem,src/lean/CycleBirths/Inverse.lean,84,CycleBirths
+Equation 15.4,16,Two neighbouring depths cost as much as two middle depths,CycleBirths.singleton_price,theorem,src/lean/CycleBirths/Inverse.lean,90,CycleBirths

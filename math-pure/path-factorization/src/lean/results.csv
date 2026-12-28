@@ -1,0 +1,390 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Lemma 5.2,6,Averaging directed entropy on finite fibres,PathFactorization.Information.fibre,definition,src/lean/PathFactorization/Conditional.lean,24,PathFactorization
+Lemma 5.2,6,Averaging directed entropy on finite fibres,PathFactorization.Information.count,definition,src/lean/PathFactorization/Conditional.lean,26,PathFactorization
+Lemma 5.2,6,Averaging directed entropy on finite fibres,PathFactorization.Information.in_fibre,theorem,src/lean/PathFactorization/Conditional.lean,28,PathFactorization
+Lemma 5.2,6,Averaging directed entropy on finite fibres,PathFactorization.Information.positive,theorem,src/lean/PathFactorization/Conditional.lean,31,PathFactorization
+Lemma 5.2,6,Averaging directed entropy on finite fibres,PathFactorization.Information.same_fibre,theorem,src/lean/PathFactorization/Conditional.lean,36,PathFactorization
+Lemma 5.2,6,Averaging directed entropy on finite fibres,PathFactorization.Information.same_count,theorem,src/lean/PathFactorization/Conditional.lean,41,PathFactorization
+Lemma 5.2,6,Averaging directed entropy on finite fibres,PathFactorization.Information.class_sum,theorem,src/lean/PathFactorization/Conditional.lean,45,PathFactorization
+Lemma 5.2,6,Averaging directed entropy on finite fibres,PathFactorization.Information.overlap_bound,theorem,src/lean/PathFactorization/Conditional.lean,62,PathFactorization
+Lemma 5.2,6,Averaging directed entropy on finite fibres,PathFactorization.Information.ratio_bound,theorem,src/lean/PathFactorization/Conditional.lean,88,PathFactorization
+Lemma 5.2,6,Averaging directed entropy on finite fibres,PathFactorization.Information.cost,definition,src/lean/PathFactorization/Conditional.lean,112,PathFactorization
+Lemma 5.2,6,Averaging directed entropy on finite fibres,PathFactorization.Information.condition_sum,theorem,src/lean/PathFactorization/Conditional.lean,116,PathFactorization
+Lemma 5.2,6,Averaging directed entropy on finite fibres,PathFactorization.Information.slice,definition,src/lean/PathFactorization/Conditional.lean,138,PathFactorization
+Lemma 5.2,6,Averaging directed entropy on finite fibres,PathFactorization.Information.given,definition,src/lean/PathFactorization/Conditional.lean,141,PathFactorization
+Lemma 5.2,6,Averaging directed entropy on finite fibres,PathFactorization.Information.count_slice,theorem,src/lean/PathFactorization/Conditional.lean,144,PathFactorization
+Lemma 5.2,6,Averaging directed entropy on finite fibres,PathFactorization.Information.mean_slice,theorem,src/lean/PathFactorization/Conditional.lean,157,PathFactorization
+Equation 5.1,6,The signed threshold grid and its exact triangular areas,PathFactorization.Grid,inductive,src/lean/PathFactorization/Grid.lean,17,PathFactorization
+Equation 5.1,6,The signed threshold grid and its exact triangular areas,PathFactorization.Grid.exists_grid,theorem,src/lean/PathFactorization/Grid.lean,28,PathFactorization
+Equation 5.1,6,The signed threshold grid and its exact triangular areas,PathFactorization.Grid.increment,definition,src/lean/PathFactorization/Grid.lean,74,PathFactorization
+Equation 5.1,6,The signed threshold grid and its exact triangular areas,PathFactorization.Grid.interval,theorem,src/lean/PathFactorization/Grid.lean,76,PathFactorization
+Equation 5.1,6,The signed threshold grid and its exact triangular areas,PathFactorization.Grid.positive_part,theorem,src/lean/PathFactorization/Grid.lean,90,PathFactorization
+Equation 5.1,6,The signed threshold grid and its exact triangular areas,PathFactorization.Grid.cross,definition,src/lean/PathFactorization/Grid.lean,98,PathFactorization
+Equation 5.1,6,The signed threshold grid and its exact triangular areas,PathFactorization.Grid.decCross,definition,src/lean/PathFactorization/Grid.lean,100,PathFactorization
+Equation 5.1,6,The signed threshold grid and its exact triangular areas,PathFactorization.Grid.cell_area,theorem,src/lean/PathFactorization/Grid.lean,104,PathFactorization
+Equation 5.1,6,The signed threshold grid and its exact triangular areas,PathFactorization.Grid.area,definition,src/lean/PathFactorization/Grid.lean,117,PathFactorization
+Equation 5.1,6,The signed threshold grid and its exact triangular areas,PathFactorization.Grid.area_add,theorem,src/lean/PathFactorization/Grid.lean,120,PathFactorization
+Equation 5.1,6,The signed threshold grid and its exact triangular areas,PathFactorization.Grid.area_sum,theorem,src/lean/PathFactorization/Grid.lean,124,PathFactorization
+Equation 5.1,6,The signed threshold grid and its exact triangular areas,PathFactorization.Grid.area_mono,theorem,src/lean/PathFactorization/Grid.lean,130,PathFactorization
+Lemma 5.2,6,The mixed table and one frozen section,PathFactorization.Chain,definition,src/lean/PathFactorization/Transport.lean,15,PathFactorization
+Lemma 5.2,6,The mixed table and one frozen section,PathFactorization.Table,inductive,src/lean/PathFactorization/Transport.lean,17,PathFactorization
+Lemma 5.2,6,The mixed table and one frozen section,PathFactorization.Table.energy,definition,src/lean/PathFactorization/Transport.lean,25,PathFactorization
+Lemma 5.2,6,The mixed table and one frozen section,PathFactorization.Table.levels,definition,src/lean/PathFactorization/Transport.lean,27,PathFactorization
+Lemma 5.2,6,The mixed table and one frozen section,PathFactorization.Table.loss,definition,src/lean/PathFactorization/Transport.lean,29,PathFactorization
+Lemma 5.2,6,The mixed table and one frozen section,PathFactorization.Table.Represents,definition,src/lean/PathFactorization/Transport.lean,34,PathFactorization
+Lemma 5.2,6,The mixed table and one frozen section,PathFactorization.Table.energy_nonneg,theorem,src/lean/PathFactorization/Transport.lean,37,PathFactorization
+Lemma 5.2,6,The mixed table and one frozen section,PathFactorization.Table.area_energy,theorem,src/lean/PathFactorization/Transport.lean,40,PathFactorization
+Lemma 5.2,6,The mixed table and one frozen section,PathFactorization.Table.lifted,definition,src/lean/PathFactorization/Transport.lean,68,PathFactorization
+Lemma 5.2,6,The mixed table and one frozen section,PathFactorization.Table.sectionChain,definition,src/lean/PathFactorization/Transport.lean,71,PathFactorization
+Lemma 5.2,6,The mixed table and one frozen section,PathFactorization.Table.swapped,definition,src/lean/PathFactorization/Transport.lean,73,PathFactorization
+Lemma 5.2,6,The mixed table and one frozen section,PathFactorization.Table.original_slice,theorem,src/lean/PathFactorization/Transport.lean,77,PathFactorization
+Lemma 5.2,6,The mixed table and one frozen section,PathFactorization.Table.swapped_slice,theorem,src/lean/PathFactorization/Transport.lean,87,PathFactorization
+Lemma 5.2,6,The mixed table and one frozen section,PathFactorization.Table.section_energy,theorem,src/lean/PathFactorization/Transport.lean,96,PathFactorization
+Lemma 5.2,6,The mixed table and one frozen section,PathFactorization.Table.one_section,theorem,src/lean/PathFactorization/Transport.lean,117,PathFactorization
+Lemma 5.1,5,A monotone nearest score and crossed gaps,PathFactorization.Nearest,inductive,src/lean/PathFactorization/Rounding.lean,16,PathFactorization
+Lemma 5.1,5,A monotone nearest score and crossed gaps,PathFactorization.Nearest.exists_nearest,theorem,src/lean/PathFactorization/Rounding.lean,23,PathFactorization
+Lemma 5.1,5,A monotone nearest score and crossed gaps,PathFactorization.Nearest.monotone,theorem,src/lean/PathFactorization/Rounding.lean,29,PathFactorization
+Lemma 5.1,5,A monotone nearest score and crossed gaps,PathFactorization.Nearest.cost,theorem,src/lean/PathFactorization/Rounding.lean,38,PathFactorization
+Lemma 5.1,5,A monotone nearest score and crossed gaps,PathFactorization.past,definition,src/lean/PathFactorization/Rounding.lean,44,PathFactorization
+Lemma 5.1,5,A monotone nearest score and crossed gaps,PathFactorization.decPast,definition,src/lean/PathFactorization/Rounding.lean,46,PathFactorization
+Lemma 5.1,5,A monotone nearest score and crossed gaps,PathFactorization.Grid.crossed,theorem,src/lean/PathFactorization/Rounding.lean,52,PathFactorization
+Lemma 5.1,5,A monotone nearest score and crossed gaps,PathFactorization.Table.variation,definition,src/lean/PathFactorization/Rounding.lean,77,PathFactorization
+Lemma 5.1,5,A monotone nearest score and crossed gaps,PathFactorization.Table.rounding_cost,theorem,src/lean/PathFactorization/Rounding.lean,82,PathFactorization
+Lemma 5.1,5,A monotone nearest score and crossed gaps,PathFactorization.Table.crossing_cost,theorem,src/lean/PathFactorization/Rounding.lean,86,PathFactorization
+Lemma 5.1,5,Common chains and the target-dependent bound,PathFactorization.expand,definition,src/lean/PathFactorization/Comparison.lean,20,PathFactorization
+Lemma 5.1,5,Common chains and the target-dependent bound,PathFactorization.expand_dist,theorem,src/lean/PathFactorization/Comparison.lean,24,PathFactorization
+Lemma 5.1,5,Common chains and the target-dependent bound,PathFactorization.Charts,inductive,src/lean/PathFactorization/Comparison.lean,38,PathFactorization
+Lemma 5.1,5,Common chains and the target-dependent bound,PathFactorization.penalty,definition,src/lean/PathFactorization/Comparison.lean,51,PathFactorization
+Lemma 5.1,5,Common chains and the target-dependent bound,PathFactorization.penalty_ge,theorem,src/lean/PathFactorization/Comparison.lean,53,PathFactorization
+Lemma 5.1,5,Common chains and the target-dependent bound,PathFactorization.refinement_bound,theorem,src/lean/PathFactorization/Comparison.lean,58,PathFactorization
+Lemma 5.1,5,Common chains and the target-dependent bound,PathFactorization.sq_sum_limit,theorem,src/lean/PathFactorization/Comparison.lean,64,PathFactorization
+Lemma 5.1,5,Common chains and the target-dependent bound,PathFactorization.reverse_transport,theorem,src/lean/PathFactorization/Comparison.lean,76,PathFactorization
+Equation 4.2,4,"Projection, scores and the closed hull",PathFactorization.hull,definition,src/lean/PathFactorization/Cone.lean,21,PathFactorization
+Equation 4.2,4,"Projection, scores and the closed hull",PathFactorization.in_hull,theorem,src/lean/PathFactorization/Cone.lean,24,PathFactorization
+Equation 4.2,4,"Projection, scores and the closed hull",PathFactorization.hull_subset,theorem,src/lean/PathFactorization/Cone.lean,27,PathFactorization
+Equation 4.2,4,"Projection, scores and the closed hull",PathFactorization.hull_properties,theorem,src/lean/PathFactorization/Cone.lean,31,PathFactorization
+Equation 4.2,4,"Projection, scores and the closed hull",PathFactorization.foot,definition,src/lean/PathFactorization/Cone.lean,38,PathFactorization
+Equation 4.2,4,"Projection, scores and the closed hull",PathFactorization.depth,definition,src/lean/PathFactorization/Cone.lean,40,PathFactorization
+Equation 4.2,4,"Projection, scores and the closed hull",PathFactorization.direction,definition,src/lean/PathFactorization/Cone.lean,42,PathFactorization
+Equation 4.2,4,"Projection, scores and the closed hull",PathFactorization.unit_direction,theorem,src/lean/PathFactorization/Cone.lean,44,PathFactorization
+Equation 4.2,4,"Projection, scores and the closed hull",PathFactorization.pair_foot,theorem,src/lean/PathFactorization/Cone.lean,49,PathFactorization
+Equation 4.2,4,"Projection, scores and the closed hull",PathFactorization.clears,definition,src/lean/PathFactorization/Cone.lean,54,PathFactorization
+Equation 4.2,4,"Projection, scores and the closed hull",PathFactorization.scores,definition,src/lean/PathFactorization/Cone.lean,56,PathFactorization
+Equation 4.2,4,"Projection, scores and the closed hull",PathFactorization.projection_bound,theorem,src/lean/PathFactorization/Cone.lean,61,PathFactorization
+Equation 4.2,4,"Projection, scores and the closed hull",PathFactorization.direction_clears,theorem,src/lean/PathFactorization/Cone.lean,68,PathFactorization
+Equation 4.2,4,"Projection, scores and the closed hull",PathFactorization.clears_foot,theorem,src/lean/PathFactorization/Cone.lean,74,PathFactorization
+Equation 4.2,4,"Projection, scores and the closed hull",PathFactorization.ambient_bound,theorem,src/lean/PathFactorization/Cone.lean,86,PathFactorization
+Equation 4.2,4,"Projection, scores and the closed hull",PathFactorization.quadratic_bound,theorem,src/lean/PathFactorization/Cone.lean,92,PathFactorization
+Equation 4.2,4,"Projection, scores and the closed hull",PathFactorization.direction_fixed,theorem,src/lean/PathFactorization/Cone.lean,99,PathFactorization
+Theorem 5.3,7,Fixed-support descent and attenuation,PathFactorization.CopyData,inductive,src/lean/PathFactorization/Rigidity.lean,22,PathFactorization
+Theorem 5.3,7,Fixed-support descent and attenuation,PathFactorization.copy_descent,theorem,src/lean/PathFactorization/Rigidity.lean,41,PathFactorization
+Theorem 5.3,7,Fixed-support descent and attenuation,PathFactorization.lossFactor,definition,src/lean/PathFactorization/Rigidity.lean,49,PathFactorization
+Theorem 5.3,7,Fixed-support descent and attenuation,PathFactorization.loss_factor_pos,theorem,src/lean/PathFactorization/Rigidity.lean,51,PathFactorization
+Theorem 5.3,7,Fixed-support descent and attenuation,PathFactorization.Fixes,definition,src/lean/PathFactorization/Rigidity.lean,55,PathFactorization
+Theorem 5.3,7,Fixed-support descent and attenuation,PathFactorization.Block,inductive,src/lean/PathFactorization/Rigidity.lean,59,PathFactorization
+Theorem 5.3,7,Fixed-support descent and attenuation,PathFactorization.FreshAt,definition,src/lean/PathFactorization/Rigidity.lean,68,PathFactorization
+Theorem 5.3,7,Fixed-support descent and attenuation,PathFactorization.descend_of_copies,theorem,src/lean/PathFactorization/Rigidity.lean,71,PathFactorization
+Theorem 5.3,7,Fixed-support descent and attenuation,PathFactorization.descend,theorem,src/lean/PathFactorization/Rigidity.lean,86,PathFactorization
+Theorem 5.3,7,Fixed-support descent and attenuation,PathFactorization.fixed_closure,theorem,src/lean/PathFactorization/Rigidity.lean,94,PathFactorization
+Theorem 5.3,7,Fixed-support descent and attenuation,PathFactorization.attenuation,theorem,src/lean/PathFactorization/Rigidity.lean,108,PathFactorization
+Theorem 5.3,7,Fixed-support descent and attenuation,PathFactorization.exact_factorization,theorem,src/lean/PathFactorization/Rigidity.lean,127,PathFactorization
+Equation 7.1,8,Gaussian tails and two-coordinate regression,PathFactorization.normal,definition,src/lean/PathFactorization/Normal.lean,19,PathFactorization
+Equation 7.1,8,Gaussian tails and two-coordinate regression,PathFactorization.Q,definition,src/lean/PathFactorization/Normal.lean,21,PathFactorization
+Equation 7.1,8,Gaussian tails and two-coordinate regression,PathFactorization.normal_upper,theorem,src/lean/PathFactorization/Normal.lean,23,PathFactorization
+Equation 7.1,8,Gaussian tails and two-coordinate regression,PathFactorization.normal_lower,theorem,src/lean/PathFactorization/Normal.lean,31,PathFactorization
+Equation 7.1,8,Gaussian tails and two-coordinate regression,PathFactorization.opposite_tail,theorem,src/lean/PathFactorization/Normal.lean,54,PathFactorization
+Equation 7.1,8,Gaussian tails and two-coordinate regression,PathFactorization.joint,definition,src/lean/PathFactorization/Normal.lean,62,PathFactorization
+Equation 7.1,8,Gaussian tails and two-coordinate regression,PathFactorization.regression_loss,theorem,src/lean/PathFactorization/Normal.lean,64,PathFactorization
+Equation 7.1,8,Gaussian tails and two-coordinate regression,PathFactorization.regression_upper,theorem,src/lean/PathFactorization/Normal.lean,87,PathFactorization
+Equation 4.4,5,Stability of cut inclusion and meet losses,PathFactorization.step_slack,theorem,src/lean/PathFactorization/Containment.lean,20,PathFactorization
+Equation 4.4,5,Stability of cut inclusion and meet losses,PathFactorization.cut_closed,theorem,src/lean/PathFactorization/Containment.lean,33,PathFactorization
+Equation 4.4,5,Stability of cut inclusion and meet losses,PathFactorization.cut_interpolates,theorem,src/lean/PathFactorization/Containment.lean,47,PathFactorization
+Equation 4.4,5,Stability of cut inclusion and meet losses,PathFactorization.meet,definition,src/lean/PathFactorization/Containment.lean,73,PathFactorization
+Equation 4.4,5,Stability of cut inclusion and meet losses,PathFactorization.containment,theorem,src/lean/PathFactorization/Containment.lean,75,PathFactorization
+Equation 4.4,5,Stability of cut inclusion and meet losses,PathFactorization.meet_loss,theorem,src/lean/PathFactorization/Containment.lean,85,PathFactorization
+Equation 4.4,5,Projection cuts and the two rank bounds,PathFactorization.GaussianPair,definition,src/lean/PathFactorization/Sandwich.lean,23,PathFactorization
+Equation 4.4,5,Projection cuts and the two rank bounds,PathFactorization.regression,theorem,src/lean/PathFactorization/Sandwich.lean,26,PathFactorization
+Equation 4.4,5,Projection cuts and the two rank bounds,PathFactorization.marginal,theorem,src/lean/PathFactorization/Sandwich.lean,48,PathFactorization
+Equation 4.4,5,Projection cuts and the two rank bounds,PathFactorization.mass,definition,src/lean/PathFactorization/Sandwich.lean,64,PathFactorization
+Equation 4.4,5,Projection cuts and the two rank bounds,PathFactorization.Reference,inductive,src/lean/PathFactorization/Sandwich.lean,66,PathFactorization
+Equation 4.4,5,Projection cuts and the two rank bounds,PathFactorization.mass_upper,theorem,src/lean/PathFactorization/Sandwich.lean,72,PathFactorization
+Equation 4.4,5,Projection cuts and the two rank bounds,PathFactorization.depth_le_one,theorem,src/lean/PathFactorization/Sandwich.lean,77,PathFactorization
+Equation 4.4,5,Projection cuts and the two rank bounds,PathFactorization.loss_at_margin,theorem,src/lean/PathFactorization/Sandwich.lean,83,PathFactorization
+Equation 4.4,5,Projection cuts and the two rank bounds,PathFactorization.margin,definition,src/lean/PathFactorization/Sandwich.lean,112,PathFactorization
+Equation 4.4,5,Projection cuts and the two rank bounds,PathFactorization.margin_valid,theorem,src/lean/PathFactorization/Sandwich.lean,114,PathFactorization
+Equation 4.4,5,Projection cuts and the two rank bounds,PathFactorization.mass_lower,theorem,src/lean/PathFactorization/Sandwich.lean,123,PathFactorization
+Theorem 4.1,4,"Limit, score order and equality of times",PathFactorization.level,definition,src/lean/PathFactorization/Rate.lean,18,PathFactorization
+Theorem 4.1,4,"Limit, score order and equality of times",PathFactorization.rate,definition,src/lean/PathFactorization/Rate.lean,20,PathFactorization
+Theorem 4.1,4,"Limit, score order and equality of times",PathFactorization.cost,definition,src/lean/PathFactorization/Rate.lean,22,PathFactorization
+Theorem 4.1,4,"Limit, score order and equality of times",PathFactorization.birth,definition,src/lean/PathFactorization/Rate.lean,24,PathFactorization
+Theorem 4.1,4,"Limit, score order and equality of times",PathFactorization.sixfold,theorem,src/lean/PathFactorization/Rate.lean,26,PathFactorization
+Theorem 4.1,4,"Limit, score order and equality of times",PathFactorization.calibrate,theorem,src/lean/PathFactorization/Rate.lean,33,PathFactorization
+Theorem 4.1,4,"Limit, score order and equality of times",PathFactorization.offset,definition,src/lean/PathFactorization/Rate.lean,52,PathFactorization
+Theorem 4.1,4,"Limit, score order and equality of times",PathFactorization.observed,theorem,src/lean/PathFactorization/Rate.lean,54,PathFactorization
+Theorem 4.1,4,"Limit, score order and equality of times",PathFactorization.rate_envelope,theorem,src/lean/PathFactorization/Rate.lean,66,PathFactorization
+Theorem 4.1,4,"Limit, score order and equality of times",PathFactorization.exact_rate,theorem,src/lean/PathFactorization/Rate.lean,86,PathFactorization
+Theorem 4.1,4,"Limit, score order and equality of times",PathFactorization.cost_order,theorem,src/lean/PathFactorization/Rate.lean,96,PathFactorization
+Theorem 4.1,4,"Limit, score order and equality of times",PathFactorization.score_ceiling,theorem,src/lean/PathFactorization/Rate.lean,102,PathFactorization
+Theorem 4.1,4,"Limit, score order and equality of times",PathFactorization.two_clocks,theorem,src/lean/PathFactorization/Rate.lean,108,PathFactorization
+Equation 7.1,8,Single height calibration and the two probe margins,PathFactorization.height,definition,src/lean/PathFactorization/Probe.lean,17,PathFactorization
+Equation 7.1,8,Single height calibration and the two probe margins,PathFactorization.threshold,definition,src/lean/PathFactorization/Probe.lean,19,PathFactorization
+Equation 7.1,8,Single height calibration and the two probe margins,PathFactorization.Calibration,inductive,src/lean/PathFactorization/Probe.lean,21,PathFactorization
+Equation 7.1,8,Single height calibration and the two probe margins,PathFactorization.cut_calibration,theorem,src/lean/PathFactorization/Probe.lean,32,PathFactorization
+Equation 7.1,8,Single height calibration and the two probe margins,PathFactorization.tail_ratio,theorem,src/lean/PathFactorization/Probe.lean,55,PathFactorization
+Equation 7.1,8,Single height calibration and the two probe margins,PathFactorization.probe_noise,theorem,src/lean/PathFactorization/Probe.lean,60,PathFactorization
+Equation 7.1,8,Single height calibration and the two probe margins,PathFactorization.near_probe,theorem,src/lean/PathFactorization/Probe.lean,78,PathFactorization
+Equation 7.1,8,Single height calibration and the two probe margins,PathFactorization.far_probe,theorem,src/lean/PathFactorization/Probe.lean,98,PathFactorization
+Theorem 7.1,8,"Finite covering, rejection and acceptance",PathFactorization.units,definition,src/lean/PathFactorization/Decision.lean,21,PathFactorization
+Theorem 7.1,8,"Finite covering, rejection and acceptance",PathFactorization.Net,inductive,src/lean/PathFactorization/Decision.lean,23,PathFactorization
+Theorem 7.1,8,"Finite covering, rejection and acceptance",PathFactorization.finite_probes,theorem,src/lean/PathFactorization/Decision.lean,28,PathFactorization
+Theorem 7.1,8,"Finite covering, rejection and acceptance",PathFactorization.Conic,definition,src/lean/PathFactorization/Decision.lean,36,PathFactorization
+Theorem 7.1,8,"Finite covering, rejection and acceptance",PathFactorization.normalize_near,theorem,src/lean/PathFactorization/Decision.lean,38,PathFactorization
+Theorem 7.1,8,"Finite covering, rejection and acceptance",PathFactorization.quadratic_cost,theorem,src/lean/PathFactorization/Decision.lean,57,PathFactorization
+Theorem 7.1,8,"Finite covering, rejection and acceptance",PathFactorization.overlap,definition,src/lean/PathFactorization/Decision.lean,75,PathFactorization
+Theorem 7.1,8,"Finite covering, rejection and acceptance",PathFactorization.reading,definition,src/lean/PathFactorization/Decision.lean,78,PathFactorization
+Theorem 7.1,8,"Finite covering, rejection and acceptance",PathFactorization.probe_bounds,theorem,src/lean/PathFactorization/Decision.lean,81,PathFactorization
+Theorem 7.1,8,"Finite covering, rejection and acceptance",PathFactorization.Accept,definition,src/lean/PathFactorization/Decision.lean,114,PathFactorization
+Theorem 7.1,8,"Finite covering, rejection and acceptance",PathFactorization.Trial,inductive,src/lean/PathFactorization/Decision.lean,116,PathFactorization
+Theorem 7.1,8,"Finite covering, rejection and acceptance",PathFactorization.accepted,theorem,src/lean/PathFactorization/Decision.lean,127,PathFactorization
+Theorem 7.1,8,"Finite covering, rejection and acceptance",PathFactorization.accepted_score,theorem,src/lean/PathFactorization/Decision.lean,136,PathFactorization
+Theorem 7.1,8,"Finite covering, rejection and acceptance",PathFactorization.rejected,theorem,src/lean/PathFactorization/Decision.lean,148,PathFactorization
+Theorem 7.1,8,"Finite covering, rejection and acceptance",PathFactorization.rejected_gap,theorem,src/lean/PathFactorization/Decision.lean,160,PathFactorization
+Theorem 7.1,8,"Finite covering, rejection and acceptance",PathFactorization.promised,theorem,src/lean/PathFactorization/Decision.lean,173,PathFactorization
+Theorem 7.1,8,Decisions with reported raw ranks and finite errors,PathFactorization.log_precision,theorem,src/lean/PathFactorization/RankData.lean,15,PathFactorization
+Theorem 7.1,8,Decisions with reported raw ranks and finite errors,PathFactorization.root_precision,theorem,src/lean/PathFactorization/RankData.lean,27,PathFactorization
+Theorem 7.1,8,Decisions with reported raw ranks and finite errors,PathFactorization.threshold_precision,theorem,src/lean/PathFactorization/RankData.lean,47,PathFactorization
+Theorem 7.1,8,Decisions with reported raw ranks and finite errors,PathFactorization.Measurements,inductive,src/lean/PathFactorization/RankData.lean,61,PathFactorization
+Theorem 7.1,8,Decisions with reported raw ranks and finite errors,PathFactorization.detected,definition,src/lean/PathFactorization/RankData.lean,70,PathFactorization
+Theorem 7.1,8,Decisions with reported raw ranks and finite errors,PathFactorization.measurements_trial,theorem,src/lean/PathFactorization/RankData.lean,73,PathFactorization
+Theorem 7.1,8,Decisions with reported raw ranks and finite errors,PathFactorization.robust_test,theorem,src/lean/PathFactorization/RankData.lean,92,PathFactorization
+Equation 5.2,6,Signed merger array encoding,PathFactorization.Support,definition,src/lean/PathFactorization/Times.lean,19,PathFactorization
+Equation 5.2,6,Signed merger array encoding,PathFactorization.Label,definition,src/lean/PathFactorization/Times.lean,20,PathFactorization
+Equation 5.2,6,Signed merger array encoding,PathFactorization.Word,definition,src/lean/PathFactorization/Times.lean,21,PathFactorization
+Equation 5.2,6,Signed merger array encoding,PathFactorization.Stair,inductive,src/lean/PathFactorization/Times.lean,25,PathFactorization
+Equation 5.2,6,Signed merger array encoding,PathFactorization.times,definition,src/lean/PathFactorization/Times.lean,31,PathFactorization
+Equation 5.2,6,Signed merger array encoding,PathFactorization.timed,theorem,src/lean/PathFactorization/Times.lean,34,PathFactorization
+Equation 5.2,6,Signed merger array encoding,PathFactorization.Valid,definition,src/lean/PathFactorization/Times.lean,58,PathFactorization
+Equation 5.2,6,Signed merger array encoding,PathFactorization.valid_times,theorem,src/lean/PathFactorization/Times.lean,62,PathFactorization
+Equation 5.2,6,Signed merger array encoding,PathFactorization.valid_closed,theorem,src/lean/PathFactorization/Times.lean,75,PathFactorization
+Equation 5.2,6,Signed merger array encoding,PathFactorization.decode,definition,src/lean/PathFactorization/Times.lean,85,PathFactorization
+Equation 5.2,6,Signed merger array encoding,PathFactorization.decode_times,theorem,src/lean/PathFactorization/Times.lean,97,PathFactorization
+Equation 5.2,6,Signed merger array encoding,PathFactorization.decode_stair,theorem,src/lean/PathFactorization/Times.lean,101,PathFactorization
+§3,2,Equivalence with full admissible path conventions,PathFactorization.project,definition,src/lean/PathFactorization/Support.lean,17,PathFactorization
+§3,2,Equivalence with full admissible path conventions,PathFactorization.extend,definition,src/lean/PathFactorization/Support.lean,20,PathFactorization
+§3,2,Equivalence with full admissible path conventions,PathFactorization.project_stair,theorem,src/lean/PathFactorization/Support.lean,23,PathFactorization
+§3,2,Equivalence with full admissible path conventions,PathFactorization.on_word,theorem,src/lean/PathFactorization/Support.lean,35,PathFactorization
+§3,2,Equivalence with full admissible path conventions,PathFactorization.extend_on,theorem,src/lean/PathFactorization/Support.lean,41,PathFactorization
+§3,2,Equivalence with full admissible path conventions,PathFactorization.project_extend,theorem,src/lean/PathFactorization/Support.lean,50,PathFactorization
+§3,2,Equivalence with full admissible path conventions,PathFactorization.extend_project,theorem,src/lean/PathFactorization/Support.lean,56,PathFactorization
+§3,2,Equivalence with full admissible path conventions,PathFactorization.original,definition,src/lean/PathFactorization/Support.lean,69,PathFactorization
+§3,2,Equivalence with full admissible path conventions,PathFactorization.allMarks,definition,src/lean/PathFactorization/Support.lean,72,PathFactorization
+§3,2,Equivalence with full admissible path conventions,PathFactorization.original_included,theorem,src/lean/PathFactorization/Support.lean,74,PathFactorization
+§3,2,Equivalence with full admissible path conventions,PathFactorization.original_conic,theorem,src/lean/PathFactorization/Support.lean,78,PathFactorization
+§3,2,Equivalence with full admissible path conventions,PathFactorization.original_zero,theorem,src/lean/PathFactorization/Support.lean,82,PathFactorization
+§3,2,Equivalence with full admissible path conventions,PathFactorization.marked_pairs,theorem,src/lean/PathFactorization/Support.lean,85,PathFactorization
+§3,2,Equivalence with full admissible path conventions,PathFactorization.renaming_fixes,theorem,src/lean/PathFactorization/Support.lean,91,PathFactorization
+Equation 5.2,6,Minimal entropy of a nontrivial split,PathFactorization.Information.cost_nonneg,theorem,src/lean/PathFactorization/Discrepancy.lean,17,PathFactorization
+Equation 5.2,6,Minimal entropy of a nontrivial split,PathFactorization.Information.given_nonneg,theorem,src/lean/PathFactorization/Discrepancy.lean,25,PathFactorization
+Equation 5.2,6,Minimal entropy of a nontrivial split,PathFactorization.Information.given_zero,theorem,src/lean/PathFactorization/Discrepancy.lean,28,PathFactorization
+Equation 5.2,6,Minimal entropy of a nontrivial split,PathFactorization.Information.gap_block,theorem,src/lean/PathFactorization/Discrepancy.lean,31,PathFactorization
+Equation 5.2,6,Minimal entropy of a nontrivial split,PathFactorization.Information.minimum,definition,src/lean/PathFactorization/Discrepancy.lean,59,PathFactorization
+Equation 5.2,6,Minimal entropy of a nontrivial split,PathFactorization.Information.minimum_pos,theorem,src/lean/PathFactorization/Discrepancy.lean,61,PathFactorization
+Equation 5.2,6,Minimal entropy of a nontrivial split,PathFactorization.Information.split_cost,theorem,src/lean/PathFactorization/Discrepancy.lean,64,PathFactorization
+Equation 5.2,6,Minimal entropy of a nontrivial split,PathFactorization.Information.full_entropy,theorem,src/lean/PathFactorization/Discrepancy.lean,74,PathFactorization
+Equation 5.2,6,Two estimates for the distance between arrays,PathFactorization.Table.loss_control,theorem,src/lean/PathFactorization/Accuracy.lean,19,PathFactorization
+Equation 5.2,6,Two estimates for the distance between arrays,PathFactorization.Table.loss_realized,theorem,src/lean/PathFactorization/Accuracy.lean,34,PathFactorization
+Equation 5.2,6,Two estimates for the distance between arrays,PathFactorization.Table.mass_total,theorem,src/lean/PathFactorization/Accuracy.lean,42,PathFactorization
+Equation 5.2,6,Two estimates for the distance between arrays,PathFactorization.Table.merge_gap,theorem,src/lean/PathFactorization/Accuracy.lean,73,PathFactorization
+Equation 5.2,6,Two estimates for the distance between arrays,PathFactorization.Table.switched,theorem,src/lean/PathFactorization/Accuracy.lean,88,PathFactorization
+Equation 5.2,6,Two estimates for the distance between arrays,PathFactorization.Table.lower_side,theorem,src/lean/PathFactorization/Accuracy.lean,92,PathFactorization
+Equation 5.2,6,Two estimates for the distance between arrays,PathFactorization.Table.lower,theorem,src/lean/PathFactorization/Accuracy.lean,109,PathFactorization
+Equation 5.2,6,Two estimates for the distance between arrays,PathFactorization.Table.vanish_outside,theorem,src/lean/PathFactorization/Accuracy.lean,117,PathFactorization
+Equation 5.2,6,Two estimates for the distance between arrays,PathFactorization.Table.upper,theorem,src/lean/PathFactorization/Accuracy.lean,132,PathFactorization
+Theorem 5.3,7,Closed original support and compact unit marks,PathFactorization.Codes,definition,src/lean/PathFactorization/Compact.lean,15,PathFactorization
+Theorem 5.3,7,Closed original support and compact unit marks,PathFactorization.letters,definition,src/lean/PathFactorization/Compact.lean,17,PathFactorization
+Theorem 5.3,7,Closed original support and compact unit marks,PathFactorization.letters_pos,theorem,src/lean/PathFactorization/Compact.lean,19,PathFactorization
+Theorem 5.3,7,Closed original support and compact unit marks,PathFactorization.draw,definition,src/lean/PathFactorization/Compact.lean,23,PathFactorization
+Theorem 5.3,7,Closed original support and compact unit marks,PathFactorization.image_draw,theorem,src/lean/PathFactorization/Compact.lean,25,PathFactorization
+Theorem 5.3,7,Closed original support and compact unit marks,PathFactorization.LocalTables,definition,src/lean/PathFactorization/Compact.lean,37,PathFactorization
+Theorem 5.3,7,Closed original support and compact unit marks,PathFactorization.upperConstant,definition,src/lean/PathFactorization/Compact.lean,43,PathFactorization
+Theorem 5.3,7,Closed original support and compact unit marks,PathFactorization.inverseConstant,definition,src/lean/PathFactorization/Compact.lean,46,PathFactorization
+Theorem 5.3,7,Closed original support and compact unit marks,PathFactorization.bounds,theorem,src/lean/PathFactorization/Compact.lean,49,PathFactorization
+Theorem 5.3,7,Closed original support and compact unit marks,PathFactorization.closed_original,theorem,src/lean/PathFactorization/Compact.lean,68,PathFactorization
+Theorem 5.3,7,Closed original support and compact unit marks,PathFactorization.compact_units,theorem,src/lean/PathFactorization/Compact.lean,74,PathFactorization
+Lemma 5.2,6,Finite alphabet projection and change of variables,PathFactorization.Sample,definition,src/lean/PathFactorization/Words.lean,15,PathFactorization
+Lemma 5.2,6,Finite alphabet projection and change of variables,PathFactorization.Alphabet,inductive,src/lean/PathFactorization/Words.lean,17,PathFactorization
+Lemma 5.2,6,Finite alphabet projection and change of variables,PathFactorization.Alphabet.usual,definition,src/lean/PathFactorization/Words.lean,25,PathFactorization
+Lemma 5.2,6,Finite alphabet projection and change of variables,PathFactorization.Alphabet.combine_onto,theorem,src/lean/PathFactorization/Words.lean,30,PathFactorization
+Lemma 5.2,6,Finite alphabet projection and change of variables,PathFactorization.Alphabet.combine,definition,src/lean/PathFactorization/Words.lean,40,PathFactorization
+Lemma 5.2,6,Finite alphabet projection and change of variables,PathFactorization.Alphabet.carries,definition,src/lean/PathFactorization/Words.lean,48,PathFactorization
+Lemma 5.2,6,Finite alphabet projection and change of variables,PathFactorization.Alphabet.produces,theorem,src/lean/PathFactorization/Words.lean,51,PathFactorization
+Lemma 5.2,6,Finite alphabet projection and change of variables,PathFactorization.Alphabet.carries_extend,theorem,src/lean/PathFactorization/Words.lean,81,PathFactorization
+Lemma 5.2,6,Finite alphabet projection and change of variables,PathFactorization.Alphabet.outside,theorem,src/lean/PathFactorization/Words.lean,95,PathFactorization
+Lemma 5.2,6,Finite alphabet projection and change of variables,PathFactorization.Alphabet.carries_lifted,theorem,src/lean/PathFactorization/Words.lean,104,PathFactorization
+Lemma 5.2,6,Finite alphabet projection and change of variables,PathFactorization.section_stair,theorem,src/lean/PathFactorization/Words.lean,122,PathFactorization
+Lemma 5.2,6,Independent auxiliary copies using actual moves,PathFactorization.fresh_copy,theorem,src/lean/PathFactorization/Swap.lean,15,PathFactorization
+Lemma 5.1,5,Counting transitions including zero on lifted sections,PathFactorization.Captures,definition,src/lean/PathFactorization/Budget.lean,14,PathFactorization
+Lemma 5.1,5,Counting transitions including zero on lifted sections,PathFactorization.mergers,definition,src/lean/PathFactorization/Budget.lean,19,PathFactorization
+Lemma 5.1,5,Counting transitions including zero on lifted sections,PathFactorization.captures,theorem,src/lean/PathFactorization/Budget.lean,22,PathFactorization
+Lemma 5.1,5,Counting transitions including zero on lifted sections,PathFactorization.classes,definition,src/lean/PathFactorization/Budget.lean,33,PathFactorization
+Lemma 5.1,5,Counting transitions including zero on lifted sections,PathFactorization.fewer,theorem,src/lean/PathFactorization/Budget.lean,35,PathFactorization
+Lemma 5.1,5,Counting transitions including zero on lifted sections,PathFactorization.merger_count,theorem,src/lean/PathFactorization/Budget.lean,45,PathFactorization
+Lemma 5.1,5,Counting transitions including zero on lifted sections,PathFactorization.budget,definition,src/lean/PathFactorization/Budget.lean,79,PathFactorization
+Lemma 5.1,5,Counting transitions including zero on lifted sections,PathFactorization.budget_count,theorem,src/lean/PathFactorization/Budget.lean,81,PathFactorization
+Lemma 5.1,5,Counting transitions including zero on lifted sections,PathFactorization.original_budget,theorem,src/lean/PathFactorization/Budget.lean,87,PathFactorization
+Lemma 5.1,5,Counting transitions including zero on lifted sections,PathFactorization.lifted_budget,theorem,src/lean/PathFactorization/Budget.lean,92,PathFactorization
+Theorem 5.3,7,From the explicit comparison input to genuine path sets,PathFactorization.TransportLaw,inductive,src/lean/PathFactorization/Omega.lean,19,PathFactorization
+Theorem 5.3,7,From the explicit comparison input to genuine path sets,PathFactorization.larger_budget,definition,src/lean/PathFactorization/Omega.lean,27,PathFactorization
+Theorem 5.3,7,From the explicit comparison input to genuine path sets,PathFactorization.local_tables,theorem,src/lean/PathFactorization/Omega.lean,31,PathFactorization
+Theorem 5.3,7,From the explicit comparison input to genuine path sets,PathFactorization.carries_on,theorem,src/lean/PathFactorization/Omega.lean,38,PathFactorization
+Theorem 5.3,7,From the explicit comparison input to genuine path sets,PathFactorization.copy_for_mark,theorem,src/lean/PathFactorization/Omega.lean,53,PathFactorization
+Theorem 5.3,7,From the explicit comparison input to genuine path sets,PathFactorization.actual_block,theorem,src/lean/PathFactorization/Omega.lean,89,PathFactorization
+Theorem 5.3,7,From the explicit comparison input to genuine path sets,PathFactorization.Invariant,definition,src/lean/PathFactorization/Omega.lean,97,PathFactorization
+Theorem 5.3,7,From the explicit comparison input to genuine path sets,PathFactorization.independent_closure,theorem,src/lean/PathFactorization/Omega.lean,100,PathFactorization
+Lemma 4.2,4,Simultaneous matrix ranks and transfer of all cuts,PathFactorization.System,definition,src/lean/PathFactorization/RankMap.lean,17,PathFactorization
+Lemma 4.2,4,Simultaneous matrix ranks and transfer of all cuts,PathFactorization.SameTests,definition,src/lean/PathFactorization/RankMap.lean,20,PathFactorization
+Lemma 4.2,4,Simultaneous matrix ranks and transfer of all cuts,PathFactorization.into,definition,src/lean/PathFactorization/RankMap.lean,25,PathFactorization
+Lemma 4.2,4,Simultaneous matrix ranks and transfer of all cuts,PathFactorization.inclusion,definition,src/lean/PathFactorization/RankMap.lean,26,PathFactorization
+Lemma 4.2,4,Simultaneous matrix ranks and transfer of all cuts,PathFactorization.rank_map,theorem,src/lean/PathFactorization/RankMap.lean,29,PathFactorization
+Lemma 4.2,4,Simultaneous matrix ranks and transfer of all cuts,PathFactorization.transfer,theorem,src/lean/PathFactorization/RankMap.lean,38,PathFactorization
+Lemma 4.2,4,Simultaneous matrix ranks and transfer of all cuts,PathFactorization.transfer_flags,theorem,src/lean/PathFactorization/RankMap.lean,70,PathFactorization
+Equation 4.3,4,Closed blocks and independent convolution,PathFactorization.closedCuts,definition,src/lean/PathFactorization/Independence.lean,16,PathFactorization
+Equation 4.3,4,Closed blocks and independent convolution,PathFactorization.closed_top,theorem,src/lean/PathFactorization/Independence.lean,20,PathFactorization
+Equation 4.3,4,Closed blocks and independent convolution,PathFactorization.extend_mul,theorem,src/lean/PathFactorization/Independence.lean,24,PathFactorization
+Equation 4.3,4,Closed blocks and independent convolution,PathFactorization.marksOn,definition,src/lean/PathFactorization/Independence.lean,45,PathFactorization
+Equation 4.3,4,Closed blocks and independent convolution,PathFactorization.independent,theorem,src/lean/PathFactorization/Independence.lean,47,PathFactorization
+Equation 4.3,4,Closed blocks and independent convolution,PathFactorization.Twin,inductive,src/lean/PathFactorization/Independence.lean,63,PathFactorization
+Equation 4.3,4,Closed blocks and independent convolution,PathFactorization.twin_exists,theorem,src/lean/PathFactorization/Independence.lean,70,PathFactorization
+Equation 4.3,4,Closed blocks and independent convolution,PathFactorization.Inside,definition,src/lean/PathFactorization/Independence.lean,80,PathFactorization
+Equation 4.3,4,Closed blocks and independent convolution,PathFactorization.twin_inside,theorem,src/lean/PathFactorization/Independence.lean,83,PathFactorization
+Equation 4.3,4,Closed blocks and independent convolution,PathFactorization.twin_joint,theorem,src/lean/PathFactorization/Independence.lean,93,PathFactorization
+Equation 4.3,4,Closed blocks and independent convolution,PathFactorization.convolution,theorem,src/lean/PathFactorization/Independence.lean,98,PathFactorization
+Equation 4.3,4,Closed blocks and independent convolution,PathFactorization.double_distance,theorem,src/lean/PathFactorization/Independence.lean,108,PathFactorization
+Lemma 4.2,4,Normalized double on marked generators,PathFactorization.Twin.twice,definition,src/lean/PathFactorization/Power.lean,16,PathFactorization
+Lemma 4.2,4,Normalized double on marked generators,PathFactorization.halfRoot,definition,src/lean/PathFactorization/Power.lean,43,PathFactorization
+Lemma 4.2,4,Normalized double on marked generators,PathFactorization.half_root_pos,theorem,src/lean/PathFactorization/Power.lean,45,PathFactorization
+Lemma 4.2,4,Normalized double on marked generators,PathFactorization.half_root_sq,theorem,src/lean/PathFactorization/Power.lean,46,PathFactorization
+Lemma 4.2,4,Normalized double on marked generators,PathFactorization.append_empty,theorem,src/lean/PathFactorization/Power.lean,50,PathFactorization
+Lemma 4.2,4,Normalized double on marked generators,PathFactorization.alone,theorem,src/lean/PathFactorization/Power.lean,55,PathFactorization
+Lemma 4.2,4,Normalized double on marked generators,PathFactorization.double,definition,src/lean/PathFactorization/Power.lean,60,PathFactorization
+Lemma 4.2,4,Normalized double on marked generators,PathFactorization.on_label,theorem,src/lean/PathFactorization/Power.lean,63,PathFactorization
+Lemma 4.2,4,Normalized double on marked generators,PathFactorization.Mark,definition,src/lean/PathFactorization/Power.lean,74,PathFactorization
+Lemma 4.2,4,Normalized double on marked generators,PathFactorization.Slot,definition,src/lean/PathFactorization/Power.lean,75,PathFactorization
+Lemma 4.2,4,Normalized double on marked generators,PathFactorization.entry,definition,src/lean/PathFactorization/Power.lean,77,PathFactorization
+Lemma 4.2,4,Normalized double on marked generators,PathFactorization.heightOf,definition,src/lean/PathFactorization/Power.lean,81,PathFactorization
+Lemma 4.2,4,Normalized double on marked generators,PathFactorization.source,definition,src/lean/PathFactorization/Power.lean,85,PathFactorization
+Lemma 4.2,4,Normalized double on marked generators,PathFactorization.copied,definition,src/lean/PathFactorization/Power.lean,88,PathFactorization
+Lemma 4.2,4,Normalized double on marked generators,PathFactorization.original_top,theorem,src/lean/PathFactorization/Power.lean,91,PathFactorization
+Lemma 4.2,4,Normalized double on marked generators,PathFactorization.copied_top,theorem,src/lean/PathFactorization/Power.lean,96,PathFactorization
+Lemma 4.2,4,Normalized double on marked generators,PathFactorization.source_range,theorem,src/lean/PathFactorization/Power.lean,102,PathFactorization
+Lemma 4.2,4,Normalized double on marked generators,PathFactorization.synchronous,theorem,src/lean/PathFactorization/Power.lean,107,PathFactorization
+Lemma 4.2,4,Two embeddings and their closed agreement set,PathFactorization.double_continuous,theorem,src/lean/PathFactorization/Diagonal.lean,20,PathFactorization
+Lemma 4.2,4,Two embeddings and their closed agreement set,PathFactorization.double_scale,theorem,src/lean/PathFactorization/Diagonal.lean,25,PathFactorization
+Lemma 4.2,4,Two embeddings and their closed agreement set,PathFactorization.double_isometric,theorem,src/lean/PathFactorization/Diagonal.lean,29,PathFactorization
+Lemma 4.2,4,Two embeddings and their closed agreement set,PathFactorization.Carrier,definition,src/lean/PathFactorization/Diagonal.lean,37,PathFactorization
+Lemma 4.2,4,Two embeddings and their closed agreement set,PathFactorization.inc,definition,src/lean/PathFactorization/Diagonal.lean,38,PathFactorization
+Lemma 4.2,4,Two embeddings and their closed agreement set,PathFactorization.inc_isometry,theorem,src/lean/PathFactorization/Diagonal.lean,40,PathFactorization
+Lemma 4.2,4,Two embeddings and their closed agreement set,PathFactorization.inc_inside,theorem,src/lean/PathFactorization/Diagonal.lean,43,PathFactorization
+Lemma 4.2,4,Two embeddings and their closed agreement set,PathFactorization.inc_on,theorem,src/lean/PathFactorization/Diagonal.lean,49,PathFactorization
+Lemma 4.2,4,Two embeddings and their closed agreement set,PathFactorization.Compatible,definition,src/lean/PathFactorization/Diagonal.lean,54,PathFactorization
+Lemma 4.2,4,Two embeddings and their closed agreement set,PathFactorization.agreement,definition,src/lean/PathFactorization/Diagonal.lean,57,PathFactorization
+Lemma 4.2,4,Two embeddings and their closed agreement set,PathFactorization.closed_agreement,theorem,src/lean/PathFactorization/Diagonal.lean,62,PathFactorization
+Lemma 4.2,4,Two embeddings and their closed agreement set,PathFactorization.scaled_agreement,theorem,src/lean/PathFactorization/Diagonal.lean,68,PathFactorization
+Lemma 4.2,4,Two embeddings and their closed agreement set,PathFactorization.convex_agreement,theorem,src/lean/PathFactorization/Diagonal.lean,77,PathFactorization
+Lemma 4.2,4,Centered two-copy fixed point and Gaussian identification,PathFactorization.Stable,definition,src/lean/PathFactorization/Dyadic.lean,18,PathFactorization
+Lemma 4.2,4,Centered two-copy fixed point and Gaussian identification,PathFactorization.stable_step,theorem,src/lean/PathFactorization/Dyadic.lean,21,PathFactorization
+Lemma 4.2,4,Centered two-copy fixed point and Gaussian identification,PathFactorization.dyadic_char,theorem,src/lean/PathFactorization/Dyadic.lean,31,PathFactorization
+Lemma 4.2,4,Centered two-copy fixed point and Gaussian identification,PathFactorization.dyadic_limit,theorem,src/lean/PathFactorization/Dyadic.lean,41,PathFactorization
+Lemma 4.2,4,Centered two-copy fixed point and Gaussian identification,PathFactorization.gaussian_of_stable,theorem,src/lean/PathFactorization/Dyadic.lean,70,PathFactorization
+Lemma 4.2,4,Gaussian law for reference and probe on one support,PathFactorization.fixed_pair,theorem,src/lean/PathFactorization/Closure.lean,17,PathFactorization
+Lemma 4.2,4,Gaussian law for reference and probe on one support,PathFactorization.synchronized,theorem,src/lean/PathFactorization/Closure.lean,35,PathFactorization
+Lemma 4.2,4,Gaussian law for reference and probe on one support,PathFactorization.agreement_pair,theorem,src/lean/PathFactorization/Closure.lean,54,PathFactorization
+Lemma 4.2,4,Gaussian law for reference and probe on one support,PathFactorization.from_original,theorem,src/lean/PathFactorization/Closure.lean,71,PathFactorization
+Lemma 4.2,4,Gaussian law for reference and probe on one support,PathFactorization.measured_reference,theorem,src/lean/PathFactorization/Closure.lean,83,PathFactorization
+Theorem 4.1,4,A numerical Absolute Shtuka and the observed rate,PathFactorization.common,definition,src/lean/PathFactorization/Measurement.lean,18,PathFactorization
+Theorem 4.1,4,A numerical Absolute Shtuka and the observed rate,PathFactorization.Viable,definition,src/lean/PathFactorization/Measurement.lean,21,PathFactorization
+Theorem 4.1,4,A numerical Absolute Shtuka and the observed rate,PathFactorization.positive_supremum,theorem,src/lean/PathFactorization/Measurement.lean,24,PathFactorization
+Theorem 4.1,4,A numerical Absolute Shtuka and the observed rate,PathFactorization.original_cone,theorem,src/lean/PathFactorization/Measurement.lean,34,PathFactorization
+Theorem 4.1,4,A numerical Absolute Shtuka and the observed rate,PathFactorization.rational,definition,src/lean/PathFactorization/Measurement.lean,39,PathFactorization
+Theorem 4.1,4,A numerical Absolute Shtuka and the observed rate,PathFactorization.event_cost,theorem,src/lean/PathFactorization/Measurement.lean,42,PathFactorization
+Theorem 4.1,4,A numerical Absolute Shtuka and the observed rate,PathFactorization.path_factorization,theorem,src/lean/PathFactorization/Measurement.lean,47,PathFactorization
+Theorem 7.1,8,Observed acceptance and quantitative rejection on the rational system,PathFactorization.one_height,theorem,src/lean/PathFactorization/Measurement.lean,59,PathFactorization
+Theorem 4.1,4,A numerical Absolute Shtuka and the observed rate,PathFactorization.omegaPrime,definition,src/lean/PathFactorization/Measurement.lean,94,PathFactorization
+Theorem 4.1,4,A numerical Absolute Shtuka and the observed rate,PathFactorization.absolute_rate,theorem,src/lean/PathFactorization/Measurement.lean,96,PathFactorization
+Equation 10.2,11,Both gain margins and invariant chain optimization,PathFactorization.Mask.h,definition,src/lean/PathFactorization/Erasure.lean,12,PathFactorization
+Equation 10.2,11,Both gain margins and invariant chain optimization,PathFactorization.Mask.eta,definition,src/lean/PathFactorization/Erasure.lean,13,PathFactorization
+Equation 10.2,11,Both gain margins and invariant chain optimization,PathFactorization.Mask.point,definition,src/lean/PathFactorization/Erasure.lean,14,PathFactorization
+Equation 10.2,11,Both gain margins and invariant chain optimization,PathFactorization.Mask.step,definition,src/lean/PathFactorization/Erasure.lean,15,PathFactorization
+Equation 10.2,11,Both gain margins and invariant chain optimization,PathFactorization.Mask.base,definition,src/lean/PathFactorization/Erasure.lean,16,PathFactorization
+Equation 10.2,11,Both gain margins and invariant chain optimization,PathFactorization.Mask.saving,definition,src/lean/PathFactorization/Erasure.lean,17,PathFactorization
+Equation 10.2,11,Both gain margins and invariant chain optimization,PathFactorization.Mask.root_bounds,theorem,src/lean/PathFactorization/Erasure.lean,19,PathFactorization
+Equation 10.2,11,Both gain margins and invariant chain optimization,PathFactorization.Mask.denominator,theorem,src/lean/PathFactorization/Erasure.lean,28,PathFactorization
+Equation 10.2,11,Both gain margins and invariant chain optimization,PathFactorization.Mask.point_identity,theorem,src/lean/PathFactorization/Erasure.lean,31,PathFactorization
+Equation 10.2,11,Both gain margins and invariant chain optimization,PathFactorization.Mask.point_bounds,theorem,src/lean/PathFactorization/Erasure.lean,37,PathFactorization
+Equation 10.2,11,Both gain margins and invariant chain optimization,PathFactorization.Mask.base_bound,theorem,src/lean/PathFactorization/Erasure.lean,45,PathFactorization
+Equation 10.2,11,Both gain margins and invariant chain optimization,PathFactorization.Mask.Gain,inductive,src/lean/PathFactorization/Erasure.lean,56,PathFactorization
+Equation 10.2,11,Both gain margins and invariant chain optimization,PathFactorization.Mask.extra,definition,src/lean/PathFactorization/Erasure.lean,64,PathFactorization
+Equation 10.2,11,Both gain margins and invariant chain optimization,PathFactorization.Mask.large_gain,theorem,src/lean/PathFactorization/Erasure.lean,67,PathFactorization
+Equation 10.2,11,Both gain margins and invariant chain optimization,PathFactorization.Mask.discount,definition,src/lean/PathFactorization/Erasure.lean,85,PathFactorization
+Equation 10.2,11,Both gain margins and invariant chain optimization,PathFactorization.Mask.small_gain,theorem,src/lean/PathFactorization/Erasure.lean,88,PathFactorization
+Equation 10.2,11,Both gain margins and invariant chain optimization,PathFactorization.Mask.invariant_floor,theorem,src/lean/PathFactorization/Erasure.lean,112,PathFactorization
+Equation 10.2,11,One cone addition under the two coordinate tests,PathFactorization.Mask.Three,inductive,src/lean/PathFactorization/Perturb.lean,15,PathFactorization
+Equation 10.2,11,One cone addition under the two coordinate tests,PathFactorization.Mask.list,definition,src/lean/PathFactorization/Perturb.lean,20,PathFactorization
+Equation 10.2,11,One cone addition under the two coordinate tests,PathFactorization.Mask.Demand,definition,src/lean/PathFactorization/Perturb.lean,22,PathFactorization
+Equation 10.2,11,One cone addition under the two coordinate tests,PathFactorization.Mask.demand_iff,theorem,src/lean/PathFactorization/Perturb.lean,27,PathFactorization
+Equation 10.2,11,One cone addition under the two coordinate tests,PathFactorization.Mask.Plane,inductive,src/lean/PathFactorization/Perturb.lean,41,PathFactorization
+Equation 10.2,11,One cone addition under the two coordinate tests,PathFactorization.Mask.Probe,inductive,src/lean/PathFactorization/Perturb.lean,48,PathFactorization
+Equation 10.2,11,One cone addition under the two coordinate tests,PathFactorization.Mask.improves,theorem,src/lean/PathFactorization/Perturb.lean,55,PathFactorization
+Theorem 10.1,10,"Finite messages, two full shifts and the ambient price",PathFactorization.Mask.Reveal,inductive,src/lean/PathFactorization/Witnesses.lean,17,PathFactorization
+Theorem 10.1,10,"Finite messages, two full shifts and the ambient price",PathFactorization.Mask.Erase,inductive,src/lean/PathFactorization/Witnesses.lean,35,PathFactorization
+Theorem 10.1,10,"Finite messages, two full shifts and the ambient price",PathFactorization.Mask.reveal_probe,theorem,src/lean/PathFactorization/Witnesses.lean,56,PathFactorization
+Theorem 10.1,10,"Finite messages, two full shifts and the ambient price",PathFactorization.Mask.erase_probe,theorem,src/lean/PathFactorization/Witnesses.lean,66,PathFactorization
+Theorem 10.1,10,"Finite messages, two full shifts and the ambient price",PathFactorization.Mask.finite_improvement,theorem,src/lean/PathFactorization/Witnesses.lean,76,PathFactorization
+Theorem 10.1,10,"Finite messages, two full shifts and the ambient price",PathFactorization.Mask.price_upper,theorem,src/lean/PathFactorization/Witnesses.lean,83,PathFactorization
+Theorem 10.1,10,"Finite messages, two full shifts and the ambient price",PathFactorization.Mask.price_witness,theorem,src/lean/PathFactorization/Witnesses.lean,93,PathFactorization
+Theorem 10.1,10,"Finite messages, two full shifts and the ambient price",PathFactorization.Mask.price_lower,theorem,src/lean/PathFactorization/Witnesses.lean,105,PathFactorization
+Corollary 10.3,12,Maximum of signed arrays over the symmetry orbit,PathFactorization.Mask.Moves,definition,src/lean/PathFactorization/Orbit.lean,15,PathFactorization
+Corollary 10.3,12,Maximum of signed arrays over the symmetry orbit,PathFactorization.Mask.shuffled,definition,src/lean/PathFactorization/Orbit.lean,17,PathFactorization
+Corollary 10.3,12,Maximum of signed arrays over the symmetry orbit,PathFactorization.Mask.maximum,definition,src/lean/PathFactorization/Orbit.lean,22,PathFactorization
+Corollary 10.3,12,Maximum of signed arrays over the symmetry orbit,PathFactorization.Mask.dominates,theorem,src/lean/PathFactorization/Orbit.lean,25,PathFactorization
+Corollary 10.3,12,Maximum of signed arrays over the symmetry orbit,PathFactorization.Mask.max_valid,theorem,src/lean/PathFactorization/Orbit.lean,29,PathFactorization
+Corollary 10.3,12,Maximum of signed arrays over the symmetry orbit,PathFactorization.Mask.envelope,definition,src/lean/PathFactorization/Orbit.lean,41,PathFactorization
+Corollary 10.3,12,Maximum of signed arrays over the symmetry orbit,PathFactorization.Mask.Fixed,definition,src/lean/PathFactorization/Orbit.lean,44,PathFactorization
+Corollary 10.3,12,Maximum of signed arrays over the symmetry orbit,PathFactorization.Mask.max_fixed,theorem,src/lean/PathFactorization/Orbit.lean,47,PathFactorization
+Corollary 10.3,12,Maximum of signed arrays over the symmetry orbit,PathFactorization.Mask.envelope_dist,theorem,src/lean/PathFactorization/Orbit.lean,58,PathFactorization
+Corollary 10.3,12,Maximum of signed arrays over the symmetry orbit,PathFactorization.Mask.constants_eight,theorem,src/lean/PathFactorization/Orbit.lean,72,PathFactorization
+Corollary 10.3,12,Maximum of signed arrays over the symmetry orbit,PathFactorization.Mask.Symmetry,inductive,src/lean/PathFactorization/Orbit.lean,107,PathFactorization
+Corollary 10.3,12,Maximum of signed arrays over the symmetry orbit,PathFactorization.Mask.fixed_optimizer,theorem,src/lean/PathFactorization/Orbit.lean,116,PathFactorization
+Corollary 10.3,12,Maximum of signed arrays over the symmetry orbit,PathFactorization.Mask.near_symmetric,theorem,src/lean/PathFactorization/Orbit.lean,137,PathFactorization
+Lemma 10.2,10,Two layer types and the reciprocal cost bound,PathFactorization.Mask.Layers,definition,src/lean/PathFactorization/Floor.lean,18,PathFactorization
+Lemma 10.2,10,Two layer types and the reciprocal cost bound,PathFactorization.Mask.layer_floor,theorem,src/lean/PathFactorization/Floor.lean,24,PathFactorization
+Lemma 10.2,10,Two layer types and the reciprocal cost bound,PathFactorization.Mask.scale_layers,theorem,src/lean/PathFactorization/Floor.lean,36,PathFactorization
+Lemma 10.2,10,Two layer types and the reciprocal cost bound,PathFactorization.Mask.layer_ceiling,theorem,src/lean/PathFactorization/Floor.lean,50,PathFactorization
+Corollary 10.3,12,Separation of invariant and unrestricted directions,PathFactorization.Mask.reciprocal_gap,theorem,src/lean/PathFactorization/Floor.lean,69,PathFactorization
+Corollary 10.3,12,The measured rank limit and the uniform delay from incidence data,PathFactorization.Mask.Experiment,inductive,src/lean/PathFactorization/Delay.lean,19,PathFactorization
+Lemma 10.2,10,Exact optimal value on invariant original paths,PathFactorization.Mask.invariant_minimum,theorem,src/lean/PathFactorization/Delay.lean,43,PathFactorization
+Corollary 10.3,12,Separation of invariant and unrestricted directions,PathFactorization.Mask.separation,theorem,src/lean/PathFactorization/Delay.lean,58,PathFactorization
+Corollary 10.3,12,Separation of invariant and unrestricted directions,PathFactorization.Mask.gap_numeric,theorem,src/lean/PathFactorization/Delay.lean,86,PathFactorization
+Corollary 10.3,12,The measured rank limit and the uniform delay from incidence data,PathFactorization.Mask.normalize_score,theorem,src/lean/PathFactorization/Delay.lean,98,PathFactorization
+Corollary 10.3,12,The measured rank limit and the uniform delay from incidence data,PathFactorization.Mask.viable_bound,theorem,src/lean/PathFactorization/Delay.lean,119,PathFactorization
+Corollary 10.3,12,The measured rank limit and the uniform delay from incidence data,PathFactorization.Mask.delayed_face,theorem,src/lean/PathFactorization/Delay.lean,142,PathFactorization
+Theorem 10.1,10,Exact agreement for each marked independent pair,PathFactorization.edge_lower,theorem,src/lean/PathFactorization/Edges.lean,16,PathFactorization
+Theorem 10.1,10,Exact agreement for each marked independent pair,PathFactorization.exact_edge,theorem,src/lean/PathFactorization/Edges.lean,29,PathFactorization
+Theorem 10.1,10,Exact agreement for each marked independent pair,PathFactorization.pairAt,definition,src/lean/PathFactorization/Edges.lean,59,PathFactorization
+Theorem 10.1,10,Exact agreement for each marked independent pair,PathFactorization.IndependentPair,inductive,src/lean/PathFactorization/Edges.lean,62,PathFactorization
+Theorem 10.1,10,Exact agreement for each marked independent pair,PathFactorization.three_edges,theorem,src/lean/PathFactorization/Edges.lean,67,PathFactorization
+§11,13,"Reader controls, exact gains and measurement margins",PathFactorization.Reader.time,definition,src/lean/PathFactorization/Examples.lean,11,PathFactorization.All
+§11,13,"Reader controls, exact gains and measurement margins",PathFactorization.Reader.lifetime,definition,src/lean/PathFactorization/Examples.lean,12,PathFactorization.All
+§11,13,"Reader controls, exact gains and measurement margins",PathFactorization.Reader.pair_time,theorem,src/lean/PathFactorization/Examples.lean,14,PathFactorization.All
+§11,13,"Reader controls, exact gains and measurement margins",PathFactorization.Reader.parity,theorem,src/lean/PathFactorization/Examples.lean,16,PathFactorization.All
+§11,13,"Reader controls, exact gains and measurement margins",PathFactorization.Reader.independent_bits,theorem,src/lean/PathFactorization/Examples.lean,18,PathFactorization.All
+§11,13,"Reader controls, exact gains and measurement margins",PathFactorization.Reader.delay,theorem,src/lean/PathFactorization/Examples.lean,20,PathFactorization.All
+§11,13,"Reader controls, exact gains and measurement margins",PathFactorization.Reader.scale,theorem,src/lean/PathFactorization/Examples.lean,25,PathFactorization.All
+§11,13,"Reader controls, exact gains and measurement margins",PathFactorization.Reader.high_margin,theorem,src/lean/PathFactorization/Examples.lean,27,PathFactorization.All
+§11,13,"Reader controls, exact gains and measurement margins",PathFactorization.Reader.low_margin,theorem,src/lean/PathFactorization/Examples.lean,30,PathFactorization.All
+§11,13,"Reader controls, exact gains and measurement margins",PathFactorization.Reader.norm_margin,theorem,src/lean/PathFactorization/Examples.lean,33,PathFactorization.All
+§11,13,"Reader controls, exact gains and measurement margins",PathFactorization.Reader.time_margin,theorem,src/lean/PathFactorization/Examples.lean,37,PathFactorization.All
+§11,13,"Reader controls, exact gains and measurement margins",PathFactorization.Reader.accept_near,theorem,src/lean/PathFactorization/Examples.lean,40,PathFactorization.All
+§11,13,"Reader controls, exact gains and measurement margins",PathFactorization.Reader.reject_far,theorem,src/lean/PathFactorization/Examples.lean,42,PathFactorization.All
+§11,13,"Reader controls, exact gains and measurement margins",PathFactorization.Reader.single_height,theorem,src/lean/PathFactorization/Examples.lean,44,PathFactorization.All
+§11,13,"Reader controls, exact gains and measurement margins",PathFactorization.Reader.signed_probe,theorem,src/lean/PathFactorization/Examples.lean,53,PathFactorization.All

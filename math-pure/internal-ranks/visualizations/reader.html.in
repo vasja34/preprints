@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Can Two Experiments Agree on Every Reading and Still Refuse to Match? · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="internal-ranks-companion.pdf">Companion <span>PDF</span></a>
+   <a href="internal-ranks.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Two decks"><span aria-hidden="true">01</span><b>Two decks</b></a>
+ <a href="#shuffle" title="Exchange digits"><span aria-hidden="true">02</span><b>Exchange digits</b></a>
+ <a href="#partition" title="Ask a new question"><span aria-hidden="true">03</span><b>Ask a new question</b></a>
+ <a href="#rate" title="Grow the alphabet"><span aria-hidden="true">04</span><b>Grow the alphabet</b></a>
+ <a href="#grid" title="Reverse blocks"><span aria-hidden="true">05</span><b>Reverse blocks</b></a>
+ <a href="#limits" title="What survives"><span aria-hidden="true">06</span><b>What survives</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Absolute Shtuka Ω′ · A price for reversing two reports</p>
+   <h1 id="title">Can the same shuffle match both reports?</h1>
+   <p class="standfirst">A card carries two letters, a position and a spare bit. One reader sees both letters. The other sees the position, its letter and the bit. Take an identical deck and switch the readers.</p>
+   <p class="guide-note">Each reader has 16 equally frequent answers. All internal measurements described in the article agree. If you can move each card only once for both readers together, how much information will still be missing?</p>
+   <div class="paths-in"><a href="#shuffle">Move a card</a><a href="#partition">Find the difference</a></div>
+  </div>
+  <div class="first-instrument">
+   <p class="caption">64 cards · two reports</p>
+   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 295" role="img" aria-labelledby="picture-name picture-alt">
+<title id="picture-name">Reversing the order of two reports</title>
+<desc id="picture-alt">On card 28 the first report sees both letters 1 and 3. The second sees position one, letter 1 and spare bit 0. The reversed deck shows those two reports in the opposite order.</desc>
+<rect x="1" y="1" width="486" height="293" rx="18" fill="#f8f7ef"/>
+<g font-family="system-ui,sans-serif" text-anchor="middle" fill="#143350">
+<text x="244" y="32" font-size="19" font-weight="600">Card 28 · choose the first letter</text>
+<g font-size="16"><text x="169" y="70">First report</text><text x="367" y="70">Second report</text></g>
+<g font-weight="700" font-size="15"><text x="44" y="118">Direct</text><text x="44" y="232">Reverse</text></g>
+<path d="M169 146L367 193 M367 146L169 193" stroke="#63778b" stroke-dasharray="6,4" stroke-width="2.5" fill="none"/>
+<defs>
+<g id="both-letters">
+  <rect x="-87" y="0" width="174" height="66" fill="#dbeaff" stroke="#224d81" rx="10"/>
+  <g font-size="14"><text x="-34" y="21">Letter 1</text><text x="34" y="21">Letter 2</text></g>
+  <g font-weight="700" font-size="28"><text x="-34" y="52">1</text><text x="34" y="52">3</text></g>
+</g>
+<g id="picked-letter">
+ <path d="M-73 0H73L87 16V50L73 66H-73L-87 50V16Z" fill="#d7f2e5" stroke="#087556"/>
+ <g font-size="14"><text x="-52" y="21">Place</text><text x="0" y="21">Letter</text><text x="52" y="21">Spare</text></g>
+ <g font-weight="700" font-size="26"><text x="-52" y="52">1</text><text x="0" y="52">1</text><text x="52" y="52">0</text></g>
+</g>
+</defs>
+<use href="#both-letters" x="169" y="80"/><use href="#picked-letter" x="367" y="80"/>
+<use href="#picked-letter" x="169" y="193"/><use href="#both-letters" x="367" y="193"/>
+<text x="244" y="283" font-size="14">One shuffle must serve both comparisons.</text>
+</g></svg>
+   <p>Compare down each column. No shuffle matches both readers perfectly. The exact minimum loss is open.</p>
+  </div>
+ </div>
+</section>
+<section id="shuffle" tabindex="-1">
+ <h2>Save four bits by exchanging digits</h2>
+ <p>Assign each letter a number from 0 to 3. Its high digit picks a half of the alphabet. Its low digit picks a letter within that half. Keep the position and the high digit at that position. Exchange two pairs of bits. The first pair says whether the low digits differ and which half the other letter occupies. The second holds the selected low digit and the spare bit.</p>
+ <div class="split">
+  <div class="live adjust">
+   <label for="card">Original card <output id="cv"></output></label><input id="card" type="range" min="0" max="63" value="28">
+   <div class="presets"><button type="button" id="again">Use the partner</button><button type="button" id="example">Card 28</button><button type="button" id="fixed">Card 0</button></div>
+   <p id="digits"></p>
+  </div>
+  <div class="note live account" aria-live="polite">
+   <p id="source" class="hands"></p><p id="partner" class="hands"></p><p id="check"></p>
+  </div>
+ </div>
+ <table>
+  <thead><tr><th>Common rule</th><th>Variation per trial</th><th>Measured price for this rule</th></tr></thead>
+  <tbody><tr><th>Keep every card</th><td>8 bits</td><td>Depends on the Ω′ angle</td></tr><tr><th>Exchange digits</th><td>4 bits</td><td>4 bits</td></tr></tbody>
+ </table>
+ <p>Variation counts the missing information in both directions for each reader, averaged over the whole deck. The measured price uses the squared distance of the two paths for each comparison. Here we divide both by log 2. A different shuffle might cost less. The lower bound for these 64 cards is 4/33 bits, even per trial on long words.</p>
+</section>
+<section id="partition" tabindex="-1">
+ <h2>Give the first reader one new question</h2>
+ <p>Mark eight of the sixteen possible answers “yes”. Can the second reader still see a fair coin after learning their own answer? Each answer of the second reader allows four equally likely first answers. Exactly two must say yes in each group. Marking the answers is an extra operation outside the internal measurements.</p>
+ <div class="split">
+  <div class="live adjust">
+   <div class="presets"><button type="button" id="left">Both letters</button><button type="button" id="right">Selected letter</button></div>
+   <p id="mapping"></p>
+   <div id="cells" class="truth" role="group" aria-label="Choose the answers marked yes"></div>
+   <div class="presets"><button type="button" id="columns">Two by two</button><button type="button" id="splitmask">First eight</button><button type="button" id="invert">Complement</button></div>
+  </div>
+  <div class="note live account" aria-live="polite">
+   <p class="cost" id="balanced"></p><p id="witness"></p><p id="total"></p>
+  </div>
+ </div>
+ <p>For both letters, the groups are rows and columns. Six choices of the first row give fifteen ways each to finish. For a selected letter, each of the eight position and letter pairs can select exactly one spare bit. This gives 256 questions. There are two more, one for each position alone. Interchanging yes and no then gives 45 and 129 different partitions.</p>
+</section>
+<section id="rate" tabindex="-1">
+ <h2>How close is the exchange to optimal?</h2>
+ <p>Use b positions and let each letter have m digits in base b. Adjust the spare alphabet to keep both reports equally large. The blue share is a guaranteed fraction of the price of the exchange. Any common shuffle on any number of independent trials must pay at least that fraction.</p>
+ <div class="split">
+  <div class="live adjust">
+   <label for="b">Positions <output id="bv"></output></label><input id="b" type="range" min="2" max="32" value="2">
+   <label for="m">Digits per letter <output id="mv"></output></label><input id="m" type="range" min="2" max="10001" value="101">
+   <div class="presets"><button type="button" id="tiny">64 cards</button><button type="button" id="middle">101 digits</button><button type="button" id="far">10,001 digits</button></div>
+  </div>
+  <div class="note live account numeric" aria-live="polite">
+   <p class="cost" id="bounds"></p><div class="price-scale" aria-hidden="true"><div id="guaranteed"></div></div>
+   <p id="share"></p><p id="which"></p>
+  </div>
+ </div>
+ <p>With two positions a very long letter forces both prices close to four bits per trial. For m ≥ 21 use error e = 10/(m − 1). Subtract four times the binary entropy of e and four times e log₂(b − 1) from the exchange price 4 log₂ b. Keep at least zero. With 64 cards a separate argument gives a positive bound.</p>
+</section>
+<section id="grid" tabindex="-1">
+ <h2>Reverse a few blocks at a time</h2>
+ <p>At each of four scales take two independent blocks with two positions each. Join the reports on each side. Compare two experiments with different numbers of reversed blocks. Enter the difference at each scale. Count from the last scale backwards and keep the largest absolute total encountered.</p>
+ <div class="split">
+  <div class="live adjust">
+   <label for="x0">Scale 1 <output id="y0"></output></label><input id="x0" type="range" min="-2" max="2" value="1">
+   <label for="x1">Scale 2 <output id="y1"></output></label><input id="x1" type="range" min="-2" max="2" value="-1">
+   <label for="x2">Scale 3 <output id="y2"></output></label><input id="x2" type="range" min="-2" max="2" value="1">
+   <label for="x3">Scale 4 <output id="y3"></output></label><input id="x3" type="range" min="-2" max="2" value="-1">
+   <label for="lambda">Separation parameter λ <output id="lv"></output></label><input id="lambda" type="range" min="8" max="200" value="49">
+   <div class="presets"><button type="button" id="straight">Same direction</button><button type="button" id="mixed">Alternating</button><button type="button" id="zero">No change</button></div>
+  </div>
+  <div class="note live account" aria-live="polite"><p id="tails"></p><p class="cost" id="interval"></p><p id="blocks"></p></div>
+ </div>
+ <p>The number of digits at scale j is (4096 λ³) to the power j. These widely separated scales let a single test detect which reversals survive in a suffix. Four changes in the same direction at λ = 49 give bounds 14.4 and 16 bits. Alternating signs lower the guarantee to 3.6 bits. The actual price need not drop by that much.</p>
+</section>
+<section id="limits" tabindex="-1">
+ <h2>What the common record leaves open</h2>
+ <p>The deck and its reversal agree on internal upper-set ranks over all finite repetitions, including the rational tests specified in the article. A common alignment is a different demand. Even infinitely many trials cannot drive the per-trial prices to zero for the 64-card example. The exact minima are open. A Hilbert cube occurs in the completed space of normalized experiments. It does not fit inside a single finite deck.</p>
+ <p><a href="internal-ranks-companion.pdf#page=2">The shuffle by hand</a> · <a href="internal-ranks.pdf#page=6">Construction</a> · <a href="internal-ranks.pdf#page=11">Extra questions</a> · <a href="internal-ranks.pdf#page=4">Price bounds</a> · <a href="internal-ranks.pdf#page=4">Several scales</a> · <a href="internal-ranks.pdf#page=10">Completion</a> · <a href="src/lean/results.csv">Formal index</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

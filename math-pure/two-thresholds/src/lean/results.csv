@@ -1,0 +1,76 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Definition 3.3,3,Subadditive count of the two intersections,TwoThresholds.meet_charge,theorem,src/lean/TwoThresholds/Axes.lean,14,TwoThresholds
+Definition 3.3,3,Full rank forces a split into two disjoint intersections,TwoThresholds.full_meet,theorem,src/lean/TwoThresholds/Axes.lean,24,TwoThresholds
+Equation 14.3,14,Cost of a reference half in a modular rank lattice,TwoThresholds.common_reference,theorem,src/lean/TwoThresholds/Axes.lean,35,TwoThresholds
+Equation 8.1,7,Arithmetic of the ranks under annihilators,TwoThresholds.reflected_axes,theorem,src/lean/TwoThresholds/Axes.lean,44,TwoThresholds
+Lemma 7.1,6,Two idempotents with idempotent sum in characteristic two commute,TwoThresholds.pair_commute,theorem,src/lean/TwoThresholds/Axes.lean,50,TwoThresholds
+Lemma 14.1,13,Commutator identity used for the invariant kernel,TwoThresholds.kernel_invariant,theorem,src/lean/TwoThresholds/Axes.lean,58,TwoThresholds
+Equation 3.2,2,The two-slope family with parameter r,TwoThresholds.tail,definition,src/lean/TwoThresholds/Repair.lean,10,TwoThresholds
+Equation 4.1,3,Window cap on minus mass,TwoThresholds.cap,definition,src/lean/TwoThresholds/Repair.lean,12,TwoThresholds
+Equation 4.1,3,Gap of the two tail endpoints,TwoThresholds.gap,theorem,src/lean/TwoThresholds/Repair.lean,14,TwoThresholds
+Equation 3.2,2,Reflecting the old score,TwoThresholds.reflect,theorem,src/lean/TwoThresholds/Repair.lean,19,TwoThresholds
+Equation 5.1,4,Pointwise transport decomposition,TwoThresholds.charge,theorem,src/lean/TwoThresholds/Repair.lean,24,TwoThresholds
+Equation 5.2,4,Pair-sum equations for each odd word,TwoThresholds.half_window,theorem,src/lean/TwoThresholds/Repair.lean,30,TwoThresholds
+Equation 5.3,4,Window bound from total and charge below threshold,TwoThresholds.count_bound,theorem,src/lean/TwoThresholds/Repair.lean,36,TwoThresholds
+Equation 6.2,5,Probability vector realizing a prescribed conditional mean,TwoThresholds.clip_low,theorem,src/lean/TwoThresholds/Repair.lean,43,TwoThresholds
+Equation 6.2,5,Range and excess inequality for a three-point distribution,TwoThresholds.clip_high,theorem,src/lean/TwoThresholds/Repair.lean,57,TwoThresholds
+Equation 6.2,5,Mean interpolation under the excess bound,TwoThresholds.interpolation,theorem,src/lean/TwoThresholds/Repair.lean,66,TwoThresholds
+Equation 4.2,3,Criterion for the allowed interval to meet the stationary interval,TwoThresholds.common_range,theorem,src/lean/TwoThresholds/Repair.lean,74,TwoThresholds
+Equation 4.1,3,Exact violation at the median,TwoThresholds.median,theorem,src/lean/TwoThresholds/Repair.lean,85,TwoThresholds
+Equation 4.2,3,Endpoint mixture at all tail levels,TwoThresholds.mix_zero,theorem,src/lean/TwoThresholds/Repair.lean,89,TwoThresholds
+Equation 6.4,5,Difference up to the median,TwoThresholds.lower_piece,theorem,src/lean/TwoThresholds/Envelope.lean,10,TwoThresholds
+Equation 6.4,5,Difference above the median up to three quarters,TwoThresholds.middle_piece,theorem,src/lean/TwoThresholds/Envelope.lean,16,TwoThresholds
+Equation 6.4,5,Difference on the last interval,TwoThresholds.upper_piece,theorem,src/lean/TwoThresholds/Envelope.lean,22,TwoThresholds
+Equation 4.2,3,Sharp condition for all levels to meet the window bound,TwoThresholds.unit_threshold,theorem,src/lean/TwoThresholds/Envelope.lean,28,TwoThresholds
+Equation 6.3,5,First change in conditional counts,TwoThresholds.left_break,definition,src/lean/TwoThresholds/Envelope.lean,45,TwoThresholds
+Equation 6.3,5,Last change in conditional counts,TwoThresholds.right_break,definition,src/lean/TwoThresholds/Envelope.lean,46,TwoThresholds
+Equation 6.3,5,Admitted range of both cuts,TwoThresholds.breaks,theorem,src/lean/TwoThresholds/Envelope.lean,48,TwoThresholds
+Equation 6.1,5,Integrated mass of six-light windows,TwoThresholds.six_mass,theorem,src/lean/TwoThresholds/Envelope.lean,61,TwoThresholds
+Equation 6.1,5,Integrated mass of blank windows,TwoThresholds.dark_mass,theorem,src/lean/TwoThresholds/Envelope.lean,67,TwoThresholds
+Equation 6.4,5,Conditional probabilities on the extreme intervals,TwoThresholds.chances,theorem,src/lean/TwoThresholds/Envelope.lean,73,TwoThresholds
+Equation 6.4,5,Minus probabilities at each extreme,TwoThresholds.rates,theorem,src/lean/TwoThresholds/Envelope.lean,81,TwoThresholds
+Equation 6.3,5,"For positive excess, precisely the levels that violate the cap",TwoThresholds.active_window,theorem,src/lean/TwoThresholds/Envelope.lean,85,TwoThresholds
+Equation 5.1,4,Clipping attains the pointwise lower bound when the interval is ordered,TwoThresholds.clipped_minimum,theorem,src/lean/TwoThresholds/Envelope.lean,107,TwoThresholds
+Equation 6.4,5,Two joining identities for the piecewise tail,TwoThresholds.schedule_integrals,theorem,src/lean/TwoThresholds/Envelope.lean,119,TwoThresholds
+Equation 7.3,7,Four-term rank identity,TwoThresholds.four_terms,theorem,src/lean/TwoThresholds/Slots.lean,10,TwoThresholds
+Equation 7.3,7,Rank bound under the deletion and projection inequalities,TwoThresholds.rank_cost,theorem,src/lean/TwoThresholds/Slots.lean,16,TwoThresholds
+Equation 8.3,7,Linear slack bounds for the half,TwoThresholds.slack,theorem,src/lean/TwoThresholds/Slots.lean,22,TwoThresholds
+Equation 7.3,7,Ranks forced by saturation of the inequality,TwoThresholds.rigid_rank,theorem,src/lean/TwoThresholds/Slots.lean,31,TwoThresholds
+Equation 8.2,7,Pair-sum recovery of the private ranks,TwoThresholds.private_rank,theorem,src/lean/TwoThresholds/Slots.lean,40,TwoThresholds
+Equation 8.2,7,Source rank and remaining room in the target,TwoThresholds.residual,theorem,src/lean/TwoThresholds/Slots.lean,47,TwoThresholds
+Equation 4.3,3,Normalized signed test,TwoThresholds.facet,definition,src/lean/TwoThresholds/Slots.lean,51,TwoThresholds
+Equation 4.3,3,Each sloping inequality implies the scalar requirement,TwoThresholds.pentagon_le,theorem,src/lean/TwoThresholds/Slots.lean,53,TwoThresholds
+Equation 4.3,3,Coincidence on the diagonal boundary,TwoThresholds.equal_criteria,theorem,src/lean/TwoThresholds/Slots.lean,56,TwoThresholds
+Equation 4.3,3,Convex weights in the central triangle,TwoThresholds.upper_cone,theorem,src/lean/TwoThresholds/Slots.lean,59,TwoThresholds
+Equation 4.3,3,Convex weights near the horizontal axis,TwoThresholds.lower_cone,theorem,src/lean/TwoThresholds/Slots.lean,68,TwoThresholds
+Equation 10.1,9,Both gate masses from two nested restrictions,TwoThresholds.lift_tail,theorem,src/lean/TwoThresholds/Slots.lean,76,TwoThresholds
+Equation 10.2,10,Group recovery from any two entries,TwoThresholds.two_rows,theorem,src/lean/TwoThresholds/Slots.lean,81,TwoThresholds
+Equation 10.3,10,Any two vanishing columns eliminate the two pairs of inputs,TwoThresholds.two_columns,theorem,src/lean/TwoThresholds/Slots.lean,91,TwoThresholds
+Lemma 14.1,13,Two-term expansion of the idempotent error,TwoThresholds.perturbed_idempotent,theorem,src/lean/TwoThresholds/Stability.lean,11,TwoThresholds
+Equation 14.1,13,Total coding defect from the indicated rank charges,TwoThresholds.forbidden,theorem,src/lean/TwoThresholds/Stability.lean,16,TwoThresholds
+Equation 14.2,13,Average rank bound after restriction to good words,TwoThresholds.stable_price,theorem,src/lean/TwoThresholds/Stability.lean,22,TwoThresholds
+Equation 14.2,13,Replacing every half by a common half,TwoThresholds.shadow,theorem,src/lean/TwoThresholds/Stability.lean,27,TwoThresholds
+Equation 14.4,14,Solving the characteristic bound for the moving parameter,TwoThresholds.necessity,theorem,src/lean/TwoThresholds/Stability.lean,32,TwoThresholds
+Equation 13.3,12,Bounds on the two low totals from parity errors,TwoThresholds.imperfect_window,theorem,src/lean/TwoThresholds/Stability.lean,40,TwoThresholds
+Equation 13.4,12,Upper envelope with the explicit additive error,TwoThresholds.moving_tail,theorem,src/lean/TwoThresholds/Stability.lean,45,TwoThresholds
+Equation 12.3,12,Live-site defect from the two leader probabilities,TwoThresholds.leader_deficit,theorem,src/lean/TwoThresholds/Stability.lean,57,TwoThresholds
+Lemma 13.2,13,Endpoint shift allowed by a lower bound on the slack,TwoThresholds.smoothing,theorem,src/lean/TwoThresholds/Stability.lean,60,TwoThresholds
+§11,11,Scalar transition parameter,TwoThresholds.Reader.scalar,definition,src/lean/TwoThresholds/Examples.lean,16,TwoThresholds.All
+§11,11,Characteristic transition parameter,TwoThresholds.Reader.linear,definition,src/lean/TwoThresholds/Examples.lean,17,TwoThresholds.All
+§11,11,Lights in the top eight cards,TwoThresholds.Reader.top,definition,src/lean/TwoThresholds/Examples.lean,18,TwoThresholds.All
+§11,11,Mixture at one quarter,TwoThresholds.Reader.weight,definition,src/lean/TwoThresholds/Examples.lean,19,TwoThresholds.All
+§11,11,Number of private coordinates,TwoThresholds.Reader.privateSize,definition,src/lean/TwoThresholds/Examples.lean,20,TwoThresholds.All
+§11,11,Left side of the active characteristic inequality,TwoThresholds.Reader.value,definition,src/lean/TwoThresholds/Examples.lean,21,TwoThresholds.All
+§11,11,Scalar transition value,TwoThresholds.Reader.scalar_threshold,theorem,src/lean/TwoThresholds/Examples.lean,23,TwoThresholds.All
+§11,11,Characteristic transition value,TwoThresholds.Reader.linear_threshold,theorem,src/lean/TwoThresholds/Examples.lean,24,TwoThresholds.All
+§11,11,Total at the median,TwoThresholds.Reader.high_count,theorem,src/lean/TwoThresholds/Examples.lean,25,TwoThresholds.All
+§11,11,Mixture weight 19/20,TwoThresholds.Reader.share,theorem,src/lean/TwoThresholds/Examples.lean,26,TwoThresholds.All
+§11,11,Twenty-seven private coordinates,TwoThresholds.Reader.size,theorem,src/lean/TwoThresholds/Examples.lean,27,TwoThresholds.All
+§11,11,Value 21/4 at a quarter,TwoThresholds.Reader.violated,theorem,src/lean/TwoThresholds/Examples.lean,28,TwoThresholds.All
+§11,11,One quarter separates transitions,TwoThresholds.Reader.point,theorem,src/lean/TwoThresholds/Examples.lean,29,TwoThresholds.All
+§11,11,Difference of transition parameters,TwoThresholds.Reader.separation,theorem,src/lean/TwoThresholds/Examples.lean,30,TwoThresholds.All
+§11,11,Total of 56 upper coordinates,TwoThresholds.Reader.north,theorem,src/lean/TwoThresholds/Examples.lean,31,TwoThresholds.All
+§11,11,Two tight vertices,TwoThresholds.Reader.edge,theorem,src/lean/TwoThresholds/Examples.lean,32,TwoThresholds.All
+§11,11,First breakpoint at 9/10,TwoThresholds.Reader.first_cut,theorem,src/lean/TwoThresholds/Examples.lean,33,TwoThresholds.All
+§11,11,Last breakpoint at 9/10,TwoThresholds.Reader.last_cut,theorem,src/lean/TwoThresholds/Examples.lean,34,TwoThresholds.All
+§11,11,Entry into the smaller pentagon along r=3/4,TwoThresholds.Reader.chamber,theorem,src/lean/TwoThresholds/Examples.lean,35,TwoThresholds.All

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Can Three Promises Fit One Rank? · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="rank-prediction-companion.pdf">Companion <span>PDF</span></a>
+   <a href="rank-prediction.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="One unit"><span aria-hidden="true">01</span><b>One unit</b></a>
+ <a href="#boxes" title="Divide a unit"><span aria-hidden="true">02</span><b>Divide a unit</b></a>
+ <a href="#skip" title="Choose questions"><span aria-hidden="true">03</span><b>Choose questions</b></a>
+ <a href="#bill" title="Fixed lists"><span aria-hidden="true">04</span><b>Fixed lists</b></a>
+ <a href="#chart" title="Marked projections"><span aria-hidden="true">05</span><b>Marked projections</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening"><div class="opening-copy">
+ <p class="kicker">Absolute Shtuka Ω′ · Ranks of matrix pencils</p><h1 id="title">Can three predictions fit one law?</h1>
+ <p class="standfirst">A counter is hidden in one box. You may predict half in each box. Can these predictions come from a single way of dividing up one counter?</p><p class="guide-note">Start with three boxes, then try two. Next, leave a reading out and see who pays for a consistent answer.</p>
+ <div class="paths-in"><a href="#boxes">Divide the unit</a><a href="#skip">Skip a reading</a><a href="#bill">Price the extra promise</a></div></div>
+ <div class="first-instrument"><p class="caption">Three possible locations</p>
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 454 292" role="img" aria-labelledby="picture-name picture-alt">
+<title id="picture-name">Three halves exceed the mass budget</title>
+<desc id="picture-alt">The first line spends half a unit in each of three boxes. The second fits the budget with one third in each box.</desc>
+<rect width="454" height="292" rx="9" fill="#15374b"/>
+<text x="24" y="30" fill="#e6f5ff" font-family="system-ui,sans-serif" font-size="20" text-anchor="start">Two ways to predict losses</text>
+<text x="24" y="61" fill="#92dbcb" font-family="system-ui,sans-serif" font-size="16" text-anchor="start">1. Choose each number separately</text>
+<text x="24" y="173" fill="#92dbcb" font-family="system-ui,sans-serif" font-size="16" text-anchor="start">2. Split one unit between all boxes</text>
+<rect x="24" y="78" width="126" height="45" rx="4" fill="#345368" />
+<rect x="24" y="78" width="63" height="45" rx="4" fill="#ffc681" />
+<text x="55" y="107" fill="#15374b" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">1/2</text>
+<text x="87" y="143" fill="#dceeff" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">Box 0</text>
+<rect x="24" y="188" width="126" height="45" rx="4" fill="#345368" />
+<rect x="24" y="188" width="42" height="45" rx="4" fill="#93dfd1" />
+<text x="45" y="217" fill="#15374b" font-family="system-ui,sans-serif" font-size="16" text-anchor="middle">1/3</text>
+<rect x="162" y="78" width="126" height="45" rx="4" fill="#345368" />
+<rect x="162" y="78" width="63" height="45" rx="4" fill="#ffc681" />
+<text x="193" y="107" fill="#15374b" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">1/2</text>
+<text x="225" y="143" fill="#dceeff" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">Box 1</text>
+<rect x="162" y="188" width="126" height="45" rx="4" fill="#345368" />
+<rect x="162" y="188" width="42" height="45" rx="4" fill="#93dfd1" />
+<text x="183" y="217" fill="#15374b" font-family="system-ui,sans-serif" font-size="16" text-anchor="middle">1/3</text>
+<rect x="300" y="78" width="126" height="45" rx="4" fill="#345368" />
+<rect x="300" y="78" width="63" height="45" rx="4" fill="#ffc681" />
+<text x="331" y="107" fill="#15374b" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">1/2</text>
+<text x="363" y="143" fill="#dceeff" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">Box 2</text>
+<rect x="300" y="188" width="126" height="45" rx="4" fill="#345368" />
+<rect x="300" y="188" width="42" height="45" rx="4" fill="#93dfd1" />
+<text x="321" y="217" fill="#15374b" font-family="system-ui,sans-serif" font-size="16" text-anchor="middle">1/3</text>
+<text x="24" y="268" fill="#fff" font-family="system-ui,sans-serif" font-size="16" text-anchor="start">The top line would spend one and a half units.</text>
+</svg>
+ <p>Each bar has room for one unit. Coloured portions are the predicted losses.</p></div>
+ </div>
+</section>
+<section id="boxes" tabindex="-1">
+ <h2>What makes the third promise expensive?</h2>
+ <p>On a scalar test x − i, rank is zero exactly when the hidden number is i. Look at the loss, one minus the rank. It is one at the hidden index and zero at the others. An output law may mix those cases, with at most one unit to distribute.</p><table><caption>Make a prediction before changing the box count</caption><thead><tr><th>Boxes</th><th>Separate error</th><th>Best law error</th></tr></thead><tbody><tr><td>2</td><td>1/2</td><td>1/2</td></tr><tr><td>3</td><td>1/2</td><td>2/3</td></tr><tr><td>4</td><td>1/2</td><td>3/4</td></tr></tbody></table><div class="split"><div class="live adjust"><label for="choices">Number of boxes <output id="choicesVal">3</output></label><input type="range" id="choices" min="2" max="12" step="1" value="3"><div class="presets"><button type="button" id="two">Two choices</button> <button type="button" id="three">Three choices</button></div></div><div class="live note account" aria-live="polite"><p id="budget"></p><p id="best"></p></div></div><p>At least one box gets at most the average share. If that is the true box, the shortfall is at least one minus that share. Equal shares attain the bound.</p><p>Ask for the rank of [x − 1] in the three-box game. A reply of 1 rules out box 1. Put half the counter in box 0, none in box 1 and half in box 2. The worst error is now 1/2. A reply of 0 would identify the box and make exact prediction possible.</p>
+<div class="live controls">
+<h3>Play with a single counter</h3>
+<p>Type shares such as 1/3, 0 or 0.25. A leftover share predicts zero loss at every box. A friend can choose the hidden box before play. The score uses only the replies you buy, even if you have seen the secret.</p>
+<details><summary>Set the hidden box</summary><label for="secret">Hidden index </label><select id="secret"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option></select><p>Changing the index clears all purchases. A new box count starts a fresh game.</p></details>
+<div class="presets"><button id="halves" type="button">Try halves</button><button id="shareBest" type="button">Split among survivors</button><button id="wipe" type="button">Clear purchases</button></div>
+<div class="boxlist"><div class="trade" id="box0"><label for="share0">Box 0</label><input id="share0" type="text" maxlength="48" autocapitalize="off" spellcheck="false" autocomplete="off"><button id="ask0" type="button" aria-label="Buy the answer for box 0">Buy · 1</button><span id="reply0"></span></div><div class="trade" id="box1"><label for="share1">Box 1</label><input id="share1" type="text" maxlength="48" autocapitalize="off" spellcheck="false" autocomplete="off"><button id="ask1" type="button" aria-label="Buy the answer for box 1">Buy · 1</button><span id="reply1"></span></div><div class="trade" id="box2"><label for="share2">Box 2</label><input id="share2" type="text" maxlength="48" autocapitalize="off" spellcheck="false" autocomplete="off"><button id="ask2" type="button" aria-label="Buy the answer for box 2">Buy · 1</button><span id="reply2"></span></div><div class="trade" id="box3"><label for="share3">Box 3</label><input id="share3" type="text" maxlength="48" autocapitalize="off" spellcheck="false" autocomplete="off"><button id="ask3" type="button" aria-label="Buy the answer for box 3">Buy · 1</button><span id="reply3"></span></div><div class="trade" id="box4"><label for="share4">Box 4</label><input id="share4" type="text" maxlength="48" autocapitalize="off" spellcheck="false" autocomplete="off"><button id="ask4" type="button" aria-label="Buy the answer for box 4">Buy · 1</button><span id="reply4"></span></div><div class="trade" id="box5"><label for="share5">Box 5</label><input id="share5" type="text" maxlength="48" autocapitalize="off" spellcheck="false" autocomplete="off"><button id="ask5" type="button" aria-label="Buy the answer for box 5">Buy · 1</button><span id="reply5"></span></div><div class="trade" id="box6"><label for="share6">Box 6</label><input id="share6" type="text" maxlength="48" autocapitalize="off" spellcheck="false" autocomplete="off"><button id="ask6" type="button" aria-label="Buy the answer for box 6">Buy · 1</button><span id="reply6"></span></div><div class="trade" id="box7"><label for="share7">Box 7</label><input id="share7" type="text" maxlength="48" autocapitalize="off" spellcheck="false" autocomplete="off"><button id="ask7" type="button" aria-label="Buy the answer for box 7">Buy · 1</button><span id="reply7"></span></div><div class="trade" id="box8"><label for="share8">Box 8</label><input id="share8" type="text" maxlength="48" autocapitalize="off" spellcheck="false" autocomplete="off"><button id="ask8" type="button" aria-label="Buy the answer for box 8">Buy · 1</button><span id="reply8"></span></div><div class="trade" id="box9"><label for="share9">Box 9</label><input id="share9" type="text" maxlength="48" autocapitalize="off" spellcheck="false" autocomplete="off"><button id="ask9" type="button" aria-label="Buy the answer for box 9">Buy · 1</button><span id="reply9"></span></div><div class="trade" id="box10"><label for="share10">Box 10</label><input id="share10" type="text" maxlength="48" autocapitalize="off" spellcheck="false" autocomplete="off"><button id="ask10" type="button" aria-label="Buy the answer for box 10">Buy · 1</button><span id="reply10"></span></div><div class="trade" id="box11"><label for="share11">Box 11</label><input id="share11" type="text" maxlength="48" autocapitalize="off" spellcheck="false" autocomplete="off"><button id="ask11" type="button" aria-label="Buy the answer for box 11">Buy · 1</button><span id="reply11"></span></div></div>
+<div class="note" aria-live="polite"><p id="transcript"></p><p id="totalShare"></p><p id="myRisk"></p><p id="bestNow"></p></div></div><p><a href="rank-prediction-companion.pdf#page=1">Companion</a> · <a href="rank-prediction.pdf#page=7">Lower bound</a></p>
+</section>
+<section id="skip" tabindex="-1">
+ <h2>Can you skip step five?</h2>
+ <p>A single block has a length and an active mass. The reading at step j is the mass times the smaller of one and j divided by the length. The unused mass never causes a loss. Step j costs j. Check the error <em>after</em> dividing by j.</p><table><caption>A block of length 5 and mass 5/8, with scale 16</caption><thead><tr><th>Power</th><th>Loss</th><th>Completed</th><th>Error after division</th></tr></thead><tbody><tr><td>4</td><td>8/16</td><td>8/16</td><td>0</td></tr><tr><td>5</td><td>10/16</td><td>9/16</td><td>1/80</td></tr><tr><td>6</td><td>10/16</td><td>10/16</td><td>0</td></tr></tbody></table><p>Only the purchased values guide the next question. For scale D, stop when the last slope s is at most 1/D. Otherwise divide the last position j by 2Ds − 1 and round up. Move ahead by that many steps unless you would pass D. At step four the jump is two. The price is 1 + 2 + 3 + 4 + 6 = 16. The graph also shows the unused answers so you can check the result.</p><div class="split"><div class="live adjust"><label for="scale">Scale D <output id="scaleVal">16</output></label><input type="range" id="scale" min="8" max="64" step="1" value="16"><label for="block">Hidden length <output id="blockVal">5</output></label><input type="range" id="block" min="1" max="32" step="1" value="5"><label for="unit">Active eighths <output id="unitVal">5</output></label><input type="range" id="unit" min="1" max="8" step="1" value="5"><label for="power">Inspect power <output id="powerVal">5</output></label><input type="range" id="power" min="1" max="32" step="1" value="5"><div class="presets"><button type="button" id="sample">Skip five</button> <button type="button" id="flat">Stop at one</button> <button type="button" id="longer">Length six</button></div></div><div class="live note account" aria-live="polite"><p id="bought"></p><p id="gapvalue"></p><p id="gaperr"></p></div></div><div class="live account"><svg class="sparse" viewBox="0 0 420 190" role="img" aria-label="The hidden loss, its chords and paid readings. Detailed readings follow."><path d="M20 19 V159 H400" stroke="#7895a0" fill="none"/><rect id="pointer" width="4" height="151" x="0" y="14" fill="#cb713b" opacity="0.35"/><polyline id="linetruth" stroke="#b94c1d" stroke-width="4" fill="none"/><polyline id="lineest" fill="none" stroke="#138175" stroke-width="3" stroke-dasharray="8 4"/><g id="paidKnots"></g><g fill="#304958" font-size="13"><text x="6" y="23">1</text><text x="12" y="179">0</text><text x="200" y="179" text-anchor="middle">Power</text><text x="400" y="179" id="lastTick" text-anchor="end"></text></g></svg><p>Solid orange shows the hidden loss. The dashed line fills in gaps between the paid dots. The vertical stripe marks the power you inspect.</p></div><p>Try length six instead of five. The slope changes, so the fifth step can now be purchased. A late bend in an unobserved gap is the source of the error.</p><p><a href="rank-prediction.pdf#page=8">Jump formula</a> · <a href="rank-prediction.pdf#page=8">Paying for a sudden slope drop</a> · <a href="rank-prediction-companion.pdf#page=3">Worked example</a></p>
+</section>
+<section id="bill" tabindex="-1">
+ <h2>When does seven become twenty-three?</h2>
+ <p>Make a new plan, fixed before any answers. Here the tolerance is 1/32. At one linear factor choose reciprocal nodes 1/4, 1/2 and 1. The price is 4 + 2 + 1 = 7. A degree d between 16 and 31 can be left unmeasured for separate forecasts. A law on the generic transcript needs at least 1 − d/32 in reserve for each such possibility.</p><table><caption>Degree 16. Every omitted factor needs half a unit.</caption><thead><tr><th>Alternatives</th><th>Omitted</th><th>Numerical</th><th>Coherent</th></tr></thead><tbody><tr><td>2</td><td>2</td><td>7</td><td>7</td></tr><tr><td>3</td><td>2</td><td>7</td><td>23</td></tr><tr><td>4</td><td>2</td><td>7</td><td>39</td></tr></tbody></table><div class="split"><div class="live adjust"><label for="large">Additional factors <output id="largeVal">3</output></label><input type="range" id="large" min="0" max="12" step="1" value="3"><label for="degree">Common degree <output id="degreeVal">16</output></label><input type="range" id="degree" min="16" max="31" step="1" value="16"><div class="presets"><button type="button" id="free">Two fit</button> <button type="button" id="third">Try three</button> <button type="button" id="cheap">Raise the degree</button></div></div><div class="live note account" aria-live="polite"><p id="firstbuy"></p><p id="spend"></p><p id="premium"></p><p id="charged"></p></div></div><p>Why can a higher degree make the whole bill smaller? Division by width permits a larger absolute error at that factor. On measured inputs there is another challenge. Sharing the mass at zero among several unresolved gaps must leave enough to pay the omitted factors. The article proves the reservation formula. The reference program checks actual mixtures, including one where equality holds.</p><p><a href="rank-prediction-companion.pdf#page=4">Tight case</a> · <a href="rank-prediction.pdf#page=12">Exact surcharge</a> · <a href="rank-prediction.pdf#page=11">Shared reserve</a></p>
+</section>
+<section id="chart" tabindex="-1">
+ <h2>A rank that the arithmetic chart fixes</h2>
+ <p>Two complementary cuts in Ω′ split each vector into two parts. Two such projections in succession, from the four cuts in the article, give a map T. Requiring the same splittings on every prime reduction limits which roots can occur with positive mass. This is where the geometry constrains the rank experiment.</p><p>For a triangle with two weights 1 and one weight t, the reduced determinant is 1 + 2t. Its only zero is −1/2. A positive-weight expression with the marked operator T therefore keeps rank two. More generally the common kernel counts components, including isolated vertices.</p><div class="split"><div class="live adjust"><label for="edges">Graph setting <output id="edgesVal">2</output></label><input type="range" id="edges" min="0" max="2" step="1" value="2"><div class="presets"><button type="button" id="connected">One of each</button> <button type="button" id="isolated">Isolate a vertex</button> <button type="button" id="ones">Two ordinary edges</button></div></div><div class="live note account" aria-live="polite"><p id="links"></p><p id="force"></p></div></div><p>On three vertices, two different edges give rank two. One surviving edge gives rank one. The graph calculation does not prove that every proposed primary law is realized in Ω′. The lower cost bounds concern abstract ranks.</p><p><a href="rank-prediction.pdf#page=17">Chart and projection</a> · <a href="rank-prediction.pdf#page=17">Kernel theorem</a> · <a href="rank-prediction.pdf#page=18">Limits</a> · <a href="src/python/reference.py">Python checks</a> · <a href="src/lean/results.csv">Lean index</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

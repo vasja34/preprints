@@ -1,0 +1,87 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Equation 3.1,2,"Contraction, reference cuts and sector ranks in a modular lattice",HiddenBoxes.increment,theorem,src/lean/HiddenBoxes/Rank.lean,14,HiddenBoxes
+Equation 10.1,7,Bound on a triple meet by three losses on one reference cut,HiddenBoxes.reference,theorem,src/lean/HiddenBoxes/Rank.lean,21,HiddenBoxes
+§10.2,8,Complementarity of disjoint half-rank cuts,HiddenBoxes.pair_complement,theorem,src/lean/HiddenBoxes/Rank.lean,30,HiddenBoxes
+Equation 10.3,8,Half-rank sector identity before addition of independent coordinates,HiddenBoxes.gate,definition,src/lean/HiddenBoxes/Rank.lean,40,HiddenBoxes
+Equation 10.3,8,Half-rank sector identity before addition of independent coordinates,HiddenBoxes.bitValue,definition,src/lean/HiddenBoxes/Rank.lean,43,HiddenBoxes
+Equation 10.3,8,Half-rank sector identity before addition of independent coordinates,HiddenBoxes.exclusions,theorem,src/lean/HiddenBoxes/Rank.lean,45,HiddenBoxes
+Equation 10.3,8,Half-rank sector identity before addition of independent coordinates,HiddenBoxes.sector_identity,theorem,src/lean/HiddenBoxes/Rank.lean,57,HiddenBoxes
+Equation 5.3,4,Eight signed corners and lower bounds with fixed boundary values,HiddenBoxes.Table,definition,src/lean/HiddenBoxes/Boxes.lean,10,HiddenBoxes
+Equation 5.3,4,Eight signed corners and lower bounds with fixed boundary values,HiddenBoxes.Span,inductive,src/lean/HiddenBoxes/Boxes.lean,13,HiddenBoxes
+Equation 5.3,4,Eight signed corners and lower bounds with fixed boundary values,HiddenBoxes.width,definition,src/lean/HiddenBoxes/Boxes.lean,20,HiddenBoxes
+Equation 5.3,4,Eight signed corners and lower bounds with fixed boundary values,HiddenBoxes.ends,definition,src/lean/HiddenBoxes/Boxes.lean,21,HiddenBoxes
+Equation 5.3,4,Eight signed corners and lower bounds with fixed boundary values,HiddenBoxes.box,definition,src/lean/HiddenBoxes/Boxes.lean,23,HiddenBoxes
+Equation 5.3,4,Eight signed corners and lower bounds with fixed boundary values,HiddenBoxes.increasing,definition,src/lean/HiddenBoxes/Boxes.lean,27,HiddenBoxes
+Equation 5.3,4,Eight signed corners and lower bounds with fixed boundary values,HiddenBoxes.admissible,definition,src/lean/HiddenBoxes/Boxes.lean,29,HiddenBoxes
+Equation 5.3,4,Eight signed corners and lower bounds with fixed boundary values,HiddenBoxes.sixteen,theorem,src/lean/HiddenBoxes/Boxes.lean,31,HiddenBoxes
+Equation 5.3,4,Eight signed corners and lower bounds with fixed boundary values,HiddenBoxes.agrees,definition,src/lean/HiddenBoxes/Boxes.lean,33,HiddenBoxes
+Equation 5.3,4,Eight signed corners and lower bounds with fixed boundary values,HiddenBoxes.close,definition,src/lean/HiddenBoxes/Boxes.lean,37,HiddenBoxes
+Equation 5.3,4,Eight signed corners and lower bounds with fixed boundary values,HiddenBoxes.lower_in_range,theorem,src/lean/HiddenBoxes/Boxes.lean,40,HiddenBoxes
+Equation 5.3,4,Eight signed corners and lower bounds with fixed boundary values,HiddenBoxes.upper_in_range,theorem,src/lean/HiddenBoxes/Boxes.lean,41,HiddenBoxes
+Equation 5.3,4,Eight signed corners and lower bounds with fixed boundary values,HiddenBoxes.width_pos,theorem,src/lean/HiddenBoxes/Boxes.lean,43,HiddenBoxes
+Equation 5.3,4,Eight signed corners and lower bounds with fixed boundary values,HiddenBoxes.ends_pos,theorem,src/lean/HiddenBoxes/Boxes.lean,44,HiddenBoxes
+Equation 5.3,4,Eight signed corners and lower bounds with fixed boundary values,HiddenBoxes.single_bound,theorem,src/lean/HiddenBoxes/Boxes.lean,46,HiddenBoxes
+Equation 5.3,4,Supremum error controls any negative box increment,HiddenBoxes.fraction_box,theorem,src/lean/HiddenBoxes/Boxes.lean,54,HiddenBoxes
+Equation 5.3,4,Eight signed corners and lower bounds with fixed boundary values,HiddenBoxes.box_separable,theorem,src/lean/HiddenBoxes/Boxes.lean,79,HiddenBoxes
+Equation 6.1,5,Uniform extension error between comparable grid points,HiddenBoxes.grid_interval,theorem,src/lean/HiddenBoxes/Boxes.lean,87,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.before,definition,src/lean/HiddenBoxes/Costs.lean,11,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.before_mono,theorem,src/lean/HiddenBoxes/Costs.lean,13,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.before_left,theorem,src/lean/HiddenBoxes/Costs.lean,29,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.before_right,theorem,src/lean/HiddenBoxes/Costs.lean,31,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.L,definition,src/lean/HiddenBoxes/Costs.lean,34,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.H,definition,src/lean/HiddenBoxes/Costs.lean,35,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.R,definition,src/lean/HiddenBoxes/Costs.lean,37,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.D,definition,src/lean/HiddenBoxes/Costs.lean,39,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.donor,definition,src/lean/HiddenBoxes/Costs.lean,40,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.S,definition,src/lean/HiddenBoxes/Costs.lean,41,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.high,definition,src/lean/HiddenBoxes/Costs.lean,42,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.shift,definition,src/lean/HiddenBoxes/Costs.lean,46,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.read_low,theorem,src/lean/HiddenBoxes/Costs.lean,48,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.read_high,theorem,src/lean/HiddenBoxes/Costs.lean,51,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.read_spare,theorem,src/lean/HiddenBoxes/Costs.lean,54,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.Slice,inductive,src/lean/HiddenBoxes/Costs.lean,58,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.allocate,theorem,src/lean/HiddenBoxes/Costs.lean,66,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.ramp,definition,src/lean/HiddenBoxes/Costs.lean,84,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.ramp_part,theorem,src/lean/HiddenBoxes/Costs.lean,86,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.ramp_ord,theorem,src/lean/HiddenBoxes/Costs.lean,98,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.ramps,theorem,src/lean/HiddenBoxes/Costs.lean,108,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.sigma_size,theorem,src/lean/HiddenBoxes/Costs.lean,122,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.triple,theorem,src/lean/HiddenBoxes/Costs.lean,128,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.mass,theorem,src/lean/HiddenBoxes/Costs.lean,134,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.raw,definition,src/lean/HiddenBoxes/Costs.lean,171,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.fixed,definition,src/lean/HiddenBoxes/Costs.lean,172,HiddenBoxes
+Proposition 12.1,11,Nonnegative increment on every real box in the probability cube,HiddenBoxes.nonnegative,theorem,src/lean/HiddenBoxes/Costs.lean,175,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.high_reading,theorem,src/lean/HiddenBoxes/Costs.lean,182,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.at_end,theorem,src/lean/HiddenBoxes/Costs.lean,193,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.exact_pairs,theorem,src/lean/HiddenBoxes/Costs.lean,196,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.price,definition,src/lean/HiddenBoxes/Costs.lean,200,HiddenBoxes
+Proposition 12.1,11,Sharp cumulative loss with all pair boundaries fixed,HiddenBoxes.attained,theorem,src/lean/HiddenBoxes/Costs.lean,202,HiddenBoxes
+Proposition 12.1,11,Sharp cumulative loss with all pair boundaries fixed,HiddenBoxes.optimal,theorem,src/lean/HiddenBoxes/Costs.lean,208,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.pair_product,theorem,src/lean/HiddenBoxes/Costs.lean,217,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.at_zero,theorem,src/lean/HiddenBoxes/Costs.lean,225,HiddenBoxes
+Proposition 12.1,11,"Three-dimensional correction, error price and unchanged pairs",HiddenBoxes.grounded,theorem,src/lean/HiddenBoxes/Costs.lean,228,HiddenBoxes
+Equation 10.4,9,Pointwise test for a product and an interior transition,HiddenBoxes.score,definition,src/lean/HiddenBoxes/Noise.lean,10,HiddenBoxes
+Equation 10.4,9,Pointwise test for a product and an interior transition,HiddenBoxes.two_negative,theorem,src/lean/HiddenBoxes/Noise.lean,12,HiddenBoxes
+Equation 10.4,9,Pointwise test for a product and an interior transition,HiddenBoxes.sign_test,theorem,src/lean/HiddenBoxes/Noise.lean,20,HiddenBoxes
+Equation 10.4,9,Diagonal sign criterion under uniform bounds,HiddenBoxes.diagonal_test,theorem,src/lean/HiddenBoxes/Noise.lean,41,HiddenBoxes
+§12,11,Algebraic thresholds given the two bounds on the translated profile,HiddenBoxes.first_bracket,theorem,src/lean/HiddenBoxes/Noise.lean,66,HiddenBoxes
+§12,11,Algebraic thresholds given the two bounds on the translated profile,HiddenBoxes.second_bracket,theorem,src/lean/HiddenBoxes/Noise.lean,75,HiddenBoxes
+Equation 7.3,6,Sufficient bound on derivative errors in the cutoff,HiddenBoxes.cut_margin,theorem,src/lean/HiddenBoxes/Noise.lean,82,HiddenBoxes
+Equation 11.4,10,Necessary scalar estimate with an explicit cubic remainder,HiddenBoxes.tilt_sum,theorem,src/lean/HiddenBoxes/Noise.lean,90,HiddenBoxes
+Theorem 4.1,3,Range and accuracy conclusions from matching analytic inequalities,HiddenBoxes.Bounds,inductive,src/lean/HiddenBoxes/Limits.lean,15,HiddenBoxes
+Theorem 4.1,3,Range and accuracy conclusions from matching analytic inequalities,HiddenBoxes.scaled,theorem,src/lean/HiddenBoxes/Limits.lean,22,HiddenBoxes
+Theorem 4.1,3,Range and accuracy conclusions from matching analytic inequalities,HiddenBoxes.finite_prices,theorem,src/lean/HiddenBoxes/Limits.lean,50,HiddenBoxes
+Theorem 4.2,4,Conditional range and logarithmic cost with the prescribed scale,HiddenBoxes.escape_prices,theorem,src/lean/HiddenBoxes/Limits.lean,55,HiddenBoxes
+§12.2,11,Four displayed corner values of the exact interior table,HiddenBoxes.Reader.hand,theorem,src/lean/HiddenBoxes/Examples.lean,11,HiddenBoxes.All
+§12.2,11,Exact controls for the reader,HiddenBoxes.Reader.positive,definition,src/lean/HiddenBoxes/Examples.lean,15,HiddenBoxes.All
+§12.2,11,Exact controls for the reader,HiddenBoxes.Reader.negative,definition,src/lean/HiddenBoxes/Examples.lean,16,HiddenBoxes.All
+§12.2,11,Exact controls for the reader,HiddenBoxes.Reader.signed,definition,src/lean/HiddenBoxes/Examples.lean,17,HiddenBoxes.All
+§12.2,11,Exact controls for the reader,HiddenBoxes.Reader.price,definition,src/lean/HiddenBoxes/Examples.lean,18,HiddenBoxes.All
+§12.2,11,Exact controls for the reader,HiddenBoxes.Reader.plus_total,theorem,src/lean/HiddenBoxes/Examples.lean,20,HiddenBoxes.All
+§12.2,11,Exact controls for the reader,HiddenBoxes.Reader.minus_total,theorem,src/lean/HiddenBoxes/Examples.lean,21,HiddenBoxes.All
+§12.2,11,Exact controls for the reader,HiddenBoxes.Reader.defect,theorem,src/lean/HiddenBoxes/Examples.lean,22,HiddenBoxes.All
+§12.2,11,Exact controls for the reader,HiddenBoxes.Reader.pair_failed,theorem,src/lean/HiddenBoxes/Examples.lean,23,HiddenBoxes.All
+§12.2,11,Exact controls for the reader,HiddenBoxes.Reader.interior,theorem,src/lean/HiddenBoxes/Examples.lean,24,HiddenBoxes.All
+§12.2,11,Exact controls for the reader,HiddenBoxes.Reader.boundary,theorem,src/lean/HiddenBoxes/Examples.lean,25,HiddenBoxes.All
+§12.2,11,Exact controls for the reader,HiddenBoxes.Reader.incomplete,theorem,src/lean/HiddenBoxes/Examples.lean,27,HiddenBoxes.All
+§12.2,11,Exact controls for the reader,HiddenBoxes.Reader.calibration,theorem,src/lean/HiddenBoxes/Examples.lean,29,HiddenBoxes.All

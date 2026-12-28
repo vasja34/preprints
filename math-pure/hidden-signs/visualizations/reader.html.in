@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Can Every Small Laboratory Be Right? · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="hidden-signs-companion.pdf">Companion <span>PDF</span></a>
+   <a href="hidden-signs.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="The fourth link"><span aria-hidden="true">01</span><b>The fourth link</b></a>
+ <a href="#vote" title="Try a signing"><span aria-hidden="true">02</span><b>Try a signing</b></a>
+ <a href="#choose" title="Spend a third row"><span aria-hidden="true">03</span><b>Spend a third row</b></a>
+ <a href="#board" title="Nine squares"><span aria-hidden="true">04</span><b>Nine squares</b></a>
+ <a href="#scale" title="How many rows?"><span aria-hidden="true">05</span><b>How many rows?</b></a>
+ <a href="#limits" title="What the tests show"><span aria-hidden="true">06</span><b>What the tests show</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+ <div class="opening-copy">
+ <p class="kicker">Absolute Shtuka Ω′ · Factorization of local laws</p>
+ <h1 id="title">Three promises force the fourth</h1>
+ <p class="standfirst">Each laboratory gives three readings. On each link the two laboratories report the product of all six signs. Can one joint experiment keep all four promises?</p>
+ <p class="guide-note">Take away one laboratory and every remaining promise can hold. Delete one reading on a link and its other five are independent. Try to assign the four products before looking at the price.</p>
+ <div class="paths-in"><a href="#vote">Test the square</a><a href="#board">Play the board</a></div>
+ </div>
+ <div class="first-instrument"><p class="caption">Opening example · One negative link</p>
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 454 292" role="img" aria-labelledby="picture-name picture-alt">
+<title id="picture-name">A square with one negative link</title>
+<desc id="picture-alt">A, B, C and D are the four laboratories. Three solid positive links demand equality and one dashed negative link between D and A demands opposite signs.</desc>
+<rect width="454" height="292" rx="9" fill="#15374b"/>
+<path d="M95 62H359V230H95" stroke="#a9e5db" stroke-width="6" fill="none"/>
+<path d="M95 230V62" stroke="#ffd599" stroke-width="6" stroke-dasharray="13 9" fill="none"/>
+<g fill="#f4f8fb" stroke="#a9e5db" stroke-width="2">
+<circle cx="95" cy="62" r="30"/><circle cx="359" cy="62" r="30"/><circle cx="359" cy="230" r="30"/><circle cx="95" cy="230" r="30"/>
+</g>
+<g font-family="sans-serif" text-anchor="middle" font-size="26" font-weight="700" fill="#15374b">
+<text x="95" y="71">A</text><text x="359" y="71">B</text><text x="359" y="239">C</text><text x="95" y="239">D</text>
+<g font-size="32" fill="#a9e5db"><text x="227" y="47">+</text><text x="390" y="157">+</text><text x="227" y="266">+</text></g>
+<text x="61" y="157" fill="#ffd599" font-size="32">−</text>
+<g font-weight="400" font-size="18" fill="#fff"><text x="227" y="134">Four promises</text><text x="227" y="161">Product = −1</text></g>
+</g></svg>
+ <p>Solid + asks for equal products. Dashed − asks for opposite products.</p></div>
+ </div>
+</section>
+<section id="vote" tabindex="-1">
+ <h2>Can you satisfy every link?</h2>
+ <p>Change a laboratory product with its button. Count the failures. Then remove the conflict by making DA positive. The same link choice also updates the colour experiment below.</p>
+ <div class="split"><div class="live adjust">
+ <div class="signs"><button type="button" id="flipA">A</button><button type="button" id="flipB">B</button><button type="button" id="flipD">D</button><button type="button" id="flipC">C</button></div>
+ <div class="presets"><button type="button" id="oddOn">DA negative</button> <button type="button" id="oddOff">DA positive</button></div></div>
+ <div class="live note account" aria-live="polite"><p id="demands"></p><p id="miss"></p><p id="cost"></p></div></div>
+ <p>The product of all four actual link signs is + because each laboratory is counted twice. One requested minus forces at least one failure. Spread the single failure uniformly over the four links. The largest chance of failure is then 1/4, the best possible price. If only upper thresholds are tested and all smaller marginals are fixed, the price drops to 1/128.</p>
+</section>
+<section id="choose" tabindex="-1">
+ <h2>How three rows hide an interaction</h2>
+ <p>In each row, each laboratory chooses one of three half-rank cuts in Ω′. Equal colours give the same sign on a link. Distinct colours are complementary on that link. A mask records 0 for agreement, 1 for disagreement. Its parity gives the requested product.</p>
+ <p><strong>The rejected attempt.</strong> With one negative link, that link must disagree in one of two rows. Each positive link changes in both or neither. A cycle cannot have only one change. Thus at least two positive links must change twice, although the required mean is only 3/2.</p>
+ <div class="split"><div class="live adjust">
+ <label for="ticket">Selector draw <output id="ticketN"></output></label><input type="range" min="0" max="47" step="1" value="0" id="ticket">
+ <label for="link">Inspect link <output id="linkname"></output></label><input type="range" min="0" max="3" step="1" value="0" id="link">
+ <div class="presets"><button type="button" id="startDraw">First draw</button> <button type="button" id="reverseRows">Swap first rows</button> <button type="button" id="endDraw">Last draw</button></div></div>
+ <div class="live note account" aria-live="polite">
+ <p id="columns"></p><p class="orbit" id="row1"></p><p class="orbit" id="row2"></p><p class="orbit" id="row3"></p><p id="mask"></p><p id="freq"></p></div></div>
+ <table><caption>Hand check · First draw with DA negative, columns ordered D, A, B, C</caption>
+ <thead><tr><th>Row</th><th>D</th><th>A</th><th>B</th><th>C</th></tr></thead>
+ <tbody><tr><td>First</td><td>2</td><td>2</td><td>0</td><td>1</td></tr>
+ <tr><td>Next</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+ <tr><td>Last</td><td>0</td><td>1</td><td>0</td><td>1</td></tr></tbody></table>
+ <p>DA reads 001. Each other link reads 101. Every link needs four possible masks, twelve times apiece in 48 draws. The first two rows distribute the masks. The last row corrects their parity. With DA positive all four links must be even. Draw two independent fair bits, alternate between zero and each bit around the square, then alternate between zero and their XOR. Each link receives all four even masks equally often.</p>
+</section>
+<section id="board" tabindex="-1">
+ <h2>A bound from nine squares</h2>
+ <p>Each board square holds a sign. Toggle any of the nine signs. The smaller number beside it is the signed sum of its four neighbours. Add the two horizontal neighbours, then subtract the two vertical ones. Predict the sum at the centre before changing a corner.</p>
+ <div class="split"><div class="live adjust"><div class="cells"><button type="button" id="cell0">+</button><button type="button" id="cell1">+</button><button type="button" id="cell2">+</button><button type="button" id="cell3">+</button><button type="button" id="cell4">+</button><button type="button" id="cell5">+</button><button type="button" id="cell6">+</button><button type="button" id="cell7">+</button><button type="button" id="cell8">+</button></div>
+ <div class="presets"><button type="button" id="marks">Last row −</button> <button type="button" id="vertical">Last column −</button> <button type="button" id="clearMarks">All plus</button> <button type="button" id="checker">Alternate</button></div>
+ </div><div class="live note account" aria-live="polite"><p id="centre"></p><p id="respond"></p><p id="bias"></p><p id="energy"></p></div></div>
+ <p>With a negative last row the sums are 2, 2 and −4 in successive rows. Matching the signs gives (6 × 2 + 3 × 4)/36 = 2/3. With a negative last column the same signing scores −2/3. Reversing the answering signs restores 2/3.</p>
+ <p><strong>Two boards together.</strong> Two separate answers give (2/3)² = 4/9. Add the two row numbers modulo three, starting at zero. Put a minus precisely on residue 2. This single strategy reaches 1/2. The article proves the optimum (8/9)(3/4)ᵐ for every positive number of boards. One board alone illustrates a calculation. The laboratory model starts at two rows.</p>
+</section>
+<section id="scale" tabindex="-1">
+ <h2>How many rows to hide the conflict?</h2>
+ <p>Choose a minimum repair price close to the largest possible value 0.5. On a bipartite network, what width could survive an arbitrarily large local test? First test a proposed number of rows. Then compare the board construction with the general obstruction.</p>
+ <div class="split"><div class="live adjust">
+ <label for="goal">Required price <output id="want"></output></label><input type="range" min="0" max="5" step="1" value="1" id="goal">
+ <label for="width">Proposed rows <output id="widthN"></output></label><input type="range" min="2" max="46" step="1" value="8" id="width">
+ <div class="presets"><button type="button" id="easy">0.45 at 7</button> <button type="button" id="tight">0.49 at 13</button> <button type="button" id="hard">0.499 at 22</button> <button type="button" id="more">0.499999 at 46</button></div>
+ </div><div class="live note account" aria-live="polite"><p id="answer"></p><p id="gapB"></p><p id="gapU"></p><p id="result"></p><p id="selector"></p></div></div>
+ <p>Let ε be the difference between 0.5 and the requested price. With a = (3/4)ᵐ and b = (1/4)ᵐ every allowed bipartite preparation has gap at least 4a/(10 + 8b). The board gives gap 4a/9 before short cycles are removed. A smaller gap means more global conflict. Strict room under ε allows the removal step. This calculator compares only those two bounds. Section 11 gives a strict improvement over the board for m ≥ 4 without a uniform numerical gain. Bounds are rounded for display only.</p>
+ <p>At 0.45 every width below eight fails, and eight succeeds. At 0.49 thirteen remains open, fourteen succeeds. The selector can need many states even when the number of rows is small.</p>
+</section>
+<section id="limits" tabindex="-1">
+ <h2>What the tests show</h2>
+ <p>The square exercise gives one common marked preparation. No common classical outcomes are assumed. All edges have an identity covariance completion. Only the named links and their sublists are observed. A positive price means no single scalar law has all the required marginals.</p>
+ <p>The width comparison concerns arbitrary bipartite networks with the specified three colours per row. It proves existence at every chosen local test size. The calculator does not construct a large network. The bounds do not constrain every possible operation in Ω′.</p>
+ <p><a href="hidden-signs-companion.pdf#page=2">The colour table</a> · <a href="hidden-signs.pdf#page=4">Repair cost</a> · <a href="hidden-signs.pdf#page=6">Board optimum</a> · <a href="hidden-signs.pdf#page=8">Width theorem</a> · <a href="hidden-signs.pdf#page=10">Beyond the board</a> · <a href="src/lean/results.csv">Formal index</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

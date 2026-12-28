@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ctE9gcESBnSU9XKNDrraVRnH9SP5w5HgS9Far9MFqvI=' 'sha256-0YlTN1G7oKcncXQKie4YV1QTUjClhklZDdyfPQjAGPQ='; style-src 'sha256-BHiFlVLGi5p1CDqbhTp4+IjgNIyTyAHP3I+0T6kALpQ='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Can One Reading Control Tests You Have Yet to Choose? · Reader Lab</title>
+<style>*{box-sizing:border-box}
+[hidden],html:not(.ready) .live{display:none!important}
+body,h1,h2,p{margin:0}
+body{font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+.skip{position:absolute;left:12px;top:-99px;background:white}
+.skip:focus{top:8px}
+:focus-visible{outline:3px solid #b45330;outline-offset:3px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+h2{font:normal clamp(1.7rem,3vw,2.45rem)/1.15 var(--serif);letter-spacing:-.02em}
+p{max-width:74ch;margin:14px 0}
+.kicker,.caption{font-size:.77rem;color:var(--plum);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.first-instrument{padding:clamp(13px,2vw,28px)}
+.first-instrument svg{width:100%;max-width:540px;display:block;margin:auto}
+.first-instrument :focus-visible{outline-color:#fff8cc}
+.caption{color:#a9e5db;text-align:center;font-size:.72rem}
+.live{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button,input,select{min-height:42px;max-width:100%;font:inherit;cursor:pointer;border-radius:3px}
+select{background:#fffdf4;color:#162f43;padding:5px;border:none}
+input{accent-color:#184e70;width:100%;margin:-8px 0 4px}
+button{background:transparent;color:var(--blue);border:1px solid #8cabb9;padding:6px 11px}
+button:hover,button[aria-pressed=true]{background:#215572;color:white}
+
+output{font-weight:650;color:var(--plum)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:24px;margin:24px 0}
+.note{padding:4px 22px;border-left:3px solid #217060;background:#eff3ef;font-variant-numeric:tabular-nums}
+.note p:nth-child(2){font-weight:560}
+.sliderbox{padding:8px 0}
+.sliderbox label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;width:100%}
+table{width:100%;max-width:48em;border-collapse:collapse;margin:18px 0;table-layout:fixed;font-variant-numeric:tabular-nums}
+caption{text-align:left;color:var(--mute);font-size:.88rem;padding-bottom:8px}
+th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--rule)}
+thead{border-top:1px solid var(--ink)}
+tbody th{font-weight:550}
+
+
+footer{font-size:.83rem;padding:20px 0}
+@media screen{.ready .static{display:none}}
+@media screen and (max-width:1050px){.split{grid-template-columns:1fr;gap:12px}}
+@media screen and (max-width:760px){table{font-size:.87rem}td,th{padding:7px 3px}.note{padding:2px 12px}.rail .reset{font-size:.74rem;padding:5px 2px;width:100%;overflow-wrap:anywhere}}
+@media print{
+:root{--ink:#162232;--rule:#bbb;--plum:#722f22;--serif:Georgia,serif}
+body{font:11pt/1.4 Georgia,serif}
+header,.live,.skip,.paths-in,.rail,.paper-route{display:none!important}
+section{padding:14px 0}
+.split{display:block}
+table,.first-instrument,.note{break-inside:avoid}
+h1,h2,.kicker{break-after:avoid}
+.caption{text-align:left;color:#183d52}
+.first-instrument{padding:0}
+.first-instrument svg{width:86mm;margin:0;print-color-adjust:exact}
+a{color:inherit}
+.note{border-color:#222}
+}
+
+.live.account{display:block;padding:5px 18px}
+.live.adjust{display:block;align-self:start;min-width:0}
+.adjust label{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;font-weight:600}
+.adjust input{margin:4px 0}
+.presets{margin:16px 0}
+.first-instrument p:last-child{text-align:center;color:#eef6fd;font-size:.95rem;margin-bottom:0}
+@media print{.first-instrument p:last-child{color:#162232}.live.account,.live.adjust{display:none!important}}
+#bar{display:flex;gap:1px;min-height:42px;margin:.8rem 0}
+#bar span{display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;background:#2d5974;color:white}
+#bar span:last-child{background:#11594f}
+#bar span:nth-child(2),#bar span:nth-child(3){background:#e9e5db;color:#273444}
+#output{font-variant-numeric:tabular-nums}
+@media print{#bar{display:none}}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="one-tail-companion.pdf">Companion <span>PDF</span></a>
+   <a href="one-tail.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Two passing tests"><span aria-hidden="true">01</span><b>Two passing tests</b></a>
+ <a href="#angle" title="Share one input"><span aria-hidden="true">02</span><b>Share one input</b></a>
+ <a href="#field" title="Switch arithmetic"><span aria-hidden="true">03</span><b>Switch arithmetic</b></a>
+ <a href="#bins" title="Repair one label"><span aria-hidden="true">04</span><b>Repair one label</b></a>
+ <a href="#repeat" title="Reuse a threshold"><span aria-hidden="true">05</span><b>Reuse a threshold</b></a>
+ <a href="#scale" title="Choose a level"><span aria-hidden="true">06</span><b>Choose a level</b></a>
+ <a href="#limits" title="Results and proofs"><span aria-hidden="true">07</span><b>Results and proofs</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">One shared input · Make a prediction</p>
+   <h1 id="title">How many tests can one reading cover?</h1>
+   <p class="standfirst">Two instruments each pass half the time. They use a little of the same signal. Will this make them pass together more often? How will it affect a test that uses the second instrument twice?</p>
+   <p class="guide-note">Represent two independent normal inputs by a point in the plane. Its direction is uniform. Rotate one half-circle through 30 degrees towards the other. Keep a third, independent switch in reserve.</p>
+   <div class="paths-in"><a href="#angle">Turn the dial</a><a href="#repeat">Test a long formula</a></div>
+  </div>
+  <div class="first-instrument">
+   <p class="caption">Prediction · At 30 degrees</p>
+   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 474 242" role="img" aria-labelledby="picture-name picture-alt">
+<title id="picture-name">Half a turn for each, a third of a turn together</title>
+<desc id="picture-alt">The fixed dial accepts angles from zero to 180 degrees. The moving dial accepts the arc from minus 60 to 120 degrees. Their overlap is 120 degrees.</desc>
+<rect width="474" height="242" fill="#fcfbf7" rx="6"/>
+<g font-family="system-ui,sans-serif" fill="#17334c" font-size="17">
+<circle cx="123" cy="118" r="90" fill="white" stroke="#64767c"/>
+<path d="M123 118L213 118A90 90 0 0 0 123 28Z" fill="#b7e1d6"/>
+<path d="M123 118L123 28A90 90 0 0 0 78 40.06Z" fill="#f4ca84"/>
+<path d="M123 28v90" stroke="#754c20" stroke-dasharray="4 3"/>
+<path d="M213 118H123L78 40.06" stroke="#1e333d" fill="none" stroke-width="2"/>
+<path d="M23 118a100 100 0 0 1 200 0" fill="none" stroke="#215f75" stroke-width="6"/>
+<path d="M69 24.47a108 108 0 0 1 108 187.06" fill="none" stroke="#824872" stroke-width="6"/>
+<text x="141" y="86">90°</text><text x="88" y="60" font-size="14">30°</text>
+<path d="M258 45h30" stroke="#215f75" stroke-width="6"/><text x="298" y="51">Fixed half</text>
+<path d="M258 78h30" stroke="#824872" stroke-width="6"/><text x="298" y="84">Moving half</text>
+<text x="258" y="126">Common arc</text><text x="258" y="158" font-weight="650" font-size="22">90° + 30° = 120°</text>
+<text x="258" y="197">120 / 360 = 1/3</text>
+</g></svg>
+   <p>Both pass in 240 of 720 cases. How many pass at least one?</p>
+  </div>
+ </div>
+</section>
+<section id="angle" tabindex="-1">
+ <h2>Share one input</h2>
+ <p>Call the moving test A, the fixed one B and the extra switch C. Count each one-degree sector twice, once per answer of C. For the repeated test, demand A or B on the first line and B or C on the second. Every case passing B already qualifies. Of the remaining cases, how many pass A and C?</p>
+ <div class="split">
+ <div class="live adjust">
+  <label for="rotation">Rotation <output id="degrees"></output></label>
+  <input type="range" min="0" max="44" value="30" id="rotation">
+  <div id="bar" aria-label="Counts in order, neither, B only, A only, both"><span></span><span></span><span></span><span></span></div>
+  <p>Neither · B only · A only · Both</p>
+  <button type="button" id="zero">Separate inputs</button><button type="button" id="thirty">30 degrees</button>
+ </div>
+ <div class="note live account" aria-live="polite"><p id="overlap"></p><p id="sum"></p><p id="twice"></p><p id="ledger"></p></div>
+ </div>
+ <p>At 30 degrees the extra 60 joint passes come out of each single-only category. The union loses 60 cases and the repeated test loses 30. Each marginal remains 360. In this example the exact directed loss is the extra angle divided by 360.</p>
+</section>
+<section id="field" tabindex="-1">
+ <h2>What if the arithmetic changes?</h2>
+ <p>Use A, B and C to turn on the columns (1,0,0), (0,1,0), (1,1,7). Count independent columns and add the result over the cases. The total can exceed 720. Divide the mean rank by three for a comparison per output.</p>
+ <div class="live presets"><button type="button" id="rational">Rational numbers</button><button type="button" id="seven">Modulo seven</button></div>
+ <div class="note live account" aria-live="polite"><p id="output"></p><p id="residual"></p></div>
+ <p>Set the dial to zero and change the field. Exactly one eighth of cases lose a dimension modulo seven. A difference between fields can come entirely from the scalar matrix, even with independent inputs.</p>
+</section>
+<section id="bins" tabindex="-1">
+ <h2>Change a label without seeing the group</h2>
+ <p>We want the two groups to have the same, fair, new label. Give each letter one shared label. In order, send it to the side with the smaller sum of its two counts times the corresponding occupied loads. Break ties left.</p>
+ <table><thead><tr><th>Letter</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody>
+ <tr><th>Group A</th><td>2</td><td>1</td><td>1</td><td>0</td></tr>
+ <tr><th>Group B</th><td>0</td><td>2</td><td>1</td><td>1</td></tr>
+ <tr><th>Label</th><td>L</td><td>R</td><td>L</td><td>L</td></tr>
+ </tbody></table>
+ <p>At letter 2 the weighted loads are 2 and 3. The two left counts at the end are 3 and 2. Repair a single word now. This second step may use the whole table, including the group.</p>
+ <div class="live presets"><button type="button" id="none">Before repair</button><button type="button" id="right">Move one A</button><button type="button" id="wrong">Move one B</button></div>
+ <div class="note live account" aria-live="polite"><p id="classes"></p><p id="verdict"></p></div>
+ <p>Moving a B gives left counts 3 and 1. The total is right but the joint test fails. Moving an A gives 2 and 2. For vanishing cost, reassign labels on the whole long word at an admissible rate. Simply repeating this short rule keeps the same bias.</p>
+</section>
+<section id="repeat" tabindex="-1">
+ <h2>Can each occurrence spend the error again?</h2>
+ <p>Take three paths with unit weights. Suppose the observation certifies total loss in the entropy calculation at most 10<sup>−8</sup>. Put a probability grid on two axes. On the third, follow one coordinate of the answer down its nested list. It drops out just once. Each of the grid cells pays for that one drop, even when some inputs occur many times.</p>
+ <div class="split">
+ <div class="live adjust">
+ <label for="mesh">Bins per rounded axis <output id="size"></output></label><input id="mesh" type="range" min="1" max="100" value="28">
+ <label for="power">Number of occurrences <output id="occ"></output></label><input id="power" type="range" min="0" max="6" value="3">
+ <button id="best" type="button">Minimize the bound</button>
+ </div>
+ <div class="note live account" aria-live="polite"><p id="cost"></p><p id="bound"></p></div>
+ </div>
+ <p>The two rounding costs telescope to at most 2/m. There are m² cells. The other charge per cell is at most √(3 × 10<sup>−8</sup>)/4. A finer grid can make the estimate worse. The count of occurrences affects the computation of the prediction, but disappears from the guarantee.</p>
+</section>
+<section id="scale" tabindex="-1">
+ <h2>How small is one preassigned reading?</h2>
+ <p>For two nonconstant unit axes with equal weights, let N be the word size and take one as a lower bound on the first change. Multiples of four admit the two independent fair bits. This example concerns the required precision for a uniform guarantee over unknown inputs.</p>
+ <div class="split">
+ <div class="live adjust"><label for="word">Word size N <output id="words"></output></label><input id="word" type="range" min="4" max="32" step="4" value="4"></div>
+ <div class="note live account" aria-live="polite"><p id="threshold"></p><p id="precision"></p></div>
+ </div>
+ <p>At N = 4 a sufficient level is about 265.64, rounded up. At level 300 the independent prediction is below exp(−90000)/4. A dependent system exceeds three times the prediction. Direct decimal evaluation would hide the scale. The bound uses logarithms throughout.</p>
+</section>
+<section id="limits" tabindex="-1">
+ <h2>Read the result in its own units</h2>
+ <p>In the Absolute Shtuka Ω′ a tail reading is the rank of an intersection. The uniform result covers positive linear constructions with sums, intersections, linear images and inverse images. A complement could reverse inclusion. Arbitrary nonlinear tests and sampling guarantees are outside this result.</p>
+ <p><a href="one-tail.pdf#page=4">Uniform guarantee</a> · <a href="one-tail.pdf#page=9">One unrounded axis</a> · <a href="one-tail.pdf#page=4">Scale choice</a> · <a href="one-tail-companion.pdf#page=2">Worked repair</a> · <a href="src/lean/results.csv">Statement index</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>"use strict";
+function angleTable(d) {
+  const counts = Array(8).fill(0);
+  for (let j=0;j<360;j++) {
+    const a=j<90+d||j>=270+d, b=j<180;
+    for(const c of [0,1])counts[4*Number(a)+2*Number(b)+c]++;
+  }
+  const both=counts[6]+counts[7], either=720-counts[0]-counts[1];
+  const twice=360+counts[5], q=1080, seven=1080-counts[7];
+  return [d,...counts,both,either,twice,q,seven];
+}
+function gridTest(m) {
+  const a=2/m, b=m*m*Math.sqrt(3e-8)/4;
+  return {a,b,bound:Math.min(1,a+b)};
+}
+function leastGrid() {
+  let best=1;
+  for(let m=2;m<=100;m++)if(gridTest(m).bound<gridTest(best).bound)best=m;
+  return best;
+}
+function scaleFor(n) {
+  const g=8/(n**4), r=Math.sqrt(2-g), gap=g/(Math.SQRT2+r);
+  const t=(2+0.6744897501960817*r)/gap;
+  const level=Math.ceil(t);
+  return {g,t,level,exponent:Math.floor(Math.log10(4)+level*level/Math.LN10)};
+}
+</script>
+<script>"use strict";
+(() => {
+  const get=id=>document.getElementById(id);
+  const text=(id,value)=>{get(id).textContent=String(value);};
+  const initial={"d":30,"field":7,"repair":0,"m":28,"p":3,"n":4};
+  const version="one-tail-1";
+  const valid=s=>s && s.v===version && ([s.d,s.m,s.p,s.n].every(Number.isInteger) && s.d>=0&&s.d<=44 && [0,7].includes(s.field) && [0,1,2].includes(s.repair) && s.m>=1 && s.m<=100 && s.p>=0 && s.p<=6 && s.n>=4 && s.n<=32 && s.n%4===0);
+  let current, committed;
+  
+  function render(state) {
+    current=state;
+    const {d,field,repair,m,p,n}=state;
+    const row=angleTable(d), raw=field?row[13]:row[12], base=field?990:1080;
+    get("rotation").value=d; text("degrees",d+"°");
+    [...get("bar").children].forEach((el,i)=>{
+      const x=row[1+i*2]+row[2+i*2];el.style.flex=x;el.textContent=x;
+    });
+    text("overlap","Both pass in "+row[9]+" of 720.");
+    text("sum","At least one passes in "+row[10]+" of 720.");
+    text("twice","Repeated test · 360 + "+row[6]+" = "+row[11]+" cases.");
+    text("ledger","Directed loss "+d+"/360. Entropy budget used "+(Math.sin(d*Math.PI/180)**2).toFixed(6)+".");
+    text("output",(field?"Modulo seven":"Rationals")+" · total "+raw+" against "+base+" for separate inputs.");
+    text("residual","Per output coordinate the difference is "+(raw-base)+"/2160.");
+    const a=3-Number(repair===1),b=2-Number(repair===2);
+    text("classes","Left counts are "+a+" and "+b+". Total "+(a+b)+" of 8.");
+    text("verdict",["The left side has one extra word.","Both groups are fair. The label is independent of the group.","Overall balance hides dependence on the group."][repair]);
+    const calc=gridTest(m);
+    get("mesh").value=m; get("power").value=p; get("word").value=n;
+    text("size",m);text("occ",10**p); text("words",n);
+    text("cost","Rounding "+calc.a.toFixed(5)+". Charge for "+m*m+" cells "+calc.b.toFixed(5)+".");
+    text("bound","Error per output at most "+calc.bound.toFixed(6)+" (rounded, capped at one).");
+    const t=scaleFor(n);
+    text("threshold","Sufficient level "+t.t.toFixed(3)+". Use integer "+t.level+".");
+    text("precision","At this integer the independent prediction is below 10 to the power −"+t.exponent+".");
+    for(const [id,on] of Object.entries({rational:!field,seven:field===7,none:!repair,right:repair===1,wrong:repair===2,zero:d===0,thirty:d===30}))
+       get(id).setAttribute("aria-pressed",String(on));
+  }
+  function update(change,save=true) {
+    const next={...current,...change,v:version};
+    if(!valid(next))return;
+    if(save&&JSON.stringify(next)!==JSON.stringify(committed)){
+      history.pushState(next,"",location.href);committed=next;
+    }
+    render(next);
+  }
+  function slider(id,key=id){
+    get(id).oninput=e=>update({[key]:e.target.valueAsNumber},false);
+    get(id).onchange=e=>update({[key]:e.target.valueAsNumber});
+  }
+  function restore(state){
+    const data=valid(state)?state:committed??{...initial,v:version};
+    if(!valid(state))history.replaceState(data,"",location.href);
+    committed=data;render(data);
+  }
+  slider("rotation","d");slider("mesh","m");slider("power","p");slider("word","n");
+  const actions={zero:{d:0},thirty:{d:30},rational:{field:0},seven:{field:7},none:{repair:0},right:{repair:1},wrong:{repair:2},best:{m:leastGrid()}};
+  for(const [id,change] of Object.entries(actions))get(id).onclick=()=>update(change);
+  document.querySelector(".rail .reset").onclick=()=>update(initial);
+  restore(history.state);
+  window.addEventListener("popstate",e=>restore(e.state));
+  
+  document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

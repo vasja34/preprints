@@ -1,0 +1,65 @@
+*{box-sizing:border-box}
+[hidden],html:not(.ready) .live{display:none!important}
+body,h1,h2,p{margin:0}
+body{font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+.skip{position:absolute;left:12px;top:-99px;background:white}
+.skip:focus{top:8px}
+:focus-visible{outline:3px solid #b45330;outline-offset:3px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+h2{font:normal clamp(1.7rem,3vw,2.45rem)/1.15 var(--serif);letter-spacing:-.02em}
+p{max-width:74ch;margin:14px 0}
+.kicker,.caption{font-size:.77rem;color:var(--plum);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.first-instrument{padding:clamp(13px,2vw,28px)}
+.first-instrument svg{width:100%;max-width:540px;display:block;margin:auto}
+.first-instrument :focus-visible{outline-color:#fff8cc}
+.caption{color:#a9e5db;text-align:center;font-size:.72rem}
+.live{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button,input,select{min-height:42px;max-width:100%;font:inherit;cursor:pointer;border-radius:3px}
+select{background:#fffdf4;color:#162f43;padding:5px;border:none}
+input{accent-color:#184e70;width:100%;margin:-8px 0 4px}
+button{background:transparent;color:var(--blue);border:1px solid #8cabb9;padding:6px 11px}
+button:hover,button[aria-pressed=true]{background:#215572;color:white}
+
+output{font-weight:650;color:var(--plum)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:24px;margin:24px 0}
+.note{padding:4px 22px;border-left:3px solid #217060;background:#eff3ef;font-variant-numeric:tabular-nums}
+.note p:nth-child(2){font-weight:560}
+.sliderbox{padding:8px 0}
+.sliderbox label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;width:100%}
+table{width:100%;max-width:48em;border-collapse:collapse;margin:18px 0;table-layout:fixed;font-variant-numeric:tabular-nums}
+caption{text-align:left;color:var(--mute);font-size:.88rem;padding-bottom:8px}
+th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--rule)}
+thead{border-top:1px solid var(--ink)}
+tbody th{font-weight:550}
+
+
+footer{font-size:.83rem;padding:20px 0}
+@media screen{.ready .static{display:none}}
+@media screen and (max-width:1050px){.split{grid-template-columns:1fr;gap:12px}}
+@media screen and (max-width:760px){table{font-size:.87rem}td,th{padding:7px 3px}.note{padding:2px 12px}.rail .reset{font-size:.74rem;padding:5px 2px;width:100%;overflow-wrap:anywhere}}
+@media print{
+:root{--ink:#162232;--rule:#bbb;--plum:#722f22;--serif:Georgia,serif}
+body{font:11pt/1.4 Georgia,serif}
+header,.live,.skip,.paths-in,.rail,.paper-route{display:none!important}
+section{padding:14px 0}
+.split{display:block}
+table,.first-instrument,.note{break-inside:avoid}
+h1,h2,.kicker{break-after:avoid}
+.caption{text-align:left;color:#183d52}
+.first-instrument{padding:0}
+.first-instrument svg{width:86mm;margin:0;print-color-adjust:exact}
+a{color:inherit}
+.note{border-color:#222}
+}
+
+.live.account{display:block;padding:5px 18px}
+.live.adjust{display:block;align-self:start;min-width:0}
+.adjust label{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;font-weight:600}
+.adjust input{margin:4px 0}
+.presets{margin:16px 0}
+.first-instrument p:last-child{text-align:center;color:#eef6fd;font-size:.95rem;margin-bottom:0}
+@media print{.first-instrument p:last-child{color:#162232}.live.account,.live.adjust{display:none!important}}
+.sparse{width:min(100%,640px);margin:12px auto;display:block}.live p:first-child{margin-top:.4rem}#premium,#best{font-weight:700}.live .sparse+ p{text-align:center} @media print{.sparse{display:none}} .boxlist{margin:1rem 0}.trade{display:grid;align-items:center;gap:.5rem;grid-template-columns:4rem minmax(5em,1fr) max-content 7.8em;padding:.4rem 0;border-bottom:1px solid #ccd7dd}
+.trade[hidden]{display:none!important}.trade input,.controls select{font:inherit;border:1px solid #728890;border-radius:.3rem;padding:.36rem;min-width:0;width:100%;box-sizing:border-box}
+.controls select{width:auto}.controls summary{cursor:pointer;font-weight:600}.controls .presets{margin-top:.9rem}.trade button{padding:.52rem .7rem}.trade button:disabled{opacity:.75;cursor:default}
+.controls .note{overflow-wrap:anywhere}#myRisk{font-weight:bold} @media(max-width:610px){.trade{grid-template-columns:4rem minmax(4em,1fr) max-content}.trade span{grid-column:2/-1}}

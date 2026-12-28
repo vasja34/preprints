@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Can Four Photographs Come from One Movie? · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="brownian-neighbours-companion.pdf">Companion <span>PDF</span></a>
+   <a href="brownian-neighbours.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Four pictures"><span aria-hidden="true">01</span><b>Four pictures</b></a>
+ <a href="#rowtest" title="Price one row"><span aria-hidden="true">02</span><b>Price one row</b></a>
+ <a href="#album" title="Move the band"><span aria-hidden="true">03</span><b>Move the band</b></a>
+ <a href="#phasegate" title="Pair four cells"><span aria-hidden="true">04</span><b>Pair four cells</b></a>
+ <a href="#forward" title="Predict a table"><span aria-hidden="true">05</span><b>Predict a table</b></a>
+ <a href="#limits" title="What follows"><span aria-hidden="true">06</span><b>What follows</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Absolute Shtuka Ω′ · Brownian observations</p>
+   <h1 id="title">Can four photographs come from one movie?</h1>
+   <p class="standfirst">Six albums each show two moments of a random walk. Every consecutive pair looks Brownian. Try putting all four scores on a single row.</p>
+   <p class="guide-note">Start with just the signs. Look at X, T and U. If both colours appear, exactly two of their three pairs disagree. Now use the fourth score S to count those rows a second way.</p>
+   <div class="paths-in"><a href="#rowtest">Try one row</a><a href="#album">Compare the albums</a></div>
+  </div>
+  <div class="first-instrument"><p class="caption">One proposed row</p>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 258" role="img" aria-labelledby="picture-name picture-alt">
+<title id="picture-name">A counting rule for a row of four pictures</title>
+<desc id="picture-alt">X and U are negative. S and T are positive. X,T and T,U differ, X,U agree. Two comparisons differ but only one row is mixed.</desc>
+<rect width="500" height="258" fill="#fbfaf5" rx="12"/>
+<g font-family="system-ui,sans-serif" text-anchor="middle" fill="#162c45">
+<text x="250" y="29" font-size="19" font-weight="620">A row with two disagreements</text>
+<g stroke="#173e59" stroke-width="2.7" fill="none">
+<path d="M63 101Q192 6 310 101 M310 101Q370 34 435 101"/>
+<path d="M63 162Q251 235 435 162" stroke-dasharray="7 5" stroke="#627387"/>
+</g>
+<g transform="translate(63 132)"><rect x="-42" y="-30" width="84" height="60" rx="8" fill="#9b343f"/><text y="9" font-weight="660" font-size="25" fill="white">X −</text></g><g transform="translate(187 132)"><rect x="-42" y="-30" width="84" height="60" rx="8" fill="#1c6480"/><text y="9" font-weight="660" font-size="25" fill="white">S +</text></g><g transform="translate(311 132)"><rect x="-42" y="-30" width="84" height="60" rx="8" fill="#1c6480"/><text y="9" font-weight="660" font-size="25" fill="white">T +</text></g><g transform="translate(435 132)"><rect x="-42" y="-30" width="84" height="60" rx="8" fill="#9b343f"/><text y="9" font-weight="660" font-size="25" fill="white">U −</text></g>
+<text x="250" y="232" font-size="17">Two unlike pairs out of three among X, T, U</text></g></svg>
+  <p>Two red–blue pairs cost one row. Dashed lines join the same sign. S provides a second count.</p></div>
+ </div>
+</section>
+<section id="rowtest" tabindex="-1">
+ <h2>How much does one row cost?</h2>
+ <p>Demand one unit for a mixture of colours in X, T and U. If S is near zero, pay once. Otherwise pay for every disagreement with S. This always covers demand, sometimes more than once.</p>
+ <div class="split">
+  <div class="live adjust"><label for="row">Sign pattern <output id="rval"></output></label><input type="range" min="0" max="15" step="1" value="6" id="row"><div class="presets"><button type="button" id="edge">All against S</button> <button type="button" id="same">All agree</button></div></div>
+  <div class="note live account" aria-live="polite"><div class="frame-row" id="signs"></div><p id="rowAnswer"></p></div>
+ </div>
+ <p>In the picture, S and T are positive. The same row pays twice outside the band and once inside. When all signs agree, a central score uses one credit even though none is needed. The next experiment trades these two effects.</p>
+</section>
+<section id="album" tabindex="-1">
+ <h2>Can the albums cover the demand?</h2>
+ <p>Record X at time one, S at time two, T at time 2 + t and U at time three. For one crossing use a fresh normal magnitude and let the sign point away from 2X relative to S. For the late pairs keep the Brownian law. The table shows disagreements at t = 1/64. Values are approximate. Rounding each part separately can change the final digit of a sum.</p>
+ <table><thead><tr><th>Pair</th><th>X, T</th><th>X, U</th><th>T, U</th></tr></thead>
+ <tbody><tr><th>Opposite</th><td>0.278062</td><td>0.445913</td><td>0.194151</td></tr></tbody></table>
+ <p>Half the sum gives demand 0.459063. Compare it to the fraction with |S| ≤ h plus the three disagreements with S outside that band. Start with no band. Try the narrower and wider choices.</p>
+ <div class="split">
+  <div class="live adjust"><label for="width">Band half-width h <output id="wval"></output></label><input type="range" min="0" max="32" step="1" value="16" id="width"><label for="lag">First late lag t <output id="lval"></output></label><input type="range" min="0" max="3" step="1" value="0" id="lag"><div class="presets"><button type="button" id="blank">No band</button> <button type="button" id="narrow">0.08</button> <button type="button" id="test">0.16</button> <button type="button" id="wide">0.32</button></div><p>The four band buttons also restore the first lag to 1/64.</p></div>
+  <div class="note live account" aria-live="polite">
+   <p>Demand <strong id="left"></strong><br>Available <strong id="right"></strong></p>
+   <p id="charge"></p><p>Demand less available <strong id="gap"></strong></p>
+   <div class="balance-row" aria-hidden="true"><div id="barmark"></div></div>
+   <p id="verdict"></p>
+  </div>
+ </div>
+ <p>With t = 1/64 and h = 0.16 the available fraction is 0.454118, too small by 0.004945. With h = 0.32 the test spends too much inside the band. The line in the middle marks zero. A positive gap excludes every possible joint row distribution.</p>
+</section>
+<section id="phasegate" tabindex="-1">
+ <h2>How can Ω′ change an old observation?</h2>
+ <p>Read four orientations of two old pairs in decreasing score order. When j cells have entered, take p = j/4. Round 4p(1 − p) down after adding the same phase at every position. Join a rising step to a later fall. The cut loses one cell of rank if the two ends are on different sides.</p>
+ <div class="split">
+  <div class="live adjust"><label for="phase">Shared phase <output id="phval"></output></label><input type="range" min="0" max="99" step="1" value="30" id="phase"><label for="cut">Cells admitted <output id="cutval"></output></label><input type="range" min="0" max="4" step="1" value="1" id="cut"><div class="presets"><button type="button" id="early">Phase 0.30</button> <button type="button" id="change">Phase 0.10</button> <button type="button" id="endcell">Admit all</button></div></div>
+  <div class="note live account" aria-live="polite"><p>Heights at cuts 0 to 4<br><strong id="height"></strong></p><p id="which"></p><p id="lost"></p></div>
+ </div>
+ <p>At phase 0.30 the walk 0, 1, 1, 1, 0 joins cells 1 and 4. At phase 0.10 it joins 2 and 3. A jump of two is impossible. A selected linear graph couples the two cells while preserving their full pair sums. This example illustrates the construction with an arch profile. The album obstruction uses the larger tent profile.</p>
+</section>
+<section id="forward" tabindex="-1">
+ <h2>Predict a different lag</h2>
+ <p>At a fixed early threshold, subtract the measured table from its Brownian value. Every positive lag smooths the same missing rank. A frequency component can be carried from lag t to lag u by multiplying by √r F(rx)/F(x), with r = u/t and x = tξ²/2. Here F(x) is the average of exp(−x(1−v²)) over 0 ≤ v ≤ 1.</p>
+ <div class="split">
+  <div class="live adjust"><label for="ratio">Lag ratio r <output id="ratval"></output></label><input type="range" min="0" max="4" step="1" value="0" id="ratio"><label for="freq">Scaled frequency x <output id="fval"></output></label><input type="range" min="0" max="1600" step="1" value="1044" id="freq"><div class="presets"><button type="button" id="dc">At zero</button> <button type="button" id="peak">Backward peak</button> <button type="button" id="ahead">Forward at zero</button></div></div>
+  <div class="note live account" aria-live="polite"><p>Multiplier <strong id="amp"></strong></p><p id="direction"></p><p id="inverse"></p></div>
+ </div>
+ <p>For a quarter of the original lag, the zero-frequency multiplier is 0.5. At x near 10.44 it is about 2.41735, larger than the limiting value 2. Knowing the table at another positive lag is more stable than recovering the missing density itself.</p>
+</section>
+<section id="limits" tabindex="-1">
+ <h2>What the experiments establish</h2>
+ <p>The missing rank is the part of an earlier cut spanned by neither gate intersection. A fixed late gate and the specified old Gaussian chart give the prediction rule. All early thresholds together admit exactly the stated profiles in closure as the old block length grows. The fixed-size obstruction is restricted to the orientation construction.</p>
+ <p>These are probabilities under mathematical models. Sampling error is outside the experiment. A negative gap cannot establish a joint law.</p>
+ <p><a href="brownian-neighbours-companion.pdf#page=2">Count by hand</a> · <a href="brownian-neighbours.pdf#page=3">What is measured</a> · <a href="brownian-neighbours.pdf#page=4">Profile theorem</a> · <a href="brownian-neighbours.pdf#page=10">Prediction</a> · <a href="brownian-neighbours.pdf#page=11">Nine readings</a> · <a href="src/lean/results.csv">Formal index</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

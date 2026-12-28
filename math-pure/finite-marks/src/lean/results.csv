@@ -1,0 +1,111 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+§3,2,Countable product of unit intervals,FiniteMarks.Cube,definition,src/lean/FiniteMarks/Faces.lean,11,FiniteMarks
+Equation 3.3,3,Linear test on a coordinate,FiniteMarks.face,definition,src/lean/FiniteMarks/Faces.lean,13,FiniteMarks
+Equation 3.3,3,Continuous signed functions with prescribed opposite values,FiniteMarks.valid,definition,src/lean/FiniteMarks/Faces.lean,15,FiniteMarks
+Equation 3.3,3,A common zero in a consecutive finite block,FiniteMarks.simultaneous,definition,src/lean/FiniteMarks/Faces.lean,19,FiniteMarks
+Definition 3.2,3,Essentiality on all finite blocks starting at a given index,FiniteMarks.essential,definition,src/lean/FiniteMarks/Faces.lean,22,FiniteMarks
+Equation 3.2,3,Every prescribed tail has a completion,FiniteMarks.tailFull,definition,src/lean/FiniteMarks/Faces.lean,25,FiniteMarks
+Equation 3.1,2,Eventual vanishing of coordinates,FiniteMarks.finiteLight,definition,src/lean/FiniteMarks/Faces.lean,28,FiniteMarks
+Equation 3.3,3,The linear tests have the required face values,FiniteMarks.standard_faces,theorem,src/lean/FiniteMarks/Faces.lean,30,FiniteMarks
+Definition 3.2,3,The empty block forces a nonempty set,FiniteMarks.essential_nonempty,theorem,src/lean/FiniteMarks/Faces.lean,39,FiniteMarks
+Equation 3.2,3,Truncated linear test approaching a prescribed coordinate,FiniteMarks.squeeze,definition,src/lean/FiniteMarks/Faces.lean,44,FiniteMarks
+Equation 3.2,3,The truncated test preserves both face values,FiniteMarks.squeeze_valid,theorem,src/lean/FiniteMarks/Faces.lean,47,FiniteMarks
+Equation 3.2,3,Initial segment of increasingly tight tail constraints,FiniteMarks.box,definition,src/lean/FiniteMarks/Faces.lean,65,FiniteMarks
+Equation 3.2,3,Closedness of the approximating sets,FiniteMarks.box_closed,theorem,src/lean/FiniteMarks/Faces.lean,69,FiniteMarks
+Equation 3.2,3,Nestedness of successively tighter constraints,FiniteMarks.box_smaller,theorem,src/lean/FiniteMarks/Faces.lean,76,FiniteMarks
+Equation 3.2,3,Essentiality supplies every finite approximation,FiniteMarks.box_member,theorem,src/lean/FiniteMarks/Faces.lean,84,FiniteMarks
+Equation 3.2,3,Compactness and essentiality imply a full tail projection,FiniteMarks.projection,theorem,src/lean/FiniteMarks/Faces.lean,103,FiniteMarks
+Equation 3.2,3,One completion with finite support and one without,FiniteMarks.opposite_answers,theorem,src/lean/FiniteMarks/Faces.lean,123,FiniteMarks
+Definition 3.2,3,Finite cube fixed-point property as an explicit premise,FiniteMarks.finiteFixedPoint,definition,src/lean/FiniteMarks/Faces.lean,134,FiniteMarks
+Definition 3.2,3,Clip a displacement to the unit interval,FiniteMarks.confine,definition,src/lean/FiniteMarks/Faces.lean,138,FiniteMarks
+Definition 3.2,3,A clipped fixed coordinate has zero displacement with the stated face values,FiniteMarks.fixed_interior,theorem,src/lean/FiniteMarks/Faces.lean,141,FiniteMarks
+Definition 3.2,3,Extend finite coordinates by zero,FiniteMarks.embedBox,definition,src/lean/FiniteMarks/Faces.lean,154,FiniteMarks
+Definition 3.2,3,Finite fixed points give essentiality at the start,FiniteMarks.cube_start,theorem,src/lean/FiniteMarks/Faces.lean,157,FiniteMarks
+Lemma 4.1,3,History restricted to a scalar reply,FiniteMarks.fibre,definition,src/lean/FiniteMarks/Uniform.lean,11,FiniteMarks
+Lemma 4.1,3,Complement of the image of simultaneous zeros,FiniteMarks.uncovered,definition,src/lean/FiniteMarks/Uniform.lean,14,FiniteMarks
+Lemma 4.1,3,Compactness makes a missed reply stable,FiniteMarks.uncovered_open,theorem,src/lean/FiniteMarks/Uniform.lean,17,FiniteMarks
+Lemma 4.1,3,Uniform radius for excluding simultaneous zeros on each band,FiniteMarks.rejects,definition,src/lean/FiniteMarks/Uniform.lean,26,FiniteMarks
+Lemma 4.1,3,Lebesgue number and a common block when all fibres fail,FiniteMarks.uniform_block,theorem,src/lean/FiniteMarks/Uniform.lean,29,FiniteMarks
+Equation 4.1,4,Parity of a grid centre,FiniteMarks.shade,definition,src/lean/FiniteMarks/Bands.lean,11,FiniteMarks
+Equation 4.1,4,Truncated affine cutoff on a band,FiniteMarks.taper,definition,src/lean/FiniteMarks/Bands.lean,13,FiniteMarks
+Equation 4.1,4,Full weight in the inner band,FiniteMarks.taper_core,theorem,src/lean/FiniteMarks/Bands.lean,15,FiniteMarks
+Equation 4.1,4,Every other centre of the same parity has weight zero there,FiniteMarks.taper_other,theorem,src/lean/FiniteMarks/Bands.lean,20,FiniteMarks
+Equation 4.1,4,Finite integer band cover of a compact scalar image,FiniteMarks.cover_grid,theorem,src/lean/FiniteMarks/Bands.lean,34,FiniteMarks
+Equation 4.1,4,Finite sum of tapered differences from the linear face test,FiniteMarks.patch,definition,src/lean/FiniteMarks/Bands.lean,53,FiniteMarks
+Equation 4.1,4,The patch is continuous with the correct face values,FiniteMarks.patch_valid,theorem,src/lean/FiniteMarks/Bands.lean,58,FiniteMarks
+Equation 4.1,4,Inside a band the patch equals its witness,FiniteMarks.patch_core,theorem,src/lean/FiniteMarks/Bands.lean,81,FiniteMarks
+Equation 4.1,4,Undo scaling to land inside a rejecting interval,FiniteMarks.band_small,theorem,src/lean/FiniteMarks/Bands.lean,93,FiniteMarks
+Lemma 4.1,3,Some fibre of a globally continuous reading keeps an essential tail,FiniteMarks.preserve_global,theorem,src/lean/FiniteMarks/Bands.lean,102,FiniteMarks
+Lemma 4.1,3,Extend a reading continuous on the current compact set and retain a tail,FiniteMarks.keep_tail,theorem,src/lean/FiniteMarks/Bands.lean,144,FiniteMarks
+§3,2,Histories reachable by a finite sequence of real replies,FiniteMarks.reaches,definition,src/lean/FiniteMarks/Fibre.lean,13,FiniteMarks
+§3,2,No infinite nonterminal path has a compatible input,FiniteMarks.halts,definition,src/lean/FiniteMarks/Fibre.lean,16,FiniteMarks
+Theorem 3.1,3,"A halting adaptive experiment has a terminal history with a full tail, assuming finite Brouwer",FiniteMarks.terminal,theorem,src/lean/FiniteMarks/Fibre.lean,21,FiniteMarks
+Theorem 3.1,3,No binary decision is correct on every compatible row under the same hypothesis,FiniteMarks.impossible,theorem,src/lean/FiniteMarks/Fibre.lean,57,FiniteMarks
+Equation 5.1,4,Difference of the ranks of join and meet,FiniteMarks.gap,definition,src/lean/FiniteMarks/Formula.lean,13,FiniteMarks
+Equation 5.2,4,Scaled global rank minus window join length,FiniteMarks.cost,definition,src/lean/FiniteMarks/Formula.lean,15,FiniteMarks
+Equation 5.3,5,Taking a join can only reduce a nested rank increment,FiniteMarks.monotone_gain,theorem,src/lean/FiniteMarks/Formula.lean,17,FiniteMarks
+Equation 5.3,5,The change of a join rank is bounded by the rank metric,FiniteMarks.join_distance,theorem,src/lean/FiniteMarks/Formula.lean,22,FiniteMarks
+Equation 5.3,5,Single-input bound conditional on the window distortion,FiniteMarks.single_input,theorem,src/lean/FiniteMarks/Formula.lean,34,FiniteMarks
+Equation 5.2,4,Window loss expressed by the excess intersection given the length identities,FiniteMarks.intersection_loss,theorem,src/lean/FiniteMarks/Formula.lean,44,FiniteMarks
+Equation 5.9,6,A disjoint extra intersection gives an increase in length,FiniteMarks.piece_gain,theorem,src/lean/FiniteMarks/Formula.lean,49,FiniteMarks
+Equation 5.9,6,Restriction to the old axis controls intersection growth under a separated overwrite,FiniteMarks.no_growth,theorem,src/lean/FiniteMarks/Formula.lean,57,FiniteMarks
+Equation 7.4,7,Excess controlled by a joint charge and a nonnegative remaining term,FiniteMarks.stack_bound,theorem,src/lean/FiniteMarks/Formula.lean,63,FiniteMarks
+Equation 7.2,7,A nonnegative summand cannot exceed its total budget,FiniteMarks.expose_factor,theorem,src/lean/FiniteMarks/Formula.lean,67,FiniteMarks
+Equation 9.3,9,Finite product of surviving fractions dominates one minus total use,FiniteMarks.surviving_part,theorem,src/lean/FiniteMarks/Survival.lean,12,FiniteMarks
+Equation 9.3,9,The unused mass bound transfers a nonnegative signal,FiniteMarks.transmitted,theorem,src/lean/FiniteMarks/Survival.lean,26,FiniteMarks
+Equation 9.3,9,Squared depth times a hat of height at least one half,FiniteMarks.tall_hat,theorem,src/lean/FiniteMarks/Survival.lean,33,FiniteMarks
+Equation 9.3,9,A quarter mass budget leaves at least three eighths of the stated scale,FiniteMarks.product_signal,theorem,src/lean/FiniteMarks/Survival.lean,39,FiniteMarks
+Equation 9.3,9,A uniform lower bound survives a convergent fixed-depth limit,FiniteMarks.take_fixed_depth,theorem,src/lean/FiniteMarks/Survival.lean,47,FiniteMarks
+Equation 5.4,5,Loss is unbounded above,FiniteMarks.escapes,definition,src/lean/FiniteMarks/Survival.lean,51,FiniteMarks
+Equation 9.3,9,Unbounded surviving lower estimates imply unbounded loss,FiniteMarks.divergent,theorem,src/lean/FiniteMarks/Survival.lean,53,FiniteMarks
+Equation 5.4,5,Unbounded loss excludes every finite cap,FiniteMarks.no_cap,theorem,src/lean/FiniteMarks/Survival.lean,60,FiniteMarks
+Equation 6.3,6,Iteration of the sum of rank movements for finitely many steps,FiniteMarks.contraction_iteration,theorem,src/lean/FiniteMarks/Survival.lean,66,FiniteMarks
+Theorem 10.1,10,Eventual inactivity of a stream,FiniteMarks.quiet,definition,src/lean/FiniteMarks/Prescription.lean,13,FiniteMarks
+Theorem 10.1,10,Appointment of a fresh stream and persistent activity on earlier indices,FiniteMarks.active,definition,src/lean/FiniteMarks/Prescription.lean,16,FiniteMarks
+Theorem 10.1,10,Eventual inactivity is the prescribed local union,FiniteMarks.at_prime,theorem,src/lean/FiniteMarks/Prescription.lean,19,FiniteMarks
+Theorem 10.1,10,Global eventual inactivity is the prescribed global union,FiniteMarks.global_stop,theorem,src/lean/FiniteMarks/Prescription.lean,35,FiniteMarks
+Theorem 10.1,10,"Equivalence on the coded image given the stated charge, survival and stopping assumptions",FiniteMarks.on_image,theorem,src/lean/FiniteMarks/Prescription.lean,47,FiniteMarks
+Equation 8.2,8,Continuous tests with compact probe parameter give a G-delta for simultaneous divergence,FiniteMarks.compact_tests,theorem,src/lean/FiniteMarks/Prescription.lean,71,FiniteMarks
+Equation 12.3,12,A local slope and a uniform cap give a common modulus,FiniteMarks.two_bounds,theorem,src/lean/FiniteMarks/Sensor.lean,11,FiniteMarks
+Equation 12.3,12,Oscillation estimate between separated cells,FiniteMarks.across_cells,theorem,src/lean/FiniteMarks/Sensor.lean,20,FiniteMarks
+Equation 12.3,12,A common bound passes to a pointwise limit,FiniteMarks.modulus_limit,theorem,src/lean/FiniteMarks/Sensor.lean,25,FiniteMarks
+Equation 12.3,12,Two small perturbations preserve half the gap,FiniteMarks.keep_separation,theorem,src/lean/FiniteMarks/Sensor.lean,31,FiniteMarks
+Theorem 12.1,11,Separation at shrinking scales gives injectivity on eventual good sets,FiniteMarks.code_injective,theorem,src/lean/FiniteMarks/Sensor.lean,39,FiniteMarks
+Theorem 13.1,12,Scalar estimate obtained by summing over a short partition,FiniteMarks.partition_estimate,theorem,src/lean/FiniteMarks/Sensor.lean,51,FiniteMarks
+Theorem 13.1,12,Pass to a Lipschitz estimate along a vanishing sequence,FiniteMarks.endpoint,theorem,src/lean/FiniteMarks/Sensor.lean,55,FiniteMarks
+Theorem 13.1,12,Overlapping labelled images cannot have opposite labels away from a common exceptional set,FiniteMarks.segment_overlap,theorem,src/lean/FiniteMarks/Sensor.lean,62,FiniteMarks
+Equation 13.3,13,Contribution of an atom assigned a fixed binary label,FiniteMarks.charged,definition,src/lean/FiniteMarks/Decision.lean,11,FiniteMarks
+Equation 13.3,13,Sum of weights assigned one label,FiniteMarks.side,definition,src/lean/FiniteMarks/Decision.lean,14,FiniteMarks
+Equation 13.3,13,Larger weight of the two labels,FiniteMarks.risk,definition,src/lean/FiniteMarks/Decision.lean,17,FiniteMarks
+Equation 13.3,13,The side total is continuous on the binary product for summable nonnegative weights,FiniteMarks.continuous_side,theorem,src/lean/FiniteMarks/Decision.lean,22,FiniteMarks
+Equation 13.3,13,Existence of an optimal partition of countably many masses,FiniteMarks.minimizing,theorem,src/lean/FiniteMarks/Decision.lean,33,FiniteMarks
+Equation 13.3,13,Weights of a subset are summable,FiniteMarks.side_paid,theorem,src/lean/FiniteMarks/Decision.lean,39,FiniteMarks
+Equation 13.3,13,At least half the atomic mass falls on one label,FiniteMarks.split_risk,theorem,src/lean/FiniteMarks/Decision.lean,49,FiniteMarks
+Equation 13.3,13,Finite list obstructions bound the optimum of the countable partition,FiniteMarks.finite_obstructions,theorem,src/lean/FiniteMarks/Decision.lean,62,FiniteMarks
+Corollary 13.3,14,Two opposite labels on almost all stopped mass force risk at least one half,FiniteMarks.stopping_mass,theorem,src/lean/FiniteMarks/Decision.lean,86,FiniteMarks
+Equation 13.2,13,Product recursion gives the geometric tail and its exact sum,FiniteMarks.restarts,theorem,src/lean/FiniteMarks/Decision.lean,93,FiniteMarks
+Equation 15.1,15,Amplified nonnegative distance capped above by one,FiniteMarks.capped,definition,src/lean/FiniteMarks/Limits.lean,11,FiniteMarks
+Equation 15.1,15,Inverse-square net accuracy forces convergence to zero,FiniteMarks.net_bound,theorem,src/lean/FiniteMarks/Limits.lean,13,FiniteMarks
+Equation 15.1,15,A fixed positive distance bound forces eventual saturation,FiniteMarks.away,theorem,src/lean/FiniteMarks/Limits.lean,25,FiniteMarks
+Equation 15.3,15,Amplification multiplies the input perturbation by at most the gain,FiniteMarks.clipped_stability,theorem,src/lean/FiniteMarks/Limits.lean,32,FiniteMarks
+Equation 15.2,15,Inner and outer limits for increasing classes under near and far bounds,FiniteMarks.two_limits,theorem,src/lean/FiniteMarks/Limits.lean,43,FiniteMarks
+Equation 14.2,15,On a dense Baire subspace arbitrarily small values occur arbitrarily late under the stated continuity and density assumptions,FiniteMarks.small_often,theorem,src/lean/FiniteMarks/Limits.lean,66,FiniteMarks
+§11,11,Second row at a cut after five including the remaining light,FiniteMarks.Reader.total,definition,src/lean/FiniteMarks/Examples.lean,12,FiniteMarks.All
+§11,11,The two readings coincide at a half,FiniteMarks.Reader.both,theorem,src/lean/FiniteMarks/Examples.lean,14,FiniteMarks.All
+§11,11,Geometric remainder after lamp five,FiniteMarks.Reader.tail,theorem,src/lean/FiniteMarks/Examples.lean,16,FiniteMarks.All
+§11,11,The modified pair reads five eighths,FiniteMarks.Reader.common_prefix,theorem,src/lean/FiniteMarks/Examples.lean,20,FiniteMarks.All
+§11,11,A half-lit first lamp under ternary weights,FiniteMarks.Reader.changed,theorem,src/lean/FiniteMarks/Examples.lean,22,FiniteMarks.All
+§11,11,Overwrite mass at the centre of the example hat,FiniteMarks.Reader.piece,definition,src/lean/FiniteMarks/Examples.lean,24,FiniteMarks.All
+§11,11,Mass one sixty-fourth,FiniteMarks.Reader.weight,theorem,src/lean/FiniteMarks/Examples.lean,26,FiniteMarks.All
+§11,11,Depth times mass times probe rank,FiniteMarks.Reader.localLength,definition,src/lean/FiniteMarks/Examples.lean,28,FiniteMarks.All
+§11,11,Initial extra length in the example,FiniteMarks.Reader.insert,theorem,src/lean/FiniteMarks/Examples.lean,30,FiniteMarks.All
+§11,11,Guaranteed part of the initial extra length,FiniteMarks.Reader.saved,definition,src/lean/FiniteMarks/Examples.lean,32,FiniteMarks.All
+§11,11,Lower bound after a quarter budget,FiniteMarks.Reader.retain,theorem,src/lean/FiniteMarks/Examples.lean,34,FiniteMarks.All
+§11,11,Contribution on a piece of half the given size,FiniteMarks.Reader.low,definition,src/lean/FiniteMarks/Examples.lean,36,FiniteMarks.All
+§11,11,The guaranteed figure halves to twelve,FiniteMarks.Reader.small,theorem,src/lean/FiniteMarks/Examples.lean,38,FiniteMarks.All
+§11,11,Doubling depth restores the initial guarantee,FiniteMarks.Reader.restore,theorem,src/lean/FiniteMarks/Examples.lean,40,FiniteMarks.All
+Equation 13.2,13,Failure of three independent trials with success probability three quarters,FiniteMarks.Reader.misses,definition,src/lean/FiniteMarks/Examples.lean,43,FiniteMarks.All
+Equation 13.2,13,Three failures have probability one sixty-fourth,FiniteMarks.Reader.attempts,theorem,src/lean/FiniteMarks/Examples.lean,45,FiniteMarks.All
+Equation 13.2,13,The geometric mean cost in the three-quarter example,FiniteMarks.Reader.price,theorem,src/lean/FiniteMarks/Examples.lean,47,FiniteMarks.All
+Equation 15.2,15,Gain eight at tail index eight,FiniteMarks.Reader.diagonal,theorem,src/lean/FiniteMarks/Examples.lean,49,FiniteMarks.All
+Equation 15.2,15,Gain sixteen on the same tail,FiniteMarks.Reader.faster,theorem,src/lean/FiniteMarks/Examples.lean,51,FiniteMarks.All

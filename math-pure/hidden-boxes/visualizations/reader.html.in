@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Can Eight Readings Rule Out Every Probability Model? · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="hidden-boxes-companion.pdf">Companion <span>PDF</span></a>
+   <a href="hidden-boxes.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="A negative count"><span aria-hidden="true">01</span><b>A negative count</b></a>
+ <a href="#hand" title="Eight readings"><span aria-hidden="true">02</span><b>Eight readings</b></a>
+ <a href="#bound" title="Price of a change"><span aria-hidden="true">03</span><b>Price of a change</b></a>
+ <a href="#repair" title="Repair the law"><span aria-hidden="true">04</span><b>Repair the law</b></a>
+ <a href="#noise" title="A noise threshold"><span aria-hidden="true">05</span><b>A noise threshold</b></a>
+ <a href="#range" title="Where to look"><span aria-hidden="true">06</span><b>Where to look</b></a>
+ <a href="#limits" title="What is proved"><span aria-hidden="true">07</span><b>What is proved</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Three dials · A prediction</p>
+   <h1 id="title">Can eight readings rule out every probability model?</h1>
+   <p class="standfirst">Set each dial to 8 or 9 sixteenths. Each reading counts how much passes all three settings, in units of 1/4096. Each axis is uniform. Every pair is independent.</p>
+   <p class="guide-note">Predict the amount that lands between the two settings on all three dials. Add the solid cells. Subtract the dashed cells. Can a count be negative?</p>
+   <div class="paths-in"><a href="#hand">Try your numbers</a><a href="#repair">Fix the whole table</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="A signed box">
+   <p class="caption">Row and column · second and first dials</p>
+   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 235" role="img" aria-labelledby="drawing-title drawing-desc">
+<title id="drawing-title">Eight corner readings</title>
+<desc id="drawing-desc">Add the four readings with solid borders and subtract the other four. The difference is minus one unit.</desc>
+<rect width="496" height="235" rx="5" fill="#112f40"/>
+<g font-family="system-ui,sans-serif" font-size="17" text-anchor="middle" fill="#fbf5e5">
+<text x="126" y="30">Third dial · 8/16</text>
+<g font-size="15" fill="#d4dee0"><text x="91" y="62">8/16</text><text x="22" y="102">8/16</text></g>
+<rect x="49" y="73" width="83" height="48" rx="6" fill="#4c3745" stroke="#ffc0a2" stroke-dasharray="4 3"/><text id="n0" x="90.5" y="104" fill="#ffdecd" font-weight="600">−514</text>
+<rect x="143" y="73" width="83" height="48" rx="6" fill="#144b48" stroke="#8ae4d0" /><text id="n4" x="184.5" y="104" fill="#acffea" font-weight="600">+576</text>
+<g font-size="15" fill="#d4dee0"><text x="185" y="62">9/16</text><text x="22" y="161">9/16</text></g>
+<rect x="49" y="132" width="83" height="48" rx="6" fill="#144b48" stroke="#8ae4d0" /><text id="n2" x="90.5" y="163" fill="#acffea" font-weight="600">+576</text>
+<rect x="143" y="132" width="83" height="48" rx="6" fill="#4c3745" stroke="#ffc0a2" stroke-dasharray="4 3"/><text id="n6" x="184.5" y="163" fill="#ffdecd" font-weight="600">−648</text>
+<text x="374" y="30">Third dial · 9/16</text>
+<g font-size="15" fill="#d4dee0"><text x="339" y="62">8/16</text><text x="270" y="102">8/16</text></g>
+<rect x="297" y="73" width="83" height="48" rx="6" fill="#144b48" stroke="#8ae4d0" /><text id="n1" x="338.5" y="104" fill="#acffea" font-weight="600">+576</text>
+<rect x="391" y="73" width="83" height="48" rx="6" fill="#4c3745" stroke="#ffc0a2" stroke-dasharray="4 3"/><text id="n5" x="432.5" y="104" fill="#ffdecd" font-weight="600">−648</text>
+<g font-size="15" fill="#d4dee0"><text x="433" y="62">9/16</text><text x="270" y="161">9/16</text></g>
+<rect x="297" y="132" width="83" height="48" rx="6" fill="#4c3745" stroke="#ffc0a2" stroke-dasharray="4 3"/><text id="n3" x="338.5" y="163" fill="#ffdecd" font-weight="600">−648</text>
+<rect x="391" y="132" width="83" height="48" rx="6" fill="#144b48" stroke="#8ae4d0" /><text id="n7" x="432.5" y="163" fill="#acffea" font-weight="600">+729</text>
+<path d="M248 12 V184" stroke="#55717d"/><g font-size="18"><text id="positive" x="124" y="217" fill="#acffea">Add 2457</text><text id="negative" x="372" y="217" fill="#ffdecd">Subtract 2458</text></g>
+</g>
+</svg>
+   <p id="answer" aria-live="polite">2457 − 2458 = −1. Impossible for a probability law.</p>
+   <div class="live"><button type="button" id="example">Original</button><button type="button" id="patch">Raise one by 1</button><button type="button" id="flat">Independent</button></div>
+  </div>
+ </div>
+ <p id="print1" class="static">In the original example, increase 729 to 730 and the result becomes zero. With all coordinates independent, 514 becomes 512 and the result becomes one. Passing one box leaves all other boxes to check.</p>
+</section>
+<section id="hand" tabindex="-1">
+ <h2>How many times did you subtract the same point?</h2>
+ <p>Take the box below all three high settings. Subtract the three parts below one low setting. This removes each double overlap twice, so restore the three double overlaps. The triple overlap still contributes once. Subtract it. The signs on the drawing record just these moves.</p>
+ <p>The original four positive terms total 729 + 3 × 576 = 2457. The negative terms total 514 + 3 × 648 = 2458. All eight readings increase along each axis. Only the combined test detects the problem.</p>
+ <div class="live inputs"><label>8 · 8 · 8<input inputmode="numeric" type="number" min="0" max="4096" step="1" id="v0" value="514"></label><label>9 · 8 · 8<input inputmode="numeric" type="number" min="0" max="4096" step="1" id="v4" value="576"></label><label>8 · 9 · 8<input inputmode="numeric" type="number" min="0" max="4096" step="1" id="v2" value="576"></label><label>9 · 9 · 8<input inputmode="numeric" type="number" min="0" max="4096" step="1" id="v6" value="648"></label><label>8 · 8 · 9<input inputmode="numeric" type="number" min="0" max="4096" step="1" id="v1" value="576"></label><label>9 · 8 · 9<input inputmode="numeric" type="number" min="0" max="4096" step="1" id="v5" value="648"></label><label>8 · 9 · 9<input inputmode="numeric" type="number" min="0" max="4096" step="1" id="v3" value="648"></label><label>9 · 9 · 9<input inputmode="numeric" type="number" min="0" max="4096" step="1" id="v7" value="729"></label></div>
+ <div class="note"><p id="handtext" aria-live="polite">The measured box has mass −1/4096. One negative box excludes every joint law.</p></div>
+ <p>Enter eight integers from 0 to 4096. Labels give the three settings in sixteenths. This instrument tests the indicated mixed increment only. The later experiments use the prepared family, whose other readings are known.</p>
+ <p><a href="hidden-boxes-companion.pdf#page=1">Follow one point through the additions</a> · <a href="#question">See the drawing</a></p>
+</section>
+<section id="bound" tabindex="-1">
+ <h2>How small can the largest change be?</h2>
+ <p>Each free corner can help by at most the change allowed there. To gain one unit with eight corners costs at least one eighth per corner. Move the high setting of one dial to 16/16. The four readings on that face are known from the other two dials. They cannot move.</p>
+ <p>Try two such moves. How many corners can still move? Each check below places one high interval inside the cube at (8,9]/16. Clearing it places that interval at (15,16]/16.</p>
+ <div class="live toggles"><label><input id="x" type="checkbox" checked>First inside</label><label><input id="y" type="checkbox" checked>Second inside</label><label><input id="z" type="checkbox" checked>Third inside</label></div>
+ <div class="note"><p id="placement">Three interior axes · 8 free corners</p><p id="price" class="focusline">Best change 1/32768</p></div>
+ <table><caption>One negative cell of mass −1/4096 in each instance</caption><thead><tr><th>Inside</th><th>Free</th><th>Price in units of 1/32768</th></tr></thead><tbody><tr><td>0</td><td>1</td><td>8</td></tr><tr><td>1</td><td>2</td><td>4</td></tr><tr><td>2</td><td>4</td><td>2</td></tr><tr><td>3</td><td>8</td><td>1</td></tr></tbody></table>
+</section>
+<section id="repair" tabindex="-1">
+ <h2>Where does the missing mass come from?</h2>
+ <p>The whole prepared table is available here. In each direction add a unit on the high interval H. Take it from L = (6,8]/16 at a boundary, or take half from L and half from R = (10,12]/16 for an interior H. Spread each part uniformly within its interval. Multiply the three signed lists. Scale by 1/4096.</p>
+ <p>Each list sums to zero, so summing out any coordinate removes the entire correction. At HHH the product is +1. At LHH it is negative. The latter starts with four units, so it can pay. Check the remaining cells in the <a href="hidden-boxes.pdf#page=11">exact proof</a>.</p>
+ <div class="live sliderbox"><label for="pay">Apply the repair <output id="payv" for="pay">100%</output></label><input id="pay" type="range" min="0" max="100" step="5" value="100"></div>
+ <div class="note"><p id="cells">HHH now 0. LHH now 3.5. Units of 1/4096.</p><p id="done">The cell is filled. Every pair is unchanged.</p><p id="spent">Largest change 1 unit of 1/32768.</p></div>
+ <p>A tempting shortcut replaces the negative mass by zero and divides by the new total. That changes a required pair from 16/4096 to 17/4097. Try a partial product repair instead. It keeps all the pairs and still fails on HHH.</p>
+</section>
+<section id="noise" tabindex="-1">
+ <h2>When does adding noise really work?</h2>
+ <p>Take the original all-interior model. The fraction λ of variance retained ranges from zero for fresh noise to one for no noise. For each centre m measure how often a normal reading with variance 1 − λ falls in H and L in <em>normal</em> coordinates. Form b = 16 Pr(H) − 8 Pr(L).</p>
+ <p>Try keeping 99% of the variance. Increase it to 1023/1024. The test compares the cube of the largest b with 2048. The <a href="hidden-boxes.pdf#page=9">product criterion</a> explains why all three worst centres can be taken equal.</p>
+ <div class="live sliderbox"><label for="retain">Retained λ <output id="lambda" for="retain">0.990000</output></label><input type="range" min="980000" max="999999" value="990000" id="retain"></div>
+ <div class="live"><button id="easy" type="button">99/100</button><button id="difficult" type="button">1023/1024</button><button id="critical" type="button">Near transition</button></div>
+ <div class="note"><p id="maxb">At 99/100 the maximum is below 32/3.</p><p id="sign">The smoothed table admits a joint law.</p></div>
+ <p>The two marked fractions and the near-transition preset use their stated values before the slider rounds to its nearest tick. Numbers from the slider use quadrature and a one-variable search. A close call is left undecided. The <a href="hidden-boxes.pdf#page=11">proof at the two marked values</a> uses inequalities. This example has an interior transition. The next experiment concerns a different family.</p>
+</section>
+<section id="range" tabindex="-1">
+ <h2>What if the defect just moves away?</h2>
+ <p>There are preparations in which no positive λ works, even though every fixed tilt is positive. For any chosen α above 1/2 the boundary between compatible and incompatible windows has scale λ<sup>−α</sup>. Compare this with the inverse square root scale. Try halving λ twice.</p>
+ <div class="live sliderbox">
+ <label for="power">Exponent α <output id="aval" for="power">1</output></label><input type="range" min="55" max="200" step="5" value="100" id="power">
+ <label for="halves">Number of halvings <output id="hval" for="halves">4</output></label><input type="range" min="1" max="16" value="4" id="halves"></div>
+ <div class="note"><p id="distance">The two scales are 16 and 4.</p><p id="accuracy">Leading value of log error −384.</p></div>
+ <p>These are asymptotic scales. They are not exact finite-λ predictions. The price in log accuracy is −3/2 times the square of the first scale. The construction needs a fixed map with infinitely many intervals. <a href="hidden-boxes.pdf#page=4">See the prescribed powers</a>.</p>
+</section>
+<section id="limits" tabindex="-1">
+ <h2>What does Ω′ supply?</h2>
+ <p>The instrument readings are ranks of intersections of three measured subspaces in the Absolute Shtuka. Within each pair they can look like ordinary probabilities. Three complementary half-rank subspaces supply the exceptional sector of the opening example. A negative mixed increment rules out interpreting all three as simultaneous numerical draws.</p>
+ <p>For general tables a zero of the tilted contrast sets two prices. Its shortest distance in the maximum norm controls how far the instruments must reach. Its shortest Euclidean distance controls the leading logarithmic accuracy. These conclusions require the analytic arguments on paper. Lean checks the finite rank and box inequalities and the passage from stated bounds to limits.</p>
+ <p><a href="hidden-boxes.pdf#page=3">Two costs</a> · <a href="hidden-boxes.pdf#page=5">Construction algorithm</a> · <a href="src/lean/results.csv">Proof index</a> · <a href="tests/README.md">Run locally</a> · <a href="#question">Return to the prediction</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

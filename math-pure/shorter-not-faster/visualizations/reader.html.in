@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Does a Shorter Search Always Run Faster? Negative Controls, Paired Audits, and Reproducible Benchmarks of Integer Factorization in an Absolute Shtuka · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="shorter-not-faster-companion.pdf">Companion <span>PDF</span></a>
+   <a href="shorter-not-faster.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="The question"><span aria-hidden="true">01</span><b>The question</b></a>
+ <a href="#cost" title="Cost &amp; churn"><span aria-hidden="true">02</span><b>Cost &amp; churn</b></a>
+ <a href="#bracket" title="Root bracket"><span aria-hidden="true">03</span><b>Root bracket</b></a>
+ <a href="#clock" title="Clock &amp; window"><span aria-hidden="true">04</span><b>Clock &amp; window</b></a>
+ <a href="#signal" title="ECM &amp; spectra"><span aria-hidden="true">05</span><b>ECM &amp; spectra</b></a>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Integer factorization · Absolute shtuka Ω′</p>
+   <h1 id="title">Does a shorter search route always run faster, and does a passing benchmark guarantee success on random semiprimes?</h1>
+   <p class="standfirst">Suppose schedule A runs 100 starts at 10 work units each while schedule B cuts starts by 20% to 80 starts at 13 work units each—and suppose a 6-smooth clock (ticks 2<sup>i</sup>3<sup>j</sup>) probes cyclic order 60 = 12 · 5 with an adaptive selector.</p>
+   <p class="guide-note">Make your prediction before clicking: does cutting starts by 20% always lower total work, and can an adaptive 6-smooth clock force both x = 15 and x = 16 to return mod 60?</p>
+   <div class="paths-in"><a href="#cost">Compare route cost &amp; churn</a><a href="#clock">Test clock support</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Opening two-part audit prediction">
+   <p class="cap">Two-Part Audit Prediction</p>
+   <div class="live">
+    <button type="button" id="betShorter">Route B is faster</button>
+    <button type="button" id="betAdaptive">Both states return</button>
+    <button type="button" id="betBothFail">B is slower &amp; x = 16 fails</button>
+    <button type="button" id="betReset">Reset</button>
+   </div>
+   <svg viewBox="0 0 370 168" role="img" aria-label="Two benchmark setups comparing route A versus route B and clock base 6 on cyclic order 60 with hidden result panel">
+    <text x="12" y="18" fill="#d7f3ec" font-size="11" font-family="ui-monospace,monospace">Setup 1: Route A vs. B</text>
+    <rect x="12" y="28" width="160" height="44" rx="4" fill="#18433c" stroke="#8fe3cf"/>
+    <text x="20" y="46" fill="#fff" font-size="11" font-family="ui-monospace,monospace">A: a=100, u=10</text>
+    <text x="20" y="63" fill="#ffd8a8" font-size="11" font-family="ui-monospace,monospace">B: b=80,  v=13</text>
+    <text x="12" y="92" fill="#d7f3ec" font-size="11" font-family="ui-monospace,monospace">Setup 2: Clock D=6, m=60</text>
+    <rect x="12" y="100" width="160" height="40" rx="4" fill="#18433c" stroke="#8fe3cf"/>
+    <text x="20" y="117" fill="#fff" font-size="11" font-family="ui-monospace,monospace">ticks t = 2^i · 3^j</text>
+    <text x="20" y="133" fill="#ffd8a8" font-size="11" font-family="ui-monospace,monospace">states x = 15 vs. 16</text>
+    <g id="betReveal" visibility="hidden">
+     <rect x="184" y="28" width="176" height="112" rx="6" fill="#2c1d12" stroke="#ffd8a8" stroke-width="1.4"/>
+     <text x="194" y="47" fill="#ffd8a8" font-size="11" font-weight="700">Exact Audit Verdict:</text>
+     <text x="194" y="67" fill="#fff" font-size="11" font-family="ui-monospace,monospace">A = 1,000 &lt; B = 1,040</text>
+     <text x="194" y="84" fill="#8fe3cf" font-size="10.5" font-family="ui-monospace,monospace">v/u=1.30 &gt; a/b=1.25</text>
+     <text x="194" y="106" fill="#fff" font-size="11" font-family="ui-monospace,monospace">5 ∣ 15 (returns t=12)</text>
+     <text x="194" y="124" fill="#ffb8c0" font-size="10.5" font-family="ui-monospace,monospace">5 ∤ 16 (never returns)</text>
+    </g>
+    <text x="12" y="158" fill="#d7f3ec" font-size="10.5">Select a prediction above to reveal both exact checks.</text>
+   </svg>
+   <p id="answer" aria-live="polite">Choose a prediction to compare the shorter route and the adaptive 6-smooth clock.</p>
+  </div>
+ </div>
+ <div class="fallback">
+  <strong>Static summary (no scripts):</strong> Route A pays 100 × 10 = 1,000 while 20%-shorter route B pays 80 × 13 = 1,040 (+4% slower, v/u = 1.30 &gt; 1.25 = a/b). Under 6-smooth clock ticks t = 2^i 3^j on order 60 = 12 · 5, gcd(5, 6) = 1 forces 5 | tx ⇔ 5 | x, so x = 15 returns while x = 16 never returns (12/60 = 1/5 survival).
+ </div>
+</section>
+
+<section id="cost" tabindex="-1">
+ <h2>2. Cost Inversion, Optimal Probe Depth &amp; Paired-Total Churn</h2>
+ <p>Test Theorem 2.1 live: vary start counts and per-start costs against the exact inversion boundary v/u &gt; a/b, verify the unique quadratic probe-depth balance t* = a/b, and inspect audited paired contingency tables where tied totals hide massive input churn.</p>
+ <div class="panel">
+  <h3>Cost-inversion &amp; probe-depth calculator</h3>
+  <div class="controls live">
+   <label for="costA">Base starts a <input id="costA" type="number" min="1" max="10000" value="100"></label>
+   <label for="costU">Base unit u <input id="costU" type="number" min="1" max="1000" value="10"></label>
+   <label for="costB">New starts b <input id="costB" type="number" min="1" max="10000" value="80"></label>
+   <label for="costV">New unit v <input id="costV" type="number" min="1" max="1000" value="13"></label>
+  </div>
+  <div id="costReadout" class="readout">Base au = 1,000 vs. New bv = 1,040 (+4.00% SLOWER despite −20.00% fewer starts: v/u = 1.300 &gt; a/b = 1.250).</div>
+  <div class="controls live">
+   <label for="depthT">Probe depth t (for a = 12, b = 3) <input id="depthT" type="range" min="1" max="12" value="4"><span id="depthTVal">4</span></label>
+  </div>
+  <div id="depthReadout" class="readout amber">f(4) = 4 / (12 + 3·4)² = 4 / 576 = 0.006944 = 1 / 144 (EXACT UNIQUE PEAK at t* = a/b = 4).</div>
+  <h3>Paired contingency audit (equal totals hiding flips)</h3>
+  <div class="controls live">
+   <label for="pairedSelect">Audited pair
+    <select id="pairedSelect">
+     <option value="g_z3_84">84-bit G vs Z3 (budget-pairs, n = 512)</option>
+     <option value="q_p_20k_84">84-bit Q vs P at budget 20,000 (paired371, n = 1,024)</option>
+     <option value="q_p_10k_80">80-bit Q vs P at budget 10,000 (paired371, n = 512)</option>
+    </select>
+   </label>
+  </div>
+  <div id="pairedReadout" class="readout garnet">Totals tied: 338 = 338 (net = 0), yet 236 / 512 (46.09%) inputs flip (both = 220, gained = 118, lost = 118, neither = 56, union = 456).</div>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Audited trade371 run (Z → P)</th><th>Fewer &amp; faster</th><th>Fewer &amp; slower</th><th>Inversion rate</th></tr></thead>
+    <tbody>
+     <tr><td>again 84-bit (n = 1,024)</td><td>643</td><td>139</td><td>139 / 782 = 17.77%</td></tr>
+     <tr><td>main 80-bit (n = 512)</td><td>259</td><td>121</td><td>121 / 380 = 31.84%</td></tr>
+     <tr><td>main 84-bit (n = 512)</td><td>286</td><td>84</td><td>84 / 370 = 22.70%</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+ <div class="fallback">
+  <strong>Verified counts:</strong> W1: 100 × 10 = 1,000 &lt; 80 × 13 = 1,040; trade371 again 84-bit Z → P has 139/782 (17.77%) fewer-start cases slower; budget-pairs G vs Z3 ties 338 = 338 while flipping 236/512 (46.09%) inputs; unique probe-depth peak for (12, 3) is t* = 4 (1/144).
+ </div>
+</section>
+
+<section id="bracket" tabindex="-1">
+ <h2>3. Sharp Width-3 Root Brackets &amp; Bucket Confinement</h2>
+ <p>Test Theorem 2.2: integer lower bounds a ≤ x &lt; a + 1 and b ≤ y &lt; b + 1 (a, y &lt; H) force w = xy/H inside [z, z + 3) where z = ⌊ab/H⌋. Swap bucket width D to watch unique confinement (r + 3 ≤ D) flip to two-bucket straddling ({q, q + 1}).</p>
+ <div class="panel">
+  <div class="controls live" id="bracketPresets">
+   <button type="button" data-h="100" data-a="31" data-b="47" data-d="5" class="active">W4: H=100, a=31, b=47, D=5</button>
+   <button type="button" data-h="100" data-a="31" data-b="47" data-d="7">W4: H=100, a=31, b=47, D=7</button>
+   <button type="button" data-h="64" data-a="25" data-b="37" data-d="5">H=64, a=25, b=37, D=5</button>
+  </div>
+  <div class="controls live">
+   <label for="brkH">H <input id="brkH" type="number" min="8" max="500" value="100"></label>
+   <label for="brkA">a <input id="brkA" type="number" min="0" max="499" value="31"></label>
+   <label for="brkB">b <input id="brkB" type="number" min="0" max="498" value="47"></label>
+   <label for="brkD">Bucket D <input id="brkD" type="number" min="3" max="50" value="5"></label>
+  </div>
+  <div id="bracketReadout" class="readout">ab = 1,457, z = ⌊1457/100⌋ = 14 ⇒ sharp width-3 bracket w ∈ [14, 17). With D = 5: 14 = 2·5 + 4 (r + 3 = 7 &gt; 5) ⇒ two-bucket confinement {2, 3}.</div>
+  <div id="bracketPills" class="pill-row"></div>
+ </div>
+ <div class="fallback">
+  <strong>Verified sweep:</strong> On W4 (H = 100, a = 31, b = 47, z = 14), all 256 rational grid points lie in [14, 17), hitting buckets {2, 3} for D = 5 and unique bucket {2} for D = 7. Across 17,472 multi-scale checks, 0 bracket or segment-balance violations occur.
+ </div>
+</section>
+
+<section id="clock" tabindex="-1">
+ <h2>4. Clock-Support Blindness &amp; Directed Monotone Time Windows</h2>
+ <p>Compare Theorem 2.3's mandatory negative control—where coprime factor h cancels under every D-admitted tick and blinds every return-profile postprocessor—with complete directed scanning on monotone branch windows [min(a, b), max(a, b)).</p>
+ <div class="panel">
+  <h3>Restricted clock support D and survival fraction 1/h</h3>
+  <div class="controls live">
+   <label for="clockPreset">Clock &amp; order
+    <select id="clockPreset">
+     <option value="d6_m60">D = 6, order m = 60 = 12 · 5 (survival 12/60 = 1/5)</option>
+     <option value="d6_m42">D = 6, order m = 42 = 6 · 7 (survival 6/42 = 1/7)</option>
+     <option value="d30_m210">D = 30, order m = 210 = 30 · 7 (survival 30/210 = 1/7)</option>
+    </select>
+   </label>
+   <label for="clockX">State x <input id="clockX" type="number" min="0" max="209" value="16"></label>
+  </div>
+  <div id="clockReadout" class="readout garnet">D = 6, order 60 = 12 · 5 (s = 12 supported, h = 5 coprime): state x = 16 NEVER returns (5 ∤ 16); exactly 12 / 60 states return. Unsupported orders 5 and 7 share identical all-false profiles.</div>
+  <h3>Directed monotone scan on horizon L = 7</h3>
+  <div class="controls live">
+   <label for="winA">Cut a <input id="winA" type="number" min="0" max="8" value="2"></label>
+   <label for="winB">Cut b <input id="winB" type="number" min="0" max="8" value="5"></label>
+   <label for="winK">Start k <input id="winK" type="range" min="0" max="7" value="0"><span id="winKVal">0</span></label>
+  </div>
+  <div id="winReadout" class="readout">Window [2, 5) = {2, 3, 4}. Starting at k = 0 observes (0,0) → scan up [0, 1, 2, ...] → first hit at j = 2.</div>
+  <div id="winPills" class="pill-row"></div>
+ </div>
+ <div class="fallback">
+  <strong>Verified controls:</strong> Across D ∈ {6, 10, 30} and 1 ≤ m ≤ 200 (600 orders, 7,500 profile pairs), 0 enumeration or classification mismatches occur; audited 256-bit S achieves 128/128 while random R achieves 0/128 (bound 6.53 × 10⁻²⁷), and paired28 random 260–264b gives FLINT 8/8 vs. Ω′ 0/8. Exhaustive L = 12 time-window check: 2,548/2,548 exact.
+ </div>
+</section>
+
+<section id="signal" tabindex="-1">
+ <h2>5. Projective ECM Collapse, 4-Valued Mask DFT &amp; 3D Walsh Parseval</h2>
+ <p>Inspect Theorem 2.4: replay the exact 84-bit Suyama ECM collapse (k = 797, M_bits = 1,374), verify the 4-valued non-unit divisibility-mask DFT across semiprimes, and check the exact 8-point 3D Walsh–Hadamard Parseval split 8·173 = 31² + 423 = 1,384.</p>
+ <div class="panel">
+  <h3>84-bit Suyama ECM projective collapse &amp; band saturation</h3>
+  <div id="ecmReadout" class="readout">N = 11,552,463,190,319,537,703,422,197 (seed s = 17, B₁ = 960): first collapse at prime power k = 797 in xADD(5Q, 2Q; diff = 3Q) with gcd(dx, N) = 1, gcd(dz, N) = 3,497,844,512,629; persists through M_bits = 1,374 to p = 3,497,844,512,629 (q = 3,302,737,771,393).</div>
+  <h3>4-valued non-unit divisibility-mask DFT</h3>
+  <div class="controls live">
+   <label for="dftSelect">Semiprime N = pq
+    <select id="dftSelect">
+     <option value="35">N = 35 = 5 × 7 (values {10, 5, 3, −2})</option>
+     <option value="77">N = 77 = 7 × 11 (values {16, 9, 5, −2})</option>
+     <option value="143">N = 143 = 11 × 13 (values {22, 11, 9, −2})</option>
+    </select>
+   </label>
+  </div>
+  <div id="dftReadout" class="readout amber">N = 35 = 5 × 7: DC f̂(0) = 10 (1 freq); non-DC 3-valued: p − 2 = 3 (6 freqs), q − 2 = 5 (4 freqs), −2 (24 freqs). Verified across all 276 odd semiprimes 3 ≤ p &lt; q &lt; 100.</div>
+  <h3>3D Walsh–Hadamard Parseval split (W8)</h3>
+  <div class="controls live">
+   <button type="button" id="walshW8" class="active">W8: [3,1,4,1,5,9,2,6]</button>
+   <button type="button" id="walshUnit">Unit impulse: [1,0,0,0,0,0,0,0]</button>
+   <button type="button" id="walshConst">Uniform: [2,2,2,2,2,2,2,2]</button>
+  </div>
+  <div id="walshReadout" class="readout">x = [3, 1, 4, 1, 5, 9, 2, 6] ⇒ H(x) = [31, −3, 5, −1, −13, 13, −7, −1] · Parseval: 8 × 173 = 31² + 423 = 1,384 (exact; H(H(x)) = 8x).</div>
+ </div>
+ <div class="fallback">
+  <strong>Verified controls:</strong> 84-bit Suyama ECM replay hits k = 797 (p = 3,497,844,512,629, M_bits = 1,374); Schemmel Δ²A = 2 holds on all 105 CRT pairs; dilogarithm quadrature &lt; 10⁻¹² and cubic error ≤ δ³/45 hold on all 8 pairs; exact 4-valued mask DFT holds on all 276 odd semiprimes &lt; 100; W8 satisfies 8 × 173 = 961 + 423 = 1,384.
+ </div>
+ <p><strong>Honest scope:</strong> None of these audit laws yields polynomial-time general integer factorization, asymptotic superiority over standard engines, or an unconditional complexity lower bound, and no Scholze-type identification of Ω′ is assumed.</p>
+ <p><a href="shorter-not-faster.pdf#page=7">Read the Construction Algorithm</a> · <a href="shorter-not-faster-companion.pdf#page=2">Three one-input swaps</a> · <a href="src/lean/results.csv">Lean proof index (148 theorems)</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

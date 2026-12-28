@@ -1,0 +1,13 @@
+module
+
+public import ShorterNotFaster
+public import ShorterNotFaster.Examples
+
+#print axioms ShorterNotFaster.example_cost_inversion
+#print axioms ShorterNotFaster.example_depth_and_separation
+#print axioms ShorterNotFaster.example_paired_churn
+#print axioms ShorterNotFaster.example_width_three_bracket
+#print axioms ShorterNotFaster.example_clock_support_blindness
+#print axioms ShorterNotFaster.example_monotone_time_window
+#print axioms ShorterNotFaster.example_ecm_collapse_and_schemmel
+#print axioms ShorterNotFaster.example_compressed_code_and_walsh3d

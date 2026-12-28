@@ -1,0 +1,80 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Equation 3.1,2,"Loss, ranked intersections and linear transfer",CommonFactors.loss,definition,src/lean/CommonFactors/Rank.lean,14,CommonFactors
+Equation 3.1,2,"Loss, ranked intersections and linear transfer",CommonFactors.nonnegative,theorem,src/lean/CommonFactors/Rank.lean,16,CommonFactors
+Equation 3.1,2,"Loss, ranked intersections and linear transfer",CommonFactors.smaller,theorem,src/lean/CommonFactors/Rank.lean,19,CommonFactors
+Equation 3.1,2,"Loss, ranked intersections and linear transfer",CommonFactors.test_cost,theorem,src/lean/CommonFactors/Rank.lean,24,CommonFactors
+Equation 3.1,2,"Loss, ranked intersections and linear transfer",CommonFactors.triangle,theorem,src/lean/CommonFactors/Rank.lean,30,CommonFactors
+Equation 3.1,2,"Loss, ranked intersections and linear transfer",CommonFactors.subadditive,theorem,src/lean/CommonFactors/Rank.lean,36,CommonFactors
+Equation 8.1,7,Output rank from the two image tests,CommonFactors.transfer,theorem,src/lean/CommonFactors/Rank.lean,43,CommonFactors
+Lemma 8.1,8,Exact midpoint distances from a doubled two-step inequality,CommonFactors.midpoint_exact,theorem,src/lean/CommonFactors/Rank.lean,50,CommonFactors
+Equation 3.3,3,Equality of equal-rank cuts at a full diagonal reading,CommonFactors.same_cut,theorem,src/lean/CommonFactors/Rank.lean,55,CommonFactors
+Equation 5.1,4,Each selector respects both margins and the original intersection,CommonFactors.upper_cap,theorem,src/lean/CommonFactors/Rank.lean,70,CommonFactors
+Equation 3.1,2,"Loss, ranked intersections and linear transfer",CommonFactors.impose,definition,src/lean/CommonFactors/Rank.lean,80,CommonFactors
+Equation 3.1,2,"Loss, ranked intersections and linear transfer",CommonFactors.included,theorem,src/lean/CommonFactors/Rank.lean,84,CommonFactors
+Equation 3.1,2,"Loss, ranked intersections and linear transfer",CommonFactors.membership,theorem,src/lean/CommonFactors/Rank.lean,89,CommonFactors
+Equation 3.1,2,"Loss, ranked intersections and linear transfer",CommonFactors.charge,theorem,src/lean/CommonFactors/Rank.lean,98,CommonFactors
+Lemma 9.1,9,Endpoint costs and one strip in the rank lattice,CommonFactors.endpoint,theorem,src/lean/CommonFactors/Strips.lean,15,CommonFactors
+Lemma 9.1,9,Endpoint costs and one strip in the rank lattice,CommonFactors.jointCut,definition,src/lean/CommonFactors/Strips.lean,29,CommonFactors
+Lemma 9.1,9,Endpoint costs and one strip in the rank lattice,CommonFactors.joint_below,theorem,src/lean/CommonFactors/Strips.lean,31,CommonFactors
+Lemma 9.1,9,Endpoint costs and one strip in the rank lattice,CommonFactors.common_loss,theorem,src/lean/CommonFactors/Strips.lean,36,CommonFactors
+Lemma 9.1,9,Endpoint loss for the first of several moving axes,CommonFactors.first_loss,theorem,src/lean/CommonFactors/Strips.lean,43,CommonFactors
+Lemma 9.1,9,Endpoint costs and one strip in the rank lattice,CommonFactors.increasing_deficit,theorem,src/lean/CommonFactors/Strips.lean,54,CommonFactors
+Lemma 9.1,9,Endpoint costs and one strip in the rank lattice,CommonFactors.terminal_deficit,theorem,src/lean/CommonFactors/Strips.lean,60,CommonFactors
+Lemma 9.1,9,Auxiliary two-endpoint estimate on a common axis,CommonFactors.strip,theorem,src/lean/CommonFactors/Strips.lean,66,CommonFactors
+Lemma 9.1,9,Comparison with the two-endpoint estimate on the common axis,CommonFactors.priced_strip,theorem,src/lean/CommonFactors/Strips.lean,76,CommonFactors
+Lemma 8.1,8,Cost of intersecting several versions given their pairwise losses,CommonFactors.replacement,theorem,src/lean/CommonFactors/Strips.lean,89,CommonFactors
+Lemma 9.1,9,Only the right endpoint is charged when following the first moving axis,CommonFactors.right_strip,theorem,src/lean/CommonFactors/Strips.lean,96,CommonFactors
+Lemma 9.1,9,One-strip bound at a shared right endpoint,CommonFactors.right_exact,theorem,src/lean/CommonFactors/Strips.lean,110,CommonFactors
+Equation 9.1,9,Sum over disjoint intervals and the loss of one common core,CommonFactors.ordered,definition,src/lean/CommonFactors/Budget.lean,14,CommonFactors
+Equation 9.1,9,Sum over disjoint intervals and the loss of one common core,CommonFactors.total,definition,src/lean/CommonFactors/Budget.lean,18,CommonFactors
+Equation 9.1,9,Sum over disjoint intervals and the loss of one common core,CommonFactors.size,definition,src/lean/CommonFactors/Budget.lean,22,CommonFactors
+Equation 9.2,9,Loss of the core occurs once over any ordered intervals,CommonFactors.ordered_sum,theorem,src/lean/CommonFactors/Budget.lean,25,CommonFactors
+Equation 9.1,9,Sum over disjoint intervals and the loss of one common core,CommonFactors.increment,definition,src/lean/CommonFactors/Budget.lean,40,CommonFactors
+Equation 9.1,9,Sum over disjoint intervals and the loss of one common core,CommonFactors.book,theorem,src/lean/CommonFactors/Budget.lean,42,CommonFactors
+Equation 9.1,9,Sum over disjoint intervals and the loss of one common core,CommonFactors.sum_cost,theorem,src/lean/CommonFactors/Budget.lean,58,CommonFactors
+Equation 9.1,9,One aggregate deficit given per-strip and total event estimates,CommonFactors.strip_budget,theorem,src/lean/CommonFactors/Budget.lean,71,CommonFactors
+Equation 9.1,9,Sum over disjoint intervals and the loss of one common core,CommonFactors.small_set,theorem,src/lean/CommonFactors/Budget.lean,83,CommonFactors
+§9,9,Scalar conclusion from arbitrary positive error bounds,CommonFactors.null_test,theorem,src/lean/CommonFactors/Budget.lean,87,CommonFactors
+§9,9,"An auxiliary scalar balance, independent of the sharp packing estimate",CommonFactors.global_bound,theorem,src/lean/CommonFactors/Budget.lean,93,CommonFactors
+Equation 9.3,10,Count at one separation from the strip estimate at that scale,CommonFactors.packing,theorem,src/lean/CommonFactors/Budget.lean,101,CommonFactors
+Equation 10.2,10,Scale cancellation before the analytic normal-density limit,CommonFactors.weighted_count,theorem,src/lean/CommonFactors/Budget.lean,110,CommonFactors
+Lemma 5.1,5,Join two assumed sector inclusions,CommonFactors.split_kernel,theorem,src/lean/CommonFactors/Graphs.lean,14,CommonFactors
+Lemma 5.1,5,Equality of total ranks eliminates both sector deficits,CommonFactors.sector_exact,theorem,src/lean/CommonFactors/Graphs.lean,20,CommonFactors
+Lemma 5.1,5,Included range is onto at equal rank,CommonFactors.onto,theorem,src/lean/CommonFactors/Graphs.lean,29,CommonFactors
+§7,6,Add the readings of two parts assuming a splitting query,CommonFactors.disjoint_reading,theorem,src/lean/CommonFactors/Graphs.lean,35,CommonFactors
+Equation 7.2,7,"Thinning, graphs and a strict diagonal defect",CommonFactors.share,definition,src/lean/CommonFactors/Graphs.lean,44,CommonFactors
+Equation 7.2,7,"Thinning, graphs and a strict diagonal defect",CommonFactors.amount,definition,src/lean/CommonFactors/Graphs.lean,46,CommonFactors
+Equation 7.2,7,Diagonal upper envelope in a diluted interval,CommonFactors.reading,definition,src/lean/CommonFactors/Graphs.lean,48,CommonFactors
+Equation 6.2,6,Two marginal contributions give the prescribed rank,CommonFactors.dilute,theorem,src/lean/CommonFactors/Graphs.lean,50,CommonFactors
+Equation 7.2,7,"Thinning, graphs and a strict diagonal defect",CommonFactors.endpoints,theorem,src/lean/CommonFactors/Graphs.lean,54,CommonFactors
+Equation 7.2,7,The diluted graph has exact endpoints,CommonFactors.boundaries,theorem,src/lean/CommonFactors/Graphs.lean,57,CommonFactors
+Equation 7.2,7,Difference from the diagonal of the upper envelope,CommonFactors.miss,theorem,src/lean/CommonFactors/Graphs.lean,61,CommonFactors
+Equation 7.2,7,"Thinning, graphs and a strict diagonal defect",CommonFactors.inside,theorem,src/lean/CommonFactors/Graphs.lean,65,CommonFactors
+§7,6,The remaining marginal preserves an assumed strict band defect,CommonFactors.band,theorem,src/lean/CommonFactors/Graphs.lean,69,CommonFactors
+Equation 7.2,7,"Thinning, graphs and a strict diagonal defect",CommonFactors.first_gap,theorem,src/lean/CommonFactors/Graphs.lean,73,CommonFactors
+§11,11,Arithmetic of given input-column counts,CommonFactors.graph_width,theorem,src/lean/CommonFactors/Graphs.lean,77,CommonFactors
+Equation 7.1,7,"Transport errors, covariance and the effect of a subdivision",CommonFactors.reversal,theorem,src/lean/CommonFactors/Prices.lean,11,CommonFactors
+Equation 7.1,7,"Transport errors, covariance and the effect of a subdivision",CommonFactors.cubeSum,definition,src/lean/CommonFactors/Prices.lean,15,CommonFactors
+Equation 7.1,7,"Transport errors, covariance and the effect of a subdivision",CommonFactors.weighted,definition,src/lean/CommonFactors/Prices.lean,17,CommonFactors
+Equation 7.1,7,"Transport errors, covariance and the effect of a subdivision",CommonFactors.price,theorem,src/lean/CommonFactors/Prices.lean,19,CommonFactors
+§11,11,Exact saving when a bin is split,CommonFactors.cubes,theorem,src/lean/CommonFactors/Prices.lean,30,CommonFactors
+Equation 7.1,7,"Transport errors, covariance and the effect of a subdivision",CommonFactors.equal_grid,theorem,src/lean/CommonFactors/Prices.lean,32,CommonFactors
+§11,11,Simplify an assumed intermediate lower bound on the covariance loss,CommonFactors.ordinary_gap,theorem,src/lean/CommonFactors/Prices.lean,37,CommonFactors
+§9,9,A unit slope gives a triangular lower bound,CommonFactors.diagonal_triangle,theorem,src/lean/CommonFactors/Prices.lean,41,CommonFactors
+Equation 5.2,4,Numerical ceiling from a supplied lower bound on mean squared discrepancy,CommonFactors.ceiling_bound,theorem,src/lean/CommonFactors/Prices.lean,44,CommonFactors
+§11,11,Exact reader calibrations,CommonFactors.Reader.width,definition,src/lean/CommonFactors/Examples.lean,12,CommonFactors.All
+§11,11,Exact reader calibrations,CommonFactors.Reader.forced,definition,src/lean/CommonFactors/Examples.lean,13,CommonFactors.All
+§11,11,Exact reader calibrations,CommonFactors.Reader.ceiling,definition,src/lean/CommonFactors/Examples.lean,14,CommonFactors.All
+§11,11,Exact reader calibrations,CommonFactors.Reader.floor,definition,src/lean/CommonFactors/Examples.lean,15,CommonFactors.All
+§11,11,Exact reader calibrations,CommonFactors.Reader.defect,definition,src/lean/CommonFactors/Examples.lean,16,CommonFactors.All
+§11,11,Exact reader calibrations,CommonFactors.Reader.two_cost,theorem,src/lean/CommonFactors/Examples.lean,18,CommonFactors.All
+§11,11,Exact reader calibrations,CommonFactors.Reader.strict_cost,theorem,src/lean/CommonFactors/Examples.lean,19,CommonFactors.All
+§11,11,Exact reader calibrations,CommonFactors.Reader.cap,theorem,src/lean/CommonFactors/Examples.lean,20,CommonFactors.All
+§11,11,Exact reader calibrations,CommonFactors.Reader.one,theorem,src/lean/CommonFactors/Examples.lean,21,CommonFactors.All
+§11,11,Exact reader calibrations,CommonFactors.Reader.two,theorem,src/lean/CommonFactors/Examples.lean,22,CommonFactors.All
+§11,11,Exact reader calibrations,CommonFactors.Reader.four,theorem,src/lean/CommonFactors/Examples.lean,23,CommonFactors.All
+§11,11,Exact reader calibrations,CommonFactors.Reader.eight,theorem,src/lean/CommonFactors/Examples.lean,24,CommonFactors.All
+§11,11,"Midpoint defect of the upper envelope, a lower bound for the graph deficit",CommonFactors.Reader.exact,theorem,src/lean/CommonFactors/Examples.lean,25,CommonFactors.All
+§11,11,Exact reader calibrations,CommonFactors.Reader.order,theorem,src/lean/CommonFactors/Examples.lean,27,CommonFactors.All
+§11,11,Exact reader calibrations,CommonFactors.Reader.unequal,theorem,src/lean/CommonFactors/Examples.lean,30,CommonFactors.All
+§11,11,Exact reader calibrations,CommonFactors.Reader.no_charge,theorem,src/lean/CommonFactors/Examples.lean,32,CommonFactors.All

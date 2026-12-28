@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Can One Path Explain All Three Tests? · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="path-factorization-companion.pdf">Companion <span>PDF</span></a>
+   <a href="path-factorization.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="A prediction"><span aria-hidden="true">01</span><b>A prediction</b></a>
+ <a href="#table" title="Change the rule"><span aria-hidden="true">02</span><b>Change the rule</b></a>
+ <a href="#path" title="One schedule"><span aria-hidden="true">03</span><b>One schedule</b></a>
+ <a href="#branch" title="Two witnesses"><span aria-hidden="true">04</span><b>Two witnesses</b></a>
+ <a href="#noise" title="Noisy readings"><span aria-hidden="true">05</span><b>Noisy readings</b></a>
+ <a href="#limits" title="What is proved"><span aria-hidden="true">06</span><b>What is proved</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Three fair coins · A prediction</p>
+   <h1 id="title">Can one path explain all three tests?</h1>
+   <p class="standfirst">Hide two coins U and V. A referee flips a third, S. On tails write ★. On heads write 0 for a match or 1 for a mismatch. Call the message D.</p>
+   <p class="guide-note">You see 1. Would you bet on heads under U? What if V is heads too? Now guess whether three successful pair tests force a single explanation to work just as well for all three.</p>
+   <div class="paths-in"><a href="#table">Try your own rule</a><a href="#branch">Find the delay</a></div>
+  </div>
+  <div class="first-instrument">
+   <div class="live"><label for="mode">Third message</label>
+    <select id="mode"><option value="masked">Parity on heads</option><option value="parity">Always parity</option><option value="independent">Report S alone</option></select>
+   </div>
+   <p class="caption" id="snapshot">Parity on heads · At the first filling by rank</p>
+   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 230" role="img" aria-labelledby="drawing-title drawing-desc">
+<title id="drawing-title">Two ways to fill the same triangle</title>
+<desc id="drawing-desc">Masked parity. At time R minus one the rank rule has filled the triangle. The one-path rule still leaves a hole.</desc>
+<rect width="480" height="230" rx="3" fill="#112f40"/>
+<g text-anchor="middle" font-family="Georgia,serif" font-size="21" fill="#fffaf1">
+<text x="118" y="27">By rare events</text><text x="362" y="27">By one path</text>
+<path d="M240 8V214" stroke="#476474"/>
+<g stroke-width="2.5" stroke="#91e5cf"><path id="rankFace" fill="#326957" d="M42 160L118 72L194 160Z"/><path id="oneFace" fill="none" d="M286 160L362 72L438 160Z"/></g>
+<g fill="#fff6dc"><circle cx="42" cy="160" r="5"/><circle cx="118" cy="72" r="5"/><circle cx="194" cy="160" r="5"/><circle cx="286" cy="160" r="5"/><circle cx="362" cy="72" r="5"/><circle cx="438" cy="160" r="5"/></g>
+<g font-style="italic" font-size="18"><text x="22" y="165">U</text><text x="118" y="57">D</text><text x="211" y="165">V</text><text x="266" y="165">U</text><text x="362" y="57">D</text><text x="455" y="165">V</text></g>
+<text x="118" y="143" font-size="19">filled</text><text x="362" y="143" fill="#ffe3b6" font-size="19" id="faceLabel">hole</text>
+<g font-family="system-ui,sans-serif" font-size="16"><text x="118" y="200" id="rankTime">R − 1</text><text x="362" y="200" id="oneTime">b &gt; R − 1</text></g>
+</g>
+</svg>
+   <p id="answer" aria-live="polite">All edges arrive at 1. At R − 1 the measured triangle fills. One path needs strictly longer. Both times lie above 4/3 and at most 5/3.</p>
+  </div>
+ </div>
+ <p>A mismatch leaves 01 and 10. One out of two has U = 1. If V = 1, only 01 remains, so U = 0. This count explains the hidden dependence. The delay needs a geometric argument. Change to always reporting parity. You get the same mismatch calculation, yet both triangles fill at 1.</p>
+ <p class="paper-route">The picture compares two rules at the same moment in the Absolute Shtuka Ω′. It shows the order of events. The exact middle times are unknown. <a href="path-factorization-companion.pdf#page=1">Start with the coins</a></p>
+</section>
+<section id="table" tabindex="-1">
+ <p class="kicker">01 / Count all eight outcomes</p>
+ <h2>Can you keep both edges?</h2>
+ <p>Start again with silence when S = 0. Choose what to say on each of the four heads outcomes. Can you get a different independent pair with U and with V? Switch one box and watch the conditional counts.</p>
+ <div class="split">
+  <div>
+   <table><caption>Message D by coin state</caption><thead><tr><th scope="col">UV</th><th scope="col">00</th><th scope="col">01</th><th scope="col">10</th><th scope="col">11</th></tr></thead>
+    <tbody><tr><th scope="row">S = 0</th><td>★</td><td>★</td><td>★</td><td>★</td></tr>
+    <tr><th scope="row">S = 1</th><td><button class="live bit" type="button" id="b0" aria-label="Toggle message at 00" aria-pressed="false">0</button><span class="static" id="print0">0</span></td><td><button class="live bit" type="button" id="b1" aria-label="Toggle message at 01" aria-pressed="true">1</button><span class="static" id="print1">1</span></td><td><button class="live bit" type="button" id="b2" aria-label="Toggle message at 10" aria-pressed="true">1</button><span class="static" id="print2">1</span></td><td><button class="live bit" type="button" id="b3" aria-label="Toggle message at 11" aria-pressed="false">0</button><span class="static" id="print3">0</span></td></tr></tbody>
+   </table>
+   <div class="live"><button id="parity">Load 0110</button><button id="break">Load 0111</button></div>
+  </div>
+  <div class="note" aria-live="polite">
+   <p id="uCount">D = 1 occurs in 1/4 with U = 0 and 1/4 with U = 1.</p>
+   <p id="vCount">D = 1 occurs in 1/4 with V = 0 and 1/4 with V = 1.</p>
+   <p id="truth">0110 keeps both edges. This is masked parity.</p>
+  </div>
+ </div>
+ <p>Why count only 1? The star always occurs in half the cases under each condition. The chance of 0 is what remains. Of the 16 possible rules, only 0000, 0110, 1001 and 1111 pass both checks. The constant rules just record S. The top selector and this free experiment can be varied independently.</p>
+</section>
+<section id="path" tabindex="-1">
+ <p class="kicker">02 / From a coin to a measurement</p>
+ <h2>What is a single path?</h2>
+ <p>Start with all eight outcomes separate. You may merge groups at chosen times. Once two outcomes meet they stay together. To remember U at the last stage, collect the four outcomes with U = 0 in one group and the four with U = 1 in another. Finally erase U too. This schedule is one path.</p>
+ <p>One observer measures how much survives all three high cuts together. Call this rank p(t) at height t. The number R is the limit of −2 log p(t) / t². Another observer must commit to the same normalized schedule for all tests. A score c gives time 1/c² − 1. For two independent tests c = 1/√2, so the time is 2 − 1 = 1.</p>
+ <table><caption>Exact statements for the three guided examples</caption>
+ <thead><tr><th>Message</th><th>Edges</th><th>Rank time</th><th>Path time</th></tr></thead>
+ <tbody><tr><th>Always parity</th><td>1</td><td>1</td><td>1</td></tr>
+ <tr><th>Parity on heads</th><td>1</td><td>&gt; 4/3</td><td>&gt; R − 1 and ≤ 5/3</td></tr>
+ <tr><th>Report S</th><td>1</td><td>2</td><td>2</td></tr></tbody></table>
+ <p>The middle row is the surprise. The two other rows show that seeing all pairs can miss different face times even when the two rules agree. <a href="path-factorization.pdf#page=13">Check the other rows</a></p>
+</section>
+<section id="branch" tabindex="-1">
+ <p class="kicker">03 / The difficult step</p>
+ <h2>Why risk a second erasure?</h2>
+ <p>A hidden pairing k measures how much of parity survives in the message. Try any value allowed by the elementary bounds. Can you improve on the best symmetric schedule without learning k? Above 0.42 reveal both bits on heads. Below it, hide a second time when an independent word of m bits is all zero. At the boundary try both.</p>
+ <div class="split">
+ <div class="sliderbox">
+   <div class="live"><label for="k">Assumed k <output id="kv" for="k">0.42</output></label><input type="range" min="25" max="50" value="42" id="k">
+   <label for="m">Word length m <output id="mv" for="m">7</output></label><input type="range" min="2" max="12" value="7" id="m"></div>
+   <div class="live"><button id="six">Try 6 at 0.42</button><button id="seven">Try 7 at 0.42</button><button id="reveal">Try 0.47</button></div>
+ </div>
+ <div class="note" aria-live="polite">
+  <p id="extra">k = 0.42, m = 7. Erase 1/128 of the heads cases. Out of 1024 outcomes, 4 lose the answer and 508 keep it.</p>
+  <p id="lower">Second erasure gives a gain of at least 0.0001125.</p>
+  <p id="upper">Full reveal gives a gain of at least 0.0024.</p>
+ </div>
+ </div>
+ <p>Use the lower bound (12/25) × 2<sup>−m</sup> × ((1/2 − k)m/2 − 1/4) when the bracket is positive and k ≤ 0.42. At the boundary the bracket is 0.03 with seven bits and −0.01 with six. A failed estimate leaves the true gain open. For k ≥ 0.42 the other construction guarantees 3/1250. These gains enter an inequality for squared norm. They are different from the final delay.</p>
+ <p>Why does this settle the question? Symmetry leaves just 14 partitions. Comparing both improvements with the best symmetric schedule rules out exact equality. Taking the maximum of the merger times over the symmetries controls even nearly optimal schedules. A separate argument freezes extra independent letters. Together they give a delay above 10<sup>−27</sup>. <a href="path-factorization-companion.pdf#page=3">Work it by hand</a> · <a href="path-factorization.pdf#page=9">Follow the proof</a></p>
+</section>
+<section id="noise" tabindex="-1">
+ <p class="kicker">04 / Test the observation</p>
+ <h2>Can rounding fool the test?</h2>
+ <p>Cover the optimal direction. The observer has only a common rank p and an overlap y with one trial path. Divide both by the same true p for this exercise. At an allowed probe level a near probe has y/p ≥ 3/4, a far one has y/p ≤ 1/4. Can you reverse a decision by moving each reading by at most 1/8?</p>
+ <div class="split">
+ <div class="sliderbox">
+  <div class="live">
+  <label for="yy">True y/p <output id="yv" for="yy">6/8</output></label><input type="range" min="0" max="8" value="6" id="yy">
+  <label for="ey">Overlap error in units of p <output id="eyv" for="ey">−1/8</output></label><input type="range" min="-1" max="1" value="-1" id="ey">
+  <label for="ep">Rank error in units of p <output id="epv" for="ep">+1/8</output></label><input type="range" min="-1" max="1" value="1" id="ep">
+  </div>
+  <div class="live"><button id="near">Stress near</button><button id="far">Stress far</button><button id="tie">Try a tie</button></div>
+ </div>
+ <div class="note" aria-live="polite">
+ <p id="readings">y/p = 6/8. Reported overlap 5/8. Reported rank 9/8.</p>
+ <p id="decision">2 × 5/8 ≥ 9/8. Keep this probe.</p>
+ <p id="contract">At or above 3/4. Every allowed error keeps this probe.</p>
+ </div>
+ </div>
+ <p>The worst far reading gives 2 × 3/8 &lt; 7/8. A tie is accepted. One missed probe only tells you to try the next. Reject the whole list only after all probes miss. On two letters there are just two possible signs. A positive input at t = 128 gives y/p = 0 for the negative probe and 1 for the positive probe. Changing the sign interchanges the readings. With both opposite inputs the common positive cut has rank zero and the test cannot begin.</p>
+ <p>This instrument varies reported numbers. It does not simulate rare events. For an exact decision the optimum must be an original path or at least ε from every original unit path. Use a finite ε/10 cover and the prescribed measurement heights and errors. <a href="path-factorization.pdf#page=7">Build the probes</a> · <a href="path-factorization.pdf#page=8">Check the thresholds</a></p>
+</section>
+<section id="limits" tabindex="-1">
+ <h2>What is proved?</h2>
+ <p>For finite unit paths on a common block with positive common score, the two times agree exactly when the nearest direction of their closed geodesic hull is already a path on the original block. Even unlimited finite independent extra letters cannot close a strict gap. The argument needs the stated geometry and entropy comparison.</p>
+ <p>The Lean theorems take transport and example data as explicit hypotheses. The article derives those data for the three coins. The rank oracle can require very high precision. No experiment on sampled data is implied.</p>
+ <p><a href="path-factorization.pdf#page=13">Formal scope</a> · <a href="src/lean/results.csv">Proof index</a> · <a href="tests/README.md">Run the checks</a> · <a href="#question">Return to the question</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

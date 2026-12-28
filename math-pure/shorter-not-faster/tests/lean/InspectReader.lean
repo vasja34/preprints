@@ -1,0 +1,23 @@
+import ShorterNotFaster.All
+
+set_option pp.universes true
+set_option pp.fullNames true
+set_option pp.funBinderTypes true
+set_option format.width 200
+
+#check @ShorterNotFaster.example_cost_inversion
+#print axioms ShorterNotFaster.example_cost_inversion
+#check @ShorterNotFaster.example_depth_and_separation
+#print axioms ShorterNotFaster.example_depth_and_separation
+#check @ShorterNotFaster.example_paired_churn
+#print axioms ShorterNotFaster.example_paired_churn
+#check @ShorterNotFaster.example_width_three_bracket
+#print axioms ShorterNotFaster.example_width_three_bracket
+#check @ShorterNotFaster.example_clock_support_blindness
+#print axioms ShorterNotFaster.example_clock_support_blindness
+#check @ShorterNotFaster.example_monotone_time_window
+#print axioms ShorterNotFaster.example_monotone_time_window
+#check @ShorterNotFaster.example_ecm_collapse_and_schemmel
+#print axioms ShorterNotFaster.example_ecm_collapse_and_schemmel
+#check @ShorterNotFaster.example_compressed_code_and_walsh3d
+#print axioms ShorterNotFaster.example_compressed_code_and_walsh3d

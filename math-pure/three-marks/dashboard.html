@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1Zq+mEbAp2h2drHUFZrHzAKWrfZhlS3LpxPO6j1IbH8=' 'sha256-tyys2Zjdy53gGlulIZJmFfkssaESYjYlr79NqPwOY/Q='; style-src 'sha256-/pvfgvnyjjTPqQJQDuUP7Nhwm/iC1pzxFr/8rEM1XB0='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>How Many Windows Can a Finite Model Match? · Reader Lab</title>
+<style>*{box-sizing:border-box}
+[hidden],html:not(.ready) .live{display:none!important}
+body,h1,h2,p{margin:0}
+body{font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+.skip{position:absolute;left:12px;top:-99px;background:white}
+.skip:focus{top:8px}
+:focus-visible{outline:3px solid #b45330;outline-offset:3px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+h2{font:normal clamp(1.7rem,3vw,2.45rem)/1.15 var(--serif);letter-spacing:-.02em}
+p{max-width:74ch;margin:14px 0}
+.kicker,.caption{font-size:.77rem;color:var(--plum);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.first-instrument{padding:clamp(13px,2vw,28px)}
+.first-instrument svg{width:100%;max-width:540px;display:block;margin:auto}
+.first-instrument :focus-visible{outline-color:#fff8cc}
+.caption{color:#a9e5db;text-align:center;font-size:.72rem}
+.live{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button,input,select{min-height:42px;max-width:100%;font:inherit;cursor:pointer;border-radius:3px}
+select{background:#fffdf4;color:#162f43;padding:5px;border:none}
+input{accent-color:#184e70;width:100%;margin:-8px 0 4px}
+button{background:transparent;color:var(--blue);border:1px solid #8cabb9;padding:6px 11px}
+button:hover,button[aria-pressed=true]{background:#215572;color:white}
+
+output{font-weight:650;color:var(--plum)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:24px;margin:24px 0}
+.note{padding:4px 22px;border-left:3px solid #217060;background:#eff3ef;font-variant-numeric:tabular-nums}
+.note p:nth-child(2){font-weight:560}
+.sliderbox{padding:8px 0}
+.sliderbox label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;width:100%}
+table{width:100%;max-width:48em;border-collapse:collapse;margin:18px 0;table-layout:fixed;font-variant-numeric:tabular-nums}
+caption{text-align:left;color:var(--mute);font-size:.88rem;padding-bottom:8px}
+th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--rule)}
+thead{border-top:1px solid var(--ink)}
+tbody th{font-weight:550}
+
+
+footer{font-size:.83rem;padding:20px 0}
+@media screen{.ready .static{display:none}}
+@media screen and (max-width:1050px){.split{grid-template-columns:1fr;gap:12px}}
+@media screen and (max-width:760px){table{font-size:.87rem}td,th{padding:7px 3px}.note{padding:2px 12px}.rail .reset{font-size:.74rem;padding:5px 2px;width:100%;overflow-wrap:anywhere}}
+@media print{
+:root{--ink:#162232;--rule:#bbb;--plum:#722f22;--serif:Georgia,serif}
+body{font:11pt/1.4 Georgia,serif}
+header,.live,.skip,.paths-in,.rail,.paper-route{display:none!important}
+section{padding:14px 0}
+.split{display:block}
+table,.first-instrument,.note{break-inside:avoid}
+h1,h2,.kicker{break-after:avoid}
+.caption{text-align:left;color:#183d52}
+.first-instrument{padding:0}
+.first-instrument svg{width:86mm;margin:0;print-color-adjust:exact}
+a{color:inherit}
+.note{border-color:#222}
+}
+
+.live.account{display:block;padding:5px 18px}
+.live.adjust{display:block;align-self:start;min-width:0}
+.adjust label{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;font-weight:600}
+.adjust input{margin:4px 0}
+.presets{margin:16px 0}
+.first-instrument p:last-child{text-align:center;color:#eef6fd;font-size:.95rem;margin-bottom:0}
+@media print{.first-instrument p:last-child{color:#162232}.live.account,.live.adjust{display:none!important}}
+.layers span{display:inline-block;padding:.1em .3em;margin:2px;border:1px solid #244d88;font-size:.91rem;background:#e4f0f0;color:#172e41}.layers .delayed{border-style:dashed;background:#f5ecf4;color:#55314c}.layers div{margin-bottom:6px}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="three-marks-companion.pdf">Companion <span>PDF</span></a>
+   <a href="three-marks.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Two rulers"><span aria-hidden="true">01</span><b>Two rulers</b></a>
+ <a href="#rulers" title="Change a ruler"><span aria-hidden="true">02</span><b>Change a ruler</b></a>
+ <a href="#budget" title="The cost of hiding"><span aria-hidden="true">03</span><b>The cost of hiding</b></a>
+ <a href="#clock" title="Two lifetimes"><span aria-hidden="true">04</span><b>Two lifetimes</b></a>
+ <a href="#reserve" title="A failed pair"><span aria-hidden="true">05</span><b>A failed pair</b></a>
+ <a href="#motion" title="Move a complement"><span aria-hidden="true">06</span><b>Move a complement</b></a>
+ <a href="#limits" title="What is proved"><span aria-hidden="true">07</span><b>What is proved</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening"><div class="opening-copy">
+ <p class="kicker">Absolute Shtuka Ω′ · Reconstruction from residues</p><h1 id="title">Two lines, one reading</h1>
+ <p class="standfirst">A ruler of length four keeps only remainders. So does a ruler of length nine. Can two different lines give exactly the same set of readings on both rulers?</p><p class="guide-note">Take the horizontal line and the line rising by 36 at each step. At step one both rulers report zero height. Try a ruler of length eight before you change the slope.</p>
+ <div class="paths-in"><a href="#rulers">Try another ruler</a><a href="#clock">Follow the two clocks</a></div></div>
+ <div class="first-instrument"><p class="caption">Opening example · A rise of 36</p>
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 454 292" role="img" aria-labelledby="picture-name picture-alt">
+<title id="picture-name">Rulers of four, nine and eight</title>
+<desc id="picture-alt">The horizontal direction stays at zero. The line of slope 36 yields zero modulo four and nine, but four modulo eight.</desc>
+<rect width="454" height="292" rx="9" fill="#15374b"/>
+<g font-family="system-ui,sans-serif" fill="#fff">
+<g font-size="17" font-weight="600"><text x="22" y="32">Step 1</text><text x="256" y="32">Height read</text></g>
+<path d="M30 209H189" stroke="#b3f0e4" stroke-width="4"/>
+<path d="M30 209L171 62" stroke="#f9bfd1" stroke-width="4" stroke-dasharray="10 6"/>
+<circle cx="171" cy="209" r="6" fill="#b3f0e4"/>
+<rect x="164" y="55" width="14" height="14" fill="#f9bfd1"/>
+<g font-size="16"><text x="65" y="67" fill="#f9bfd1">36</text>
+<text x="154" y="234" fill="#b3f0e4">0</text>
+<text x="240" y="85">mod 4</text><text x="240" y="147">mod 9</text><text x="240" y="209">mod 8</text></g>
+<g font-size="20" font-weight="700"><g fill="#b3f0e4"><text x="339" y="85">0</text><text x="339" y="147">0</text><text x="339" y="209">0</text></g>
+<g fill="#f9bfd1"><text x="397" y="85">0</text><text x="397" y="147">0</text><text x="397" y="209">4</text></g></g>
+<path d="M228 168H428" stroke="#c2e1e7" opacity=".6"/><text x="227" y="269" font-size="15" text-anchor="middle">Horizontal scale and height drawn separately</text></g>
+</svg>
+ <p>Solid line and dots for zero. Dashed line and squares for the second direction.</p></div>
+ </div>
+</section>
+<section id="rulers" tabindex="-1">
+ <h2>What survives the two windows?</h2>
+ <p>Choose a rise m. A step of length t lands at height mt. Equality at step one already forces equality at every integer step. Increase a depth to make the ruler more precise.</p>
+<div class="split"><div class="live adjust"><label for="rise">Rise per step <output id="riseVal">36</output></label><input type="range" id="rise" min="1" max="144" step="1" value="36"><label for="two">Depth at two <output id="twoVal">2</output></label><input type="range" id="two" min="1" max="6" step="1" value="2"><label for="three">Depth at three <output id="threeVal">2</output></label><input type="range" id="three" min="1" max="4" step="1" value="2"><div class="presets"><button type="button" id="extra">Add the 8 ruler</button> <button type="button" id="repair">Match with 72</button> <button type="button" id="original">Original rulers</button></div></div><div class="live note account" aria-live="polite"><p id="heights"></p><p id="missed"></p><p id="score"></p><div id="layers" class="layers"></div></div></div>
+<table><caption>Hand check for rise 36</caption><thead><tr><th>Ruler</th><th>Remainder</th><th>Lost layers</th><th>Visible</th></tr></thead><tbody>
+<tr><td>4</td><td>0</td><td>2</td><td>0</td></tr><tr><td>9</td><td>0</td><td>2</td><td>0</td></tr><tr><td>8</td><td>4</td><td>2</td><td>1</td></tr></tbody></table>
+<p>Write 36 as 4 × 9. The first two layers at two disappear. Raising the depth to three reveals one layer. The ruler of eight now includes all earlier readings at two. Its contribution to the visible fraction at modulus 72 is log 2 / log 72.</p>
+</section>
+<section id="budget" tabindex="-1">
+ <h2>When does the modulus force a distinction?</h2>
+ <p>The exact rational distance of these two lines is one. In the arithmetic geometry each line has rank one half. The distance visible in the windows can fall short by at most twice the combined presentation cost divided by log N. Here N is the product of the two rulers.</p>
+<div class="split"><div class="live adjust"><label for="price">Proposed total cost in tenths <output id="priceVal">12</output></label><input type="range" id="price" min="0" max="60" step="1" value="12"><div class="presets"><button type="button" id="cheap">Offer 1 unit</button> <button type="button" id="raise">Offer 5 units</button></div></div><div class="live note account" aria-live="polite"><p id="minimum"></p><p id="accept"></p></div></div>
+<p>A rise of 36 passes the original two tests. A combined cost below log(36)/2, about 1.792, is then impossible. Above that number this necessary condition alone does not certify a construction. The cost pays for ranks and equation coefficients. It does not count the digits of a cut level.</p>
+</section>
+<section id="clock" tabindex="-1">
+ <h2>Which of the two clocks stops first?</h2>
+ <p>Switch to three cells with weights 3, 2 and 1. Their line lifetimes at two are 1, 4 and 16. Each plane lifetime is twice as long. At depth k count the weight still paying for that layer. This toy calculation uses six units, not the full infinite distribution.</p>
+<div class="split"><div class="live adjust"><label for="depth">Depth k <output id="depthVal">2</output></label><input type="range" id="depth" min="1" max="33" step="1" value="2"><div class="presets"><button type="button" id="four">At depth 4</button> <button type="button" id="five">At depth 5</button> <button type="button" id="last">After both stop</button></div></div><div class="live note account" aria-live="polite"><p id="line"></p><p id="plane"></p><p id="interval"></p></div></div>
+<p>At layer 2 the first line has stopped. That leaves 2 + 1 = 3 units. All three planes are still active, giving 6. At layer 5 the lines lose another two units.</p>
+<p>For the first clock subtract the first two directions from (1, 1, m). For the second impose x = y = 0 in x + y + m²z = 0. The lifetimes come from the last coefficients m and m². Combinations of shifted clocks explain the late part of every allowed internal test on the constructed triples.</p>
+</section>
+<section id="reserve" tabindex="-1">
+ <h2>Do the two clocks fit in one space?</h2>
+ <p>Each pair of marks is required to add without a local loss. Pick the peak line charge at one prime and the peak plane charge at another. The controls count twelfths of unit rank. Each clock needs three positions per unit of charge.</p>
+<div class="split"><div class="live adjust"><label for="lineMass">Line twelfths <output id="lineMassVal">3</output></label><input type="range" id="lineMass" min="0" max="4" step="1" value="3"><label for="planeMass">Plane twelfths <output id="planeMassVal">2</output></label><input type="range" id="planeMass" min="0" max="4" step="1" value="2"><div class="presets"><button type="button" id="tight">Fill the space</button> <button type="button" id="over">Exceed by a quarter</button></div></div><div class="live note account" aria-live="polite"><p id="payment"></p><p id="fits"></p></div></div>
+<p>Even though each peak fits on its own, 3/12 and 2/12 need 15/12 in total. Reducing the second peak to 1/12 fills the space exactly. Within either clock different primes may share the same reserve.</p>
+</section>
+<section id="motion" tabindex="-1">
+ <h2>How can a finite answer be so different?</h2>
+ <p>The motion on two blocks sends (x, y) to (x + Ny, Nx + (1 + N²)y). Every change is a multiple of N. Use the same N as in your ruler experiment. Test a pair of ordinary third directions in the six-position construction.</p>
+<div class="split"><div class="live adjust"><label for="left">First height h <output id="leftVal">2</output></label><input type="range" id="left" min="2" max="12" step="1" value="2"><label for="right">Replacement height u <output id="rightVal">5</output></label><input type="range" id="right" min="2" max="12" step="1" value="5"></div><div class="live note account" aria-live="polite"><p id="pairing"></p><p id="verdict"></p></div></div>
+<p>Use plane coefficients 4 and 9. The cross ratio is (2+9h)(2+4u) divided by (2+4h)(2+9u). It is at most 25/16. A nonzero intersection would require exactly 1+N², at least 2. This is the obstruction that makes the moved subspaces complements, even though the movement itself disappears on your rulers. These free heights test the determinant only. In the theorem the two triples already match in the requested windows before they move.</p>
+</section>
+<section id="limits" tabindex="-1">
+ <h2>One permanent explanation or many finite ones?</h2>
+ <p>The marked construction puts both clocks on one carrier. It survives every preassigned finite list of windows through a new finite match for that list. A single fixed alternative fails over infinitely many distinct windows. An outside plane exposes unbounded loss. The calculator works with finite examples. The proof of a natural boundary and the exclusion of all finite formulas are in the paper.</p>
+<p><a href="three-marks-companion.pdf#page=1">Two rulers</a> · <a href="three-marks.pdf#page=3">Sharp estimate</a> · <a href="three-marks.pdf#page=4">Profile capacity</a> · <a href="three-marks.pdf#page=10">Divided graph</a> · <a href="three-marks.pdf#page=12">Complement test</a> · <a href="src/lean/results.csv">Lean index</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>"use strict";
+const Rulers=(()=>{
+ function measure(m,p,k){
+   const q=p**k;
+   let loss=0;
+   while (loss<k && m%p===0){loss+=1;m/=p;}
+   return {q,loss,seen:k-loss};
+ }
+ function clock(k,scale){return [1,4,16].map((a,i)=>k<=scale*a?3-i:0);}
+ return {measure,clock};
+})();
+</script>
+<script>"use strict";
+(() => {
+  const get=id=>document.getElementById(id);
+  const text=(id,value)=>{get(id).textContent=String(value);};
+  const initial={"rise":36,"two":2,"three":2,"price":12,"depth":2,"lineMass":3,"planeMass":2,"left":2,"right":5};
+  const version="marks1";
+  const valid=s=>s && s.v===version && (Object.entries(bounds).every(([k,[a,b]])=>Number.isInteger(s[k])&&s[k]>=a&&s[k]<=b));
+  let current, committed;
+  const bounds={rise:[1,144],two:[1,6],three:[1,4],price:[0,60],depth:[1,33],lineMass:[0,4],planeMass:[0,4],left:[2,12],right:[2,12]};
+  function render(state) {
+    current=state;
+    for (const k of Object.keys(initial)){get(k).value=state[k];text(k+"Val",state[k]);}
+ const {rise:m,two,three,price,depth:k,lineMass,planeMass,left:h,right:u}=state;
+ const a=Rulers.measure(m,2,two),b=Rulers.measure(m,3,three),N=a.q*b.q;
+ const D=(a.seen*Math.log(2)+b.seen*Math.log(3))/Math.log(N);
+ text("heights","Remainders · "+m%a.q+" mod "+a.q+" and "+m%b.q+" mod "+b.q);
+ text("missed","Lost layers · "+a.loss+" at two and "+b.loss+" at three");
+ text("score",(D===0?"Identical readings":"Different readings")+" · N = "+N+" · visible fraction ≈ "+D.toFixed(5));
+ get("layers").replaceChildren(...[a,b].map((x,i)=>{const row=document.createElement("div");row.append((i+2)+" · ");for(let j=0;j<x.loss+x.seen;j+=1){const z=document.createElement("span");z.textContent=j<x.loss?"lost":"visible";if(j<x.loss)z.className="delayed";row.append(z);}return row;}));
+ const need=(a.loss*Math.log(2)+b.loss*Math.log(3))/2;
+ text("minimum","Lower bound on total cost ≈ "+need.toFixed(4)+" · offer "+(price/10).toFixed(1));
+ text("accept",price/10<need?"Offer ruled out":"Permitted by this bound alone");
+ for(const [key,sc] of [["line",1],["plane",2]]){const w=Rulers.clock(k,sc);text(key,(sc===1?"Line":"Plane")+" · "+w.join(" + ")+" = "+w.reduce((x,y)=>x+y));}
+ text("interval",k<=16?"Both clocks active":k<=32?"Only the plane clock remains":"Every cell has stopped");
+ const pay=3*(lineMass+planeMass);
+ text("payment","3 × ("+lineMass+" + "+planeMass+") = "+pay+" twelfths");
+ text("fits",pay>12?"Impossible for clean pairs":pay===12?"Exact fit":(12-pay)+" twelfths unused");
+ const a1=(2+9*h)*(2+4*u),a2=(2+4*h)*(2+9*u);
+ text("pairing","Cross ratio · "+a1+"/"+a2+" ≈ "+(a1/a2).toFixed(5));
+ text("verdict","Below "+(1+N*N)+" · zero intersection. The motion disappears modulo "+N+".");
+  }
+  function update(change,save=true) {
+    const next={...current,...change,v:version};
+    if(!valid(next))return;
+    if(save&&JSON.stringify(next)!==JSON.stringify(committed)){
+      history.pushState(next,"",location.href);committed=next;
+    }
+    render(next);
+  }
+  function slider(id,key=id){
+    get(id).oninput=e=>update({[key]:e.target.valueAsNumber},false);
+    get(id).onchange=e=>update({[key]:e.target.valueAsNumber});
+  }
+  function restore(state){
+    const data=valid(state)?state:committed??{...initial,v:version};
+    if(!valid(state))history.replaceState(data,"",location.href);
+    committed=data;render(data);
+  }
+  Object.keys(initial).forEach(k=>slider(k));
+  const actions={extra:{rise:36,two:3,three:2},repair:{rise:72,two:3,three:2},original:{rise:36,two:2,three:2},cheap:{price:10},raise:{price:50},four:{depth:4},five:{depth:5},last:{depth:33},tight:{lineMass:3,planeMass:1},over:{lineMass:3,planeMass:2}};
+  for(const [id,change] of Object.entries(actions))get(id).onclick=()=>update(change);
+  document.querySelector(".rail .reset").onclick=()=>update(initial);
+  restore(history.state);
+  window.addEventListener("popstate",e=>restore(e.state));
+  
+  document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

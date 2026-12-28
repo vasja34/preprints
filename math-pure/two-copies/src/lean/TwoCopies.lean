@@ -1,0 +1,47 @@
+module
+
+public import TwoCopies.Sectors
+public import TwoCopies.Heights
+public import TwoCopies.Bias
+public import TwoCopies.Shift
+public import TwoCopies.Bounds
+
+#print axioms TwoCopies.average
+#print axioms TwoCopies.bias
+#print axioms TwoCopies.block_estimate
+#print axioms TwoCopies.bounded
+#print axioms TwoCopies.bracket
+#print axioms TwoCopies.cancellation
+#print axioms TwoCopies.chord
+#print axioms TwoCopies.close
+#print axioms TwoCopies.combine
+#print axioms TwoCopies.compare
+#print axioms TwoCopies.count
+#print axioms TwoCopies.cover
+#print axioms TwoCopies.denominator
+#print axioms TwoCopies.end_iff
+#print axioms TwoCopies.fixed
+#print axioms TwoCopies.inverse
+#print axioms TwoCopies.layer_cap
+#print axioms TwoCopies.mass
+#print axioms TwoCopies.missing
+#print axioms TwoCopies.normalize
+#print axioms TwoCopies.pair_cost
+#print axioms TwoCopies.pairs
+#print axioms TwoCopies.pay
+#print axioms TwoCopies.profile
+#print axioms TwoCopies.project_bound
+#print axioms TwoCopies.projection
+#print axioms TwoCopies.remove_tail
+#print axioms TwoCopies.restrict_image
+#print axioms TwoCopies.restrict_sum
+#print axioms TwoCopies.rounded
+#print axioms TwoCopies.scale_residual
+#print axioms TwoCopies.six
+#print axioms TwoCopies.switch
+#print axioms TwoCopies.telescope
+#print axioms TwoCopies.triangular
+#print axioms TwoCopies.truncated
+#print axioms TwoCopies.uniform
+#print axioms TwoCopies.var_pos
+#print axioms TwoCopies.weyr

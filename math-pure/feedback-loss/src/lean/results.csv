@@ -1,0 +1,99 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Equation 3.1,3,Intersection with a fixed sector loses at most the change in rank of the cut,FeedbackLoss.cut_loss,theorem,src/lean/FeedbackLoss/Rank.lean,16,FeedbackLoss
+Equation 3.1,3,Directness gives the sign of the unassigned rank inside a cut,FeedbackLoss.deficit_nonneg,theorem,src/lean/FeedbackLoss/Rank.lean,21,FeedbackLoss
+Equation 4.1,4,Nonpositive prefix under the stated identification of the tail deficit,FeedbackLoss.prefix_of_gate,theorem,src/lean/FeedbackLoss/Rank.lean,30,FeedbackLoss
+Equation 8.2,9,Contribution when a low part and the full high part are both present,FeedbackLoss.pair_credit,theorem,src/lean/FeedbackLoss/Rank.lean,34,FeedbackLoss
+Equation 7.1,7,Monotone preservation of rank sends rank limits to rank limits,FeedbackLoss.reduction_limit,theorem,src/lean/FeedbackLoss/Rank.lean,38,FeedbackLoss
+Equation 8.1,8,Bound on graph distance from a common subspace with limited loss,FeedbackLoss.distance_repair,theorem,src/lean/FeedbackLoss/Rank.lean,45,FeedbackLoss
+Equation 8.1,8,Finite estimate for a chain of repairs,FeedbackLoss.repaired_partial,theorem,src/lean/FeedbackLoss/Rank.lean,51,FeedbackLoss
+Equation 8.1,8,Summable graph-distance controls in a complete rank lattice give a limit,FeedbackLoss.repaired_limit,theorem,src/lean/FeedbackLoss/Rank.lean,61,FeedbackLoss
+Equation 7.1,7,A sequence with constant rank retains its rank in the limit,FeedbackLoss.stable_mass,theorem,src/lean/FeedbackLoss/Rank.lean,79,FeedbackLoss
+Equation 7.3,8,Unique representative with vanishing smaller projection,FeedbackLoss.representative,theorem,src/lean/FeedbackLoss/Transfer.lean,12,FeedbackLoss
+Equation 7.3,8,Relation given by two isomorphisms and equality modulo a subgroup,FeedbackLoss.corner_relation,definition,src/lean/FeedbackLoss/Transfer.lean,23,FeedbackLoss
+Equation 7.3,8,Symmetry after exchanging both projections,FeedbackLoss.corner_reverse,theorem,src/lean/FeedbackLoss/Transfer.lean,26,FeedbackLoss
+Equation 7.3,8,Unique output using an onto and injective smaller restriction,FeedbackLoss.unique_cell,theorem,src/lean/FeedbackLoss/Transfer.lean,31,FeedbackLoss
+Equation 7.3,8,Addition respects the two-representative relation,FeedbackLoss.quotient_linear,theorem,src/lean/FeedbackLoss/Transfer.lean,41,FeedbackLoss
+Equation 8.1,8,Correction by two automorphisms preserves points fixed on input and output,FeedbackLoss.graph_overlap,theorem,src/lean/FeedbackLoss/Transfer.lean,48,FeedbackLoss
+Equation 8.2,9,Unique decomposition into the graph and the low axis for an additive equivalence,FeedbackLoss.linear_gate,theorem,src/lean/FeedbackLoss/Transfer.lean,55,FeedbackLoss
+Equation 10.3,10,Four by four real matrix,FeedbackLoss.Table,definition,src/lean/FeedbackLoss/Cards.lean,10,FeedbackLoss
+Equation 10.3,10,Grid values multiplied by three,FeedbackLoss.score,definition,src/lean/FeedbackLoss/Cards.lean,12,FeedbackLoss
+Equation 10.3,10,Required sign counts on forty-eight cards,FeedbackLoss.count,definition,src/lean/FeedbackLoss/Cards.lean,14,FeedbackLoss
+Equation 10.3,10,Signed row contribution in integer units,FeedbackLoss.credit,definition,src/lean/FeedbackLoss/Cards.lean,16,FeedbackLoss
+Equation 10.3,10,Absolute displacement in units of one over 144,FeedbackLoss.drift,definition,src/lean/FeedbackLoss/Cards.lean,18,FeedbackLoss
+Equation 10.3,10,Nonnegative table with the specified row and column totals,FeedbackLoss.calibrated,definition,src/lean/FeedbackLoss/Cards.lean,20,FeedbackLoss
+Equation 10.3,10,Three signed prefix tests for a table,FeedbackLoss.prefixes,definition,src/lean/FeedbackLoss/Cards.lean,23,FeedbackLoss
+Equation 10.3,10,The displayed attaining integer table,FeedbackLoss.extreme,definition,src/lean/FeedbackLoss/Cards.lean,27,FeedbackLoss
+Equation 10.3,10,Table with unchanged predictions,FeedbackLoss.diagonal,definition,src/lean/FeedbackLoss/Cards.lean,29,FeedbackLoss
+Equation 10.3,10,Table reversing the four scores,FeedbackLoss.reversed,definition,src/lean/FeedbackLoss/Cards.lean,31,FeedbackLoss
+Equation 10.3,10,Entrywise interpolation,FeedbackLoss.mix,definition,src/lean/FeedbackLoss/Cards.lean,33,FeedbackLoss
+Equation 10.3,10,Both marginals and nonnegativity of the displayed table,FeedbackLoss.deck_law,theorem,src/lean/FeedbackLoss/Cards.lean,35,FeedbackLoss
+Equation 10.3,10,Signed prefix test for the displayed table,FeedbackLoss.deck_prefix,theorem,src/lean/FeedbackLoss/Cards.lean,41,FeedbackLoss
+Equation 10.3,10,Displacement numerator for the displayed table,FeedbackLoss.deck_drift,theorem,src/lean/FeedbackLoss/Cards.lean,44,FeedbackLoss
+Equation 10.3,10,Zero error table and all its constraints,FeedbackLoss.base_law,theorem,src/lean/FeedbackLoss/Cards.lean,47,FeedbackLoss
+Equation 10.3,10,Reversal keeps calibration but fails the prefix test and gives error one,FeedbackLoss.reverse_law,theorem,src/lean/FeedbackLoss/Cards.lean,56,FeedbackLoss
+Equation 10.3,10,Convex mixing preserves calibration,FeedbackLoss.mix_law,theorem,src/lean/FeedbackLoss/Cards.lean,68,FeedbackLoss
+Equation 10.3,10,Row moments of a mixture,FeedbackLoss.mix_credit,theorem,src/lean/FeedbackLoss/Cards.lean,79,FeedbackLoss
+Equation 10.3,10,Convex mixing preserves the signed prefix tests,FeedbackLoss.mix_prefix,theorem,src/lean/FeedbackLoss/Cards.lean,84,FeedbackLoss
+Equation 10.3,10,Displacement is affine on tables,FeedbackLoss.mix_drift,theorem,src/lean/FeedbackLoss/Cards.lean,92,FeedbackLoss
+Equation 10.2,10,Total weight on the inner square,FeedbackLoss.core_mass,definition,src/lean/FeedbackLoss/Range.lean,10,FeedbackLoss
+Equation 10.2,10,Unnormalized cross moment of two grid scores,FeedbackLoss.cross,definition,src/lean/FeedbackLoss/Range.lean,12,FeedbackLoss
+Equation 10.2,10,Column counts center the signed row credits,FeedbackLoss.row_center,theorem,src/lean/FeedbackLoss/Range.lean,14,FeedbackLoss
+Equation 10.2,10,Monotonicity of the reference scores and nonpositive prefixes imply a positive or zero cross term,FeedbackLoss.cross_sign,theorem,src/lean/FeedbackLoss/Range.lean,22,FeedbackLoss
+Equation 10.2,10,The inner square contains at least twenty-four units,FeedbackLoss.core_floor,theorem,src/lean/FeedbackLoss/Range.lean,27,FeedbackLoss
+Equation 10.2,10,Integrated four-point inequality for a calibrated table,FeedbackLoss.mass_bound,theorem,src/lean/FeedbackLoss/Range.lean,33,FeedbackLoss
+Equation 10.2,10,Displacement does not exceed 112 under both tests,FeedbackLoss.ceiling,theorem,src/lean/FeedbackLoss/Range.lean,40,FeedbackLoss
+Equation 10.2,10,Unrestricted orientation costs at most 144 units,FeedbackLoss.triangle,theorem,src/lean/FeedbackLoss/Range.lean,43,FeedbackLoss
+Equation 10.2,10,Zero lower bound for calibrated displacement,FeedbackLoss.drift_nonneg,theorem,src/lean/FeedbackLoss/Range.lean,66,FeedbackLoss
+Equation 10.2,10,Exact feasible interval for the marked three-sign matrix constraints at real error,FeedbackLoss.marked_interval,theorem,src/lean/FeedbackLoss/Range.lean,70,FeedbackLoss
+Equation 10.2,10,Exact feasible interval for the scalar three-sign matrix constraints at real error,FeedbackLoss.scalar_interval,theorem,src/lean/FeedbackLoss/Range.lean,84,FeedbackLoss
+Corollary 10.1,10,Vanishing cross term and minimal inner overlap at the endpoint,FeedbackLoss.equalities,theorem,src/lean/FeedbackLoss/Range.lean,95,FeedbackLoss
+Corollary 10.1,10,Every row is centered when the cross bound is tight,FeedbackLoss.zero_credits,theorem,src/lean/FeedbackLoss/Range.lean,102,FeedbackLoss
+Corollary 10.1,10,Sharp inner overlap forces all four corner entries to vanish,FeedbackLoss.no_corners,theorem,src/lean/FeedbackLoss/Range.lean,108,FeedbackLoss
+Corollary 10.1,10,The inner diagonal vanishes at equality,FeedbackLoss.opposite_inner,theorem,src/lean/FeedbackLoss/Range.lean,115,FeedbackLoss
+Corollary 10.1,10,"Uniqueness of the full table from calibrated counts, prefix signs and extreme error",FeedbackLoss.forced_table,theorem,src/lean/FeedbackLoss/Range.lean,123,FeedbackLoss
+Equation 9.1,9,Pointwise signed discrepancy identity for a single binary level,FeedbackLoss.layer_exact,theorem,src/lean/FeedbackLoss/Cost.lean,11,FeedbackLoss
+Equation 9.2,9,Finite weighted layer estimate from a supplied truncation allowance,FeedbackLoss.sorted_loss,theorem,src/lean/FeedbackLoss/Cost.lean,22,FeedbackLoss
+Equation 4.3,4,Scalar optimization and exchange coefficient at fixed F,FeedbackLoss.exchange_identity,theorem,src/lean/FeedbackLoss/Cost.lean,33,FeedbackLoss
+Equation 5.5,5,Strict improvement from sorting after a nontrivial correction mixture,FeedbackLoss.adjustable_loss,theorem,src/lean/FeedbackLoss/Cost.lean,38,FeedbackLoss
+Equation 9.3,9,Quadratic loss after the supplied bound on the layer integral,FeedbackLoss.clipped_error,theorem,src/lean/FeedbackLoss/Cost.lean,43,FeedbackLoss
+§10,10,Deterministic sign response contradicts three-sign variance under conditional Jensen,FeedbackLoss.pair_obstruction,theorem,src/lean/FeedbackLoss/Cost.lean,51,FeedbackLoss
+Equation 11.2,11,Squared-distance identity before cancellation of equal second moments,FeedbackLoss.distance_norm,theorem,src/lean/FeedbackLoss/Cost.lean,54,FeedbackLoss
+Proposition 11.1,11,The chosen cutoff equation normalizes the supplied second moment,FeedbackLoss.two_moment,theorem,src/lean/FeedbackLoss/Cost.lean,57,FeedbackLoss
+Equation 12.8,13,Lower supporting inequality for a constraint on at least the named mean step,FeedbackLoss.limit_support,theorem,src/lean/FeedbackLoss/Cost.lean,60,FeedbackLoss
+Equation 4.4,4,Scaling of the leading local quadratic term,FeedbackLoss.fixed_coefficient,theorem,src/lean/FeedbackLoss/Cost.lean,64,FeedbackLoss
+Equation 12.2,12,Increasing inverse with a period shift gives two opposite-side steps,FeedbackLoss.two_branches,theorem,src/lean/FeedbackLoss/Walk.lean,9,FeedbackLoss
+Equation 12.6,12,Conservation of incoming mass under the edge balance,FeedbackLoss.balanced_edges,theorem,src/lean/FeedbackLoss/Walk.lean,17,FeedbackLoss
+Equation 12.6,12,Both branches are used for strictly positive balanced edge densities,FeedbackLoss.both_edges,theorem,src/lean/FeedbackLoss/Walk.lean,24,FeedbackLoss
+Equation 12.6,12,Stationarity makes the imbalance periodic,FeedbackLoss.flow_period,theorem,src/lean/FeedbackLoss/Walk.lean,31,FeedbackLoss
+Equation 12.4,12,Scalar periodic lower bound under the Fenchel inequality,FeedbackLoss.dual_step,theorem,src/lean/FeedbackLoss/Walk.lean,36,FeedbackLoss
+Equation 12.3,12,Both allowed branches have the same squared residual,FeedbackLoss.branch_cost,theorem,src/lean/FeedbackLoss/Walk.lean,42,FeedbackLoss
+Corollary 12.2,13,Two optimality comparisons imply monotone mean step,FeedbackLoss.monotone_step,theorem,src/lean/FeedbackLoss/Walk.lean,48,FeedbackLoss
+Equation 13.2,14,Bounds on the gap from the two objective identities,FeedbackLoss.squeeze_cost,theorem,src/lean/FeedbackLoss/Walk.lean,54,FeedbackLoss
+§13,13,Strict conditional absolute-value inequality for two points straddling the center,FeedbackLoss.no_mixing,theorem,src/lean/FeedbackLoss/Walk.lean,59,FeedbackLoss
+§10,10,Count of cards from the marginal vector,FeedbackLoss.Reader.total,definition,src/lean/FeedbackLoss/Examples.lean,12,FeedbackLoss.All
+§10,10,Mass at the four inner positions,FeedbackLoss.Reader.inner,definition,src/lean/FeedbackLoss/Examples.lean,13,FeedbackLoss.All
+§10,10,Displacement numerator from the actual displayed table,FeedbackLoss.Reader.increment,definition,src/lean/FeedbackLoss/Examples.lean,14,FeedbackLoss.All
+§10,10,Normalized endpoint from the displayed table,FeedbackLoss.Reader.endpoint,definition,src/lean/FeedbackLoss/Examples.lean,15,FeedbackLoss.All
+§10,10,Normalized error of the edited table,FeedbackLoss.Reader.mixed,definition,src/lean/FeedbackLoss/Examples.lean,16,FeedbackLoss.All
+§10,10,Normalized error after a partial reversal,FeedbackLoss.Reader.failure,definition,src/lean/FeedbackLoss/Examples.lean,17,FeedbackLoss.All
+§10,10,The required counts total 48,FeedbackLoss.Reader.card_total,theorem,src/lean/FeedbackLoss/Examples.lean,19,FeedbackLoss.All
+§10,10,Twenty-four cards lie in the inner square,FeedbackLoss.Reader.inner_count,theorem,src/lean/FeedbackLoss/Examples.lean,20,FeedbackLoss.All
+§10,10,The displayed deck changes by 112 in integer score units,FeedbackLoss.Reader.drift_count,theorem,src/lean/FeedbackLoss/Examples.lean,21,FeedbackLoss.All
+§10,10,The deck has normalized error seven ninths,FeedbackLoss.Reader.max_error,theorem,src/lean/FeedbackLoss/Examples.lean,22,FeedbackLoss.All
+§10,10,The edited deck has error seven twelfths,FeedbackLoss.Reader.interior,theorem,src/lean/FeedbackLoss/Examples.lean,23,FeedbackLoss.All
+§10,10,Partial reversal gives five sixths,FeedbackLoss.Reader.over_target,theorem,src/lean/FeedbackLoss/Examples.lean,27,FeedbackLoss.All
+§10,10,A calibrated scalar table exists at five sixths,FeedbackLoss.Reader.scalar_pass,theorem,src/lean/FeedbackLoss/Examples.lean,31,FeedbackLoss.All
+§10,10,No calibrated table obeys the prefix tests at five sixths,FeedbackLoss.Reader.marked_fail,theorem,src/lean/FeedbackLoss/Examples.lean,33,FeedbackLoss.All
+§10,10,The three-quarter mixture passes both tests,FeedbackLoss.Reader.edited_table,theorem,src/lean/FeedbackLoss/Examples.lean,36,FeedbackLoss.All
+Equation 15.5,16,Absolute distance in terms of magnitudes and relative sign,FeedbackLoss.half_sign,theorem,src/lean/FeedbackLoss/Endpoint.lean,9,FeedbackLoss
+Equation 15.4,16,The branch probabilities give zero conditional mean,FeedbackLoss.signed_cancel,theorem,src/lean/FeedbackLoss/Endpoint.lean,21,FeedbackLoss
+Equation 15.4,16,Recover the branch weights from their mass and first moment,FeedbackLoss.branch_density,theorem,src/lean/FeedbackLoss/Endpoint.lean,24,FeedbackLoss
+Equation 15.6,16,Pointwise lower bound for both signs from the two envelopes,FeedbackLoss.sign_minorant,theorem,src/lean/FeedbackLoss/Endpoint.lean,30,FeedbackLoss
+Equation 15.6,16,Equality on the upper tail when the multiplier is one half,FeedbackLoss.tail_contact,theorem,src/lean/FeedbackLoss/Endpoint.lean,42,FeedbackLoss
+Equation 15.6,16,Algebra of the two derivatives using the stated branch formulas,FeedbackLoss.contact_slopes,theorem,src/lean/FeedbackLoss/Endpoint.lean,47,FeedbackLoss
+Equation 15.3,15,Reconstruction of the price including the tail contribution,FeedbackLoss.half_price,theorem,src/lean/FeedbackLoss/Endpoint.lean,53,FeedbackLoss
+Equation 17.1,18,Two rounded inner estimates imply the strict lower bound on a feasible distance,FeedbackLoss.bin_estimate,theorem,src/lean/FeedbackLoss/Endpoint.lean,56,FeedbackLoss
+Equation 17.2,18,Alternating tail estimate under three rational enclosures,FeedbackLoss.crossing_mass,theorem,src/lean/FeedbackLoss/Endpoint.lean,60,FeedbackLoss
+Equation 17.2,18,Negativity of the median test under the step and mass bounds,FeedbackLoss.crossing_negative,theorem,src/lean/FeedbackLoss/Endpoint.lean,64,FeedbackLoss
+Equation 17.2,18,Strictly interior distance from the positive defect and endpoint bounds,FeedbackLoss.interior_distance,theorem,src/lean/FeedbackLoss/Endpoint.lean,67,FeedbackLoss
+Equation 17.2,18,Common noise preserves the scaled distance,FeedbackLoss.scaled_noise,theorem,src/lean/FeedbackLoss/Endpoint.lean,71,FeedbackLoss

@@ -1,0 +1,94 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Equation 3.3,3,Rank under a complementary split with zero bottom,HiddenSigns.split_rank,theorem,src/lean/HiddenSigns/Marks.lean,14,HiddenSigns
+Equation 3.3,3,Three rank sums of one force three halves,HiddenSigns.half_rank,theorem,src/lean/HiddenSigns/Marks.lean,21,HiddenSigns
+Equation 3.3,3,Failure of distributivity for a nonzero transverse half,HiddenSigns.no_common_cell,theorem,src/lean/HiddenSigns/Marks.lean,27,HiddenSigns
+Equation 3.3,3,Exhaust a target by two subspaces using inclusion and their joint rank,HiddenSigns.cover_cell,theorem,src/lean/HiddenSigns/Marks.lean,32,HiddenSigns
+Lemma 3.2,4,Equal colours agree with the third colour in precisely the same cases,HiddenSigns.shared_colour,theorem,src/lean/HiddenSigns/Marks.lean,38,HiddenSigns
+Lemma 3.2,4,Product sign of a bit word,HiddenSigns.parity,definition,src/lean/HiddenSigns/Masks.lean,10,HiddenSigns
+Lemma 3.2,4,Bitwise difference on equal lengths,HiddenSigns.flip,definition,src/lean/HiddenSigns/Masks.lean,14,HiddenSigns
+Lemma 3.2,4,Translation of words by XOR is its own inverse,HiddenSigns.flip_involution,theorem,src/lean/HiddenSigns/Masks.lean,18,HiddenSigns
+Lemma 3.2,4,XOR multiplies the parity signs,HiddenSigns.parity_flip,theorem,src/lean/HiddenSigns/Masks.lean,29,HiddenSigns
+Lemma 3.2,4,Even selectors preserve the prescribed parity,HiddenSigns.selector_word,theorem,src/lean/HiddenSigns/Masks.lean,40,HiddenSigns
+Equation 3.6,4,Parity masks and their moments,HiddenSigns.maskMass,definition,src/lean/HiddenSigns/Masks.lean,44,HiddenSigns
+Lemma 3.2,4,Uniform first word turns mask mass into pair probability,HiddenSigns.word_probability,theorem,src/lean/HiddenSigns/Masks.lean,46,HiddenSigns
+Lemma 3.2,4,Both extensions of a bit have constant combined mass,HiddenSigns.delete_one,theorem,src/lean/HiddenSigns/Masks.lean,52,HiddenSigns
+Equation 7.2,6,One board of two ternary letters,HiddenSigns.Cell,definition,src/lean/HiddenSigns/Board.lean,10,HiddenSigns
+Equation 7.2,6,Average in a fixed row,HiddenSigns.hor,definition,src/lean/HiddenSigns/Board.lean,12,HiddenSigns
+Equation 7.2,6,Average in a fixed column,HiddenSigns.vert,definition,src/lean/HiddenSigns/Board.lean,13,HiddenSigns
+Equation 7.2,6,Normalized difference of the two averaging operators,HiddenSigns.step,definition,src/lean/HiddenSigns/Board.lean,14,HiddenSigns
+Equation 7.2,6,The four signed moves as a difference of row and column projections,HiddenSigns.signed_move,theorem,src/lean/HiddenSigns/Board.lean,16,HiddenSigns
+Equation 7.3,6,Simultaneous three-cycle average,HiddenSigns.shift,definition,src/lean/HiddenSigns/Board.lean,23,HiddenSigns
+Equation 7.3,6,Odd sign triple has squared mean at least one ninth,HiddenSigns.sign_three,theorem,src/lean/HiddenSigns/Board.lean,26,HiddenSigns
+Equation 7.3,6,Squared shift average of signs on one orbit,HiddenSigns.triple_energy,theorem,src/lean/HiddenSigns/Board.lean,32,HiddenSigns
+Equation 7.2,6,Squared norm contraction by a sum of squares,HiddenSigns.shrink,theorem,src/lean/HiddenSigns/Board.lean,35,HiddenSigns
+Equation 7.3,6,The shift mean is orthogonal to a step,HiddenSigns.shift_orthogonal,theorem,src/lean/HiddenSigns/Board.lean,46,HiddenSigns
+Equation 7.3,6,Decomposition of the norm along shift orbits,HiddenSigns.shift_norm,theorem,src/lean/HiddenSigns/Board.lean,51,HiddenSigns
+Equation 7.3,6,The centered part alone determines the step,HiddenSigns.step_sub,theorem,src/lean/HiddenSigns/Board.lean,57,HiddenSigns
+Equation 7.3,6,Shift residual of nine signs has energy at most eight,HiddenSigns.centered_sign,theorem,src/lean/HiddenSigns/Board.lean,62,HiddenSigns
+Equation 7.3,6,Output energy at most eight on a sign board,HiddenSigns.step_sign,theorem,src/lean/HiddenSigns/Board.lean,73,HiddenSigns
+Equation 7.3,6,One-sided pairing estimate against a sign array,HiddenSigns.step_pair,theorem,src/lean/HiddenSigns/Board.lean,79,HiddenSigns
+Equation 7.3,6,Product of a prescribed number of ternary boards,HiddenSigns.Deck,definition,src/lean/HiddenSigns/Powers.lean,10,HiddenSigns
+Equation 7.3,6,Enumerate the finite product,HiddenSigns.cards,definition,src/lean/HiddenSigns/Powers.lean,14,HiddenSigns
+Equation 7.3,6,Number of vertices on each side,HiddenSigns.card_deck,theorem,src/lean/HiddenSigns/Powers.lean,20,HiddenSigns
+Equation 7.3,6,Normalized tensor product of signed board steps,HiddenSigns.sweep,definition,src/lean/HiddenSigns/Powers.lean,30,HiddenSigns
+Equation 7.3,6,Separate the first board from its suffix,HiddenSigns.total,theorem,src/lean/HiddenSigns/Powers.lean,34,HiddenSigns
+Equation 7.3,6,Sign energy after all steps on any nonempty deck,HiddenSigns.sweep_bound,theorem,src/lean/HiddenSigns/Powers.lean,39,HiddenSigns
+Equation 7.3,6,Scaled counting inner product of the two arrays,HiddenSigns.bias,definition,src/lean/HiddenSigns/Powers.lean,59,HiddenSigns
+Equation 7.3,6,Upper counting bound on the normalized sweep,HiddenSigns.raw_bias,theorem,src/lean/HiddenSigns/Powers.lean,62,HiddenSigns
+Equation 7.3,6,Universal upper bound on the signed product bias,HiddenSigns.bias_upper,theorem,src/lean/HiddenSigns/Powers.lean,74,HiddenSigns
+Equation 7.3,6,Universal lower bound by sign reversal,HiddenSigns.bias_lower,theorem,src/lean/HiddenSigns/Powers.lean,85,HiddenSigns
+Equation 7.1,6,Sum of first letters modulo three,HiddenSigns.residue,definition,src/lean/HiddenSigns/Powers.lean,95,HiddenSigns
+Equation 7.1,6,Sign with one negative entry at residue two,HiddenSigns.mark,definition,src/lean/HiddenSigns/Powers.lean,99,HiddenSigns
+Equation 7.1,6,Offset sign on the sum of first letters,HiddenSigns.strategy,definition,src/lean/HiddenSigns/Powers.lean,101,HiddenSigns
+Equation 7.1,6,Witness takes only the two sign values,HiddenSigns.strategy_sign,theorem,src/lean/HiddenSigns/Powers.lean,103,HiddenSigns
+Equation 7.1,6,One row sends an offset mark to its centered part,HiddenSigns.one_letter,theorem,src/lean/HiddenSigns/Powers.lean,108,HiddenSigns
+Equation 7.1,6,The proposed strategy attains the centered mark after any positive number of rows,HiddenSigns.witness,theorem,src/lean/HiddenSigns/Powers.lean,113,HiddenSigns
+Equation 7.1,6,Single board pairing of the mark with its centered part,HiddenSigns.sum_hit,theorem,src/lean/HiddenSigns/Powers.lean,136,HiddenSigns
+Equation 7.1,6,The same signing on both sides attains the stated maximum bias,HiddenSigns.optimum,theorem,src/lean/HiddenSigns/Powers.lean,140,HiddenSigns
+Equation 8.2,7,Recursion for the mask generating function,HiddenSigns.moment,definition,src/lean/HiddenSigns/Recovery.lean,10,HiddenSigns
+Equation 8.2,7,Finite expectation under fair binary words,HiddenSigns.coin,definition,src/lean/HiddenSigns/Recovery.lean,14,HiddenSigns
+Equation 8.2,7,Hamming weight,HiddenSigns.weight,definition,src/lean/HiddenSigns/Recovery.lean,18,HiddenSigns
+Equation 8.2,7,Constant multiples commute with the word average,HiddenSigns.coin_scale,theorem,src/lean/HiddenSigns/Recovery.lean,22,HiddenSigns
+Equation 8.2,7,Recursion represents the parity-weighted average of the Hamming monomial,HiddenSigns.moment_mask,theorem,src/lean/HiddenSigns/Recovery.lean,30,HiddenSigns
+Equation 8.2,7,Closed formula for every moment argument,HiddenSigns.moment_formula,theorem,src/lean/HiddenSigns/Recovery.lean,43,HiddenSigns
+Equation 6.1,5,Power of three quarters,HiddenSigns.rate,definition,src/lean/HiddenSigns/Recovery.lean,51,HiddenSigns
+Equation 6.1,5,Power of one quarter,HiddenSigns.offset,definition,src/lean/HiddenSigns/Recovery.lean,52,HiddenSigns
+Equation 8.2,7,Ternary multiplier from the full word average,HiddenSigns.multiplier,theorem,src/lean/HiddenSigns/Recovery.lean,54,HiddenSigns
+Equation 8.2,7,A uniform nonzero ternary shift scales a centered function by minus one half,HiddenSigns.change_letter,theorem,src/lean/HiddenSigns/Recovery.lean,61,HiddenSigns
+Equation 8.1,7,Bipartite lower bound formula,HiddenSigns.leftGap,definition,src/lean/HiddenSigns/Recovery.lean,65,HiddenSigns
+Equation 8.1,7,General lower bound formula,HiddenSigns.allGap,definition,src/lean/HiddenSigns/Recovery.lean,66,HiddenSigns
+Equation 8.1,7,The mean term in the first signing,HiddenSigns.intercept,definition,src/lean/HiddenSigns/Recovery.lean,67,HiddenSigns
+Equation 8.1,7,Cancellation of the intercept by an all-opposite edge vector,HiddenSigns.opposite_mix,theorem,src/lean/HiddenSigns/Recovery.lean,69,HiddenSigns
+Equation 8.3,8,Solve the renewal equation for a bounded-above multiplier,HiddenSigns.first_nonzero,theorem,src/lean/HiddenSigns/Recovery.lean,76,HiddenSigns
+Equation 8.1,7,Value at minus one of the inverse signing error,HiddenSigns.worst_negative,theorem,src/lean/HiddenSigns/Recovery.lean,81,HiddenSigns
+Equation 6.1,5,Four ninths of the exponential scale,HiddenSigns.upperGap,definition,src/lean/HiddenSigns/Width.lean,11,HiddenSigns
+Equation 6.1,5,Positivity of the board scale,HiddenSigns.rate_pos,theorem,src/lean/HiddenSigns/Width.lean,13,HiddenSigns
+Equation 6.1,5,Positivity of the colour offset,HiddenSigns.offset_pos,theorem,src/lean/HiddenSigns/Width.lean,14,HiddenSigns
+Equation 6.1,5,The board scale decreases,HiddenSigns.rate_limit,theorem,src/lean/HiddenSigns/Width.lean,16,HiddenSigns
+Equation 6.1,5,The colour offset decreases,HiddenSigns.offset_limit,theorem,src/lean/HiddenSigns/Width.lean,19,HiddenSigns
+Equation 9.2,8,Upper bound constant after adding one row,HiddenSigns.factor_jump,theorem,src/lean/HiddenSigns/Width.lean,22,HiddenSigns
+Equation 9.2,8,Uniform lower envelope for the bipartite formula,HiddenSigns.bip_floor,theorem,src/lean/HiddenSigns/Width.lean,27,HiddenSigns
+Equation 9.2,8,Strict room for thinning one row above a possible bipartite width,HiddenSigns.two_choices,theorem,src/lean/HiddenSigns/Width.lean,35,HiddenSigns
+Equation 9.2,8,Separate colour offset from rate beyond three rows,HiddenSigns.separation,theorem,src/lean/HiddenSigns/Width.lean,40,HiddenSigns
+Equation 9.2,8,Slack for the general width bracket from four rows on,HiddenSigns.all_window,theorem,src/lean/HiddenSigns/Width.lean,50,HiddenSigns
+Equation 9.2,8,Uniform envelope excludes all smaller widths,HiddenSigns.exclude_earlier,theorem,src/lean/HiddenSigns/Width.lean,64,HiddenSigns
+Lemma 7.2,7,One-sided bias change after deleting a fraction of samples,HiddenSigns.removal,theorem,src/lean/HiddenSigns/Width.lean,68,HiddenSigns
+Equation 9.2,8,Eight-row sufficient bound before thinning,HiddenSigns.Reader.good,definition,src/lean/HiddenSigns/Examples.lean,12,HiddenSigns.All
+Equation 9.2,8,Twelve-row obstruction from the bipartite inverse,HiddenSigns.Reader.bad,definition,src/lean/HiddenSigns/Examples.lean,13,HiddenSigns.All
+Equation 10.1,9,Largest of four link loads,HiddenSigns.Reader.peak,definition,src/lean/HiddenSigns/Examples.lean,15,HiddenSigns.All
+Equation 10.1,9,Peak for the four equally frequent repairs,HiddenSigns.Reader.price,definition,src/lean/HiddenSigns/Examples.lean,16,HiddenSigns.All
+Equation 10.1,9,Orthant formula applied to the three-row square,HiddenSigns.Reader.small,definition,src/lean/HiddenSigns/Examples.lean,17,HiddenSigns.All
+Equation 7.1,6,Three-row maximum mean bias,HiddenSigns.Reader.baseBias,definition,src/lean/HiddenSigns/Examples.lean,18,HiddenSigns.All
+Equation 7.1,6,Three-row base gap,HiddenSigns.Reader.gap,definition,src/lean/HiddenSigns/Examples.lean,19,HiddenSigns.All
+Equation 10.1,9,Number of sign failures on a square with one negative edge,HiddenSigns.Reader.miss,definition,src/lean/HiddenSigns/Examples.lean,21,HiddenSigns.All
+Equation 10.1,9,Every binary vertex labelling violates the square,HiddenSigns.Reader.square_miss,theorem,src/lean/HiddenSigns/Examples.lean,24,HiddenSigns.All
+Equation 10.1,9,A total violation load of one forces one quarter on a link,HiddenSigns.Reader.worst_link,theorem,src/lean/HiddenSigns/Examples.lean,26,HiddenSigns.All
+Equation 9.2,8,Room to reach a total variation price of 0.45,HiddenSigns.Reader.eight_rows,theorem,src/lean/HiddenSigns/Examples.lean,31,HiddenSigns.All
+Equation 9.2,8,Twelve rows fail the necessary bound for 0.49,HiddenSigns.Reader.twelve_rows,theorem,src/lean/HiddenSigns/Examples.lean,32,HiddenSigns.All
+Equation 10.1,9,Equal loads have worst price one quarter,HiddenSigns.Reader.square_price,theorem,src/lean/HiddenSigns/Examples.lean,33,HiddenSigns.All
+Equation 10.1,9,Smaller error unit on the square,HiddenSigns.Reader.threshold_error,theorem,src/lean/HiddenSigns/Examples.lean,34,HiddenSigns.All
+Equation 7.1,6,Exact three-row mean signing bias,HiddenSigns.Reader.cube_bias,theorem,src/lean/HiddenSigns/Examples.lean,35,HiddenSigns.All
+Equation 7.1,6,Exact three-row base gap,HiddenSigns.Reader.cube_gap,theorem,src/lean/HiddenSigns/Examples.lean,36,HiddenSigns.All
+Equation 9.2,8,Bipartite widths two to seven excluded at 0.45,HiddenSigns.Reader.seven_impossible,theorem,src/lean/HiddenSigns/Examples.lean,38,HiddenSigns.All
+Equation 9.2,8,Bipartite widths two to twelve excluded at 0.49,HiddenSigns.Reader.twelve_impossible,theorem,src/lean/HiddenSigns/Examples.lean,40,HiddenSigns.All
+Equation 9.2,8,Room to reach 0.49 by the fourteen-row bound,HiddenSigns.Reader.fourteen_sufficient,theorem,src/lean/HiddenSigns/Examples.lean,42,HiddenSigns.All

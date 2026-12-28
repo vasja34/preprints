@@ -1,0 +1,72 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Equation 5.1,4,Difference between scaled join rank and the observed join rank,ThreeMarks.lost,definition,src/lean/ThreeMarks/Rank.lean,16,ThreeMarks
+Equation 5.1,4,Comparison of two modular rank geometries,ThreeMarks.double_join,theorem,src/lean/ThreeMarks/Rank.lean,19,ThreeMarks
+Equation 5.1,4,Strictness for comparable meet and join,ThreeMarks.distance_zero,theorem,src/lean/ThreeMarks/Rank.lean,24,ThreeMarks
+Equation 5.1,4,Exact comparison under purity of individual rank images,ThreeMarks.distance_identity,theorem,src/lean/ThreeMarks/Rank.lean,38,ThreeMarks
+Equation 5.1,4,Comparison of two modular rank geometries,ThreeMarks.loss_nonneg,theorem,src/lean/ThreeMarks/Rank.lean,45,ThreeMarks
+Equation 5.1,4,The actual lattice map is assumed monotone and rank-scaled,ThreeMarks.contraction,theorem,src/lean/ThreeMarks/Rank.lean,51,ThreeMarks
+Equation 5.1,4,Equality of whole images versus addition loss,ThreeMarks.common_window,theorem,src/lean/ThreeMarks/Rank.lean,57,ThreeMarks
+Equation 5.1,4,Loss zero detects preservation of a binary join,ThreeMarks.zero_loss,theorem,src/lean/ThreeMarks/Rank.lean,63,ThreeMarks
+Theorem 4.3,4,Unit distance of a complementary pair in a normalized rank lattice,ThreeMarks.complement_distance,theorem,src/lean/ThreeMarks/Rank.lean,75,ThreeMarks
+Equation 4.2,3,Weighted distances and approximation estimates,ThreeMarks.totals,definition,src/lean/ThreeMarks/Recovery.lean,17,ThreeMarks
+Equation 4.2,3,Weighted distances and approximation estimates,ThreeMarks.weighted_identity,theorem,src/lean/ThreeMarks/Recovery.lean,19,ThreeMarks
+Equation 4.2,3,Sum the window identities assuming a global loss budget,ThreeMarks.budget_interval,theorem,src/lean/ThreeMarks/Recovery.lean,29,ThreeMarks
+Equation 4.2,3,Uniform coefficient four given the two input costs,ThreeMarks.common_ball,theorem,src/lean/ThreeMarks/Recovery.lean,42,ThreeMarks
+Equation 7.4,6,Transfer an estimate through an approximant with two stated errors,ThreeMarks.interpolate,theorem,src/lean/ThreeMarks/Recovery.lean,48,ThreeMarks
+Equation 7.4,6,Cost lower bound for a single finite match,ThreeMarks.substitute_cost,theorem,src/lean/ThreeMarks/Recovery.lean,56,ThreeMarks
+Equation 7.4,6,Zero limiting error implies equality in the lattice,ThreeMarks.precision_forces_equality,theorem,src/lean/ThreeMarks/Recovery.lean,62,ThreeMarks
+Equation 7.1,5,Effect of the column mass bound on the scaling charge,ThreeMarks.fixed_scale,theorem,src/lean/ThreeMarks/Recovery.lean,73,ThreeMarks
+Equation 7.1,5,Logarithmic cost of merging nonnegative rows,ThreeMarks.merge_rows,theorem,src/lean/ThreeMarks/Recovery.lean,78,ThreeMarks
+Equation 4.4,4,Separate reserve constraints and the two clocks,ThreeMarks.lineReserve,definition,src/lean/ThreeMarks/Reserves.lean,14,ThreeMarks
+Equation 4.4,4,Separate reserve constraints and the two clocks,ThreeMarks.planeReserve,definition,src/lean/ThreeMarks/Reserves.lean,16,ThreeMarks
+Equation 4.4,4,Separate reserve constraints and the two clocks,ThreeMarks.triangle,definition,src/lean/ThreeMarks/Reserves.lean,18,ThreeMarks
+Equation 4.4,4,Separate reserve constraints and the two clocks,ThreeMarks.triangle_nonneg,theorem,src/lean/ThreeMarks/Reserves.lean,20,ThreeMarks
+Equation 4.4,4,The modular three-label reserve identity including the triangle term,ThreeMarks.reserve_identity,theorem,src/lean/ThreeMarks/Reserves.lean,24,ThreeMarks
+Equation 4.4,4,Bound on any two separate lower reserves under a unit total rank bound,ThreeMarks.separate_maxima,theorem,src/lean/ThreeMarks/Reserves.lean,40,ThreeMarks
+Equation 4.4,4,Separate reserve constraints and the two clocks,ThreeMarks.room_left,theorem,src/lean/ThreeMarks/Reserves.lean,48,ThreeMarks
+Equation 9.1,9,Threshold sections of a decreasing sequence are initial segments,ThreeMarks.quantile_cut,theorem,src/lean/ThreeMarks/Reserves.lean,51,ThreeMarks
+Equation 9.1,9,Above a positive level a null sequence has only finitely many terms,ThreeMarks.finite_past,theorem,src/lean/ThreeMarks/Reserves.lean,55,ThreeMarks
+Equation 3.3,3,"Local lifetimes, increments and graph shifts",ThreeMarks.clip,definition,src/lean/ThreeMarks/Depth.lean,10,ThreeMarks
+Equation 3.3,3,"Local lifetimes, increments and graph shifts",ThreeMarks.inc,definition,src/lean/ThreeMarks/Depth.lean,12,ThreeMarks
+Equation 3.3,3,"Local lifetimes, increments and graph shifts",ThreeMarks.layer_rule,theorem,src/lean/ThreeMarks/Depth.lean,14,ThreeMarks
+Equation 3.3,3,"Local lifetimes, increments and graph shifts",ThreeMarks.diminishing,theorem,src/lean/ThreeMarks/Depth.lean,18,ThreeMarks
+Equation 3.3,3,"Local lifetimes, increments and graph shifts",ThreeMarks.telescoping,theorem,src/lean/ThreeMarks/Depth.lean,22,ThreeMarks
+Equation 10.3,10,Difference of two clipped single-pivot losses,ThreeMarks.window_subtraction,theorem,src/lean/ThreeMarks/Depth.lean,30,ThreeMarks
+Equation 10.3,10,Negative shift on a single pivot,ThreeMarks.left_shift,theorem,src/lean/ThreeMarks/Depth.lean,33,ThreeMarks
+Equation 10.3,10,Positive shift beyond the initial coefficients,ThreeMarks.right_shift,theorem,src/lean/ThreeMarks/Depth.lean,38,ThreeMarks
+Equation 10.1,9,A visible shifted pivot after the cutoff comes from the large-index regime,ThreeMarks.cutoff,theorem,src/lean/ThreeMarks/Depth.lean,43,ThreeMarks
+Equation 10.3,10,Shift a finite weighted sum of lifetimes,ThreeMarks.finite_mixture_shift,theorem,src/lean/ThreeMarks/Depth.lean,48,ThreeMarks
+Equation 11.3,11,The two exponent sequences never intersect,ThreeMarks.separation_even_odd,theorem,src/lean/ThreeMarks/Depth.lean,54,ThreeMarks
+Equation 11.3,11,The two late exponents are multiples of a given power of two,ThreeMarks.eventually_divisible,theorem,src/lean/ThreeMarks/Depth.lean,63,ThreeMarks
+Equation 11.4,11,Last coordinates of the sheared line generators,ThreeMarks.shiftedHeights,definition,src/lean/ThreeMarks/Motion.lean,10,ThreeMarks
+Equation 11.4,11,External coordinates on even cells,ThreeMarks.even_heights,theorem,src/lean/ThreeMarks/Motion.lean,11,ThreeMarks
+Equation 11.4,11,External coordinates on odd cells,ThreeMarks.odd_heights,theorem,src/lean/ThreeMarks/Motion.lean,13,ThreeMarks
+Equation 12.1,12,One coordinate of the two-block integral transformation,ThreeMarks.mix,definition,src/lean/ThreeMarks/Motion.lean,16,ThreeMarks
+Equation 12.1,12,Its proposed inverse over the integers,ThreeMarks.unmix,definition,src/lean/ThreeMarks/Motion.lean,18,ThreeMarks
+Equation 12.1,12,The other composition is the identity,ThreeMarks.mix_inverse,theorem,src/lean/ThreeMarks/Motion.lean,20,ThreeMarks
+Equation 12.1,12,One composition is the identity,ThreeMarks.inverse_mix,theorem,src/lean/ThreeMarks/Motion.lean,25,ThreeMarks
+Equation 12.1,12,Both coordinate differences are multiples of the requested modulus,ThreeMarks.invisible_mix,theorem,src/lean/ThreeMarks/Motion.lean,30,ThreeMarks
+Equation 12.3,12,Bound one factor using the two height minima,ThreeMarks.cross_bound,theorem,src/lean/ThreeMarks/Motion.lean,33,ThreeMarks
+Equation 12.3,12,Nonzero determinant for the third pair,ThreeMarks.third_transverse,theorem,src/lean/ThreeMarks/Motion.lean,36,ThreeMarks
+Equation 12.3,12,The unit-pairing case,ThreeMarks.first_transverse,theorem,src/lean/ThreeMarks/Motion.lean,50,ThreeMarks
+Equation 12.2,12,Real scalar elimination with a strictly positive pairing and determinant gap,ThreeMarks.reduced_equations,theorem,src/lean/ThreeMarks/Motion.lean,52,ThreeMarks
+Theorem 4.1,3,Congruence for the two varying slopes,ThreeMarks.two_sided_modulus,theorem,src/lean/ThreeMarks/Motion.lean,62,ThreeMarks
+Theorem 4.1,3,Nonzero ordinary determinant for the same slopes,ThreeMarks.two_sided_distance,theorem,src/lean/ThreeMarks/Motion.lean,63,ThreeMarks
+§13,12,Two rulers and the first two layer profiles,ThreeMarks.Reader.exposed,definition,src/lean/ThreeMarks/Examples.lean,15,ThreeMarks.All
+§13,12,Two rulers and the first two layer profiles,ThreeMarks.Reader.exposure_zero,theorem,src/lean/ThreeMarks/Examples.lean,17,ThreeMarks.All
+§13,12,Two rulers and the first two layer profiles,ThreeMarks.Reader.oldTwo,definition,src/lean/ThreeMarks/Examples.lean,21,ThreeMarks.All
+§13,12,Two rulers and the first two layer profiles,ThreeMarks.Reader.oldThree,definition,src/lean/ThreeMarks/Examples.lean,22,ThreeMarks.All
+§13,12,Two rulers and the first two layer profiles,ThreeMarks.Reader.newTwo,definition,src/lean/ThreeMarks/Examples.lean,23,ThreeMarks.All
+§13,12,Two rulers and the first two layer profiles,ThreeMarks.Reader.excess,definition,src/lean/ThreeMarks/Examples.lean,24,ThreeMarks.All
+§13,12,Two rulers and the first two layer profiles,ThreeMarks.Reader.filled,definition,src/lean/ThreeMarks/Examples.lean,25,ThreeMarks.All
+§13,12,Two rulers and the first two layer profiles,ThreeMarks.Reader.ratio,definition,src/lean/ThreeMarks/Examples.lean,26,ThreeMarks.All
+§13,12,Two rulers and the first two layer profiles,ThreeMarks.Reader.invisible_two,theorem,src/lean/ThreeMarks/Examples.lean,28,ThreeMarks.All
+§13,12,Two rulers and the first two layer profiles,ThreeMarks.Reader.invisible_three,theorem,src/lean/ThreeMarks/Examples.lean,29,ThreeMarks.All
+§13,12,Two rulers and the first two layer profiles,ThreeMarks.Reader.seen_eight,theorem,src/lean/ThreeMarks/Examples.lean,30,ThreeMarks.All
+§13,12,Two rulers and the first two layer profiles,ThreeMarks.Reader.excess_mass,theorem,src/lean/ThreeMarks/Examples.lean,31,ThreeMarks.All
+§13,12,Two rulers and the first two layer profiles,ThreeMarks.Reader.no_space,theorem,src/lean/ThreeMarks/Examples.lean,32,ThreeMarks.All
+§13,12,Two rulers and the first two layer profiles,ThreeMarks.Reader.cross_cap,theorem,src/lean/ThreeMarks/Examples.lean,33,ThreeMarks.All
+§13,12,Two rulers and the first two layer profiles,ThreeMarks.Reader.first_clocks,theorem,src/lean/ThreeMarks/Examples.lean,35,ThreeMarks.All
+§13,12,Two rulers and the first two layer profiles,ThreeMarks.Reader.rulers_original,theorem,src/lean/ThreeMarks/Examples.lean,38,ThreeMarks.All
+§13,12,Two rulers and the first two layer profiles,ThreeMarks.Reader.rulers_changed,theorem,src/lean/ThreeMarks/Examples.lean,39,ThreeMarks.All
+§13,12,Two rulers and the first two layer profiles,ThreeMarks.Reader.ball_congruence,theorem,src/lean/ThreeMarks/Examples.lean,41,ThreeMarks.All

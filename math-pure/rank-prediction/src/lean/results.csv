@@ -1,0 +1,83 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Equation 5.2,4,Reading represented by the generic rank less a finite sum of primary losses,RankPrediction.pencil,definition,src/lean/RankPrediction/Budget.lean,11,RankPrediction
+Equation 4.3,4,Forward normalized error bound conditional on the finite degree inequality,RankPrediction.propagate,theorem,src/lean/RankPrediction/Budget.lean,13,RankPrediction
+Equation 5.2,4,Recover the sum of losses from a given generic value,RankPrediction.observe,theorem,src/lean/RankPrediction/Budget.lean,26,RankPrediction
+§1,1,Radius of a scalar interval at its midpoint,RankPrediction.middle,theorem,src/lean/RankPrediction/Budget.lean,29,RankPrediction
+Equation 8.1,7,Any two answers covered by one forecast are within twice the tolerance,RankPrediction.separated,theorem,src/lean/RankPrediction/Budget.lean,34,RankPrediction
+§1,1,Lower radius required to cover three distinct competitors by one law,RankPrediction.three_cost,theorem,src/lean/RankPrediction/Budget.lean,39,RankPrediction
+Equation 8.2,7,Sum of masses required for equal-degree competitors,RankPrediction.reservation,theorem,src/lean/RankPrediction/Budget.lean,43,RankPrediction
+Equation 8.2,7,Number of covered equal-degree survivors given their gap and mass inequality,RankPrediction.survivors,theorem,src/lean/RankPrediction/Budget.lean,51,RankPrediction
+Equation 8.4,7,Finite-tape weighted averaging with a per-tape success count,RankPrediction.expected,theorem,src/lean/RankPrediction/Budget.lean,59,RankPrediction
+Equation 9.7,8,Vertical intercept from a measured value and slope,RankPrediction.intercept,definition,src/lean/RankPrediction/Adaptive.lean,9,RankPrediction
+Equation 9.5,8,One-sided open integer gap under the strict bound from the ceiling,RankPrediction.jump_interval,theorem,src/lean/RankPrediction/Adaptive.lean,11,RankPrediction
+Equation 9.7,8,Change of the intercept under an update,RankPrediction.increase,theorem,src/lean/RankPrediction/Adaptive.lean,26,RankPrediction
+Equation 9.8,8,Weighted new width by slope drop and gain given the two jump inequalities,RankPrediction.step_charge,theorem,src/lean/RankPrediction/Adaptive.lean,31,RankPrediction
+Equation 9.8,8,One purchased endpoint is paid by two increases,RankPrediction.pay_with_intercept,theorem,src/lean/RankPrediction/Adaptive.lean,43,RankPrediction
+Equation 9.8,8,Finite telescoping bound for one primary curve,RankPrediction.refine_cost,theorem,src/lean/RankPrediction/Adaptive.lean,51,RankPrediction
+Equation 9.8,8,Aggregate refinement from per-factor bounds and total mass,RankPrediction.all_factors,theorem,src/lean/RankPrediction/Adaptive.lean,64,RankPrediction
+Equation 10.4,10,Loss divided by the exponent at a reciprocal length for unit mass,RankPrediction.atom,definition,src/lean/RankPrediction/Reciprocal.lean,9,RankPrediction
+Equation 10.4,10,Barycentric endpoint mixture evaluated at another reciprocal,RankPrediction.endpoints,definition,src/lean/RankPrediction/Reciprocal.lean,11,RankPrediction
+Equation 10.5,10,Maximum ambiguity at an internal reciprocal node,RankPrediction.tent,definition,src/lean/RankPrediction/Reciprocal.lean,14,RankPrediction
+Equation 10.5,10,The barycentric alternative agrees to the left,RankPrediction.agree_left,theorem,src/lean/RankPrediction/Reciprocal.lean,16,RankPrediction
+Equation 10.5,10,The barycentric alternative agrees to the right,RankPrediction.agree_right,theorem,src/lean/RankPrediction/Reciprocal.lean,24,RankPrediction
+Equation 10.5,10,Exact discrepancy at the central atom,RankPrediction.discrepancy,theorem,src/lean/RankPrediction/Reciprocal.lean,32,RankPrediction
+Equation 10.5,10,The interval inequality necessary for one forecast on an indistinguishable pair,RankPrediction.price_of_gap,theorem,src/lean/RankPrediction/Reciprocal.lean,38,RankPrediction
+Equation 10.5,10,Continuous upper bound on the gap function,RankPrediction.maximum_tent,theorem,src/lean/RankPrediction/Reciprocal.lean,44,RankPrediction
+Equation 10.5,10,Equality at the midpoint,RankPrediction.tent_mid,theorem,src/lean/RankPrediction/Reciprocal.lean,48,RankPrediction
+Equation 10.5,10,Shrinking a gap from the left never raises its ambiguity,RankPrediction.trim_left,theorem,src/lean/RankPrediction/Reciprocal.lean,54,RankPrediction
+Equation 10.5,10,Shrinking a gap from the right never raises its ambiguity,RankPrediction.trim_right,theorem,src/lean/RankPrediction/Reciprocal.lean,59,RankPrediction
+Equation 10.6,11,A unit budget bounds the envelope at relative position z,RankPrediction.peak_error,theorem,src/lean/RankPrediction/Reciprocal.lean,64,RankPrediction
+Equation 10.8,12,The exact ambiguity between symmetric block lengths after changing coordinate,RankPrediction.dyadic_gap,theorem,src/lean/RankPrediction/Reciprocal.lean,72,RankPrediction
+Equation 10.5,10,Every requested grid value in the gap meets its loss threshold,RankPrediction.admissible,definition,src/lean/RankPrediction/Greedy.lean,9,RankPrediction
+Theorem 10.1,10,Admissible grid sequence with stationary continuation at one,RankPrediction.plan,definition,src/lean/RankPrediction/Greedy.lean,12,RankPrediction
+Theorem 10.1,10,No larger admissible point is available at any step,RankPrediction.furthest,definition,src/lean/RankPrediction/Greedy.lean,16,RankPrediction
+Theorem 10.1,10,Reciprocal price paid until the terminal node,RankPrediction.paid,definition,src/lean/RankPrediction/Greedy.lean,19,RankPrediction
+Theorem 10.1,10,The greedy list dominates every admissible plan index by index,RankPrediction.later_node,theorem,src/lean/RankPrediction/Greedy.lean,23,RankPrediction
+Theorem 10.1,10,Every paid node has positive coordinate,RankPrediction.pos_first,theorem,src/lean/RankPrediction/Greedy.lean,36,RankPrediction
+Theorem 10.1,10,Greedy accumulated prices minimize every fixed prefix cost among legal plans,RankPrediction.greedy_price,theorem,src/lean/RankPrediction/Greedy.lean,44,RankPrediction
+Theorem 10.1,10,Greedy stops by the end of a competing list,RankPrediction.finishes,theorem,src/lean/RankPrediction/Greedy.lean,58,RankPrediction
+Equation 10.7,11,Amount reserved from the common zero node,RankPrediction.share,definition,src/lean/RankPrediction/Shared.lean,9,RankPrediction
+Equation 10.6,11,Normalized upper excess in an interval,RankPrediction.peak,definition,src/lean/RankPrediction/Shared.lean,11,RankPrediction
+Equation 10.7,11,Every zero reservation fits all three individual limits,RankPrediction.first_bounds,theorem,src/lean/RankPrediction/Shared.lean,13,RankPrediction
+Equation 10.7,11,Aggregate reservation fits the smaller of positive and remaining masses,RankPrediction.share_sum,theorem,src/lean/RankPrediction/Shared.lean,20,RankPrediction
+Equation 10.7,11,The proportional reservation meets the quadratic error bound,RankPrediction.ratio_cap,theorem,src/lean/RankPrediction/Shared.lean,31,RankPrediction
+Equation 10.7,11,All three branches satisfy one shared inequality,RankPrediction.shared_cap,theorem,src/lean/RankPrediction/Shared.lean,45,RankPrediction
+Equation 10.6,11,Taking half the envelope gives the required pointwise radius,RankPrediction.half_envelope,theorem,src/lean/RankPrediction/Shared.lean,61,RankPrediction
+Equation 10.7,11,Envelope less the linear part stays within one eighth,RankPrediction.tight_lower,theorem,src/lean/RankPrediction/Shared.lean,71,RankPrediction
+Equation 10.7,11,A legal normalized first-interval excess is recovered to within one eighth,RankPrediction.first_gap,theorem,src/lean/RankPrediction/Shared.lean,85,RankPrediction
+Equation 10.11,12,Simple mass for an unmeasured intermediate degree,RankPrediction.extra,definition,src/lean/RankPrediction/Surcharge.lean,9,RankPrediction
+Equation 10.11,12,All admissible first losses of an omitted intermediate factor are covered,RankPrediction.covers_middle,theorem,src/lean/RankPrediction/Surcharge.lean,11,RankPrediction
+Equation 10.11,12,Per-factor allocation controlled by the global positive mass,RankPrediction.size_middle,theorem,src/lean/RankPrediction/Surcharge.lean,20,RankPrediction
+Equation 10.11,12,Payment of omitted factors leaves sufficient mass for the initial gaps,RankPrediction.leftover,theorem,src/lean/RankPrediction/Surcharge.lean,29,RankPrediction
+Equation 10.11,12,Combined unit budget for both kinds of reservations at positive base mass,RankPrediction.combined,theorem,src/lean/RankPrediction/Surcharge.lean,45,RankPrediction
+Equation 10.11,12,Any jointly successful output pays the total omitted deficits,RankPrediction.skipped,theorem,src/lean/RankPrediction/Surcharge.lean,52,RankPrediction
+Equation 10.11,12,Full deficits are restored if the measured masses vanish,RankPrediction.no_positive_nodes,theorem,src/lean/RankPrediction/Surcharge.lean,59,RankPrediction
+Equation 10.11,12,Additive lower bound from a bound on the skipped degrees,RankPrediction.saved_cost,theorem,src/lean/RankPrediction/Surcharge.lean,65,RankPrediction
+§14,17,Disjoint half-rank cuts in a faithful rank lattice fill the whole space,RankPrediction.half_pair,theorem,src/lean/RankPrediction/Circuit.lean,14,RankPrediction
+§14,17,The two midpoint inequalities force the signed separation,RankPrediction.two_tests,theorem,src/lean/RankPrediction/Circuit.lean,22,RankPrediction
+Equation 11.4,14,Adding the same later subspace contracts each nested rank charge,RankPrediction.ordered_cost,theorem,src/lean/RankPrediction/Circuit.lean,25,RankPrediction
+Equation 13.3,16,Pass an asymptotic finite-list inequality to the limit assuming both stated convergences,RankPrediction.height_limit,theorem,src/lean/RankPrediction/Circuit.lean,34,RankPrediction
+§14,17,Scale a finite nonnegative weighted bound from an operator to its restricted kernels,RankPrediction.restrict_chart,theorem,src/lean/RankPrediction/Circuit.lean,41,RankPrediction
+Equation 14.2,17,A nonempty product over strictly negative real conjugates exceeds one,RankPrediction.negative_norm,theorem,src/lean/RankPrediction/Circuit.lean,52,RankPrediction
+Equation 14.2,17,Such conjugates are incompatible with the given unit norm condition,RankPrediction.forbidden_root,theorem,src/lean/RankPrediction/Circuit.lean,66,RankPrediction
+§1,1,Separate forecasts of the three simple readings,RankPrediction.Reader.half,definition,src/lean/RankPrediction/Examples.lean,14,RankPrediction.All
+§1,1,Three equally weighted alternatives,RankPrediction.Reader.thirds,definition,src/lean/RankPrediction/Examples.lean,15,RankPrediction.All
+Equation 10.5,10,Interior test for the reciprocal one third,RankPrediction.Reader.gap,definition,src/lean/RankPrediction/Examples.lean,16,RankPrediction.All
+Theorem 10.1,10,Total of the three reciprocal prices in the finite example,RankPrediction.Reader.width,definition,src/lean/RankPrediction/Examples.lean,17,RankPrediction.All
+Equation 10.11,12,Cost including a purchased degree-sixteen competitor,RankPrediction.Reader.premium,definition,src/lean/RankPrediction/Examples.lean,18,RankPrediction.All
+Equation 10.7,11,Finite reconstruction at lengths four and twelve,RankPrediction.Reader.recovered,definition,src/lean/RankPrediction/Examples.lean,19,RankPrediction.All
+Equation 10.7,11,Absolute error at reciprocal length sixteen,RankPrediction.Reader.tight,definition,src/lean/RankPrediction/Examples.lean,20,RankPrediction.All
+§1,1,Common scalar midpoint is one half,RankPrediction.Reader.table_cost,theorem,src/lean/RankPrediction/Examples.lean,22,RankPrediction.All
+§1,1,Uniform mixture returns two thirds,RankPrediction.Reader.law_cost,theorem,src/lean/RankPrediction/Examples.lean,23,RankPrediction.All
+Equation 10.5,10,Its exact ambiguity at one third,RankPrediction.Reader.middle_check,theorem,src/lean/RankPrediction/Examples.lean,24,RankPrediction.All
+Theorem 10.1,10,Three primary purchases cost seven,RankPrediction.Reader.measured,theorem,src/lean/RankPrediction/Examples.lean,25,RankPrediction.All
+Equation 10.11,12,The third large factor raises the price to twenty-three,RankPrediction.Reader.with_extra,theorem,src/lean/RankPrediction/Examples.lean,26,RankPrediction.All
+Equation 10.7,11,The error at length sixteen attains tolerance,RankPrediction.Reader.exact_error,theorem,src/lean/RankPrediction/Examples.lean,27,RankPrediction.All
+Equation 10.5,10,The first gap attains its threshold,RankPrediction.Reader.first_bend,theorem,src/lean/RankPrediction/Examples.lean,29,RankPrediction.All
+Equation 10.5,10,The proposed shortcut violates the threshold,RankPrediction.Reader.rejected,theorem,src/lean/RankPrediction/Examples.lean,30,RankPrediction.All
+Equation 10.7,11,The common node releases one quarter on the tight example,RankPrediction.Reader.split_payment,theorem,src/lean/RankPrediction/Examples.lean,31,RankPrediction.All
+Equation 10.7,11,All three paid values remain unchanged,RankPrediction.Reader.precise_fit,theorem,src/lean/RankPrediction/Examples.lean,32,RankPrediction.All
+Equation 10.11,12,Two omitted factors use half the mass on the tight example,RankPrediction.Reader.two_medium,theorem,src/lean/RankPrediction/Examples.lean,34,RankPrediction.All
+Equation 10.11,12,Three unmeasured alternatives cannot all be covered on the generic transcript,RankPrediction.Reader.three_demands,theorem,src/lean/RankPrediction/Examples.lean,35,RankPrediction.All
+§9,7,Normalized error on the skipped length five,RankPrediction.Reader.line_at_five,theorem,src/lean/RankPrediction/Examples.lean,36,RankPrediction.All
+§9,7,New intercept in the sparse refinement,RankPrediction.Reader.payment_example,theorem,src/lean/RankPrediction/Examples.lean,37,RankPrediction.All

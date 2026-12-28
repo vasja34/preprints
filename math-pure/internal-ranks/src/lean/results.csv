@@ -1,0 +1,61 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Lemma 5.2,5,Commutation of sum with restriction under the supplied four product ranks,InternalRanks.disjoint_restrict,theorem,src/lean/InternalRanks/Columns.lean,14,InternalRanks
+Equation 5.3,5,Strict modular rank identifies the previous part of a cell,InternalRanks.cell,theorem,src/lean/InternalRanks/Columns.lean,29,InternalRanks
+Equation 5.3,5,Increment estimate from a supplied intersection inclusion,InternalRanks.increment,theorem,src/lean/InternalRanks/Columns.lean,34,InternalRanks
+Lemma 5.2,5,Product of the cell increments,InternalRanks.rectangle,theorem,src/lean/InternalRanks/Columns.lean,38,InternalRanks
+Lemma 5.2,5,Finite upper bounds all attained given equality of total masses,InternalRanks.all_tight,theorem,src/lean/InternalRanks/Columns.lean,40,InternalRanks
+Lemma 5.2,5,The midpoint estimate forces zero distance for a scalar midpoint,InternalRanks.midpoint,theorem,src/lean/InternalRanks/Columns.lean,49,InternalRanks
+Equation 5.4,5,Perturbation of a difference of two ranks given both error bounds,InternalRanks.columns,theorem,src/lean/InternalRanks/Columns.lean,54,InternalRanks
+§3.1,3,Relative rank satisfies the three-space triangle estimate,InternalRanks.relative,theorem,src/lean/InternalRanks/Columns.lean,62,InternalRanks
+Equation 3.4,3,Numerical two-sided bound from the covariance comparison and triangle bound,InternalRanks.sandwich,theorem,src/lean/InternalRanks/Columns.lean,69,InternalRanks
+Equation 6.1,6,Residues relative to one base in an additive group,InternalRanks.offsets,definition,src/lean/InternalRanks/Chart.lean,12,InternalRanks
+Equation 6.1,6,Residue vector from the offsets and the selected entry,InternalRanks.restore,definition,src/lean/InternalRanks/Chart.lean,14,InternalRanks
+Equation 6.1,6,All residues are recovered,InternalRanks.recover,theorem,src/lean/InternalRanks/Chart.lean,16,InternalRanks
+Equation 6.1,6,Restoring gives the correct selected residue,InternalRanks.selected,theorem,src/lean/InternalRanks/Chart.lean,22,InternalRanks
+Equation 6.1,6,Restoring a normalized vector preserves all offsets,InternalRanks.normalized,theorem,src/lean/InternalRanks/Chart.lean,25,InternalRanks
+Equation 6.1,6,A common translation preserves all offsets,InternalRanks.translate,theorem,src/lean/InternalRanks/Chart.lean,31,InternalRanks
+Proposition 6.1,6,Swap the two equal alphabets in chart coordinates,InternalRanks.exchange,definition,src/lean/InternalRanks/Chart.lean,37,InternalRanks
+Proposition 6.1,6,The digit exchange is an involution,InternalRanks.twice,theorem,src/lean/InternalRanks/Chart.lean,40,InternalRanks
+Proposition 6.1,6,After exchange the old common group appears in the new report,InternalRanks.crossed,theorem,src/lean/InternalRanks/Chart.lean,44,InternalRanks
+Proposition 6.1,6,Equal cardinalities for the two spare codes with b equal to k plus two,InternalRanks.chart_size,theorem,src/lean/InternalRanks/Chart.lean,47,InternalRanks
+Proposition 6.1,6,Price when both marginal entropies are h and both covariances h minus L,InternalRanks.flat,theorem,src/lean/InternalRanks/Chart.lean,51,InternalRanks
+Equation 7.1,7,Two-event inequality under miss and false event bounds,InternalRanks.list_cost,theorem,src/lean/InternalRanks/Decoder.lean,10,InternalRanks
+Equation 7.1,7,Threshold scaling for the union of the false hits,InternalRanks.union_exponent,theorem,src/lean/InternalRanks/Decoder.lean,15,InternalRanks
+Equation 7.3,7,Bound the two block informations using the supplied entropy identities,InternalRanks.conditional,theorem,src/lean/InternalRanks/Decoder.lean,20,InternalRanks
+Equation 7.4,8,Average of the two decoder estimates,InternalRanks.average_loss,theorem,src/lean/InternalRanks/Decoder.lean,28,InternalRanks
+Equation 7.4,8,Bound the mean error after scaling by the logarithmic alphabet size,InternalRanks.errors,theorem,src/lean/InternalRanks/Decoder.lean,32,InternalRanks
+Equation 7.4,8,Parameter in the increasing part of the entropy bound,InternalRanks.half,theorem,src/lean/InternalRanks/Decoder.lean,39,InternalRanks
+Equation 4.3,4,Final price estimate assuming the two decoding bounds and mean error entropy,InternalRanks.decoding,theorem,src/lean/InternalRanks/Decoder.lean,43,InternalRanks
+Equation 8.1,8,Directional linear combination of three informations,InternalRanks.payoff,definition,src/lean/InternalRanks/Support.lean,10,InternalRanks
+Equation 8.2,8,Algebraic identity after the information chain rule,InternalRanks.tension,theorem,src/lean/InternalRanks/Support.lean,12,InternalRanks
+Equation 8.1,8,Support inequality from three conditional entropy comparisons on a finite product,InternalRanks.tensor,theorem,src/lean/InternalRanks/Support.lean,18,InternalRanks
+Equation 8.4,8,Coupling estimate after supplying the three information bounds,InternalRanks.continuity,theorem,src/lean/InternalRanks/Support.lean,27,InternalRanks
+Equation 8.3,8,Charge both orientations on the same placement and divide,InternalRanks.both,theorem,src/lean/InternalRanks/Support.lean,34,InternalRanks
+Equation 8.1,8,Support is nonpositive under the scaled entropy inequality,InternalRanks.nonpositive,theorem,src/lean/InternalRanks/Support.lean,40,InternalRanks
+Equation 9.3,9,Value of the reverse witness in the regular model,InternalRanks.reverse_gap,theorem,src/lean/InternalRanks/Support.lean,44,InternalRanks
+Equation 9.2,9,Exact powers and prefactor in the contraction proof,InternalRanks.small_exponents,theorem,src/lean/InternalRanks/Support.lean,49,InternalRanks
+Equation 9.2,9,Exact strict integer inequality for the norm comparison,InternalRanks.exact_integer,theorem,src/lean/InternalRanks/Support.lean,53,InternalRanks
+Equation 10.4,10,Difference of two estimates with errors of one sign,InternalRanks.one_sided,theorem,src/lean/InternalRanks/Scales.lean,12,InternalRanks
+Equation 10.6,10,Coordinate controlled by two successive tail sums,InternalRanks.sum_tail,theorem,src/lean/InternalRanks/Scales.lean,17,InternalRanks
+Equation 10.6,10,Error after pairing one finite row with a bounded vector,InternalRanks.row_error,theorem,src/lean/InternalRanks/Scales.lean,22,InternalRanks
+Equation 10.6,10,Cost in a maximizing row under the stated remainder bound,InternalRanks.win,theorem,src/lean/InternalRanks/Scales.lean,34,InternalRanks
+Equation 4.4,4,Gap after division by the directional price,InternalRanks.normalize,theorem,src/lean/InternalRanks/Scales.lean,43,InternalRanks
+Equation 10.5,10,Two rational constant checks for the geometric row estimate,InternalRanks.coefficients,theorem,src/lean/InternalRanks/Scales.lean,51,InternalRanks
+Equation 12.1,11,Row completion formula,InternalRanks.Reader.left,definition,src/lean/InternalRanks/Examples.lean,16,InternalRanks.All
+Equation 12.2,11,Branch formula under independent names,InternalRanks.Reader.right,definition,src/lean/InternalRanks/Examples.lean,17,InternalRanks.All
+Equation 9.3,9,Reverse value at q equal to four in bits,InternalRanks.Reader.witness,definition,src/lean/InternalRanks/Examples.lean,18,InternalRanks.All
+Equation 4.2,4,Directional lower certificate at the specified parameters,InternalRanks.Reader.price,definition,src/lean/InternalRanks/Examples.lean,19,InternalRanks.All
+§13,11,Sum at the involution with covariance three bits,InternalRanks.Reader.cost,definition,src/lean/InternalRanks/Examples.lean,20,InternalRanks.All
+§13,11,Sum of variations at the identity placement,InternalRanks.Reader.old,definition,src/lean/InternalRanks/Examples.lean,21,InternalRanks.All
+Equation 12.2,11,Number of labelled choices on Y,InternalRanks.Reader.right_count,theorem,src/lean/InternalRanks/Examples.lean,23,InternalRanks.All
+Equation 12.1,11,Number of labelled choices on X,InternalRanks.Reader.left_count,theorem,src/lean/InternalRanks/Examples.lean,24,InternalRanks.All
+Equation 12.1,11,Count modulo complement on X,InternalRanks.Reader.split_left,theorem,src/lean/InternalRanks/Examples.lean,25,InternalRanks.All
+Equation 12.2,11,Count modulo complement on Y,InternalRanks.Reader.split_right,theorem,src/lean/InternalRanks/Examples.lean,26,InternalRanks.All
+Equation 9.3,9,Positive support witness,InternalRanks.Reader.reversal,theorem,src/lean/InternalRanks/Examples.lean,27,InternalRanks.All
+Equation 4.2,4,Positive four-letter bound in bits,InternalRanks.Reader.floor,theorem,src/lean/InternalRanks/Examples.lean,28,InternalRanks.All
+§13,11,New price in bits,InternalRanks.Reader.aligned,theorem,src/lean/InternalRanks/Examples.lean,29,InternalRanks.All
+§13,11,Old variation in bits,InternalRanks.Reader.direct,theorem,src/lean/InternalRanks/Examples.lean,30,InternalRanks.All
+§13,11,The explicit permutation halves the variation,InternalRanks.Reader.saving,theorem,src/lean/InternalRanks/Examples.lean,31,InternalRanks.All
+§13,11,Number of complete words in the regular example,InternalRanks.Reader.size,theorem,src/lean/InternalRanks/Examples.lean,32,InternalRanks.All
+Equation 4.2,4,Ratio of the lower certificate to the explicit upper bound,InternalRanks.Reader.halved,theorem,src/lean/InternalRanks/Examples.lean,33,InternalRanks.All
+Equation 12.2,11,Distinct labelled totals,InternalRanks.Reader.separation,theorem,src/lean/InternalRanks/Examples.lean,34,InternalRanks.All

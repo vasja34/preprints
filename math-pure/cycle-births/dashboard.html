@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pkZx3bcbvYpZJlYWMQFr3U0bpCeL2GD4dhMtYuV7gBM=' 'sha256-et9P7Li7Ta0pVkqyOSblIJwCBIb7En8cKn8/N8sypO4='; style-src 'sha256-/5Kw23MQYkAm3YUpFHYgP9O6UffjlQIDQJLr2seAd7I='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Did the Same Loop Survive? · Reader Lab</title>
+<style>*{box-sizing:border-box}
+[hidden],html:not(.ready) .live{display:none!important}
+body,h1,h2,p{margin:0}
+body{font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+.skip{position:absolute;left:12px;top:-99px;background:white}
+.skip:focus{top:8px}
+:focus-visible{outline:3px solid #b45330;outline-offset:3px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+h2{font:normal clamp(1.7rem,3vw,2.45rem)/1.15 var(--serif);letter-spacing:-.02em}
+p{max-width:74ch;margin:14px 0}
+.kicker,.caption{font-size:.77rem;color:var(--plum);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.first-instrument{padding:clamp(13px,2vw,28px)}
+.first-instrument svg{width:100%;max-width:540px;display:block;margin:auto}
+.first-instrument :focus-visible{outline-color:#fff8cc}
+.caption{color:#a9e5db;text-align:center;font-size:.72rem}
+.live{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button,input,select{min-height:42px;max-width:100%;font:inherit;cursor:pointer;border-radius:3px}
+select{background:#fffdf4;color:#162f43;padding:5px;border:none}
+input{accent-color:#184e70;width:100%;margin:-8px 0 4px}
+button{background:transparent;color:var(--blue);border:1px solid #8cabb9;padding:6px 11px}
+button:hover,button[aria-pressed=true]{background:#215572;color:white}
+
+output{font-weight:650;color:var(--plum)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:24px;margin:24px 0}
+.note{padding:4px 22px;border-left:3px solid #217060;background:#eff3ef;font-variant-numeric:tabular-nums}
+.note p:nth-child(2){font-weight:560}
+.sliderbox{padding:8px 0}
+.sliderbox label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;width:100%}
+table{width:100%;max-width:48em;border-collapse:collapse;margin:18px 0;table-layout:fixed;font-variant-numeric:tabular-nums}
+caption{text-align:left;color:var(--mute);font-size:.88rem;padding-bottom:8px}
+th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--rule)}
+thead{border-top:1px solid var(--ink)}
+tbody th{font-weight:550}
+
+
+footer{font-size:.83rem;padding:20px 0}
+@media screen{.ready .static{display:none}}
+@media screen and (max-width:1050px){.split{grid-template-columns:1fr;gap:12px}}
+@media screen and (max-width:760px){table{font-size:.87rem}td,th{padding:7px 3px}.note{padding:2px 12px}.rail .reset{font-size:.74rem;padding:5px 2px;width:100%;overflow-wrap:anywhere}}
+@media print{
+:root{--ink:#162232;--rule:#bbb;--plum:#722f22;--serif:Georgia,serif}
+body{font:11pt/1.4 Georgia,serif}
+header,.live,.skip,.paths-in,.rail,.paper-route{display:none!important}
+section{padding:14px 0}
+.split{display:block}
+table,.first-instrument,.note{break-inside:avoid}
+h1,h2,.kicker{break-after:avoid}
+.caption{text-align:left;color:#183d52}
+.first-instrument{padding:0}
+.first-instrument svg{width:86mm;margin:0;print-color-adjust:exact}
+a{color:inherit}
+.note{border-color:#222}
+}
+
+.live.account{display:block;padding:5px 18px}
+.live.adjust{display:block;align-self:start;min-width:0}
+.adjust label{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;font-weight:600}
+.adjust input{margin:4px 0}
+.presets{margin:16px 0}
+.first-instrument p:last-child{text-align:center;color:#eef6fd;font-size:.95rem;margin-bottom:0}
+@media print{.first-instrument p:last-child{color:#162232}.live.account,.live.adjust{display:none!important}}
+.stripes{display:grid;gap:12px;padding:9px 0}.barRow{height:22px;display:flex}.barRow i,.barRow b,.barRow em{display:block;background:#245583;border-radius:4px;height:7px;width:100%}.barRow b,.barRow em{background:#a95611}.barRow em{margin-top:14px}.note.account p{overflow-wrap:anywhere}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="cycle-births-companion.pdf">Companion <span>PDF</span></a>
+   <a href="cycle-births.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Count the loops"><span aria-hidden="true">01</span><b>Count the loops</b></a>
+ <a href="#loops" title="Move the bars"><span aria-hidden="true">02</span><b>Move the bars</b></a>
+ <a href="#signs" title="Read the lights"><span aria-hidden="true">03</span><b>Read the lights</b></a>
+ <a href="#pattern" title="Hide one reading"><span aria-hidden="true">04</span><b>Hide one reading</b></a>
+ <a href="#warning" title="Test a subtraction"><span aria-hidden="true">05</span><b>Test a subtraction</b></a>
+ <a href="#graph" title="Change a cut"><span aria-hidden="true">06</span><b>Change a cut</b></a>
+ <a href="#order" title="Choose one order"><span aria-hidden="true">07</span><b>Choose one order</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening"><div class="opening-copy">
+ <p class="kicker">Absolute Shtuka Ω′ · Homology from fluctuations</p><h1 id="title">Did the same loop survive?</h1>
+ <p class="standfirst">There is one independent loop in each picture. An old loop can die at the very instant a new one appears. How could two flickering lights reveal the difference?</p><p class="guide-note">Fill a path that goes round the first loop once and the second loop twelve times. Try counting in threes. Then measure the boundary with its first coordinate covered.</p>
+ <div class="paths-in"><a href="#loops">Move the bars</a><a href="#signs">Read the lights</a><a href="#pattern">Hide one reading</a></div></div>
+ <div class="first-instrument"><p class="caption">One count, two possible histories</p>
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 454 292" role="img" aria-labelledby="picture-name picture-alt">
+<title id="picture-name">Survival and replacement</title>
+<desc id="picture-alt">A long line from zero to two. Two short lines meet in time but belong to different loops.</desc>
+<rect width="454" height="292" rx="9" fill="#15374b"/>
+<text x="23" y="33" fill="#ceebe8" font-family="system-ui,sans-serif" font-size="16" text-anchor="start">ONE LOOP AT EACH TIME</text>
+<rect x="45" y="60" width="1" height="173" rx="4" fill="#7091a4" />
+<text x="45" y="256" fill="#dce8eb" font-family="system-ui,sans-serif" font-size="15" text-anchor="middle">0</text>
+<rect x="225" y="60" width="1" height="173" rx="4" fill="#7091a4" />
+<text x="225" y="256" fill="#dce8eb" font-family="system-ui,sans-serif" font-size="15" text-anchor="middle">1</text>
+<rect x="405" y="60" width="1" height="173" rx="4" fill="#7091a4" />
+<text x="405" y="256" fill="#dce8eb" font-family="system-ui,sans-serif" font-size="15" text-anchor="middle">2</text>
+<text x="53" y="84" fill="#fff" font-family="system-ui,sans-serif" font-size="18" text-anchor="start">The old loop survives</text>
+<text x="53" y="165" fill="#fff" font-family="system-ui,sans-serif" font-size="18" text-anchor="start">A second loop replaces it</text>
+<rect x="45" y="106" width="360" height="6" rx="4" fill="#9adce7" /><circle cx="45" cy="109" r="7" fill="#9adce7"/><circle cx="405" cy="109" r="6" fill="#15374b" stroke="#9adce7" stroke-width="3"/>
+<rect x="45" y="186" width="180" height="6" rx="4" fill="#f8c578" /><circle cx="45" cy="189" r="7" fill="#f8c578"/><circle cx="225" cy="189" r="6" fill="#15374b" stroke="#f8c578" stroke-width="3"/>
+<rect x="225" y="217" width="180" height="6" rx="4" fill="#f8c578" /><circle cx="225" cy="220" r="7" fill="#f8c578"/><circle cx="405" cy="220" r="6" fill="#15374b" stroke="#f8c578" stroke-width="3"/>
+<text x="225" y="281" fill="#dce8eb" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">Time</text>
+</svg>
+ <p>Filled dots start a bar. Hollow dots end it. The two pictures have equal durations.</p></div>
+ </div>
+</section>
+<section id="loops" tabindex="-1">
+ <h2>Did we lose a loop or exchange it?</h2>
+ <p>Call the trips a and b. Once the disc fills a + 12b, the old trip is −12b. At prime 3 that is zero. The new b still counts. Total lifetime alone misses what happened.</p><table><caption>Twelve turns at prime 2, with each picture lasting one unit</caption><thead><tr><th>Depth</th><th>Live at each time</th><th>Survive</th><th>Extra cost</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>0</td><td>2</td></tr><tr><td>2</td><td>2</td><td>0</td><td>2</td></tr><tr><td>3</td><td>3</td><td>1</td><td>0</td></tr><tr><td>4</td><td>4</td><td>2</td><td>0</td></tr></tbody></table><div class="split"><div class="live adjust"><label for="turns">Turns round b <output id="turnsVal">12</output></label><input type="range" id="turns" min="1" max="24" step="1" value="12"><label for="base">Prime <output id="baseVal">2</output></label><input type="range" id="base" min="2" max="3" step="1" value="2"><label for="level">Depth <output id="levelVal">1</output></label><input type="range" id="level" min="1" max="6" step="1" value="1"><label for="early">First duration <output id="earlyVal">1</output></label><input type="range" id="early" min="1" max="8" step="1" value="1"><label for="late">Second duration <output id="lateVal">1</output></label><input type="range" id="late" min="1" max="8" step="1" value="1"><div class="presets"><button type="button" id="twelve">Twelve</button> <button type="button" id="third">Try depth 3</button> <button type="button" id="eighteen">Eighteen at 3</button> <button type="button" id="one">One turn</button> <button type="button" id="unequal">Five and two</button></div></div><div class="live note account" aria-live="polite"><p id="rankRow"></p><div class="stripes" id="timing"><div class="barRow"><i></i></div><div class="barRow"><b></b><em></em></div></div><p id="barsRow"></p><p id="costRow"></p><p id="allRow"></p></div></div><p>The blue line is one rational interval. The two orange lines show a replacement with the same lifetime. Their lengths follow the duration settings. At each depth compare the diagram with the previous one plus one blue line.</p><p><a href="cycle-births-companion.pdf#page=1">The two loops</a> · <a href="cycle-births.pdf#page=7">Exact cost</a> · <a href="#signs">Why the signs differ</a></p>
+</section>
+<section id="signs" tabindex="-1">
+ <h2>Can two signals measure a boundary?</h2>
+ <p>Each light shows plus or minus with equal probability. If the lights agree, the squared sum is 4. Otherwise it is 0. Averaging the square measures the chance of agreement multiplied by four.</p><table><caption>Twelve turns, prime 2 and depth 3. Hide the first coordinate.</caption><thead><tr><th>Reading</th><th>Agreement</th><th>Variance</th></tr></thead><tbody><tr><td>Rational</td><td>3/8</td><td>3/2</td></tr><tr><td>Depth 3</td><td>11/24</td><td>11/6</td></tr><tr><td>Change</td><td>1/12</td><td>1/3</td></tr></tbody></table><div class="split"><div class="live adjust"><label for="pad">Padding exponent <output id="padVal">3</output></label><input type="range" id="pad" min="3" max="9" step="1" value="3"><label for="seen">Recorded agreements in 24 trials <output id="seenVal">11</output></label><input type="range" id="seen" min="0" max="24" step="1" value="11"><div class="presets"><button type="button" id="lights">Recover one</button> <button type="button" id="fullpad">Double the padding</button> <button type="button" id="miss">Miss one agreement</button></div></div><div class="live note account" aria-live="polite"><p id="signSetup"></p><p id="signsResult"></p><p id="continuous"></p><p id="reply"></p></div></div><p>Keep the two complete boundaries in view. Their fluctuations stay fixed. The projected reading enters with a minus sign. One wrong count can have a large effect. The recorded value is an editable sample, so a noisy estimate can leave the feasible interval.</p><p><a href="cycle-births.pdf#page=12">Match and subtract</a> · <a href="cycle-births.pdf#page=15">One threshold of a continuous sum</a> · <a href="#loops">Change the relation</a></p>
+</section>
+<section id="pattern" tabindex="-1">
+ <h2>Can every other measurement agree?</h2>
+ <p>Use two circles and a relation for each entry in a list. Replace two equal coefficients by their neighbours in depth. At prime 2 these are powers of two. All products stay the same. Look for the single depth whose surviving length changes.</p><table><caption>A missing reading at depth three</caption><thead><tr><th>Depth</th><th>Coefficients 4 and 16</th><th>Coefficients 8 and 8</th><th>Difference</th></tr></thead><tbody><tr><td>2</td><td>0</td><td>0</td><td>0</td></tr><tr><td>3</td><td>1</td><td>0</td><td>1</td></tr><tr><td>4</td><td>2</td><td>2</td><td>0</td></tr><tr><td>5</td><td>4</td><td>4</td><td>0</td></tr></tbody></table><div class="split"><div class="live adjust"><label for="hole">Depth to hide <output id="holeVal">3</output></label><input type="range" id="hole" min="1" max="7" step="1" value="3"><label for="probe">Depth to inspect <output id="probeVal">2</output></label><input type="range" id="probe" min="1" max="9" step="1" value="2"><label for="shared">Common factors of order two <output id="sharedVal">0</output></label><input type="range" id="shared" min="0" max="5" step="1" value="0"><div class="presets"><button type="button" id="reveal">Find the gap</button> <button type="button" id="past">Go one further</button> <button type="button" id="costly">Add three common factors</button></div></div><div class="live note account" aria-live="polite"><p id="pairResult"></p><p id="diffResult"></p><p id="inversePrice"></p><p id="extras"></p></div></div><p>Common factors add the same loss to both systems. The table of differences cannot detect them. To minimize the price remove precisely the common mass at each exact depth.</p><p><a href="cycle-births.pdf#page=16">Inverse formula</a> · <a href="cycle-births.pdf#page=17">Identical simplicial matrices</a> · <a href="cycle-births.pdf#page=14">A finite list of requests</a></p>
+</section>
+<section id="warning" tabindex="-1">
+ <h2>Why a difference can have negative mass</h2>
+ <p>Take three successive copies of an infinite cyclic group. Both maps multiply by p. At depth two a single multiplication still transfers one unit. Two multiplications give zero. Subtract the depth-one table and ask for the bar alive only in the middle.</p><table><caption>Middle entry after differencing the tables</caption><thead><tr><th>Depth</th><th>Middle</th><th>Each adjacent pair</th><th>Corner</th><th>Middle bar</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>2</td><td>1</td><td>1</td><td>0</td><td>−1</td></tr><tr><td>3</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></tbody></table><div class="split"><div class="live adjust"><label for="middle">New depth <output id="middleVal">2</output></label><input type="range" id="middle" min="1" max="5" step="1" value="2"><div class="presets"><button type="button" id="failed">Expose the failure</button> <button type="button" id="nextstep">Raise the depth</button></div></div><div class="live note account" aria-live="polite"><p id="cornerResult"></p><p id="explainDiff"></p></div></div><p>The negative answer would count a negative number of bars. Keep each diagram positive. Transport the previous diagram together with one rational diagram into the new one.</p><p><a href="cycle-births.pdf#page=5">Three images</a> · <a href="cycle-births.pdf#page=6">Transport</a></p>
+</section>
+<section id="graph" tabindex="-1">
+ <h2>Four vertices and a missing direction</h2>
+ <p>Use the two axes and their diagonal on three pairs of opposite edges. Four equations can be cleared with unit pivots. Two equations remain. The pair x − y, x + y loses a direction modulo two.</p><table><caption>Costs after the four unit pivots</caption><thead><tr><th>Last cut</th><th>Remaining rows</th><th>Absolute determinant</th><th>Loss at two</th></tr></thead><tbody><tr><td>Diagonal</td><td>x − y, x + y</td><td>2</td><td>1/2</td></tr><tr><td>First axis</td><td>x − y, x</td><td>1</td><td>0</td></tr></tbody></table><div class="split"><div class="live adjust"><label for="changed">Replace one diagonal by the first axis <output id="changedVal">0</output></label><input type="range" id="changed" min="0" max="1" step="1" value="0"><label for="pieces">Segments on each edge <output id="piecesVal">1</output></label><input type="range" id="pieces" min="1" max="24" step="1" value="1"><label for="period">Target integer in the binary graph <output id="periodVal">13</output></label><input type="range" id="period" min="2" max="100" step="1" value="13"><div class="presets"><button type="button" id="intact">Original cuts</button> <button type="button" id="swap">Change one cut</button> <button type="button" id="splitmore">Eight segments</button></div></div><div class="live note account" aria-live="polite"><p id="residualResult"></p><p id="normalizeResult"></p><p id="binaryResult"></p></div></div><p>Subdividing all edges preserves cycle dimensions. Extra coordinates consume more slots if the whole boundary must be measured. The separate binary construction uses three directions to impose a chosen integer relation.</p><p><a href="cycle-births.pdf#page=11">Four vertices</a> · <a href="cycle-births.pdf#page=18">The graph estimate</a> · <a href="cycle-births.pdf#page=20">Binary construction</a></p>
+</section>
+<section id="order" tabindex="-1">
+ <h2>When separate maxima give an impossible history</h2>
+ <p>On each plateau a helper connects extra coordinates. They stay connected. To score at the first plateau you must already connect coordinate two. That rules out the larger score of the next plateau.</p><table><caption>Four coordinates. Scores in units of log(p) / 4</caption><thead><tr><th>First collection</th><th>Possible scores</th><th>Total</th></tr></thead><tbody><tr><td>First</td><td>1, 1, 1</td><td>1</td></tr><tr><td>Second</td><td>0, 2, 2</td><td>1</td></tr><tr><td>Third</td><td>0, 0, 4</td><td>1</td></tr><tr><td>Restart each time</td><td>1, 2, 4</td><td>2</td></tr></tbody></table><div class="split"><div class="live adjust"><label for="firstPay">First collection <output id="firstPayVal">1</output></label><input type="range" id="firstPay" min="1" max="3" step="1" value="1"><label for="factor">Growth factor <output id="factorVal">2</output></label><input type="range" id="factor" min="2" max="6" step="1" value="2"><div class="presets"><button type="button" id="later">Wait for the end</button> <button type="button" id="compare">Use factor 5</button></div></div><div class="live note account" aria-live="polite"><p id="scheduleResult"></p><p id="separateResult"></p></div></div><p>Here a changing edge is being tested only for births. The earlier two-loop problem allowed deaths too. Both calculations require respecting the order of measurements.</p><p><a href="cycle-births.pdf#page=22">Exact schedule</a> · <a href="cycle-births-companion.pdf#page=3">Reader’s example</a> · <a href="src/python/reference.py">Python</a> · <a href="src/rust/README.md">Rust</a></p><p><a href="src/lean/results.csv">Lean index</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>"use strict";
+const Intervals=(()=>{
+  function q(n,d=1){
+    if(!Number.isInteger(n)||!Number.isInteger(d)||d<=0)throw new RangeError("fraction");
+    let x=Math.abs(n),y=d;
+    while(y)[x,y]=[y,x%y];
+    const k=d/x;
+    return k===1?String(n/x):n/x+"/"+k;
+  }
+  function read(m,p,k){
+    if(!Number.isInteger(m)||m<=0||p<2||k<1)throw new RangeError("relation");
+    let copies=0;
+    for(let j=m;j%p===0;j/=p)copies++;
+    return {copies,miss:Math.min(copies,k),carry:Math.max(0,k-copies)};
+  }
+  function middle(k){
+    const carry=x=>Math.max(0,k-x)-Math.max(0,k-1-x);
+    const a=carry(1),c=carry(2);
+    return [a,c,1-2*a+c];
+  }
+  function hidden(h,k){
+    const one=v=>Math.max(0,k-v);
+    return [one(h-1)+one(h+1),2*one(h)];
+  }
+  function width(m){return 2**Math.ceil(Math.log2(2*(2*m-3)));}
+  function digits(n){
+    return 2+[...n.toString(2).slice(1)].reduce((s,k)=>s+6+4*Number(k),0);
+  }
+  return {q,read,middle,hidden,width,digits};
+})();
+</script>
+<script>"use strict";
+(() => {
+  const get=id=>document.getElementById(id);
+  const text=(id,value)=>{get(id).textContent=String(value);};
+  const initial={"turns":12,"base":2,"level":1,"early":1,"late":1,"pad":3,"seen":11,"hole":3,"probe":2,"shared":0,"middle":2,"changed":0,"pieces":1,"period":13,"firstPay":1,"factor":2};
+  const version="cycle8b";
+  const valid=s=>s && s.v===version && (Object.entries(bounds).every(([k,[a,b]])=>Number.isInteger(s[k])&&s[k]>=a&&s[k]<=b));
+  let current, committed;
+  const bounds={"turns":[1,24],"base":[2,3],"level":[1,6],"early":[1,8],"late":[1,8],"pad":[3,9],"seen":[0,24],"hole":[1,7],"probe":[1,9],"shared":[0,5],"middle":[1,5],"changed":[0,1],"pieces":[1,24],"period":[2,100],"firstPay":[1,3],"factor":[2,6]};
+
+  function render(state) {
+    current=state;
+    for(const k of Object.keys(initial)){get(k).value=state[k];text(k+"Val",state[k]);}
+
+const {turns:m,base:p,level:k,early:u,late:v,pad,seen,hole,probe,shared,middle,changed,pieces,period,firstPay,factor:z}=state;
+const q=Intervals.q, {copies,miss,carry}=Intervals.read(m,p,k),M=2**pad;
+text("rankRow","One loop at each time. At depth "+k+" there are "+k+" units at each stage and "+carry+" surviving.");
+const timing=get("timing");timing.querySelector("b").style.width=(100*u/(u+v))+"%";timing.querySelector("em").style.width=(100*v/(u+v))+"%";
+text("barsRow","Long bars "+carry+". Short bars "+miss+" on each side. Total lifetime "+k*(u+v)+".");
+text("costRow","New cost "+(k<=copies?2*Math.min(u,v):0)+". The prime "+p+" contributes at "+copies+" depths.");
+text("allRow",m===1?"All lengths and endpoints agree. Total cost 0.":"All primes together give "+(2*Math.min(u,v))+" log("+m+") ≈ "+(2*Math.min(u,v)*Math.log(m)).toFixed(4)+".");
+text("signSetup","Turns "+m+", prime "+p+", depth "+k+". "+M+" slots.");
+text("signsResult","Agreement with the old coordinate covered "+q(M*k/2-carry,M*k)+". Rational value "+q(M/2-1,M)+". Variance increase "+q(4*miss,M*k)+".");
+text("continuous","Probability of exceeding the absolute sum threshold "+q(M*k-carry,2*M*k)+".");
+const estimate=M*k*(12-seen);
+text("reply","Survival from the model "+carry+". From the 24 trials "+q(estimate,24)+"."+(estimate<0||estimate>24*k?" This sample lies outside the feasible range.":""));
+const [x,y]=Intervals.hidden(hole,probe);
+text("pairResult","Compare "+(2**(hole-1))+" and "+(2**(hole+1))+" with two copies of "+(2**hole)+". Products both "+4**hole+".");
+text("diffResult","Survival before common additions "+x+" versus "+y+". Difference "+(x-y)+".");
+text("inversePrice","Least price per system "+2*hole+" log 2. Current price "+(2*hole+shared)+" log 2.");
+text("extras",shared===0?"There is no common torsion.":"The common additions leave all differences unchanged.");
+const [adj,corner,between]=Intervals.middle(middle);
+text("cornerResult","Each adjacent entry "+adj+". Corner "+corner+". Middle bar "+between+".");
+text("explainDiff",between<0?"Impossible as a diagram. Transport the two positive diagrams.":"This one entry is nonnegative. Try depth 2.");
+text("residualResult",changed?"Determinant 1. No exceptional layer.":"Determinant 2. One half of a direction is lost.");
+const slots=Intervals.width(6*pieces);
+text("normalizeResult",6*pieces+" segments. "+slots+" slots for the reduced incidence with one root removed. The gap between sign agreement rates is "+q(1,2*slots)+". Contracting the known copies gives 1/64.");
+text("binaryResult","In the other construction "+period+" has binary digits "+period.toString(2)+". Use "+Intervals.digits(period)+" edges.");
+const a=z**(firstPay-1);
+text("scheduleResult","Attainable scores "+[1,2,3].map(j=>j<firstPay?0:a).join(", ")+". Paid time "+q(1,a)+". Score 1.");
+text("separateResult","With forbidden restarts "+q(3*z-2,z)+". The largest score at each step requires bringing back a lost coordinate.");
+
+  }
+  function update(change,save=true) {
+    const next={...current,...change,v:version};
+    if(!valid(next))return;
+    if(save&&JSON.stringify(next)!==JSON.stringify(committed)){
+      history.pushState(next,"",location.href);committed=next;
+    }
+    render(next);
+  }
+  function slider(id,key=id){
+    get(id).oninput=e=>update({[key]:e.target.valueAsNumber},false);
+    get(id).onchange=e=>update({[key]:e.target.valueAsNumber});
+  }
+  function restore(state){
+    const data=valid(state)?state:committed??{...initial,v:version};
+    if(!valid(state))history.replaceState(data,"",location.href);
+    committed=data;render(data);
+  }
+  Object.keys(initial).forEach(k=>slider(k));
+
+  const actions={"twelve":{"turns":12,"base":2,"level":1,"early":1,"late":1},"third":{"turns":12,"base":2,"level":3},"eighteen":{"turns":18,"base":3,"level":2},"one":{"turns":1},"unequal":{"turns":12,"base":2,"level":1,"early":5,"late":2},"lights":{"turns":12,"base":2,"level":3,"pad":3,"seen":11},"fullpad":{"pad":4},"miss":{"seen":10},"reveal":{"hole":3,"probe":3,"shared":0},"past":{"hole":3,"probe":4},"costly":{"hole":3,"probe":3,"shared":3},"failed":{"middle":2},"nextstep":{"middle":3},"intact":{"changed":0,"pieces":1},"swap":{"changed":1},"splitmore":{"pieces":8},"later":{"firstPay":3},"compare":{"factor":5}};
+  for(const [id,change] of Object.entries(actions))get(id).onclick=()=>update(change);
+  document.querySelector(".rail .reset").onclick=()=>update(initial);
+  restore(history.state);
+  window.addEventListener("popstate",e=>restore(e.state));
+  
+  document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

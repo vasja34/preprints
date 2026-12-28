@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CbTnVfPtliyHbu8Ck4hEbEZRn25w+6y/vvgNFzrGN38=' 'sha256-WexRMHRWYW/Pqv4VUbqqFnaSBRE9Z+Hsgbm2bRIyKpE='; style-src 'sha256-QTFFQypz9hsC02UlzJsts9+vboJTSslPWNdCmGLHQJI='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Does a Shorter Search Always Run Faster? Negative Controls, Paired Audits, and Reproducible Benchmarks of Integer Factorization in an Absolute Shtuka · Reader Lab</title>
+<style>* {box-sizing:border-box}
+[hidden], html:not(.ready) .live {display:none!important}
+html.ready .fallback {display:none!important}
+body,h1,h2,h3,p {margin:0}
+body {font:16px/1.55 system-ui,sans-serif; overflow-wrap:anywhere}
+.skip {position:absolute; left:12px; top:-99px; background:white; padding:6px 10px; z-index:99}
+.skip:focus {top:8px}
+:focus-visible {outline:3px solid #8f4a17; outline-offset:3px}
+section {padding:32px 0; border-bottom:1px solid var(--rule)}
+h2,.cap {font:normal 1.75rem/1.2 var(--serif); margin-bottom:10px}
+h3 {font:700 1rem/1.3 system-ui,sans-serif; color:#1b5e54; margin:16px 0 6px}
+p {max-width:72ch; margin:10px 0}
+.kicker {font-size:.78rem; color:#8f4a17; font-weight:700; letter-spacing:.08em; text-transform:uppercase}
+.standfirst {font-size:1.05rem; color:#1e262e}
+.guide-note {font-size:.95rem; color:#3c4a52}
+.first-instrument {padding:clamp(14px,2vw,24px)}
+.first-instrument svg, .viz svg {width:100%; height:auto; display:block}
+.first-instrument :focus-visible {outline-color:#fff8cc}
+.live {display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:10px 0}
+.controls {display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:12px 0; min-width:0; max-width:100%}
+.controls label {display:inline-flex; align-items:center; gap:6px; font-size:.92rem; font-weight:600; flex-wrap:wrap; max-width:100%; min-width:0}
+button,input,select {min-height:40px; max-width:100%; min-width:0; font:inherit; cursor:pointer}
+input[type=number] {width:6.2em; padding:4px 8px; border:1px solid #8ea8a3; border-radius:4px; background:#fff; color:#1e262e}
+input[type=range] {accent-color:#1b5e54; min-width:90px; max-width:100%}
+select {padding:4px 10px; border:1px solid #8ea8a3; border-radius:4px; background:#fff; color:#1e262e; max-width:100%; overflow:hidden; text-overflow:ellipsis}
+button {background:transparent; color:inherit; border:1px solid #8ea8a3; padding:6px 12px; border-radius:4px}
+button:hover {background:#2b5b78; color:#fff}
+.panel button {background:#edf5f3; color:#1e262e; border:1px solid #1b5e54}
+.panel button:hover, .panel button.active {background:#1b5e54; color:#fff}
+.first-instrument button {background:#1b5e54; color:#fff; border-color:#8fe3cf}
+.first-instrument button:hover {background:#8f4a17}
+.panel {background:#f6f9f8; border:1px solid #cfe0dc; border-radius:8px; padding:16px; margin:14px 0}
+.readout {font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.9rem; background:#ffffff; border-left:4px solid #1b5e54; padding:10px 12px; margin:10px 0; overflow-x:auto}
+.readout.amber {border-left-color:#8f4a17}
+.readout.garnet {border-left-color:#8b2635}
+.table-wrap {overflow-x:auto; max-width:100%; margin:12px 0}
+table {border-collapse:collapse; width:100%; font-size:.88rem; font-variant-numeric:tabular-nums}
+th,td {border-bottom:1px solid #cfe0dc; padding:6px 8px; text-align:left; vertical-align:top}
+th {background:#edf5f3; color:#1e262e; font-weight:700}
+.fallback {background:#edf5f3; border-left:4px solid #1b5e54; padding:12px 14px; margin:12px 0; font-size:.94rem}
+.pill-row {display:flex; gap:8px; flex-wrap:wrap; margin:8px 0}
+.pill {display:inline-block; padding:3px 9px; border-radius:12px; font:600 .84rem ui-monospace,monospace; background:#edf5f3; color:#1b5e54; border:1px solid #1b5e54}
+.pill.hit {background:#1b5e54; color:#fff; border-color:#1b5e54}
+.pill.miss {background:#fcecee; color:#8b2635; border-color:#8b2635}
+.pill.amber {background:#fbf3e8; color:#8f4a17; border-color:#8f4a17}
+#answer {font-variant-numeric:tabular-nums; margin-top:10px; min-height:2.4em}
+@media print {
+  :root {--ink:#1e262e; --blue:#1b5e54; --plum:#8f4a17; --serif:Georgia,serif}
+  header,.live,.controls,.skip,.paths-in {display:none!important}
+  .first-instrument,.panel {break-inside:avoid; padding:8px}
+  body {font:11pt/1.35 Georgia,serif}
+}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="shorter-not-faster-companion.pdf">Companion <span>PDF</span></a>
+   <a href="shorter-not-faster.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="The question"><span aria-hidden="true">01</span><b>The question</b></a>
+ <a href="#cost" title="Cost &amp; churn"><span aria-hidden="true">02</span><b>Cost &amp; churn</b></a>
+ <a href="#bracket" title="Root bracket"><span aria-hidden="true">03</span><b>Root bracket</b></a>
+ <a href="#clock" title="Clock &amp; window"><span aria-hidden="true">04</span><b>Clock &amp; window</b></a>
+ <a href="#signal" title="ECM &amp; spectra"><span aria-hidden="true">05</span><b>ECM &amp; spectra</b></a>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Integer factorization · Absolute shtuka Ω′</p>
+   <h1 id="title">Does a shorter search route always run faster, and does a passing benchmark guarantee success on random semiprimes?</h1>
+   <p class="standfirst">Suppose schedule A runs 100 starts at 10 work units each while schedule B cuts starts by 20% to 80 starts at 13 work units each—and suppose a 6-smooth clock (ticks 2<sup>i</sup>3<sup>j</sup>) probes cyclic order 60 = 12 · 5 with an adaptive selector.</p>
+   <p class="guide-note">Make your prediction before clicking: does cutting starts by 20% always lower total work, and can an adaptive 6-smooth clock force both x = 15 and x = 16 to return mod 60?</p>
+   <div class="paths-in"><a href="#cost">Compare route cost &amp; churn</a><a href="#clock">Test clock support</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Opening two-part audit prediction">
+   <p class="cap">Two-Part Audit Prediction</p>
+   <div class="live">
+    <button type="button" id="betShorter">Route B is faster</button>
+    <button type="button" id="betAdaptive">Both states return</button>
+    <button type="button" id="betBothFail">B is slower &amp; x = 16 fails</button>
+    <button type="button" id="betReset">Reset</button>
+   </div>
+   <svg viewBox="0 0 370 168" role="img" aria-label="Two benchmark setups comparing route A versus route B and clock base 6 on cyclic order 60 with hidden result panel">
+    <text x="12" y="18" fill="#d7f3ec" font-size="11" font-family="ui-monospace,monospace">Setup 1: Route A vs. B</text>
+    <rect x="12" y="28" width="160" height="44" rx="4" fill="#18433c" stroke="#8fe3cf"/>
+    <text x="20" y="46" fill="#fff" font-size="11" font-family="ui-monospace,monospace">A: a=100, u=10</text>
+    <text x="20" y="63" fill="#ffd8a8" font-size="11" font-family="ui-monospace,monospace">B: b=80,  v=13</text>
+    <text x="12" y="92" fill="#d7f3ec" font-size="11" font-family="ui-monospace,monospace">Setup 2: Clock D=6, m=60</text>
+    <rect x="12" y="100" width="160" height="40" rx="4" fill="#18433c" stroke="#8fe3cf"/>
+    <text x="20" y="117" fill="#fff" font-size="11" font-family="ui-monospace,monospace">ticks t = 2^i · 3^j</text>
+    <text x="20" y="133" fill="#ffd8a8" font-size="11" font-family="ui-monospace,monospace">states x = 15 vs. 16</text>
+    <g id="betReveal" visibility="hidden">
+     <rect x="184" y="28" width="176" height="112" rx="6" fill="#2c1d12" stroke="#ffd8a8" stroke-width="1.4"/>
+     <text x="194" y="47" fill="#ffd8a8" font-size="11" font-weight="700">Exact Audit Verdict:</text>
+     <text x="194" y="67" fill="#fff" font-size="11" font-family="ui-monospace,monospace">A = 1,000 &lt; B = 1,040</text>
+     <text x="194" y="84" fill="#8fe3cf" font-size="10.5" font-family="ui-monospace,monospace">v/u=1.30 &gt; a/b=1.25</text>
+     <text x="194" y="106" fill="#fff" font-size="11" font-family="ui-monospace,monospace">5 ∣ 15 (returns t=12)</text>
+     <text x="194" y="124" fill="#ffb8c0" font-size="10.5" font-family="ui-monospace,monospace">5 ∤ 16 (never returns)</text>
+    </g>
+    <text x="12" y="158" fill="#d7f3ec" font-size="10.5">Select a prediction above to reveal both exact checks.</text>
+   </svg>
+   <p id="answer" aria-live="polite">Choose a prediction to compare the shorter route and the adaptive 6-smooth clock.</p>
+  </div>
+ </div>
+ <div class="fallback">
+  <strong>Static summary (no scripts):</strong> Route A pays 100 × 10 = 1,000 while 20%-shorter route B pays 80 × 13 = 1,040 (+4% slower, v/u = 1.30 &gt; 1.25 = a/b). Under 6-smooth clock ticks t = 2^i 3^j on order 60 = 12 · 5, gcd(5, 6) = 1 forces 5 | tx ⇔ 5 | x, so x = 15 returns while x = 16 never returns (12/60 = 1/5 survival).
+ </div>
+</section>
+
+<section id="cost" tabindex="-1">
+ <h2>2. Cost Inversion, Optimal Probe Depth &amp; Paired-Total Churn</h2>
+ <p>Test Theorem 2.1 live: vary start counts and per-start costs against the exact inversion boundary v/u &gt; a/b, verify the unique quadratic probe-depth balance t* = a/b, and inspect audited paired contingency tables where tied totals hide massive input churn.</p>
+ <div class="panel">
+  <h3>Cost-inversion &amp; probe-depth calculator</h3>
+  <div class="controls live">
+   <label for="costA">Base starts a <input id="costA" type="number" min="1" max="10000" value="100"></label>
+   <label for="costU">Base unit u <input id="costU" type="number" min="1" max="1000" value="10"></label>
+   <label for="costB">New starts b <input id="costB" type="number" min="1" max="10000" value="80"></label>
+   <label for="costV">New unit v <input id="costV" type="number" min="1" max="1000" value="13"></label>
+  </div>
+  <div id="costReadout" class="readout">Base au = 1,000 vs. New bv = 1,040 (+4.00% SLOWER despite −20.00% fewer starts: v/u = 1.300 &gt; a/b = 1.250).</div>
+  <div class="controls live">
+   <label for="depthT">Probe depth t (for a = 12, b = 3) <input id="depthT" type="range" min="1" max="12" value="4"><span id="depthTVal">4</span></label>
+  </div>
+  <div id="depthReadout" class="readout amber">f(4) = 4 / (12 + 3·4)² = 4 / 576 = 0.006944 = 1 / 144 (EXACT UNIQUE PEAK at t* = a/b = 4).</div>
+  <h3>Paired contingency audit (equal totals hiding flips)</h3>
+  <div class="controls live">
+   <label for="pairedSelect">Audited pair
+    <select id="pairedSelect">
+     <option value="g_z3_84">84-bit G vs Z3 (budget-pairs, n = 512)</option>
+     <option value="q_p_20k_84">84-bit Q vs P at budget 20,000 (paired371, n = 1,024)</option>
+     <option value="q_p_10k_80">80-bit Q vs P at budget 10,000 (paired371, n = 512)</option>
+    </select>
+   </label>
+  </div>
+  <div id="pairedReadout" class="readout garnet">Totals tied: 338 = 338 (net = 0), yet 236 / 512 (46.09%) inputs flip (both = 220, gained = 118, lost = 118, neither = 56, union = 456).</div>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Audited trade371 run (Z → P)</th><th>Fewer &amp; faster</th><th>Fewer &amp; slower</th><th>Inversion rate</th></tr></thead>
+    <tbody>
+     <tr><td>again 84-bit (n = 1,024)</td><td>643</td><td>139</td><td>139 / 782 = 17.77%</td></tr>
+     <tr><td>main 80-bit (n = 512)</td><td>259</td><td>121</td><td>121 / 380 = 31.84%</td></tr>
+     <tr><td>main 84-bit (n = 512)</td><td>286</td><td>84</td><td>84 / 370 = 22.70%</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+ <div class="fallback">
+  <strong>Verified counts:</strong> W1: 100 × 10 = 1,000 &lt; 80 × 13 = 1,040; trade371 again 84-bit Z → P has 139/782 (17.77%) fewer-start cases slower; budget-pairs G vs Z3 ties 338 = 338 while flipping 236/512 (46.09%) inputs; unique probe-depth peak for (12, 3) is t* = 4 (1/144).
+ </div>
+</section>
+
+<section id="bracket" tabindex="-1">
+ <h2>3. Sharp Width-3 Root Brackets &amp; Bucket Confinement</h2>
+ <p>Test Theorem 2.2: integer lower bounds a ≤ x &lt; a + 1 and b ≤ y &lt; b + 1 (a, y &lt; H) force w = xy/H inside [z, z + 3) where z = ⌊ab/H⌋. Swap bucket width D to watch unique confinement (r + 3 ≤ D) flip to two-bucket straddling ({q, q + 1}).</p>
+ <div class="panel">
+  <div class="controls live" id="bracketPresets">
+   <button type="button" data-h="100" data-a="31" data-b="47" data-d="5" class="active">W4: H=100, a=31, b=47, D=5</button>
+   <button type="button" data-h="100" data-a="31" data-b="47" data-d="7">W4: H=100, a=31, b=47, D=7</button>
+   <button type="button" data-h="64" data-a="25" data-b="37" data-d="5">H=64, a=25, b=37, D=5</button>
+  </div>
+  <div class="controls live">
+   <label for="brkH">H <input id="brkH" type="number" min="8" max="500" value="100"></label>
+   <label for="brkA">a <input id="brkA" type="number" min="0" max="499" value="31"></label>
+   <label for="brkB">b <input id="brkB" type="number" min="0" max="498" value="47"></label>
+   <label for="brkD">Bucket D <input id="brkD" type="number" min="3" max="50" value="5"></label>
+  </div>
+  <div id="bracketReadout" class="readout">ab = 1,457, z = ⌊1457/100⌋ = 14 ⇒ sharp width-3 bracket w ∈ [14, 17). With D = 5: 14 = 2·5 + 4 (r + 3 = 7 &gt; 5) ⇒ two-bucket confinement {2, 3}.</div>
+  <div id="bracketPills" class="pill-row"></div>
+ </div>
+ <div class="fallback">
+  <strong>Verified sweep:</strong> On W4 (H = 100, a = 31, b = 47, z = 14), all 256 rational grid points lie in [14, 17), hitting buckets {2, 3} for D = 5 and unique bucket {2} for D = 7. Across 17,472 multi-scale checks, 0 bracket or segment-balance violations occur.
+ </div>
+</section>
+
+<section id="clock" tabindex="-1">
+ <h2>4. Clock-Support Blindness &amp; Directed Monotone Time Windows</h2>
+ <p>Compare Theorem 2.3's mandatory negative control—where coprime factor h cancels under every D-admitted tick and blinds every return-profile postprocessor—with complete directed scanning on monotone branch windows [min(a, b), max(a, b)).</p>
+ <div class="panel">
+  <h3>Restricted clock support D and survival fraction 1/h</h3>
+  <div class="controls live">
+   <label for="clockPreset">Clock &amp; order
+    <select id="clockPreset">
+     <option value="d6_m60">D = 6, order m = 60 = 12 · 5 (survival 12/60 = 1/5)</option>
+     <option value="d6_m42">D = 6, order m = 42 = 6 · 7 (survival 6/42 = 1/7)</option>
+     <option value="d30_m210">D = 30, order m = 210 = 30 · 7 (survival 30/210 = 1/7)</option>
+    </select>
+   </label>
+   <label for="clockX">State x <input id="clockX" type="number" min="0" max="209" value="16"></label>
+  </div>
+  <div id="clockReadout" class="readout garnet">D = 6, order 60 = 12 · 5 (s = 12 supported, h = 5 coprime): state x = 16 NEVER returns (5 ∤ 16); exactly 12 / 60 states return. Unsupported orders 5 and 7 share identical all-false profiles.</div>
+  <h3>Directed monotone scan on horizon L = 7</h3>
+  <div class="controls live">
+   <label for="winA">Cut a <input id="winA" type="number" min="0" max="8" value="2"></label>
+   <label for="winB">Cut b <input id="winB" type="number" min="0" max="8" value="5"></label>
+   <label for="winK">Start k <input id="winK" type="range" min="0" max="7" value="0"><span id="winKVal">0</span></label>
+  </div>
+  <div id="winReadout" class="readout">Window [2, 5) = {2, 3, 4}. Starting at k = 0 observes (0,0) → scan up [0, 1, 2, ...] → first hit at j = 2.</div>
+  <div id="winPills" class="pill-row"></div>
+ </div>
+ <div class="fallback">
+  <strong>Verified controls:</strong> Across D ∈ {6, 10, 30} and 1 ≤ m ≤ 200 (600 orders, 7,500 profile pairs), 0 enumeration or classification mismatches occur; audited 256-bit S achieves 128/128 while random R achieves 0/128 (bound 6.53 × 10⁻²⁷), and paired28 random 260–264b gives FLINT 8/8 vs. Ω′ 0/8. Exhaustive L = 12 time-window check: 2,548/2,548 exact.
+ </div>
+</section>
+
+<section id="signal" tabindex="-1">
+ <h2>5. Projective ECM Collapse, 4-Valued Mask DFT &amp; 3D Walsh Parseval</h2>
+ <p>Inspect Theorem 2.4: replay the exact 84-bit Suyama ECM collapse (k = 797, M_bits = 1,374), verify the 4-valued non-unit divisibility-mask DFT across semiprimes, and check the exact 8-point 3D Walsh–Hadamard Parseval split 8·173 = 31² + 423 = 1,384.</p>
+ <div class="panel">
+  <h3>84-bit Suyama ECM projective collapse &amp; band saturation</h3>
+  <div id="ecmReadout" class="readout">N = 11,552,463,190,319,537,703,422,197 (seed s = 17, B₁ = 960): first collapse at prime power k = 797 in xADD(5Q, 2Q; diff = 3Q) with gcd(dx, N) = 1, gcd(dz, N) = 3,497,844,512,629; persists through M_bits = 1,374 to p = 3,497,844,512,629 (q = 3,302,737,771,393).</div>
+  <h3>4-valued non-unit divisibility-mask DFT</h3>
+  <div class="controls live">
+   <label for="dftSelect">Semiprime N = pq
+    <select id="dftSelect">
+     <option value="35">N = 35 = 5 × 7 (values {10, 5, 3, −2})</option>
+     <option value="77">N = 77 = 7 × 11 (values {16, 9, 5, −2})</option>
+     <option value="143">N = 143 = 11 × 13 (values {22, 11, 9, −2})</option>
+    </select>
+   </label>
+  </div>
+  <div id="dftReadout" class="readout amber">N = 35 = 5 × 7: DC f̂(0) = 10 (1 freq); non-DC 3-valued: p − 2 = 3 (6 freqs), q − 2 = 5 (4 freqs), −2 (24 freqs). Verified across all 276 odd semiprimes 3 ≤ p &lt; q &lt; 100.</div>
+  <h3>3D Walsh–Hadamard Parseval split (W8)</h3>
+  <div class="controls live">
+   <button type="button" id="walshW8" class="active">W8: [3,1,4,1,5,9,2,6]</button>
+   <button type="button" id="walshUnit">Unit impulse: [1,0,0,0,0,0,0,0]</button>
+   <button type="button" id="walshConst">Uniform: [2,2,2,2,2,2,2,2]</button>
+  </div>
+  <div id="walshReadout" class="readout">x = [3, 1, 4, 1, 5, 9, 2, 6] ⇒ H(x) = [31, −3, 5, −1, −13, 13, −7, −1] · Parseval: 8 × 173 = 31² + 423 = 1,384 (exact; H(H(x)) = 8x).</div>
+ </div>
+ <div class="fallback">
+  <strong>Verified controls:</strong> 84-bit Suyama ECM replay hits k = 797 (p = 3,497,844,512,629, M_bits = 1,374); Schemmel Δ²A = 2 holds on all 105 CRT pairs; dilogarithm quadrature &lt; 10⁻¹² and cubic error ≤ δ³/45 hold on all 8 pairs; exact 4-valued mask DFT holds on all 276 odd semiprimes &lt; 100; W8 satisfies 8 × 173 = 961 + 423 = 1,384.
+ </div>
+ <p><strong>Honest scope:</strong> None of these audit laws yields polynomial-time general integer factorization, asymptotic superiority over standard engines, or an unconditional complexity lower bound, and no Scholze-type identification of Ω′ is assumed.</p>
+ <p><a href="shorter-not-faster.pdf#page=7">Read the Construction Algorithm</a> · <a href="shorter-not-faster-companion.pdf#page=2">Three one-input swaps</a> · <a href="src/lean/results.csv">Lean proof index (148 theorems)</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>const LAB_DATA = {
+  "pairedCases": {
+    "g_z3_84": {
+      "label": "84-bit G vs Z3 (budget-pairs, n = 512)",
+      "n": 512,
+      "both": 220,
+      "onlyBase": 118,
+      "onlyNew": 118,
+      "neither": 56,
+      "baseAvg": 17636.25,
+      "newAvg": 20080.83
+    },
+    "q_p_20k_84": {
+      "label": "84-bit Q vs P at budget 20,000 (paired371, n = 1,024)",
+      "n": 1024,
+      "both": 533,
+      "onlyBase": 36,
+      "onlyNew": 36,
+      "neither": 419,
+      "baseAvg": 0,
+      "newAvg": 0
+    },
+    "q_p_10k_80": {
+      "label": "80-bit Q vs P at budget 10,000 (paired371, n = 512)",
+      "n": 512,
+      "both": 272,
+      "onlyBase": 26,
+      "onlyNew": 26,
+      "neither": 188,
+      "baseAvg": 0,
+      "newAvg": 0
+    }
+  },
+  "tradeCases": {
+    "again84": {
+      "label": "again 84-bit Z to P (n = 1,024)",
+      "fewerFaster": 643,
+      "fewerSlower": 139
+    },
+    "main80": {
+      "label": "main 80-bit Z to P (n = 512)",
+      "fewerFaster": 259,
+      "fewerSlower": 121
+    },
+    "main84": {
+      "label": "main 84-bit Z to P (n = 512)",
+      "fewerFaster": 286,
+      "fewerSlower": 84
+    }
+  },
+  "bracketPresets": {
+    "w4_d5": { "h": 100, "a": 31, "b": 47, "d": 5, "z": 14, "buckets": [2, 3] },
+    "w4_d7": { "h": 100, "a": 31, "b": 47, "d": 7, "z": 14, "buckets": [2] },
+    "h64_d5": { "h": 64, "a": 25, "b": 37, "d": 5, "z": 14, "buckets": [2, 3] }
+  },
+  "clockPresets": {
+    "d6_m60": { "d": 6, "m": 60, "s": 12, "h": 5, "returning": 12 },
+    "d6_m42": { "d": 6, "m": 42, "s": 6, "h": 7, "returning": 6 },
+    "d30_m210": { "d": 30, "m": 210, "s": 30, "h": 7, "returning": 30 }
+  },
+  "ecmReplay": {
+    "n": "11552463190319537703422197",
+    "seed": 17,
+    "primePower": 797,
+    "r": 5,
+    "t": 2,
+    "diff": 3,
+    "gcdDx": "1",
+    "gcdDz": "3497844512629",
+    "factor": "3497844512629",
+    "other": "3302737771393",
+    "mBits": 1374
+  },
+  "dftPresets": {
+    "35": { "p": 5, "q": 7, "n": 35, "dc": 10, "posP": 3, "posQ": 5, "flat": -2 },
+    "77": { "p": 7, "q": 11, "n": 77, "dc": 16, "posP": 5, "posQ": 9, "flat": -2 },
+    "143": { "p": 11, "q": 13, "n": 143, "dc": 22, "posP": 9, "posQ": 11, "flat": -2 }
+  },
+  "walshSample": {
+    "x": [3, 1, 4, 1, 5, 9, 2, 6],
+    "h": [31, -3, 5, -1, -13, 13, -7, -1],
+    "sumSq": 173,
+    "dcSq": 961,
+    "detailSq": 423,
+    "lhs": 1384
+  }
+};
+</script>
+<script>(() => {
+  const byId = (id) => document.getElementById(id);
+
+  const revealBet = (mode) => {
+    const ans = byId("answer");
+    const box = byId("betReveal");
+    if (mode === "reset") {
+      box.setAttribute("visibility", "hidden");
+      ans.textContent = "Choose a prediction to compare the shorter route and the adaptive 6-smooth clock.";
+      return;
+    }
+    box.setAttribute("visibility", "visible");
+    if (mode === "shorter") {
+      ans.textContent = "Not quite: A pays 100 × 10 = 1,000 while 20%-shorter B pays 80 × 13 = 1,040 (+4% slower because v/u = 1.30 > 1.25 = a/b). And on order 60, x = 16 never returns under any 6-smooth tick.";
+    } else if (mode === "adaptive") {
+      ans.textContent = "Not quite: gcd(5, 6) = 1 forces 5 | tx ⇔ 5 | x for EVERY 6-smooth tick t, even with an adaptive oracle! So x = 16 never returns (12/60 survival), and B = 1,040 > A = 1,000.";
+    } else {
+      ans.textContent = "Spot on! Route B is slower (1,040 > 1,000 since v/u = 1.30 > 1.25 = a/b), and coprime factor 5 cancels identically on order 60 so x = 15 returns while x = 16 never returns (12/60 = 1/5).";
+    }
+  };
+
+  byId("betShorter").addEventListener("click", () => revealBet("shorter"));
+  byId("betAdaptive").addEventListener("click", () => revealBet("adaptive"));
+  byId("betBothFail").addEventListener("click", () => revealBet("both"));
+  byId("betReset").addEventListener("click", () => revealBet("reset"));
+
+  const updateCost = () => {
+    const a = Math.max(1, Number(byId("costA").value) || 100);
+    const u = Math.max(1, Number(byId("costU").value) || 10);
+    const b = Math.max(1, Number(byId("costB").value) || 80);
+    const v = Math.max(1, Number(byId("costV").value) || 13);
+    const base = a * u;
+    const next = b * v;
+    const pctCost = (((next - base) / base) * 100).toFixed(2);
+    const pctStart = (((b - a) / a) * 100).toFixed(2);
+    const vu = (v / u).toFixed(3);
+    const ab = (a / b).toFixed(3);
+    const verdict = next > base ? "SLOWER" : next < base ? "FASTER" : "TIED";
+    const cmp = next > base ? ">" : next < base ? "<" : "=";
+    const signC = next >= base ? "+" : "";
+    const signS = b >= a ? "+" : "";
+    byId("costReadout").textContent =
+      `Base au = ${base.toLocaleString()} vs. New bv = ${next.toLocaleString()} (${signC}${pctCost}% ${verdict} with ${signS}${pctStart}% starts: v/u = ${vu} ${cmp} a/b = ${ab}).`;
+  };
+  ["costA", "costU", "costB", "costV"].forEach((id) => byId(id).addEventListener("input", updateCost));
+
+  const updateDepth = () => {
+    const t = Math.max(1, Number(byId("depthT").value) || 4);
+    byId("depthTVal").textContent = String(t);
+    const denom = (12 + 3 * t) * (12 + 3 * t);
+    const val = (t / denom).toFixed(6);
+    const peakTag = t === 4 ? " = 1 / 144 (EXACT UNIQUE PEAK at t* = a/b = 4)" : " < 1 / 144 = 0.006944 (suboptimal vs. t* = 4)";
+    byId("depthReadout").textContent = `f(${t}) = ${t} / (12 + 3·${t})² = ${t} / ${denom} = ${val}${peakTag}.`;
+  };
+  byId("depthT").addEventListener("input", updateDepth);
+
+  const updatePaired = () => {
+    const key = byId("pairedSelect").value;
+    const rec = LAB_DATA.pairedCases[key];
+    const total = rec.both + rec.onlyBase;
+    const flips = rec.onlyBase + rec.onlyNew;
+    const pct = ((flips / rec.n) * 100).toFixed(2);
+    const union = rec.both + flips;
+    const extra = rec.baseAvg > 0 ? ` Mean starts: ${rec.baseAvg.toLocaleString()} → ${rec.newAvg.toLocaleString()}.` : "";
+    byId("pairedReadout").textContent =
+      `Totals tied: ${total} = ${total} (net = 0), yet ${flips} / ${rec.n.toLocaleString()} (${pct}%) inputs flip (both = ${rec.both}, gained = ${rec.onlyNew}, lost = ${rec.onlyBase}, neither = ${rec.neither}, union = ${union}).${extra}`;
+  };
+  byId("pairedSelect").addEventListener("change", updatePaired);
+
+  const updateBracket = () => {
+    const h = Math.max(8, Number(byId("brkH").value) || 100);
+    const a = Math.max(0, Math.min(h - 1, Number(byId("brkA").value) || 0));
+    const b = Math.max(0, Math.min(h - 2, Number(byId("brkB").value) || 0));
+    const d = Math.max(3, Number(byId("brkD").value) || 5);
+    const ab = a * b;
+    const z = Math.floor(ab / h);
+    const q = Math.floor(z / d);
+    const r = z % d;
+    const unique = r + 3 <= d;
+    const msg = unique
+      ? `unique bucket {${q}} (r + 3 = ${r + 3} ≤ ${d})`
+      : `two-bucket confinement {${q}, ${q + 1}} (r + 3 = ${r + 3} > ${d})`;
+    byId("bracketReadout").textContent =
+      `ab = ${ab.toLocaleString()}, z = ⌊${ab}/${h}⌋ = ${z} ⇒ sharp width-3 bracket w ∈ [${z}, ${z + 3}). With D = ${d}: ${z} = ${q}·${d} + ${r} ⇒ ${msg}.`;
+    const pills = byId("bracketPills");
+    pills.textContent = "";
+    const items = unique
+      ? [{ label: `Unique bucket q = ${q}`, cls: "pill hit" }, { label: `Range [${q * d}, ${(q + 1) * d})`, cls: "pill" }]
+      : [{ label: `Lower bucket q = ${q}`, cls: "pill amber" }, { label: `Upper bucket q + 1 = ${q + 1}`, cls: "pill miss" }];
+    items.forEach((it) => {
+      const span = document.createElement("span");
+      span.className = it.cls;
+      span.textContent = it.label;
+      pills.appendChild(span);
+    });
+  };
+  ["brkH", "brkA", "brkB", "brkD"].forEach((id) => byId(id).addEventListener("input", updateBracket));
+  byId("bracketPresets").querySelectorAll("button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      byId("bracketPresets").querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      byId("brkH").value = btn.dataset.h;
+      byId("brkA").value = btn.dataset.a;
+      byId("brkB").value = btn.dataset.b;
+      byId("brkD").value = btn.dataset.d;
+      updateBracket();
+    });
+  });
+
+  const updateClock = () => {
+    const rec = LAB_DATA.clockPresets[byId("clockPreset").value];
+    const xInput = byId("clockX");
+    xInput.max = String(rec.m - 1);
+    const x = Math.max(0, Math.min(rec.m - 1, Number(xInput.value) || 0));
+    const ret = x % rec.h === 0;
+    const status = ret
+      ? `state x = ${x} RETURNS at tick t = ${rec.s} (${rec.h} ∣ ${x})`
+      : `state x = ${x} NEVER returns under any ${rec.d}-smooth tick (${rec.h} ∤ ${x})`;
+    byId("clockReadout").textContent =
+      `D = ${rec.d}, order ${rec.m} = ${rec.s} · ${rec.h} (s = ${rec.s} supported, h = ${rec.h} coprime): ${status}; exactly ${rec.returning} / ${rec.m} states return (1/${rec.h}).`;
+  };
+  byId("clockPreset").addEventListener("change", updateClock);
+  byId("clockX").addEventListener("input", updateClock);
+
+  const updateWindow = () => {
+    const horizon = 7;
+    const a = Math.max(0, Math.min(horizon + 1, Number(byId("winA").value) || 0));
+    const b = Math.max(0, Math.min(horizon + 1, Number(byId("winB").value) || 0));
+    const k = Math.max(0, Math.min(horizon, Number(byId("winK").value) || 0));
+    byId("winKVal").textContent = String(k);
+    const lo = Math.min(a, b);
+    const hi = Math.max(a, b);
+    const hitFn = (j) => (j >= a) !== (j >= b);
+    let order = [];
+    let dir = "";
+    if (hitFn(k)) {
+      order = [k];
+      dir = "immediate hit at start";
+    } else if (k >= a) {
+      dir = "(1,1) → scan down";
+      for (let j = k; j >= 0; j -= 1) {
+        order.push(j);
+      }
+    } else {
+      dir = "(0,0) → scan up";
+      for (let j = k; j <= horizon; j += 1) {
+        order.push(j);
+      }
+    }
+    const found = order.find(hitFn);
+    const winList = [];
+    for (let j = lo; j < hi && j <= horizon; j += 1) {
+      winList.push(j);
+    }
+    const hitText = found === undefined ? "no hit (a = b, empty window)" : `first hit at j = ${found}`;
+    byId("winReadout").textContent =
+      `Window [${lo}, ${hi}) = {${winList.join(", ")}}. Starting at k = ${k} observes ${dir} → ${hitText}.`;
+    const pills = byId("winPills");
+    pills.textContent = "";
+    for (let j = 0; j <= horizon; j += 1) {
+      const span = document.createElement("span");
+      const st = `${j >= a ? 1 : 0}${j >= b ? 1 : 0}`;
+      span.className = hitFn(j) ? "pill hit" : (j >= a ? "pill miss" : "pill");
+      span.textContent = `j=${j} (${st})${j === found ? " ★" : ""}`;
+      pills.appendChild(span);
+    }
+  };
+  ["winA", "winB", "winK"].forEach((id) => byId(id).addEventListener("input", updateWindow));
+
+  const updateDft = () => {
+    const rec = LAB_DATA.dftPresets[byId("dftSelect").value];
+    const flatCount = (rec.p - 1) * (rec.q - 1);
+    byId("dftReadout").textContent =
+      `N = ${rec.n} = ${rec.p} × ${rec.q}: DC f̂(0) = ${rec.dc} (1 freq); non-DC 3-valued: p − 2 = ${rec.posP} (${rec.q - 1} freqs), q − 2 = ${rec.posQ} (${rec.p - 1} freqs), −2 (${flatCount} freqs). Verified across all 276 odd semiprimes 3 ≤ p < q < 100.`;
+  };
+  byId("dftSelect").addEventListener("change", updateDft);
+
+  const walsh3d = (vec) => {
+    const out = [];
+    for (let r = 0; r < 8; r += 1) {
+      let sum = 0;
+      for (let idx = 0; idx < 8; idx += 1) {
+        let bits = r & idx;
+        let parity = 0;
+        while (bits > 0) {
+          parity ^= bits & 1;
+          bits >>= 1;
+        }
+        sum += parity ? -vec[idx] : vec[idx];
+      }
+      out.push(sum);
+    }
+    return out;
+  };
+
+  const renderWalsh = (vec, activeId) => {
+    ["walshW8", "walshUnit", "walshConst"].forEach((id) => byId(id).classList.toggle("active", id === activeId));
+    const h = walsh3d(vec);
+    const sumSq = vec.reduce((acc, val) => acc + val * val, 0);
+    const dcSq = h[0] * h[0];
+    const detailSq = h.slice(1).reduce((acc, val) => acc + val * val, 0);
+    const lhs = 8 * sumSq;
+    byId("walshReadout").textContent =
+      `x = [${vec.join(", ")}] ⇒ H(x) = [${h.join(", ")}] · Parseval: 8 × ${sumSq} = ${h[0]}² + ${detailSq} = ${lhs} (DC² = ${dcSq}; exact H(H(x)) = 8x).`;
+  };
+  byId("walshW8").addEventListener("click", () => renderWalsh([3, 1, 4, 1, 5, 9, 2, 6], "walshW8"));
+  byId("walshUnit").addEventListener("click", () => renderWalsh([1, 0, 0, 0, 0, 0, 0, 0], "walshUnit"));
+  byId("walshConst").addEventListener("click", () => renderWalsh([2, 2, 2, 2, 2, 2, 2, 2], "walshConst"));
+
+  updateCost();
+  updateDepth();
+  updatePaired();
+  updateBracket();
+  updateClock();
+  updateWindow();
+  updateDft();
+  renderWalsh(LAB_DATA.walshSample.x, "walshW8");
+  history.replaceState(null, "", location.href);
+  document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

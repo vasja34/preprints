@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FqEF0vs/08Jitg/N7n3kWUJM5kBXBoDd5lQTjYU2wsc=' 'sha256-6aLQocD3GmVZs/Ws/9et7LLWuJZPii/5GqKxruIk+0o='; style-src 'sha256-YkyCt55xiaqVOTd3dxG2JidRhpS0rA3ZqC4lJqZGSAU='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Can Four Observers Hide a Difference from Every Triple? · Reader Lab</title>
+<style>*{box-sizing:border-box}
+[hidden],html:not(.ready) .live{display:none!important}
+body,h1,h2,p{margin:0}
+body{font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+.skip{position:absolute;left:12px;top:-99px;background:white}
+.skip:focus{top:8px}
+:focus-visible{outline:3px solid #b45330;outline-offset:3px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+h2{font:normal clamp(1.7rem,3vw,2.45rem)/1.15 var(--serif);letter-spacing:-.02em}
+p{max-width:74ch;margin:14px 0}
+.kicker,.caption{font-size:.77rem;color:var(--plum);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.first-instrument{padding:clamp(13px,2vw,28px)}
+.first-instrument svg{width:100%;max-width:540px;display:block;margin:auto}
+.first-instrument :focus-visible{outline-color:#fff8cc}
+.caption{color:#a9e5db;text-align:center;font-size:.72rem}
+.live{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button,input,select{min-height:42px;max-width:100%;font:inherit;cursor:pointer;border-radius:3px}
+select{background:#fffdf4;color:#162f43;padding:5px;border:none}
+input{accent-color:#184e70;width:100%;margin:-8px 0 4px}
+button{background:transparent;color:var(--blue);border:1px solid #8cabb9;padding:6px 11px}
+button:hover,button[aria-pressed=true]{background:#215572;color:white}
+
+output{font-weight:650;color:var(--plum)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:24px;margin:24px 0}
+.note{padding:4px 22px;border-left:3px solid #217060;background:#eff3ef;font-variant-numeric:tabular-nums}
+.note p:nth-child(2){font-weight:560}
+.sliderbox{padding:8px 0}
+.sliderbox label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;width:100%}
+table{width:100%;max-width:48em;border-collapse:collapse;margin:18px 0;table-layout:fixed;font-variant-numeric:tabular-nums}
+caption{text-align:left;color:var(--mute);font-size:.88rem;padding-bottom:8px}
+th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--rule)}
+thead{border-top:1px solid var(--ink)}
+tbody th{font-weight:550}
+
+
+footer{font-size:.83rem;padding:20px 0}
+@media screen{.ready .static{display:none}}
+@media screen and (max-width:1050px){.split{grid-template-columns:1fr;gap:12px}}
+@media screen and (max-width:760px){table{font-size:.87rem}td,th{padding:7px 3px}.note{padding:2px 12px}.rail .reset{font-size:.74rem;padding:5px 2px;width:100%;overflow-wrap:anywhere}}
+@media print{
+:root{--ink:#162232;--rule:#bbb;--plum:#722f22;--serif:Georgia,serif}
+body{font:11pt/1.4 Georgia,serif}
+header,.live,.skip,.paths-in,.rail,.paper-route{display:none!important}
+section{padding:14px 0}
+.split{display:block}
+table,.first-instrument,.note{break-inside:avoid}
+h1,h2,.kicker{break-after:avoid}
+.caption{text-align:left;color:#183d52}
+.first-instrument{padding:0}
+.first-instrument svg{width:86mm;margin:0;print-color-adjust:exact}
+a{color:inherit}
+.note{border-color:#222}
+}
+
+.live.account{display:block;padding:5px 18px}
+.live.adjust{display:block;align-self:start;min-width:0}
+.adjust label{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;font-weight:600}
+.adjust input{margin:4px 0}
+.presets{margin:16px 0}
+.first-instrument p:last-child{text-align:center;color:#eef6fd;font-size:.95rem;margin-bottom:0}
+@media print{.first-instrument p:last-child{color:#162232}.live.account,.live.adjust{display:none!important}}
+.adjust output {font-variant-numeric:tabular-nums;font-weight:500;color:#165976}
+.adjust .presets button[aria-pressed=true]{background:#123c5f;color:#fff}
+#result,#price,#qvalue{font-weight:650;line-height:1.45}
+.account p{overflow-wrap:anywhere}
+#vote table{font-size:.94rem}
+@media screen and (max-width:480px){#vote table{font-size:.83rem}}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="local-prices-companion.pdf">Companion <span>PDF</span></a>
+   <a href="local-prices.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Two rooms"><span aria-hidden="true">01</span><b>Two rooms</b></a>
+ <a href="#change" title="Change one line"><span aria-hidden="true">02</span><b>Change one line</b></a>
+ <a href="#vote" title="Spend five votes"><span aria-hidden="true">03</span><b>Spend five votes</b></a>
+ <a href="#prices" title="What it costs"><span aria-hidden="true">04</span><b>What it costs</b></a>
+ <a href="#graph" title="Turn to the graph"><span aria-hidden="true">05</span><b>Turn to the graph</b></a>
+ <a href="#limits" title="Evidence and scope"><span aria-hidden="true">06</span><b>Evidence and scope</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">The Absolute Shtuka Ω′ · Predict a rare event</p>
+   <h1 id="title">What changes when a partner leaves?</h1>
+   <p class="standfirst">Four observers each read two symbols from one five-symbol word. In both rooms any pair recovers four symbols. Any triple recovers all five. Will the four high readings have the same chance of occurring together?</p>
+   <p class="guide-note">Each triple has one relation among its six answers. Look only at the first observer’s part of that relation. Keep observers 1 and 2. Replace observer 3 by 4. Which room preserves the first observer’s line?</p>
+   <div class="paths-in"><a href="#change">Change partners</a><a href="#graph">Predict a graph cost</a></div>
+  </div>
+  <div class="first-instrument">
+   <p class="caption">The view from observer 1</p>
+   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 474 244" role="img" aria-labelledby="picture-name picture-alt">
+<title id="picture-name">Switch the last partner at observer one</title>
+<desc id="picture-alt">The triples 123 and 124 select the same line in the first room. They select two independent directions in the other room.</desc>
+<rect width="474" height="244" fill="#fcfbf7" rx="6"/>
+<path d="M237 24V220" stroke="#cbc7be"/>
+<g fill="#132640" font-family="sans-serif" text-anchor="middle" font-size="17">
+<text x="119" y="31">Room A</text><text x="354" y="31">Room B</text>
+<g fill="#edf3f4" stroke="#839bad" stroke-width="1.2"><rect x="35" y="61" width="166" height="123"/><rect x="271" y="61" width="166" height="123"/></g>
+<g fill="none" stroke-linecap="round">
+<path d="M45 171L191 73M281 171L427 73" stroke="#216790" stroke-width="7"/>
+<path d="M45 171L191 73M281 73L427 171" stroke="#a53d23" stroke-width="3.8" stroke-dasharray="9 7"/>
+</g>
+<g fill="#15547d"><text x="69" y="93">123</text><text x="402" y="102">123</text></g>
+<g fill="#933012"><text x="168" y="162">124</text><text x="305" y="102">124</text></g>
+<text x="118" y="218">One line</text><text x="354" y="218">Two lines</text>
+</g></svg>
+   <p>Solid for 123, dashed for 124. The drawing records coincidence. Angles have no meaning here.</p>
+  </div>
+ </div>
+</section>
+<section id="change" tabindex="-1">
+ <h2>Move just the fourth line</h2>
+ <p>The four letters are 0, 1, α and α², with α² = 1 + α and 1 + 1 = 0. Write the three independent relations using coordinates u, v, w. Each observer forgets one line of relations. The first three forget u, v and u + v. There are eighteen choices left for the fourth.</p>
+ <div class="split">
+  <div class="live adjust">
+   <label for="line">Choice <output id="index"></output></label><input id="line" type="range" min="0" max="17" value="0">
+   <div class="presets live"><button id="inside">In the plane</button><button id="outside">Outside</button></div>
+  </div>
+  <div class="note live account" aria-live="polite"><p id="l4"></p><p id="lines"></p></div>
+ </div>
+ <p>Deleting the first coordinate sends u + v to v. Choices 1 and 2 both give the same line as v after deletion. Choices 3 to 18 retain a w coordinate. No two observers can each recover the same nonconstant symbol from their own answers alone. The line belongs to a relation among three observers.</p>
+</section>
+<section id="vote" tabindex="-1">
+ <h2>Can five equal heights pay every claim?</h2>
+ <p>Distribute two units of height over five dimensions in decreasing order. For every subspace of dimension j, count how many of each observer’s dimensions lie inside. The first j heights must pay the weighted average of the four counts. A vote is a unit of weight.</p>
+ <div class="split">
+  <div class="live adjust">
+   <label for="height">Heights <output id="heights"></output></label><input type="range" id="height" min="8" max="14" value="8">
+   <div class="live presets"><button id="flat">All equal</button><button id="tilt">First two sum to 1</button></div>
+   <p id="ballot"></p>
+   <div class="live presets" role="group" aria-label="Give one extra vote to an observer"><button id="equal">No extra vote</button><button id="v1">+1 to 1</button><button id="v2">+1 to 2</button><button id="v3">+1 to 3</button><button id="v4">+1 to 4</button></div>
+  </div>
+  <div class="note live account" aria-live="polite"><p id="result"></p><p id="why"></p><p id="hint"></p></div>
+ </div>
+ <table><thead><tr><th>Flat test</th><th>Four counts</th><th>Needed</th><th>Paid</th></tr></thead>
+ <tbody><tr><td>A, any vote</td><td>1, 1, 1, 1</td><td>1</td><td>4/5</td></tr>
+ <tr><td>B, equal</td><td>1, 1, 1, 2</td><td>5/4</td><td>6/5</td></tr>
+ <tr><td>B, extra to 4</td><td>1, 1, 1, 2</td><td>7/5</td><td>6/5</td></tr>
+ <tr><td>B, extra to 3</td><td>1, 1, 1, 2</td><td>6/5</td><td>6/5</td></tr></tbody></table>
+ <p>Room A forces a two-dimensional claim of one. Spread it evenly and share what remains equally among three dimensions. Room B has a three-dimensional claim that counts observer 4 twice. Give the extra vote to any of the first three. The full count checks every other claim too.</p>
+</section>
+<section id="prices" tabindex="-1">
+ <h2>Translate the vote into a prediction</h2>
+ <p>The smallest squared sum of the heights divided by two is ρ. Its reciprocal R measures the leading decay of the simultaneous upper tail in Ω′. At a large common threshold t its log rank is approximately −Rt²/2. Four independent readings would give R = 4.</p>
+ <div class="note live account" aria-live="polite"><p id="price"></p><p id="gap"></p></div>
+ <p>A uses two halves and three thirds, so ρ = 5/12. B uses five times 2/5, so ρ = 2/5. The exact exponents are 12/5 and 5/2. The best single explanation has common correlation √ρ. Its cost in the convention of the article is R − 1.</p>
+</section>
+<section id="graph" tabindex="-1">
+ <h2>What does the geometry predict for four yes-or-no tests?</h2>
+ <p>Keep two comparisons fixed. Every pair has full dimension 2d, every triple spans D. Vary the dimensions. The smallest possible ρ also determines the smallest total joint yes probability in the synchronous quantum test on four vertices. Equal questions must give equal answers. Count both orders for different vertices.</p>
+ <div class="split">
+  <div class="live adjust">
+   <label for="rank">Dimension d <output id="person"></output></label><input type="range" id="rank" min="1" max="25" value="5">
+   <label for="extra">Beyond 2d <output id="ambient"></output></label><input type="range" id="extra" min="0" max="5" value="3">
+   <div class="live presets"><button id="five">2 in 5</button><button id="thirteen">5 in 13</button><button id="edge">D = 2d</button></div>
+  </div>
+  <div class="note live account" aria-live="polite"><p id="qvalue"></p><p id="qgap"></p><p id="gcost"></p></div>
+ </div>
+ <p>Five dimensions in thirteen expose a gap. Equal heights suggest 5/13. The true lower value is 77/200, larger by 1/2600. Multiply by 16, subtract 4 and multiply by 5/13. The graph answer is 54/65. At two in five the lower value equals 2/5 and the graph answer is 24/25.</p>
+</section>
+<section id="limits" tabindex="-1">
+ <h2>What the controls verify</h2>
+ <p>The first controls use maximal rows of an exhaustive finite calculation. The changing dimensions use the proven interval over sufficiently large finite fields of characteristic two. Its endpoints equal the two room values at 2 in 5. The graph comparison concerns the lower endpoint. This page does not simulate a quantum experiment or evaluate a tail at finite t.</p>
+ <p><a href="local-prices-companion.pdf#page=2">Build the rooms</a> · <a href="local-prices.pdf#page=4">Test all the heights</a> · <a href="local-prices.pdf#page=6">One weight vector</a> · <a href="local-prices.pdf#page=4">Sharp range</a> · <a href="local-prices.pdf#page=5">Graph comparison</a> · <a href="src/lean/results.csv">Formal statements</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>"use strict";
+// Keep only maximal incidence rows at each dimension. All weights are nonnegative.
+// The browser tests reconstruct this list independently from the complete census.
+function maximalRows(key) {
+  const one="0001 0010 0100 1000", four="1122 1212 1221 2112 2121 2211";
+  const sizes=key<2 ?
+    ["0000",one,"0002 0020 0200 1111 2000","1112 1121 1211 2111",four,"2222"] :
+    ["0000",one,"0002 0020 0111 0200 1011 1101 1110 2000",
+     "0121 0211 1021 1112 1120 1201 1210 2011 2101 2110",four,"2222"];
+  return sizes.map(row=>row.split(" "));
+}
+function ratio(a,b) {
+  let u=Math.abs(a),v=b;
+  while(v){const r=u%v;u=v;v=r;}
+  return b===u?String(a/u):a/u+"/"+b/u;
+}
+function fourthLine(key) {
+  const e=["0","1","α","α²"];
+  return key<2 ? ["1",e[key+2],"0"] : [e[Math.floor((key-2)/4)],e[(key-2)%4],"1"];
+}
+function priceFor(key,vote,s) {
+  const rows=maximalRows(key);
+  const w=[1,2,3,4].map(x=>1+Number(x===vote)),mass=vote?5:4;
+  const norm=3*s*s+2*(20-s)*(20-s);
+  const inside=key<2, best=inside?500:480;
+  let failure=null;
+  for(let d=0;d<=5;d++) {
+    const cap=3*s*Math.min(d,2)+2*(20-s)*Math.max(0,d-2);
+    for(const row of rows[d]) {
+      const load=w.reduce((a,b,j)=>a+b*Number(row[j]),0);
+      if(!failure && 60*load>mass*cap)failure={d,row,lhs:ratio(load,mass),rhs:ratio(cap,60)};
+    }
+  }
+  return {w,inside,heads:ratio(s,20),feet:ratio(20-s,30),failure,
+    valid:!failure,optimal:!failure&&norm===best,rho:ratio(norm,1200),
+    min:ratio(best,1200),rate:ratio(1200,best),cost:ratio(1200-best,best)};
+}
+function graphFor(d,k) {
+  const D=2*d+k,j=k?Math.floor(2*d/k):0;
+  const a=k?2*d*((j+1)**2+j*(j+2))-D*j*(j+1):1;
+  const b=k?4*d*(j+1)*(j+2):2;
+  return [ratio(a,b),ratio(5*d-D,6*d),ratio((16*a-4*b)*d,b*D),ratio(a*D-b*d,b*D)];
+}
+</script>
+<script>"use strict";
+(() => {
+  const get=id=>document.getElementById(id);
+  const text=(id,value)=>{get(id).textContent=String(value);};
+  const initial={"key":0,"vote":0,"s":8,"d":5,"k":3};
+  const version="local-prices-1";
+  const valid=s=>s && s.v===version && ([s.key,s.vote,s.s,s.d,s.k].every(Number.isInteger)&&s.key>=0&&s.key<18&&s.vote>=0&&s.vote<=4&&s.s>=8&&s.s<=14&&s.d>0&&s.d<=25&&s.k>=0&&s.k<=s.d);
+  let current, committed;
+  
+  function render(state) {
+    current=state;
+    const {key,vote,s,d,k}=state;
+    const r=priceFor(key,vote,s);
+    const [a,b,c]=fourthLine(key);
+    get("line").value=key;get("height").value=s;
+    get("rank").value=d;get("extra").max=d;get("extra").value=k;
+    text("index",(key+1)+" of 18");
+    text("l4","Coordinates ("+[a,b,c].join(", ")+") in the basis u, v, w.");
+    text("lines",r.inside?"Room A · Same line. Dropping the u coordinate leaves a nonzero multiple of v.":"Room B · Different lines. The w coordinate survives.");
+    text("heights",r.heads+" twice, "+r.feet+" three times");
+    text("ballot",r.w.join(" · ")+" votes in observer order");
+    ["equal","v1","v2","v3","v4"].forEach((id,j)=>get(id).setAttribute("aria-pressed",String(vote===j)));
+    text("result",r.optimal?"Pass · Lowest possible squared cost":r.valid?"Pass · There is a cheaper choice":"Fail · An unpaid dimension");
+    const f=r.failure;
+    text("why",f?"Dimension "+f.d+" with intersections ("+f.row.split("").join(", ")+") needs "+f.lhs+". The first "+f.d+" heights pay "+f.rhs+".":"All 12,278 subspaces are covered. Your squared sum divided by two is "+r.rho+".");
+    text("hint",r.inside?"Try equal votes and a total of 1 on the first two heights.":"Try five identical heights. Which observer should receive the extra vote?");
+    text("price",(r.inside?"A":"B")+" · Best ρ = "+r.min+" · Exponent R = "+r.rate+" · Cost R − 1 = "+r.cost);
+    text("gap","Gain in the logarithmic exponent over four independent tails = "+(r.inside?"8/5":"3/2")+".");
+    text("person",d);text("ambient",k+" extra, D = "+(2*d+k));
+    const [lo,high,q,diff]=graphFor(d,k);
+    text("qvalue","Minimum ρ = "+lo+" · Maximum ρ = "+high);
+    text("qgap","Excess over d/D = "+diff+".");
+    text("gcost","At yes rate "+ratio(d,2*d+k)+" the smallest sum on twelve ordered edges is "+q+".");
+  }
+  function update(change,save=true) {
+    const next={...current,...change,v:version};
+    if(!valid(next))return;
+    if(save&&JSON.stringify(next)!==JSON.stringify(committed)){
+      history.pushState(next,"",location.href);committed=next;
+    }
+    render(next);
+  }
+  function slider(id,key=id){
+    get(id).oninput=e=>update({[key]:e.target.valueAsNumber},false);
+    get(id).onchange=e=>update({[key]:e.target.valueAsNumber});
+  }
+  function restore(state){
+    const data=valid(state)?state:committed??{...initial,v:version};
+    if(!valid(state))history.replaceState(data,"",location.href);
+    committed=data;render(data);
+  }
+  slider("line","key");slider("height","s");slider("extra","k");
+  const resize=(e,save)=>{const d=e.target.valueAsNumber;update({d,k:Math.min(current.k,d)},save);};
+  get("rank").oninput=e=>resize(e,false);
+  get("rank").onchange=e=>resize(e,true);
+  const actions={inside:{key:0},outside:{key:2},equal:{vote:0},v1:{vote:1},v2:{vote:2},v3:{vote:3},v4:{vote:4},tilt:{s:10},flat:{s:8},five:{d:2,k:1},thirteen:{d:5,k:3},edge:{d:5,k:0}};
+  for(const [id,change] of Object.entries(actions))get(id).onclick=()=>update(change);
+  document.querySelector(".rail .reset").onclick=()=>update(initial);
+  restore(history.state);
+  window.addEventListener("popstate",e=>restore(e.state));
+  
+  document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

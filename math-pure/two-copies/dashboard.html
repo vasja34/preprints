@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PO2O0qAr6ueK/X/Tpu0I2dQAxTbDcgWIE4djSxGo6so=' 'sha256-avn98F6B6cfE3wy0861nRFAJKY1diJ3NeD0HIfZzLCg='; style-src 'sha256-4UVbSMT0SML/zqym8amW3yC/uZp+98Z2BaAe4BB19A4='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>What Can Two Copies Tell Us About a Hundred? · Reader Lab</title>
+<style>*{box-sizing:border-box}
+[hidden],html:not(.ready) .live{display:none!important}
+body,h1,h2,p{margin:0}
+body{font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+.skip{position:absolute;left:12px;top:-99px;background:white}
+.skip:focus{top:8px}
+:focus-visible{outline:3px solid #b45330;outline-offset:3px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+h2{font:normal clamp(1.7rem,3vw,2.45rem)/1.15 var(--serif);letter-spacing:-.02em}
+p{max-width:74ch;margin:14px 0}
+.kicker,.caption{font-size:.77rem;color:var(--plum);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.first-instrument{padding:clamp(13px,2vw,28px)}
+.first-instrument svg{width:100%;max-width:540px;display:block;margin:auto}
+.first-instrument :focus-visible{outline-color:#fff8cc}
+.caption{color:#a9e5db;text-align:center;font-size:.72rem}
+.live{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button,input,select{min-height:42px;max-width:100%;font:inherit;cursor:pointer;border-radius:3px}
+select{background:#fffdf4;color:#162f43;padding:5px;border:none}
+input{accent-color:#184e70;width:100%;margin:-8px 0 4px}
+button{background:transparent;color:var(--blue);border:1px solid #8cabb9;padding:6px 11px}
+button:hover,button[aria-pressed=true]{background:#215572;color:white}
+
+output{font-weight:650;color:var(--plum)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:24px;margin:24px 0}
+.note{padding:4px 22px;border-left:3px solid #217060;background:#eff3ef;font-variant-numeric:tabular-nums}
+.note p:nth-child(2){font-weight:560}
+.sliderbox{padding:8px 0}
+.sliderbox label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;width:100%}
+table{width:100%;max-width:48em;border-collapse:collapse;margin:18px 0;table-layout:fixed;font-variant-numeric:tabular-nums}
+caption{text-align:left;color:var(--mute);font-size:.88rem;padding-bottom:8px}
+th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--rule)}
+thead{border-top:1px solid var(--ink)}
+tbody th{font-weight:550}
+
+
+footer{font-size:.83rem;padding:20px 0}
+@media screen{.ready .static{display:none}}
+@media screen and (max-width:1050px){.split{grid-template-columns:1fr;gap:12px}}
+@media screen and (max-width:760px){table{font-size:.87rem}td,th{padding:7px 3px}.note{padding:2px 12px}.rail .reset{font-size:.74rem;padding:5px 2px;width:100%;overflow-wrap:anywhere}}
+@media print{
+:root{--ink:#162232;--rule:#bbb;--plum:#722f22;--serif:Georgia,serif}
+body{font:11pt/1.4 Georgia,serif}
+header,.live,.skip,.paths-in,.rail,.paper-route{display:none!important}
+section{padding:14px 0}
+.split{display:block}
+table,.first-instrument,.note{break-inside:avoid}
+h1,h2,.kicker{break-after:avoid}
+.caption{text-align:left;color:#183d52}
+.first-instrument{padding:0}
+.first-instrument svg{width:86mm;margin:0;print-color-adjust:exact}
+a{color:inherit}
+.note{border-color:#222}
+}
+
+.live.account{display:block;padding:5px 18px}
+.live.adjust{display:block;align-self:start;min-width:0}
+.adjust label{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;font-weight:600}
+.adjust input{margin:4px 0}
+.presets{margin:16px 0}
+.first-instrument p:last-child{text-align:center;color:#eef6fd;font-size:.95rem;margin-bottom:0}
+@media print{.first-instrument p:last-child{color:#162232}.live.account,.live.adjust{display:none!important}}
+.fraction{overflow-wrap:anywhere}
+.levels{display:flex;align-items:end;gap:8px;height:94px;max-width:240px;border-bottom:1px solid #788b9e}
+.levels i{display:block;flex:1;background:#236363;border-radius:3px 3px 0 0}
+.presets button[aria-pressed="true"]{color:white;background:#164c69}
+@media(max-width:400px){#match table{font-size:0.76rem}#match th,#match td{padding:6px 4px}}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="two-copies-companion.pdf">Companion <span>PDF</span></a>
+   <a href="two-copies.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Hidden choices"><span aria-hidden="true">01</span><b>Hidden choices</b></a>
+ <a href="#match" title="Count matches"><span aria-hidden="true">02</span><b>Count matches</b></a>
+ <a href="#levels" title="Read the heights"><span aria-hidden="true">03</span><b>Read the heights</b></a>
+ <a href="#doubt" title="Same pair, new triple"><span aria-hidden="true">04</span><b>Same pair, new triple</b></a>
+ <a href="#precision" title="Bound the error"><span aria-hidden="true">05</span><b>Bound the error</b></a>
+ <a href="#limits" title="What is certified"><span aria-hidden="true">06</span><b>What is certified</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Absolute Shtuka Ω′ · The pair test</p>
+   <h1 id="title">Do two stations share a hidden choice?</h1>
+   <p class="standfirst">Each station picks one of six positions. Each position has seven versions. One station alone sees exactly the same possibilities in two different experiments.</p>
+   <p class="guide-note">In the first experiment both stations choose positions and versions separately. In the second they share the version. The red ring marks the first station. How often will a second hit it?</p>
+   <div class="paths-in"><a href="#match">Compare stations</a><a href="#levels">Build a prediction</a></div>
+  </div>
+  <div class="first-instrument">
+   <p class="caption">Six positions · seven versions</p>
+   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482 282" role="img" aria-labelledby="picture-name picture-alt">
+<title id="picture-name">How two assemblies place a second station</title>
+<desc id="picture-alt">Six positions with seven versions each give 42 possible points on the left. Sharing a version leaves six positions, marked as squares on the right. The first point to match is circled.</desc>
+<rect width="482" height="282" rx="8" fill="#fcfbf7"/>
+<path d="M241 15V267" stroke="#b6c8d1"/>
+<g font-family="sans-serif" font-size="18" fill="#173249" text-anchor="middle">
+<text x="120" y="32">Two fresh choices</text><text x="361" y="32">Shared version</text>
+<text x="120" y="260">1 match in 42</text><text x="361" y="260">1 match in 6</text>
+</g>
+<circle cx="45" cy="62" r="5.5" fill="#244d88"/>
+<circle cx="75" cy="62" r="5.5" fill="#244d88"/>
+<circle cx="105" cy="62" r="5.5" fill="#244d88"/>
+<circle cx="135" cy="62" r="5.5" fill="#244d88"/>
+<circle cx="165" cy="62" r="5.5" fill="#244d88"/>
+<circle cx="195" cy="62" r="5.5" fill="#244d88"/>
+<circle cx="45" cy="88" r="5.5" fill="#244d88"/>
+<circle cx="75" cy="88" r="5.5" fill="#244d88"/>
+<circle cx="105" cy="88" r="5.5" fill="#244d88"/>
+<circle cx="135" cy="88" r="5.5" fill="#244d88"/>
+<circle cx="165" cy="88" r="5.5" fill="#244d88"/>
+<circle cx="195" cy="88" r="5.5" fill="#244d88"/>
+<circle cx="45" cy="114" r="5.5" fill="#244d88"/>
+<circle cx="75" cy="114" r="5.5" fill="#244d88"/>
+<circle cx="105" cy="114" r="5.5" fill="#244d88"/>
+<circle cx="135" cy="114" r="5.5" fill="#244d88"/>
+<circle cx="165" cy="114" r="5.5" fill="#244d88"/>
+<circle cx="195" cy="114" r="5.5" fill="#244d88"/>
+<circle cx="45" cy="140" r="5.5" fill="#244d88"/>
+<circle cx="75" cy="140" r="5.5" fill="#244d88"/>
+<circle cx="105" cy="140" r="5.5" fill="#244d88"/>
+<circle cx="135" cy="140" r="5.5" fill="#244d88"/>
+<circle cx="165" cy="140" r="5.5" fill="#244d88"/>
+<circle cx="195" cy="140" r="5.5" fill="#244d88"/>
+<circle cx="45" cy="166" r="5.5" fill="#244d88"/>
+<circle cx="75" cy="166" r="5.5" fill="#244d88"/>
+<circle cx="105" cy="166" r="5.5" fill="#244d88"/>
+<circle cx="135" cy="166" r="5.5" fill="#244d88"/>
+<circle cx="165" cy="166" r="5.5" fill="#244d88"/>
+<circle cx="195" cy="166" r="5.5" fill="#244d88"/>
+<circle cx="45" cy="192" r="5.5" fill="#244d88"/>
+<circle cx="75" cy="192" r="5.5" fill="#244d88"/>
+<circle cx="105" cy="192" r="5.5" fill="#244d88"/>
+<circle cx="135" cy="192" r="5.5" fill="#244d88"/>
+<circle cx="165" cy="192" r="5.5" fill="#244d88"/>
+<circle cx="195" cy="192" r="5.5" fill="#244d88"/>
+<circle cx="45" cy="218" r="5.5" fill="#244d88"/>
+<circle cx="75" cy="218" r="5.5" fill="#244d88"/>
+<circle cx="105" cy="218" r="5.5" fill="#244d88"/>
+<circle cx="135" cy="218" r="5.5" fill="#244d88"/>
+<circle cx="165" cy="218" r="5.5" fill="#244d88"/>
+<circle cx="195" cy="218" r="5.5" fill="#244d88"/>
+<circle cx="286" cy="62" r="3" fill="#a3b2be"/>
+<circle cx="316" cy="62" r="3" fill="#a3b2be"/>
+<circle cx="346" cy="62" r="3" fill="#a3b2be"/>
+<circle cx="376" cy="62" r="3" fill="#a3b2be"/>
+<circle cx="406" cy="62" r="3" fill="#a3b2be"/>
+<circle cx="436" cy="62" r="3" fill="#a3b2be"/>
+<circle cx="286" cy="88" r="3" fill="#a3b2be"/>
+<circle cx="316" cy="88" r="3" fill="#a3b2be"/>
+<circle cx="346" cy="88" r="3" fill="#a3b2be"/>
+<circle cx="376" cy="88" r="3" fill="#a3b2be"/>
+<circle cx="406" cy="88" r="3" fill="#a3b2be"/>
+<circle cx="436" cy="88" r="3" fill="#a3b2be"/>
+<circle cx="286" cy="114" r="3" fill="#a3b2be"/>
+<circle cx="316" cy="114" r="3" fill="#a3b2be"/>
+<circle cx="346" cy="114" r="3" fill="#a3b2be"/>
+<circle cx="376" cy="114" r="3" fill="#a3b2be"/>
+<circle cx="406" cy="114" r="3" fill="#a3b2be"/>
+<circle cx="436" cy="114" r="3" fill="#a3b2be"/>
+<rect x="280" y="134" width="12" height="12" rx="1.5" fill="#156d67"/>
+<rect x="310" y="134" width="12" height="12" rx="1.5" fill="#156d67"/>
+<rect x="340" y="134" width="12" height="12" rx="1.5" fill="#156d67"/>
+<rect x="370" y="134" width="12" height="12" rx="1.5" fill="#156d67"/>
+<rect x="400" y="134" width="12" height="12" rx="1.5" fill="#156d67"/>
+<rect x="430" y="134" width="12" height="12" rx="1.5" fill="#156d67"/>
+<circle cx="286" cy="166" r="3" fill="#a3b2be"/>
+<circle cx="316" cy="166" r="3" fill="#a3b2be"/>
+<circle cx="346" cy="166" r="3" fill="#a3b2be"/>
+<circle cx="376" cy="166" r="3" fill="#a3b2be"/>
+<circle cx="406" cy="166" r="3" fill="#a3b2be"/>
+<circle cx="436" cy="166" r="3" fill="#a3b2be"/>
+<circle cx="286" cy="192" r="3" fill="#a3b2be"/>
+<circle cx="316" cy="192" r="3" fill="#a3b2be"/>
+<circle cx="346" cy="192" r="3" fill="#a3b2be"/>
+<circle cx="376" cy="192" r="3" fill="#a3b2be"/>
+<circle cx="406" cy="192" r="3" fill="#a3b2be"/>
+<circle cx="436" cy="192" r="3" fill="#a3b2be"/>
+<circle cx="286" cy="218" r="3" fill="#a3b2be"/>
+<circle cx="316" cy="218" r="3" fill="#a3b2be"/>
+<circle cx="346" cy="218" r="3" fill="#a3b2be"/>
+<circle cx="376" cy="218" r="3" fill="#a3b2be"/>
+<circle cx="406" cy="218" r="3" fill="#a3b2be"/>
+<circle cx="436" cy="218" r="3" fill="#a3b2be"/>
+<g stroke="#9a3631" fill="none" stroke-width="2.7"><circle cx="105" cy="140" r="11"/><circle cx="346" cy="140" r="11"/></g>
+</svg>
+   <p>Blue dots are available on the left. Only the green squares are available on the right.</p>
+  </div>
+ </div>
+</section>
+<section id="match" tabindex="-1">
+ <h2>Measure a coincidence in two assemblies</h2>
+ <p>Start with two copies. In the four-cut model, a match is a direction lost when we subtract the two middle entries. The lost share of the whole space is one quarter of the pair coincidence. Remove that share from one to find the span.</p>
+ <div class="split">
+  <div class="live adjust">
+    <label for="sites">Number of copies <output id="nval"></output></label>
+    <input id="sites" min="1" max="100" value="2" type="range">
+    <div class="presets"><button type="button" id="degree7">Degree seven</button><button type="button" id="degree2">Two roots</button></div>
+    <div class="presets"><button type="button" id="third">Try three</button><button type="button" id="hundred">Try a hundred</button></div>
+    <p id="which"></p>
+  </div>
+  <div class="note live account" aria-live="polite">
+   <p id="comparison"></p><p id="span"></p>
+   <p class="fraction" id="qall"></p><p class="fraction" id="kall"></p>
+  </div>
+ </div>
+ <table>
+  <thead><tr><th>Degree seven</th><th>Pair</th><th>Span</th><th>Triple</th></tr></thead>
+  <tbody><tr><th>Fresh choices</th><td>1/42</td><td>167/168</td><td>1/1764</td></tr><tr><th>Shared version</th><td>1/6</td><td>23/24</td><td>1/36</td></tr></tbody>
+ </table>
+ <p>The six transformations in the quadratic example have only two values, three times each. Both rules then give 1/2 for the pair and a span of 7/8. A large coincidence may agree exactly with its prediction.</p>
+</section>
+<section id="levels" tabindex="-1">
+ <h2>Build the one-site prediction by height</h2>
+ <p>Use one irreducible polynomial. A block is a chain of directions linked by its root. Choose the number of chains of each length. At every height count how many reach it, then square that count. Add the squares and divide by the square of the total length and the degree.</p>
+ <div class="split">
+  <div class="live adjust">
+   <label for="l0">Length 1<output id="v0"></output></label><input type="range" id="l0" min="0" max="4" value="1">
+   <label for="l1">Length 2<output id="v1"></output></label><input type="range" id="l1" min="0" max="4" value="0">
+   <label for="l2">Length 3<output id="v2"></output></label><input type="range" id="l2" min="0" max="4" value="1">
+   <label for="l3">Length 4<output id="v3"></output></label><input type="range" id="l3" min="0" max="4" value="0">
+   <label for="l4">Length 5<output id="v4"></output></label><input type="range" id="l4" min="0" max="4" value="0">
+   <div class="presets"><button type="button" id="flat">Four short chains</button><button type="button" id="long">One long chain</button><button type="button" id="none">Clear</button></div>
+   <p>The polynomial is set in <a href="#match">the pair test</a>. The lengths in this panel form a separate model.</p>
+  </div>
+  <div class="note live account" aria-live="polite">
+    <p id="bars"></p><div id="marks" class="levels" aria-hidden="true"></div>
+    <p id="sum"></p><p id="pred"></p>
+  </div>
+ </div>
+ <p>With one chain of length one and one of length three, the counts are 2, 1, 1. The numerator is 6. The denominator at degree seven is 7 × 4², so the predicted pair coincidence is 3/56. Four short chains of the same total length give 1/7.</p>
+</section>
+<section id="doubt" tabindex="-1">
+ <h2>Does the pair always determine the triple?</h2>
+ <p>Consider an ordinary probability experiment. Randomly permute three names and keep this setting for every station. Rule A assigns probabilities (1/2, 1/2, 0). Rule B assigns (2/3, 1/6, 1/6). Each station draws independently in that setting. The shuffle makes every individual name equally common.</p>
+ <div class="split">
+  <div class="live adjust">
+   <label for="trial">Stations in this experiment <output id="tval"></output></label><input type="range" id="trial" min="1" max="100" value="2">
+   <div class="presets"><button type="button" id="equal">Check the pair</button><button type="button" id="apart">Check the triple</button></div>
+  </div>
+  <div class="note live account" aria-live="polite">
+    <p class="fraction" id="first"></p><p class="fraction" id="other"></p><p id="verdict"></p>
+  </div>
+ </div>
+ <p>For two stations sum the squares and get 1/2 under either rule. For three sum the cubes to get 1/4 and 11/36. Both pair readings exceed the prediction of 1/3. Equality with the independent prediction is what the article requires.</p>
+</section>
+<section id="precision" tabindex="-1">
+ <h2>How small is small enough?</h2>
+ <p>The test for complete agreement stacks n − 1 differences into one column. At n copies the general estimate for the error in normalized nullity is n(n − 1)√(3η), where η is pair coincidence minus prediction.</p>
+ <div class="split">
+  <div class="live adjust">
+    <label for="exp">Excess <output id="eval"></output></label><input type="range" id="exp" min="4" max="20" value="8">
+    <label for="many">Copies <output id="mval"></output></label><input type="range" id="many" min="2" max="100" value="100">
+    <div class="presets"><button type="button" id="rough">Large uncertainty</button><button type="button" id="small">Tighten the reading</button></div>
+  </div>
+  <div class="note live account" aria-live="polite"><p id="amount"></p><p id="gain"></p></div>
+ </div>
+ <p>At a hundred stations with η = 10⁻⁸ the estimate exceeds one. At η = 10⁻¹² it drops below 0.018. This is an upper bound. A large value does not imply a large error.</p>
+</section>
+<section id="limits" tabindex="-1">
+ <h2>What the measurement certifies</h2>
+ <p>With all one-site kernel ranks known and the pair reading exactly as predicted, every finite rational linear diagram of these four marks has its independent rank. For a nonzero excess the estimate depends on the test. The field assemblies and the three-name game are illustrations. We do not know if a complete arithmetic object has positive excess.</p>
+ <p><a href="two-copies-companion.pdf#page=1">Middle coordinates</a> · <a href="two-copies.pdf#page=11">Why seven</a> · <a href="two-copies.pdf#page=8">Variance</a> · <a href="two-copies.pdf#page=4">Error bound</a> · <a href="two-copies.pdf#page=10">Quadratic case</a> · <a href="src/lean/results.csv">Lean index</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>"use strict";
+const Copies=(()=>{
+  function frac(a,b){
+    a=BigInt(a);b=BigInt(b);
+    if(b<=0n||a<0n)throw RangeError("Expected a nonnegative ratio.");
+    let x=a,y=b;
+    while(y)[x,y]=[y,x%y];
+    return a===0n?"0":a===b?"1":b===x?String(a/x):String(a/x)+"/"+String(b/x);
+  }
+  function weights(d,counts){
+    if(![2,7].includes(d)||counts.length!==5||!counts.every(c=>Number.isInteger(c)&&c>=0&&c<=4))throw RangeError();
+    const col=counts.map((_,i)=>counts.slice(i).reduce((x,y)=>x+y,0));
+    const n=col.reduce((x,y)=>x+y,0);
+    const loss=col.reduce((x,y)=>x+y*y,0);
+    return {col,n,loss,rate:n?frac(loss,d*n*n):null};
+  }
+  function view(d,n){
+    if(![2,7].includes(d)||!Number.isInteger(n)||n<1||n>100)throw RangeError();
+    const p=d===7?42n:2n,k=d===7?6n:2n;
+    return {r:frac(1,p**BigInt(n-1)),s:frac(1,k**BigInt(n-1)),
+      m0:frac(1,p),m:frac(1,k),gap:frac(p-k,p*k),
+      left:frac(4n*p-1n,4n*p),right:frac(4n*k-1n,4n*k)};
+  }
+  function toy(n){
+    if(!Number.isInteger(n)||n<1||n>100)throw RangeError();
+    const j=BigInt(n);
+    return [frac(2n,2n**j),frac(4n**j+2n,6n**j)];
+  }
+  function cost(n,k){
+    if(!Number.isInteger(n)||n<2||n>100||!Number.isInteger(k)||k<4||k>20)throw RangeError();
+    return n*(n-1)*Math.sqrt(3*10**(-k));
+  }
+  return {frac,weights,view,toy,cost};
+})();
+</script>
+<script>"use strict";
+(() => {
+  const get=id=>document.getElementById(id);
+  const text=(id,value)=>{get(id).textContent=String(value);};
+  const initial={"d":7,"sites":2,"l0":1,"l1":0,"l2":1,"l3":0,"l4":0,"trial":2,"exp":8,"many":100};
+  const version="copies-reading-1";
+  const valid=s=>s && s.v===version && ([2,7].includes(s.d)&&validInt(s.sites,1,100)&&validInt(s.trial,1,100)&&validInt(s.exp,4,20)&&validInt(s.many,2,100)&&lengths.every(key=>validInt(s[key],0,4)));
+  let current, committed;
+  const validInt=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
+  const lengths=["l0","l1","l2","l3","l4"];
+  const sliders=["sites","trial","many","exp",...lengths];
+  function render(state) {
+    current=state;
+    for(const v of sliders)get(v).value=state[v];
+    const {d,sites,trial,many,exp}=state;
+    for(const v of [2,7])get("degree"+v).setAttribute("aria-pressed",String(v===d));
+    text("nval",sites);
+    text("which",d===7?"Six positions, seven versions. The second assembly shares the version.":"Each of two roots appears in three positions. Both rules are fair.");
+    const m=Copies.view(d,sites);
+    text("comparison","Pair prediction "+m.m0+". Shared assembly reads "+m.m+". Excess "+m.gap+".");
+    text("span","Four-product span "+m.left+" and "+m.right+".");
+    text("qall","Fresh choices · "+sites+" matching · "+m.r);
+    text("kall","Shared version · "+sites+" matching · "+m.s);
+    const a=lengths.map((id,i)=>{text("v"+i,state[id]);return state[id];});
+    const z=Copies.weights(d,a);
+    text("bars","At heights 1 to 5 we have "+z.col.join(", ")+".");
+    const top=Math.max(...z.col,1);
+    get("marks").replaceChildren(...z.col.map(c=>{const e=document.createElement("i");e.style.height=String(91*c/top)+"px";return e;}));
+    text("sum","Total length "+z.n+". Sum of squares "+z.loss+". Degree "+d+".");
+    text("pred",z.rate?"Prediction "+z.rate+".":"An empty list has no normalized reading.");
+    text("tval",trial);
+    const [a1,b1]=Copies.toy(trial);
+    text("first","Rule A · "+a1);
+    text("other","Rule B · "+b1);
+    text("verdict",trial===1?"One trial always matches itself.":trial===2?"Equal readings, both above the fair prediction.":"The two rules now differ.");
+    text("mval",many);
+    text("eval","10 to the power −"+exp);
+    const value=Copies.cost(many,exp);
+    text("amount","Approximate radius before the trivial bound · "+value.toPrecision(5));
+    text("gain",value>=1?"The bound adds no precision.":"The bound is approximately "+(100*value).toPrecision(4)+" percentage points.");
+  }
+  function update(change,save=true) {
+    const next={...current,...change,v:version};
+    if(!valid(next))return;
+    if(save&&JSON.stringify(next)!==JSON.stringify(committed)){
+      history.pushState(next,"",location.href);committed=next;
+    }
+    render(next);
+  }
+  function slider(id,key=id){
+    get(id).oninput=e=>update({[key]:e.target.valueAsNumber},false);
+    get(id).onchange=e=>update({[key]:e.target.valueAsNumber});
+  }
+  function restore(state){
+    const data=valid(state)?state:committed??{...initial,v:version};
+    if(!valid(state))history.replaceState(data,"",location.href);
+    committed=data;render(data);
+  }
+  for(const v of sliders)slider(v);
+  const actions={degree2:{d:2},degree7:{d:7},third:{sites:3},hundred:{sites:100},flat:{l0:4,l1:0,l2:0,l3:0,l4:0},long:{l0:0,l1:0,l2:0,l3:1,l4:0},none:{l0:0,l1:0,l2:0,l3:0,l4:0},equal:{trial:2},apart:{trial:3},rough:{many:100,exp:8},small:{many:100,exp:12}};
+  for(const [id,change] of Object.entries(actions))get(id).onclick=()=>update(change);
+  document.querySelector(".rail .reset").onclick=()=>update(initial);
+  restore(history.state);
+  window.addEventListener("popstate",e=>restore(e.state));
+  
+  document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

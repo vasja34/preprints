@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2QpfwydMADy0dio+nRxJ4fueKTzRap2qYQfZf2Z5Erg=' 'sha256-8QJiyX7M7Lk6bgvC//H6BvC32kVUuNUK9IiEId+G54k='; style-src 'sha256-nSnOl8s9dV6xAte0VmfVXi8da2Zc8vegbY7XK8hIH9U='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Can Three Dates Reveal What Every Pair Misses? · Reader Lab</title>
+<style>*{box-sizing:border-box}
+[hidden],html:not(.ready) .live{display:none!important}
+body,h1,h2,p{margin:0}
+body{font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+.skip{position:absolute;left:12px;top:-99px;background:white}
+.skip:focus{top:8px}
+:focus-visible{outline:3px solid #b45330;outline-offset:3px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+h2{font:normal clamp(1.7rem,3vw,2.45rem)/1.15 var(--serif);letter-spacing:-.02em}
+p{max-width:74ch;margin:14px 0}
+.kicker,.caption{font-size:.77rem;color:var(--plum);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.first-instrument{padding:clamp(13px,2vw,28px)}
+.first-instrument svg{width:100%;max-width:540px;display:block;margin:auto}
+.first-instrument :focus-visible{outline-color:#fff8cc}
+.caption{color:#a9e5db;text-align:center;font-size:.72rem}
+.live{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button,input,select{min-height:42px;max-width:100%;font:inherit;cursor:pointer;border-radius:3px}
+select{background:#fffdf4;color:#162f43;padding:5px;border:none}
+input{accent-color:#184e70;width:100%;margin:-8px 0 4px}
+button{background:transparent;color:var(--blue);border:1px solid #8cabb9;padding:6px 11px}
+button:hover,button[aria-pressed=true]{background:#215572;color:white}
+
+output{font-weight:650;color:var(--plum)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:24px;margin:24px 0}
+.note{padding:4px 22px;border-left:3px solid #217060;background:#eff3ef;font-variant-numeric:tabular-nums}
+.note p:nth-child(2){font-weight:560}
+.sliderbox{padding:8px 0}
+.sliderbox label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;width:100%}
+table{width:100%;max-width:48em;border-collapse:collapse;margin:18px 0;table-layout:fixed;font-variant-numeric:tabular-nums}
+caption{text-align:left;color:var(--mute);font-size:.88rem;padding-bottom:8px}
+th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--rule)}
+thead{border-top:1px solid var(--ink)}
+tbody th{font-weight:550}
+
+
+footer{font-size:.83rem;padding:20px 0}
+@media screen{.ready .static{display:none}}
+@media screen and (max-width:1050px){.split{grid-template-columns:1fr;gap:12px}}
+@media screen and (max-width:760px){table{font-size:.87rem}td,th{padding:7px 3px}.note{padding:2px 12px}.rail .reset{font-size:.74rem;padding:5px 2px;width:100%;overflow-wrap:anywhere}}
+@media print{
+:root{--ink:#162232;--rule:#bbb;--plum:#722f22;--serif:Georgia,serif}
+body{font:11pt/1.4 Georgia,serif}
+header,.live,.skip,.paths-in,.rail,.paper-route{display:none!important}
+section{padding:14px 0}
+.split{display:block}
+table,.first-instrument,.note{break-inside:avoid}
+h1,h2,.kicker{break-after:avoid}
+.caption{text-align:left;color:#183d52}
+.first-instrument{padding:0}
+.first-instrument svg{width:86mm;margin:0;print-color-adjust:exact}
+a{color:inherit}
+.note{border-color:#222}
+}
+
+.live.account{display:block;padding:5px 18px}
+.live.adjust{display:block;align-self:start;min-width:0}
+.adjust label{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;font-weight:600}
+.adjust input{margin:4px 0}
+.presets{margin:16px 0}
+.first-instrument p:last-child{text-align:center;color:#eef6fd;font-size:.95rem;margin-bottom:0}
+@media print{.first-instrument p:last-child{color:#162232}.live.account,.live.adjust{display:none!important}}
+.days{display:grid;grid-template-columns: repeat(8,minmax(0,1fr));gap:6px;margin-bottom:18px}
+.days button{padding:7px 0;font-weight:650;line-height:1.2;border-radius:6px;min-width:0}
+.days button[aria-pressed=true]{background:#146358;color:white;border-color:#146358}
+.days button[aria-pressed=false]{background:#fff;color:#173144;border-color:#8597ac}
+.days button span{font-size:.85rem;display:block}
+.date-chart svg{max-width:100%;display:block;width:100%;background:#fbfaf6;border-radius:9px}
+.note.account strong{font-variant-numeric:tabular-nums}
+@media(max-width:540px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="hidden-runs-companion.pdf">Companion <span>PDF</span></a>
+   <a href="hidden-runs.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="One missing date"><span aria-hidden="true">01</span><b>One missing date</b></a>
+ <a href="#wordtest" title="Inspect a word"><span aria-hidden="true">02</span><b>Inspect a word</b></a>
+ <a href="#calendar" title="Choose dates"><span aria-hidden="true">03</span><b>Choose dates</b></a>
+ <a href="#weights" title="See the correction"><span aria-hidden="true">04</span><b>See the correction</b></a>
+ <a href="#thin" title="Skip observations"><span aria-hidden="true">05</span><b>Skip observations</b></a>
+ <a href="#runs" title="A long run"><span aria-hidden="true">06</span><b>A long run</b></a>
+ <a href="#limits" title="What is proved"><span aria-hidden="true">07</span><b>What is proved</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Absolute Shtuka Ω′ · Timing and extreme events</p>
+   <h1 id="title">Which date reveals a hidden bit?</h1>
+   <p class="standfirst">A source sends a report today, another tomorrow and a final one in three days. Two versions have the same pair readings and the same entropy on every calendar.</p>
+   <p class="guide-note">Start with days 0, 1 and 2. Now move the last date to day 3. One word has all its reports in view. Does this change the cost of keeping every reading high?</p>
+   <div class="paths-in"><a href="#calendar">Move a date</a><a href="#wordtest">Inspect the two rules</a></div>
+  </div>
+  <div class="first-instrument"><p class="caption">Delays 0, 1 and 3</p>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 270" role="img" aria-labelledby="picture-name picture-alt">
+<title id="picture-name">A completed word on days zero, one and three</title>
+<desc id="picture-alt">Three reports of the first word arrive in the selected columns. The other two words each miss a selected day. A row shares its input, a column shares its date.</desc>
+<rect width="500" height="270" fill="#fbfaf6" rx="11"/>
+<g font-family="system-ui,sans-serif" fill="#172e40" text-anchor="middle">
+<g transform="translate(133 0)"><rect x="-24" y="17" rx="9" width="48" height="208" fill="#d4efe8" stroke="#148476"/><text y="47" font-size="19" font-weight="650">0</text></g><g transform="translate(195 0)"><rect x="-24" y="17" rx="9" width="48" height="208" fill="#d4efe8" stroke="#148476"/><text y="47" font-size="19" font-weight="650">1</text></g><g transform="translate(257 0)"><rect x="-24" y="17" rx="9" width="48" height="208" fill="#f0efea" stroke="#e6e6df"/><text y="47" font-size="19" font-weight="650">2</text></g><g transform="translate(319 0)"><rect x="-24" y="17" rx="9" width="48" height="208" fill="#d4efe8" stroke="#148476"/><text y="47" font-size="19" font-weight="650">3</text></g><g transform="translate(381 0)"><rect x="-24" y="17" rx="9" width="48" height="208" fill="#f0efea" stroke="#e6e6df"/><text y="47" font-size="19" font-weight="650">4</text></g><g transform="translate(443 0)"><rect x="-24" y="17" rx="9" width="48" height="208" fill="#f0efea" stroke="#e6e6df"/><text y="47" font-size="19" font-weight="650">5</text></g>
+<text x="55" y="47" font-size="17">Day</text>
+<g transform="translate(0 81)"><text x="55" y="6" font-size="17">Word 0</text><path d="M133 0h186" stroke="#6e7d83" stroke-width="2.5"/><g transform="translate(133 0)"><circle r="19" fill="#126f64"/><text fill="#fff" font-weight="650" y="6" font-size="17">10</text></g><g transform="translate(195 0)"><circle r="19" fill="#126f64"/><text fill="#fff" font-weight="650" y="6" font-size="17">7</text></g><g transform="translate(319 0)"><circle r="19" fill="#126f64"/><text fill="#fff" font-weight="650" y="6" font-size="17">7</text></g></g><g transform="translate(0 135)"><text x="55" y="6" font-size="17">Word 1</text><path d="M195 0h186" stroke="#6e7d83" stroke-width="2.5"/><g transform="translate(195 0)"><circle r="19" fill="#126f64"/><text fill="#fff" font-weight="650" y="6" font-size="17">10</text></g><g transform="translate(257 0)"><circle r="19" fill="#677384"/><text fill="#fff" font-weight="650" y="6" font-size="17">7</text></g><g transform="translate(381 0)"><circle r="19" fill="#677384"/><text fill="#fff" font-weight="650" y="6" font-size="17">7</text></g></g><g transform="translate(0 189)"><text x="55" y="6" font-size="17">Word 2</text><path d="M257 0h186" stroke="#6e7d83" stroke-width="2.5"/><g transform="translate(257 0)"><circle r="19" fill="#677384"/><text fill="#fff" font-weight="650" y="6" font-size="17">10</text></g><g transform="translate(319 0)"><circle r="19" fill="#126f64"/><text fill="#fff" font-weight="650" y="6" font-size="17">7</text></g><g transform="translate(443 0)"><circle r="19" fill="#677384"/><text fill="#fff" font-weight="650" y="6" font-size="17">7</text></g></g>
+<text x="250" y="252" font-size="17">Only word 0 has all three reports selected</text>
+</g></svg>
+  <p>Numbers inside a report count bits. A row is a word. A column is a date. Green columns are observed.</p></div>
+ </div>
+</section>
+<section id="wordtest" tabindex="-1">
+ <h2>What is the hidden bit?</h2>
+ <p>Start with three independent bits a, b, c. The first two reports give bc and ac. The third reports ab in D, or (a ⊕ b)c in T. The sum ⊕ is modulo two. All three reports in T contain c. The first two together allow you to decode the third in either rule.</p>
+ <div class="split">
+  <div class="live adjust"><label for="word">Bits a, b, c <output id="wordval"></output></label><input type="range" min="0" max="7" step="1" value="6" id="word"><div class="presets"><button type="button" id="one">110</button> <button type="button" id="two">101</button></div></div>
+  <div class="note live account" aria-live="polite"><p id="block"></p><p id="linear"></p><p id="parity"></p></div>
+ </div>
+ <p>Add four fresh bits shared between reports one and two, four between one and three, and one private bit on each later report. The input has 13 independent bits. The new report sizes are 10, 7 and 7. Reports received on a single date come from different words.</p>
+</section>
+<section id="calendar" tabindex="-1">
+ <h2>Build an observation calendar</h2>
+ <p>Toggle any of eight dates. A filled dot means the report is observed. A green line joins all reports of a complete word. Only the five origins that could be complete are drawn. Other incoming reports still contribute to the price.</p>
+ <div class="live adjust">
+  <div class="days"><button id="day0" type="button" aria-pressed="true">Day 0<span></span></button><button id="day1" type="button" aria-pressed="true">Day 1<span></span></button><button id="day2" type="button" aria-pressed="false">Day 2<span></span></button><button id="day3" type="button" aria-pressed="true">Day 3<span></span></button><button id="day4" type="button" aria-pressed="false">Day 4<span></span></button><button id="day5" type="button" aria-pressed="false">Day 5<span></span></button><button id="day6" type="button" aria-pressed="false">Day 6<span></span></button><button id="day7" type="button" aria-pressed="false">Day 7<span></span></button></div>
+  <div class="presets"><button type="button" id="early">0, 1, 2</button> <button type="button" id="moved">0, 1, 3</button> <button type="button" id="reversed">0, 2, 3</button> <button type="button" id="overlap">Two full words</button> <button type="button" id="all">All dates</button> <button type="button" id="empty">Clear dates</button></div>
+ </div>
+ <div class="split">
+  <div class="live adjust date-chart">
+   <svg viewBox="0 0 425 208" role="img" aria-label="Observed reports by date and word. The complete list is displayed alongside." fill="#1e344a" font-family="system-ui" font-size="15"><text text-anchor="middle" x="65" y="22">0</text><text text-anchor="middle" x="112" y="22">1</text><text text-anchor="middle" x="159" y="22">2</text><text text-anchor="middle" x="206" y="22">3</text><text text-anchor="middle" x="253" y="22">4</text><text text-anchor="middle" x="300" y="22">5</text><text text-anchor="middle" x="347" y="22">6</text><text text-anchor="middle" x="394" y="22">7</text><g id="strips"></g></svg>
+  </div>
+  <div class="note live account" aria-live="polite"><p>Dates <strong id="dates"></strong></p><p id="occurrences"></p><p id="prices"></p><p><strong id="gap"></strong></p><p id="cap"></p></div>
+ </div>
+ <p>These are limiting costs at high levels. The dashboard uses the local iterative formula. The small calendar admits an independent exact check.</p>
+ <table><thead><tr><th>Calendar</th><th>Full words</th><th>Result</th></tr></thead><tbody>
+  <tr><td>0, 1, 2</td><td>None</td><td>Equal</td></tr>
+  <tr><td>0, 1, 3</td><td>0</td><td>636/275 vs 1200/527</td></tr>
+  <tr><td>0, 2, 3</td><td>None</td><td>Equal</td></tr>
+  <tr><td>0 through 4</td><td>0 and 1</td><td>Strict difference</td></tr>
+ </tbody></table>
+</section>
+<section id="weights" tabindex="-1">
+ <h2>Where do the prices separate?</h2>
+ <p>Try three nonnegative local weights. The water level h is the smaller of half their sum and the sum of the two smallest. Each weight v below h contributes v(h − v) to the correction. The whole word is normalized by 24.</p>
+ <div class="split"><div class="live adjust">
+  <label for="x">Central <output id="xval"></output></label><input type="range" min="0" max="8" step="1" value="1" id="x"><label for="y">Next day <output id="yval"></output></label><input type="range" min="0" max="8" step="1" value="1" id="y"><label for="z">Last report <output id="zval"></output></label><input type="range" min="0" max="8" step="1" value="1" id="z"><div class="presets"><button type="button" id="balanced">All equal</button> <button type="button" id="heavy">One heavy</button> <button type="button" id="missing">Missing role</button></div>
+ </div><div class="note live account" aria-live="polite"><p id="level"></p><p id="delta"></p><p id="scaled"></p></div></div>
+ <p>At 1, 1, 1 the correction is 1.5. At 5, 1, 1 it is 2. At 5, 1, 0 it vanishes. These are probes of one word. The calendar above optimizes its own weights across all dates at once.</p>
+</section>
+<section id="thin" tabindex="-1">
+ <h2>What if many dates are missing?</h2>
+ <p>Keep each of eight dates with probability p. Average the 256 calendar gaps with their exact selection probabilities and divide by the expected number of dates, 8p. This finite experiment has five possible complete words.</p>
+ <div class="split"><div class="live adjust">
+  <label for="prob">Retention p <output id="pval"></output></label><input type="range" min="1" max="100" step="1" value="10" id="prob"><div class="presets"><button type="button" id="low">1%</button> <button type="button" id="mid">20%</button> <button type="button" id="full">100%</button></div>
+ </div><div class="note live account" aria-live="polite"><p id="mean"></p><p id="divided"></p><p id="leading"></p></div></div>
+ <p>As p shrinks, divide the result by p². It approaches five eighths of the three-date gap. On a growing interval the boundary loss disappears and the coefficient becomes the full three-date gap. The article also proves a small-density law at a fixed sufficiently high level.</p>
+</section>
+<section id="runs" tabindex="-1">
+ <h2>Change the number of reports</h2>
+ <p>This new experiment uses complete long intervals and a single pattern with r reports. The limit depends on r and the word design. Date spacing affects the finite calendars above.</p>
+ <div class="split"><div class="live adjust"><label for="r">Reports r <output id="rval"></output></label><input type="range" min="3" max="24" step="1" value="3" id="r"><div class="presets"><button type="button" id="small">Three reports</button> <button type="button" id="large">Twelve reports</button></div></div><div class="note live account" aria-live="polite"><p id="ledger"></p><p id="runD"></p><p id="runT"></p><p id="runGap"></p></div></div>
+ <p>With three reports the per-date cost is 12/23 in D and 48/95 in T. The difference becomes small as r grows. Matching entropies and pair scores does not force the same long-run price.</p>
+</section>
+<section id="limits" tabindex="-1">
+ <h2>What is being tested?</h2>
+ <p>In the Absolute Shtuka Ω′ a report marks a normal score. A high reading gives an upper subspace. The cost measures the leading decay of the rank of their intersection as the level increases. This calculation needs no scalar joint Gaussian law. Such a law on the dates would give equal prices.</p>
+ <p>Displayed decimals are approximate. A complete word can already be identified by a shared bit in the raw data. This test concerns the marked price. It makes no inference guarantee for noisy samples.</p>
+ <p><a href="hidden-runs-companion.pdf#page=2">Work the example</a> · <a href="hidden-runs.pdf#page=4">Detection</a> · <a href="hidden-runs.pdf#page=5">Factorization</a> · <a href="hidden-runs.pdf#page=4">Uniform comparison</a> · <a href="hidden-runs.pdf#page=13">Thinning</a> · <a href="src/lean/results.csv">Formal index</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>"use strict";
+const Dates=(()=>{
+  function water(a,b,c) {
+    const v=a+b+c, h=Math.min(v/2,v-Math.max(a,b,c));
+    return {h,delta:[a,b,c].reduce((u,q)=>u+q*Math.max(0,h-q),0)};
+  }
+  const marked=(m,j)=>Boolean(m & (1<<j));
+  const dates=m=>Array.from({length:8},(_,i)=>i).filter(i=>marked(m,i));
+  const occurrences=m=>[0,1,2,3,4].filter(i=>(m & (11<<i))===(11<<i));
+  const menu=new Map();
+  function analyse(m){
+    if(menu.has(m))return menu.get(m);
+    const rows=dates(m),heads=occurrences(m);
+    function optimum(withEdges) {
+      let x=Array(8).fill(0);
+      for(let n=0;n<480;n+=1){
+        const y=x.slice();
+        for(const i of rows){
+          for(const j of rows){
+            const k=Math.abs(i-j);
+            if(k>=1&&k<=3)y[i]+=x[j]*(k===2?1:5)/24;
+          }
+        }
+        if(withEdges){
+          for(const i of heads){
+            const h=water(x[i],x[i+1],x[i+3]).h;
+            for(const j of [i,i+1,i+3])y[j]+=Math.max(0,h-x[j])/24;
+          }
+        }
+        let change=0;
+        for(const i of rows){
+          const z=Math.max(0,x[i]+(16/17)*(1-y[i]));
+          change=Math.max(change,Math.abs(x[i]-z));
+          x[i]=z;
+        }
+        if(change<1e-13)break;
+      }
+      return x.reduce((a,b)=>a+b,0);
+    }
+    const d=optimum(false),t=optimum(true);
+    const answer={d,t,gap:d-t,rows,heads};
+    menu.set(m,answer);
+    return answer;
+  }
+  function thinning(p){
+    let total=0;
+    for(let m=1;m<256;m+=1){
+      const {rows,gap}=analyse(m);
+      if(gap>0)total+=gap*p**(rows.length-1)*(1-p)**(8-rows.length)/8;
+    }
+    return total;
+  }
+  function runs(r){
+    const H=(r-1)*(r*r+3),d=(2*r*r+5)/(r*r+3);
+    return {H,bits:r+(r-1)*(r+1+r*r-3*r+1),d:1/d,t:1/(d+r/((r-1)*H))};
+  }
+  return {water,analyse,thinning,runs,marked};
+})();
+</script>
+<script>"use strict";
+(() => {
+  const get=id=>document.getElementById(id);
+  const text=(id,value)=>{get(id).textContent=String(value);};
+  const initial={"mask":11,"word":6,"x":1,"y":1,"z":1,"prob":10,"r":3};
+  const version="calendar-1";
+  const valid=s=>s && s.v===version && (["mask","word","x","y","z","prob","r"].every((k,i)=>Number.isInteger(s[k])&&s[k]>=[0,0,0,0,0,1,3][i]&&s[k]<=[255,7,8,8,8,100,24][i]));
+  let current, committed;
+  
+  function render(state) {
+    current=state;
+    for(const k of ["word","x","y","z","prob","r"])get(k).value=state[k];
+    const [a,b,c]=[2,1,0].map(j=>(state.word>>j)&1);
+    text("wordval",""+a+b+c);
+    text("block","First two reports · "+b+c+"  and  "+a+c);
+    text("linear","Final report in D · "+a+b);
+    text("parity","Final report in T · "+(a^b)+c+"   (common bit "+c+")");
+    const {d,t,gap,heads,rows}=Dates.analyse(state.mask),f=v=>v.toFixed(7);
+    const active=j=>Dates.marked(state.mask,j);
+    for(let j=0;j<8;j+=1){
+      const k=get("day"+j);k.setAttribute("aria-pressed",String(active(j)));
+      k.querySelector("span").textContent=active(j)?"In":"Out";
+    }
+    let parts="";
+    for(let i=0;i<5;i+=1){
+      const y=50+i*32;
+      parts+='<text x="16" y="'+(y+5)+'">W'+i+'</text><line x1="'+(65+47*i)+'" x2="'+(206+47*i)+'" y1="'+y+'" y2="'+y+'" stroke="'+(heads.includes(i)?"#126f64":"#a1afbf")+'" stroke-width="3"/>';
+      for(const j of [i,i+1,i+3]){
+        const x=65+j*47;
+        parts+='<circle cx="'+x+'" cy="'+y+'" r="10" stroke="#225370" fill="'+(active(j)?(heads.includes(i)?"#126f64":"#315f8b"):"#fff")+'"/>';
+      }
+    }
+    get("strips").innerHTML=parts;
+    text("dates",rows.length?rows.join(", "):"Empty");
+    text("occurrences",heads.length?"Complete words · "+heads.join(", "):"No complete word. Exact recoding.");
+    text("prices","D  "+f(d)+"    ·    T  "+f(t));
+    text("gap","Difference "+f(gap));
+    text("cap","Count bounds ["+f(heads.length*5/(16*144*9.5))+", "+f(heads.length/16)+"].");
+    const w=Dates.water(state.x,state.y,state.z);
+    for(const k of ["x","y","z"])text(k+"val",state[k]);
+    text("level","Water level "+w.h.toFixed(2));
+    text("delta","Local correction "+w.delta.toFixed(2)+" before normalization.");
+    text("scaled","Added square cost "+f(w.delta/24)+".");
+    const p=state.prob/100, v=Dates.thinning(p), lead=5/8*(636/275-1200/527);
+    text("pval",p.toFixed(2));
+    text("mean","Expected gap per expected date "+v.toFixed(9));
+    text("divided","Divide by p² · "+f(v/p**2));
+    text("leading","Eight-date limiting coefficient "+f(lead)+".");
+    const u=Dates.runs(state.r);
+    text("rval",state.r);text("ledger",u.bits+" independent input bits. "+u.H+" reported bits on a date.");
+    text("runD","D  "+f(u.d));text("runT","T  "+f(u.t));text("runGap","Difference "+(u.d-u.t).toFixed(9));
+  }
+  function update(change,save=true) {
+    const next={...current,...change,v:version};
+    if(!valid(next))return;
+    if(save&&JSON.stringify(next)!==JSON.stringify(committed)){
+      history.pushState(next,"",location.href);committed=next;
+    }
+    render(next);
+  }
+  function slider(id,key=id){
+    get(id).oninput=e=>update({[key]:e.target.valueAsNumber},false);
+    get(id).onchange=e=>update({[key]:e.target.valueAsNumber});
+  }
+  function restore(state){
+    const data=valid(state)?state:committed??{...initial,v:version};
+    if(!valid(state))history.replaceState(data,"",location.href);
+    committed=data;render(data);
+  }
+  for(const k of ["word","x","y","z","prob","r"])slider(k);
+  for(let i=0;i<8;i+=1)get("day"+i).onclick=()=>update({mask:current.mask^(1<<i)});
+  const actions={"one":{"word":6},"two":{"word":5},"early":{"mask":7},"moved":{"mask":11},"reversed":{"mask":13},"overlap":{"mask":31},"empty":{"mask":0},"all":{"mask":255},"balanced":{"x":1,"y":1,"z":1},"heavy":{"x":5,"y":1,"z":1},"missing":{"x":5,"y":1,"z":0},"low":{"prob":1},"mid":{"prob":20},"full":{"prob":100},"small":{"r":3},"large":{"r":12}};
+  for(const [id,change] of Object.entries(actions))get(id).onclick=()=>update(change);
+  document.querySelector(".rail .reset").onclick=()=>update(initial);
+  restore(history.state);
+  window.addEventListener("popstate",e=>restore(e.state));
+  
+  document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

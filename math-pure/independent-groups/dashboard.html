@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MTLArYPlQziOxAnLItyhvLzv1HQcNZOIHd5fNAynSrU=' 'sha256-l+1ay31MnpDAB9hfM7eLD4yLjTYlbhQfknfHBNB8AiI='; style-src 'sha256-L1VDESBygbvh892UZPNAtaCIj8c/DgQ0ttxJUQir8eY='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Can Many Small Tests Beat One Shared Reference? · Reader Lab</title>
+<style>*{box-sizing:border-box}
+[hidden],html:not(.ready) .live{display:none!important}
+body,h1,h2,p{margin:0}
+body{font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+.skip{position:absolute;left:12px;top:-99px;background:white}
+.skip:focus{top:8px}
+:focus-visible{outline:3px solid #b45330;outline-offset:3px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+h2{font:normal clamp(1.7rem,3vw,2.45rem)/1.15 var(--serif);letter-spacing:-.02em}
+p{max-width:74ch;margin:14px 0}
+.kicker,.caption{font-size:.77rem;color:var(--plum);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.first-instrument{padding:clamp(13px,2vw,28px)}
+.first-instrument svg{width:100%;max-width:540px;display:block;margin:auto}
+.first-instrument :focus-visible{outline-color:#fff8cc}
+.caption{color:#a9e5db;text-align:center;font-size:.72rem}
+.live{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button,input,select{min-height:42px;max-width:100%;font:inherit;cursor:pointer;border-radius:3px}
+select{background:#fffdf4;color:#162f43;padding:5px;border:none}
+input{accent-color:#184e70;width:100%;margin:-8px 0 4px}
+button{background:transparent;color:var(--blue);border:1px solid #8cabb9;padding:6px 11px}
+button:hover,button[aria-pressed=true]{background:#215572;color:white}
+
+output{font-weight:650;color:var(--plum)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:24px;margin:24px 0}
+.note{padding:4px 22px;border-left:3px solid #217060;background:#eff3ef;font-variant-numeric:tabular-nums}
+.note p:nth-child(2){font-weight:560}
+.sliderbox{padding:8px 0}
+.sliderbox label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;width:100%}
+table{width:100%;max-width:48em;border-collapse:collapse;margin:18px 0;table-layout:fixed;font-variant-numeric:tabular-nums}
+caption{text-align:left;color:var(--mute);font-size:.88rem;padding-bottom:8px}
+th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--rule)}
+thead{border-top:1px solid var(--ink)}
+tbody th{font-weight:550}
+
+
+footer{font-size:.83rem;padding:20px 0}
+@media screen{.ready .static{display:none}}
+@media screen and (max-width:1050px){.split{grid-template-columns:1fr;gap:12px}}
+@media screen and (max-width:760px){table{font-size:.87rem}td,th{padding:7px 3px}.note{padding:2px 12px}.rail .reset{font-size:.74rem;padding:5px 2px;width:100%;overflow-wrap:anywhere}}
+@media print{
+:root{--ink:#162232;--rule:#bbb;--plum:#722f22;--serif:Georgia,serif}
+body{font:11pt/1.4 Georgia,serif}
+header,.live,.skip,.paths-in,.rail,.paper-route{display:none!important}
+section{padding:14px 0}
+.split{display:block}
+table,.first-instrument,.note{break-inside:avoid}
+h1,h2,.kicker{break-after:avoid}
+.caption{text-align:left;color:#183d52}
+.first-instrument{padding:0}
+.first-instrument svg{width:86mm;margin:0;print-color-adjust:exact}
+a{color:inherit}
+.note{border-color:#222}
+}
+
+.live.account{display:block;padding:5px 18px}
+.live.adjust{display:block;align-self:start;min-width:0}
+.adjust label{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;font-weight:600}
+.adjust input{margin:4px 0}
+.presets{margin:16px 0}
+.first-instrument p:last-child{text-align:center;color:#eef6fd;font-size:.95rem;margin-bottom:0}
+@media print{.first-instrument p:last-child{color:#162232}.live.account,.live.adjust{display:none!important}}
+.sample8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem}.sample8 button{border:1px solid #416883;background:white;color:#163048;border-radius:.18rem;line-height:1.65;cursor:pointer;font:inherit;font-variant-numeric:tabular-nums}.sample8 button[aria-pressed=true]{background:#15374b;color:white;border:2px solid #15374b}.sample8 button:hover{outline:2px solid #236e70}.sample8 b{font-size:.82rem;display:block}.sample8 button:disabled{opacity:.95;cursor:default}.account p{font-variant-numeric:tabular-nums}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="independent-groups-companion.pdf">Companion <span>PDF</span></a>
+   <a href="independent-groups.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Three bits and a fourth"><span aria-hidden="true">01</span><b>Three bits and a fourth</b></a>
+ <a href="#triple" title="Cover a column"><span aria-hidden="true">02</span><b>Cover a column</b></a>
+ <a href="#message" title="Choose a message"><span aria-hidden="true">03</span><b>Choose a message</b></a>
+ <a href="#cover" title="Split a bill"><span aria-hidden="true">04</span><b>Split a bill</b></a>
+ <a href="#angle" title="Change the angle"><span aria-hidden="true">05</span><b>Change the angle</b></a>
+ <a href="#limits" title="What transfers"><span aria-hidden="true">06</span><b>What transfers</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening"><div class="opening-copy">
+ <p class="kicker">Absolute Shtuka Ω′ · Limited independence</p><h1 id="title">Who chose the fourth bit?</h1>
+ <p class="standfirst">Toss three fair coins. Write 1 for heads, 0 for tails. Add a fourth answer, 1 if the number of heads is odd and 0 otherwise. Cover any column. Can the other three tell you what you covered?</p><p class="guide-note">All eight triples occur once. Check the first row. Changing just its last bit would give 0001. That ninth row cannot be added while keeping the rule.</p>
+ <div class="paths-in"><a href="#triple">Cover a column</a><a href="#message">Choose a message</a></div></div>
+ <div class="first-instrument"><p class="caption">Fixed example · eight equally likely rows</p>
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 454 292" role="img" aria-labelledby="picture-name picture-alt">
+<title id="picture-name">Eight rows, four answers</title>
+<desc id="picture-alt">The triples from 000 to 111 occur once each. Their last column is 0, 1, 1, 0, 1, 0, 0, 1 in order.</desc>
+<rect width="454" height="292" rx="9" fill="#15374b"/>
+<text x="22" y="31" fill="#fff" font-family="system-ui,sans-serif" font-size="17" text-anchor="start">Three free answers</text><text x="334" y="31" fill="#ffcd8c" font-family="system-ui,sans-serif" font-size="17" text-anchor="start">Parity</text><rect x="28" y="44" width="76" height="25" rx="4" fill="#284e63" /><text x="66" y="63" fill="#fff" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">0</text><rect x="122" y="44" width="76" height="25" rx="4" fill="#284e63" /><text x="160" y="63" fill="#fff" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">0</text><rect x="216" y="44" width="76" height="25" rx="4" fill="#284e63" /><text x="254" y="63" fill="#fff" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">0</text><rect x="334" y="44" width="76" height="25" rx="4" fill="#58452f" /><text x="372" y="63" fill="#fff" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">0</text><rect x="28" y="74" width="76" height="25" rx="4" fill="#284e63" /><text x="66" y="93" fill="#fff" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">0</text><rect x="122" y="74" width="76" height="25" rx="4" fill="#284e63" /><text x="160" y="93" fill="#fff" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">0</text><rect x="216" y="74" width="76" height="25" rx="4" fill="#a9ece1" /><text x="254" y="93" fill="#142f40" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">1</text><rect x="334" y="74" width="76" height="25" rx="4" fill="#f9c57e" /><text x="372" y="93" fill="#142f40" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">1</text><rect x="28" y="104" width="76" height="25" rx="4" fill="#284e63" /><text x="66" y="123" fill="#fff" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">0</text><rect x="122" y="104" width="76" height="25" rx="4" fill="#a9ece1" /><text x="160" y="123" fill="#142f40" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">1</text><rect x="216" y="104" width="76" height="25" rx="4" fill="#284e63" /><text x="254" y="123" fill="#fff" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">0</text><rect x="334" y="104" width="76" height="25" rx="4" fill="#f9c57e" /><text x="372" y="123" fill="#142f40" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">1</text><rect x="28" y="134" width="76" height="25" rx="4" fill="#284e63" /><text x="66" y="153" fill="#fff" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">0</text><rect x="122" y="134" width="76" height="25" rx="4" fill="#a9ece1" /><text x="160" y="153" fill="#142f40" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">1</text><rect x="216" y="134" width="76" height="25" rx="4" fill="#a9ece1" /><text x="254" y="153" fill="#142f40" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">1</text><rect x="334" y="134" width="76" height="25" rx="4" fill="#58452f" /><text x="372" y="153" fill="#fff" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">0</text><rect x="28" y="164" width="76" height="25" rx="4" fill="#a9ece1" /><text x="66" y="183" fill="#142f40" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">1</text><rect x="122" y="164" width="76" height="25" rx="4" fill="#284e63" /><text x="160" y="183" fill="#fff" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">0</text><rect x="216" y="164" width="76" height="25" rx="4" fill="#284e63" /><text x="254" y="183" fill="#fff" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">0</text><rect x="334" y="164" width="76" height="25" rx="4" fill="#f9c57e" /><text x="372" y="183" fill="#142f40" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">1</text><rect x="28" y="194" width="76" height="25" rx="4" fill="#a9ece1" /><text x="66" y="213" fill="#142f40" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">1</text><rect x="122" y="194" width="76" height="25" rx="4" fill="#284e63" /><text x="160" y="213" fill="#fff" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">0</text><rect x="216" y="194" width="76" height="25" rx="4" fill="#a9ece1" /><text x="254" y="213" fill="#142f40" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">1</text><rect x="334" y="194" width="76" height="25" rx="4" fill="#58452f" /><text x="372" y="213" fill="#fff" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">0</text><rect x="28" y="224" width="76" height="25" rx="4" fill="#a9ece1" /><text x="66" y="243" fill="#142f40" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">1</text><rect x="122" y="224" width="76" height="25" rx="4" fill="#a9ece1" /><text x="160" y="243" fill="#142f40" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">1</text><rect x="216" y="224" width="76" height="25" rx="4" fill="#284e63" /><text x="254" y="243" fill="#fff" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">0</text><rect x="334" y="224" width="76" height="25" rx="4" fill="#58452f" /><text x="372" y="243" fill="#fff" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">0</text><rect x="28" y="254" width="76" height="25" rx="4" fill="#a9ece1" /><text x="66" y="273" fill="#142f40" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">1</text><rect x="122" y="254" width="76" height="25" rx="4" fill="#a9ece1" /><text x="160" y="273" fill="#142f40" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">1</text><rect x="216" y="254" width="76" height="25" rx="4" fill="#a9ece1" /><text x="254" y="273" fill="#142f40" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">1</text><rect x="334" y="254" width="76" height="25" rx="4" fill="#f9c57e" /><text x="372" y="273" fill="#142f40" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle">1</text>
+</svg>
+ <p>The orange column is determined by the three blue columns. Every three columns look completely independent.</p></div>
+ </div>
+</section>
+<section id="triple" tabindex="-1">
+ <h2>Where did the fourth answer go?</h2>
+ <p>Choose an original row, counting from zero. Hide any one column. The other three have to contain the right number of ones to make the total even. Predict the missing digit.</p><div class="split"><div class="live adjust"><label for="row">Original row <output id="rowVal">5</output></label><input type="range" id="row" min="0" max="7" step="1" value="5"><label for="hidden">Hidden column <output id="hiddenVal">4</output></label><input type="range" id="hidden" min="1" max="4" step="1" value="4"><div class="presets"><button type="button" id="blank">Hide the first</button> <button type="button" id="flip">Change the input</button> <button type="button" id="missing">Try 0001</button></div></div><div class="live note account" aria-live="polite"><p id="shown"></p><p id="solved"></p><p id="reject"></p></div></div><p>When you try 0001, keep its first three digits. The proposed last digit is 1. The parity equation forces 0. This is how every triple can look independent while all four answers together fail that test.</p>
+</section>
+<section id="message" tabindex="-1">
+ <h2>What can one short message reveal?</h2>
+ <p>Use those same eight inputs. Alongside the three coins and their parity there are three more questions, one for each pair of coins. Each asks whether that pair differs. The resulting seven bits are independent in pairs.</p><p>Send a single yes or no message, telling us whether the input belongs to your selection. Choose at least one row. Read the update after <em>yes</em>, then compare the average over both replies. An input is written in coin order, with the first coin listed first.</p><div class="split"><div class="live adjust"><input id="mask" value="1" type="hidden"><span hidden id="maskVal"></span><div id="selections" class="sample8" aria-label="Message includes these coin triples"></div><div class="presets"><button type="button" id="one">Only 000</button> <button type="button" id="four">First coin is 0</button> <button type="button" id="even">Even parity</button> <button type="button" id="all">All rows</button></div><label for="chart">Use 0 for four questions, 1 for seven <output id="chartVal">1</output></label><input type="range" id="chart" min="0" max="1" step="1" value="1"></div><div class="live note account" aria-live="polite"><p id="chance"></p><p id="bias"></p><p id="energy"></p><p id="info"></p><p id="limit"></p><p id="mean"></p></div></div><table><caption>Fixed check for seven questions</caption><thead><tr><th>Selected</th><th>Probability</th><th>Squared bias sum</th><th>Bits gained</th></tr></thead><tbody><tr><td>Only 000</td><td>1/8</td><td>7</td><td>7</td></tr><tr><td>First coin 0</td><td>1/2</td><td>1</td><td>1</td></tr><tr><td>All rows</td><td>1</td><td>0</td><td>0</td></tr></tbody></table><p>Use the first coin condition. That answer is certain. The other six stay fair. For a general selection count ones in each column, divide by the number of selected rows, double and subtract one. Square those biases and add. Their sum is at most 8 divided by the number selected, minus one. For seven questions it is exactly that number. A second bound controls the sum of changes in individual information. One rare yes can reveal many bits. The probability of that yes still matters in the average.</p>
+</section>
+<section id="cover" tabindex="-1">
+ <h2>Does a fractional bill help?</h2>
+ <p>For a rank calculation in Ω′, associate a rare cut of size 1/4 to each question in the four-bit experiment. Buy an independent reference of size h. A question misses it on a part of size (1 − h)/4. A group pays h plus the separate misses.</p><div class="split"><div class="live adjust"><label for="cut">Reference in sixteenths <output id="cutVal">4</output></label><input type="range" id="cut" min="1" max="15" step="1" value="4"><div class="presets"><button type="button" id="half">Try one half</button> <button type="button" id="small">Try one sixteenth</button></div></div><div class="live note account" aria-live="polite"><p id="missed"></p><p id="shared"></p><p id="triples"></p><p id="charge"></p></div></div><p>Each question lies in three of the four triples. Pay only one third of each triple bill and all questions are covered. At h = 1/4 the miss is 3/16, so the two bills are 1 and 13/12. The extra twelfth pays for the reference. The exercise changes one independent reference size. In the theorem every group may choose its own correlated reference and its own size.</p>
+</section>
+<section id="angle" tabindex="-1">
+ <h2>How low can the reference price fall?</h2>
+ <p>Independence on each k-set bounds the sum of squared positive correlations with a common reference by one on that set. An equal allocation gives correlation 1/√k. Here the input is a genuine correlation, not its square. The calculator lets you move above this value to test the restriction.</p><div class="split"><div class="live adjust"><label for="length">List length <output id="lengthVal">1000</output></label><input type="range" id="length" min="4" max="10000" step="1" value="1000"><label for="order">Independence order <output id="orderVal">3</output></label><input type="range" id="order" min="2" max="4" step="1" value="3"><label for="percent">Correlation in percent <output id="percentVal">50</output></label><input type="range" id="percent" min="0" max="100" step="1" value="50"><div class="presets"><button type="button" id="perfect">Perfect alignment</button> <button type="button" id="free">Zero correlation</button> <button type="button" id="critical">One long list</button></div></div><div class="live note account" aria-live="polite"><p id="allowed"></p><p id="threshold"></p><p id="optimum"></p><p id="actual"></p><p id="endpoint"></p></div></div><table><caption>Hand check at length four</caption><thead><tr><th>Correlation</th><th>Best price for this angle</th><th>Equal allocation</th></tr></thead><tbody><tr><td>0</td><td>1</td><td>Allowed</td></tr><tr><td>1/2</td><td>Use the integral</td><td>Allowed up to order four</td></tr><tr><td>1</td><td>1/4</td><td>Excluded for a group of two</td></tr></tbody></table><p>At perfect alignment, using the same threshold leaves no missed event. The reference still costs 1/n. The reverse integral starts there. The display uses numerical integration and rounds the price. Passing the angle test alone gives no construction of a list. The sharp optimality result applies for sufficiently large n.</p>
+</section>
+<section id="limits" tabindex="-1">
+ <h2>A bound that travels between fields</h2>
+ <p>A claim about the rank of a sum leads to a question about ordinary finite messages. If an answer tuple is changed by conditioning, the average change in its separate distributions is limited by how much the new law can amplify any old atom. This is a statement about classical probability. Back in the geometry, it controls all intermediate levels of a reference path.</p><p>A certificate pays an upper bound on the join. Even the best certificate can cost more than the actual join. The four-bit worksheet does not assert optimality at length four.</p><p><a href="independent-groups-companion.pdf#page=1">The coins</a> · <a href="independent-groups.pdf#page=3">Payment</a> · <a href="independent-groups.pdf#page=4">Optimal reference</a> · <a href="independent-groups.pdf#page=9">A changed law</a> · <a href="independent-groups.pdf#page=3">Perfect angle</a> · <a href="independent-groups.pdf#page=11">Strict separation</a> · <a href="src/lean/README.md">Formal scope</a> · <a href="src/lean/results.csv">Lean index</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>"use strict";
+const Answers=(()=>{
+ const enter=x=>[x&1,(x>>1)&1,(x>>2)&1];
+ function row(x,m){
+   const [a,b,c]=enter(x);
+   return m===4?[a,b,c,a^b^c]:[a,b,a^b,c,a^c,b^c,a^b^c];
+ }
+ function event(mask,m){
+   const total=Array(m).fill(0);
+   let count=0,energy=0,information=0;
+   for(let x=0;x<8;x++)if(mask&(1<<x)){
+     row(x,m).forEach((v,i)=>{total[i]+=v});count++;
+   }
+   if(!count)throw Error("Choose one or more inputs");
+   for(let k of total){
+     energy+=(2*k-count)**2;
+     for(let t of [k,count-k])if(t)information+=t/count*Math.log2(2*t/count);
+   }
+   return {count,total,energy,information};
+ }
+ const phi=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);
+ function integrate(f,a,b,m=128){
+   const h=(b-a)/m;
+   let sum=f(a)+f(b);
+   for(let i=1;i<m;i++)sum+=(i%2?4:2)*f(a+i*h);
+   return h*sum/3;
+ }
+ function threshold(n){
+   let lo=0,hi=6;
+   for(let i=0;i<42;i++){
+     let mid=(hi+lo)/2;
+     if(integrate(phi,mid,12,512)>1/n)lo=mid;else hi=mid;
+   }
+   return (lo+hi)/2;
+ }
+ function price(n,r,t=threshold(n)){
+   return 1/n+n*phi(t)*integrate(u=>phi(t*Math.tan(u/2)),Math.asin(r),Math.PI/2,256);
+ }
+ return {enter,row,event,threshold,price};
+})();
+</script>
+<script>"use strict";
+(() => {
+  const get=id=>document.getElementById(id);
+  const text=(id,value)=>{get(id).textContent=String(value);};
+  const initial={"row":5,"hidden":4,"mask":1,"chart":1,"cut":4,"length":1000,"order":3,"percent":50};
+  const version="ig2";
+  const valid=s=>s && s.v===version && (Object.entries(bounds).every(([k,[a,b]])=>Number.isInteger(s[k])&&s[k]>=a&&s[k]<=b));
+  let current, committed;
+  const bounds={"row":[0,7],"hidden":[1,4],"mask":[1,255],"chart":[0,1],"cut":[1,15],"length":[4,10000],"order":[2,4],"percent":[0,100]};
+
+  function render(state) {
+    current=state;
+    for(const k of Object.keys(initial)){get(k).value=state[k];text(k+"Val",state[k]);}
+
+ const {mask,chart,row,hidden,cut,length:n,order:k,percent}=state;
+ const reorder=[0,4,2,6,1,5,3,7], ans=Answers.row(reorder[row],4);
+ text("shown",ans.map((v,j)=>j===hidden-1?"?":v).join("   "));
+ text("solved","Missing digit "+ans[hidden-1]+" · completed row "+ans.join(""));
+ text("reject","The alternative "+ans.map((v,j)=>j===hidden-1?1-v:v).join("")+" has odd parity and is absent.");
+ for(const j of reorder){
+   const el=get("coin"+j),on=!!(mask&(1<<j));
+   el.setAttribute("aria-pressed",String(on));el.disabled=mask===(1<<j);
+   el.querySelector("b").textContent=on?"IN":"OUT";
+ }
+ const m=chart?7:4,obs=Answers.event(mask,m),s=obs.count;
+ text("chance",m+" questions · yes on "+s+" of 8 rows");
+ text("bias","Ones by column · "+obs.total.join(", "));
+ text("energy","Sum of squared biases · "+obs.energy+" / "+s*s+" ≈ "+(obs.energy/s**2).toFixed(4)+" ≤ "+(8/s-1).toFixed(4));
+ text("info","Sum of marginal divergences ≈ "+obs.information.toFixed(4)+" bits");
+ text("limit","Upper bound ≈ "+(m*Math.log2(8/s)/3).toFixed(4)+" bits from the log of the eight-row bound.");
+ const h=cut/16,w=(1-h)/4;
+ text("missed","One miss · "+(16-cut)+"/64");
+ text("shared","One group · "+(h+4*w).toFixed(4));
+ text("triples","Weighted triples ≈ "+(4*(h+3*w)/3).toFixed(4));
+ text("charge","Extra payment · "+cut+"/48");
+ const t=Answers.threshold(n),rho=percent/100,v=1/Math.sqrt(k);
+ text("allowed",(k*percent*percent<=10000?"Passes":"Fails")+" the angle test · "+k+" × "+rho.toFixed(2)+"² = "+(k*rho*rho).toFixed(4));
+ text("threshold","Main threshold ≈ "+t.toFixed(5)+" · reference threshold ≈ "+(t*rho/(1+Math.sqrt(1-rho*rho))).toFixed(5));
+ text("optimum","At 1/√"+k+" the price is approximately "+Answers.price(n,v,t).toFixed(6));
+ text("actual","Price at your angle ≈ "+Answers.price(n,rho,t).toFixed(6));
+ text("endpoint","Endpoint 1/"+n+" ≈ "+(1/n).toFixed(6));const average=(s*obs.information+(s<8?(8-s)*Answers.event(255-mask,m).information:0))/8;
+ text("mean","Mean over yes and no ≈ "+average.toFixed(4)+" bits summed over the questions. A two-answer message gives at most 1 bit here.");
+  }
+  function update(change,save=true) {
+    const next={...current,...change,v:version};
+    if(!valid(next))return;
+    if(save&&JSON.stringify(next)!==JSON.stringify(committed)){
+      history.pushState(next,"",location.href);committed=next;
+    }
+    render(next);
+  }
+  function slider(id,key=id){
+    get(id).oninput=e=>update({[key]:e.target.valueAsNumber},false);
+    get(id).onchange=e=>update({[key]:e.target.valueAsNumber});
+  }
+  function restore(state){
+    const data=valid(state)?state:committed??{...initial,v:version};
+    if(!valid(state))history.replaceState(data,"",location.href);
+    committed=data;render(data);
+  }
+  Object.keys(initial).forEach(k=>slider(k));
+
+ for(const i of [0,4,2,6,1,5,3,7]){
+   let el=document.createElement('button');el.id="coin"+i;el.type="button";
+   el.textContent=Answers.enter(i).join("");el.append(document.createElement("b"));
+   el.onclick=()=>update({mask:current.mask^(1<<i)});
+   get("selections").append(el);
+ }
+  const actions={"blank":{"hidden":1},"flip":{"row":3},"missing":{"row":0,"hidden":4},"one":{"mask":1},"four":{"mask":85},"even":{"mask":105},"all":{"mask":255},"half":{"cut":8},"small":{"cut":1},"perfect":{"percent":100},"free":{"percent":0},"critical":{"length":10000,"order":4,"percent":50}};
+  for(const [id,change] of Object.entries(actions))get(id).onclick=()=>update(change);
+  document.querySelector(".rail .reset").onclick=()=>update(initial);
+  restore(history.state);
+  window.addEventListener("popstate",e=>restore(e.state));
+  
+  document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

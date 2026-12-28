@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Can You Tell When the Lights Stop? · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="finite-marks-companion.pdf">Companion <span>PDF</span></a>
+   <a href="finite-marks.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="The meter"><span aria-hidden="true">01</span><b>The meter</b></a>
+ <a href="#lamps" title="Match two rows"><span aria-hidden="true">02</span><b>Match two rows</b></a>
+ <a href="#bands" title="Keep a tail"><span aria-hidden="true">03</span><b>Keep a tail</b></a>
+ <a href="#survive" title="Keep a record"><span aria-hidden="true">04</span><b>Keep a record</b></a>
+ <a href="#primes" title="Change primes"><span aria-hidden="true">05</span><b>Change primes</b></a>
+ <a href="#chance" title="Pay for a seed"><span aria-hidden="true">06</span><b>Pay for a seed</b></a>
+ <a href="#limits" title="Order of limits"><span aria-hidden="true">07</span><b>Order of limits</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening"><div class="opening-copy">
+ <p class="kicker">Absolute Shtuka Ω′ · What a reading misses</p><h1 id="title">Is there a last lit lamp?</h1>
+ <p class="standfirst">A meter adds the light from a long row of lamps. Each lamp has half the weight of the previous one. Can the reading tell you whether the lamps eventually stay dark?</p><p class="guide-note">Build a pair of rows with the same reading. Then see how a tiny change of one mathematical object can leave a very long record.</p>
+ <div class="paths-in"><a href="#lamps">Match the rows</a><a href="#survive">Keep a record</a><a href="#chance">Use a random seed</a></div></div>
+ <div class="first-instrument"><p class="caption">The two rows continue forever</p>
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 454 292" role="img" aria-labelledby="picture-name picture-alt">
+<title id="picture-name">One flash and an infinite tail give the same weighted light</title>
+<desc id="picture-alt">Row A begins with one then has only zeros. Row B starts with zero, followed by ones. Each total is one half.</desc>
+<rect width="454" height="292" rx="9" fill="#15374b"/>
+<text x="22" y="29" fill="#fbffff" font-family="system-ui,sans-serif" font-size="20" text-anchor="start">One reading, two endings</text>
+<text x="22" y="60" fill="#c5deef" font-family="system-ui,sans-serif" font-size="15" text-anchor="start">Weight</text>
+<text x="26" y="113" fill="#fff" font-family="system-ui,sans-serif" font-size="20" text-anchor="start">A</text>
+<text x="26" y="167" fill="#fff" font-family="system-ui,sans-serif" font-size="20" text-anchor="start">B</text>
+<text x="102" y="60" fill="#c5deef" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">1/2</text>
+<circle cx="102" cy="105" r="16" fill="#f9c66a" stroke="#fbdb95" stroke-width="1.7" />
+<text x="102" y="110" fill="#264157" font-family="system-ui,sans-serif" font-size="15" text-anchor="middle">1</text>
+<circle cx="102" cy="160" r="16" fill="#1c455a" stroke="#7193a6" stroke-width="1.7" />
+<text x="102" y="165" fill="#c5deef" font-family="system-ui,sans-serif" font-size="15" text-anchor="middle">0</text>
+<text x="153" y="60" fill="#c5deef" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">1/4</text>
+<circle cx="153" cy="105" r="16" fill="#1c455a" stroke="#7193a6" stroke-width="1.7" />
+<text x="153" y="110" fill="#c5deef" font-family="system-ui,sans-serif" font-size="15" text-anchor="middle">0</text>
+<circle cx="153" cy="160" r="16" fill="#f9c66a" stroke="#fbdb95" stroke-width="1.7" />
+<text x="153" y="165" fill="#264157" font-family="system-ui,sans-serif" font-size="15" text-anchor="middle">1</text>
+<text x="204" y="60" fill="#c5deef" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">1/8</text>
+<circle cx="204" cy="105" r="16" fill="#1c455a" stroke="#7193a6" stroke-width="1.7" />
+<text x="204" y="110" fill="#c5deef" font-family="system-ui,sans-serif" font-size="15" text-anchor="middle">0</text>
+<circle cx="204" cy="160" r="16" fill="#f9c66a" stroke="#fbdb95" stroke-width="1.7" />
+<text x="204" y="165" fill="#264157" font-family="system-ui,sans-serif" font-size="15" text-anchor="middle">1</text>
+<text x="255" y="60" fill="#c5deef" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">1/16</text>
+<circle cx="255" cy="105" r="16" fill="#1c455a" stroke="#7193a6" stroke-width="1.7" />
+<text x="255" y="110" fill="#c5deef" font-family="system-ui,sans-serif" font-size="15" text-anchor="middle">0</text>
+<circle cx="255" cy="160" r="16" fill="#f9c66a" stroke="#fbdb95" stroke-width="1.7" />
+<text x="255" y="165" fill="#264157" font-family="system-ui,sans-serif" font-size="15" text-anchor="middle">1</text>
+<text x="306" y="60" fill="#c5deef" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">1/32</text>
+<circle cx="306" cy="105" r="16" fill="#1c455a" stroke="#7193a6" stroke-width="1.7" />
+<text x="306" y="110" fill="#c5deef" font-family="system-ui,sans-serif" font-size="15" text-anchor="middle">0</text>
+<circle cx="306" cy="160" r="16" fill="#f9c66a" stroke="#fbdb95" stroke-width="1.7" />
+<text x="306" y="165" fill="#264157" font-family="system-ui,sans-serif" font-size="15" text-anchor="middle">1</text>
+<text x="357" y="60" fill="#c5deef" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">1/64</text>
+<circle cx="357" cy="105" r="16" fill="#1c455a" stroke="#7193a6" stroke-width="1.7" />
+<text x="357" y="110" fill="#c5deef" font-family="system-ui,sans-serif" font-size="15" text-anchor="middle">0</text>
+<circle cx="357" cy="160" r="16" fill="#f9c66a" stroke="#fbdb95" stroke-width="1.7" />
+<text x="357" y="165" fill="#264157" font-family="system-ui,sans-serif" font-size="15" text-anchor="middle">1</text>
+<text x="402" y="110" fill="#c5deef" font-family="system-ui,sans-serif" font-size="24" text-anchor="start">…</text>
+<text x="402" y="165" fill="#f9c66a" font-family="system-ui,sans-serif" font-size="24" text-anchor="start">…</text>
+<rect x="20" y="201" width="414" height="68" rx="4" fill="#224c60" />
+<text x="35" y="226" fill="#fff" font-family="system-ui,sans-serif" font-size="17" text-anchor="start">A     1/2</text>
+<text x="35" y="253" fill="#ffd892" font-family="system-ui,sans-serif" font-size="17" text-anchor="start">B     1/4 + 1/8 + 1/16 + ···  =  1/2</text>
+</svg>
+ <p>Gold means fully lit. In A every lamp after the first is dark. In B every lamp after the first is lit.</p></div>
+ </div>
+</section>
+<section id="lamps" tabindex="-1">
+ <h2>What if another meter can inspect the first lamps?</h2>
+ <p>Start with identical lamps in a short prefix. After that prefix, row A flashes once and stays dark. Row B skips the flash and stays bright. A prefix inspection gives the same result on both. Try to make their weighted readings agree too.</p><table><caption>Four ways to compare the two tails</caption><thead><tr><th>Weight base</th><th>Flash</th><th>Prefix</th><th>A</th><th>B</th></tr></thead><tbody><tr><td>2</td><td>full</td><td>none</td><td>1/2</td><td>1/2</td></tr><tr><td>2</td><td>full</td><td>1, 0, 1/2</td><td>5/8</td><td>5/8</td></tr><tr><td>3</td><td>full</td><td>none</td><td>2/3</td><td>1/3</td></tr><tr><td>3</td><td>half</td><td>none</td><td>1/3</td><td>1/3</td></tr></tbody></table><p>For base b, lamp i has weight (b − 1)/b<sup>i</sup>. Brightness controls use 0 for dark, 1 for half and 2 for full. Only the chosen prefix length is read from the first three controls.</p><div class="split"><div class="live adjust"><label for="prefix">Prefix length <output id="prefixVal">0</output></label><input type="range" id="prefix" min="0" max="3" step="1" value="0"><label for="one">First lamp <output id="oneVal">2</output></label><input type="range" id="one" min="0" max="2" step="1" value="2"><label for="two">Second lamp <output id="twoVal">0</output></label><input type="range" id="two" min="0" max="2" step="1" value="0"><label for="three">Third lamp <output id="threeVal">1</output></label><input type="range" id="three" min="0" max="2" step="1" value="1"><label for="base">Weight base <output id="baseVal">2</output></label><input type="range" id="base" min="2" max="3" step="1" value="2"><label for="pulse">Flash in A <output id="pulseVal">2</output></label><input type="range" id="pulse" min="0" max="2" step="1" value="2"><div class="presets"><button type="button" id="basic">Start empty</button> <button type="button" id="shift">Inspect three</button> <button type="button" id="tern">Try base three</button> <button type="button" id="match">Use half a flash</button></div></div><div class="live note account" aria-live="polite"><p id="atfirst"></p><p id="arrayA"></p><p id="arrayB"></p><p id="sameI"></p></div></div><p>Base three separates all binary rows. It fails as soon as a half-flash is allowed. A different base can handle three fixed levels. The theorem needs all intermediate brightnesses.</p><p><a href="finite-marks-companion.pdf#page=2">Companion</a> · <a href="finite-marks.pdf#page=16">Why continuous levels matter</a></p>
+</section>
+<section id="bands" tabindex="-1">
+ <h2>Can the next question destroy every possible tail?</h2>
+ <p>Think of a function that goes from −1 to 1 between two opposite faces of a cube. It must vanish somewhere. The proof keeps a common zero for every finite group of such face tests far enough along the row. One possible reply always preserves that property.</p><p>Suppose every reply destroyed it. On short intervals we could choose tests with no common zero. Nearby intervals might require conflicting tests on the same coordinate. The proof divides the centres into even and odd integers and gives the two colours separate blocks of coordinates. Move the scaled reading v and watch the two weights.</p><table><caption>Weight of each block at a scaled reading</caption><thead><tr><th>Reading</th><th>Even</th><th>Odd</th></tr></thead><tbody><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1/2</td><td>1</td><td>1</td></tr><tr><td>5/6</td><td>1/2</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr></tbody></table><div class="split"><div class="live adjust"><label for="position">Reading in twelfths <output id="positionVal">6</output></label><input type="range" id="position" min="-72" max="72" step="1" value="6"><div class="presets"><button type="button" id="doubleBand">Both cover</button> <button type="button" id="slant">One fades</button> <button type="button" id="negative">Negative centre</button></div></div><div class="live note account" aria-live="polite"><div class="duet"><span>Even</span><span class="track"><i id="evenBar"></i></span><span>Odd</span><span class="track"><i id="oddBar"></i></span></div><p id="bandAt"></p><p id="coverAt"></p><p id="bandWhy"></p></div></div><p>A centre z has full weight for |v − z| ≤ 2/3 and zero for |v − z| ≥ 1. Between these distances the weight falls linearly. At least one centre has full weight and every other centre of its parity has weight zero. That block can use its own local tests unchanged. Combining both blocks would contradict the crossing property.</p><p><a href="finite-marks.pdf#page=4">The two blocks</a> · <a href="finite-marks-companion.pdf#page=2">Why it matters</a></p>
+</section>
+<section id="survive" tabindex="-1">
+ <h2>How long can a small piece remain visible?</h2>
+ <p>One mark in the Absolute Shtuka Ω′ occupies half the total rank. Replace a fraction t of its construction by a graph that agrees with the horizontal axis through k layers at prime two. Against the horizontal axis E, of rank one half, the initial extra length is at least kt/2. Spending at most a quarter on all later changes leaves at least three quarters of that guarantee.</p><table><caption>A small piece tested through many layers</caption><thead><tr><th>Fraction</th><th>Depth</th><th>Initial bound</th><th>Surviving bound</th></tr></thead><tbody><tr><td>1/64</td><td>4096</td><td>32</td><td>24</td></tr><tr><td>1/128</td><td>4096</td><td>16</td><td>12</td></tr><tr><td>1/128</td><td>8192</td><td>32</td><td>24</td></tr></tbody></table><p>Set z = −log₂ s in eighths. Among the two possible triangular weights take the larger one, favouring the smaller index j at a tie. Its height is 1 − |z − j|. The original scale is b = 2<sup>n+j+3</sup>, mass is height divided by b and depth is b². The two changes below vary the example independently of that formula.</p><div class="split"><div class="live adjust"><label for="level">Stage n <output id="levelVal">2</output></label><input type="range" id="level" min="1" max="7" step="1" value="2"><label for="log">Position in eighths <output id="logVal">8</output></label><input type="range" id="log" min="0" max="40" step="1" value="8"><label for="divisor">Divide mass by <output id="divisorVal">1</output></label><input type="range" id="divisor" min="1" max="2" step="1" value="1"><label for="stretch">Multiply depth by <output id="stretchVal">1</output></label><input type="range" id="stretch" min="1" max="2" step="1" value="1"><div class="presets"><button type="button" id="signal">Use the article</button> <button type="button" id="less">Halve the piece</button> <button type="button" id="backUp">Restore by depth</button> <button type="button" id="absence">Remove prime two</button></div></div><div class="live note account" aria-live="polite"><p id="hatAt"></p><p id="scaleAt"></p><p id="boundAt"></p><p id="guarantee"></p></div></div><p>The coefficient uses every prime at most n. No positive depth at prime two is supplied at stage 1. One large observation alone never proves divergence. The argument needs growing bounds at arbitrarily late stages, with survival after later changes.</p><p><a href="finite-marks.pdf#page=6">Mass and depth</a> · <a href="finite-marks.pdf#page=9">Surviving signal</a> · <a href="finite-marks-companion.pdf#page=3">Companion arithmetic</a></p>
+</section>
+<section id="primes" tabindex="-1">
+ <h2>Can every fixed prime settle while the whole object keeps changing?</h2>
+ <p>The second construction uses a new prime at each stage. Additional streams can keep a selected prime active. Here an active stream has one positive hat at its centre. Count the insertions through stage six. A stop level is the first inactive level, with 0 meaning no stop. Global stopping takes precedence. After prime five all ordinary streams are off. In the table the streams for three and five both stop at level one. The fresh stream starts with prime three.</p><table><caption>Six stages of the stream protocol</caption><thead><tr><th>Global</th><th>Stop at 2</th><th>First seven counts</th></tr></thead><tbody><tr><td>never</td><td>1</td><td>0, 1, 1, 1, 1, 1, 1</td></tr><tr><td>never</td><td>never</td><td>6, 1, 1, 1, 1, 1, 1</td></tr><tr><td>3</td><td>never</td><td>2, 1, 1, 0, 0, 0, 0</td></tr></tbody></table><div class="split"><div class="live adjust"><label for="globalStop">Global stop <output id="globalStopVal">0</output></label><input type="range" id="globalStop" min="0" max="6" step="1" value="0"><label for="s2">Stop at 2 <output id="s2Val">1</output></label><input type="range" id="s2" min="0" max="6" step="1" value="1"><label for="s3">Stop at 3 <output id="s3Val">1</output></label><input type="range" id="s3" min="0" max="6" step="1" value="1"><label for="s5">Stop at 5 <output id="s5Val">1</output></label><input type="range" id="s5" min="0" max="6" step="1" value="1"><div class="presets"><button type="button" id="travel">Fresh primes only</button> <button type="button" id="persistent">Keep two active</button> <button type="button" id="halt">Stop at three</button></div></div><div class="live note account" aria-live="polite"><p id="atPrime"></p><p id="stages"></p><p id="localConclusion"></p></div></div><p>Read these as counts, not sizes of defects. When the fresh stream alone runs forever, it forces arbitrarily large losses as the prime varies. Every fixed prime still has bounded loss. The proof depends on later unit coefficients causing no growth.</p><p><a href="finite-marks.pdf#page=10">Prescribing all prime conditions</a> · <a href="finite-marks.pdf#page=4">Why a fixed window matters</a></p>
+</section>
+<section id="chance" tabindex="-1">
+ <h2>Can a random number do more than a handful of coins?</h2>
+ <p>Assign each atomic plan one answer on a transcript with opposite possible inputs. Its weight goes on one side of a scale. The best possible error is the smallest heavier side. The remaining probability can use an exact continuous random seed. Finite fair bits alone give a lower bound of one half.</p><table><caption>When the equal split is impossible</caption><thead><tr><th>Masses in twelfths</th><th>Continuous part</th><th>Best error</th></tr></thead><tbody><tr><td>3, 3, 3, 3</td><td>0</td><td>1/2</td></tr><tr><td>4, 4, 4, 0</td><td>0</td><td>2/3</td></tr><tr><td>3, 1, 1, 1</td><td>1/2</td><td>1/4</td></tr><tr><td>0, 0, 0, 0</td><td>1</td><td>0</td></tr></tbody></table><div class="split"><div class="live adjust"><label for="massA">Weight A in twelfths <output id="massAVal">3</output></label><input type="range" id="massA" min="0" max="12" step="1" value="3"><label for="massB">Weight B in twelfths <output id="massBVal">3</output></label><input type="range" id="massB" min="0" max="12" step="1" value="3"><label for="massC">Weight C in twelfths <output id="massCVal">3</output></label><input type="range" id="massC" min="0" max="12" step="1" value="3"><label for="massD">Weight D in twelfths <output id="massDVal">3</output></label><input type="range" id="massD" min="0" max="12" step="1" value="3"><div class="presets"><button type="button" id="fair">Four fair plans</button> <button type="button" id="thirds">Three equal atoms</button> <button type="button" id="hybrid">Half continuous</button> <button type="button" id="full">Exact seed</button></div></div><div class="live note account" aria-live="polite"><p id="load"></p><p id="splitSeed"></p><p id="optimum"></p></div></div><h3>A Lipschitz reading that checks itself</h3><p>With an entire continuous seed, each trial can recognize its own success almost surely at any fixed input. Repeat after a miss. These controls calculate the cost from the success probability. They do not simulate an infinite real seed.</p><div class="split"><div class="live adjust"><label for="alpha">Success in eighths <output id="alphaVal">6</output></label><input type="range" id="alpha" min="1" max="7" step="1" value="6"><label for="trials">Number of trials <output id="trialsVal">3</output></label><input type="range" id="trials" min="0" max="12" step="1" value="3"><div class="presets"><button type="button" id="normal">Three trials</button> <button type="button" id="slow">Try a half</button> <button type="button" id="near">Try seven eighths</button></div></div><div class="live note account" aria-live="polite"><p id="chanceNow"></p><p id="costNow"></p></div></div><p><a href="finite-marks.pdf#page=13">Partition formula</a> · <a href="finite-marks.pdf#page=13">Repeat after a miss</a> · <a href="finite-marks.pdf#page=14">Bits on request</a></p>
+</section>
+<section id="limits" tabindex="-1">
+ <h2>Which limit has to come first?</h2>
+ <p>Take row B without a prefix. Its light after position i is 2<sup>−i</sup>. Multiply by a gain m and cap the answer at one. At each fixed i, increasing m far enough gives one. Moving both together can give a very different answer.</p><table><caption>Same infinite row, different gains</caption><thead><tr><th>Tail index</th><th>m = i</th><th>m = 16</th><th>Fixed-index limit</th></tr></thead><tbody><tr><td>1</td><td>1/2</td><td>1</td><td>1</td></tr><tr><td>4</td><td>1/4</td><td>1</td><td>1</td></tr><tr><td>8</td><td>1/32</td><td>1/16</td><td>1</td></tr></tbody></table><div class="split"><div class="live adjust"><label for="cut">Tail index <output id="cutVal">8</output></label><input type="range" id="cut" min="1" max="16" step="1" value="8"><label for="gain">Gain <output id="gainVal">16</output></label><input type="range" id="gain" min="1" max="256" step="1" value="16"><div class="presets"><button type="button" id="diagonal">Eight and eight</button> <button type="button" id="moreGain">Eight and 256</button> <button type="button" id="later">Sixteen and sixteen</button></div></div><div class="live note account" aria-live="polite"><p id="testHere"></p><p id="sameGain"></p><p id="lateGain"></p></div></div><p>One gain schedule can succeed on this row. Given any predetermined sequence of finite positive gains, one can keep every lamp dim enough to defeat that sequence. For the mark in Ω′ the article uses distances to compact families of finite preparations. The two limits, in the stated order, work on every input.</p><p><a href="finite-marks.pdf#page=15">Two limits</a> · <a href="finite-marks-companion.pdf#page=3">Lamp version</a> · <a href="src/python/reference.py">Source of the controls</a> · <a href="src/rust/src/lib.rs">Independent calculation</a></p><p><a href="src/lean/results.csv">Lean index</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>
