@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bDs7qcqHJRAPihQ8pyeOxUb6PxTWP7GOJi6t5KosYrw=' 'sha256-ook34Uz0uViOPCcwqbqoZsXlz8bFzk2PHpv2xHgmRbI='; style-src 'sha256-uKeds9qJd5ZGg3q1ZzL8wg+yLDK2YLZsaQ26dM2qZVo='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Do Four Observers See the Same Six Edges? · Reader Lab</title>
+<style>*{box-sizing:border-box}
+[hidden],html:not(.ready) .live{display:none!important}
+body,h1,h2,p{margin:0}
+body{font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+.skip{position:absolute;left:12px;top:-99px;background:white}
+.skip:focus{top:8px}
+:focus-visible{outline:3px solid #b45330;outline-offset:3px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+h2{font:normal clamp(1.7rem,3vw,2.45rem)/1.15 var(--serif);letter-spacing:-.02em}
+p{max-width:74ch;margin:14px 0}
+.kicker,.caption{font-size:.77rem;color:var(--plum);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.first-instrument{padding:clamp(13px,2vw,28px)}
+.first-instrument svg{width:100%;max-width:540px;display:block;margin:auto}
+.first-instrument :focus-visible{outline-color:#fff8cc}
+.caption{color:#a9e5db;text-align:center;font-size:.72rem}
+.live{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button,input,select{min-height:42px;max-width:100%;font:inherit;cursor:pointer;border-radius:3px}
+select{background:#fffdf4;color:#162f43;padding:5px;border:none}
+input{accent-color:#184e70;width:100%;margin:-8px 0 4px}
+button{background:transparent;color:var(--blue);border:1px solid #8cabb9;padding:6px 11px}
+button:hover,button[aria-pressed=true]{background:#215572;color:white}
+
+output{font-weight:650;color:var(--plum)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:24px;margin:24px 0}
+.note{padding:4px 22px;border-left:3px solid #217060;background:#eff3ef;font-variant-numeric:tabular-nums}
+.note p:nth-child(2){font-weight:560}
+.sliderbox{padding:8px 0}
+.sliderbox label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;width:100%}
+table{width:100%;max-width:48em;border-collapse:collapse;margin:18px 0;table-layout:fixed;font-variant-numeric:tabular-nums}
+caption{text-align:left;color:var(--mute);font-size:.88rem;padding-bottom:8px}
+th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--rule)}
+thead{border-top:1px solid var(--ink)}
+tbody th{font-weight:550}
+
+
+footer{font-size:.83rem;padding:20px 0}
+@media screen{.ready .static{display:none}}
+@media screen and (max-width:1050px){.split{grid-template-columns:1fr;gap:12px}}
+@media screen and (max-width:760px){table{font-size:.87rem}td,th{padding:7px 3px}.note{padding:2px 12px}.rail .reset{font-size:.74rem;padding:5px 2px;width:100%;overflow-wrap:anywhere}}
+@media print{
+:root{--ink:#162232;--rule:#bbb;--plum:#722f22;--serif:Georgia,serif}
+body{font:11pt/1.4 Georgia,serif}
+header,.live,.skip,.paths-in,.rail,.paper-route{display:none!important}
+section{padding:14px 0}
+.split{display:block}
+table,.first-instrument,.note{break-inside:avoid}
+h1,h2,.kicker{break-after:avoid}
+.caption{text-align:left;color:#183d52}
+.first-instrument{padding:0}
+.first-instrument svg{width:86mm;margin:0;print-color-adjust:exact}
+a{color:inherit}
+.note{border-color:#222}
+}
+
+.live.account{display:block;padding:5px 18px}
+.live.adjust{display:block;align-self:start;min-width:0}
+.adjust label{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;font-weight:600}
+.adjust input{margin:4px 0}
+.presets{margin:16px 0}
+.first-instrument p:last-child{text-align:center;color:#eef6fd;font-size:.95rem;margin-bottom:0}
+@media print{.first-instrument p:last-child{color:#162232}.live.account,.live.adjust{display:none!important}}
+.live.adjust,.live.account,.stepgrid>div{min-width:0}
+.first-instrument .live{justify-content:center}
+.first-instrument button{color:#eef8ff;background:#14364a;border-color:#9bbdcf;min-height:36px;padding:6px 11px}
+.first-instrument button:hover,.first-instrument button[aria-pressed=true]{color:#072b43;background:#a9e5db;border-color:#b7ede3}
+.first-instrument .caption{margin:0 0 .8rem}
+.first-instrument .account{font-size:.97rem;line-height:1.45;text-align:center}
+.first-instrument .account p{margin:10px auto 2px}
+.note.account p{font-size:1rem}.note.account p+p{font-weight:400}
+.live.stepgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px 28px;margin:18px 0}
+.stepgrid .presets button{margin:2px 0}
+.strips>div{margin:10px 0;min-height:38px;font-size:.91rem;font-variant-numeric:tabular-nums;background:linear-gradient(to top,#d9e1e7 9px,transparent 9px)}
+.strips b{display:block;font-weight:600;line-height:1.35;margin-bottom:5px}
+.strips span{display:block;height:9px;background:#244d88;border-radius:0 3px 3px 0}
+.strips .plum span{background:#79456c}.strips .teal span{background:#167166}.strips .rust span{background:#a05531}
+.answerLine{border-block:1px solid var(--rule);padding:13px 0;margin:16px 0;max-width:75ch}
+.readerlinks a{display:inline-block;margin:0 13px 6px 0}
+.formula{font-family:var(--serif);font-size:1.13em;line-height:1.55;color:#153e58;background:#eff2f3;padding:12px 18px}
+.live.adjust h3{font:600 1.08rem/1.32 system-ui,sans-serif;margin:2px 0 16px}
+[role=status]{font-variant-numeric:tabular-nums}
+@media(max-width:1060px){.live.stepgrid{grid-template-columns:minmax(0,1fr);gap:10px}}
+@media(max-width:540px){.live.account{padding:5px 10px}table{font-size:.84rem;table-layout:auto}table td,table th{padding:6px 3px}.formula{padding:9px 11px;line-height:1.4}.first-instrument button{padding:4px 8px}}
+@media print{.live.stepgrid,.live.adjust,.live.account{display:none!important}.answerLine,.formula,table,tr{break-inside:avoid}h2,h3{break-after:avoid} .first-instrument .caption{color:#142b43}}
+#band{position:relative;display:flex;gap:0;min-height:32px;background:#f7f6f1;margin:10px 0}
+#band span{flex-basis:0;text-align:center;background:#d9e5ee;color:#163a4e;padding:5px 0;min-width:0;font-weight:600}
+#band .pointed{background:#244d88;color:#fff;box-shadow:inset 0 -4px #87ddc9}
+#band span{box-shadow:inset 0 0 0 1px #fff}
+#band::after{content:"";position:absolute;display:block;top:-6px;bottom:-6px;left:var(--pointer);width:2px;background:#9f3726;outline:1px solid #fff;pointer-events:none;transform:translateX(-1px)}
+#band{margin:23px 0 18px}
+#schedule .stepgrid table{margin:0}
+#schedule .stepgrid table th,#schedule .stepgrid table td{font-variant-numeric:tabular-nums;font-size:.925em}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="dimension-tables-companion.pdf">Companion <span>PDF</span></a>
+   <a href="dimension-tables.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Three slips"><span aria-hidden="true">01</span><b>Three slips</b></a>
+ <a href="#rooms" title="Two rooms"><span aria-hidden="true">02</span><b>Two rooms</b></a>
+ <a href="#tickets" title="Test the budget"><span aria-hidden="true">03</span><b>Test the budget</b></a>
+ <a href="#clock" title="One pointer"><span aria-hidden="true">04</span><b>One pointer</b></a>
+ <a href="#blocks" title="Grow the class"><span aria-hidden="true">05</span><b>Grow the class</b></a>
+ <a href="#fraction" title="Compare bills"><span aria-hidden="true">06</span><b>Compare bills</b></a>
+ <a href="#tails" title="A high reading"><span aria-hidden="true">07</span><b>A high reading</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening"><div class="opening-copy">
+ <p class="kicker">Absolute Shtuka Ω′ · Shared information</p>
+ <h1 id="title">Can three slips help everyone twice?</h1>
+ <p class="standfirst">Four pupils need three answers each. Put one secret symbol on every edge of a tetrahedron. Each pupil needs the three edges touching their corner. Your announcement may reveal three symbols. Can each pupil learn two?</p>
+ <p class="guide-note">Write 12 on a slip. It helps pupils 1 and 2. Try choosing two more slips. Count how many times the four names appear in total.</p>
+ <div class="paths-in"><a href="#rooms">Change the answers</a><a href="#tickets">Build a message</a><a href="#blocks">Grow the class</a><a href="#tails">Read the exponent</a></div></div>
+ <div class="first-instrument"><p class="caption">A · One slip helps both its owners</p>
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 484 317" role="img" aria-labelledby="picture-name drawing-desc">
+<title id="picture-name">Three shared slips</title>
+<desc id="drawing-desc">The four pupils want the three edges bearing their name. Sending edges 12, 13 and 24 gives two, two, one and one gains. A check marks each copy sent.</desc>
+<rect width="484" height="317" rx="5" fill="#112f40"/>
+<g font-family="system-ui,sans-serif" font-size="17" text-anchor="middle" fill="#fbf5e5">
+<text x="66" y="30" fill="#a9e5db" font-size="18">Pupil</text><text x="239" y="30" fill="#a9e5db" font-size="18">Three requested edges</text><text x="421" y="30" fill="#a9e5db" font-size="18">Gains</text>
+<circle cx="66" cy="66" r="18" stroke="#b5d8f9" fill="none" stroke-width="2"/><text x="66" y="73" font-size="21">1</text>
+<g data-edge="0"><rect x="116" y="47" width="70" height="38" rx="5" fill="#a9d5fc" stroke="#a9d5fc" stroke-dasharray="none"/><text x="151" y="73" font-weight="650" font-size="20" fill="#0d2e42">✓ 12</text></g>
+<g data-edge="1"><rect x="203" y="47" width="70" height="38" rx="5" fill="#a9d5fc" stroke="#a9d5fc" stroke-dasharray="none"/><text x="238" y="73" font-weight="650" font-size="20" fill="#0d2e42">✓ 13</text></g>
+<g data-edge="2"><rect x="290" y="47" width="70" height="38" rx="5" fill="#1c4256" stroke="#8cabb9" stroke-dasharray="4 3"/><text x="325" y="73" font-weight="650" font-size="20" fill="#d3e0e5">14</text></g>
+<text id="seen0" x="421" y="73" font-weight="700" font-size="23">2</text>
+<circle cx="66" cy="119" r="18" stroke="#b5d8f9" fill="none" stroke-width="2"/><text x="66" y="126" font-size="21">2</text>
+<g data-edge="0"><rect x="116" y="100" width="70" height="38" rx="5" fill="#a9d5fc" stroke="#a9d5fc" stroke-dasharray="none"/><text x="151" y="126" font-weight="650" font-size="20" fill="#0d2e42">✓ 12</text></g>
+<g data-edge="3"><rect x="203" y="100" width="70" height="38" rx="5" fill="#1c4256" stroke="#8cabb9" stroke-dasharray="4 3"/><text x="238" y="126" font-weight="650" font-size="20" fill="#d3e0e5">23</text></g>
+<g data-edge="4"><rect x="290" y="100" width="70" height="38" rx="5" fill="#a9d5fc" stroke="#a9d5fc" stroke-dasharray="none"/><text x="325" y="126" font-weight="650" font-size="20" fill="#0d2e42">✓ 24</text></g>
+<text id="seen1" x="421" y="126" font-weight="700" font-size="23">2</text>
+<circle cx="66" cy="172" r="18" stroke="#b5d8f9" fill="none" stroke-width="2"/><text x="66" y="179" font-size="21">3</text>
+<g data-edge="1"><rect x="116" y="153" width="70" height="38" rx="5" fill="#a9d5fc" stroke="#a9d5fc" stroke-dasharray="none"/><text x="151" y="179" font-weight="650" font-size="20" fill="#0d2e42">✓ 13</text></g>
+<g data-edge="3"><rect x="203" y="153" width="70" height="38" rx="5" fill="#1c4256" stroke="#8cabb9" stroke-dasharray="4 3"/><text x="238" y="179" font-weight="650" font-size="20" fill="#d3e0e5">23</text></g>
+<g data-edge="5"><rect x="290" y="153" width="70" height="38" rx="5" fill="#1c4256" stroke="#8cabb9" stroke-dasharray="4 3"/><text x="325" y="179" font-weight="650" font-size="20" fill="#d3e0e5">34</text></g>
+<text id="seen2" x="421" y="179" font-weight="700" font-size="23">1</text>
+<circle cx="66" cy="225" r="18" stroke="#b5d8f9" fill="none" stroke-width="2"/><text x="66" y="232" font-size="21">4</text>
+<g data-edge="2"><rect x="116" y="206" width="70" height="38" rx="5" fill="#1c4256" stroke="#8cabb9" stroke-dasharray="4 3"/><text x="151" y="232" font-weight="650" font-size="20" fill="#d3e0e5">14</text></g>
+<g data-edge="4"><rect x="203" y="206" width="70" height="38" rx="5" fill="#a9d5fc" stroke="#a9d5fc" stroke-dasharray="none"/><text x="238" y="232" font-weight="650" font-size="20" fill="#0d2e42">✓ 24</text></g>
+<g data-edge="5"><rect x="290" y="206" width="70" height="38" rx="5" fill="#1c4256" stroke="#8cabb9" stroke-dasharray="4 3"/><text x="325" y="232" font-weight="650" font-size="20" fill="#d3e0e5">34</text></g>
+<text id="seen3" x="421" y="232" font-weight="700" font-size="23">1</text>
+<path d="M30 259 H455" stroke="#668898"/><text id="hits" x="242" y="292" font-size="21" fill="#a9e5db">3 edges × 2 names = 6 gains</text>
+</g>
+</svg>
+ <div class="live" role="group" aria-label="Toggle the six edge slips"><button type="button" id="e12" aria-pressed="false" aria-label="Edge 12">12</button><button type="button" id="e13" aria-pressed="false" aria-label="Edge 13">13</button><button type="button" id="e14" aria-pressed="false" aria-label="Edge 14">14</button><button type="button" id="e23" aria-pressed="false" aria-label="Edge 23">23</button><button type="button" id="e24" aria-pressed="false" aria-label="Edge 24">24</button><button type="button" id="e34" aria-pressed="false" aria-label="Edge 34">34</button></div>
+ <div class="live account"><p id="selection" role="status"></p></div>
+ <div class="live"><button id="given" type="button">Original slips</button><button id="cycle" type="button">Try four</button><button id="clearSlips" type="button">Clear</button></div>
+ <p class="static">The checks mark the slips 12, 13 and 24. The two copies of each slip carry the same symbol.</p></div>
+ </div>
+ <p><strong>Three slips give six gains. We need eight.</strong> In the drawing 12, 13 and 24 give 2 + 2 + 1 + 1. Try 12, 14, 23 and 34. Everyone gets two, at a cost of four. This counts whole slips. Ruling out a clever coded announcement takes one more idea.</p>
+ <p>What if the teacher hands you only a table of what every group knows? Another class has exactly that table and can give everyone two at cost three. This difference will also change the size of a rare simultaneous reading in Ω′.</p>
+</section>
+<section id="rooms" tabindex="-1">
+ <h2>What does the table miss?</h2>
+ <p>Take six independent fair bits. A bit is worth one symbol here. Write the names on the edges as before. Pupils 1 and 2 know five bits together. They both know 12 on their own. Any three pupils cover every edge, but none of the bits belongs to all three.</p>
+ <table><caption>Two classes with identical entries for every choice of pupils</caption><thead><tr><th scope="col">Group size</th><th scope="col">Together</th><th scope="col">Common to all</th></tr></thead><tbody><tr><th scope="row">1</th><td>3</td><td>3</td></tr><tr><th scope="row">2</th><td>5</td><td>1</td></tr><tr><th scope="row">3</th><td>6</td><td>0</td></tr><tr><th scope="row">4</th><td>6</td><td>0</td></tr></tbody></table>
+ <p><strong>Class B.</strong> Call three bits a, b, c and the other three x, y, z. In each sum, an even number of ones gives 0 and an odd number gives 1. These are the pupils’ requested answers.</p>
+ <table><caption>One bit from room 1 and two from room 2</caption><thead><tr><th scope="col">Pupil</th><th scope="col">Room 1</th><th scope="col">Room 2</th></tr></thead><tbody>
+ <tr><th scope="row">1</th><td>a</td><td>y, z</td></tr><tr><th scope="row">2</th><td>b</td><td>x, z</td></tr><tr><th scope="row">3</th><td>c</td><td>x, y</td></tr><tr><th scope="row">4</th><td>a+b+c</td><td>x+y, y+z</td></tr></tbody></table>
+ <p>Check pupils 1 and 4. They share y+z. Together they recover x as (x+y)+y and get five independent bits in all. Announce x, y, z. Every pupil gets two answers immediately.</p>
+ <p><strong>Could a mixture work for the edges?</strong> Charge the information in the announcement to the six independent bits, in order. Giving a pupil all earlier bits can only increase the information credited to the next one. Each credit is used twice. Three units still buy at most six gains in total. Sending the entire word half the time and a blank otherwise supplies 1½ to each pupil. The cost here measures what the message reveals about the word. A particular announcement can be longer.</p>
+ <p><a href="dimension-tables-companion.pdf#page=2">Check the two rooms by hand</a> · <a href="dimension-tables.pdf#page=1">Why the bound applies to coded messages</a></p>
+</section>
+<section id="tickets" tabindex="-1">
+ <h2>Which promises can we reject?</h2>
+ <p>The message in B has gone missing. You keep its cost, the table and four tickets. Each ticket says how many of that pupil’s three symbols are still missing on average. Could you build one message on A within the old cost? First rule out impossible inputs.</p>
+ <p class="formula">Lower bound on the original cost from a group = symbols known together − sum of its tickets.</p>
+ <p>If a pair has tickets 1 and 0, it needs at least 5 − 1 = 4 units. A budget of three is impossible. With four, predict who enters first. The controls use half symbols. Change any ticket freely or take a prepared exercise.</p>
+ <div class="live stepgrid"><div class="live adjust">
+ <label for="budget">Budget in symbols <output id="budgetRead" for="budget"></output></label><input type="range" min="0" max="12" step="1" value="6" id="budget"><label for="t1">Pupil 1 · missing <output id="t1Read" for="t1"></output></label><input type="range" min="0" max="6" step="1" value="2" id="t1"><label for="t2">Pupil 2 · missing <output id="t2Read" for="t2"></output></label><input type="range" min="0" max="6" step="1" value="2" id="t2"><label for="t3">Pupil 3 · missing <output id="t3Read" for="t3"></output></label><input type="range" min="0" max="6" step="1" value="2" id="t3"><label for="t4">Pupil 4 · missing <output id="t4Read" for="t4"></output></label><input type="range" min="0" max="6" step="1" value="2" id="t4">
+ </div><div class="live adjust">
+ <div class="presets"><button type="button" id="control">Four ones</button> <button type="button" id="early">0, 2, 2, 2</button> <button type="button" id="changeTicket">Four units</button> <button type="button" id="tooCheap">Same tickets, three units</button> <button type="button" id="impossible">Four zeros</button> <button type="button" id="noRequest">No request</button> <button type="button" id="noMore">Stop early</button></div>
+ <div class="note live account" role="status"><p id="cutStatus"></p><p id="cutHint"></p></div>
+ <p><button id="repair" type="button">Use the largest requirement</button></p></div></div>
+ <p class="static">With four ones the largest requirement is three. With four zeros even pupils 1 and 2 already require five, and all four require six. Passing these checks alone does not prove that the original promises can be achieved.</p>
+ <p><a href="#clock">Follow the pointer</a> · <a href="dimension-tables.pdf#page=6">Construction algorithm</a></p>
+</section>
+<section id="clock" tabindex="-1">
+ <h2>Why use just one pointer?</h2>
+ <p>Divide each ticket by the extra number of symbols that pupil would add. Choose the smallest ratio, breaking ties in label order. This is the time of entry. Recompute the extra symbols and repeat. Skip a zero gain. Stop if the best ratio exceeds one. Independently of the word choose one uniform point in [0, 1). Send the names of the admitted pupils along with their answers.</p>
+ <div class="live account"><p id="noPlan" class="answerLine" role="status" hidden>The tickets contradict the budget. <a href="#tickets">Change the budget or a ticket</a> before drawing a message.</p></div>
+ <div id="schedule" class="live adjust">
+ <div class="live stepgrid"><div>
+ <table><caption>Current entry order</caption><thead><tr><th scope="col">Pupil</th><th scope="col">Ticket</th><th scope="col">New</th><th scope="col">Time</th></tr></thead><tbody id="steps"></tbody></table><p id="stop"></p>
+ </div><div>
+ <table><caption>Intervals with positive length, in order</caption><thead><tr><th scope="col">Pupils</th><th scope="col">Chance</th><th scope="col">Cost</th><th scope="col">Bill</th></tr></thead><tbody id="choices"></tbody></table>
+ <p id="cost" class="answerLine" role="status"></p></div></div>
+ <p>Choose a position. The dark interval gives the current message. Width represents chance. The vertical line shows the draw in [0, 1). The slider can be moved in steps of 1/20 to inspect individual draws.</p>
+ <div id="band" aria-hidden="true"></div>
+ <label for="dial">Pointer position <output id="dialRead" for="dial"></output></label><input type="range" min="0" max="19" step="1" value="7" id="dial">
+ <p id="position" role="status"></p>
+ <table><caption>Fractions of each answer. The floor is rounded to four places.</caption><thead><tr><th scope="col">Pupil</th><th scope="col">Request</th><th scope="col">Floor</th><th scope="col">Delivered</th></tr></thead><tbody id="delivered"></tbody></table>
+ </div>
+ <p><strong>Check the opening case.</strong> Four tickets of one give entry times 1/3, 1/2 and 1. Only the empty choice, pupil 1 and the pair 1, 2 occupy intervals of positive length. Their chances are 1/3, 1/6 and 1/2. Their costs are 0, 3 and 5. Expected cost = 3/6 + 5/2 = 3.</p>
+ <p>Pupil 3 gets 1 × 1/6 + 2 × 1/2 = 7/6 symbols, or 7/18 of their answer. Randomizing the order of tied labels gives each pupil 1/2 in this symmetric example. The fixed order here need not be optimal. Try tickets 0, 1, 2, 2 with budget four. Which pupil would require a time greater than one?</p>
+ <p><strong>Why it fits.</strong> An addition of c new symbols with ticket p enters at p/c. Its expected bill is c − p. The sum over all entries is one of the group requirements already checked. One shared pointer keeps the groups nested.</p>
+ <p class="formula">If b was the old fraction, the floor is g(b) = b + (1 − b) log(1 − b), with g(1) = 1. Here log is the natural logarithm.</p>
+ <p>With x = 1 − b still missing, a waiting pupil at time t lacks at most min(1, x/t) of the answer. Averaging this curve gives x + x log(1/x), taking the second term as zero at x = 0. At most 1/e of a full answer can be lost. The paper proves sharpness over growing class sizes with a second family.</p>
+ <p><a href="dimension-tables-companion.pdf#page=3">Check a single draw</a> · <a href="dimension-tables.pdf#page=6">Prove the bound</a> · <a href="dimension-tables.pdf#page=4">Sharper finite guarantee</a></p>
+</section>
+<section id="blocks" tabindex="-1">
+ <h2>How do we get more than four pupils?</h2>
+ <p>Start a separate experiment. In A, attach one symbol to each set of h names from n pupils. In B, use rooms of j symbols. In a line room a pupil gets one linear measurement. In a plane room the pupil gets j − 1. The measurements are chosen so that any j line directions, or any j normals to the planes, form a basis. The lists below count whole rooms.</p>
+ <p>Pick a group of k pupils. A symbol in A is seen by the group unless all its names are outside. It is common to the group if all k names are on it. For n = 8, h = 3, k = 2, start with 56 triples, subtract the 20 avoiding the pair and count six containing it. Can the rooms reproduce 36 and 6?</p>
+ <div class="live stepgrid"><div class="live adjust">
+ <label for="n">Class size n <output id="nRead" for="n"></output></label><input type="range" min="4" max="32" step="1" value="8" id="n"><label for="h">Names per symbol h <output id="hRead" for="h"></output></label><input type="range" min="2" max="6" step="1" value="3" id="h"><label for="k">Group size k <output id="kRead" for="k"></output></label><input type="range" min="1" max="8" step="1" value="2" id="k">
+ <div class="presets"><button type="button" id="firstRoom">Four pupils</button> <button type="button" id="eight">Eight pupils</button> <button type="button" id="denser">Eight · h = 4, k = 3</button> <button type="button" id="beyond">Try 24</button></div>
+ <div class="note live account" role="status"><p id="sizes"></p><p id="joint"></p><p id="newGain"></p></div></div>
+ <div><table><caption>Class B · room counts</caption><thead><tr><th scope="col">Size j</th><th scope="col">Lines</th><th scope="col">Planes</th></tr></thead><tbody id="types"></tbody></table></div></div>
+ <p><strong>By hand.</strong> With eight pupils and three names, the line counts in sizes 3, 4, 5, 6 are 4, 3, 2, 1. Add four plane rooms of size 3 and one of size 4. The pair sees 10 × 2 + 4 × 3 + 4 = 36. Its common part is 4 × 1 + 2 = 6. Any k ≥ 2 pupils see min(k, j) in a line room and all j in a plane room. Only planes contribute a common part, max(j − k, 0) each.</p>
+ <p>Changing k changes the observation. Changing h or n changes both lists. Reducing n clips h and k to the allowed range. These controls stop at 32 for readability. The proof works for arbitrary n ≥ 4 using large enough fields, followed by restriction to bits.</p>
+ <p><a href="dimension-tables.pdf#page=8">Why all groups match</a> · <a href="#fraction">Set the target</a></p>
+</section>
+<section id="fraction" tabindex="-1">
+ <h2>What can A buy at the same price?</h2>
+ <p>Choose an equal target fraction for everyone in B. Send the rooms giving most answers per symbol first. Randomize the last room if needed. Compare this particular bill with the best equal fraction in A, the bill divided by word length. The controls here use the class selected <a href="#blocks">above</a>.</p>
+ <div class="live adjust">
+ <label for="share">Target fraction in B <output id="shareRead" for="share"></output></label><input type="range" min="0" max="12" step="1" value="8" id="share">
+ <div class="live stepgrid"><div class="live account note" role="status"><p id="finalRoom"></p><p id="bill"></p><p id="lost"></p></div>
+ <div id="transferBars" class="strips" aria-label="Fractions of one answer"></div></div></div>
+ <p>At n = 8 and h = 3, two thirds means 14 of 21 symbols. The five plane rooms give 11 at a cost of 16. Three size-three line rooms give the final three and cost nine. The original list B gets 2/3. The best equal replacement in A gives 25/56. Try changing h to 4. A partial room now matters.</p>
+ <p>This is a concrete way of buying information in B. It makes no claim of optimality among all possible messages in B. The sharp lower curve comes from letting n grow and taking h close to log n. A few slider settings cannot establish that limit.</p>
+ <p><a href="dimension-tables.pdf#page=9">Sharpness for every target</a></p>
+</section>
+<section id="tails" tabindex="-1">
+ <h2>Which class keeps more at a high threshold?</h2>
+ <p>In the Absolute Shtuka Ω′ each reading keeps a subspace. Rank measures its size, with the full space assigned one. For all readings to pass, intersect what they retain. In the marked model of the article the logarithm of the surviving rank has leading term −R u²/2 at a high level u. <strong>A larger R means less survives.</strong> Factorization through the tables would mean that one rule gives R from just their entries. Multiplying the n single ranks is one particular guess. It predicts R = n.</p>
+ <p>Use the same two lists as in the room experiment. Each coordinate in A has height h/n. In B the height of a room is the fraction of it seen by one pupil. Square every height, count it once per coordinate and divide the sum by the length of one answer. This gives r = 1/R for these designs. The bars use a common scale from zero to one.</p>
+ <div class="live adjust"><div id="heightBars" class="strips"></div><p class="answerLine" id="values" role="status"></p></div>
+ <p>For the four pupils the six heights are 1/2 in A and three each of 1/3 and 2/3 in B. Both sums equal three. The sums of squares divided by three are 1/2 and 5/9. The two exponents are 2 and 9/5. B leaves more rank. Try eight pupils with h = 3 and then h = 4. The ratios change from about 1.29947 to 1.19429.</p>
+ <p>For general lists one must optimize over all trial subspaces and weights. Here the proof justifies these heights. The largest exponent ratio across matched lists grows like log n. Near the upper limit the next randomly chosen answer has a predictable new fraction. That observation alone cannot identify the hidden geometry. Pairing a list with itself would leave every table entry intact and give ratio one.</p>
+ <p class="readerlinks"><a href="dimension-tables-companion.pdf#page=5">Six heights</a><a href="dimension-tables.pdf#page=8">The optimization</a><a href="dimension-tables.pdf#page=4">Precise expansion</a><a href="dimension-tables.pdf#page=4">Next random gain</a><a href="src/python/reference.py">Calculations</a><a href="src/lean/README.md">Lean scope</a><a href="src/lean/results.csv">Lean index</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>"use strict";
+const Schedules=(()=>{
+  function q(n,d=1){
+    if(!Number.isSafeInteger(n)||!Number.isSafeInteger(d)||d<=0)throw new RangeError("fraction");
+    let a=Math.abs(n),b=d;
+    while(b)[a,b]=[b,a%b];
+    return d===a?String(n/a):String(n/a)+"/"+String(d/a);
+  }
+  function choose(n,k){
+    if(k<0||k>n)return 0;
+    k=Math.min(k,n-k);
+    let c=1;
+    for(let i=1;i<=k;i++) c=c*(n+1-i)/i;
+    return c;
+  }
+  const sum=a=>a.reduce((v,x)=>v+x,0);
+  const edges=["12","13","14","23","24","34"];
+  const pupils=[0,1,2,3];
+  const group=s=>pupils.filter(i=>(s>>i)&1);
+  const names=s=>group(s).map(i=>i+1).join(", ")||"None";
+  const size=s=>[0,3,5,6,6][group(s).length];
+  const masks=Array.from({length:16},(_,i)=>i).sort((a,b)=>group(a).length-group(b).length||names(a).localeCompare(names(b)));
+  const counts=mask=>pupils.map(i=>edges.filter((edge,k)=>(mask>>k)&1&&edge.includes(String(i+1))).length);
+  const curve=b=>b===1?1:Math.max(0,b+(1-b)*Math.log1p(-b));
+
+  // Tickets and budgets are multiples of 1/2. Time has twelve ticks.
+  function plan(tickets,budget){
+    const cuts=masks.map(s=>({s,need:2*size(s)-sum(group(s).map(i=>tickets[i]))}));
+    const worst=cuts.reduce((a,b)=>a.need<b.need?b:a);
+    const fail=cuts.find(c=>c.need>budget);
+    if(fail)return {worst,fail};
+    let s=0,t=0,cost=0;
+    const steps=[],parts=[],gain=[0,0,0,0];
+    for(;;){
+      const fresh=pupils.map(i=>size(s|1<<i)-size(s));
+      const order=pupils.filter(i=>fresh[i]>0).map(i=>({i,mark:6*tickets[i]/fresh[i]})).sort((a,b)=>a.mark-b.mark||a.i-b.i);
+      const best=order[0],until=Math.min(12,best?best.mark:12);
+      if(until<t||!Number.isInteger(until))throw new Error("Clock order");
+      if(t<until){
+        const ticks=until-t;
+        cost+=size(s)*ticks;
+        parts.push({s,from:t,to:until,ticks});
+        pupils.forEach(i=>gain[i]+=(3-fresh[i])*ticks);
+      }
+      if(!best||best.mark>12){
+        const stop=best?"Next entry "+q(best.mark,12)+" is after 1.":"The remaining gains are zero.";
+        if(cost>budget*6||cost!==worst.need*6)throw new Error("Incorrect price");
+        return {worst,steps,parts,cost,gain,stop};
+      }
+      steps.push({i:best.i,time:best.mark,newCount:fresh[best.i],s});
+      s|=1<<best.i;t=until;
+    }
+  }
+
+  // Each entry [j,X,Y] counts the rooms of dimension j in the second list.
+  function profile(n,h,k,share){
+    const D=choose(n,h),d=choose(n-1,h-1);
+    const join=D-choose(n-k,h),meet=choose(n-k,h-k);
+    let combined=0,shared=0,energy=0;
+    const types=[],offers=[];
+    for(let j=3;j<n;j++){
+      const X=choose(n-j-1,h-2),Y=choose(n-j-1,h-j+1);
+      if(X+Y===0)continue;
+      types.push([j,X,Y]);
+      combined+=Math.min(k,j)*X+(k===1?j-1:j)*Y;
+      shared+=(k===1?X:0)+Math.max(0,j-k)*Y;
+      energy+=(X+(j-1)**2*Y)/j;
+      if(X)offers.push({e:1,j,count:X});
+      if(Y)offers.push({e:j-1,j,count:Y});
+    }
+    if(join!==combined||meet!==shared||sum(types.map(([j,X,Y])=>j*(X+Y)))!==D)throw new Error("Different profiles");
+    // The requested fraction is in twelfths. Buy the last room at random.
+    let missing=d*share,price=0,last=null;
+    for(const {e,j,count} of offers.sort((a,b)=>b.e*a.j-a.e*b.j)){
+      if(!missing)break;
+      const take=Math.min(missing,12*count*e);
+      price+=j*take/(12*e);missing-=take;
+      last={e,j,take,whole:Math.floor(take/(12*e)),remainder:take%(12*e)};
+    }
+    if(missing)throw new Error("Requested more than the word");
+    const gain=k===n?null:choose(n-k-1,h-1)/d;
+    return {D,d,join,meet,combined,shared,types,A:h/n,B:energy/d,price,last,gain};
+  }
+  return {edges,counts,plan,profile,curve,size,names,q,sum};
+})();
+</script>
+<script>"use strict";
+(() => {
+  const get=id=>document.getElementById(id);
+  const text=(id,value)=>{get(id).textContent=String(value);};
+  const initial={"edges":19,"budget":6,"t1":2,"t2":2,"t3":2,"t4":2,"dial":7,"n":8,"h":3,"k":2,"share":8};
+  const version="dimension-tables-1";
+  const valid=s=>s && s.v===version && (inside(s.edges,0,63)&&inside(s.budget,0,12)&&[s.t1,s.t2,s.t3,s.t4].every(z=>inside(z,0,6))&&inside(s.dial,0,19)&&inside(s.n,4,32)&&inside(s.h,2,s.n-2)&&inside(s.k,1,s.n)&&inside(s.share,0,12));
+  let current, committed;
+    const inside=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
+  const number=(x,digits=4)=>Number.isInteger(x)?String(x):x.toFixed(digits);
+  const range=(id,x,label,high)=>{
+    const e=get(id);
+    if(high!==undefined)e.max=high;
+    e.value=x;
+    e.setAttribute("aria-valuetext",String(label));
+    e.setAttribute("aria-describedby",id+"Read");
+    text(id+"Read",label);
+  };
+  function putRows(id, entries){
+    const out=document.createDocumentFragment();
+    for(const values of entries){
+      const tr=document.createElement("tr");
+      values.forEach((value,j)=>{
+        const cell=document.createElement(j?"td":"th");
+        if(!j) cell.scope="row";
+        cell.textContent=String(value);
+        tr.append(cell);
+      });
+      out.append(tr);
+    }
+    get(id).replaceChildren(out);
+  }
+  function strip(id,entries){
+    const out=document.createDocumentFragment();
+    for(const [label,x,shade] of entries){
+      const box=document.createElement("div"),bar=document.createElement("span"),title=document.createElement("b");
+      box.className=shade;
+      title.textContent=label;
+      bar.style.width=Math.max(0,Math.min(1,x))*100+"%";
+      bar.setAttribute("aria-hidden","true");
+      box.append(title,bar);out.append(box);
+    }
+    get(id).replaceChildren(out);
+  }
+  const {edges,counts,plan,profile,curve,size,names,q,sum}=Schedules;
+  function paint(mask){
+    const seen=counts(mask),total=sum(seen),num=total/2;
+    for(const item of document.querySelectorAll("[data-edge]")){
+      const j=Number(item.dataset.edge),active=(mask>>j)&1;
+      const rect=item.querySelector("rect"),label=item.querySelector("text");
+      rect.setAttribute("fill",active?"#a9d5fc":"#1c4256");
+      rect.setAttribute("stroke",active?"#a9d5fc":"#8cabb9");
+      rect.setAttribute("stroke-dasharray",active?"none":"4 3");
+      label.setAttribute("fill",active?"#0d2e42":"#d3e0e5");
+      label.textContent=(active?"✓ ":"")+edges[j];
+    }
+    edges.forEach((e,j)=>get("e"+e).setAttribute("aria-pressed",String(Boolean((mask>>j)&1))));
+    seen.forEach((z,i)=>text("seen"+i,z));
+    text("hits",num+(num===1?" edge":" edges")+" × 2 names = "+total+" gains");
+    text("picture-name","Edge slips for four pupils");
+    text("drawing-desc","Checked edges are sent. Current gains in pupil order are "+seen.join(", ")+".");
+    const need=seen.every(x=>x>=2)?"Each pupil gets two or more.":"At least one pupil gets fewer than two.";
+    text("selection",seen.join(" + ")+" = "+total+". "+need+" "+(num>3?"Over budget by "+(num-3)+".":"Cost "+num+" of 3."));
+  }
+  function pointer(state){
+    const p=[state.t1,state.t2,state.t3,state.t4];
+    range("budget",state.budget,q(state.budget,2));
+    p.forEach((x,i)=>range("t"+(i+1),x,q(x,2)));
+    const r=plan(p,state.budget);
+    const c=r.fail||r.worst;
+    const ticketSum=2*size(c.s)-c.need;
+    text("cutStatus",(r.fail?"Reject. ":"All 16 inequalities hold. ")+(c.s?"Group {"+names(c.s)+"}":"Empty group")+" needs "+size(c.s)+" − "+q(ticketSum,2)+" = "+q(c.need,2)+", against "+q(state.budget,2)+".");
+    text("cutHint",r.fail?"The largest requirement is "+q(r.worst.need,2)+". No original message could meet these tickets at this budget.":"Largest requirement "+q(r.worst.need,2)+". A replacement can be built. The table alone does not certify the original message.");
+    get("schedule").hidden=Boolean(r.fail);
+    get("noPlan").hidden=!r.fail;
+    get("dial").disabled=Boolean(r.fail);
+    if(r.fail){
+      for(const id of ["steps","choices","delivered","band"]) get(id).replaceChildren();
+      for(const id of ["stop","cost","position"]) text(id,"");
+      return;
+    }
+    putRows("steps",r.steps.map(z=>[z.i+1,q(p[z.i],2),z.newCount,q(z.time,12)]));
+    text("stop",(r.steps.length?"":"No entries. ")+r.stop);
+    putRows("choices",r.parts.map(z=>[names(z.s),q(z.ticks,12),size(z.s),q(z.ticks*size(z.s),12)]));
+    text("cost","Expected cost "+q(r.cost,12)+" of "+q(state.budget,2)+". "+r.parts.length+(r.parts.length===1?" positive interval.":" positive intervals."));
+    putRows("delivered",p.map((x,i)=>[i+1,q(6-x,6),number(curve(1-x/6)),q(r.gain[i],36)]));
+    range("dial",state.dial,q(state.dial,20));
+    const chosen=r.parts.find(z=>z.from*20<=state.dial*12&&state.dial*12<z.to*20);
+    text("position","At "+q(state.dial,20)+" send "+(chosen.s?"the answers of {"+names(chosen.s)+"}":"a blank")+". This draw costs "+size(chosen.s)+".");
+    const bands=r.parts.map(z=>{
+      const b=document.createElement("span");
+      b.style.flexGrow=z.ticks;
+      b.textContent=String(r.parts.indexOf(z)+1);
+      if(z===chosen)b.className="pointed";
+      return b;
+    });
+    get("band").replaceChildren(...bands);
+    get("band").style.setProperty("--pointer",state.dial*5+"%");
+  }
+  function roomView(s){
+    const {n,h,k,share}=s,r=profile(n,h,k,share);
+    range("n",n,n);
+    range("h",h,h,n-2);
+    range("k",k,k,n);
+    range("share",share,q(share,12));
+    text("sizes","Word "+r.D+" symbols. Each answer "+r.d+".");
+    text("joint","Together A = "+r.join+", B = "+r.combined+". Common to all A = "+r.meet+", B = "+r.shared+".");
+    text("newGain",r.gain===null?"No pupil remains.":"Next gain divided by one answer = "+number(r.gain,5)+".");
+    putRows("types",r.types);
+    text("values","r(A) = "+q(h,n)+", r(B) ≈ "+number(r.B,6)+". Exponent ratio R(A)/R(B) ≈ "+number(r.B/r.A,5)+".");
+    strip("heightBars",[["r(A) · equal heights",r.A,"blue"],["r(B) · heights by room",r.B,"plum"]]);
+    const b=share/12,bill=r.price/r.D;
+    const z=r.last;
+    text("finalRoom",z?"Last room type gives "+z.e+" of "+z.j+". Take "+z.whole+" whole rooms of this type"+(z.remainder?" and one more with probability "+q(z.remainder,12*z.e):"")+".":"Send nothing.");
+    text("bill","Cost "+number(r.price,5)+" of "+r.D+". The best equal fraction in A at this price is "+number(bill,5)+".");
+    text("lost","Common loss "+number(b-bill,5)+". Universal ceiling at this fraction "+number(b-curve(b),5)+".");
+    strip("transferBars",[["B · requested "+q(share,12),b,"plum"],["A · affordable "+number(bill,5),bill,"blue"],["Universal floor "+number(curve(b),5),curve(b),"teal"]]);
+  }
+  function render(state) {
+    current=state;
+    paint(state.edges);pointer(state);roomView(state);
+  }
+  function update(change,save=true) {
+    const next={...current,...change,v:version};
+    if(!valid(next))return;
+    if(save&&JSON.stringify(next)!==JSON.stringify(committed)){
+      history.pushState(next,"",location.href);committed=next;
+    }
+    render(next);
+  }
+  function slider(id,key=id){
+    get(id).oninput=e=>update({[key]:e.target.valueAsNumber},false);
+    get(id).onchange=e=>update({[key]:e.target.valueAsNumber});
+  }
+  function restore(state){
+    const data=valid(state)?state:committed??{...initial,v:version};
+    if(!valid(state))history.replaceState(data,"",location.href);
+    committed=data;render(data);
+  }
+  for(const id of ["budget","t1","t2","t3","t4","dial","h","k","share"])slider(id);
+  for(const name of ["input","change"])get("n").addEventListener(name,e=>{
+    const n=e.target.valueAsNumber;
+    update({n,h:Math.min(current.h,n-2),k:Math.min(current.k,n)},name==="change");
+  });
+  edges.forEach((edge,j)=>get("e"+edge).onclick=()=>update({edges:current.edges^(1<<j)}));
+  get("repair").onclick=()=>update({budget:plan([current.t1,current.t2,current.t3,current.t4],12).worst.need});
+  const actions={
+    clearSlips:{edges:0}, cycle:{edges:45}, given:{edges:19},
+    control:{budget:6,t1:2,t2:2,t3:2,t4:2,dial:7},
+    early:{budget:6,t1:0,t2:4,t3:4,t4:4,dial:0},
+    changeTicket:{budget:8,t1:2,t2:0,t3:2,t4:2,dial:14},
+    tooCheap:{budget:6,t1:2,t2:0,t3:2,t4:2},
+    impossible:{budget:6,t1:0,t2:0,t3:0,t4:0},
+    noRequest:{budget:0,t1:6,t2:6,t3:6,t4:6},
+    noMore:{budget:8,t1:0,t2:2,t3:4,t4:4},
+    firstRoom:{n:4,h:2,k:2,share:8}, eight:{n:8,h:3,k:2,share:8},
+    denser:{n:8,h:4,k:3,share:8}, beyond:{n:24,h:4,k:5,share:8}
+  };
+  for(const [id,change] of Object.entries(actions))get(id).onclick=()=>update(change);
+  document.querySelector(".rail .reset").onclick=()=>update(initial);
+  restore(history.state);
+  window.addEventListener("popstate",e=>restore(e.state));
+  window.addEventListener("beforeprint",()=>paint(initial.edges));
+  window.addEventListener("afterprint",()=>paint(current.edges));
+  document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

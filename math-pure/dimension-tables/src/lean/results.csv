@@ -1,0 +1,114 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Equation 7.2,6,Remaining area of the capped residual and its endpoint values,DimensionTables.reserve,definition,src/lean/DimensionTables/Area.lean,10,DimensionTables
+Equation 7.2,6,Remaining area of the capped residual and its endpoint values,DimensionTables.reserve_start,theorem,src/lean/DimensionTables/Area.lean,13,DimensionTables
+Equation 7.2,6,Remaining area of the capped residual and its endpoint values,DimensionTables.reserve_end,theorem,src/lean/DimensionTables/Area.lean,17,DimensionTables
+Equation 7.2,6,One interval paid for by the decrease in the logarithmic reserve,DimensionTables.rectangle_log,theorem,src/lean/DimensionTables/Area.lean,21,DimensionTables
+Equation 7.2,6,One interval paid for by the decrease in the logarithmic reserve,DimensionTables.reserve_step,theorem,src/lean/DimensionTables/Area.lean,34,DimensionTables
+Equation 4.1,4,Conversion of residuals in symbols to fractions of a singleton,DimensionTables.transfer,definition,src/lean/DimensionTables/Area.lean,62,DimensionTables
+Equation 4.1,4,Conversion of residuals in symbols to fractions of a singleton,DimensionTables.residual_fraction,theorem,src/lean/DimensionTables/Area.lean,64,DimensionTables
+Equation 4.1,4,The scalar logarithmic loss is at most 1/e and equals it at the specified argument,DimensionTables.worst_loss,theorem,src/lean/DimensionTables/Area.lean,69,DimensionTables
+Equation 4.1,4,The scalar logarithmic loss is at most 1/e and equals it at the specified argument,DimensionTables.loss_equality,theorem,src/lean/DimensionTables/Area.lean,80,DimensionTables
+Equation 5.1,4,Diminishing returns and the full family of subset constraints assumed on the table,DimensionTables.gain,definition,src/lean/DimensionTables/Chain.lean,11,DimensionTables
+Equation 5.1,4,Diminishing returns and the full family of subset constraints assumed on the table,DimensionTables.Table,inductive,src/lean/DimensionTables/Chain.lean,14,DimensionTables
+Lemma 7.1,6,A finite list of subsets with masses and the corresponding linear expectation,DimensionTables.Plan,definition,src/lean/DimensionTables/Chain.lean,24,DimensionTables
+Lemma 7.1,6,A finite list of subsets with masses and the corresponding linear expectation,DimensionTables.pay,definition,src/lean/DimensionTables/Chain.lean,26,DimensionTables
+Lemma 7.1,6,A finite list of subsets with masses and the corresponding linear expectation,DimensionTables.pay_cons,theorem,src/lean/DimensionTables/Chain.lean,30,DimensionTables
+Lemma 7.1,6,Discrete expected residual and support invariants via the logarithmic reserve,DimensionTables.Suffix,inductive,src/lean/DimensionTables/Chain.lean,34,DimensionTables
+Lemma 7.1,6,Nonnegative singleton bound on an insertion gain,DimensionTables.gain_bounds,theorem,src/lean/DimensionTables/Chain.lean,44,DimensionTables
+Lemma 7.1,6,Discrete expected residual and support invariants via the logarithmic reserve,DimensionTables.stop_suffix,theorem,src/lean/DimensionTables/Chain.lean,50,DimensionTables
+Lemma 7.1,6,Discrete expected residual and support invariants via the logarithmic reserve,DimensionTables.extend_suffix,theorem,src/lean/DimensionTables/Chain.lean,65,DimensionTables
+Lemma 7.1,6,"Positive-gain step at a common feasible time, or the terminal case",DimensionTables.choose_step,theorem,src/lean/DimensionTables/Chain.lean,94,DimensionTables
+Lemma 7.1,6,Induction giving a common suffix with at most one more entry than unused labels,DimensionTables.greedy_suffix,theorem,src/lean/DimensionTables/Chain.lean,127,DimensionTables
+§3,3,Passing from submodularity and monotonicity to decreasing insertion gains,DimensionTables.diminishing,theorem,src/lean/DimensionTables/Channel.lean,12,DimensionTables
+Equation 4.1,4,Coordinate guarantee given a feasible schedule from time zero,DimensionTables.fraction,definition,src/lean/DimensionTables/Channel.lean,28,DimensionTables
+Equation 4.1,4,Coordinate guarantee given a feasible schedule from time zero,DimensionTables.transfer_at,theorem,src/lean/DimensionTables/Channel.lean,33,DimensionTables
+Equation 4.1,4,Coordinate guarantee given a feasible schedule from time zero,DimensionTables.loss_at,theorem,src/lean/DimensionTables/Channel.lean,38,DimensionTables
+Theorem 4.1,4,"Table theorem from the subset inequalities, including all coordinates, length, cost and uniform loss",DimensionTables.common_disclosure,theorem,src/lean/DimensionTables/Channel.lean,48,DimensionTables
+Equation 7.3,7,Table guarantee for a common residual satisfying the cache converse,DimensionTables.cache_schedule,theorem,src/lean/DimensionTables/Channel.lean,62,DimensionTables
+Equation 8.5,9,Summing supplied coordinate chain bounds with at most h occurrences of each symbol,DimensionTables.coordinate_bound,theorem,src/lean/DimensionTables/Channel.lean,85,DimensionTables
+§9,9,Supermodularity of intersection rank and weighted incidence,DimensionTables.inf_incidence,theorem,src/lean/DimensionTables/Layers.lean,13,DimensionTables
+§9,9,Supermodularity of intersection rank and weighted incidence,DimensionTables.incidence,definition,src/lean/DimensionTables/Layers.lean,24,DimensionTables
+§9,9,Supermodularity of intersection rank and weighted incidence,DimensionTables.incidence_super,theorem,src/lean/DimensionTables/Layers.lean,26,DimensionTables
+§9,9,Any optimal subobject at the higher price lies in any optimizer at the lower price,DimensionTables.optimum,definition,src/lean/DimensionTables/Layers.lean,36,DimensionTables
+§9,9,Any optimal subobject at the higher price lies in any optimizer at the lower price,DimensionTables.order_of_prices,theorem,src/lean/DimensionTables/Layers.lean,39,DimensionTables
+Equation 9.2,9,Incidence in a layer from the modular rank identity,DimensionTables.layer,definition,src/lean/DimensionTables/Layers.lean,50,DimensionTables
+Equation 9.2,9,Incidence in a layer from the modular rank identity,DimensionTables.layer_value,theorem,src/lean/DimensionTables/Layers.lean,52,DimensionTables
+Equation 9.2,9,Incidence in a layer from the modular rank identity,DimensionTables.layer_meet,theorem,src/lean/DimensionTables/Layers.lean,60,DimensionTables
+Equation 9.4,10,Projection of joins and meets in the two required directions,DimensionTables.layer_increasing,theorem,src/lean/DimensionTables/Layers.lean,72,DimensionTables
+Equation 9.4,10,Projection of joins and meets in the two required directions,DimensionTables.layer_order,theorem,src/lean/DimensionTables/Layers.lean,76,DimensionTables
+Equation 9.2,9,Layer slope controls incidences and is attained at the upper endpoint,DimensionTables.layer_stability,theorem,src/lean/DimensionTables/Layers.lean,82,DimensionTables
+Equation 9.2,9,Layer slope controls incidences and is attained at the upper endpoint,DimensionTables.layer_total,theorem,src/lean/DimensionTables/Layers.lean,93,DimensionTables
+Equation 9.3,10,One step in the upper estimate along an optimizing chain,DimensionTables.chain_step,theorem,src/lean/DimensionTables/Layers.lean,104,DimensionTables
+Equation 9.8,10,Triple incidence bound on a single trial object,DimensionTables.three_inside,theorem,src/lean/DimensionTables/Layers.lean,116,DimensionTables
+Lemma 9.1,10,Recursive expectation of independent draws and geometric decay under one-step contraction,DimensionTables.draws,definition,src/lean/DimensionTables/Draws.lean,15,DimensionTables
+Lemma 9.1,10,Recursive expectation of independent draws and geometric decay under one-step contraction,DimensionTables.geometric_decay,theorem,src/lean/DimensionTables/Draws.lean,19,DimensionTables
+Equation 9.4,10,Iterated meet estimate at one tied layer,DimensionTables.sampled_meet,theorem,src/lean/DimensionTables/Draws.lean,38,DimensionTables
+Equation 9.4,10,"Complementary join estimate at one layer, from the tie and total mass",DimensionTables.join_contraction,theorem,src/lean/DimensionTables/Draws.lean,48,DimensionTables
+Equation 9.4,10,"Complementary join estimate at one layer, from the tie and total mass",DimensionTables.sampled_join,theorem,src/lean/DimensionTables/Draws.lean,66,DimensionTables
+Equation 9.5,10,Join dimension bounded by the trial rank and the sum over distinct labels,DimensionTables.projection,theorem,src/lean/DimensionTables/Draws.lean,80,DimensionTables
+Lemma 10.1,11,Lower bound for repeat probability and the normalized comparison weights,DimensionTables.no_return,theorem,src/lean/DimensionTables/Collision.lean,11,DimensionTables
+Lemma 10.1,11,Lower bound for repeat probability and the normalized comparison weights,DimensionTables.averaged,definition,src/lean/DimensionTables/Collision.lean,22,DimensionTables
+Lemma 10.1,11,Lower bound for repeat probability and the normalized comparison weights,DimensionTables.average_mass,theorem,src/lean/DimensionTables/Collision.lean,25,DimensionTables
+Equation 10.5,11,Quadratic missing-mass estimate including the penalty for nonuniform probabilities,DimensionTables.collision_charge,theorem,src/lean/DimensionTables/Collision.lean,33,DimensionTables
+Equation 10.5,11,Quadratic missing-mass estimate including the penalty for nonuniform probabilities,DimensionTables.variance_cell,theorem,src/lean/DimensionTables/Collision.lean,52,DimensionTables
+Equation 10.5,11,Quadratic missing-mass estimate including the penalty for nonuniform probabilities,DimensionTables.variance_bound,theorem,src/lean/DimensionTables/Collision.lean,58,DimensionTables
+Equation 10.5,11,Quadratic missing-mass estimate including the penalty for nonuniform probabilities,DimensionTables.tv_cell,theorem,src/lean/DimensionTables/Collision.lean,69,DimensionTables
+Equation 10.5,11,Quadratic missing-mass estimate including the penalty for nonuniform probabilities,DimensionTables.collision_square,theorem,src/lean/DimensionTables/Collision.lean,91,DimensionTables
+Equation 10.6,11,Linear collision estimate without squaring the missing fraction,DimensionTables.linear_cell,theorem,src/lean/DimensionTables/Collision.lean,132,DimensionTables
+Equation 10.6,11,Linear collision estimate without squaring the missing fraction,DimensionTables.collision_linear,theorem,src/lean/DimensionTables/Collision.lean,159,DimensionTables
+Equation 8.3,8,Sum of line counts controlling the increments of spans,DimensionTables.pascal_sum,theorem,src/lean/DimensionTables/Profile.lean,10,DimensionTables
+Equation 8.2,8,Weighted Pascal sum for hyperplane intersections with reverse block indexing,DimensionTables.twice_pascal,theorem,src/lean/DimensionTables/Profile.lean,18,DimensionTables
+Equation 8.3,8,Sum of line counts controlling the increments of spans,DimensionTables.extraLines,definition,src/lean/DimensionTables/Profile.lean,35,DimensionTables
+Equation 8.2,8,Weighted Pascal sum for hyperplane intersections with reverse block indexing,DimensionTables.hyperMeet,definition,src/lean/DimensionTables/Profile.lean,37,DimensionTables
+Equation 8.3,8,Sum of line counts controlling the increments of spans,DimensionTables.span_increment,theorem,src/lean/DimensionTables/Profile.lean,40,DimensionTables
+Equation 8.2,8,Weighted Pascal sum for hyperplane intersections with reverse block indexing,DimensionTables.common_increment,theorem,src/lean/DimensionTables/Profile.lean,44,DimensionTables
+Equation 8.1,7,One label has the required number of symbols,DimensionTables.singleton,definition,src/lean/DimensionTables/Profile.lean,51,DimensionTables
+Equation 8.1,7,One label has the required number of symbols,DimensionTables.singleton_count,theorem,src/lean/DimensionTables/Profile.lean,54,DimensionTables
+Lemma 8.1,8,Agreement of all span dimensions assuming the prescribed initial and increment rules,DimensionTables.joined,definition,src/lean/DimensionTables/Profile.lean,65,DimensionTables
+Lemma 8.1,8,Agreement of all span dimensions assuming the prescribed initial and increment rules,DimensionTables.coordinate_step,theorem,src/lean/DimensionTables/Profile.lean,67,DimensionTables
+Lemma 8.1,8,Agreement of all span dimensions assuming the prescribed initial and increment rules,DimensionTables.identical_joins,theorem,src/lean/DimensionTables/Profile.lean,77,DimensionTables
+Equation 8.4,8,Best endpoint bound on a block assuming a uniform bound on the incidences,DimensionTables.energy_of_unit_block,theorem,src/lean/DimensionTables/Profile.lean,104,DimensionTables
+Equation 10.2,11,Twice the area removed at the triple node,DimensionTables.third_node,theorem,src/lean/DimensionTables/Limits.lean,12,DimensionTables
+Equation 11.3,12,The localization penalty has nonnegative sign,DimensionTables.penalty_nonneg,theorem,src/lean/DimensionTables/Limits.lean,15,DimensionTables
+Equation 11.8,13,The two contributions to the constant in the repeat term,DimensionTables.correction_constant,theorem,src/lean/DimensionTables/Limits.lean,21,DimensionTables
+Equation 4.3,4,Combining the price and localization inequalities and absorbing a quadratic error,DimensionTables.finish_upper,theorem,src/lean/DimensionTables/Limits.lean,23,DimensionTables
+Equation 4.3,4,Combining the price and localization inequalities and absorbing a quadratic error,DimensionTables.quadratic_price,theorem,src/lean/DimensionTables/Limits.lean,35,DimensionTables
+Equation 12.4,15,Pointwise decomposition of the projection slack,DimensionTables.outside,definition,src/lean/DimensionTables/Limits.lean,44,DimensionTables
+Equation 12.4,15,Pointwise decomposition of the projection slack,DimensionTables.excess,definition,src/lean/DimensionTables/Limits.lean,45,DimensionTables
+Equation 12.4,15,Pointwise decomposition of the projection slack,DimensionTables.slack_sum,theorem,src/lean/DimensionTables/Limits.lean,47,DimensionTables
+Equation 12.4,15,The two monotone slacks bound positive and negative errors separately,DimensionTables.outside_decreases,theorem,src/lean/DimensionTables/Limits.lean,53,DimensionTables
+Equation 12.4,15,The two monotone slacks bound positive and negative errors separately,DimensionTables.excess_increases,theorem,src/lean/DimensionTables/Limits.lean,56,DimensionTables
+Equation 12.4,15,The two monotone slacks bound positive and negative errors separately,DimensionTables.one_step_slack,theorem,src/lean/DimensionTables/Limits.lean,63,DimensionTables
+Equation 4.5,4,Averaging monotone errors using telescoping changes,DimensionTables.backward_window,theorem,src/lean/DimensionTables/Limits.lean,75,DimensionTables
+Equation 4.5,4,Averaging monotone errors using telescoping changes,DimensionTables.forward_window,theorem,src/lean/DimensionTables/Limits.lean,89,DimensionTables
+Equation 12.1,14,Weighted squared-distance estimate assuming the first variation bound,DimensionTables.displacement,theorem,src/lean/DimensionTables/Limits.lean,102,DimensionTables
+Equation 4.5,4,Single-gain square and convergence given the two window bounds and vanishing mean absolute deviation,DimensionTables.single_gain_bound,theorem,src/lean/DimensionTables/Limits.lean,112,DimensionTables
+Equation 4.5,4,Single-gain square and convergence given the two window bounds and vanishing mean absolute deviation,DimensionTables.visible_limit,theorem,src/lean/DimensionTables/Limits.lean,124,DimensionTables
+§14,16,Edge subsets and the explicit distribution of disclosures,DimensionTables.Reader.vertex,definition,src/lean/DimensionTables/Examples.lean,13,DimensionTables.All
+§14,16,Edge subsets and the explicit distribution of disclosures,DimensionTables.Reader.edges,definition,src/lean/DimensionTables/Examples.lean,20,DimensionTables.All
+§14,16,Edge subsets and the explicit distribution of disclosures,DimensionTables.Reader.mixture,definition,src/lean/DimensionTables/Examples.lean,22,DimensionTables.All
+§14,16,Edge subsets and the explicit distribution of disclosures,DimensionTables.Reader.mixture_mass,theorem,src/lean/DimensionTables/Examples.lean,24,DimensionTables.All
+§14,16,Actual price and four gains from counting labelled edges,DimensionTables.Reader.cost,definition,src/lean/DimensionTables/Examples.lean,27,DimensionTables.All
+§14,16,Actual price and four gains from counting labelled edges,DimensionTables.Reader.cost_value,theorem,src/lean/DimensionTables/Examples.lean,29,DimensionTables.All
+§14,16,Actual price and four gains from counting labelled edges,DimensionTables.Reader.first,definition,src/lean/DimensionTables/Examples.lean,32,DimensionTables.All
+§14,16,Actual price and four gains from counting labelled edges,DimensionTables.Reader.second,definition,src/lean/DimensionTables/Examples.lean,33,DimensionTables.All
+§14,16,Actual price and four gains from counting labelled edges,DimensionTables.Reader.last,definition,src/lean/DimensionTables/Examples.lean,34,DimensionTables.All
+§14,16,Actual price and four gains from counting labelled edges,DimensionTables.Reader.first_value,theorem,src/lean/DimensionTables/Examples.lean,36,DimensionTables.All
+§14,16,Actual price and four gains from counting labelled edges,DimensionTables.Reader.second_value,theorem,src/lean/DimensionTables/Examples.lean,40,DimensionTables.All
+§14,16,Actual price and four gains from counting labelled edges,DimensionTables.Reader.last_value,theorem,src/lean/DimensionTables/Examples.lean,44,DimensionTables.All
+§14,16,Actual price and four gains from counting labelled edges,DimensionTables.Reader.third_value,theorem,src/lean/DimensionTables/Examples.lean,48,DimensionTables.All
+§14,16,Fraction missing after a uniform relabelling of the schedule,DimensionTables.Reader.loss,definition,src/lean/DimensionTables/Examples.lean,53,DimensionTables.All
+§14,16,Fraction missing after a uniform relabelling of the schedule,DimensionTables.Reader.loss_value,theorem,src/lean/DimensionTables/Examples.lean,55,DimensionTables.All
+Equation 1.1,2,Small block reciprocal energy and ratio for the displayed levels,DimensionTables.Reader.plane,definition,src/lean/DimensionTables/Examples.lean,58,DimensionTables.All
+Equation 1.1,2,Small block reciprocal energy and ratio for the displayed levels,DimensionTables.Reader.plane_value,theorem,src/lean/DimensionTables/Examples.lean,60,DimensionTables.All
+Equation 1.1,2,Small block reciprocal energy and ratio for the displayed levels,DimensionTables.Reader.ratio,definition,src/lean/DimensionTables/Examples.lean,62,DimensionTables.All
+Equation 1.1,2,Small block reciprocal energy and ratio for the displayed levels,DimensionTables.Reader.ratio_value,theorem,src/lean/DimensionTables/Examples.lean,64,DimensionTables.All
+§14,16,Failed pair constraint and changed two-point schedule,DimensionTables.Reader.pair_reject,theorem,src/lean/DimensionTables/Examples.lean,66,DimensionTables.All
+§14,16,Fraction missing after a uniform relabelling of the schedule,DimensionTables.Reader.equalized,theorem,src/lean/DimensionTables/Examples.lean,69,DimensionTables.All
+§14,16,Price of disclosing only one label and the mixed schedule at budget four,DimensionTables.Reader.changed_budget,theorem,src/lean/DimensionTables/Examples.lean,72,DimensionTables.All
+§14,16,Price of disclosing only one label and the mixed schedule at budget four,DimensionTables.Reader.only_first,theorem,src/lean/DimensionTables/Examples.lean,75,DimensionTables.All
+§14,16,Nonvacuity of the subset constraints for the actual four edge answers,DimensionTables.Reader.edge_cuts,theorem,src/lean/DimensionTables/Examples.lean,78,DimensionTables.All
+§14,16,Nonvacuity of the subset constraints for the actual four edge answers,DimensionTables.Reader.feasible,theorem,src/lean/DimensionTables/Examples.lean,81,DimensionTables.All
+§14,16,Normalized scalar block arithmetic at n equals eight and h equals four,DimensionTables.Reader.changed_block,theorem,src/lean/DimensionTables/Examples.lean,107,DimensionTables.All
+§14,16,Eight-label example and common dimension for a triple,DimensionTables.Reader.second_block,theorem,src/lean/DimensionTables/Examples.lean,110,DimensionTables.All
+§14,16,Eight-label example and common dimension for a triple,DimensionTables.Reader.shared_three,theorem,src/lean/DimensionTables/Examples.lean,113,DimensionTables.All

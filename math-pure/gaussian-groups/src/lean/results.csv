@@ -1,0 +1,114 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Equation 7.2,6,"Active counters, level sets and the heights after truncation",GaussianGroups.active,definition,src/lean/GaussianGroups/Counters.lean,11,GaussianGroups
+Equation 7.2,6,"Active counters, level sets and the heights after truncation",GaussianGroups.above,definition,src/lean/GaussianGroups/Counters.lean,12,GaussianGroups
+Equation 7.2,6,"Active counters, level sets and the heights after truncation",GaussianGroups.trim,definition,src/lean/GaussianGroups/Counters.lean,13,GaussianGroups
+Equation 7.2,6,"Active counters, level sets and the heights after truncation",GaussianGroups.active_iff,theorem,src/lean/GaussianGroups/Counters.lean,15,GaussianGroups
+Equation 7.2,6,"Active counters, level sets and the heights after truncation",GaussianGroups.above_iff,theorem,src/lean/GaussianGroups/Counters.lean,18,GaussianGroups
+Equation 7.2,6,"Active counters, level sets and the heights after truncation",GaussianGroups.trim_bounds,theorem,src/lean/GaussianGroups/Counters.lean,22,GaussianGroups
+Lemma 7.2,6,Existence of the truncating order statistic with ties and the zero case,GaussianGroups.threshold_covered,theorem,src/lean/GaussianGroups/Counters.lean,28,GaussianGroups
+Lemma 7.2,6,Existence of the truncating order statistic with ties and the zero case,GaussianGroups.select_threshold,theorem,src/lean/GaussianGroups/Counters.lean,37,GaussianGroups
+Equation 7.2,6,"Control of the number of retained lines, coordinate masses and total budget",GaussianGroups.trim_budget,theorem,src/lean/GaussianGroups/Counters.lean,61,GaussianGroups
+Equation 7.2,6,"Control of the number of retained lines, coordinate masses and total budget",GaussianGroups.merge_size,theorem,src/lean/GaussianGroups/Counters.lean,81,GaussianGroups
+Equation 7.2,6,"Control of the number of retained lines, coordinate masses and total budget",GaussianGroups.Paid,inductive,src/lean/GaussianGroups/Counters.lean,88,GaussianGroups
+Equation 7.2,6,"Control of the number of retained lines, coordinate masses and total budget",GaussianGroups.merge_paid,theorem,src/lean/GaussianGroups/Counters.lean,96,GaussianGroups
+Equation 5.2,5,Cut of a sum in a complete lattice and monotonicity in both arguments,GaussianGroups.addCuts,definition,src/lean/GaussianGroups/FlagOrder.lean,13,GaussianGroups
+§7,6,Threshold spans of named lines and their order under addition,GaussianGroups.named,definition,src/lean/GaussianGroups/FlagOrder.lean,16,GaussianGroups
+§7,6,Threshold spans of named lines and their order under addition,GaussianGroups.move,definition,src/lean/GaussianGroups/FlagOrder.lean,19,GaussianGroups
+Equation 5.2,5,Cut of a sum in a complete lattice and monotonicity in both arguments,GaussianGroups.at_node,theorem,src/lean/GaussianGroups/FlagOrder.lean,21,GaussianGroups
+Equation 5.2,5,Cut of a sum in a complete lattice and monotonicity in both arguments,GaussianGroups.add_mono,theorem,src/lean/GaussianGroups/FlagOrder.lean,25,GaussianGroups
+§7,6,Threshold spans of named lines and their order under addition,GaussianGroups.line_below,theorem,src/lean/GaussianGroups/FlagOrder.lean,31,GaussianGroups
+§7,6,Threshold spans of named lines and their order under addition,GaussianGroups.named_mono,theorem,src/lean/GaussianGroups/FlagOrder.lean,38,GaussianGroups
+§7,6,Threshold spans of named lines and their order under addition,GaussianGroups.named_add,theorem,src/lean/GaussianGroups/FlagOrder.lean,47,GaussianGroups
+Lemma 7.2,6,"One sparse merge from the local intersection law, with truncation preserving an upper flag",GaussianGroups.trim_above,theorem,src/lean/GaussianGroups/FlagOrder.lean,59,GaussianGroups
+Lemma 7.2,6,"One sparse merge from the local intersection law, with truncation preserving an upper flag",GaussianGroups.localSplitting,definition,src/lean/GaussianGroups/FlagOrder.lean,75,GaussianGroups
+Lemma 7.2,6,"One sparse merge from the local intersection law, with truncation preserving an upper flag",GaussianGroups.sparse_sum,theorem,src/lean/GaussianGroups/FlagOrder.lean,78,GaussianGroups
+§7,6,Binary trees of nonnegative line masses with repeated labels,GaussianGroups.atom,definition,src/lean/GaussianGroups/Trees.lean,11,GaussianGroups
+§7,6,Binary trees of nonnegative line masses with repeated labels,GaussianGroups.TreeRoot,inductive,src/lean/GaussianGroups/Trees.lean,15,GaussianGroups
+Equation 7.2,6,Lower flag and upper certificate for every unnormalized subtree,GaussianGroups.leaf_paid,theorem,src/lean/GaussianGroups/Trees.lean,21,GaussianGroups
+Equation 7.2,6,Lower flag and upper certificate for every unnormalized subtree,GaussianGroups.tree_minimum,theorem,src/lean/GaussianGroups/Trees.lean,37,GaussianGroups
+Equation 7.2,6,Lower flag and upper certificate for every unnormalized subtree,GaussianGroups.tree_certificate,theorem,src/lean/GaussianGroups/Trees.lean,44,GaussianGroups
+Lemma 7.2,6,One shifted order comparison from the two tree bounds and common totals,GaussianGroups.root_le_shift,theorem,src/lean/GaussianGroups/Trees.lean,60,GaussianGroups
+Lemma 7.2,6,Both height comparisons for any two trees with the same totals,GaussianGroups.all_orders,theorem,src/lean/GaussianGroups/Trees.lean,74,GaussianGroups
+Lemma 7.2,6,One coordinate inequality from the shifted order and cut membership,GaussianGroups.read_shift,theorem,src/lean/GaussianGroups/Trees.lean,83,GaussianGroups
+Lemma 7.2,6,Local intersection rule from ordinary dimensions of small joins,GaussianGroups.independent_spans,theorem,src/lean/GaussianGroups/Trace.lean,12,GaussianGroups
+Equation 7.3,7,Squared distance bound in a common chart from the trace deficit and height bound,GaussianGroups.squareDistance,definition,src/lean/GaussianGroups/Trace.lean,33,GaussianGroups
+Equation 7.3,7,Squared distance bound in a common chart from the trace deficit and height bound,GaussianGroups.coordinate_cap,theorem,src/lean/GaussianGroups/Trace.lean,35,GaussianGroups
+Equation 7.3,7,Squared distance bound in a common chart from the trace deficit and height bound,GaussianGroups.trace_cap,theorem,src/lean/GaussianGroups/Trace.lean,42,GaussianGroups
+Equation 7.1,6,Numerical factors for the circuit and for two independent groups,GaussianGroups.circuit_upper,theorem,src/lean/GaussianGroups/Trace.lean,62,GaussianGroups
+Equation 7.1,6,Numerical factors for the circuit and for two independent groups,GaussianGroups.disjoint_groups,theorem,src/lean/GaussianGroups/Trace.lean,67,GaussianGroups
+Theorem 7.1,6,From squared block bounds to the squared global bound,GaussianGroups.block_distance,theorem,src/lean/GaussianGroups/Trace.lean,72,GaussianGroups
+Theorem 7.1,6,"Upper estimate from local ranks given a common splitting chart, normalized traces and common trace bound",GaussianGroups.distance_from_ranks,theorem,src/lean/GaussianGroups/Trace.lean,85,GaussianGroups
+Equation 3.1,3,Loss inside a smaller reference cannot increase,GaussianGroups.missed,definition,src/lean/GaussianGroups/Rank.lean,13,GaussianGroups
+Equation 3.1,3,Loss inside a smaller reference cannot increase,GaussianGroups.missed_nonnegative,theorem,src/lean/GaussianGroups/Rank.lean,15,GaussianGroups
+Equation 3.1,3,Loss inside a smaller reference cannot increase,GaussianGroups.missed_subspace,theorem,src/lean/GaussianGroups/Rank.lean,18,GaussianGroups
+Equation 8.3,7,Intersection estimate charging the background separately,GaussianGroups.impose_all,theorem,src/lean/GaussianGroups/Rank.lean,27,GaussianGroups
+Equation 8.3,7,Intersection estimate charging the background separately,GaussianGroups.reference_rank,theorem,src/lean/GaussianGroups/Rank.lean,39,GaussianGroups
+Equation 11.1,11,Comparison of meets under supplied pair losses and shifted rank changes,GaussianGroups.replace_cuts,theorem,src/lean/GaussianGroups/Rank.lean,54,GaussianGroups
+Equation 11.1,11,Comparison of meets under supplied pair losses and shifted rank changes,GaussianGroups.shifted_comparison,theorem,src/lean/GaussianGroups/Rank.lean,67,GaussianGroups
+Equation 4.3,4,Cost of raising perturbed probabilities to a common power,GaussianGroups.raise_to_blocks,theorem,src/lean/GaussianGroups/Rank.lean,75,GaussianGroups
+Equation 9.2,8,Quadratic charges on a probability space and moment computation for supplied pair laws,GaussianGroups.bill,theorem,src/lean/GaussianGroups/Counts.lean,15,GaussianGroups
+Equation 9.2,8,Quadratic charges on a probability space and moment computation for supplied pair laws,GaussianGroups.zero_count,theorem,src/lean/GaussianGroups/Counts.lean,31,GaussianGroups
+Equation 9.2,8,Quadratic charges on a probability space and moment computation for supplied pair laws,GaussianGroups.binary_moments,theorem,src/lean/GaussianGroups/Counts.lean,51,GaussianGroups
+Equation 13.1,12,Sharper integer-count upper bound and two moment identities for the proposed masses,GaussianGroups.bill_nonneg,theorem,src/lean/GaussianGroups/Counts.lean,80,GaussianGroups
+Equation 13.1,12,Sharper integer-count upper bound and two moment identities for the proposed masses,GaussianGroups.endpoint_bound,theorem,src/lean/GaussianGroups/Counts.lean,88,GaussianGroups
+Equation 13.1,12,Sharper integer-count upper bound and two moment identities for the proposed masses,GaussianGroups.endpoint_masses,theorem,src/lean/GaussianGroups/Counts.lean,103,GaussianGroups
+Equation 10.2,10,Inclusion-exclusion remainder at a fixed integer and its two bounds,GaussianGroups.bonf,definition,src/lean/GaussianGroups/Endpoints.lean,10,GaussianGroups
+Equation 10.2,10,Inclusion-exclusion remainder at a fixed integer and its two bounds,GaussianGroups.remainder,definition,src/lean/GaussianGroups/Endpoints.lean,12,GaussianGroups
+Equation 10.2,10,Inclusion-exclusion remainder at a fixed integer and its two bounds,GaussianGroups.exact_remainder,theorem,src/lean/GaussianGroups/Endpoints.lean,17,GaussianGroups
+Equation 10.2,10,Inclusion-exclusion remainder at a fixed integer and its two bounds,GaussianGroups.remainder_bounds,theorem,src/lean/GaussianGroups/Endpoints.lean,38,GaussianGroups
+Equation 10.2,10,Interval for the atom at zero from a finite law with the specified binomial moments,GaussianGroups.zero_interval,theorem,src/lean/GaussianGroups/Endpoints.lean,52,GaussianGroups
+Equation 10.3,10,Endpoint remainder identities on the two proposed supports,GaussianGroups.early_support,theorem,src/lean/GaussianGroups/Endpoints.lean,80,GaussianGroups
+Equation 10.3,10,Endpoint remainder identities on the two proposed supports,GaussianGroups.late_support,theorem,src/lean/GaussianGroups/Endpoints.lean,90,GaussianGroups
+Equation 11.1,11,Width of the crossing interval and aggregation of the stated normal density bounds,GaussianGroups.crossing,theorem,src/lean/GaussianGroups/Comparison.lean,12,GaussianGroups
+Equation 11.1,11,Width of the crossing interval and aggregation of the stated normal density bounds,GaussianGroups.density,definition,src/lean/GaussianGroups/Comparison.lean,20,GaussianGroups
+Equation 11.1,11,Width of the crossing interval and aggregation of the stated normal density bounds,GaussianGroups.density_decreasing,theorem,src/lean/GaussianGroups/Comparison.lean,22,GaussianGroups
+Equation 11.1,11,Width of the crossing interval and aggregation of the stated normal density bounds,GaussianGroups.shift_density,theorem,src/lean/GaussianGroups/Comparison.lean,29,GaussianGroups
+Equation 11.1,11,Width of the crossing interval and aggregation of the stated normal density bounds,GaussianGroups.pair_bound,theorem,src/lean/GaussianGroups/Comparison.lean,35,GaussianGroups
+Equation 4.2,4,Rectangle comparison from supplied crossing losses and Gaussian anti-concentration,GaussianGroups.comparison_bound,theorem,src/lean/GaussianGroups/Comparison.lean,48,GaussianGroups
+Equation 11.3,11,Lower bound on the difference of two powers given ordered nonnegative inputs,GaussianGroups.power_lower,theorem,src/lean/GaussianGroups/Comparison.lean,69,GaussianGroups
+Equation 4.3,4,"Algebraic gap for n plus one blocks given power, tail, loss and margin estimates",GaussianGroups.small_radius_gap,theorem,src/lean/GaussianGroups/Comparison.lean,81,GaussianGroups
+§10,9,Strict separation at positive shift for a sufficiently small expected count,GaussianGroups.positive_scale,theorem,src/lean/GaussianGroups/Comparison.lean,92,GaussianGroups
+Equation 9.4,9,Difference between two reference correlations,GaussianGroups.rho_difference,theorem,src/lean/GaussianGroups/Limits.lean,13,GaussianGroups
+Equation 10.4,10,Exact shift in units of extreme-value width,GaussianGroups.shifted_width,theorem,src/lean/GaussianGroups/Limits.lean,19,GaussianGroups
+Equation 6.1,5,Reference shift and tree bound under the chosen scaling identities,GaussianGroups.width_below,theorem,src/lean/GaussianGroups/Limits.lean,24,GaussianGroups
+Equation 6.1,5,Reference shift and tree bound under the chosen scaling identities,GaussianGroups.tree_scale,theorem,src/lean/GaussianGroups/Limits.lean,33,GaussianGroups
+Equation 4.1,3,Vanishing upper envelope from all fixed levels and block limit from the total missing mass,GaussianGroups.uniform_envelope,theorem,src/lean/GaussianGroups/Limits.lean,39,GaussianGroups
+Equation 4.1,3,Vanishing upper envelope from all fixed levels and block limit from the total missing mass,GaussianGroups.block_limit,theorem,src/lean/GaussianGroups/Limits.lean,52,GaussianGroups
+Equation 13.3,12,Combining the two low-count bounds with the event decomposition supplied,GaussianGroups.finite_scalar,theorem,src/lean/GaussianGroups/Limits.lean,66,GaussianGroups
+Equation 9.1,8,Absolute difference of probabilities from two supplied scalar inequalities,GaussianGroups.two_sided,theorem,src/lean/GaussianGroups/Limits.lean,76,GaussianGroups
+Equation 9.1,8,Convergence of probabilities given a vanishing scalar error and a comparison limit,GaussianGroups.reduction_limit,theorem,src/lean/GaussianGroups/Limits.lean,80,GaussianGroups
+§13,12,Squared distances for the one-circuit case and the displayed two-group formula,GaussianGroups.Reader.triple,definition,src/lean/GaussianGroups/Examples.lean,11,GaussianGroups.All
+§13,12,Squared distances for the one-circuit case and the displayed two-group formula,GaussianGroups.Reader.triple_value,theorem,src/lean/GaussianGroups/Examples.lean,13,GaussianGroups.All
+Equation 7.1,6,Squared lower bound for h equal to four and two additional labels,GaussianGroups.Reader.larger_root,theorem,src/lean/GaussianGroups/Examples.lean,15,GaussianGroups.All
+Equation 13.1,12,"Four and six fair lights, moment bills and comparison with the independent guess",GaussianGroups.Reader.four,definition,src/lean/GaussianGroups/Examples.lean,17,GaussianGroups.All
+Equation 13.1,12,"Four and six fair lights, moment bills and comparison with the independent guess",GaussianGroups.Reader.four_value,theorem,src/lean/GaussianGroups/Examples.lean,19,GaussianGroups.All
+Equation 13.1,12,"Four and six fair lights, moment bills and comparison with the independent guess",GaussianGroups.Reader.six,definition,src/lean/GaussianGroups/Examples.lean,21,GaussianGroups.All
+Equation 13.1,12,"Four and six fair lights, moment bills and comparison with the independent guess",GaussianGroups.Reader.six_value,theorem,src/lean/GaussianGroups/Examples.lean,23,GaussianGroups.All
+Equation 13.1,12,"Four and six fair lights, moment bills and comparison with the independent guess",GaussianGroups.Reader.overlap,definition,src/lean/GaussianGroups/Examples.lean,25,GaussianGroups.All
+Equation 13.1,12,"Four and six fair lights, moment bills and comparison with the independent guess",GaussianGroups.Reader.overlap_value,theorem,src/lean/GaussianGroups/Examples.lean,27,GaussianGroups.All
+Equation 13.1,12,"Four and six fair lights, moment bills and comparison with the independent guess",GaussianGroups.Reader.fair_lights,theorem,src/lean/GaussianGroups/Examples.lean,29,GaussianGroups.All
+Equation 13.1,12,"Four and six fair lights, moment bills and comparison with the independent guess",GaussianGroups.Reader.six_lights,theorem,src/lean/GaussianGroups/Examples.lean,32,GaussianGroups.All
+Equation 13.1,12,"Four and six fair lights, moment bills and comparison with the independent guess",GaussianGroups.Reader.wrong_guess,theorem,src/lean/GaussianGroups/Examples.lean,35,GaussianGroups.All
+Equation 10.2,10,"Exact endpoints at eight bits, order three and failure probability one eighth",GaussianGroups.Reader.lower,definition,src/lean/GaussianGroups/Examples.lean,37,GaussianGroups.All
+Equation 10.2,10,"Exact endpoints at eight bits, order three and failure probability one eighth",GaussianGroups.Reader.upper,definition,src/lean/GaussianGroups/Examples.lean,38,GaussianGroups.All
+Equation 10.2,10,"Exact endpoints at eight bits, order three and failure probability one eighth",GaussianGroups.Reader.lower_value,theorem,src/lean/GaussianGroups/Examples.lean,40,GaussianGroups.All
+Equation 10.2,10,"Exact endpoints at eight bits, order three and failure probability one eighth",GaussianGroups.Reader.upper_value,theorem,src/lean/GaussianGroups/Examples.lean,42,GaussianGroups.All
+Equation 13.2,12,Threshold consequences given the printed rounded bounds on lost rank and probability,GaussianGroups.Reader.finite_rank,theorem,src/lean/GaussianGroups/Examples.lean,44,GaussianGroups.All
+Equation 13.3,12,Scalar conclusion from the two printed denominators,GaussianGroups.Reader.finite_probability,theorem,src/lean/GaussianGroups/Examples.lean,48,GaussianGroups.All
+Equation 13.2,12,Threshold consequences given the printed rounded bounds on lost rank and probability,GaussianGroups.Reader.changed_reference,theorem,src/lean/GaussianGroups/Examples.lean,51,GaussianGroups.All
+Equation 13.2,12,Threshold consequences given the printed rounded bounds on lost rank and probability,GaussianGroups.Reader.failed_estimate,theorem,src/lean/GaussianGroups/Examples.lean,54,GaussianGroups.All
+§7,6,Counter budget before and after one four-line merge,GaussianGroups.Reader.atFour,definition,src/lean/GaussianGroups/Examples.lean,57,GaussianGroups.All
+§7,6,Counter budget before and after one four-line merge,GaussianGroups.Reader.counter_tie,theorem,src/lean/GaussianGroups/Examples.lean,59,GaussianGroups.All
+Equation 8.1,7,Shifted normal upper integral and the pair charge integrand,GaussianGroups.tail,definition,src/lean/GaussianGroups/Tails.lean,12,GaussianGroups
+Equation 8.1,7,Shifted normal upper integral and the pair charge integrand,GaussianGroups.density_integrable,theorem,src/lean/GaussianGroups/Tails.lean,14,GaussianGroups
+Equation 8.1,7,Shifted normal upper integral and the pair charge integrand,GaussianGroups.density_nonneg,theorem,src/lean/GaussianGroups/Tails.lean,22,GaussianGroups
+Equation 8.1,7,Shifted normal upper integral and the pair charge integrand,GaussianGroups.tail_nonneg,theorem,src/lean/GaussianGroups/Tails.lean,24,GaussianGroups
+Equation 8.1,7,Shifted normal upper integral and the pair charge integrand,GaussianGroups.tail_measurable,theorem,src/lean/GaussianGroups/Tails.lean,26,GaussianGroups
+Equation 8.2,7,"Exponential comparison, integrability and the reference integral bound",GaussianGroups.tail_shift,theorem,src/lean/GaussianGroups/Tails.lean,32,GaussianGroups
+Equation 9.2,8,Lower tail estimate and the two bounds on the conditional zero-count price,GaussianGroups.tail_reverse,theorem,src/lean/GaussianGroups/Tails.lean,46,GaussianGroups
+Equation 8.1,7,Shifted normal upper integral and the pair charge integrand,GaussianGroups.pairIntegrand,definition,src/lean/GaussianGroups/Tails.lean,60,GaussianGroups
+Equation 8.2,7,"Exponential comparison, integrability and the reference integral bound",GaussianGroups.density_shift,theorem,src/lean/GaussianGroups/Tails.lean,62,GaussianGroups
+Equation 8.2,7,"Exponential comparison, integrability and the reference integral bound",GaussianGroups.pair_integrand_bound,theorem,src/lean/GaussianGroups/Tails.lean,70,GaussianGroups
+Equation 8.2,7,"Exponential comparison, integrability and the reference integral bound",GaussianGroups.integrate_pair,theorem,src/lean/GaussianGroups/Tails.lean,78,GaussianGroups
+Equation 9.2,8,Lower tail estimate and the two bounds on the conditional zero-count price,GaussianGroups.close_count,theorem,src/lean/GaussianGroups/Tails.lean,99,GaussianGroups
+Equation 9.2,8,Lower tail estimate and the two bounds on the conditional zero-count price,GaussianGroups.far_count,theorem,src/lean/GaussianGroups/Tails.lean,111,GaussianGroups

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Do Four Observers See the Same Six Edges? · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="dimension-tables-companion.pdf">Companion <span>PDF</span></a>
+   <a href="dimension-tables.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Three slips"><span aria-hidden="true">01</span><b>Three slips</b></a>
+ <a href="#rooms" title="Two rooms"><span aria-hidden="true">02</span><b>Two rooms</b></a>
+ <a href="#tickets" title="Test the budget"><span aria-hidden="true">03</span><b>Test the budget</b></a>
+ <a href="#clock" title="One pointer"><span aria-hidden="true">04</span><b>One pointer</b></a>
+ <a href="#blocks" title="Grow the class"><span aria-hidden="true">05</span><b>Grow the class</b></a>
+ <a href="#fraction" title="Compare bills"><span aria-hidden="true">06</span><b>Compare bills</b></a>
+ <a href="#tails" title="A high reading"><span aria-hidden="true">07</span><b>A high reading</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening"><div class="opening-copy">
+ <p class="kicker">Absolute Shtuka Ω′ · Shared information</p>
+ <h1 id="title">Can three slips help everyone twice?</h1>
+ <p class="standfirst">Four pupils need three answers each. Put one secret symbol on every edge of a tetrahedron. Each pupil needs the three edges touching their corner. Your announcement may reveal three symbols. Can each pupil learn two?</p>
+ <p class="guide-note">Write 12 on a slip. It helps pupils 1 and 2. Try choosing two more slips. Count how many times the four names appear in total.</p>
+ <div class="paths-in"><a href="#rooms">Change the answers</a><a href="#tickets">Build a message</a><a href="#blocks">Grow the class</a><a href="#tails">Read the exponent</a></div></div>
+ <div class="first-instrument"><p class="caption">A · One slip helps both its owners</p>
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 484 317" role="img" aria-labelledby="picture-name drawing-desc">
+<title id="picture-name">Three shared slips</title>
+<desc id="drawing-desc">The four pupils want the three edges bearing their name. Sending edges 12, 13 and 24 gives two, two, one and one gains. A check marks each copy sent.</desc>
+<rect width="484" height="317" rx="5" fill="#112f40"/>
+<g font-family="system-ui,sans-serif" font-size="17" text-anchor="middle" fill="#fbf5e5">
+<text x="66" y="30" fill="#a9e5db" font-size="18">Pupil</text><text x="239" y="30" fill="#a9e5db" font-size="18">Three requested edges</text><text x="421" y="30" fill="#a9e5db" font-size="18">Gains</text>
+<circle cx="66" cy="66" r="18" stroke="#b5d8f9" fill="none" stroke-width="2"/><text x="66" y="73" font-size="21">1</text>
+<g data-edge="0"><rect x="116" y="47" width="70" height="38" rx="5" fill="#a9d5fc" stroke="#a9d5fc" stroke-dasharray="none"/><text x="151" y="73" font-weight="650" font-size="20" fill="#0d2e42">✓ 12</text></g>
+<g data-edge="1"><rect x="203" y="47" width="70" height="38" rx="5" fill="#a9d5fc" stroke="#a9d5fc" stroke-dasharray="none"/><text x="238" y="73" font-weight="650" font-size="20" fill="#0d2e42">✓ 13</text></g>
+<g data-edge="2"><rect x="290" y="47" width="70" height="38" rx="5" fill="#1c4256" stroke="#8cabb9" stroke-dasharray="4 3"/><text x="325" y="73" font-weight="650" font-size="20" fill="#d3e0e5">14</text></g>
+<text id="seen0" x="421" y="73" font-weight="700" font-size="23">2</text>
+<circle cx="66" cy="119" r="18" stroke="#b5d8f9" fill="none" stroke-width="2"/><text x="66" y="126" font-size="21">2</text>
+<g data-edge="0"><rect x="116" y="100" width="70" height="38" rx="5" fill="#a9d5fc" stroke="#a9d5fc" stroke-dasharray="none"/><text x="151" y="126" font-weight="650" font-size="20" fill="#0d2e42">✓ 12</text></g>
+<g data-edge="3"><rect x="203" y="100" width="70" height="38" rx="5" fill="#1c4256" stroke="#8cabb9" stroke-dasharray="4 3"/><text x="238" y="126" font-weight="650" font-size="20" fill="#d3e0e5">23</text></g>
+<g data-edge="4"><rect x="290" y="100" width="70" height="38" rx="5" fill="#a9d5fc" stroke="#a9d5fc" stroke-dasharray="none"/><text x="325" y="126" font-weight="650" font-size="20" fill="#0d2e42">✓ 24</text></g>
+<text id="seen1" x="421" y="126" font-weight="700" font-size="23">2</text>
+<circle cx="66" cy="172" r="18" stroke="#b5d8f9" fill="none" stroke-width="2"/><text x="66" y="179" font-size="21">3</text>
+<g data-edge="1"><rect x="116" y="153" width="70" height="38" rx="5" fill="#a9d5fc" stroke="#a9d5fc" stroke-dasharray="none"/><text x="151" y="179" font-weight="650" font-size="20" fill="#0d2e42">✓ 13</text></g>
+<g data-edge="3"><rect x="203" y="153" width="70" height="38" rx="5" fill="#1c4256" stroke="#8cabb9" stroke-dasharray="4 3"/><text x="238" y="179" font-weight="650" font-size="20" fill="#d3e0e5">23</text></g>
+<g data-edge="5"><rect x="290" y="153" width="70" height="38" rx="5" fill="#1c4256" stroke="#8cabb9" stroke-dasharray="4 3"/><text x="325" y="179" font-weight="650" font-size="20" fill="#d3e0e5">34</text></g>
+<text id="seen2" x="421" y="179" font-weight="700" font-size="23">1</text>
+<circle cx="66" cy="225" r="18" stroke="#b5d8f9" fill="none" stroke-width="2"/><text x="66" y="232" font-size="21">4</text>
+<g data-edge="2"><rect x="116" y="206" width="70" height="38" rx="5" fill="#1c4256" stroke="#8cabb9" stroke-dasharray="4 3"/><text x="151" y="232" font-weight="650" font-size="20" fill="#d3e0e5">14</text></g>
+<g data-edge="4"><rect x="203" y="206" width="70" height="38" rx="5" fill="#a9d5fc" stroke="#a9d5fc" stroke-dasharray="none"/><text x="238" y="232" font-weight="650" font-size="20" fill="#0d2e42">✓ 24</text></g>
+<g data-edge="5"><rect x="290" y="206" width="70" height="38" rx="5" fill="#1c4256" stroke="#8cabb9" stroke-dasharray="4 3"/><text x="325" y="232" font-weight="650" font-size="20" fill="#d3e0e5">34</text></g>
+<text id="seen3" x="421" y="232" font-weight="700" font-size="23">1</text>
+<path d="M30 259 H455" stroke="#668898"/><text id="hits" x="242" y="292" font-size="21" fill="#a9e5db">3 edges × 2 names = 6 gains</text>
+</g>
+</svg>
+ <div class="live" role="group" aria-label="Toggle the six edge slips"><button type="button" id="e12" aria-pressed="false" aria-label="Edge 12">12</button><button type="button" id="e13" aria-pressed="false" aria-label="Edge 13">13</button><button type="button" id="e14" aria-pressed="false" aria-label="Edge 14">14</button><button type="button" id="e23" aria-pressed="false" aria-label="Edge 23">23</button><button type="button" id="e24" aria-pressed="false" aria-label="Edge 24">24</button><button type="button" id="e34" aria-pressed="false" aria-label="Edge 34">34</button></div>
+ <div class="live account"><p id="selection" role="status"></p></div>
+ <div class="live"><button id="given" type="button">Original slips</button><button id="cycle" type="button">Try four</button><button id="clearSlips" type="button">Clear</button></div>
+ <p class="static">The checks mark the slips 12, 13 and 24. The two copies of each slip carry the same symbol.</p></div>
+ </div>
+ <p><strong>Three slips give six gains. We need eight.</strong> In the drawing 12, 13 and 24 give 2 + 2 + 1 + 1. Try 12, 14, 23 and 34. Everyone gets two, at a cost of four. This counts whole slips. Ruling out a clever coded announcement takes one more idea.</p>
+ <p>What if the teacher hands you only a table of what every group knows? Another class has exactly that table and can give everyone two at cost three. This difference will also change the size of a rare simultaneous reading in Ω′.</p>
+</section>
+<section id="rooms" tabindex="-1">
+ <h2>What does the table miss?</h2>
+ <p>Take six independent fair bits. A bit is worth one symbol here. Write the names on the edges as before. Pupils 1 and 2 know five bits together. They both know 12 on their own. Any three pupils cover every edge, but none of the bits belongs to all three.</p>
+ <table><caption>Two classes with identical entries for every choice of pupils</caption><thead><tr><th scope="col">Group size</th><th scope="col">Together</th><th scope="col">Common to all</th></tr></thead><tbody><tr><th scope="row">1</th><td>3</td><td>3</td></tr><tr><th scope="row">2</th><td>5</td><td>1</td></tr><tr><th scope="row">3</th><td>6</td><td>0</td></tr><tr><th scope="row">4</th><td>6</td><td>0</td></tr></tbody></table>
+ <p><strong>Class B.</strong> Call three bits a, b, c and the other three x, y, z. In each sum, an even number of ones gives 0 and an odd number gives 1. These are the pupils’ requested answers.</p>
+ <table><caption>One bit from room 1 and two from room 2</caption><thead><tr><th scope="col">Pupil</th><th scope="col">Room 1</th><th scope="col">Room 2</th></tr></thead><tbody>
+ <tr><th scope="row">1</th><td>a</td><td>y, z</td></tr><tr><th scope="row">2</th><td>b</td><td>x, z</td></tr><tr><th scope="row">3</th><td>c</td><td>x, y</td></tr><tr><th scope="row">4</th><td>a+b+c</td><td>x+y, y+z</td></tr></tbody></table>
+ <p>Check pupils 1 and 4. They share y+z. Together they recover x as (x+y)+y and get five independent bits in all. Announce x, y, z. Every pupil gets two answers immediately.</p>
+ <p><strong>Could a mixture work for the edges?</strong> Charge the information in the announcement to the six independent bits, in order. Giving a pupil all earlier bits can only increase the information credited to the next one. Each credit is used twice. Three units still buy at most six gains in total. Sending the entire word half the time and a blank otherwise supplies 1½ to each pupil. The cost here measures what the message reveals about the word. A particular announcement can be longer.</p>
+ <p><a href="dimension-tables-companion.pdf#page=2">Check the two rooms by hand</a> · <a href="dimension-tables.pdf#page=1">Why the bound applies to coded messages</a></p>
+</section>
+<section id="tickets" tabindex="-1">
+ <h2>Which promises can we reject?</h2>
+ <p>The message in B has gone missing. You keep its cost, the table and four tickets. Each ticket says how many of that pupil’s three symbols are still missing on average. Could you build one message on A within the old cost? First rule out impossible inputs.</p>
+ <p class="formula">Lower bound on the original cost from a group = symbols known together − sum of its tickets.</p>
+ <p>If a pair has tickets 1 and 0, it needs at least 5 − 1 = 4 units. A budget of three is impossible. With four, predict who enters first. The controls use half symbols. Change any ticket freely or take a prepared exercise.</p>
+ <div class="live stepgrid"><div class="live adjust">
+ <label for="budget">Budget in symbols <output id="budgetRead" for="budget"></output></label><input type="range" min="0" max="12" step="1" value="6" id="budget"><label for="t1">Pupil 1 · missing <output id="t1Read" for="t1"></output></label><input type="range" min="0" max="6" step="1" value="2" id="t1"><label for="t2">Pupil 2 · missing <output id="t2Read" for="t2"></output></label><input type="range" min="0" max="6" step="1" value="2" id="t2"><label for="t3">Pupil 3 · missing <output id="t3Read" for="t3"></output></label><input type="range" min="0" max="6" step="1" value="2" id="t3"><label for="t4">Pupil 4 · missing <output id="t4Read" for="t4"></output></label><input type="range" min="0" max="6" step="1" value="2" id="t4">
+ </div><div class="live adjust">
+ <div class="presets"><button type="button" id="control">Four ones</button> <button type="button" id="early">0, 2, 2, 2</button> <button type="button" id="changeTicket">Four units</button> <button type="button" id="tooCheap">Same tickets, three units</button> <button type="button" id="impossible">Four zeros</button> <button type="button" id="noRequest">No request</button> <button type="button" id="noMore">Stop early</button></div>
+ <div class="note live account" role="status"><p id="cutStatus"></p><p id="cutHint"></p></div>
+ <p><button id="repair" type="button">Use the largest requirement</button></p></div></div>
+ <p class="static">With four ones the largest requirement is three. With four zeros even pupils 1 and 2 already require five, and all four require six. Passing these checks alone does not prove that the original promises can be achieved.</p>
+ <p><a href="#clock">Follow the pointer</a> · <a href="dimension-tables.pdf#page=6">Construction algorithm</a></p>
+</section>
+<section id="clock" tabindex="-1">
+ <h2>Why use just one pointer?</h2>
+ <p>Divide each ticket by the extra number of symbols that pupil would add. Choose the smallest ratio, breaking ties in label order. This is the time of entry. Recompute the extra symbols and repeat. Skip a zero gain. Stop if the best ratio exceeds one. Independently of the word choose one uniform point in [0, 1). Send the names of the admitted pupils along with their answers.</p>
+ <div class="live account"><p id="noPlan" class="answerLine" role="status" hidden>The tickets contradict the budget. <a href="#tickets">Change the budget or a ticket</a> before drawing a message.</p></div>
+ <div id="schedule" class="live adjust">
+ <div class="live stepgrid"><div>
+ <table><caption>Current entry order</caption><thead><tr><th scope="col">Pupil</th><th scope="col">Ticket</th><th scope="col">New</th><th scope="col">Time</th></tr></thead><tbody id="steps"></tbody></table><p id="stop"></p>
+ </div><div>
+ <table><caption>Intervals with positive length, in order</caption><thead><tr><th scope="col">Pupils</th><th scope="col">Chance</th><th scope="col">Cost</th><th scope="col">Bill</th></tr></thead><tbody id="choices"></tbody></table>
+ <p id="cost" class="answerLine" role="status"></p></div></div>
+ <p>Choose a position. The dark interval gives the current message. Width represents chance. The vertical line shows the draw in [0, 1). The slider can be moved in steps of 1/20 to inspect individual draws.</p>
+ <div id="band" aria-hidden="true"></div>
+ <label for="dial">Pointer position <output id="dialRead" for="dial"></output></label><input type="range" min="0" max="19" step="1" value="7" id="dial">
+ <p id="position" role="status"></p>
+ <table><caption>Fractions of each answer. The floor is rounded to four places.</caption><thead><tr><th scope="col">Pupil</th><th scope="col">Request</th><th scope="col">Floor</th><th scope="col">Delivered</th></tr></thead><tbody id="delivered"></tbody></table>
+ </div>
+ <p><strong>Check the opening case.</strong> Four tickets of one give entry times 1/3, 1/2 and 1. Only the empty choice, pupil 1 and the pair 1, 2 occupy intervals of positive length. Their chances are 1/3, 1/6 and 1/2. Their costs are 0, 3 and 5. Expected cost = 3/6 + 5/2 = 3.</p>
+ <p>Pupil 3 gets 1 × 1/6 + 2 × 1/2 = 7/6 symbols, or 7/18 of their answer. Randomizing the order of tied labels gives each pupil 1/2 in this symmetric example. The fixed order here need not be optimal. Try tickets 0, 1, 2, 2 with budget four. Which pupil would require a time greater than one?</p>
+ <p><strong>Why it fits.</strong> An addition of c new symbols with ticket p enters at p/c. Its expected bill is c − p. The sum over all entries is one of the group requirements already checked. One shared pointer keeps the groups nested.</p>
+ <p class="formula">If b was the old fraction, the floor is g(b) = b + (1 − b) log(1 − b), with g(1) = 1. Here log is the natural logarithm.</p>
+ <p>With x = 1 − b still missing, a waiting pupil at time t lacks at most min(1, x/t) of the answer. Averaging this curve gives x + x log(1/x), taking the second term as zero at x = 0. At most 1/e of a full answer can be lost. The paper proves sharpness over growing class sizes with a second family.</p>
+ <p><a href="dimension-tables-companion.pdf#page=3">Check a single draw</a> · <a href="dimension-tables.pdf#page=6">Prove the bound</a> · <a href="dimension-tables.pdf#page=4">Sharper finite guarantee</a></p>
+</section>
+<section id="blocks" tabindex="-1">
+ <h2>How do we get more than four pupils?</h2>
+ <p>Start a separate experiment. In A, attach one symbol to each set of h names from n pupils. In B, use rooms of j symbols. In a line room a pupil gets one linear measurement. In a plane room the pupil gets j − 1. The measurements are chosen so that any j line directions, or any j normals to the planes, form a basis. The lists below count whole rooms.</p>
+ <p>Pick a group of k pupils. A symbol in A is seen by the group unless all its names are outside. It is common to the group if all k names are on it. For n = 8, h = 3, k = 2, start with 56 triples, subtract the 20 avoiding the pair and count six containing it. Can the rooms reproduce 36 and 6?</p>
+ <div class="live stepgrid"><div class="live adjust">
+ <label for="n">Class size n <output id="nRead" for="n"></output></label><input type="range" min="4" max="32" step="1" value="8" id="n"><label for="h">Names per symbol h <output id="hRead" for="h"></output></label><input type="range" min="2" max="6" step="1" value="3" id="h"><label for="k">Group size k <output id="kRead" for="k"></output></label><input type="range" min="1" max="8" step="1" value="2" id="k">
+ <div class="presets"><button type="button" id="firstRoom">Four pupils</button> <button type="button" id="eight">Eight pupils</button> <button type="button" id="denser">Eight · h = 4, k = 3</button> <button type="button" id="beyond">Try 24</button></div>
+ <div class="note live account" role="status"><p id="sizes"></p><p id="joint"></p><p id="newGain"></p></div></div>
+ <div><table><caption>Class B · room counts</caption><thead><tr><th scope="col">Size j</th><th scope="col">Lines</th><th scope="col">Planes</th></tr></thead><tbody id="types"></tbody></table></div></div>
+ <p><strong>By hand.</strong> With eight pupils and three names, the line counts in sizes 3, 4, 5, 6 are 4, 3, 2, 1. Add four plane rooms of size 3 and one of size 4. The pair sees 10 × 2 + 4 × 3 + 4 = 36. Its common part is 4 × 1 + 2 = 6. Any k ≥ 2 pupils see min(k, j) in a line room and all j in a plane room. Only planes contribute a common part, max(j − k, 0) each.</p>
+ <p>Changing k changes the observation. Changing h or n changes both lists. Reducing n clips h and k to the allowed range. These controls stop at 32 for readability. The proof works for arbitrary n ≥ 4 using large enough fields, followed by restriction to bits.</p>
+ <p><a href="dimension-tables.pdf#page=8">Why all groups match</a> · <a href="#fraction">Set the target</a></p>
+</section>
+<section id="fraction" tabindex="-1">
+ <h2>What can A buy at the same price?</h2>
+ <p>Choose an equal target fraction for everyone in B. Send the rooms giving most answers per symbol first. Randomize the last room if needed. Compare this particular bill with the best equal fraction in A, the bill divided by word length. The controls here use the class selected <a href="#blocks">above</a>.</p>
+ <div class="live adjust">
+ <label for="share">Target fraction in B <output id="shareRead" for="share"></output></label><input type="range" min="0" max="12" step="1" value="8" id="share">
+ <div class="live stepgrid"><div class="live account note" role="status"><p id="finalRoom"></p><p id="bill"></p><p id="lost"></p></div>
+ <div id="transferBars" class="strips" aria-label="Fractions of one answer"></div></div></div>
+ <p>At n = 8 and h = 3, two thirds means 14 of 21 symbols. The five plane rooms give 11 at a cost of 16. Three size-three line rooms give the final three and cost nine. The original list B gets 2/3. The best equal replacement in A gives 25/56. Try changing h to 4. A partial room now matters.</p>
+ <p>This is a concrete way of buying information in B. It makes no claim of optimality among all possible messages in B. The sharp lower curve comes from letting n grow and taking h close to log n. A few slider settings cannot establish that limit.</p>
+ <p><a href="dimension-tables.pdf#page=9">Sharpness for every target</a></p>
+</section>
+<section id="tails" tabindex="-1">
+ <h2>Which class keeps more at a high threshold?</h2>
+ <p>In the Absolute Shtuka Ω′ each reading keeps a subspace. Rank measures its size, with the full space assigned one. For all readings to pass, intersect what they retain. In the marked model of the article the logarithm of the surviving rank has leading term −R u²/2 at a high level u. <strong>A larger R means less survives.</strong> Factorization through the tables would mean that one rule gives R from just their entries. Multiplying the n single ranks is one particular guess. It predicts R = n.</p>
+ <p>Use the same two lists as in the room experiment. Each coordinate in A has height h/n. In B the height of a room is the fraction of it seen by one pupil. Square every height, count it once per coordinate and divide the sum by the length of one answer. This gives r = 1/R for these designs. The bars use a common scale from zero to one.</p>
+ <div class="live adjust"><div id="heightBars" class="strips"></div><p class="answerLine" id="values" role="status"></p></div>
+ <p>For the four pupils the six heights are 1/2 in A and three each of 1/3 and 2/3 in B. Both sums equal three. The sums of squares divided by three are 1/2 and 5/9. The two exponents are 2 and 9/5. B leaves more rank. Try eight pupils with h = 3 and then h = 4. The ratios change from about 1.29947 to 1.19429.</p>
+ <p>For general lists one must optimize over all trial subspaces and weights. Here the proof justifies these heights. The largest exponent ratio across matched lists grows like log n. Near the upper limit the next randomly chosen answer has a predictable new fraction. That observation alone cannot identify the hidden geometry. Pairing a list with itself would leave every table entry intact and give ratio one.</p>
+ <p class="readerlinks"><a href="dimension-tables-companion.pdf#page=5">Six heights</a><a href="dimension-tables.pdf#page=8">The optimization</a><a href="dimension-tables.pdf#page=4">Precise expansion</a><a href="dimension-tables.pdf#page=4">Next random gain</a><a href="src/python/reference.py">Calculations</a><a href="src/lean/README.md">Lean scope</a><a href="src/lean/results.csv">Lean index</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

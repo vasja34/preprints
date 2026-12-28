@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xlVeGU3AMbuCyqz+jJ/qXg9tLh8Amr0jLsOcFc8VpN8=' 'sha256-I1lPFKfB1sOuhihItwwftol2awwJXLMqZPhXFdV9kUY='; style-src 'sha256-9TLD3l0SLtJVf2fi1n8/VTk3jBqbEGDeDhSHlkcFat8='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Can Every Sensor Pass When the Background Dips? · Reader Lab</title>
+<style>*{box-sizing:border-box}
+[hidden],html:not(.ready) .live{display:none!important}
+body,h1,h2,p{margin:0}
+body{font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+.skip{position:absolute;left:12px;top:-99px;background:white}
+.skip:focus{top:8px}
+:focus-visible{outline:3px solid #b45330;outline-offset:3px}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+h2{font:normal clamp(1.7rem,3vw,2.45rem)/1.15 var(--serif);letter-spacing:-.02em}
+p{max-width:74ch;margin:14px 0}
+.kicker,.caption{font-size:.77rem;color:var(--plum);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.first-instrument{padding:clamp(13px,2vw,28px)}
+.first-instrument svg{width:100%;max-width:540px;display:block;margin:auto}
+.first-instrument :focus-visible{outline-color:#fff8cc}
+.caption{color:#a9e5db;text-align:center;font-size:.72rem}
+.live{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button,input,select{min-height:42px;max-width:100%;font:inherit;cursor:pointer;border-radius:3px}
+select{background:#fffdf4;color:#162f43;padding:5px;border:none}
+input{accent-color:#184e70;width:100%;margin:-8px 0 4px}
+button{background:transparent;color:var(--blue);border:1px solid #8cabb9;padding:6px 11px}
+button:hover,button[aria-pressed=true]{background:#215572;color:white}
+
+output{font-weight:650;color:var(--plum)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:24px;margin:24px 0}
+.note{padding:4px 22px;border-left:3px solid #217060;background:#eff3ef;font-variant-numeric:tabular-nums}
+.note p:nth-child(2){font-weight:560}
+.sliderbox{padding:8px 0}
+.sliderbox label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;width:100%}
+table{width:100%;max-width:48em;border-collapse:collapse;margin:18px 0;table-layout:fixed;font-variant-numeric:tabular-nums}
+caption{text-align:left;color:var(--mute);font-size:.88rem;padding-bottom:8px}
+th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--rule)}
+thead{border-top:1px solid var(--ink)}
+tbody th{font-weight:550}
+
+
+footer{font-size:.83rem;padding:20px 0}
+@media screen{.ready .static{display:none}}
+@media screen and (max-width:1050px){.split{grid-template-columns:1fr;gap:12px}}
+@media screen and (max-width:760px){table{font-size:.87rem}td,th{padding:7px 3px}.note{padding:2px 12px}.rail .reset{font-size:.74rem;padding:5px 2px;width:100%;overflow-wrap:anywhere}}
+@media print{
+:root{--ink:#162232;--rule:#bbb;--plum:#722f22;--serif:Georgia,serif}
+body{font:11pt/1.4 Georgia,serif}
+header,.live,.skip,.paths-in,.rail,.paper-route{display:none!important}
+section{padding:14px 0}
+.split{display:block}
+table,.first-instrument,.note{break-inside:avoid}
+h1,h2,.kicker{break-after:avoid}
+.caption{text-align:left;color:#183d52}
+.first-instrument{padding:0}
+.first-instrument svg{width:86mm;margin:0;print-color-adjust:exact}
+a{color:inherit}
+.note{border-color:#222}
+}
+
+.live.account{display:block;padding:5px 18px}
+.live.adjust{display:block;align-self:start;min-width:0}
+.adjust label{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;font-weight:600}
+.adjust input{margin:4px 0}
+.presets{margin:16px 0}
+.first-instrument p:last-child{text-align:center;color:#eef6fd;font-size:.95rem;margin-bottom:0}
+@media print{.first-instrument p:last-child{color:#162232}.live.account,.live.adjust{display:none!important}}
+.live.adjust,.live.account,.stepgrid>div{min-width:0}
+.first-instrument .live{justify-content:center}
+.first-instrument button{color:#eef8ff;background:#14364a;border-color:#9bbdcf;min-height:36px;padding:6px 11px}
+.first-instrument button:hover,.first-instrument button[aria-pressed=true]{color:#072b43;background:#a9e5db;border-color:#b7ede3}
+.first-instrument .caption{margin:0 0 .8rem}
+.first-instrument .account{font-size:.97rem;line-height:1.45;text-align:center}
+.first-instrument .account p{margin:10px auto 2px}
+.note.account p{font-size:1rem}.note.account p+p{font-weight:400}
+.live.stepgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px 28px;margin:18px 0}
+.stepgrid .presets button{margin:2px 0}
+.strips>div{margin:10px 0;min-height:38px;font-size:.91rem;font-variant-numeric:tabular-nums;background:linear-gradient(to top,#d9e1e7 9px,transparent 9px)}
+.strips b{display:block;font-weight:600;line-height:1.35;margin-bottom:5px}
+.strips span{display:block;height:9px;background:#244d88;border-radius:0 3px 3px 0}
+.strips .plum span{background:#79456c}.strips .teal span{background:#167166}.strips .rust span{background:#a05531}
+.answerLine{border-block:1px solid var(--rule);padding:13px 0;margin:16px 0;max-width:75ch}
+.readerlinks a{display:inline-block;margin:0 13px 6px 0}
+.formula{font-family:var(--serif);font-size:1.13em;line-height:1.55;color:#153e58;background:#eff2f3;padding:12px 18px}
+.live.adjust h3{font:600 1.08rem/1.32 system-ui,sans-serif;margin:2px 0 16px}
+[role=status]{font-variant-numeric:tabular-nums}
+@media(max-width:1060px){.live.stepgrid{grid-template-columns:minmax(0,1fr);gap:10px}}
+@media(max-width:540px){.live.account{padding:5px 10px}table{font-size:.84rem;table-layout:auto}table td,table th{padding:6px 3px}.formula{padding:9px 11px;line-height:1.4}.first-instrument button{padding:4px 8px}}
+@media print{.live.stepgrid,.live.adjust,.live.account{display:none!important}.answerLine,.formula,table,tr{break-inside:avoid}h2,h3{break-after:avoid} .first-instrument .caption{color:#142b43}}
+#lamps span{display:grid;place-items:center;width:32px;height:32px;font-weight:650}
+#lamps span.fail{background:#84456f;border:1px solid #eccddd;color:#fff}
+#lamps span.pass{background:#10313f;border:2px solid #8de6ce;color:#a9f6dc;border-radius:50%}
+.first-instrument label{font-weight:450;font-size:.93rem;margin-top:13px;color:#f7f6ed}
+.first-instrument output{color:#a9e5db}
+.first-instrument input{accent-color:#b9e4fd}
+.first-instrument .live.account{padding:0}
+#bill .stepgrid table{margin-top:0}
+#bill table tr:last-child{font-weight:550}
+#charges tr:last-child,#chanceCharges tr:last-child{font-weight:600;border-top:2px solid #256077}
+.command{max-width:100%;padding:10px 13px;background:#193649;color:#fff9e5}
+details{padding:13px 18px;border:1px solid #afc3ce;border-radius:5px;max-width:80ch}
+summary{cursor:pointer;font-weight:600;color:#174674}
+#reference .stepgrid table{margin:0}#reference .stepgrid table th:first-child{width:60%}
+#mergeStep .strips{padding:8px 0}
+#after>div{position:relative}
+#after>div>i{display:block;position:absolute;left:0;height:9px;bottom:0;background:repeating-linear-gradient(-45deg,#7c3e66 0 2px,#f8e8f3 2px 6px)}
+#after>div>span{position:absolute;left:0;bottom:0;height:9px}
+#after>div>b{padding-bottom:13px}
+#resolution .markpad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0 0 14px}
+.markpad button{border:1px solid #748ca4;background:#fff;color:#173652;font:600 1.08rem/1.25 ui-monospace,monospace;padding:10px 0;min-width:0;border-radius:4px;cursor:pointer}
+.markpad button[aria-pressed=true]{background:#704066;color:#fff;border-color:#704066}
+.markpad button::after{content:"○";display:block;font-size:.9rem}
+.markpad button[aria-pressed=true]::after{content:"✓"}
+#resolution .markpad button:focus-visible{outline:3px solid #206789;outline-offset:2px}
+#resolution h3{margin-top:1.4em}
+#tvDist{color:#163e75;font-weight:650}
+#mergeStep h3{margin:0 0 7px;font-size:1.05rem}
+@media(max-width:490px){#reference .stepgrid table th:first-child{width:53%}.command{font-size:.86rem}}
+@media print{details{display:none}}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="gaussian-groups-companion.pdf">Companion <span>PDF</span></a>
+   <a href="gaussian-groups.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Four lights"><span aria-hidden="true">01</span><b>Four lights</b></a>
+ <a href="#bill" title="Price the count"><span aria-hidden="true">02</span><b>Price the count</b></a>
+ <a href="#block" title="One background"><span aria-hidden="true">03</span><b>One background</b></a>
+ <a href="#reference" title="Move the reference"><span aria-hidden="true">04</span><b>Move the reference</b></a>
+ <a href="#window" title="Two laws"><span aria-hidden="true">05</span><b>Two laws</b></a>
+ <a href="#resolution" title="Keep the labels"><span aria-hidden="true">06</span><b>Keep the labels</b></a>
+ <a href="#mergeStep" title="Merge counters"><span aria-hidden="true">07</span><b>Merge counters</b></a>
+ <a href="#roots" title="Regroup lines"><span aria-hidden="true">08</span><b>Regroup lines</b></a>
+ <a href="#conclusion" title="Two distances"><span aria-hidden="true">09</span><b>Two distances</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening"><div class="opening-copy">
+ <p class="kicker">Absolute Shtuka Ω′ · One common test</p>
+ <h1 id="title">How often can all four lights pass?</h1>
+ <p class="standfirst">Each light fails half the time. Any two fail together one time in four. Does everyone pass one time in sixteen? Can you get as high as one in five?</p>
+ <p class="guide-note">Roll a fair die. Use the pictured row, then shuffle the four positions uniformly. A green circle passes. A square fails. Count the failed pairs before you look at the answer.</p>
+ <div class="paths-in"><a href="#bill">Find the limit</a><a href="#block">Add a background</a><a href="#reference">Move the reference</a><a href="#roots">Regroup the lines</a></div></div>
+ <div class="first-instrument"><p class="caption">The four-light game · before shuffling</p>
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 478 307" role="img" aria-labelledby="picture-name drawing-desc">
+<title id="picture-name">A die and four lights</title>
+<desc id="drawing-desc">On a one all four pass. On two through four choose two failures, on five or six choose three. After rolling, shuffle the positions uniformly. A circle with P passes. A square with F fails.</desc>
+<rect width="478" height="307" rx="5" fill="#112f40"/>
+<g font-family="system-ui,sans-serif" font-size="17" text-anchor="middle" fill="#fbf5e5">
+<text x="64" y="29" font-size="18" fill="#a9e5db">Die</text><text x="241" y="29" font-size="18" fill="#a9e5db">Shuffle each row</text><text x="411" y="29" font-size="18" fill="#a9e5db">Chance</text>
+<text x="64" y="76" font-size="21">1</text><text x="411" y="76" font-size="21">1/6</text>
+<circle cx="146" cy="70" r="22" fill="#10313f" stroke="#8de6ce" stroke-width="3"/><text x="146" y="77" font-size="20" fill="#a9f6dc" font-weight="700">P</text>
+<circle cx="207" cy="70" r="22" fill="#10313f" stroke="#8de6ce" stroke-width="3"/><text x="207" y="77" font-size="20" fill="#a9f6dc" font-weight="700">P</text>
+<circle cx="268" cy="70" r="22" fill="#10313f" stroke="#8de6ce" stroke-width="3"/><text x="268" y="77" font-size="20" fill="#a9f6dc" font-weight="700">P</text>
+<circle cx="329" cy="70" r="22" fill="#10313f" stroke="#8de6ce" stroke-width="3"/><text x="329" y="77" font-size="20" fill="#a9f6dc" font-weight="700">P</text>
+<text x="64" y="145" font-size="21">2, 3, 4</text><text x="411" y="145" font-size="21">1/2</text>
+<rect x="124" y="117" width="44" height="44" rx="2" fill="#84456f" stroke="#eccddd" stroke-width="1.5"/><text x="146" y="146" font-size="20" fill="#ffffff" font-weight="700">F</text>
+<rect x="185" y="117" width="44" height="44" rx="2" fill="#84456f" stroke="#eccddd" stroke-width="1.5"/><text x="207" y="146" font-size="20" fill="#ffffff" font-weight="700">F</text>
+<circle cx="268" cy="139" r="22" fill="#10313f" stroke="#8de6ce" stroke-width="3"/><text x="268" y="146" font-size="20" fill="#a9f6dc" font-weight="700">P</text>
+<circle cx="329" cy="139" r="22" fill="#10313f" stroke="#8de6ce" stroke-width="3"/><text x="329" y="146" font-size="20" fill="#a9f6dc" font-weight="700">P</text>
+<text x="64" y="214" font-size="21">5, 6</text><text x="411" y="214" font-size="21">1/3</text>
+<rect x="124" y="186" width="44" height="44" rx="2" fill="#84456f" stroke="#eccddd" stroke-width="1.5"/><text x="146" y="215" font-size="20" fill="#ffffff" font-weight="700">F</text>
+<rect x="185" y="186" width="44" height="44" rx="2" fill="#84456f" stroke="#eccddd" stroke-width="1.5"/><text x="207" y="215" font-size="20" fill="#ffffff" font-weight="700">F</text>
+<rect x="246" y="186" width="44" height="44" rx="2" fill="#84456f" stroke="#eccddd" stroke-width="1.5"/><text x="268" y="215" font-size="20" fill="#ffffff" font-weight="700">F</text>
+<circle cx="329" cy="208" r="22" fill="#10313f" stroke="#8de6ce" stroke-width="3"/><text x="329" y="215" font-size="20" fill="#a9f6dc" font-weight="700">P</text>
+<path d="M30 252 H448" stroke="#688a96"/><text x="240" y="284" font-size="19">0, 2 or 3 failures on a roll</text>
+</g>
+</svg>
+ <div class="live" role="group" aria-label="Choose the face of the die"><button type="button" id="face1" aria-pressed="false" aria-label="Die face 1">1</button><button type="button" id="face2" aria-pressed="false" aria-label="Die face 2">2</button><button type="button" id="face3" aria-pressed="false" aria-label="Die face 3">3</button><button type="button" id="face4" aria-pressed="false" aria-label="Die face 4">4</button><button type="button" id="face5" aria-pressed="false" aria-label="Die face 5">5</button><button type="button" id="face6" aria-pressed="false" aria-label="Die face 6">6</button></div>
+ <div class="live adjust"><label for="order">Permutation of four labels <output id="orderRead" for="order"></output></label><input type="range" min="0" max="23" step="1" value="0" id="order"></div>
+ <div class="live" id="lamps" aria-hidden="true"><span id="lamp0"></span><span id="lamp1"></span><span id="lamp2"></span><span id="lamp3"></span></div>
+ <div class="live account"><p id="seen" role="status"></p></div>
+ <p class="static">Two failures make one failed pair. Three failures make three.</p></div>
+ </div>
+ <p><strong>The die gives one perfect roll in six.</strong> On average there are (3 × 2 + 2 × 3)/6 = 2 failures and (3 × 1 + 2 × 3)/6 = 1½ failed pairs. The shuffle spreads these over four lights and six pairs. Each light fails with chance 2/4 and each pair with chance 1½/6. The rules are satisfied. Multiplying four halves assumed more independence than we were given.</p>
+ <p>Try the faces and the 24 possible permutations. Choose a particular outcome to inspect it. In the game every face and every permutation are independently uniform. The maximum really is 1/6. The next calculation rules out 1/5. It is the count argument we will need for ordinary probabilities. In Ω′ the size of an intersection is measured by dimension. <a href="#reference">See how far the answers can differ</a>.</p>
+</section>
+<section id="bill" tabindex="-1">
+ <h2>What rules out a better shuffle?</h2>
+ <p>Write K for the number of failures. Pay one coin when K is zero. We may overpay on any other outcome. Try a bill that vanishes at the two positive counts in our game.</p>
+ <table><caption>Four lights · the bill dominates the actual payment</caption>
+ <thead><tr><th scope="col">K</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
+ <tbody><tr><th scope="row">Paid</th><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+ <tr><th scope="row">Bill</th><td>1</td><td>1/3</td><td>0</td><td>0</td><td>1/3</td></tr></tbody></table>
+ <p class="formula">Bill = (K − 2)(K − 3)/6. Average bill = (5 − 5 × 2 + 6)/6 = 1/6.</p>
+ <p>Why 5? K² counts K single failures plus twice the failed pairs. Its average is 2 + 2 × 1½. The pair data fix the average bill for every permitted shuffle. The product cannot be negative at any integer count. Thus 1/5 is too high.</p>
+ <p>Change the number of lights N and the failure chance p. Keep joint failure chance p² for every pair. Take the average of K² divided by the average of K, which is 1 + (N − 1)p. Round down to k. Predict the result with six fair lights before selecting them.</p>
+ <div class="live stepgrid"><div class="live adjust">
+ <label for="lights">Number of lights N <output id="lightsRead" for="lights"></output></label><input type="range" min="2" max="16" step="1" value="4" id="lights"><label for="rate">Chance of failure p <output id="rateRead" for="rate"></output></label><input type="range" min="1" max="7" step="1" value="4" id="rate">
+ <div class="presets"><button type="button" id="fair">Four fair</button> <button type="button" id="six">Six fair</button> <button type="button" id="five">Five fair</button> <button type="button" id="changed">Seven at 3/8</button></div>
+ <div class="live account note" role="status"><p id="moment"></p><p id="centre"></p><p id="quadratic"></p><p id="best"></p><p id="fairness"></p></div>
+ <div id="probBars" class="strips"></div><table><caption>A law attaining the bound. Shuffle uniformly at each count.</caption><thead><tr><th scope="col">Failures</th><th scope="col">Chance</th></tr></thead><tbody id="dieLaw"></tbody></table>
+ </div><div><table><caption>One coin for perfect passage. Check every integer count.</caption><thead><tr><th scope="col">K</th><th scope="col">Paid</th><th scope="col">Bill</th></tr></thead><tbody id="prices"></tbody></table></div></div>
+ <p>Six fair lights give k = 3. Choose zero, three or four failures with chances 1/8, 1/2, 3/8. The average count is three. The average failed-pair count is 15/4. A perfect row occurs with probability 1/8. With five fair lights one of the three masses vanishes. Why?</p>
+ <p>The exact bound is a known result for pairwise independent events. This little game does not construct the Gaussian system in the paper. <a href="gaussian-groups.pdf#page=12">See the calculation and attribution</a>.</p>
+</section>
+<section id="block" tabindex="-1">
+ <h2>Why measure the background?</h2>
+ <p>Each block has one observed background Z and many sensor readings. In an ordinary model each reading is a common multiple of Z plus a small private part. The measured laws for Z and any two sensors are those of a Gaussian model with independent private contributions.</p>
+ <p>Fix just that one background. Subtracting its contribution leaves the two private parts independent with the stated bell-shaped distribution. We can now count failures in that block using only pair data. Without Z in the measurements this step would be missing.</p>
+ <p class="formula">If the expected count is Np and the variance is Np(1 − p), the chance of zero is at most (1 − p)/(Np).</p>
+ <p>The squared deviation from the mean costs (Np)² whenever the count is zero. Its average is the variance. Apply this argument twice. First, many blocks should have a low background, so having very few is unlikely. Second, inside a low block there should be many dangerous private readings. A low block passing every test is itself unlikely. No joint independence of all sensors is used.</p>
+ <p><strong>Now change the measurement.</strong> In the Absolute Shtuka Ω′ each test keeps a subspace. The rank is its dimension in units where the whole space has size one. Intersecting all the subspaces measures what passes together. In a block keep an auxiliary reference subspace of rank 0.90. Suppose four tests each remove at most 0.01 of the whole from it. Together they retain at least 0.90 − 4 × 0.01 = 0.86. Intersecting a smaller subspace with the same cut can only decrease the loss.</p>
+ <p>In the marked construction each private signal asks a linear question about a word of h symbols. Any h of these questions can serve as coordinates. Those coordinates give independent Gaussian measurements under the marking rule. Each small group is free to use a different basis. The analyst's reference uses the whole word.</p>
+ <p>Every small set of tests in the paper agrees with one Gaussian model at all levels. The question is whether <em>any</em> joint law of real readings can also explain the rank of the full intersection. The next experiment uses the two counting bounds and this rank inequality on exactly the same test.</p>
+ <p class="readerlinks"><a href="gaussian-groups-companion.pdf#page=3">See the block</a><a href="gaussian-groups.pdf#page=5">Construct the marks</a><a href="gaussian-groups.pdf#page=8">Condition on one background</a></p>
+</section>
+<section id="reference" tabindex="-1">
+ <h2>Can a stricter reference help?</h2>
+ <p>The array is enormous. It has n = 2<sup>256</sup> blocks, each containing one observed background and n sensors. Every test passes at −24 or above. The weight of the private reading is a = 0.4. The local groups contain up to h readings each. A change in h rebuilds the hidden system. The reference and the low-block cutoff are tools for estimating the same two quantities for a fixed system.</p>
+ <p>Try h = 3. Keep the reference above −19. Move it to −18.95. Which term will increase? Which will decrease? The buttons restore the stated examples. Sliders allow other values on the displayed grid.</p>
+ <div class="live adjust">
+ <div class="live stepgrid">
+ <div class="live adjust"><label for="local">Local group size h <output id="localRead" for="local"></output></label><input type="range" min="3" max="6" step="1" value="3" id="local"><label for="w">Reference level −w <output id="wRead" for="w"></output></label><input type="range" min="1850" max="1920" step="1" value="1900" id="w"><label for="depth">Danger cutoff magnitude d₀ <output id="depthRead" for="depth"></output></label><input type="range" min="1800" max="1840" step="1" value="1820" id="depth"></div>
+ <div><div class="presets"><button type="button" id="mainBound">Triples · −19</button> <button type="button" id="tighter">Triples · −18.95</button> <button type="button" id="failed">Four · −19</button> <button type="button" id="restored">Four · −18.75</button></div>
+ <p id="params"></p><p id="inputs"></p></div></div>
+ <div class="live stepgrid">
+ <table><caption>Rank · upper bounds on the loss</caption><thead><tr><th scope="col">Charge</th><th scope="col">Approx.</th></tr></thead><tbody id="charges"></tbody></table>
+ <table><caption>Probability · upper bounds on passage</caption><thead><tr><th scope="col">Charge</th><th scope="col">Approx.</th></tr></thead><tbody id="chanceCharges"></tbody></table></div>
+ <div class="live stepgrid"><div class="live account note" role="status"><p id="bounds"></p><p id="decision"></p><p id="reason"></p></div>
+ <div id="pairBars" class="strips"></div></div>
+ <p>Floating-point preview. For rigorous enclosures run this command in the article folder.</p>
+ <p class="command"><code id="command"></code></p>
+ </div>
+ <p><strong>Check in millionths.</strong> At −19 the three losses are below 1, 991 and 6596, so the rank exceeds 1 − 7588/10⁶. At −18.95 they are below 1, 2564 and 1135. We pay for a smaller reference but lose much less inside it. The ordinary bound stays below 0.004. Only the estimate has changed.</p>
+ <p>Rebuild with h = 4. At −19 the loss estimate exceeds 1500. A bound greater than one gives no information here. At −18.75 the loss is below 0.823 and the two bounds separate again. A failed bound does not construct a compatible law with high passage probability.</p>
+ <details><summary>How to reconstruct both estimates</summary>
+ <p>Set σ = √(1 − a²), θ = √(1 − 1/h), ρ = √(1 − a²θ²), u = 24. In the Gaussian chart the common part of a sensor is σZ. A block is low if Z &lt; −v, with v = (u − a d₀)/σ. In such a block a private reading below −d₀ prevents passage. The reference uses the whole word. Its correlation with any one sensor is ρ.</p>
+ <p>Write φ for the standard normal density. For t &gt; 0 use the bounds L(t) = nφ(t)t/(1+t²) and U(t) = nφ(t)/t on n times the upper tail. Take β = (u − ρw)/(aθ) and K₀ = βρ/(aθ) − w. This grid keeps v, β and K₀ positive.</p>
+ <p>If μ is the expected low count and ν bounds the mean number of dangerous readings in a low block from below, the chance of fewer than μ/2 low blocks is at most 4/μ by the variance estimate. On average at most μ/ν low blocks pass. The chance that μ/2 or more pass is therefore at most 2/ν.</p>
+ <p class="formula">F = U(u) + U(w) + nφ(w) U(β) / K₀<br>P = 4/L(v) + 2/L(d₀).</p>
+ <p>Rank is at least 1 − F. Every compatible probability is at most P. The two estimates separate when F + P &lt; 1. The browser rounds to six significant digits or scientific notation. Exact interval arithmetic for the displayed inputs is in the Python file.</p>
+ </details>
+ <p class="readerlinks"><a href="gaussian-groups-companion.pdf#page=3">Change one input</a><a href="gaussian-groups.pdf#page=12">Three rank charges</a><a href="gaussian-groups.pdf#page=12">Two probability charges</a><a href="src/python/reference.py">Interval arithmetic</a></p>
+</section>
+<section id="window" tabindex="-1">
+ <h2>How much freedom remains for ordinary probability?</h2>
+ <p>Here is a different, small experiment. Mark each background low or high. On every group of at most h blocks the low indicators must be independent, each with chance p. How much can the chance of no low blocks vary? Choose a count, then choose that many labels uniformly as in the four-light game.</p>
+ <p>The table shows two distributions for the count K. The first uses counts up to h and the second uses counts below h plus the entire class. They reach the two extreme chances of zero for the displayed range p ≤ 1/n. The larger of the two can change sides. Try moving h from three to four.</p>
+ <div class="live stepgrid"><div class="live adjust">
+ <label for="size">Number of blocks n <output id="sizeRead" for="size"></output></label><input type="range" min="4" max="12" step="1" value="8" id="size"><label for="degree">Independent up to h <output id="degreeRead" for="degree"></output></label><input type="range" min="3" max="7" step="1" value="3" id="degree"><label for="scale">Chance of a low block <output id="scaleRead" for="scale"></output></label><input type="range" min="1" max="2" step="1" value="1" id="scale">
+ <div class="presets"><button type="button" id="three">Eight · triples</button> <button type="button" id="four">Eight · groups of four</button> <button type="button" id="all">All six</button></div>
+ <div class="live account note" role="status"><p id="windowValue"></p><p id="fullLaw"></p><p id="difference"></p><p id="tvEvent"></p><p id="tvDist"></p></div>
+ </div><div><table><caption>A star marks a count to add. Rows with two zeros are omitted</caption><thead><tr><th scope="col">K</th><th scope="col">Up to h</th><th scope="col">Ends at n</th></tr></thead><tbody id="masses"></tbody></table></div></div>
+ <p>For n = 8, h = 3, p = 1/8, the short distribution has masses 21, 29, 7, 7 over 64 at counts 0 to 3. The long one has masses 203, 112, 196, 1 over 512 at 0, 1, 2 and 8. Both give mean one. Each gives 7/64 expected low triples, since the long distribution has 56 triples on its rare last outcome. The chances of no low blocks differ by 35/512.</p>
+ <p><strong>Try a different question.</strong> What is the chance that exactly one or three blocks are low? Add those two rows. The difference is (232 + 56 − 112)/512 = 11/32. No event using even the individual block labels can separate any two such laws more. For general h use the counts up to h with the same parity as h. Try a group of four and watch which rows are marked.</p>
+ <p>These are exact statements about background indicators. In the moving-level regime of the paper the probability of passing <em>all sensors too</em> differs from the corresponding no-low-block probability by a controlled error that goes to zero. This extra comparison requires the observed background and the conditional pair argument.</p>
+ <p><a href="gaussian-groups.pdf#page=9">Limits and the two count laws</a> · <a href="gaussian-groups.pdf#page=14">Sharp variation bound</a> · <a href="#resolution">Open one of the blocks</a></p>
+</section>
+<section id="resolution" tabindex="-1">
+ <h2>Does it matter which sensors failed?</h2>
+ <p>Give eight sensors the labels 000 to 111. Mark a sensor if its reading is below its share of the background. This first exercise uses a relative threshold. We will switch to the common threshold in the large array below.</p>
+ <p>Choose one of the 16 rules obtained by tossing four fair coins. The first three coins select which digits of a label to add. The fourth coin decides whether to add one more. Mark the sensor when the sum is odd. The other model does the same, then shuffles the readings among the labels. Every triple still gives three independent fair answers. The number of marks stays exactly the same.</p>
+ <h3>Predict the effect of one swap</h3>
+ <p>The starting marks are 000, 001, 010 and 011. Swap 011 with 100. Could the first rule have produced the result? Choose any labels below to build your own test.</p>
+ <div class="live stepgrid"><div class="live adjust">
+ <div class="markpad" role="group" aria-label="Toggle the eight marks"><button id="pick0" type="button" aria-pressed="true">000</button><button id="pick1" type="button" aria-pressed="true">001</button><button id="pick2" type="button" aria-pressed="true">010</button><button id="pick3" type="button" aria-pressed="true">011</button><button id="pick4" type="button" aria-pressed="false">100</button><button id="pick5" type="button" aria-pressed="false">101</button><button id="pick6" type="button" aria-pressed="false">110</button><button id="pick7" type="button" aria-pressed="false">111</button></div>
+ <div class="presets"><button type="button" id="plane">First four</button><button type="button" id="swapped">Swap 011 and 100</button><button type="button" id="diagonal">Another plane</button><button type="button" id="onlyTwo">Only two</button></div>
+ </div><div class="live account note" role="status"><p id="bitTotal"></p><p id="exactMask"></p><p id="maskWhich"></p></div></div>
+ <p>With four marks, add the labels digit by digit and keep only the last binary digit of each sum. The first four add to 000. After the swap the sum is 111. The unshuffled rule can produce only 14 of the 70 four-sets. Those 14 have sum 000 and form the affine planes. Before shuffling the chance of a plane is 7/8. Afterwards it is 7/40. The gap of <strong>7/10</strong> is the largest possible difference over events for these two models. With only two marks both rules are impossible.</p>
+ <h3>One common threshold in the large array</h3>
+ <p>At the first resolution, keep only the set of blocks where any test failed. At the next, keep the labels of the failed sensors. For either record ask how far apart any two compatible probability predictions can be, choosing the event that separates them best. This largest difference is the total variation diameter.</p>
+ <p>The slider changes the level by a small amount indexed by <em>s</em>. Increasing it makes passing easier. These are <strong>limits</strong> along the sequence in the paper. They are calculated from the formula, with no simulated sample. A value of 0 means agreement on every event in that record.</p>
+ <div class="live stepgrid"><div class="live adjust">
+ <label for="shift">Level shift s <output id="shiftRead" for="shift"></output></label>
+ <input type="range" id="shift" min="-20" max="40" value="0" step="1">
+ <div class="presets"><button type="button" id="stricter">−2</button><button type="button" id="middle">0</button><button type="button" id="easier">+2</button></div>
+ <p class="formula">Sensor diameter = 1 − exp(−exp(−s))</p>
+ </div>
+ <div class="live account note" role="status"><div class="strips" id="resolutionBars"></div><p id="limitText"></p></div></div>
+ <p>At s = 0 the limiting gap on sensor labels is about 0.6321. At s = 2 it drops to about 0.1266. At both levels all ordinary models nearly agree on the entire set of failing blocks. Two models can even share all readings within each block, sorted without names. One shuffles the readings and thereby changes which sets of labels are possible.</p>
+ <p>For a block with n sensors and measurements in groups of size h, look for a block with between 2h and n − 2h sensor failures. In this regime its limiting probability is the very same curve under every compatible law. The labels inside such a block can distinguish the two models.</p>
+ <p>Now ask whether <em>every</em> test passes. Its ordinary probability tends to zero. The Absolute Shtuka assigns the intersection rank tending to one. Rank here measures this one intersection. The two diameters above measure differences between ordinary laws.</p>
+ <p><a href="gaussian-groups-companion.pdf#page=4">Try the count and the swap on paper</a> · <a href="gaussian-groups.pdf#page=18">The cube</a> · <a href="gaussian-groups.pdf#page=16">Two resolutions at the same level</a> · <a href="gaussian-groups.pdf#page=18">Which joint counts are possible?</a></p>
+</section>
+<section id="mergeStep" tabindex="-1">
+ <h2>How do four counters control a whole tree?</h2>
+ <p>In a space of dimension four, four independent lines can serve as axes. Add two lists of at most two positive counters each. We want a common height plus at most two remaining counters, with every resulting height at least as high as before.</p>
+ <p>For 5, 3, 2, 1 take the third largest value, 2. Raise the common height by 2 and keep the excesses 3, 1, 0, 0. The fourth line rises from 1 to 2. Which three counters paid for the common height?</p>
+ <div class="live stepgrid"><div class="live adjust">
+ <label for="c1">Counter 1 <output id="c1Read" for="c1"></output></label><input type="range" min="0" max="8" step="1" value="5" id="c1"><label for="c2">Counter 2 <output id="c2Read" for="c2"></output></label><input type="range" min="0" max="8" step="1" value="3" id="c2"><label for="c3">Counter 3 <output id="c3Read" for="c3"></output></label><input type="range" min="0" max="8" step="1" value="2" id="c3"><label for="c4">Counter 4 <output id="c4Read" for="c4"></output></label><input type="range" min="0" max="8" step="1" value="1" id="c4">
+ <div class="presets"><button type="button" id="merge">5, 3, 2, 1</button> <button type="button" id="tie">Tie at four</button> <button type="button" id="empty">All zero</button></div>
+ </div><div class="live account note" role="status"><p id="threshold"></p><p id="newTotal"></p></div></div>
+ <div class="live stepgrid"><div><h3>Before · individual heights</h3><div class="strips" id="before"></div></div>
+ <div><h3>After · common height plus excess</h3><div class="strips" id="after"></div></div></div>
+ <p>The accounting charges three times the common height and then adds the excesses. The bill is 3 × 2 + 3 + 1 = 10 against 11. The striped part of each final bar is the common height. The solid part is the excess. This bill is a proof device. The new four heights add up to 12. Confusing the two totals would invalidate the bound. A tie at 4 in the list 4, 4, 4, 3 leaves no named counter at all.</p>
+ <p>At a general node of the tree keep at most the integer part of h/2 counters. The two children together then involve at most h lines. Their independence allows addition in common coordinates. Raising the common height rules out a large discrepancy even after repeated grouping. The surviving names need not be the heaviest original names.</p>
+ <p><a href="gaussian-groups.pdf#page=6">Why the order bound propagates</a></p>
+</section>
+<section id="roots" tabindex="-1">
+ <h2>Can the order of grouping warn us?</h2>
+ <p>Take four lines in three dimensions, any three independent. Give each line weight 1/4. Group three first and leave the first line until last. The heights are (2, 1, 1)/4. Leave the second until last and get (1, 2, 1)/4. The squared distance is (1² + 1²)/16 = 1/8.</p>
+ <p>This separate exercise changes the number of lines n and the dimension h. Every h lines form a basis. The lower bound comes from two concrete groupings. The upper bound covers all choices of weights and all binary trees, allowing repeated leaves as long as the total weight of each label is fixed between the trees. We normalize the sum of the weights to one.</p>
+ <div class="live stepgrid"><div class="live adjust">
+ <label for="h">Dimension h <output id="hRead" for="h"></output></label><input type="range" min="2" max="14" step="1" value="3" id="h"><label for="n">Number of lines n <output id="nRead" for="n"></output></label><input type="range" min="3" max="32" step="1" value="4" id="n">
+ <div class="presets"><button type="button" id="nothing">A basis</button> <button type="button" id="circuit">One circuit</button> <button type="button" id="larger">Six in dimension four</button></div>
+ </div><div class="live account note" role="status"><p id="circuitValue"></p><p id="sharp"></p></div></div>
+ <p>With only three independent lines the discrepancy is zero. With a single extra line the exact maximum distance is √2/(h + 1). With six lines in four dimensions the displayed squared bounds are 1/9 and 2/9. These are distances for the line component alone. In the sensor construction it carries the factor a.</p>
+ <p><a href="gaussian-groups.pdf#page=6">All orders of averaging</a> · <a href="gaussian-groups-companion.pdf#page=3">Four lines by hand</a></p>
+</section>
+<section id="conclusion" tabindex="-1">
+ <h2>Two ways of being close</h2>
+ <p>Suppose there are m readings. The article builds systems where all measured groups up to size h agree exactly with one Gaussian vector, even when h grows more slowly than log m. The largest change in a weighted average under regrouping, multiplied by √(log m), goes to zero. Yet at a moving common level the marked rank tends to one and even the largest compatible ordinary probability tends to zero.</p>
+ <p>A different test works. Find Gaussian readings on the <em>same space</em> with the same pair correlations as the original family. Each original reading and its replacement must also form a Gaussian pair. If each reading moves by distance at most r, the worst error against that comparison has order min(1, r log m). For a vanishing error it suffices that r log m tends to zero. Regrouping the original list measures something else.</p>
+ <p>The paper assumes the numerical marking laws for Ω′. The exercise concerns dimension as a measure of simultaneous passage. Ordinary data already observed jointly have a joint law. No test for altered experimental records follows from these results.</p>
+ <p class="readerlinks"><a href="gaussian-groups.pdf#page=3">Maximal gap</a><a href="gaussian-groups.pdf#page=4">Comparison scale</a><a href="gaussian-groups.pdf#page=13">Open questions</a><a href="src/lean/README.md">Lean scope</a><a href="src/lean/results.csv">Lean index</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>"use strict";
+const Bounds=(()=>{
+  function q(n,d=1){
+    if(!Number.isSafeInteger(n)||!Number.isSafeInteger(d)||d<=0)throw new RangeError("fraction");
+    let a=Math.abs(n),b=d;
+    while(b)[a,b]=[b,a%b];
+    return d===a?String(n/a):String(n/a)+"/"+String(d/a);
+  }
+  function choose(n,k){
+    if(k<0||k>n)return 0;
+    k=Math.min(k,n-k);
+    let c=1;
+    for(let i=1;i<=k;i++) c=c*(n+1-i)/i;
+    return c;
+  }
+  const sum=a=>a.reduce((v,x)=>v+x,0);
+  // A filled square marks a failure. Each shuffle is uniform over full permutations.
+  function die(face,permutation){
+    const ordinal=[0,1,2,3],out=[];
+    for(let k=4;k>=1;k--){
+      const index=permutation%k;
+      permutation=Math.floor(permutation/k);
+      out.push(ordinal.splice(index,1)[0]);
+    }
+    const failures=face===1?0:face<=4?2:3;
+    return out.map(i=>i<failures?"F":"P");
+  }
+  function game(n,s){
+    // The single-light failure rate is s/8. All masses have denominator 64 k (k+1).
+    const t=8+(n-1)*s,k=Math.floor(t/8),den=64*k*(k+1);
+    const mid=n*s*(8*(k+1)-t)*(k+1),high=n*s*(t-8*k)*k;
+    const low=den-mid-high;
+    if(low<0||mid*k+high*(k+1)!==n*s*den/8) throw new Error("Count law");
+    const bill=Array.from({length:n+1},(_,i)=>[i,(i-k)*(i-k-1)]);
+    return {n,s,t,k,den,low,mid,high,bill};
+  }
+  function laws(n,h,d){
+    const den=d**h;
+    // Expand around 1 using integer mass units. The second support ends at n.
+    function expand(late){
+      const v=Array(n+1).fill(0);
+      for(let j=0;j<=h-Number(late);j++){
+        const value=choose(n,j)*(d**(h-j)-Number(late));
+        for(let i=0;i<=j;i++) v[i]+=(-1)**(j-i)*choose(j,i)*value;
+      }
+      if(late)v[n]++;
+      if(sum(v)!==den||v.some(x=>x<0))throw new Error("Invalid masses");
+      for(let j=1;j<=h;j++){
+        if(sum(v.map((x,i)=>choose(i,j)*x))!==choose(n,j)*d**(h-j)) throw new Error("Missing moment");
+      }
+      return v;
+    }
+    return {den,early:expand(false),late:expand(true)};
+  }
+  function cube(mask){
+    const marked=Array.from({length:8},(_,i)=>i).filter(i=>mask&(1<<i));
+    const size=marked.length,word=marked.reduce((v,i)=>v^i,0);
+    const plane=size===4&&word===0;
+    // Constant bits give two patterns. Four marked points in one plane give the other fourteen.
+    const constant=size===0||size===8;
+    const first=constant||plane?"1/16":"0";
+    const second=constant?"1/16":size===4?"1/80":"0";
+    return {size,word:word.toString(2).padStart(3,"0"),first,second,plane};
+  }
+  function gap(s){return -Math.expm1(-Math.exp(-s));}
+  // Exploratory floating-point evaluation. The Python code encloses the same quantities.
+  function proof(h,w,d){
+    const a=0.4,u=24,theta=Math.sqrt(1-1/h),rho=Math.sqrt(1-a*a*theta*theta),sigma=Math.sqrt(1-a*a);
+    const beta=(u-rho*w)/(a*theta),K=beta*rho/(a*theta)-w,v=(u-a*d)/sigma;
+    if(Math.min(beta,K,v)<=0)throw new Error("Check the hypotheses");
+    const logDensity=x=>256*Math.LN2-(x*x+Math.log(2*Math.PI))/2;
+    const U=x=>Math.exp(logDensity(x)-Math.log(x));
+    const L=x=>Math.exp(logDensity(x)+Math.log(x)-Math.log(1+x*x));
+    const Uu=U(u),Uw=U(w),Ub=U(beta),extra=Math.exp(logDensity(w))*Ub/K;
+    const Lv=L(v),Ld=L(d),F=Uu+Uw+extra,P=4/Lv+2/Ld;
+    return {beta,K,v,Uu,Uw,Ub,Lv,Ld,extra,F,P};
+  }
+  function tree(h,n){
+    const j=Math.min(n-h,Math.floor(h/2)),q=Math.floor(h/2)+1;
+    const lower=[2*j,(h+j)**2],upper=(n-h)*q<=n?[2*(n-h)**2,n*n]:[2*(n-h),n*q];
+    return {j,q,lower,upper};
+  }
+  function counters(m){
+    const t=m.slice().sort((a,b)=>b-a)[2];
+    const rest=m.map(x=>Math.max(0,x-t));
+    const charged=3*t+sum(rest),original=sum(m);
+    if(charged>original||rest.filter(x=>x).length>2)throw new Error("Threshold error");
+    return {t,rest,charged,original};
+  }
+  return {q,choose,die,game,laws,proof,tree,counters,cube,gap};
+})();
+</script>
+<script>"use strict";
+(() => {
+  const get=id=>document.getElementById(id);
+  const text=(id,value)=>{get(id).textContent=String(value);};
+  const initial={"face":3,"order":0,"lights":4,"rate":4,"local":3,"w":1900,"depth":1820,"c1":5,"c2":3,"c3":2,"c4":1,"h":3,"n":4,"size":8,"degree":3,"scale":1,"mask":15,"shift":0};
+  const version="gaussian-groups-2";
+  const valid=s=>s && s.v===version && (inside(s.face,1,6)&&inside(s.order,0,23)&&inside(s.lights,2,16)&&inside(s.rate,1,7)&&inside(s.local,3,6)&&inside(s.w,1850,1920)&&inside(s.depth,1800,1840)&&[s.c1,s.c2,s.c3,s.c4].every(c=>inside(c,0,8))&&inside(s.h,2,14)&&inside(s.n,s.h,32)&&inside(s.size,4,12)&&inside(s.degree,3,Math.min(7,s.size))&&inside(s.scale,1,2)&&inside(s.mask,0,255)&&inside(s.shift,-20,40));
+  let current, committed;
+    const inside=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
+  const number=(x,digits=4)=>Number.isInteger(x)?String(x):x.toFixed(digits);
+  const range=(id,x,label,high)=>{
+    const e=get(id);
+    if(high!==undefined)e.max=high;
+    e.value=x;
+    e.setAttribute("aria-valuetext",String(label));
+    e.setAttribute("aria-describedby",id+"Read");
+    text(id+"Read",label);
+  };
+  function putRows(id, entries){
+    const out=document.createDocumentFragment();
+    for(const values of entries){
+      const tr=document.createElement("tr");
+      values.forEach((value,j)=>{
+        const cell=document.createElement(j?"td":"th");
+        if(!j) cell.scope="row";
+        cell.textContent=String(value);
+        tr.append(cell);
+      });
+      out.append(tr);
+    }
+    get(id).replaceChildren(out);
+  }
+  function strip(id,entries){
+    const out=document.createDocumentFragment();
+    for(const [label,x,shade] of entries){
+      const box=document.createElement("div"),bar=document.createElement("span"),title=document.createElement("b");
+      box.className=shade;
+      title.textContent=label;
+      bar.style.width=Math.max(0,Math.min(1,x))*100+"%";
+      bar.setAttribute("aria-hidden","true");
+      box.append(title,bar);out.append(box);
+    }
+    get(id).replaceChildren(out);
+  }
+  const {q,choose,die,game,laws,proof,tree,counters}=Bounds;
+  const show=x=>x===0?"0":x<0.00001||x>9999?x.toExponential(4):String(Number(x.toPrecision(6)));
+  function four(s){
+    const row=die(s.face,s.order);
+    const k=row.filter(x=>x==="F").length;
+    range("order",s.order,s.order+1);
+    for(let i=1;i<=6;i++)get("face"+i).setAttribute("aria-pressed",String(s.face===i));
+    row.forEach((x,i)=>{const e=get("lamp"+i);e.className=x==="F"?"fail":"pass";e.textContent=x;});
+    text("seen","Die "+s.face+". From left to right "+row.join(", ")+". Failed pairs "+choose(k,2)+".");
+  }
+  function lights(s){
+    const r=game(s.lights,s.rate);
+    const {n,k,t,den,low,mid,high,bill}=r,num=r.s;
+    range("lights",n,n);
+    range("rate",num,q(num,8));
+    text("moment","Average failures "+q(n*num,8)+". Average failed pairs "+q(choose(n,2)*num*num,64)+".");
+    text("centre","Mean square count "+q(n*num*t,64)+". Divide by the mean to get "+q(t,8)+". Choose k = "+k+".");
+    text("quadratic","Bill (K − "+k+")(K − "+(k+1)+") / "+k*(k+1)+".");
+    text("best","Greatest all-pass chance "+q(low,den)+". "+(5*low<den?"One fifth is impossible.":5*low===den?"One fifth is attained.":"The upper bound alone allows one fifth."));
+    text("fairness","Under full independence the chance is about "+show((1-num/8)**n)+".");
+    putRows("dieLaw",[[0,q(low,den)],[k,q(mid,den)],[k+1,q(high,den)]]);
+    putRows("prices",bill.map(([i,y])=>[i,Number(i===0),q(y,k*(k+1))]));
+    strip("probBars",[["Maximum · "+q(low,den),low/den,"plum"],["Independent · "+show((1-num/8)**n),(1-num/8)**n,"blue"]]);
+  }
+  function price(s){
+    const h=s.local,w=s.w/100,d=s.depth/100,r=proof(h,w,d);
+    range("local",h,h);
+    range("w",s.w,"−"+w.toFixed(2));
+    range("depth",s.depth,d.toFixed(2));
+    const floor=Math.max(0,1-r.F),ceiling=Math.min(1,r.P);
+    const difference=1-r.F-r.P;
+    text("params","β ≈ "+show(r.beta)+", K₀ ≈ "+show(r.K)+", v ≈ "+show(r.v)+".");
+    putRows("charges",[["Outside observed backgrounds",show(r.Uu)],["Outside the references",show(r.Uw)],["Lost inside",show(r.extra)],["Total F",show(r.F)]]);
+    putRows("chanceCharges",[["Few low blocks",show(4/r.Lv)],["Many get through",show(2/r.Ld)],["Total P",show(r.P)]]);
+    text("inputs","Lower estimates for the two counts are about "+show(r.Lv)+" and "+show(r.Ld)+".");
+    text("bounds","Marked lower bound ≈ "+show(floor)+". Ordinary upper bound ≈ "+show(ceiling)+".");
+    text("decision",difference>1e-10?"Separated. Margin ≈ "+show(difference)+".":"Inconclusive. The two estimates leave no certified gap.");
+    text("reason",r.F>=1?"The loss bound has used up the entire rank.":difference>1e-10?"Try changing only the reference.":"Changing the proof may help.");
+    strip("pairBars",[["Rank · lower bound",floor,"plum"],["Probability · upper bound",ceiling,"blue"]]);
+    get("command").textContent="python3 src/python/reference.py certify 256 "+h+" 0.4 24 "+w.toFixed(2)+" "+d.toFixed(2);
+  }
+  function surface(s){
+    const {h,n}=s;
+    const counts=[s.c1,s.c2,s.c3,s.c4],r=counters(counts),result=tree(h,n);
+    counts.forEach((x,i)=>range("c"+(i+1),x,x));
+    text("threshold","Third largest t = "+r.t+". Remainders "+r.rest.join(", ")+".");
+    text("newTotal","Bound costs 3 × "+r.t+" + "+r.rest.join(" + ")+" = "+r.charged+" against "+r.original+".");
+    strip("before",counts.map((x,i)=>["Line "+(i+1)+" · "+x,x/8,"blue"]));
+    strip("after",r.rest.map((x,i)=>["Line "+(i+1)+" · "+r.t+" + "+x+" = "+(x+r.t),(x+r.t)/8,"plum"]));
+    for(const span of get("after").querySelectorAll("span")){
+      const base=document.createElement("i");
+      base.style.width=12.5*r.t+"%";
+      span.parentElement.append(base);
+    }
+    range("h",h,h);
+    range("n",n,n);
+    get("n").min=String(h);
+    get("n").value=n;
+    text("circuitValue","Disjoint groups of "+result.j+" lines. Squared bounds "+q(...result.lower)+" and "+q(...result.upper)+".");
+    text("sharp",n===h?"One basis. All combinations agree.":n===h+1?"One circuit. Exact distance √2/"+n+".":"An interval of bounds. The exact maximum need not be known.");
+  }
+  function endpoints(s){
+    const l=s.size,H=s.degree,d=s.scale*l;
+    const {early,late,den}=laws(l,H,d);
+    range("size",l,l);range("degree",H,H,Math.min(l,7));range("scale",s.scale,q(1,d));
+    const picked=early.map((_,i)=>i).filter(i=>i<=H&&(H-i)%2===0);
+    const bill=v=>picked.reduce((sum,i)=>sum+v[i],0);
+    const one=bill(early),two=bill(late),tv=one-two;
+    if(early.reduce((total,x,i)=>total+Math.abs(x-late[i]),0)!==2*tv) throw new Error("Parity sum");
+    putRows("masses",early.flatMap((x,i)=>!x&&!late[i]?[]:[[String(i)+(picked.includes(i)?" ★":""),q(x,den),q(late[i],den)]]));
+    text("tvEvent","Add rows "+picked.join(", ")+". The two totals are "+q(one,den)+" and "+q(two,den)+".");
+    text("tvDist","Largest gap over all events = "+q(tv,den)+".");
+    const lo=Math.min(early[0],late[0]),hi=Math.max(early[0],late[0]);
+    text("windowValue","No low blocks. Minimum "+q(lo,den)+", maximum "+q(hi,den)+".");
+    text("fullLaw","Independent value ≈ "+show((1-1/d)**l)+". Same moments through order "+H+" in the binomial basis.");
+    text("difference","Width "+q(hi-lo,den)+". "+(hi===lo?"Every block is included in the test.":early[0]<late[0]?"The shorter support gives the lower endpoint.":"The shorter support gives the upper endpoint."));
+  }
+  function resolution(s){
+    const c=Bounds.cube(s.mask);
+    for(let i=0;i<8;i++)get("pick"+i).setAttribute("aria-pressed",String(Boolean(s.mask&(1<<i))));
+    text("bitTotal",c.size+" marked. Column sum modulo two = "+c.word+".");
+    text("exactMask","Chance of this pattern before the shuffle "+c.first+", afterwards "+c.second+".");
+    text("maskWhich",c.plane?"A plane. Both rules can produce it.":c.size===4?"Only the shuffle can produce it. The count is still four.":c.first==="0"?"Neither rule can make this count. Try zero, four or eight.":"A constant answer. Both rules can give this pattern.");
+    const x=s.shift/10,g=Bounds.gap(x);
+    range("shift",s.shift,x.toFixed(1));
+    strip("resolutionBars",[["Failed sensors · "+g.toFixed(5),g,"blue"],["Failing blocks · 0",0,"plum"]]);
+    text("limitText","The largest difference at s = "+x.toFixed(1)+" is about "+g.toFixed(5)+" on sensor labels. On blocks it tends to zero.");
+  }
+  function render(state) {
+    current=state;
+    four(state);lights(state);price(state);surface(state);endpoints(state);resolution(state);
+  }
+  function update(change,save=true) {
+    const next={...current,...change,v:version};
+    if(!valid(next))return;
+    if(save&&JSON.stringify(next)!==JSON.stringify(committed)){
+      history.pushState(next,"",location.href);committed=next;
+    }
+    render(next);
+  }
+  function slider(id,key=id){
+    get(id).oninput=e=>update({[key]:e.target.valueAsNumber},false);
+    get(id).onchange=e=>update({[key]:e.target.valueAsNumber});
+  }
+  function restore(state){
+    const data=valid(state)?state:committed??{...initial,v:version};
+    if(!valid(state))history.replaceState(data,"",location.href);
+    committed=data;render(data);
+  }
+  for(const id of ["order","lights","rate","local","w","depth","c1","c2","c3","c4","n","degree","scale","shift"])slider(id);
+  for(let k=0;k<8;k++)get("pick"+k).onclick=()=>update({mask:current.mask^(1<<k)});
+  for(let face=1;face<=6;face++)get("face"+face).onclick=()=>update({face});
+  for(const name of ["input","change"]){
+    get("h").addEventListener(name,e=>{
+      const h=e.target.valueAsNumber;
+      update({h,n:Math.max(h,current.n)},name==="change");
+    });
+    get("size").addEventListener(name,e=>{
+      const size=e.target.valueAsNumber;
+      update({size,degree:Math.min(size,current.degree)},name==="change");
+    });
+  }
+  const actions={
+    fair:{lights:4,rate:4},six:{lights:6,rate:4},five:{lights:5,rate:4},changed:{lights:7,rate:3},
+    mainBound:{local:3,w:1900,depth:1820},tighter:{local:3,w:1895,depth:1820},failed:{local:4,w:1900,depth:1820},restored:{local:4,w:1875,depth:1820},
+    merge:{c1:5,c2:3,c3:2,c4:1},tie:{c1:4,c2:4,c3:4,c4:3},empty:{c1:0,c2:0,c3:0,c4:0},
+    circuit:{h:3,n:4},nothing:{h:3,n:3},larger:{h:4,n:6},
+    plane:{mask:15},swapped:{mask:23},diagonal:{mask:153},onlyTwo:{mask:3},
+    stricter:{shift:-20},middle:{shift:0},easier:{shift:20},
+    three:{size:8,degree:3,scale:1},four:{size:8,degree:4,scale:1},all:{size:6,degree:6,scale:1}
+  };
+  for(const [id,change] of Object.entries(actions))get(id).onclick=()=>update(change);
+  document.querySelector(".rail .reset").onclick=()=>update(initial);
+  restore(history.state);
+  window.addEventListener("popstate",e=>restore(e.state));
+  
+  document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>
