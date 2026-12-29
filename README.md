@@ -5,11 +5,11 @@
 **Vadim Moldavsky** · Independent Researcher  
 [ORCID 0009-0003-6223-4785](https://orcid.org/0009-0003-6223-4785) · [Contact](mailto:vajsa34@gmail.com)
 
-**43 preprints** · [Pure mathematics (38)](#pure-mathematics) · [Mathematical physics (5)](#mathematical-physics) · [Selected results](#selected-results) · [Reproducibility](#research-materials-and-reproducibility)
+**44 preprints** · [Pure mathematics (38)](#pure-mathematics) · [Mathematical physics (5)](#mathematical-physics) · [Splitting and Observation (1)](#splitting-and-observation) · [Selected results](#selected-results) · [Reproducibility](#research-materials-and-reproducibility)
 
 ## Research overview
 
-This repository collects research preprints in pure mathematics and mathematical physics, with a common emphasis on **reconstruction, identifiability, and the information content of mathematical observations**.
+The preprints in pure mathematics, mathematical physics and the Splitting and Observation series share a question. **Which features of a mathematical object can we recover from the observations available to us?**
 
 A central research direction investigates numerical absolute shtukas and their internal arithmetic geometries: how rational, local, and special-fibre structures interact, which observations determine their marked submodule systems, and which information remains inaccessible. Related investigations establish sharp measurement bounds in symplectic tomography, exact harmonic reconstruction of arithmetic objects, and optimal asymptotic costs in quantum information theory.
 
@@ -95,6 +95,14 @@ Can a single probability determine an entire copula? Under the constraints in [C
 | [No Uniform Hilbert Embedding for Marked Balls of an Absolute Shtuka — Sharp Bounds for Prescribed Pairs](math-physics/local-hilbert/) | [Paper](math-physics/local-hilbert/local-hilbert.pdf) · [Companion](math-physics/local-hilbert/local-hilbert-companion.pdf) | [Index](math-physics/local-hilbert/src/lean/results.csv) |
 | [Stable from Every Pure Signal, Unstable Between Noisy Readings — Convex Tomography on a Marked Absolute Shtuka](math-physics/noisy-tomography/) | [Paper](math-physics/noisy-tomography/noisy-tomography.pdf) · [Companion](math-physics/noisy-tomography/noisy-tomography-companion.pdf) | [Index](math-physics/noisy-tomography/src/lean/results.csv) |
 | [How Wrong Can a Clock Be? Sharp Calibration Rates from Two Return Lengths in an Absolute Shtuka](math-physics/two-standard-calibration/) | [Paper](math-physics/two-standard-calibration/two-standard-calibration.pdf) · [Companion](math-physics/two-standard-calibration/two-standard-calibration-companion.pdf) | [Index](math-physics/two-standard-calibration/src/lean/results.csv) |
+
+### Splitting and Observation
+
+The series distinguishes equality proved by a sequence of allowed replacements from agreement under the available observations. The first paper starts with three reversible rules for combining and splitting pieces. It constructs arithmetic and a discrete line, then characterizes which pairs of detector settings distinguish the two distributive products with a unit.
+
+| Project | PDFs | Lean |
+|---|---|---|
+| [Mathematics of Splitting and Observation — Foundations](math-SO/splitting-and-observation/) | [Paper](math-SO/splitting-and-observation/splitting-and-observation.pdf) · [Companion](math-SO/splitting-and-observation/splitting-and-observation-companion.pdf) | [Index](math-SO/splitting-and-observation/src/lean/results.csv) |
 
 ## Selected results
 
@@ -219,6 +227,7 @@ Quick mode does not certify the Lean proofs. Formal verification concerns the el
 |---|---|
 | [Pure mathematics](math-pure/) | 38 preprints |
 | [Mathematical physics](math-physics/) | 5 preprints |
+| [Splitting and Observation](math-SO/) | 1 preprint |
 | [Mathematical biology](math-biology/) | Reserved for future work |
 | [Mathematical chemistry](math-chemistry/) | Reserved for future work |
 

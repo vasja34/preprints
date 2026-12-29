@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>A Card That Does Nothing · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="splitting-and-observation-companion.pdf">Companion <span>PDF</span></a>
+   <a href="splitting-and-observation.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Making zero"><span aria-hidden="true">01</span><b>Making zero</b></a>
+ <a href="#scan" title="Legal moves"><span aria-hidden="true">02</span><b>Legal moves</b></a>
+ <a href="#count" title="Counting"><span aria-hidden="true">03</span><b>Counting</b></a>
+ <a href="#copy" title="Instructions"><span aria-hidden="true">04</span><b>Instructions</b></a>
+ <a href="#boxes" title="Hidden table"><span aria-hidden="true">05</span><b>Hidden table</b></a>
+ <a href="#partners" title="Neighbours"><span aria-hidden="true">06</span><b>Neighbours</b></a>
+ <a href="#labels" title="Unknown light"><span aria-hidden="true">07</span><b>Unknown light</b></a>
+ <a href="#limits" title="The next step"><span aria-hidden="true">08</span><b>The next step</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Splitting and Observation · A paper game</p>
+   <h1 id="title">Can a card be zero?</h1>
+   <p class="standfirst">Start with two C cards on your desk. Can you finish with one C and nothing else? You may never empty the desk or throw a card away.</p>
+   <p>You may rearrange the cards. You may also make any of these three trades, in either direction.</p>
+   <div class="rules" aria-label="Allowed trades"><span>A ↔ AC</span><span>B ↔ BC</span><span>C ↔ AB</span></div>
+   <p class="guide-note">Predict the first move. Every trade that makes the row shorter needs an A or a B. Where can you get one?</p>
+   <div class="paths-in"><a href="#scan">Try your own row</a><a href="#count">Build a number</a><a href="#partners">Find neighbours</a></div>
+  </div>
+  <div class="first-instrument">
+   <div class="live">
+    <div class="instrument-title"><p class="eyebrow">01 &nbsp; Your desk</p><button type="button" data-reset="trade">Start over</button></div>
+    <div id="hand" class="desk"></div>
+    <p id="goal" class="cap"></p>
+    <div class="moves" aria-label="Choose a trade">
+     <button type="button" data-trade="split">Split C into AB</button>
+     <button type="button" data-trade="take">Trade BC for B</button>
+     <button type="button" data-trade="finish">Trade AB for C</button>
+     <button type="button" data-trade="absorb">Trade AC for A</button>
+     <button type="button" data-trade="grow">Attach C to A</button>
+     <button type="button" data-trade="growB">Attach C to B</button>
+     <button type="button" data-trade="erase">Erase a C</button>
+     <button type="button" id="guide">Show next move</button>
+    </div>
+    <div class="status" id="move-note" role="status" aria-live="polite"></div>
+    <div class="line"><button type="button" id="undo">Undo</button><button type="button" id="different">Try AC instead</button></div>
+   </div>
+   <div class="fallback"><p class="eyebrow">Work it out on paper</p><p class="cap">CC → ABC → AB → C</p><p>Trade the first C for AB. The spare C now has a B beside it. Trade BC for B, then AB for C.</p><p>With AC you can go straight to A. With a lone C you can never reach a blank desk.</p></div>
+  </div>
+ </div>
+ <div class="pairing opener">
+  <figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 152" role="img" aria-labelledby="trade-title trade-desc">
+<title id="trade-title">Trading two C cards for one</title>
+<desc id="trade-desc">Split the first C. The second, underlined C stays beside B. Trade BC for B, then trade AB for C.</desc>
+<rect width="680" height="152" fill="#fffefb"/>
+<g fill="none" stroke="#536474" stroke-width="1.6" stroke-linecap="round"><path d="M129 78h73m-7-6 7 6-7 6M373 78h72m-7-6 7 6-7 6M555 78h65m-7-6 7 6-7 6"/></g>
+<g font-family="system-ui, sans-serif" font-size="16" fill="#22374c" text-anchor="middle">
+<text x="162" y="34">Split C</text><text x="410" y="34">Trade BC</text><text x="588" y="34">Trade AB</text>
+<g stroke-width="2.4">
+<g fill="#e4f0f0" stroke="#196e70"><circle cx="44" cy="78" r="23"/><circle cx="98" cy="78" r="23"/><circle cx="339" cy="78" r="23"/><circle cx="650" cy="78" r="23"/></g>
+<path stroke="#244d88" fill="#eef4fa" d="M208 55h46v46h-46zM450 55h46v46h-46z"/>
+<path stroke="#71426e" fill="#f5ecf4" stroke-dasharray="5 3" d="M262 55h46v46h-46zM504 55h46v46h-46z"/>
+<path stroke="#71426e" d="M77 112h42m199 0h42"/>
+</g>
+<g font-weight="650" font-size="24">
+<g fill="#196e70"><text x="44" y="87">C</text><text x="98" y="87">C</text><text x="339" y="87">C</text><text x="650" y="87">C</text></g>
+<g fill="#244d88"><text x="231" y="87">A</text><text x="473" y="87">A</text></g>
+<g fill="#71426e"><text x="285" y="87">B</text><text x="527" y="87">B</text></g>
+</g>
+<text x="221" y="139" fill="#71426e">Keep the second C until B appears.</text>
+</g></svg>
+   <figcaption>The full paper solution. The underlined C stays until the middle trade. The first move makes the row longer.</figcaption>
+  </figure>
+  <div><h2>The card can stay</h2>
+   <p>One extra C disappears beside A or B by a printed trade. The puzzle covers the missing case, beside another C. Pick any card in a nonempty hand and absorb the extra C there. That is how a visible card can act as zero.</p>
+   <p>Now turn a hand into a machine. A machine can return C every time, or keep its input, or make copies. Which part of arithmetic do those actions give us?</p>
+  </div>
+ </div>
+ <p class="insight"><strong>One experiment to come.</strong> I hide which multiplication table a box uses. A light tells you whether the result is zero. It stays dark on A and B. Put B beside the answer before testing and AB lights while BB stays dark. Choosing which additions you may try will let us draw a line.</p>
+ <p class="refs"><a href="splitting-and-observation.pdf#page=4">The missing trade</a><a href="splitting-and-observation-companion.pdf#page=1">Play with paper</a><a href="#boxes">Open the box experiment</a></p>
+</section>
+<section id="scan" tabindex="-1" aria-labelledby="scan-title">
+ <p class="kicker">02 · Legal moves</p>
+ <h2 id="scan-title">Can a long detour change the answer?</h2>
+ <p class="lead">Read BCABA. On another sheet start at C. Ignore C, add a matching letter and cancel an opposite one. When the last pair cancels, write C. Predict the finish, then start at AA instead.</p>
+ <div class="workspace live">
+  <div class="fieldwork">
+   <label>Row to read<input type="text" id="word" data-field="word" maxlength="52" spellcheck="false"></label>
+   <label>Starting form<input type="text" id="origin" data-field="origin" maxlength="52" spellcheck="false"></label>
+   <p class="help">Use A, B and C, up to 12 cards. Start at C or a run of one kind, for instance BB.</p>
+   <div class="line"><button type="button" data-preset="startAA">Start at AA</button><button type="button" data-preset="lastB">Change the end</button><button type="button" data-reset="scan">Reset row</button></div>
+   <label class="check"><input type="checkbox" data-field="extra" id="extra"> Add the trade A ↔ AA</label>
+  </div>
+  <div class="readout" id="scan-out" role="status"></div>
+ </div>
+ <p class="fallback">From C the readings are B, B, C, B, C. From AA they are A, A, AA, A, AA. Changing the final letter to B gives BB from C.</p>
+ <div class="twocol">
+  <div><h3>Why an expansion is safe</h3><p>Wherever AB occurs, it restores your working row. On BB the steps go to B and back to BB. On B they go through C. On an A run you add one and then take it back. This covers the middle of a long row, even after a detour.</p></div>
+  <div><h3>One different assumption</h3><p>Add A ↔ AA. Putting B beside both sides gives AB ↔ AAB, so C and A now agree. Adjoin another B and B agrees with C too. Your old scan can still run but has lost the right to decide equality.</p></div>
+ </div>
+ <p class="refs"><a href="splitting-and-observation.pdf#page=4">Why the answer is unique</a><a href="splitting-and-observation.pdf#page=9">What the new rule does</a><a href="splitting-and-observation-companion.pdf#page=2">Use two desks</a></p>
+</section>
+<section id="count" tabindex="-1" aria-labelledby="count-title">
+ <p class="kicker">03 · Counting</p>
+ <h2 id="count-title">Make the next machine</h2>
+ <p class="lead">Go back to the original trades. Begin with a machine that always gives C. For the next machine, keep the previous answer and put the original input beside it. What does the second change do to BB?</p>
+ <div class="workspace live">
+  <div class="fieldwork">
+   <label>Same input at each step<input id="seed" type="text" data-field="seed" maxlength="52" spellcheck="false"></label>
+   <p class="help">Use 1 to 6 cards. The display shows up to six changes.</p>
+   <div class="line"><button type="button" id="prev-step">Previous</button><button type="button" id="next-step" class="strong">Add the input</button></div>
+   <div class="line"><button type="button" data-preset="repeat">Try AB</button><button type="button" data-preset="oneA">Try A</button><button type="button" data-reset="count">Reset machine</button></div>
+  </div>
+  <div class="readout" id="count-out" role="status"></div>
+ </div>
+ <p class="fallback">The first four machines give C, BB, BBBB, BBBBBB on input BB. On A they give C, A, AA, AAA. On AB every answer reduces to C.</p>
+ <p class="insight"><strong>Compare machines on another input.</strong> AB hides every change. One input A separates them all. In the article the counting family consists of what you must include if you start with the zero machine and can always take the next step. Each member can be read in any other system with a starting value and a rule for going on.</p>
+ <p class="refs"><a href="splitting-and-observation.pdf#page=8">Why recursion works</a><a href="src/lean/Splitting/Counting.lean">The definition in Lean</a><a href="src/lean/Splitting/Recursion.lean">Existence and uniqueness</a></p>
+ <div class="worksheet print-only"><strong>Your own run.</strong> Choose an input that reduces to B. Write the successive answers, from the zero machine through the third change. Under each answer, write the answer on A at that same step.<div class="space"></div></div>
+</section>
+<section id="copy" tabindex="-1" aria-labelledby="copy-title">
+ <p class="kicker">04 · Instructions</p>
+ <h2 id="copy-title">Can three cards do the work of one?</h2>
+ <p class="lead">An A copies the input, a B copies it with types A and B swapped, a C writes just C. For BAA acting on BB, predict what the first slot writes. A reversal changes types, so turning the paper round will give the wrong answer.</p>
+ <div class="workspace live">
+  <div class="fieldwork">
+   <label>Instruction P<input data-field="recipe" id="recipe" type="text" maxlength="52" spellcheck="false"></label>
+   <label>Input X<input data-field="data" id="data" type="text" maxlength="52" spellcheck="false"></label>
+   <p class="help">Enter 1 to 6 cards per row. Every slot receives the same original input.</p>
+   <label>First slot prediction<input data-field="prediction" id="prediction" type="text" maxlength="52" placeholder="Write the unreduced copy" spellcheck="false"></label>
+   <div class="line"><button type="button" class="strong" id="reveal-copy">Check the copies</button><button type="button" data-preset="swap">Try BAB</button><button type="button" data-reset="copy">Reset copies</button></div>
+  </div>
+  <div class="readout" id="copy-out" role="status"></div>
+ </div>
+ <p class="fallback">BAA on BB writes AA, BB, BB. Reading all six letters leaves BB. For BAB the copies are AA, BB, AA and the answer becomes AA. Replacing P by C writes one C.</p>
+ <p>In the first two slots of BAA the copies cancel, card by card. This works on any input. Try BAC instead. The C in a recipe always writes C, whereas the recipe that simply keeps its input is A. Putting recipes together gives their sum. Feeding the result of one into the next gives their product.</p>
+ <p class="refs"><a href="splitting-and-observation.pdf#page=5">Follow each copy</a><a href="splitting-and-observation.pdf#page=6">Construction Algorithm</a><a href="splitting-and-observation-companion.pdf#page=3">Paper recipe</a></p>
+</section>
+<section id="boxes" tabindex="-1" aria-labelledby="boxes-title">
+ <p class="kicker">05 · Hidden table</p>
+ <h2 id="boxes-title">Which card should be one?</h2>
+ <p class="lead">Box A uses X as a recipe on Y. Box B does the same and then swaps A with B in the result. Each returns the other input unchanged when either input is its own name. Can you tell which box I sealed?</p>
+ <p>Both tables distribute over joining. If you join two hands in either input, the result is the same as multiplying each hand separately and joining the answers. With that requirement exactly two tables have a unit.</p>
+ <p>The maker keeps one choice throughout. An extra row Z is put beside the hidden product <em>after multiplication and before detection</em>. You may request the light at C, then try B. Predict the difference before opening the calculation.</p>
+ <div class="workspace live">
+  <div class="fieldwork">
+   <div class="twocol">
+    <label>First input X<input id="x" data-field="x" type="text" maxlength="52" spellcheck="false"></label>
+    <label>Second input Y<input id="y" data-field="y" type="text" maxlength="52" spellcheck="false"></label>
+   </div>
+   <label>Extra row Z<input type="text" id="side" data-field="side" maxlength="52" spellcheck="false"></label>
+   <p class="help">1 to 6 cards per row. C leaves the product alone.</p>
+   <label>Detector<select id="detector" data-field="detector"><option value="zero">Light only at zero</option><option value="toggle">Flip at A or B</option><option value="blank">Always off</option><option value="first">Light only at A</option></select></label>
+   <div class="line"><button type="button" class="strong" id="run-box">Read both lights</button><button type="button" id="open-box">See hidden rows</button></div>
+   <div class="line"><button type="button" data-preset="bare">Side C</button><button type="button" data-preset="addB">Side B</button><button type="button" data-preset="receipt">Try BAA, BB</button><button type="button" data-reset="boxes">Reset box</button></div>
+  </div>
+  <div class="readout" id="box-out" role="status"></div>
+ </div>
+ <p class="fallback">For A,A the two hidden products are A and B. The zero light gives off, off at C. At B the two rows become C and BB, giving on, off. Changing the light to a switch that flips at A or B gives off, off at B.</p>
+ <p class="insight"><strong>A guarantee needs a rule for the light.</strong> With no extra row the zero light misses every difference. A row and its opposite are either both zero or both nonzero. The switch starts off and flips once for every A or B. It misses the choice even with an extra row. The simulation compares what each box would show. A player sees just one answer.</p>
+ <p class="refs"><a href="splitting-and-observation.pdf#page=9">Why exactly two distributive tables have a unit</a><a href="splitting-and-observation.pdf#page=12">When every setting fails</a><a href="splitting-and-observation-companion.pdf#page=4">Play with a friend</a></p>
+ <div class="worksheet print-only"><strong>Keep the copies visible.</strong> Try BAB on AA. Write the first copy and the final form. Use that recipe and input in each box. Which side would make only the first box light with the zero detector?<div class="space"></div></div>
+</section>
+<section id="partners" tabindex="-1" aria-labelledby="partners-title">
+ <p class="kicker">06 · Neighbours</p>
+ <h2 id="partners-title">Draw a line by choosing experiments</h2>
+ <p class="lead">Choose two settings, U and V, before anyone chooses a detector. Imagine both boxes give the same answer at both settings for every possible input. Must they then agree everywhere?</p>
+ <p>Call the settings neighbours when the answer is yes for every allowed light. One fixed light must respect the trades. A pair can qualify even though a particular light never sees a difference. Try C with AA, then C with A. Which pair gets a link?</p>
+ <div class="workspace live">
+  <div class="fieldwork">
+   <div class="twocol">
+    <label>First setting U<input type="text" id="u" data-field="u" maxlength="52" spellcheck="false"></label>
+    <label>Second setting V<input type="text" id="v" data-field="v" maxlength="52" spellcheck="false"></label>
+   </div>
+   <p class="help">Use 1 to 6 letters per setting. Order matters for building the light. The existence of a link is symmetric.</p>
+   <label>Guess before testing<select data-field="edgeGuess" id="edgeGuess"><option value="">Leave open</option><option value="yes">Draw a link</option><option value="no">No link</option></select></label>
+   <div class="line"><button type="button" class="strong" id="check-pair">Test my pair</button><button type="button" data-preset="near">C, A</button><button type="button" data-preset="distant">AA, AAAAA</button><button type="button" data-preset="same">A, AC</button><button type="button" data-reset="partners">Reset pair</button></div>
+   <label>Another setting T (optional)<input type="text" data-field="customSide" id="customSide" maxlength="52" spellcheck="false" aria-describedby="side-help"></label>
+   <p class="help" id="side-help">Add up to 6 cards to each hidden product. Try U = AAA, V = B and T = AA. Check which box lights with A,A.</p>
+   <label>Finished row W to test directly<input type="text" data-field="offered" id="offered" maxlength="52" spellcheck="false" aria-describedby="word-help"></label>
+   <p class="help" id="word-help">Send 1 to 12 letters straight to the light. Copy a result from the table to see why it lights or stays dark. Changing T or W keeps the same light.</p>
+  </div>
+  <div class="readout" id="pair-out" role="status"></div>
+ </div>
+ <div class="wide live" id="pair-detail" role="status"></div>
+ <p class="fallback">For C and AA the difference is AA. Light on C or complete groups of four after reduction. At both settings the boxes always agree. At the omitted setting A, inputs A,A give AA and C. Only the second lights. For C and A the difference is a single A, so agreement in the two complete rows would force agreement everywhere.</p>
+ <div class="twocol">
+  <div><h3>Why every input?</h3><p>Undo U by adding its opposite. Call the reduced remainder of V the difference D. Light on zero or whole blocks of DD in either direction. At U the two results after undoing U are opposites. At V reverse one result. The two added rows are now D and its opposite. One whole block DD turns the opposite of D into D and preserves the light.</p><p>If D is C, let only zero through after undoing U. The general test also works for negative directions.</p></div>
+  <div><h3>What makes a link?</h3><p>Agreement at U lets us reverse any row in the light centred there. Use that reversal on one of the two answers at V. Agreement at V then permits exchanging D with its opposite beside any row. If D is a single A or B, every letter can be exchanged. All settings must agree.</p><p>The proof decides which pairs get a link. A few trials alone cannot decide it. If every permitted detector had to preserve equal answers after any common addition, a single setting would suffice.</p></div>
+ </div>
+ <details><summary>Do three settings need to contain a good pair?</summary><p>Try all pairs among C, AA and AAAAA. Their differences have lengths two, five and three. Yet AAAAA followed by two copies of BB leaves A. If a light permits the exchanges of AA and AAAAA with their opposites beside every row, these exchanges also let us trade A for B in its answers. All three settings together suffice.</p><p class="line live"><button type="button" data-preset="groupFirst">C, AA</button><button type="button" data-preset="groupSecond">C, AAAAA</button><button type="button" data-preset="distant">AA, AAAAA</button></p></details>
+ <p class="print-only"><strong>Three settings.</strong> None of the pairs from C, AA and AAAAA works. Together they give A, since AAAAA followed by two copies of BB reduces to A. So an exchange of every selected difference with its opposite lets you exchange A with B.</p>
+ <p class="refs"><a href="splitting-and-observation.pdf#page=13">The pair criterion</a><a href="splitting-and-observation.pdf#page=14">Finite search</a><a href="splitting-and-observation.pdf#page=13">The three settings</a><a href="splitting-and-observation-companion.pdf#page=6">Build the light</a></p>
+ <div class="worksheet print-only"><strong>Try a pair in the other direction.</strong> Take U = AAA and V = B. Find D. Which block do you test for after undoing U? Predict the answers with A,A at setting AA. Check your reasoning on the last page of the companion.<div class="space"></div></div>
+</section>
+<section id="labels" tabindex="-1" aria-labelledby="labels-title">
+ <p class="kicker">07 · Unknown light</p>
+ <h2 id="labels-title">Can you name the box before you know its light?</h2>
+ <p class="lead">The maker chooses one table and one lamp. You can change the first input X. Your second input is always A. Compare three readings and predict which box the maker chose.</p>
+ <p>With the plain setting C, ask about XA and XB. Now try X with setting A. Box A must reproduce the first answer. Box B must reproduce the second, since it swaps the B you attached to the input. If both predictions agree, this trial is inconclusive.</p>
+ <div class="workspace live">
+  <div class="fieldwork">
+   <label>Maker’s sealed example<select data-field="sealed" id="sealed"><option value="desk">The paper game</option><option value="further">An elusive light</option><option value="steady">A persistent tie</option><option value="four">A different detector</option></select></label>
+   <label>First input X<input id="probe" data-field="probe" type="text" maxlength="52" spellcheck="false"></label>
+   <p class="help">1 to 8 letters. Changing X keeps the same sealed example. Try A, C, then AA.</p>
+   <div class="line"><button type="button" data-answer="A">Box A</button><button type="button" data-answer="B">Box B</button><button type="button" data-answer="tie">Still open</button></div>
+   <div class="line"><button type="button" id="maker">See maker’s rule</button><button type="button" data-reset="labels">Reset trials</button></div>
+  </div>
+  <div class="readout" id="read-out" role="status"></div>
+ </div>
+ <p class="fallback">At C the inputs AA and C give off and on. At A the input A gives on. Only the second prediction fits, so the paper game uses box B. A zero-only light and a light recognizing whole groups of four both fit these answers.</p>
+ <h3>What six dark trials leave open</h3>
+ <p>Keep Y at A. Try C, A and B at settings C and A. A light accepting only AAA stays dark in every trial. Change X to AA at setting A and it can separate the two tables. After any finite list one can design a detector that lights only on a longer row. That detector would have given the same replies as an always-dark lamp on the entire list.</p>
+ <p class="refs"><a href="splitting-and-observation.pdf#page=14">The two predictions</a><a href="splitting-and-observation.pdf#page=15">The limit of sampling</a><a href="splitting-and-observation-companion.pdf#page=5">The covered answer</a></p>
+</section>
+<section id="limits" tabindex="-1" aria-labelledby="next-title">
+ <p class="kicker">08 · The next step</p>
+ <h2 id="next-title">What did we have to assume?</h2>
+ <div class="twocol">
+  <div><h3>Before numbers</h3><p>We can copy signs, join pieces, trade in either direction and reason about any finite construction. The particular trades then give a zero and opposites. Machines preserving these joins carry addition and composition. Their identity can be described without naming a card.</p></div>
+  <div><h3>Before a line</h3><p>The experiment keeps the inputs labelled and admits every light that respects the trades. The pairs that always suffice give a chain of neighbours. Remove the letters and that chain has no chosen direction or centre. It gives no rule for filling in a point halfway between two neighbours.</p></div>
+ </div>
+ <p class="insight"><strong>Take a fresh pair.</strong> Try AAA and B with the input A in both slots. Build a light that misses both settings. Before looking at the <a href="splitting-and-observation-companion.pdf#page=7">last challenge</a>, predict what it will see at AA.</p>
+ <p class="refs"><a href="splitting-and-observation.pdf#page=17">The next investigations</a><a href="src/python/reference.py">Card calculations</a><a href="src/lean/results.csv">Proof index</a><a href="tests/README.md">Reproduce</a><a href="#question">Back to the desk</a></p>
+ <p class="help">All calculations are exact. The size limits apply to these controls. Back and Forward retrace experiments when scripts are available. Print and static reading use the worked paper cases. The display compares internal calculations to help explain the rules. Only the final lamp answer is available in the sealed experiment.</p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

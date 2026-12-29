@@ -1,0 +1,390 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Proposition 7.15,15,Deterministic policies on full paired answer histories,Splitting.Answers,definition,src/lean/Splitting/Adaptive.lean,9,Splitting.All
+Proposition 7.15,15,Deterministic policies on full paired answer histories,Splitting.Policy,definition,src/lean/Splitting/Adaptive.lean,10,Splitting.All
+Proposition 7.15,15,Deterministic policies on full paired answer histories,Splitting.replies,definition,src/lean/Splitting/Adaptive.lean,12,Splitting.All
+Proposition 7.15,15,"Termination, the finite all-off path and impossibility of deciding blindness",Splitting.Stops,inductive,src/lean/Splitting/Adaptive.lean,14,Splitting.All
+Proposition 7.15,15,"Termination, the finite all-off path and impossibility of deciding blindness",Splitting.off_path,theorem,src/lean/Splitting/Adaptive.lean,19,Splitting.All
+Proposition 7.15,15,"Termination, the finite all-off path and impossibility of deciding blindness",Splitting.adaptive_misses,theorem,src/lean/Splitting/Adaptive.lean,34,Splitting.All
+Proposition 7.15,15,"Termination, the finite all-off path and impossibility of deciding blindness",Splitting.no_decider,theorem,src/lean/Splitting/Adaptive.lean,40,Splitting.All
+Equation 7.6,14,"Fixed second input, shared answer labels and two forced shifts",Splitting.row,definition,src/lean/Splitting/Alignment.lean,9,Splitting
+Equation 7.6,14,"Fixed second input, shared answer labels and two forced shifts",Splitting.row_a,theorem,src/lean/Splitting/Alignment.lean,11,Splitting
+Equation 7.6,14,"Fixed second input, shared answer labels and two forced shifts",Splitting.row_b,theorem,src/lean/Splitting/Alignment.lean,14,Splitting
+Equation 7.6,14,"Fixed second input, shared answer labels and two forced shifts",Splitting.slide,theorem,src/lean/Splitting/Alignment.lean,17,Splitting
+Equation 7.6,14,"Fixed second input, shared answer labels and two forced shifts",Splitting.shift_a,theorem,src/lean/Splitting/Alignment.lean,20,Splitting
+Equation 7.6,14,"Fixed second input, shared answer labels and two forced shifts",Splitting.shift_b,theorem,src/lean/Splitting/Alignment.lean,25,Splitting
+Proposition 7.13,14,Equivalence between a tie and equality of the corresponding records,Splitting.Tie,definition,src/lean/Splitting/Alignment.lean,30,Splitting
+Proposition 7.13,14,Equivalence between a tie and equality of the corresponding records,Splitting.compare_shifts,theorem,src/lean/Splitting/Alignment.lean,33,Splitting
+Proposition 7.13,14,Equivalence between a tie and equality of the corresponding records,Splitting.tie_iff,theorem,src/lean/Splitting/Alignment.lean,47,Splitting
+Proposition 7.13,14,Blindness and uniqueness in comparisons with opposite tables,Splitting.alignment,theorem,src/lean/Splitting/Alignment.lean,62,Splitting
+Proposition 7.13,14,Blindness and uniqueness in comparisons with opposite tables,Splitting.cross_detector,theorem,src/lean/Splitting/Alignment.lean,85,Splitting
+Proposition 7.13,14,Blindness and uniqueness in comparisons with opposite tables,Splitting.same_detector,theorem,src/lean/Splitting/Alignment.lean,96,Splitting
+Section 6.3,10,"Original rules, weights, neutral action and distinct runs",Splitting.Alternative.Expr,inductive,src/lean/Splitting/Alternative.lean,7,Splitting.All
+Section 6.3,10,"Original rules, weights, neutral action and distinct runs",Splitting.Alternative.Move,inductive,src/lean/Splitting/Alternative.lean,15,Splitting.All
+Section 6.3,10,"Original rules, weights, neutral action and distinct runs",Splitting.Alternative.length,definition,src/lean/Splitting/Alternative.lean,28,Splitting.All
+Section 6.3,10,"Original rules, weights, neutral action and distinct runs",Splitting.Alternative.before,theorem,src/lean/Splitting/Alternative.lean,35,Splitting.All
+Section 6.3,10,"Original rules, weights, neutral action and distinct runs",Splitting.Alternative.unit,theorem,src/lean/Splitting/Alternative.lean,46,Splitting.All
+Section 6.3,10,"Original rules, weights, neutral action and distinct runs",Splitting.Alternative.copies,definition,src/lean/Splitting/Alternative.lean,61,Splitting.All
+Section 6.3,10,"Original rules, weights, neutral action and distinct runs",Splitting.Alternative.lengths,theorem,src/lean/Splitting/Alternative.lean,65,Splitting.All
+Section 6.3,10,"Original rules, weights, neutral action and distinct runs",Splitting.Alternative.distinct,theorem,src/lean/Splitting/Alternative.lean,68,Splitting.All
+Proposition 6.3,10,"Changed rules, exact positive orbit and collapse under cancellation",Splitting.Alternative.mark,definition,src/lean/Splitting/Alternative.lean,74,Splitting.All
+Proposition 6.3,10,"Changed rules, exact positive orbit and collapse under cancellation",Splitting.Alternative.preserved,theorem,src/lean/Splitting/Alternative.lean,78,Splitting.All
+Proposition 6.3,10,"Changed rules, exact positive orbit and collapse under cancellation",Splitting.Alternative.transient,theorem,src/lean/Splitting/Alternative.lean,88,Splitting.All
+Proposition 6.3,10,"Changed rules, exact positive orbit and collapse under cancellation",Splitting.Alternative.separate,theorem,src/lean/Splitting/Alternative.lean,98,Splitting.All
+Proposition 6.3,10,"Changed rules, exact positive orbit and collapse under cancellation",Splitting.Alternative.actual_collapse,theorem,src/lean/Splitting/Alternative.lean,101,Splitting.All
+Equation 7.4,13,Classical existence of the two-answer detector for arbitrary data,Splitting.indicator,definition,src/lean/Splitting/Arbitrary.lean,7,Splitting.All
+Equation 7.4,13,Classical existence of the two-answer detector for arbitrary data,Splitting.indicator_iff,theorem,src/lean/Splitting/Arbitrary.lean,10,Splitting.All
+Theorem 7.7,13,Structural generation is necessary and sufficient for a nonempty family,Splitting.settings_iff,theorem,src/lean/Splitting/Arbitrary.lean,15,Splitting.All
+Proposition 6.1,9,Adding one relation collapses all classes,Splitting.Extra,inductive,src/lean/Splitting/Changes.lean,7,Splitting.All
+Proposition 6.1,9,Adding one relation collapses all classes,Splitting.extra_neutral,theorem,src/lean/Splitting/Changes.lean,14,Splitting.All
+Proposition 6.1,9,Adding one relation collapses all classes,Splitting.collapsed,theorem,src/lean/Splitting/Changes.lean,19,Splitting.All
+Proposition 6.1,9,Adding one relation collapses all classes,Splitting.after_change,theorem,src/lean/Splitting/Changes.lean,28,Splitting.All
+Section 8.3,16,Endpoint loss on the particular expand and contract history,Splitting.Visit,inductive,src/lean/Splitting/Changes.lean,32,Splitting.All
+Section 8.3,16,Endpoint loss on the particular expand and contract history,Splitting.visit_agrees,theorem,src/lean/Splitting/Changes.lean,36,Splitting.All
+Section 8.3,16,Endpoint loss on the particular expand and contract history,Splitting.Log,inductive,src/lean/Splitting/Changes.lean,41,Splitting.All
+Section 8.3,16,Endpoint loss on the particular expand and contract history,Splitting.end_class,theorem,src/lean/Splitting/Changes.lean,45,Splitting.All
+Section 8.3,16,Endpoint loss on the particular expand and contract history,Splitting.different_visits,theorem,src/lean/Splitting/Changes.lean,50,Splitting.All
+Proposition 7.11,14,Coordinate description of the search including repeated settings,Splitting.screen_chart,theorem,src/lean/Splitting/Comparison.lean,8,Splitting.All
+Example 7.12,14,Equality of the anchored search and the modular detector for all inputs,Splitting.screen_four,theorem,src/lean/Splitting/Comparison.lean,24,Splitting.All
+Proposition 7.13,14,Two different lights give the displayed companion answers,Splitting.unknown_light,theorem,src/lean/Splitting/Comparison.lean,35,Splitting.All
+Proposition 6.2,10,Repetition on forms with normalized joining and one separating input,Splitting.normalizedJoin,definition,src/lean/Splitting/Comparison.lean,43,Splitting.All
+Proposition 6.2,10,Repetition on forms with normalized joining and one separating input,Splitting.join_value,theorem,src/lean/Splitting/Comparison.lean,45,Splitting.All
+Proposition 6.2,10,Repetition on forms with normalized joining and one separating input,Splitting.evaluate_value,theorem,src/lean/Splitting/Comparison.lean,49,Splitting.All
+Proposition 6.2,10,Repetition on forms with normalized joining and one separating input,Splitting.repeat_at_a,theorem,src/lean/Splitting/Comparison.lean,55,Splitting.All
+Proposition 6.2,10,Repetition on forms with normalized joining and one separating input,Splitting.sheet_counting,theorem,src/lean/Splitting/Comparison.lean,63,Splitting.All
+Section 4.2,6,Bounds on the width after each leaf,Splitting.leaves,definition,src/lean/Splitting/Construction.lean,6,Splitting.All
+Section 4.2,6,Bounds on the width after each leaf,Splitting.width,definition,src/lean/Splitting/Construction.lean,10,Splitting.All
+Section 4.2,6,Bounds on the width after each leaf,Splitting.bound_up,theorem,src/lean/Splitting/Construction.lean,14,Splitting.All
+Section 4.2,6,Bounds on the width after each leaf,Splitting.bound_down,theorem,src/lean/Splitting/Construction.lean,19,Splitting.All
+Section 4.2,6,Bounds on the width after each leaf,Splitting.read_bound,theorem,src/lean/Splitting/Construction.lean,24,Splitting.All
+Section 4.2,6,Bounds on the width after each leaf,Splitting.finite_bound,theorem,src/lean/Splitting/Construction.lean,35,Splitting.All
+Section 4.2,6,Exact widths of joined and copied runs,Splitting.glued,theorem,src/lean/Splitting/Construction.lean,38,Splitting.All
+Section 4.2,6,Exact widths of joined and copied runs,Splitting.expanded,theorem,src/lean/Splitting/Construction.lean,41,Splitting.All
+Section 4.2,6,Exact widths of joined and copied runs,Splitting.shape_width,theorem,src/lean/Splitting/Construction.lean,49,Splitting.All
+Proposition 4.1,6,Computation with a neutral shortcut and evaluation on a side,Splitting.build,definition,src/lean/Splitting/Construction.lean,53,Splitting.All
+Proposition 4.1,6,Computation with a neutral shortcut and evaluation on a side,Splitting.built,theorem,src/lean/Splitting/Construction.lean,58,Splitting.All
+Proposition 4.1,6,Computation with a neutral shortcut and evaluation on a side,Splitting.output_width,theorem,src/lean/Splitting/Construction.lean,62,Splitting.All
+Proposition 4.1,6,Computation with a neutral shortcut and evaluation on a side,Splitting.read_built,theorem,src/lean/Splitting/Construction.lean,68,Splitting.All
+Proposition 7.11,14,Number of candidates and sufficient pairs by width,Splitting.prefix_count,theorem,src/lean/Splitting/Construction.lean,73,Splitting.All
+Proposition 7.11,14,Number of candidates and sufficient pairs by width,Splitting.candidate_count,theorem,src/lean/Splitting/Construction.lean,76,Splitting.All
+Proposition 7.11,14,Number of candidates and sufficient pairs by width,Splitting.quick_pair,theorem,src/lean/Splitting/Construction.lean,79,Splitting.All
+Proposition 4.1,6,Simultaneous inner and outer outputs and reading for every answer type,Splitting.returned,definition,src/lean/Splitting/Construction.lean,86,Splitting.All
+Proposition 4.1,6,Simultaneous inner and outer outputs and reading for every answer type,Splitting.all_outputs,theorem,src/lean/Splitting/Construction.lean,93,Splitting.All
+Proposition 7.10,13,Stability changes the universal test even for identical settings,Splitting.stable_single,theorem,src/lean/Splitting/Controls.lean,7,Splitting
+Proposition 7.10,13,Stability changes the universal test even for identical settings,Splitting.restricted_pairs,theorem,src/lean/Splitting/Controls.lean,15,Splitting
+Proposition 7.10,13,Stability changes the universal test even for identical settings,Splitting.restrict_changes,theorem,src/lean/Splitting/Controls.lean,19,Splitting
+Theorem 3.1,4,Recovering an arbitrary start after proving commutation,Splitting.start_anywhere,theorem,src/lean/Splitting/Controls.lean,24,Splitting
+Equation 7.1,11,Reducing a one-hole context to one fixed side for all inputs,Splitting.hole_side,theorem,src/lean/Splitting/Controls.lean,31,Splitting
+Proposition 7.2,11,Maximality under closure by adjoining alone,Splitting.largest_stable,theorem,src/lean/Splitting/Controls.lean,39,Splitting
+Theorem 7.7,13,Containing A suffices to generate every assembly,Splitting.spans_all,theorem,src/lean/Splitting/Controls.lean,45,Splitting
+Corollary 5.6,9,Integer dictionary on forms and its inverse,Splitting.strokes,definition,src/lean/Splitting/Coordinates.lean,7,Splitting.All
+Corollary 5.6,9,Integer dictionary on forms and its inverse,Splitting.grow,definition,src/lean/Splitting/Coordinates.lean,11,Splitting.All
+Corollary 5.6,9,Integer dictionary on forms and its inverse,Splitting.length_grow,theorem,src/lean/Splitting/Coordinates.lean,15,Splitting.All
+Corollary 5.6,9,Integer dictionary on forms and its inverse,Splitting.grow_length,theorem,src/lean/Splitting/Coordinates.lean,18,Splitting.All
+Corollary 5.6,9,Integer dictionary on forms and its inverse,Splitting.value,definition,src/lean/Splitting/Coordinates.lean,22,Splitting.All
+Corollary 5.6,9,Integer dictionary on forms and its inverse,Splitting.readInt,definition,src/lean/Splitting/Coordinates.lean,27,Splitting.All
+Corollary 5.6,9,Integer dictionary on forms and its inverse,Splitting.read_value,theorem,src/lean/Splitting/Coordinates.lean,32,Splitting.All
+Corollary 5.6,9,Integer dictionary on forms and its inverse,Splitting.value_read,theorem,src/lean/Splitting/Coordinates.lean,35,Splitting.All
+Corollary 5.6,9,Integer dictionary on forms and its inverse,Splitting.value_up,theorem,src/lean/Splitting/Coordinates.lean,40,Splitting.All
+Corollary 5.6,9,Integer dictionary on forms and its inverse,Splitting.value_down,theorem,src/lean/Splitting/Coordinates.lean,45,Splitting.All
+Corollary 5.6,9,"Exact comparison, surjectivity, reversal, substitution and the coefficient",Splitting.weight,definition,src/lean/Splitting/Coordinates.lean,50,Splitting.All
+Corollary 5.6,9,"Exact comparison, surjectivity, reversal, substitution and the coefficient",Splitting.chart,theorem,src/lean/Splitting/Coordinates.lean,56,Splitting.All
+Corollary 5.6,9,"Exact comparison, surjectivity, reversal, substitution and the coefficient",Splitting.agreement,theorem,src/lean/Splitting/Coordinates.lean,64,Splitting.All
+Corollary 5.6,9,"Exact comparison, surjectivity, reversal, substitution and the coefficient",Splitting.weight_iff,theorem,src/lean/Splitting/Coordinates.lean,67,Splitting.All
+Corollary 5.6,9,"Exact comparison, surjectivity, reversal, substitution and the coefficient",Splitting.weight_onto,theorem,src/lean/Splitting/Coordinates.lean,71,Splitting.All
+Corollary 5.6,9,"Exact comparison, surjectivity, reversal, substitution and the coefficient",Splitting.reflected,theorem,src/lean/Splitting/Coordinates.lean,74,Splitting.All
+Corollary 5.6,9,"Exact comparison, surjectivity, reversal, substitution and the coefficient",Splitting.no_orientation,theorem,src/lean/Splitting/Coordinates.lean,79,Splitting.All
+Corollary 5.6,9,"Exact comparison, surjectivity, reversal, substitution and the coefficient",Splitting.translate_action,theorem,src/lean/Splitting/Coordinates.lean,84,Splitting.All
+Corollary 5.6,9,"Exact comparison, surjectivity, reversal, substitution and the coefficient",Splitting.translate_law,theorem,src/lean/Splitting/Coordinates.lean,90,Splitting.All
+Corollary 8.1,15,The graph in integer coordinates and independence of representatives,Splitting.edge_chart,theorem,src/lean/Splitting/Coordinates.lean,94,Splitting.All
+Corollary 8.1,15,The graph in integer coordinates and independence of representatives,Splitting.representatives,theorem,src/lean/Splitting/Coordinates.lean,99,Splitting.All
+Section 5.2,7,"Devices, zero and the intrinsic operation of adjoining the input",Splitting.Device,definition,src/lean/Splitting/Counting.lean,7,Splitting
+Section 5.2,7,"Devices, zero and the intrinsic operation of adjoining the input",Splitting.zeroMap,definition,src/lean/Splitting/Counting.lean,9,Splitting
+Section 5.2,7,"Devices, zero and the intrinsic operation of adjoining the input",Splitting.increment,definition,src/lean/Splitting/Counting.lean,10,Splitting
+Section 5.2,7,Intersection of families saturated under pointwise equivalence,Splitting.Closed,definition,src/lean/Splitting/Counting.lean,12,Splitting
+Section 5.2,7,Intersection of families saturated under pointwise equivalence,Splitting.Number,definition,src/lean/Splitting/Counting.lean,16,Splitting
+Theorem 5.2,8,"Generation, induction and additivity of counting devices",Splitting.number_closed,theorem,src/lean/Splitting/Counting.lean,18,Splitting
+Theorem 5.2,8,"Generation, induction and additivity of counting devices",Splitting.number_induction,theorem,src/lean/Splitting/Counting.lean,22,Splitting
+Theorem 5.2,8,"Generation, induction and additivity of counting devices",Splitting.map_transfer,theorem,src/lean/Splitting/Counting.lean,30,Splitting
+Theorem 5.2,8,"Generation, induction and additivity of counting devices",Splitting.number_device,theorem,src/lean/Splitting/Counting.lean,34,Splitting
+Theorem 5.2,8,Characterization of the selected codes with the mark A,Splitting.Forward,definition,src/lean/Splitting/Counting.lean,38,Splitting
+Theorem 5.2,8,Characterization of the selected codes with the mark A,Splitting.code_shape,theorem,src/lean/Splitting/Counting.lean,40,Splitting
+Theorem 5.2,8,Characterization of the selected codes with the mark A,Splitting.number_run,theorem,src/lean/Splitting/Counting.lean,52,Splitting
+Theorem 5.2,8,Characterization of the selected codes with the mark A,Splitting.number_iff,theorem,src/lean/Splitting/Counting.lean,59,Splitting
+Theorem 5.2,8,Injectivity and exclusion of zero on the selected family,Splitting.successor_injective,theorem,src/lean/Splitting/Counting.lean,70,Splitting
+Theorem 5.2,8,Injectivity and exclusion of zero on the selected family,Splitting.successor_nonzero,theorem,src/lean/Splitting/Counting.lean,74,Splitting
+Theorem 5.2,8,Closure under addition and composition with recursive identities,Splitting.count_add,theorem,src/lean/Splitting/Counting.lean,80,Splitting
+Theorem 5.2,8,Closure under addition and composition with recursive identities,Splitting.count_mul,theorem,src/lean/Splitting/Counting.lean,88,Splitting
+Theorem 5.2,8,Closure under addition and composition with recursive identities,Splitting.recursive_laws,theorem,src/lean/Splitting/Counting.lean,93,Splitting
+Theorem 5.1,7,"Pointwise comparison, induced operations and closure on devices",Splitting.EquivalentMaps,definition,src/lean/Splitting/Devices.lean,7,Splitting
+Theorem 5.1,7,"Pointwise comparison, induced operations and closure on devices",Splitting.adjoinMaps,definition,src/lean/Splitting/Devices.lean,9,Splitting
+Theorem 5.1,7,"Pointwise comparison, induced operations and closure on devices",Splitting.reverseMap,definition,src/lean/Splitting/Devices.lean,11,Splitting
+Theorem 5.1,7,"Pointwise comparison, induced operations and closure on devices",Splitting.compatible,theorem,src/lean/Splitting/Devices.lean,13,Splitting
+Theorem 5.1,7,"Pointwise comparison, induced operations and closure on devices",Splitting.device_closure,theorem,src/lean/Splitting/Devices.lean,20,Splitting
+Theorem 5.1,7,The ring identities as equalities of device outputs,Splitting.sum_laws,theorem,src/lean/Splitting/Devices.lean,26,Splitting
+Theorem 5.1,7,The ring identities as equalities of device outputs,Splitting.product_laws,theorem,src/lean/Splitting/Devices.lean,33,Splitting
+Theorem 5.5,9,Evaluating the transported composition at the second letter,Splitting.code_at_b,theorem,src/lean/Splitting/Devices.lean,43,Splitting
+Theorem 5.5,9,Evaluating the transported composition at the second letter,Splitting.compose_at_b,theorem,src/lean/Splitting/Devices.lean,46,Splitting
+Section 5.4,9,"No half of the first letter, by substitution alone",Splitting.internal_no_half,theorem,src/lean/Splitting/Devices.lean,51,Splitting
+Example 2.2,3,A derivation inside the right part,Splitting.first_trade,theorem,src/lean/Splitting/Examples.lean,10,Splitting.All
+Theorem 3.1,4,Two starting forms in the companion,Splitting.spare_row,theorem,src/lean/Splitting/Examples.lean,13,Splitting.All
+Example 4.2,6,"The original and changed recipe, including a zero outer product",Splitting.short,definition,src/lean/Splitting/Examples.lean,18,Splitting.All
+Example 4.2,6,"The original and changed recipe, including a zero outer product",Splitting.changed,definition,src/lean/Splitting/Examples.lean,19,Splitting.All
+Example 4.2,6,"The original and changed recipe, including a zero outer product",Splitting.twin,definition,src/lean/Splitting/Examples.lean,20,Splitting.All
+Example 4.2,6,"The original and changed recipe, including a zero outer product",Splitting.copy_test,theorem,src/lean/Splitting/Examples.lean,22,Splitting.All
+Example 4.2,6,"The original and changed recipe, including a zero outer product",Splitting.receipt,theorem,src/lean/Splitting/Examples.lean,30,Splitting.All
+Example 7.5,12,Agreement on three letters after swapping labels fails on AA,Splitting.two_readers,theorem,src/lean/Splitting/Examples.lean,36,Splitting.All
+Example 7.12,14,The failed pair on actual inputs,Splitting.two_off,theorem,src/lean/Splitting/Examples.lean,40,Splitting.All
+Section 9.3,17,Unseen settings in the paper and companion,Splitting.distant,theorem,src/lean/Splitting/Examples.lean,45,Splitting.All
+Proposition 7.13,14,The three replies and the false prediction in the companion,Splitting.predictions,theorem,src/lean/Splitting/Examples.lean,49,Splitting.All
+Proposition 7.13,14,Opposite nonblind detectors can match at the sole neutral setting,Splitting.unknown_at_one,theorem,src/lean/Splitting/Examples.lean,57,Splitting.All
+Proposition 7.15,15,Six uninformative trials and a seventh separating input,Splitting.short_sample,theorem,src/lean/Splitting/Examples.lean,65,Splitting.All
+Section 7.5,14,Companion last challenge and three reversed copies,Splitting.reversed_sample,theorem,src/lean/Splitting/Examples.lean,72,Splitting.All
+Section 7.5,14,Reading the possible shapes of a preimage,Splitting.prefixes,definition,src/lean/Splitting/Finite.lean,7,Splitting
+Section 7.5,14,Reading the possible shapes of a preimage,Splitting.own_prefix,theorem,src/lean/Splitting/Finite.lean,11,Splitting
+Section 7.5,14,Reading the possible shapes of a preimage,Splitting.stays_prefix,theorem,src/lean/Splitting/Finite.lean,14,Splitting
+Section 7.5,14,Reading the possible shapes of a preimage,Splitting.bounded_code,theorem,src/lean/Splitting/Finite.lean,20,Splitting
+Proposition 7.11,14,Exhaustive finite candidates and exact membership test,Splitting.candidates,definition,src/lean/Splitting/Finite.lean,25,Splitting
+Proposition 7.11,14,Exhaustive finite candidates and exact membership test,Splitting.matching_candidate,theorem,src/lean/Splitting/Finite.lean,29,Splitting
+Proposition 7.11,14,Exhaustive finite candidates and exact membership test,Splitting.allPrefixes,definition,src/lean/Splitting/Finite.lean,39,Splitting
+Proposition 7.11,14,Exhaustive finite candidates and exact membership test,Splitting.all_prefixes_iff,theorem,src/lean/Splitting/Finite.lean,42,Splitting
+Proposition 7.11,14,Exhaustive finite candidates and exact membership test,Splitting.reachable,definition,src/lean/Splitting/Finite.lean,52,Splitting
+Proposition 7.11,14,Exhaustive finite candidates and exact membership test,Splitting.reachable_iff,theorem,src/lean/Splitting/Finite.lean,57,Splitting
+Proposition 7.13,14,Exact equivalence with the question for two unknown detectors,Splitting.Identifies,definition,src/lean/Splitting/Identification.lean,8,Splitting.All
+Proposition 7.13,14,Exact equivalence with the question for two unknown detectors,Splitting.identification_iff,theorem,src/lean/Splitting/Identification.lean,12,Splitting.All
+Theorem 7.7,13,A common counterexample for any insufficient nonempty family,Splitting.arbitrary_witness,theorem,src/lean/Splitting/Identification.lean,22,Splitting.All
+Equation 3.2,4,Reversing the types twice restores every letter,Splitting.mirror,definition,src/lean/Splitting/Instructions.lean,7,Splitting
+Equation 3.2,4,Reversing the types twice restores every letter,Splitting.reverse_twice,theorem,src/lean/Splitting/Instructions.lean,13,Splitting
+Equation 3.2,4,"Pairing opposites, cancellation and uniqueness of inverses",Splitting.shuffle,theorem,src/lean/Splitting/Instructions.lean,16,Splitting
+Equation 3.2,4,"Pairing opposites, cancellation and uniqueness of inverses",Splitting.opposite,theorem,src/lean/Splitting/Instructions.lean,22,Splitting
+Equation 3.2,4,"Pairing opposites, cancellation and uniqueness of inverses",Splitting.first_neutral,theorem,src/lean/Splitting/Instructions.lean,29,Splitting
+Equation 3.2,4,"Pairing opposites, cancellation and uniqueness of inverses",Splitting.undo_common,theorem,src/lean/Splitting/Instructions.lean,32,Splitting
+Equation 3.2,4,"Pairing opposites, cancellation and uniqueness of inverses",Splitting.cancel,theorem,src/lean/Splitting/Instructions.lean,35,Splitting
+Equation 3.2,4,"Pairing opposites, cancellation and uniqueness of inverses",Splitting.inverse_unique,theorem,src/lean/Splitting/Instructions.lean,38,Splitting
+Equation 3.2,4,"Pairing opposites, cancellation and uniqueness of inverses",Splitting.mirror_congr,theorem,src/lean/Splitting/Instructions.lean,41,Splitting
+Equation 3.3,5,"Simultaneous substitution, independent of both representatives",Splitting.act,definition,src/lean/Splitting/Instructions.lean,44,Splitting
+Equation 3.3,5,"Simultaneous substitution, independent of both representatives",Splitting.change_code,theorem,src/lean/Splitting/Instructions.lean,50,Splitting
+Equation 3.3,5,"Simultaneous substitution, independent of both representatives",Splitting.change_data,theorem,src/lean/Splitting/Instructions.lean,62,Splitting
+Lemma 3.2,5,"Additivity, evaluations at both letters and commutation",Splitting.join_data,theorem,src/lean/Splitting/Instructions.lean,69,Splitting
+Lemma 3.2,5,"Additivity, evaluations at both letters and commutation",Splitting.act_mark,theorem,src/lean/Splitting/Instructions.lean,75,Splitting
+Lemma 3.2,5,"Additivity, evaluations at both letters and commutation",Splitting.act_reverse,theorem,src/lean/Splitting/Instructions.lean,78,Splitting
+Lemma 3.2,5,"Additivity, evaluations at both letters and commutation",Splitting.act_neutral,theorem,src/lean/Splitting/Instructions.lean,81,Splitting
+Lemma 3.2,5,"Additivity, evaluations at both letters and commutation",Splitting.interchange,theorem,src/lean/Splitting/Instructions.lean,86,Splitting
+Section 3.3,5,Preserving structural equivalence and joining,Splitting.AddMap,definition,src/lean/Splitting/Instructions.lean,94,Splitting
+Theorem 5.1,7,All codes work and every device is represented,Splitting.lawful,theorem,src/lean/Splitting/Instructions.lean,97,Splitting
+Theorem 5.1,7,All codes work and every device is represented,Splitting.must_fix,theorem,src/lean/Splitting/Instructions.lean,100,Splitting
+Theorem 5.1,7,All codes work and every device is represented,Splitting.must_reverse,theorem,src/lean/Splitting/Instructions.lean,104,Splitting
+Theorem 5.1,7,All codes work and every device is represented,Splitting.from_mark,theorem,src/lean/Splitting/Instructions.lean,108,Splitting
+Theorem 5.1,7,All codes work and every device is represented,Splitting.represent,theorem,src/lean/Splitting/Instructions.lean,116,Splitting
+Theorem 5.1,7,All codes work and every device is represented,Splitting.code_iff,theorem,src/lean/Splitting/Instructions.lean,119,Splitting
+Equation 3.4,5,Substitution also gives composition on codes in the device theorem,Splitting.nesting_action,theorem,src/lean/Splitting/Instructions.lean,124,Splitting
+Equation 5.1,7,Joining codes gives the pointwise sum on devices,Splitting.join_code,theorem,src/lean/Splitting/Instructions.lean,133,Splitting
+Theorem 5.5,9,One reversal changes the result and two cancel,Splitting.acted_mirror,theorem,src/lean/Splitting/Instructions.lean,135,Splitting
+Theorem 5.5,9,One reversal changes the result and two cancel,Splitting.two_flips,theorem,src/lean/Splitting/Instructions.lean,138,Splitting
+Example 7.14,15,Independent changes of answer labels defeat alignment,Splitting.stripe,definition,src/lean/Splitting/Labels.lean,6,Splitting.All
+Example 7.14,15,Independent changes of answer labels defeat alignment,Splitting.flippedStripe,definition,src/lean/Splitting/Labels.lean,7,Splitting.All
+Example 7.14,15,Independent changes of answer labels defeat alignment,Splitting.stripe_object,theorem,src/lean/Splitting/Labels.lean,9,Splitting.All
+Example 7.14,15,Independent changes of answer labels defeat alignment,Splitting.relabel_fails,theorem,src/lean/Splitting/Labels.lean,15,Splitting.All
+Corollary 8.1,15,"Distinct neighbours, translations, inverses and reflection",Splitting.separate_neighbours,theorem,src/lean/Splitting/Line.lean,6,Splitting.All
+Corollary 8.1,15,"Distinct neighbours, translations, inverses and reflection",Splitting.translated_edges,theorem,src/lean/Splitting/Line.lean,10,Splitting.All
+Corollary 8.1,15,"Distinct neighbours, translations, inverses and reflection",Splitting.move_vertex,theorem,src/lean/Splitting/Line.lean,15,Splitting.All
+Corollary 8.1,15,"Distinct neighbours, translations, inverses and reflection",Splitting.reflected_edges,theorem,src/lean/Splitting/Line.lean,22,Splitting.All
+Section 8.2,16,Characterization by centres and composition into a period,Splitting.lookup,definition,src/lean/Splitting/Line.lean,28,Splitting.All
+Section 8.2,16,Characterization by centres and composition into a period,Splitting.back_to_row,theorem,src/lean/Splitting/Line.lean,30,Splitting.All
+Section 8.2,16,Characterization by centres and composition into a period,Splitting.centres,theorem,src/lean/Splitting/Line.lean,34,Splitting.All
+Section 8.2,16,Characterization by centres and composition into a period,Splitting.centre_period,theorem,src/lean/Splitting/Line.lean,51,Splitting.All
+Section 2,2,"One occurrence, substitution and context closure",Splitting.Hole,inductive,src/lean/Splitting/Observers.lean,9,Splitting
+Section 2,2,"One occurrence, substitution and context closure",Splitting.plug,definition,src/lean/Splitting/Observers.lean,14,Splitting
+Section 2,2,"One occurrence, substitution and context closure",Splitting.nest,definition,src/lean/Splitting/Observers.lean,19,Splitting
+Section 2,2,"One occurrence, substitution and context closure",Splitting.nesting,theorem,src/lean/Splitting/Observers.lean,24,Splitting
+Section 2,2,"One occurrence, substitution and context closure",Splitting.plug_eqv,theorem,src/lean/Splitting/Observers.lean,27,Splitting
+Section 2.2,3,Total object tests and the extra stability condition,Splitting.Respects,definition,src/lean/Splitting/Observers.lean,34,Splitting
+Section 2.2,3,Total object tests and the extra stability condition,Splitting.Stable,definition,src/lean/Splitting/Observers.lean,37,Splitting
+Proposition 7.2,11,Agreement in every context and its universal property,Splitting.SameIn,definition,src/lean/Splitting/Observers.lean,40,Splitting
+Proposition 7.2,11,Agreement in every context and its universal property,Splitting.contexts_equivalence,theorem,src/lean/Splitting/Observers.lean,43,Splitting
+Proposition 7.2,11,Agreement in every context and its universal property,Splitting.contexts_object,theorem,src/lean/Splitting/Observers.lean,46,Splitting
+Proposition 7.2,11,Agreement in every context and its universal property,Splitting.contexts_agree,theorem,src/lean/Splitting/Observers.lean,50,Splitting
+Proposition 7.2,11,Agreement in every context and its universal property,Splitting.contexts_closed,theorem,src/lean/Splitting/Observers.lean,53,Splitting
+Proposition 7.2,11,Agreement in every context and its universal property,Splitting.coarsest,theorem,src/lean/Splitting/Observers.lean,58,Splitting
+Proposition 7.2,11,Agreement in every context and its universal property,Splitting.stable_iff,theorem,src/lean/Splitting/Observers.lean,64,Splitting
+Example 7.5,12,At most two stable answers and the exact separation premise,Splitting.reduced_read,theorem,src/lean/Splitting/Observers.lean,76,Splitting
+Example 7.5,12,At most two stable answers and the exact separation premise,Splitting.ceiling,theorem,src/lean/Splitting/Observers.lean,80,Splitting
+Example 7.5,12,At most two stable answers and the exact separation premise,Splitting.TwoAnswers,definition,src/lean/Splitting/Observers.lean,104,Splitting
+Example 7.5,12,At most two stable answers and the exact separation premise,Splitting.two_iff,theorem,src/lean/Splitting/Observers.lean,107,Splitting
+Example 2.2,3,A stable object reader with one answer,Splitting.blank,definition,src/lean/Splitting/Observers.lean,115,Splitting
+Example 2.2,3,A stable object reader with one answer,Splitting.one_answer,theorem,src/lean/Splitting/Observers.lean,117,Splitting
+Example 7.1,11,"Zero detector, replacement and failure of stability",Splitting.lamp,definition,src/lean/Splitting/Observers.lean,121,Splitting
+Example 7.1,11,"Zero detector, replacement and failure of stability",Splitting.lamp_iff,theorem,src/lean/Splitting/Observers.lean,123,Splitting
+Example 7.1,11,"Zero detector, replacement and failure of stability",Splitting.lamp_object,theorem,src/lean/Splitting/Observers.lean,127,Splitting
+Example 7.1,11,"Zero detector, replacement and failure of stability",Splitting.lamp_unstable,theorem,src/lean/Splitting/Observers.lean,130,Splitting
+Example 2.2,3,A raw spelling test violates replacement,Splitting.spelling,definition,src/lean/Splitting/Observers.lean,133,Splitting
+Example 2.2,3,A raw spelling test violates replacement,Splitting.syntax_trap,theorem,src/lean/Splitting/Observers.lean,137,Splitting
+Example 7.5,12,Toggle and the sharp two-answer case,Splitting.toggle,definition,src/lean/Splitting/Observers.lean,144,Splitting
+Example 7.5,12,Toggle and the sharp two-answer case,Splitting.toggle_object,theorem,src/lean/Splitting/Observers.lean,149,Splitting
+Example 7.5,12,Toggle and the sharp two-answer case,Splitting.toggle_stable,theorem,src/lean/Splitting/Observers.lean,160,Splitting
+Example 7.5,12,Toggle and the sharp two-answer case,Splitting.toggle_two,theorem,src/lean/Splitting/Observers.lean,162,Splitting
+Theorem 7.8,13,An ordered choice of two settings and its structural difference,Splitting.PairOf,definition,src/lean/Splitting/Pairs.lean,7,Splitting
+Theorem 7.8,13,An ordered choice of two settings and its structural difference,Splitting.Adjacent,definition,src/lean/Splitting/Pairs.lean,9,Splitting
+Theorem 7.8,13,An ordered choice of two settings and its structural difference,Splitting.near,theorem,src/lean/Splitting/Pairs.lean,11,Splitting
+Theorem 7.8,13,The generated family is precisely a substitution image,Splitting.generated_pair,theorem,src/lean/Splitting/Pairs.lean,21,Splitting
+Proposition 7.11,14,Finite Boolean detector realizes the anchored predicate,Splitting.screen,definition,src/lean/Splitting/Pairs.lean,53,Splitting
+Proposition 7.11,14,Finite Boolean detector realizes the anchored predicate,Splitting.screen_exact,theorem,src/lean/Splitting/Pairs.lean,57,Splitting
+Theorem 7.8,13,"Pair criterion, failed-pair witness, minimum and degenerate selections",Splitting.pair_span,theorem,src/lean/Splitting/Pairs.lean,69,Splitting
+Theorem 7.8,13,"Pair criterion, failed-pair witness, minimum and degenerate selections",Splitting.two_settings,theorem,src/lean/Splitting/Pairs.lean,73,Splitting
+Theorem 7.8,13,"Pair criterion, failed-pair witness, minimum and degenerate selections",Splitting.pair_witness,theorem,src/lean/Splitting/Pairs.lean,82,Splitting
+Theorem 7.8,13,"Pair criterion, failed-pair witness, minimum and degenerate selections",Splitting.one_never,theorem,src/lean/Splitting/Pairs.lean,89,Splitting
+Theorem 7.8,13,"Pair criterion, failed-pair witness, minimum and degenerate selections",Splitting.neighbours,theorem,src/lean/Splitting/Pairs.lean,95,Splitting
+Theorem 7.8,13,"Pair criterion, failed-pair witness, minimum and degenerate selections",Splitting.empty_fails,theorem,src/lean/Splitting/Pairs.lean,98,Splitting
+Example 7.9,13,Three sufficient settings with no sufficient pair,Splitting.two,definition,src/lean/Splitting/Pairs.lean,103,Splitting
+Example 7.9,13,Three sufficient settings with no sufficient pair,Splitting.five,definition,src/lean/Splitting/Pairs.lean,104,Splitting
+Example 7.9,13,Three sufficient settings with no sufficient pair,Splitting.ThreeSides,definition,src/lean/Splitting/Pairs.lean,105,Splitting
+Example 7.9,13,Three sufficient settings with no sufficient pair,Splitting.triple_settings,theorem,src/lean/Splitting/Pairs.lean,107,Splitting
+Theorem 5.3,8,Two separately additive slots without symmetry or unit assumptions,Splitting.Bi,definition,src/lean/Splitting/Products.lean,7,Splitting
+Equation 4.1,6,A multiplication specified by a coefficient,Splitting.law,definition,src/lean/Splitting/Products.lean,10,Splitting
+Theorem 5.3,8,"Closure of additive maps, every law and its unique coefficient",Splitting.compose_add,theorem,src/lean/Splitting/Products.lean,12,Splitting
+Theorem 5.3,8,"Closure of additive maps, every law and its unique coefficient",Splitting.code_add,theorem,src/lean/Splitting/Products.lean,17,Splitting
+Theorem 5.3,8,"Closure of additive maps, every law and its unique coefficient",Splitting.bilinear,theorem,src/lean/Splitting/Products.lean,20,Splitting
+Theorem 5.3,8,"Closure of additive maps, every law and its unique coefficient",Splitting.classify,theorem,src/lean/Splitting/Products.lean,24,Splitting
+Theorem 5.3,8,"Closure of additive maps, every law and its unique coefficient",Splitting.observe_mark,theorem,src/lean/Splitting/Products.lean,29,Splitting
+Theorem 5.3,8,"Closure of additive maps, every law and its unique coefficient",Splitting.coefficient_iff,theorem,src/lean/Splitting/Products.lean,31,Splitting
+Theorem 5.3,8,Commutation and associativity forced by separate additivity,Splitting.symmetric,theorem,src/lean/Splitting/Products.lean,36,Splitting
+Theorem 5.3,8,Commutation and associativity forced by separate additivity,Splitting.same_order,theorem,src/lean/Splitting/Products.lean,40,Splitting
+Theorem 5.3,8,Commutation and associativity forced by separate additivity,Splitting.reassociate,theorem,src/lean/Splitting/Products.lean,50,Splitting
+Theorem 5.5,9,Both unit identities and the exact coefficient and unit choices,Splitting.UnitAt,definition,src/lean/Splitting/Products.lean,53,Splitting
+Theorem 5.5,9,Both unit identities and the exact coefficient and unit choices,Splitting.test_unit,theorem,src/lean/Splitting/Products.lean,56,Splitting
+Theorem 5.5,9,Both unit identities and the exact coefficient and unit choices,Splitting.unit_choices,theorem,src/lean/Splitting/Products.lean,66,Splitting
+Theorem 5.5,9,Both unit identities and the exact coefficient and unit choices,Splitting.two_units,theorem,src/lean/Splitting/Products.lean,70,Splitting
+Theorem 5.5,9,Both unit identities and the exact coefficient and unit choices,Splitting.unital,theorem,src/lean/Splitting/Products.lean,76,Splitting
+Theorem 5.5,9,Transport by the type swap and the impossibility of a fixed unital table,Splitting.reflected_inputs,theorem,src/lean/Splitting/Products.lean,86,Splitting
+Theorem 5.5,9,Transport by the type swap and the impossibility of a fixed unital table,Splitting.reflect_law,theorem,src/lean/Splitting/Products.lean,90,Splitting
+Theorem 5.5,9,Transport by the type swap and the impossibility of a fixed unital table,Splitting.fixed_table,theorem,src/lean/Splitting/Products.lean,94,Splitting
+Theorem 5.5,9,Transport by the type swap and the impossibility of a fixed unital table,Splitting.no_fixed_unit,theorem,src/lean/Splitting/Products.lean,102,Splitting
+Theorem 5.5,9,Same ternary operation for the two homogeneous choices,Splitting.same_triple,theorem,src/lean/Splitting/Products.lean,108,Splitting
+Equation 7.1,11,Contextual rows as functions with answer labels,Splitting.record,definition,src/lean/Splitting/Reading.lean,10,Splitting
+Equation 7.1,11,Contextual rows as functions with answer labels,Splitting.record_respects,theorem,src/lean/Splitting/Reading.lean,12,Splitting
+Equation 7.1,11,Contextual rows as functions with answer labels,Splitting.record_stable,theorem,src/lean/Splitting/Reading.lean,15,Splitting
+Equation 7.1,11,Contextual rows as functions with answer labels,Splitting.bare,theorem,src/lean/Splitting/Reading.lean,21,Splitting
+Proposition 7.2,11,"Stability, all contexts, every additive map and both slots",Splitting.record_iff,theorem,src/lean/Splitting/Reading.lean,24,Splitting
+Proposition 7.2,11,"Stability, all contexts, every additive map and both slots",Splitting.record_pair,theorem,src/lean/Splitting/Reading.lean,32,Splitting
+Proposition 7.2,11,"Stability, all contexts, every additive map and both slots",Splitting.record_mirror,theorem,src/lean/Splitting/Reading.lean,38,Splitting
+Proposition 7.2,11,"Stability, all contexts, every additive map and both slots",Splitting.record_act,theorem,src/lean/Splitting/Reading.lean,46,Splitting
+Proposition 7.2,11,"Stability, all contexts, every additive map and both slots",Splitting.record_map,theorem,src/lean/Splitting/Reading.lean,54,Splitting
+Proposition 7.2,11,"Stability, all contexts, every additive map and both slots",Splitting.descends,theorem,src/lean/Splitting/Reading.lean,60,Splitting
+Theorem 7.3,12,Exact comparison of arbitrary distributive products,Splitting.readings,theorem,src/lean/Splitting/Reading.lean,65,Splitting
+Corollary 7.4,12,Indistinguishability of the two unital choices,Splitting.Blind,definition,src/lean/Splitting/Reading.lean,73,Splitting
+Corollary 7.4,12,Indistinguishability of the two unital choices,Splitting.blind_iff,theorem,src/lean/Splitting/Reading.lean,76,Splitting
+Corollary 7.4,12,Indistinguishability of the two unital choices,Splitting.record_cancel,theorem,src/lean/Splitting/Reading.lean,79,Splitting
+Corollary 7.4,12,"The two-record boundary, including one record",Splitting.Small,definition,src/lean/Splitting/Reading.lean,85,Splitting
+Corollary 7.4,12,"The two-record boundary, including one record",Splitting.small_records,theorem,src/lean/Splitting/Reading.lean,87,Splitting
+Proposition 7.2,11,Zero has a complete contextual record,Splitting.lamp_complete,theorem,src/lean/Splitting/Reading.lean,103,Splitting
+Example 7.1,11,All bare answers agree and one side differs,Splitting.lamp_mirror,theorem,src/lean/Splitting/Reading.lean,109,Splitting
+Example 7.1,11,All bare answers agree and one side differs,Splitting.one_side,theorem,src/lean/Splitting/Reading.lean,115,Splitting
+Example 7.5,12,Blank and toggle miss every difference,Splitting.blind_readers,theorem,src/lean/Splitting/Reading.lean,120,Splitting
+Equation 5.3,8,Reading a nonempty run in an arbitrary pointed system,Splitting.readRun,definition,src/lean/Splitting/Recursion.lean,8,Splitting
+Equation 5.3,8,Reading a nonempty run in an arbitrary pointed system,Splitting.readNumber,definition,src/lean/Splitting/Recursion.lean,13,Splitting
+Equation 5.3,8,Existence and uniqueness restricted to counting devices,Splitting.Recursor,definition,src/lean/Splitting/Recursion.lean,18,Splitting
+Equation 5.3,8,Existence and uniqueness restricted to counting devices,Splitting.read_number,theorem,src/lean/Splitting/Recursion.lean,22,Splitting
+Equation 5.3,8,Existence and uniqueness restricted to counting devices,Splitting.counting_recursion,theorem,src/lean/Splitting/Recursion.lean,32,Splitting
+Theorem 5.2,8,All additive devices are counting devices or their opposites,Splitting.sign_exhaustion,theorem,src/lean/Splitting/Recursion.lean,43,Splitting
+Theorem 5.2,8,All additive devices are counting devices or their opposites,Splitting.opposite_counts,theorem,src/lean/Splitting/Recursion.lean,59,Splitting
+Proposition 6.2,10,"Positive one-variable terms, substitution and evaluation",Splitting.Repetition.Word,inductive,src/lean/Splitting/Repetition.lean,6,Splitting.All
+Proposition 6.2,10,"Positive one-variable terms, substitution and evaluation",Splitting.Repetition.size,definition,src/lean/Splitting/Repetition.lean,11,Splitting.All
+Proposition 6.2,10,"Positive one-variable terms, substitution and evaluation",Splitting.Repetition.substitute,definition,src/lean/Splitting/Repetition.lean,15,Splitting.All
+Proposition 6.2,10,"Positive one-variable terms, substitution and evaluation",Splitting.Repetition.positive,theorem,src/lean/Splitting/Repetition.lean,19,Splitting.All
+Proposition 6.2,10,"Positive one-variable terms, substitution and evaluation",Splitting.Repetition.chain,definition,src/lean/Splitting/Repetition.lean,22,Splitting.All
+Proposition 6.2,10,"Positive one-variable terms, substitution and evaluation",Splitting.Repetition.size_chain,theorem,src/lean/Splitting/Repetition.lean,26,Splitting.All
+Proposition 6.2,10,"Positive one-variable terms, substitution and evaluation",Splitting.Repetition.size_sub,theorem,src/lean/Splitting/Repetition.lean,29,Splitting.All
+Proposition 6.2,10,"Positive one-variable terms, substitution and evaluation",Splitting.Repetition.evaluate,definition,src/lean/Splitting/Repetition.lean,34,Splitting.All
+Proposition 6.2,10,"Positive one-variable terms, substitution and evaluation",Splitting.Repetition.composition,theorem,src/lean/Splitting/Repetition.lean,38,Splitting.All
+Proposition 6.2,10,Exact criterion for the positive length interpretation,Splitting.Repetition.Power,definition,src/lean/Splitting/Repetition.lean,42,Splitting.All
+Proposition 6.2,10,Exact criterion for the positive length interpretation,Splitting.Repetition.Separated,definition,src/lean/Splitting/Repetition.lean,45,Splitting.All
+Proposition 6.2,10,Exact criterion for the positive length interpretation,Splitting.Repetition.LengthLaw,definition,src/lean/Splitting/Repetition.lean,48,Splitting.All
+Proposition 6.2,10,Exact criterion for the positive length interpretation,Splitting.Repetition.criterion,theorem,src/lean/Splitting/Repetition.lean,51,Splitting.All
+Proposition 6.2,10,Exact criterion for the positive length interpretation,Splitting.Repetition.named_length,theorem,src/lean/Splitting/Repetition.lean,72,Splitting.All
+Proposition 6.3,10,A four-element commutative associative interpretation,Splitting.Repetition.Count,inductive,src/lean/Splitting/Repetition.lean,78,Splitting.All
+Proposition 6.3,10,A four-element commutative associative interpretation,Splitting.Repetition.plus,definition,src/lean/Splitting/Repetition.lean,84,Splitting.All
+Proposition 6.3,10,A four-element commutative associative interpretation,Splitting.Repetition.countermodel,theorem,src/lean/Splitting/Repetition.lean,90,Splitting.All
+Proposition 6.3,10,"Forced alternation, surviving transient and loss by cancellation",Splitting.Repetition.cycle,definition,src/lean/Splitting/Repetition.lean,99,Splitting.All
+Proposition 6.3,10,"Forced alternation, surviving transient and loss by cancellation",Splitting.Repetition.walk,theorem,src/lean/Splitting/Repetition.lean,101,Splitting.All
+Proposition 6.3,10,"Forced alternation, surviving transient and loss by cancellation",Splitting.Repetition.forced_cycle,theorem,src/lean/Splitting/Repetition.lean,111,Splitting.All
+Proposition 6.3,10,"Forced alternation, surviving transient and loss by cancellation",Splitting.Repetition.cancellation,theorem,src/lean/Splitting/Repetition.lean,121,Splitting.All
+Definition 2.1,2,Finite nonempty syntax for the three specified types,Splitting.Term,inductive,src/lean/Splitting/Rules.lean,6,Splitting
+Section 2.2,3,Reversible structural congruence with the three trades,Splitting.Eqv,inductive,src/lean/Splitting/Rules.lean,14,Splitting
+Equation 3.1,4,Neutrality by expansion and absorption,Splitting.cc,theorem,src/lean/Splitting/Rules.lean,27,Splitting
+Equation 3.1,4,Neutrality by expansion and absorption,Splitting.neutral,theorem,src/lean/Splitting/Rules.lean,31,Splitting
+Section 2.2,3,Composition of structural derivations in calculation notation,Splitting.eqvTrans,definition,src/lean/Splitting/Rules.lean,39,Splitting
+Section 3.2,4,Pure nonempty strokes and the two inverse stack operations,Splitting.Run,inductive,src/lean/Splitting/Rules.lean,42,Splitting
+Section 3.2,4,Pure nonempty strokes and the two inverse stack operations,Splitting.Form,inductive,src/lean/Splitting/Rules.lean,48,Splitting
+Section 3.2,4,Pure nonempty strokes and the two inverse stack operations,Splitting.up,definition,src/lean/Splitting/Rules.lean,54,Splitting
+Section 3.2,4,Pure nonempty strokes and the two inverse stack operations,Splitting.down,definition,src/lean/Splitting/Rules.lean,60,Splitting
+Section 3.2,4,Pure nonempty strokes and the two inverse stack operations,Splitting.cancel_up,theorem,src/lean/Splitting/Rules.lean,66,Splitting
+Section 3.2,4,Pure nonempty strokes and the two inverse stack operations,Splitting.cancel_down,theorem,src/lean/Splitting/Rules.lean,71,Splitting
+Theorem 3.1,4,Invariance under every derivation in every starting state,Splitting.feed,definition,src/lean/Splitting/Rules.lean,77,Splitting
+Theorem 3.1,4,Invariance under every derivation in every starting state,Splitting.normal,definition,src/lean/Splitting/Rules.lean,83,Splitting
+Theorem 3.1,4,Invariance under every derivation in every starting state,Splitting.feed_up,theorem,src/lean/Splitting/Rules.lean,85,Splitting
+Theorem 3.1,4,Invariance under every derivation in every starting state,Splitting.feed_down,theorem,src/lean/Splitting/Rules.lean,91,Splitting
+Theorem 3.1,4,Invariance under every derivation in every starting state,Splitting.feed_swap,theorem,src/lean/Splitting/Rules.lean,94,Splitting
+Theorem 3.1,4,Invariance under every derivation in every starting state,Splitting.invariant,theorem,src/lean/Splitting/Rules.lean,101,Splitting
+Theorem 3.1,4,Realizing any form and reducing by legal moves,Splitting.runOf,definition,src/lean/Splitting/Rules.lean,113,Splitting
+Theorem 3.1,4,Realizing any form and reducing by legal moves,Splitting.showForm,definition,src/lean/Splitting/Rules.lean,117,Splitting
+Theorem 3.1,4,Realizing any form and reducing by legal moves,Splitting.add_a,theorem,src/lean/Splitting/Rules.lean,122,Splitting
+Theorem 3.1,4,Realizing any form and reducing by legal moves,Splitting.add_b,theorem,src/lean/Splitting/Rules.lean,133,Splitting
+Theorem 3.1,4,Realizing any form and reducing by legal moves,Splitting.append_form,theorem,src/lean/Splitting/Rules.lean,144,Splitting
+Theorem 3.1,4,Realizing any form and reducing by legal moves,Splitting.reduces,theorem,src/lean/Splitting/Rules.lean,152,Splitting
+Theorem 3.1,4,Retraction and exact equality of normal forms,Splitting.normal_show,theorem,src/lean/Splitting/Rules.lean,155,Splitting
+Theorem 3.1,4,Retraction and exact equality of normal forms,Splitting.normal_iff,theorem,src/lean/Splitting/Rules.lean,167,Splitting
+Theorem 3.1,4,Retraction and exact equality of normal forms,Splitting.unique_form,theorem,src/lean/Splitting/Rules.lean,171,Splitting
+Example 2.3,3,"One type with reversible doubling, even without exchange",Splitting.Plain,inductive,src/lean/Splitting/Rules.lean,175,Splitting
+Example 2.3,3,"One type with reversible doubling, even without exchange",Splitting.PlainEq,inductive,src/lean/Splitting/Rules.lean,179,Splitting
+Example 2.3,3,"One type with reversible doubling, even without exchange",Splitting.one_class,theorem,src/lean/Splitting/Rules.lean,186,Splitting
+Theorem 3.1,4,Distinct forms for single letters and a double,Splitting.distinct_letters,theorem,src/lean/Splitting/Rules.lean,191,Splitting
+Section 4,6,Joining and copying nonempty runs,Splitting.stitch,definition,src/lean/Splitting/Runs.lean,7,Splitting
+Section 4,6,Joining and copying nonempty runs,Splitting.copiesOf,definition,src/lean/Splitting/Runs.lean,11,Splitting
+Section 4,6,Joining and copying nonempty runs,Splitting.joining_runs,theorem,src/lean/Splitting/Runs.lean,15,Splitting
+Lemma 5.4,8,Criterion for a single surviving stroke,Splitting.copies_tip,theorem,src/lean/Splitting/Runs.lean,21,Splitting
+Proposition 4.1,6,Copying a pure run with either direction,Splitting.mirror_run,theorem,src/lean/Splitting/Runs.lean,26,Splitting
+Proposition 4.1,6,Copying a pure run with either direction,Splitting.substitute_run,theorem,src/lean/Splitting/Runs.lean,30,Splitting
+Proposition 4.1,6,Computing substitution entirely on forms,Splitting.traceShape,definition,src/lean/Splitting/Runs.lean,39,Splitting
+Proposition 4.1,6,Computing substitution entirely on forms,Splitting.trace_show,theorem,src/lean/Splitting/Runs.lean,44,Splitting
+Proposition 4.1,6,Computing substitution entirely on forms,Splitting.trace_correct,theorem,src/lean/Splitting/Runs.lean,59,Splitting
+Lemma 5.4,8,Exact neutral and single letter cases,Splitting.no_zero,theorem,src/lean/Splitting/Runs.lean,64,Splitting
+Lemma 5.4,8,Exact neutral and single letter cases,Splitting.build_mark,theorem,src/lean/Splitting/Runs.lean,69,Splitting
+Theorem 7.7,13,Nonzero cancellation and injectivity of doubling,Splitting.faithful,theorem,src/lean/Splitting/Runs.lean,75,Splitting
+Theorem 7.7,13,Nonzero cancellation and injectivity of doubling,Splitting.double_cancel,theorem,src/lean/Splitting/Runs.lean,84,Splitting
+Theorem 5.5,9,A class equal to its opposite is neutral,Splitting.fixed,theorem,src/lean/Splitting/Runs.lean,87,Splitting
+Example 7.12,14,"An explicit periodic detector, both chosen settings and one missing setting",Splitting.four,definition,src/lean/Splitting/Samples.lean,7,Splitting.All
+Example 7.12,14,"An explicit periodic detector, both chosen settings and one missing setting",Splitting.four_object,theorem,src/lean/Splitting/Samples.lean,9,Splitting.All
+Example 7.12,14,"An explicit periodic detector, both chosen settings and one missing setting",Splitting.two_bad,theorem,src/lean/Splitting/Samples.lean,13,Splitting.All
+Proposition 7.15,15,Finite list of triples and the separating detector above the list,Splitting.Trial,definition,src/lean/Splitting/Samples.lean,22,Splitting.All
+Proposition 7.15,15,Finite list of triples and the separating detector above the list,Splitting.result,definition,src/lean/Splitting/Samples.lean,24,Splitting.All
+Proposition 7.15,15,Finite list of triples and the separating detector above the list,Splitting.ceilingOf,definition,src/lean/Splitting/Samples.lean,26,Splitting.All
+Proposition 7.15,15,Finite list of triples and the separating detector above the list,Splitting.covers_both,theorem,src/lean/Splitting/Samples.lean,30,Splitting.All
+Proposition 7.15,15,Finite list of triples and the separating detector above the list,Splitting.atValue,definition,src/lean/Splitting/Samples.lean,42,Splitting.All
+Proposition 7.15,15,Finite list of triples and the separating detector above the list,Splitting.at_value_object,theorem,src/lean/Splitting/Samples.lean,44,Splitting.All
+Proposition 7.15,15,Finite list of triples and the separating detector above the list,Splitting.seen_elsewhere,theorem,src/lean/Splitting/Samples.lean,48,Splitting.All
+Proposition 7.15,15,Finite list of triples and the separating detector above the list,Splitting.finite_misses,theorem,src/lean/Splitting/Samples.lean,56,Splitting.All
+Proposition 7.2,11,An infinite family of distinct contextual records,Splitting.distinct_records,theorem,src/lean/Splitting/Samples.lean,66,Splitting.All
+Theorem 5.5,9,Cancellation of two reversals in the substituted expression,Splitting.marker_free,theorem,src/lean/Splitting/Samples.lean,70,Splitting.All
+Equation 7.4,13,The anchored double of the generated family,Splitting.Inside,definition,src/lean/Splitting/Separation.lean,8,Splitting
+Equation 7.4,13,The anchored double of the generated family,Splitting.inside_congr,theorem,src/lean/Splitting/Separation.lean,11,Splitting
+Equation 7.4,13,The anchored double of the generated family,Splitting.inside_anchor,theorem,src/lean/Splitting/Separation.lean,14,Splitting
+Equation 7.4,13,The anchored double of the generated family,Splitting.inside_reverse,theorem,src/lean/Splitting/Separation.lean,17,Splitting
+Equation 7.4,13,The anchored double of the generated family,Splitting.inside_step,theorem,src/lean/Splitting/Separation.lean,22,Splitting
+Equation 7.4,13,The anchored double of the generated family,Splitting.inside_slide,theorem,src/lean/Splitting/Separation.lean,27,Splitting
+Theorem 7.7,13,Invariance at all selected settings and separation at the missing one,Splitting.Marks,definition,src/lean/Splitting/Separation.lean,35,Splitting
+Theorem 7.7,13,Invariance at all selected settings and separation at the missing one,Splitting.indicator_object,theorem,src/lean/Splitting/Separation.lean,40,Splitting
+Theorem 7.7,13,Invariance at all selected settings and separation at the missing one,Splitting.indicator_on,theorem,src/lean/Splitting/Separation.lean,45,Splitting
+Theorem 7.7,13,Invariance at all selected settings and separation at the missing one,Splitting.chosen,theorem,src/lean/Splitting/Separation.lean,52,Splitting
+Theorem 7.7,13,Invariance at all selected settings and separation at the missing one,Splitting.at_next,theorem,src/lean/Splitting/Separation.lean,62,Splitting
+Theorem 7.7,13,Invariance at all selected settings and separation at the missing one,Splitting.differs,theorem,src/lean/Splitting/Separation.lean,74,Splitting
+Theorem 7.7,13,Exact criterion given a decision function for membership,Splitting.selection,theorem,src/lean/Splitting/Separation.lean,83,Splitting
+Equation 7.2,12,A full comparison row and the reduction to one variable,Splitting.Like,definition,src/lean/Splitting/Settings.lean,9,Splitting
+Equation 7.2,12,A full comparison row and the reduction to one variable,Splitting.reflection,theorem,src/lean/Splitting/Settings.lean,12,Splitting
+Equation 7.2,12,A full comparison row and the reduction to one variable,Splitting.like_equiv,theorem,src/lean/Splitting/Settings.lean,22,Splitting
+Lemma 7.6,12,Removing a setting and translating a test,Splitting.place,theorem,src/lean/Splitting/Settings.lean,29,Splitting
+Lemma 7.6,12,Removing a setting and translating a test,Splitting.difference,theorem,src/lean/Splitting/Settings.lean,32,Splitting
+Lemma 7.6,12,Removing a setting and translating a test,Splitting.good_shift,theorem,src/lean/Splitting/Settings.lean,35,Splitting
+Corollary 7.4,12,Equivalence to unchanged answers after adjoining AA,Splitting.periodic,theorem,src/lean/Splitting/Settings.lean,53,Splitting
+Equation 7.3,12,A fixed family sufficient for all Boolean object tests,Splitting.Tells,definition,src/lean/Splitting/Settings.lean,66,Splitting
+Theorem 7.7,13,Structural generation by differences and sufficiency for all answer types,Splitting.Span,inductive,src/lean/Splitting/Settings.lean,70,Splitting
+Theorem 7.7,13,Structural generation by differences and sufficiency for all answer types,Splitting.span_implies,theorem,src/lean/Splitting/Settings.lean,77,Splitting
+Theorem 7.7,13,Structural generation by differences and sufficiency for all answer types,Splitting.sufficient,theorem,src/lean/Splitting/Settings.lean,90,Splitting

@@ -1,0 +1,6 @@
+name = "splitting"
+defaultTargets = ["Splitting.All"]
+
+[[lean_lib]]
+name = "Splitting"
+leanOptions = {autoImplicit = false, relaxedAutoImplicit = false}
