@@ -1,0 +1,347 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Theorem 5.2,5,Coordinates and capacity from nonnegative integer counts,Atoms.Counts,definition,src/lean/HiddenDimension/Atoms.lean,10,HiddenDimension
+Theorem 5.2,5,Coordinates and capacity from nonnegative integer counts,Atoms.Atom,definition,src/lean/HiddenDimension/Atoms.lean,11,HiddenDimension
+Theorem 5.2,5,Coordinates and capacity from nonnegative integer counts,Atoms.Legal,definition,src/lean/HiddenDimension/Atoms.lean,13,HiddenDimension
+Theorem 5.2,5,Coordinates and capacity from nonnegative integer counts,Atoms.block,definition,src/lean/HiddenDimension/Atoms.lean,19,HiddenDimension
+Theorem 5.2,5,Coordinates and capacity from nonnegative integer counts,Atoms.lose,definition,src/lean/HiddenDimension/Atoms.lean,22,HiddenDimension
+Theorem 5.2,5,Coordinates and capacity from nonnegative integer counts,Atoms.gain,definition,src/lean/HiddenDimension/Atoms.lean,23,HiddenDimension
+Theorem 5.2,5,Coordinates and capacity from nonnegative integer counts,Atoms.block_le,theorem,src/lean/HiddenDimension/Atoms.lean,25,HiddenDimension
+Theorem 5.2,5,Coordinates and capacity from nonnegative integer counts,Atoms.cap_block,theorem,src/lean/HiddenDimension/Atoms.lean,31,HiddenDimension
+Theorem 5.2,5,Coordinates and capacity from nonnegative integer counts,Atoms.block_dim,theorem,src/lean/HiddenDimension/Atoms.lean,41,HiddenDimension
+Theorem 5.2,5,Coordinates and capacity from nonnegative integer counts,Atoms.prescribed,theorem,src/lean/HiddenDimension/Atoms.lean,53,HiddenDimension
+Theorem 5.2,5,Coordinates and capacity from nonnegative integer counts,Atoms.drop_row,theorem,src/lean/HiddenDimension/Atoms.lean,82,HiddenDimension
+Theorem 5.2,5,Coordinates and capacity from nonnegative integer counts,Atoms.add_col,theorem,src/lean/HiddenDimension/Atoms.lean,99,HiddenDimension
+Theorem 5.2,5,Coordinates and capacity from nonnegative integer counts,Atoms.admissible,theorem,src/lean/HiddenDimension/Atoms.lean,111,HiddenDimension
+§9,8,Eight tree patterns and their common weights,ThreeLevels.Fits,definition,src/lean/HiddenDimension/Attainment.lean,10,HiddenDimension
+§9,8,Eight tree patterns and their common weights,ThreeLevels.intensity,definition,src/lean/HiddenDimension/Attainment.lean,14,HiddenDimension
+§9,8,Eight tree patterns and their common weights,ThreeLevels.prob,definition,src/lean/HiddenDimension/Attainment.lean,20,HiddenDimension
+§9,8,Eight tree patterns and their common weights,ThreeLevels.positive,theorem,src/lean/HiddenDimension/Attainment.lean,25,HiddenDimension
+§9,8,Eight tree patterns and their common weights,ThreeLevels.formula,theorem,src/lean/HiddenDimension/Attainment.lean,31,HiddenDimension
+§9,8,Eight tree patterns and their common weights,ThreeLevels.pattern_dim,theorem,src/lean/HiddenDimension/Attainment.lean,37,HiddenDimension
+§9,8,Eight tree patterns and their common weights,ThreeLevels.total,theorem,src/lean/HiddenDimension/Attainment.lean,42,HiddenDimension
+§9,8,Eight tree patterns and their common weights,ThreeLevels.cost,theorem,src/lean/HiddenDimension/Attainment.lean,49,HiddenDimension
+Theorem 5.2,5,Inversion of the intersection counts,FlagRanks.horizontal,theorem,src/lean/HiddenDimension/Chart.lean,11,HiddenDimension
+Theorem 5.2,5,Inversion of the intersection counts,FlagRanks.vertical,theorem,src/lean/HiddenDimension/Chart.lean,15,HiddenDimension
+Theorem 5.2,5,Inversion of the intersection counts,FlagRanks.recover,theorem,src/lean/HiddenDimension/Chart.lean,26,HiddenDimension
+Theorem 5.2,5,Inversion of the intersection counts,FlagRanks.diagonal,theorem,src/lean/HiddenDimension/Chart.lean,40,HiddenDimension
+Theorem 5.2,5,Inversion of the intersection counts,FlagRanks.row_total,theorem,src/lean/HiddenDimension/Chart.lean,47,HiddenDimension
+Theorem 5.2,5,Inversion of the intersection counts,FlagRanks.col_total,theorem,src/lean/HiddenDimension/Chart.lean,53,HiddenDimension
+Theorem 5.2,5,Inversion of the intersection counts,FlagRanks.col_capacity,theorem,src/lean/HiddenDimension/Chart.lean,61,HiddenDimension
+Theorem 5.2,5,Inversion of the intersection counts,FlagRanks.total_mass,theorem,src/lean/HiddenDimension/Chart.lean,73,HiddenDimension
+Theorem 12.4,19,"A supported column, with a designated defect when required",LastCut.Mark,inductive,src/lean/HiddenDimension/Choose.lean,12,HiddenDimension
+Theorem 12.4,19,"A supported column, with a designated defect when required",LastCut.Flow.mark,theorem,src/lean/HiddenDimension/Choose.lean,20,HiddenDimension
+Theorem 12.4,19,"A supported column, with a designated defect when required",LastCut.nonadj,definition,src/lean/HiddenDimension/Choose.lean,45,HiddenDimension
+Theorem 12.4,19,"A supported column, with a designated defect when required",LastCut.Fill,inductive,src/lean/HiddenDimension/Choose.lean,48,HiddenDimension
+Theorem 12.4,19,"A supported column, with a designated defect when required",LastCut.pile,definition,src/lean/HiddenDimension/Choose.lean,57,HiddenDimension
+Theorem 12.4,19,"A supported column, with a designated defect when required",LastCut.pile_total,theorem,src/lean/HiddenDimension/Choose.lean,60,HiddenDimension
+Theorem 12.4,19,"A supported column, with a designated defect when required",LastCut.pile_jumps,theorem,src/lean/HiddenDimension/Choose.lean,62,HiddenDimension
+Theorem 12.4,19,"A supported column, with a designated defect when required",LastCut.fill_pile,theorem,src/lean/HiddenDimension/Choose.lean,67,HiddenDimension
+Theorem 12.4,19,"A supported column, with a designated defect when required",LastCut.one_redirect,theorem,src/lean/HiddenDimension/Choose.lean,99,HiddenDimension
+Theorem 12.4,19,"A supported column, with a designated defect when required",LastCut.Flow.choose,theorem,src/lean/HiddenDimension/Choose.lean,149,HiddenDimension
+Theorem 8.1,7,Unused capacity from the observed rows and diagonal,LastCut.above,definition,src/lean/HiddenDimension/Crossings.lean,12,HiddenDimension
+Theorem 8.1,7,Unused capacity from the observed rows and diagonal,LastCut.missed,definition,src/lean/HiddenDimension/Crossings.lean,15,HiddenDimension
+Theorem 8.1,7,Unused capacity from the observed rows and diagonal,LastCut.Frame.missed_pos,theorem,src/lean/HiddenDimension/Crossings.lean,18,HiddenDimension
+Theorem 8.1,7,Unused capacity from the observed rows and diagonal,LastCut.Frame.tight,theorem,src/lean/HiddenDimension/Crossings.lean,27,HiddenDimension
+Theorem 8.1,7,Unused capacity from the observed rows and diagonal,LastCut.Flow.resource,theorem,src/lean/HiddenDimension/Crossings.lean,49,HiddenDimension
+Theorem 8.1,7,Unused capacity from the observed rows and diagonal,LastCut.Path.inherit,theorem,src/lean/HiddenDimension/Crossings.lean,92,HiddenDimension
+Theorem 8.1,7,Unused capacity from the observed rows and diagonal,LastCut.Path.force,theorem,src/lean/HiddenDimension/Crossings.lean,113,HiddenDimension
+Theorem 5.2,5,The least clearing integer divides every deterministic dimension,FullTable.RationalOn,definition,src/lean/HiddenDimension/Divisibility.lean,12,HiddenDimension
+Theorem 5.2,5,The least clearing integer divides every deterministic dimension,FullTable.clear_multiple,theorem,src/lean/HiddenDimension/Divisibility.lean,15,HiddenDimension
+Theorem 5.2,5,The least clearing integer divides every deterministic dimension,FullTable.rational_clears,theorem,src/lean/HiddenDimension/Divisibility.lean,21,HiddenDimension
+Theorem 5.2,5,The least clearing integer divides every deterministic dimension,FullTable.Denominator,definition,src/lean/HiddenDimension/Divisibility.lean,38,HiddenDimension
+Theorem 5.2,5,The least clearing integer divides every deterministic dimension,FullTable.denominator_exists,theorem,src/lean/HiddenDimension/Divisibility.lean,41,HiddenDimension
+Theorem 5.2,5,The least clearing integer divides every deterministic dimension,FullTable.divisor,theorem,src/lean/HiddenDimension/Divisibility.lean,47,HiddenDimension
+Theorem 5.2,5,The least clearing integer divides every deterministic dimension,FullTable.exact_dimensions,theorem,src/lean/HiddenDimension/Divisibility.lean,63,HiddenDimension
+Theorem 5.2,5,Coordinate realization in the doubled space,DoubleSpace.dup,definition,src/lean/HiddenDimension/Double.lean,13,HiddenDimension
+Theorem 5.2,5,Coordinate realization in the doubled space,DoubleSpace.left,definition,src/lean/HiddenDimension/Double.lean,14,HiddenDimension
+Theorem 5.2,5,Coordinate realization in the doubled space,DoubleSpace.right,definition,src/lean/HiddenDimension/Double.lean,15,HiddenDimension
+Theorem 5.2,5,Coordinate realization in the doubled space,DoubleSpace.diagonal,definition,src/lean/HiddenDimension/Double.lean,16,HiddenDimension
+Theorem 5.2,5,Coordinate realization in the doubled space,DoubleSpace.opposite_left,theorem,src/lean/HiddenDimension/Double.lean,18,HiddenDimension
+Theorem 5.2,5,Coordinate realization in the doubled space,DoubleSpace.opposite_right,theorem,src/lean/HiddenDimension/Double.lean,30,HiddenDimension
+Theorem 5.2,5,Coordinate realization in the doubled space,DoubleSpace.axes,theorem,src/lean/HiddenDimension/Double.lean,42,HiddenDimension
+Theorem 5.2,5,Coordinate realization in the doubled space,DoubleSpace.recorded,theorem,src/lean/HiddenDimension/Double.lean,49,HiddenDimension
+Theorem 5.2,5,Coordinate realization in the doubled space,DoubleSpace.chart,theorem,src/lean/HiddenDimension/Double.lean,66,HiddenDimension
+Theorem 5.1,5,Extension of a linear map with prescribed kernel,Opposite.glue,theorem,src/lean/HiddenDimension/Extend.lean,16,HiddenDimension
+Theorem 5.1,5,Extension of a linear map with prescribed kernel,Opposite.match_embeddings,theorem,src/lean/HiddenDimension/Extend.lean,31,HiddenDimension
+Theorem 5.1,5,Extension of a linear map with prescribed kernel,Opposite.map_with_kernel,theorem,src/lean/HiddenDimension/Extend.lean,42,HiddenDimension
+Theorem 5.2,5,Equivalence with a common probability law and recovery of the readings,LastCut.read_feasible,theorem,src/lean/HiddenDimension/Feasibility.lean,14,HiddenDimension
+Theorem 5.2,5,Equivalence with a common probability law and recovery of the readings,LastCut.mean_feasible,theorem,src/lean/HiddenDimension/Feasibility.lean,41,HiddenDimension
+Theorem 5.2,5,Equivalence with a common probability law and recovery of the readings,LastCut.feasible_iff,theorem,src/lean/HiddenDimension/Feasibility.lean,74,HiddenDimension
+Theorem 5.2,5,Equivalence with a common probability law and recovery of the readings,LastCut.row_drop,theorem,src/lean/HiddenDimension/Feasibility.lean,81,HiddenDimension
+Theorem 5.2,5,Equivalence with a common probability law and recovery of the readings,LastCut.diagonals,theorem,src/lean/HiddenDimension/Feasibility.lean,89,HiddenDimension
+Theorem 5.2,5,Equivalence with a common probability law and recovery of the readings,LastCut.full_sum,theorem,src/lean/HiddenDimension/Feasibility.lean,95,HiddenDimension
+Theorem 12.2,18,The cost in original second-diagonal readings at n plus one levels,LastCut.contrast,definition,src/lean/HiddenDimension/Feasibility.lean,110,HiddenDimension
+Theorem 12.2,18,The cost in original second-diagonal readings at n plus one levels,LastCut.second,theorem,src/lean/HiddenDimension/Feasibility.lean,113,HiddenDimension
+Theorem 12.2,18,The cost in original second-diagonal readings at n plus one levels,LastCut.height_contrast,theorem,src/lean/HiddenDimension/Feasibility.lean,124,HiddenDimension
+Theorem 12.2,18,The cost in original second-diagonal readings at n plus one levels,LastCut.exact_formula,theorem,src/lean/HiddenDimension/Feasibility.lean,140,HiddenDimension
+Theorem 12.2,18,"Padded cells, balances and dimension from vacancy counts",LastCut.Level,definition,src/lean/HiddenDimension/Flow.lean,10,HiddenDimension
+Theorem 12.2,18,"Padded cells, balances and dimension from vacancy counts",LastCut.Grid,definition,src/lean/HiddenDimension/Flow.lean,11,HiddenDimension
+Theorem 12.2,18,"Padded cells, balances and dimension from vacancy counts",LastCut.row,definition,src/lean/HiddenDimension/Flow.lean,15,HiddenDimension
+Theorem 12.2,18,"Padded cells, balances and dimension from vacancy counts",LastCut.slots,definition,src/lean/HiddenDimension/Flow.lean,16,HiddenDimension
+Theorem 12.2,18,"Padded cells, balances and dimension from vacancy counts",LastCut.jumps,definition,src/lean/HiddenDimension/Flow.lean,17,HiddenDimension
+Theorem 12.2,18,"Padded cells, balances and dimension from vacancy counts",LastCut.rootMass,definition,src/lean/HiddenDimension/Flow.lean,19,HiddenDimension
+Theorem 12.2,18,"Padded cells, balances and dimension from vacancy counts",LastCut.height,definition,src/lean/HiddenDimension/Flow.lean,20,HiddenDimension
+Theorem 12.2,18,"Padded cells, balances and dimension from vacancy counts",LastCut.volume,definition,src/lean/HiddenDimension/Flow.lean,22,HiddenDimension
+Theorem 12.2,18,"Padded cells, balances and dimension from vacancy counts",LastCut.dyad,definition,src/lean/HiddenDimension/Flow.lean,23,HiddenDimension
+Theorem 12.2,18,"Padded cells, balances and dimension from vacancy counts",LastCut.Frame,inductive,src/lean/HiddenDimension/Flow.lean,25,HiddenDimension
+Theorem 12.2,18,"Padded cells, balances and dimension from vacancy counts",LastCut.Flow,inductive,src/lean/HiddenDimension/Flow.lean,30,HiddenDimension
+Theorem 12.2,18,"Padded cells, balances and dimension from vacancy counts",LastCut.Integral,definition,src/lean/HiddenDimension/Flow.lean,33,HiddenDimension
+Theorem 12.2,18,"Padded cells, balances and dimension from vacancy counts",LastCut.Tree,inductive,src/lean/HiddenDimension/Flow.lean,35,HiddenDimension
+Theorem 12.2,18,"Padded cells, balances and dimension from vacancy counts",LastCut.Frame.row_ge,theorem,src/lean/HiddenDimension/Flow.lean,41,HiddenDimension
+Theorem 12.2,18,"Padded cells, balances and dimension from vacancy counts",LastCut.Frame.row_pos,theorem,src/lean/HiddenDimension/Flow.lean,44,HiddenDimension
+Theorem 12.2,18,"Padded cells, balances and dimension from vacancy counts",LastCut.Frame.two_slots,theorem,src/lean/HiddenDimension/Flow.lean,47,HiddenDimension
+Theorem 12.2,18,"Padded cells, balances and dimension from vacancy counts",LastCut.Frame.jumps_pos,theorem,src/lean/HiddenDimension/Flow.lean,56,HiddenDimension
+Theorem 12.2,18,"Padded cells, balances and dimension from vacancy counts",LastCut.Frame.last_row,theorem,src/lean/HiddenDimension/Flow.lean,63,HiddenDimension
+Theorem 12.2,18,"Padded cells, balances and dimension from vacancy counts",LastCut.Flow.slots_eq,theorem,src/lean/HiddenDimension/Flow.lean,67,HiddenDimension
+Theorem 12.2,18,"Padded cells, balances and dimension from vacancy counts",LastCut.Flow.split,theorem,src/lean/HiddenDimension/Flow.lean,80,HiddenDimension
+Theorem 12.2,18,"Padded cells, balances and dimension from vacancy counts",LastCut.Flow.size_eq,theorem,src/lean/HiddenDimension/Flow.lean,98,HiddenDimension
+Theorem 12.2,18,"Padded cells, balances and dimension from vacancy counts",LastCut.Flow.size_pos,theorem,src/lean/HiddenDimension/Flow.lean,109,HiddenDimension
+Theorem 12.2,18,"Padded cells, balances and dimension from vacancy counts",LastCut.Tree.nonzero,theorem,src/lean/HiddenDimension/Flow.lean,121,HiddenDimension
+Theorem 5.2,5,Rank inequalities for actual subspaces,FlagRanks.rank,definition,src/lean/HiddenDimension/Geometry.lean,15,HiddenDimension
+Theorem 5.2,5,Rank inequalities for actual subspaces,FlagRanks.rank_ge,theorem,src/lean/HiddenDimension/Geometry.lean,18,HiddenDimension
+Theorem 5.2,5,Rank inequalities for actual subspaces,FlagRanks.rank_le,theorem,src/lean/HiddenDimension/Geometry.lean,20,HiddenDimension
+Theorem 5.2,5,Rank inequalities for actual subspaces,FlagRanks.rank_univ,theorem,src/lean/HiddenDimension/Geometry.lean,24,HiddenDimension
+Theorem 5.2,5,Rank inequalities for actual subspaces,FlagRanks.rank_modular,theorem,src/lean/HiddenDimension/Geometry.lean,28,HiddenDimension
+Theorem 5.2,5,Rank inequalities for actual subspaces,FlagRanks.rank_complement,theorem,src/lean/HiddenDimension/Geometry.lean,33,HiddenDimension
+Theorem 5.2,5,Rank inequalities for actual subspaces,FlagRanks.pair_bound,theorem,src/lean/HiddenDimension/Geometry.lean,38,HiddenDimension
+Theorem 5.2,5,Rank inequalities for actual subspaces,FlagRanks.triple_bound,theorem,src/lean/HiddenDimension/Geometry.lean,42,HiddenDimension
+Theorem 5.2,5,Rank inequalities for actual subspaces,FlagRanks.common_step,theorem,src/lean/HiddenDimension/Geometry.lean,46,HiddenDimension
+Theorem 5.2,5,Rank inequalities for actual subspaces,FlagRanks.mixed_positive,theorem,src/lean/HiddenDimension/Geometry.lean,50,HiddenDimension
+Theorem 5.2,5,Rank inequalities for actual subspaces,FlagRanks.Exact,definition,src/lean/HiddenDimension/Geometry.lean,59,HiddenDimension
+Theorem 5.2,5,Rank inequalities for actual subspaces,FlagRanks.table,definition,src/lean/HiddenDimension/Geometry.lean,64,HiddenDimension
+Theorem 5.2,5,Rank inequalities for actual subspaces,FlagRanks.cell,definition,src/lean/HiddenDimension/Geometry.lean,67,HiddenDimension
+Theorem 5.2,5,Rank inequalities for actual subspaces,FlagRanks.central_half,theorem,src/lean/HiddenDimension/Geometry.lean,72,HiddenDimension
+Theorem 5.2,5,Rank inequalities for actual subspaces,FlagRanks.table_vanish,theorem,src/lean/HiddenDimension/Geometry.lean,78,HiddenDimension
+Theorem 5.2,5,Rank inequalities for actual subspaces,FlagRanks.terminal_column,theorem,src/lean/HiddenDimension/Geometry.lean,88,HiddenDimension
+Theorem 5.2,5,Rank inequalities for actual subspaces,FlagRanks.cell_nonnegative,theorem,src/lean/HiddenDimension/Geometry.lean,93,HiddenDimension
+Theorem 5.2,5,Rank inequalities for actual subspaces,FlagRanks.triangular,theorem,src/lean/HiddenDimension/Geometry.lean,101,HiddenDimension
+Theorem 12.4,19,Downward assembly of a compatible tree,LastCut.Done,inductive,src/lean/HiddenDimension/Grow.lean,12,HiddenDimension
+Theorem 12.4,19,Downward assembly of a compatible tree,LastCut.Stage,inductive,src/lean/HiddenDimension/Grow.lean,17,HiddenDimension
+Theorem 12.4,19,Downward assembly of a compatible tree,LastCut.start,theorem,src/lean/HiddenDimension/Grow.lean,24,HiddenDimension
+Theorem 12.4,19,Downward assembly of a compatible tree,LastCut.Stage.active,theorem,src/lean/HiddenDimension/Grow.lean,55,HiddenDimension
+Theorem 12.4,19,Downward assembly of a compatible tree,LastCut.Stage.grow,theorem,src/lean/HiddenDimension/Grow.lean,63,HiddenDimension
+Theorem 12.4,19,Downward assembly of a compatible tree,LastCut.grow_tree,theorem,src/lean/HiddenDimension/Grow.lean,162,HiddenDimension
+Theorem 12.4,19,Downward assembly of a compatible tree,LastCut.Stage.tree,theorem,src/lean/HiddenDimension/Grow.lean,171,HiddenDimension
+Theorem 12.4,19,Downward assembly of a compatible tree,LastCut.Stage.sign,theorem,src/lean/HiddenDimension/Grow.lean,176,HiddenDimension
+Theorem 12.4,19,Downward assembly of a compatible tree,LastCut.supported_tree,theorem,src/lean/HiddenDimension/Grow.lean,236,HiddenDimension
+Theorem 8.1,7,"Trace, indecomposable elements and integral decomposition",LastCut.Indecomposable,definition,src/lean/HiddenDimension/Hilbert.lean,12,HiddenDimension
+Theorem 8.1,7,"Trace, indecomposable elements and integral decomposition",LastCut.subtract_tree,theorem,src/lean/HiddenDimension/Hilbert.lean,16,HiddenDimension
+Theorem 8.1,7,"Trace, indecomposable elements and integral decomposition",LastCut.trace_one_le,theorem,src/lean/HiddenDimension/Hilbert.lean,31,HiddenDimension
+Theorem 8.1,7,"Trace, indecomposable elements and integral decomposition",LastCut.hilbert_basis,theorem,src/lean/HiddenDimension/Hilbert.lean,36,HiddenDimension
+Theorem 8.1,7,"Trace, indecomposable elements and integral decomposition",LastCut.integer_forest,theorem,src/lean/HiddenDimension/Hilbert.lean,53,HiddenDimension
+Theorem 8.1,7,"Trace, indecomposable elements and integral decomposition",LastCut.generating,theorem,src/lean/HiddenDimension/Hilbert.lean,82,HiddenDimension
+Theorem 8.1,7,Choosing a single integral tree below a nonzero array,LastCut.sum_smaller,theorem,src/lean/HiddenDimension/Integer.lean,12,HiddenDimension
+Theorem 8.1,7,Choosing a single integral tree below a nonzero array,LastCut.take_units,theorem,src/lean/HiddenDimension/Integer.lean,17,HiddenDimension
+Theorem 8.1,7,Choosing a single integral tree below a nonzero array,LastCut.slot_order,theorem,src/lean/HiddenDimension/Integer.lean,46,HiddenDimension
+Theorem 8.1,7,Choosing a single integral tree below a nonzero array,LastCut.Branch,inductive,src/lean/HiddenDimension/Integer.lean,53,HiddenDimension
+Theorem 8.1,7,Choosing a single integral tree below a nonzero array,LastCut.Flow.bud,theorem,src/lean/HiddenDimension/Integer.lean,60,HiddenDimension
+Theorem 8.1,7,Choosing a single integral tree below a nonzero array,LastCut.Branch.transfer,theorem,src/lean/HiddenDimension/Integer.lean,82,HiddenDimension
+Theorem 8.1,7,Choosing a single integral tree below a nonzero array,LastCut.component,theorem,src/lean/HiddenDimension/Integer.lean,159,HiddenDimension
+§3,2,Single-draw data and probabilistic conventions,FlagRanks.Draw,inductive,src/lean/HiddenDimension/Law.lean,12,HiddenDimension
+§3,2,Single-draw data and probabilistic conventions,FlagRanks.Draw.dim,definition,src/lean/HiddenDimension/Law.lean,26,HiddenDimension
+Theorem C.1,34,Integration of the normalized score for arbitrary draws,FlagRanks.Draw.stat,definition,src/lean/HiddenDimension/Law.lean,28,HiddenDimension
+Theorem C.1,34,Integration of the normalized score for arbitrary draws,FlagRanks.event,definition,src/lean/HiddenDimension/Law.lean,30,HiddenDimension
+Theorem C.1,34,Integration of the normalized score for arbitrary draws,FlagRanks.probability_bound,theorem,src/lean/HiddenDimension/Law.lean,32,HiddenDimension
+Theorem 10.2,9,Local identities for the rectangle proof,Hidden.Table,definition,src/lean/HiddenDimension/Local.lean,10,HiddenDimension
+Theorem 10.2,9,Local identities for the rectangle proof,Hidden.Vol,definition,src/lean/HiddenDimension/Local.lean,12,HiddenDimension
+Theorem 10.2,9,Local identities for the rectangle proof,Hidden.Increasing2,definition,src/lean/HiddenDimension/Local.lean,14,HiddenDimension
+Theorem 10.2,9,Local identities for the rectangle proof,Hidden.empty_rectangle,theorem,src/lean/HiddenDimension/Local.lean,17,HiddenDimension
+Theorem 10.2,9,Local identities for the rectangle proof,Hidden.copy_edge,theorem,src/lean/HiddenDimension/Local.lean,28,HiddenDimension
+Theorem 10.2,9,Local identities for the rectangle proof,Hidden.center_shift,theorem,src/lean/HiddenDimension/Local.lean,41,HiddenDimension
+Theorem 10.2,9,Algebra of two equal deviations assuming a nonnegative common value,Hidden.compare_gate,theorem,src/lean/HiddenDimension/Local.lean,44,HiddenDimension
+Theorem 11.1,13,Binary recurrence and the forced denominator,Hidden.readBits,definition,src/lean/HiddenDimension/Local.lean,51,HiddenDimension
+Theorem 11.1,13,Binary recurrence and the forced denominator,Hidden.feed,definition,src/lean/HiddenDimension/Local.lean,55,HiddenDimension
+Theorem 11.1,13,Binary recurrence and the forced denominator,Hidden.transfer,theorem,src/lean/HiddenDimension/Local.lean,59,HiddenDimension
+Theorem 11.1,13,Binary recurrence and the forced denominator,Hidden.pinned_seed,theorem,src/lean/HiddenDimension/Local.lean,69,HiddenDimension
+Theorem 11.1,13,Binary recurrence and the forced denominator,Hidden.scale_cancellation,theorem,src/lean/HiddenDimension/Local.lean,75,HiddenDimension
+§10.2,11,Signed integer identity for 3 and 5 before imposing nonnegativity,Hidden.counted35,theorem,src/lean/HiddenDimension/Local.lean,82,HiddenDimension
+Theorem 8.1,7,Slot inequalities in count units,Hidden.nodes,theorem,src/lean/HiddenDimension/Local.lean,88,HiddenDimension
+Theorem 14.1,24,Numeric obstruction for two marked losses,Hidden.two_small_impossible,theorem,src/lean/HiddenDimension/Local.lean,92,HiddenDimension
+Example 16.1,30,"Linear identities assuming the two specified equations, without positivity",Hidden.conflict,theorem,src/lean/HiddenDimension/Local.lean,105,HiddenDimension
+Theorem 8.1,7,The nonempty sets of occupied levels and their realization,LastCut.mask,definition,src/lean/HiddenDimension/Masks.lean,11,HiddenDimension
+Theorem 8.1,7,The nonempty sets of occupied levels and their realization,LastCut.mem_mask,theorem,src/lean/HiddenDimension/Masks.lean,14,HiddenDimension
+Theorem 8.1,7,The nonempty sets of occupied levels and their realization,LastCut.Path.mask_pos,theorem,src/lean/HiddenDimension/Masks.lean,17,HiddenDimension
+Theorem 8.1,7,The nonempty sets of occupied levels and their realization,LastCut.Path.reach,theorem,src/lean/HiddenDimension/Masks.lean,22,HiddenDimension
+Theorem 8.1,7,The nonempty sets of occupied levels and their realization,LastCut.Flow.path,theorem,src/lean/HiddenDimension/Masks.lean,34,HiddenDimension
+Theorem 8.1,7,The nonempty sets of occupied levels and their realization,LastCut.realizable_mask,theorem,src/lean/HiddenDimension/Masks.lean,64,HiddenDimension
+Theorem 12.2,18,"Weighted balance, per-draw inequality and equality for trees",LastCut.dyad_pos,theorem,src/lean/HiddenDimension/Mass.lean,11,HiddenDimension
+Theorem 12.2,18,"Weighted balance, per-draw inequality and equality for trees",LastCut.dyad_step,theorem,src/lean/HiddenDimension/Mass.lean,13,HiddenDimension
+Theorem 12.2,18,"Weighted balance, per-draw inequality and equality for trees",LastCut.dyad_one,theorem,src/lean/HiddenDimension/Mass.lean,17,HiddenDimension
+Theorem 12.2,18,"Weighted balance, per-draw inequality and equality for trees",LastCut.dyad_mono,theorem,src/lean/HiddenDimension/Mass.lean,20,HiddenDimension
+Theorem 12.2,18,"Weighted balance, per-draw inequality and equality for trees",LastCut.dyad_gap,theorem,src/lean/HiddenDimension/Mass.lean,23,HiddenDimension
+Theorem 12.2,18,"Weighted balance, per-draw inequality and equality for trees",LastCut.charge,definition,src/lean/HiddenDimension/Mass.lean,28,HiddenDimension
+Theorem 12.2,18,"Weighted balance, per-draw inequality and equality for trees",LastCut.Flow.telescopes,theorem,src/lean/HiddenDimension/Mass.lean,31,HiddenDimension
+Theorem 12.2,18,"Weighted balance, per-draw inequality and equality for trees",LastCut.headCell,definition,src/lean/HiddenDimension/Mass.lean,48,HiddenDimension
+Theorem 12.2,18,"Weighted balance, per-draw inequality and equality for trees",LastCut.rootCell,definition,src/lean/HiddenDimension/Mass.lean,51,HiddenDimension
+Theorem 12.2,18,"Weighted balance, per-draw inequality and equality for trees",LastCut.localHeight,definition,src/lean/HiddenDimension/Mass.lean,54,HiddenDimension
+Theorem 12.2,18,"Weighted balance, per-draw inequality and equality for trees",LastCut.sum_local,theorem,src/lean/HiddenDimension/Mass.lean,57,HiddenDimension
+Theorem 12.2,18,"Weighted balance, per-draw inequality and equality for trees",LastCut.sum_roots,theorem,src/lean/HiddenDimension/Mass.lean,66,HiddenDimension
+Theorem 12.2,18,"Weighted balance, per-draw inequality and equality for trees",LastCut.Frame.local_prices,theorem,src/lean/HiddenDimension/Mass.lean,69,HiddenDimension
+Theorem 12.2,18,"Weighted balance, per-draw inequality and equality for trees",LastCut.Flow.prices,theorem,src/lean/HiddenDimension/Mass.lean,96,HiddenDimension
+Theorem 12.2,18,"Weighted balance, per-draw inequality and equality for trees",LastCut.Count,definition,src/lean/HiddenDimension/Mass.lean,109,HiddenDimension
+Theorem 12.2,18,"Weighted balance, per-draw inequality and equality for trees",LastCut.count_zero,theorem,src/lean/HiddenDimension/Mass.lean,111,HiddenDimension
+Theorem 12.2,18,"Weighted balance, per-draw inequality and equality for trees",LastCut.Count.add,theorem,src/lean/HiddenDimension/Mass.lean,113,HiddenDimension
+Theorem 12.2,18,"Weighted balance, per-draw inequality and equality for trees",LastCut.Count.sub,theorem,src/lean/HiddenDimension/Mass.lean,118,HiddenDimension
+Theorem 12.2,18,"Weighted balance, per-draw inequality and equality for trees",LastCut.Count.unit,theorem,src/lean/HiddenDimension/Mass.lean,124,HiddenDimension
+Theorem 12.2,18,"Weighted balance, per-draw inequality and equality for trees",LastCut.count_sum,theorem,src/lean/HiddenDimension/Mass.lean,129,HiddenDimension
+Theorem 12.2,18,"Weighted balance, per-draw inequality and equality for trees",LastCut.Integral.jumps,theorem,src/lean/HiddenDimension/Mass.lean,135,HiddenDimension
+Theorem 12.2,18,"Weighted balance, per-draw inequality and equality for trees",LastCut.Integral.height_ge,theorem,src/lean/HiddenDimension/Mass.lean,142,HiddenDimension
+Theorem 12.2,18,"Weighted balance, per-draw inequality and equality for trees",LastCut.Flow.price,theorem,src/lean/HiddenDimension/Mass.lean,147,HiddenDimension
+Theorem 12.2,18,"Weighted balance, per-draw inequality and equality for trees",LastCut.Tree.price,theorem,src/lean/HiddenDimension/Mass.lean,158,HiddenDimension
+§3,2,Single-draw data and probabilistic conventions,FlagRanks.proportion,definition,src/lean/HiddenDimension/Means.lean,15,HiddenDimension
+§3,2,Single-draw data and probabilistic conventions,FlagRanks.Matching,definition,src/lean/HiddenDimension/Means.lean,18,HiddenDimension
+§3,2,From mean constraints to almost sure complements,FlagRanks.complement_ae,theorem,src/lean/HiddenDimension/Means.lean,26,HiddenDimension
+§3,2,Single-draw data and probabilistic conventions,FlagRanks.Inputs,definition,src/lean/HiddenDimension/Means.lean,68,HiddenDimension
+§3,2,From mean constraints to almost sure complements,FlagRanks.exact_ae,theorem,src/lean/HiddenDimension/Means.lean,76,HiddenDimension
+Theorem 12.2,18,Measured lower bound and finite attainment at the last cutoff,LastCut.lottery,definition,src/lean/HiddenDimension/Minimum.lean,13,HiddenDimension
+Theorem 12.2,18,Measured lower bound and finite attainment at the last cutoff,LastCut.lottery_prob,theorem,src/lean/HiddenDimension/Minimum.lean,16,HiddenDimension
+Theorem 12.2,18,Measured lower bound and finite attainment at the last cutoff,LastCut.lottery_int,theorem,src/lean/HiddenDimension/Minimum.lean,23,HiddenDimension
+Theorem 12.2,18,Measured lower bound and finite attainment at the last cutoff,LastCut.lottery_mean,theorem,src/lean/HiddenDimension/Minimum.lean,29,HiddenDimension
+Theorem 12.2,18,Measured lower bound and finite attainment at the last cutoff,LastCut.exact_lottery,theorem,src/lean/HiddenDimension/Minimum.lean,38,HiddenDimension
+Theorem 12.2,18,Measured lower bound and finite attainment at the last cutoff,LastCut.prices,definition,src/lean/HiddenDimension/Minimum.lean,63,HiddenDimension
+Theorem 12.2,18,Measured lower bound and finite attainment at the last cutoff,LastCut.upper_bound,theorem,src/lean/HiddenDimension/Minimum.lean,69,HiddenDimension
+Theorem 12.2,18,Measured lower bound and finite attainment at the last cutoff,LastCut.minimum,theorem,src/lean/HiddenDimension/Minimum.lean,88,HiddenDimension
+Theorem 12.4,19,Exact finite mixture and last-cutoff probability,LastCut.Split,inductive,src/lean/HiddenDimension/Mixture.lean,12,HiddenDimension
+Theorem 12.4,19,Exact finite mixture and last-cutoff probability,LastCut.Flow.decompose,theorem,src/lean/HiddenDimension/Mixture.lean,20,HiddenDimension
+Theorem 12.2,18,Integrating a count inequality over subspace draws,LastCut.reading,definition,src/lean/HiddenDimension/Observed.lean,14,HiddenDimension
+Theorem 12.2,18,Integrating a count inequality over subspace draws,LastCut.exact_counts,theorem,src/lean/HiddenDimension/Observed.lean,17,HiddenDimension
+Theorem 12.2,18,Integrating a count inequality over subspace draws,LastCut.divide_cells,theorem,src/lean/HiddenDimension/Observed.lean,30,HiddenDimension
+Theorem 12.2,18,Integrating a count inequality over subspace draws,LastCut.price_draw,theorem,src/lean/HiddenDimension/Observed.lean,49,HiddenDimension
+Theorem 12.2,18,Integrating a count inequality over subspace draws,LastCut.Mean,inductive,src/lean/HiddenDimension/Observed.lean,72,HiddenDimension
+Theorem 12.2,18,Integrating a count inequality over subspace draws,LastCut.Mean.sub,theorem,src/lean/HiddenDimension/Observed.lean,76,HiddenDimension
+Theorem 12.2,18,Integrating a count inequality over subspace draws,LastCut.Mean.scale,theorem,src/lean/HiddenDimension/Observed.lean,80,HiddenDimension
+Theorem 12.2,18,Integrating a count inequality over subspace draws,LastCut.sum_mean,theorem,src/lean/HiddenDimension/Observed.lean,84,HiddenDimension
+Theorem 12.2,18,Integrating a count inequality over subspace draws,LastCut.pad_mean,theorem,src/lean/HiddenDimension/Observed.lean,90,HiddenDimension
+Theorem 12.2,18,Integrating a count inequality over subspace draws,LastCut.score_mean,theorem,src/lean/HiddenDimension/Observed.lean,103,HiddenDimension
+Theorem 12.2,18,Integrating a count inequality over subspace draws,LastCut.lower_bound,theorem,src/lean/HiddenDimension/Observed.lean,115,HiddenDimension
+Theorem 5.1,5,Prescribed intersection of the opposite chains,Opposite.Prescribed,definition,src/lean/HiddenDimension/Opposites.lean,13,HiddenDimension
+Theorem 5.1,5,Prescribed intersection of the opposite chains,Opposite.Realizes,definition,src/lean/HiddenDimension/Opposites.lean,18,HiddenDimension
+Theorem 5.1,5,Prescribed intersection of the opposite chains,Opposite.capacity,definition,src/lean/HiddenDimension/Opposites.lean,23,HiddenDimension
+Theorem 5.1,5,Prescribed intersection of the opposite chains,Opposite.growth,theorem,src/lean/HiddenDimension/Opposites.lean,29,HiddenDimension
+Theorem 5.1,5,Prescribed intersection of the opposite chains,Opposite.necessary,theorem,src/lean/HiddenDimension/Opposites.lean,41,HiddenDimension
+Theorem 5.1,5,Prescribed intersection of the opposite chains,Opposite.fill,theorem,src/lean/HiddenDimension/Opposites.lean,61,HiddenDimension
+Theorem 5.1,5,Prescribed intersection of the opposite chains,Opposite.simultaneous,theorem,src/lean/HiddenDimension/Opposites.lean,90,HiddenDimension
+§9,8,Attainment at dimension eight by a finite law on flags,ThreeLevels.Chain,definition,src/lean/HiddenDimension/Optimal.lean,10,HiddenDimension
+§9,8,Attainment at dimension eight by a finite law on flags,ThreeLevels.eight_upper,theorem,src/lean/HiddenDimension/Optimal.lean,15,HiddenDimension
+Theorem 12.2,18,Converting mixed differences and integer counts into padded arrays,LastCut.Cells,definition,src/lean/HiddenDimension/Padding.lean,10,HiddenDimension
+Theorem 12.2,18,Converting mixed differences and integer counts into padded arrays,LastCut.pad,definition,src/lean/HiddenDimension/Padding.lean,13,HiddenDimension
+Theorem 12.2,18,Converting mixed differences and integer counts into padded arrays,LastCut.inner,definition,src/lean/HiddenDimension/Padding.lean,17,HiddenDimension
+Theorem 12.2,18,Converting mixed differences and integer counts into padded arrays,LastCut.plain,definition,src/lean/HiddenDimension/Padding.lean,18,HiddenDimension
+Theorem 12.2,18,Converting mixed differences and integer counts into padded arrays,LastCut.data,definition,src/lean/HiddenDimension/Padding.lean,19,HiddenDimension
+Theorem 12.2,18,Converting mixed differences and integer counts into padded arrays,LastCut.tariff,definition,src/lean/HiddenDimension/Padding.lean,20,HiddenDimension
+Theorem 12.2,18,Converting mixed differences and integer counts into padded arrays,LastCut.pad_left,theorem,src/lean/HiddenDimension/Padding.lean,22,HiddenDimension
+Theorem 12.2,18,Converting mixed differences and integer counts into padded arrays,LastCut.pad_slack,theorem,src/lean/HiddenDimension/Padding.lean,25,HiddenDimension
+Theorem 12.2,18,Converting mixed differences and integer counts into padded arrays,LastCut.pad_inside,theorem,src/lean/HiddenDimension/Padding.lean,28,HiddenDimension
+Theorem 12.2,18,Converting mixed differences and integer counts into padded arrays,LastCut.pad_row,theorem,src/lean/HiddenDimension/Padding.lean,31,HiddenDimension
+Theorem 12.2,18,Converting mixed differences and integer counts into padded arrays,LastCut.padded,theorem,src/lean/HiddenDimension/Padding.lean,35,HiddenDimension
+Theorem 12.2,18,Converting mixed differences and integer counts into padded arrays,LastCut.Flow.volume_eq,theorem,src/lean/HiddenDimension/Padding.lean,60,HiddenDimension
+Theorem 12.2,18,Converting mixed differences and integer counts into padded arrays,LastCut.padded_counts,theorem,src/lean/HiddenDimension/Padding.lean,69,HiddenDimension
+Theorem 12.2,18,Converting mixed differences and integer counts into padded arrays,LastCut.Tree.counts,theorem,src/lean/HiddenDimension/Padding.lean,94,HiddenDimension
+Theorem 12.2,18,Converting mixed differences and integer counts into padded arrays,LastCut.from_sheet,theorem,src/lean/HiddenDimension/Padding.lean,112,HiddenDimension
+Theorem 8.1,7,The route from a unique root and the levels it traverses,LastCut.Path,inductive,src/lean/HiddenDimension/Path.lean,14,HiddenDimension
+Theorem 8.1,7,The route from a unique root and the levels it traverses,LastCut.Frame.more,theorem,src/lean/HiddenDimension/Path.lean,18,HiddenDimension
+Theorem 8.1,7,The route from a unique root and the levels it traverses,LastCut.Flow.outgoing,theorem,src/lean/HiddenDimension/Path.lean,27,HiddenDimension
+Theorem 8.1,7,The route from a unique root and the levels it traverses,LastCut.Flow.child,theorem,src/lean/HiddenDimension/Path.lean,37,HiddenDimension
+Theorem 8.1,7,The route from a unique root and the levels it traverses,LastCut.Path.at_root,theorem,src/lean/HiddenDimension/Path.lean,43,HiddenDimension
+Theorem 8.1,7,The route from a unique root and the levels it traverses,LastCut.Path.root_ne,theorem,src/lean/HiddenDimension/Path.lean,45,HiddenDimension
+Theorem 8.1,7,The route from a unique root and the levels it traverses,LastCut.Unskipped,definition,src/lean/HiddenDimension/Path.lean,51,HiddenDimension
+Theorem 8.1,7,The route from a unique root and the levels it traverses,LastCut.Path.order,theorem,src/lean/HiddenDimension/Path.lean,54,HiddenDimension
+Theorem 8.1,7,The route from a unique root and the levels it traverses,LastCut.Path.on_column,theorem,src/lean/HiddenDimension/Path.lean,84,HiddenDimension
+Theorem 8.1,7,The route from a unique root and the levels it traverses,LastCut.build_route,theorem,src/lean/HiddenDimension/Path.lean,96,HiddenDimension
+Theorem 12.4,19,A positive subtraction with strictly smaller active support,LastCut.Probe,definition,src/lean/HiddenDimension/Peel.lean,12,HiddenDimension
+Theorem 12.4,19,A positive subtraction with strictly smaller active support,LastCut.gauge,definition,src/lean/HiddenDimension/Peel.lean,14,HiddenDimension
+Theorem 12.4,19,A positive subtraction with strictly smaller active support,LastCut.active,definition,src/lean/HiddenDimension/Peel.lean,18,HiddenDimension
+Theorem 12.4,19,A positive subtraction with strictly smaller active support,LastCut.rest,definition,src/lean/HiddenDimension/Peel.lean,21,HiddenDimension
+Theorem 12.4,19,A positive subtraction with strictly smaller active support,LastCut.Frame.gauge_pos,theorem,src/lean/HiddenDimension/Peel.lean,24,HiddenDimension
+Theorem 12.4,19,A positive subtraction with strictly smaller active support,LastCut.Tree.witness,theorem,src/lean/HiddenDimension/Peel.lean,29,HiddenDimension
+Theorem 12.4,19,A positive subtraction with strictly smaller active support,LastCut.height_rest,theorem,src/lean/HiddenDimension/Peel.lean,38,HiddenDimension
+Theorem 12.4,19,A positive subtraction with strictly smaller active support,LastCut.volume_rest,theorem,src/lean/HiddenDimension/Peel.lean,51,HiddenDimension
+Theorem 12.4,19,A positive subtraction with strictly smaller active support,LastCut.Flow.remainder,theorem,src/lean/HiddenDimension/Peel.lean,56,HiddenDimension
+Theorem 12.4,19,A positive subtraction with strictly smaller active support,LastCut.same_side,theorem,src/lean/HiddenDimension/Peel.lean,71,HiddenDimension
+Theorem 12.4,19,A positive subtraction with strictly smaller active support,LastCut.Flow.peel,theorem,src/lean/HiddenDimension/Peel.lean,86,HiddenDimension
+§9,8,Lower bound at eight for actual draws with mean constraints,ThreeLevels.raw,definition,src/lean/HiddenDimension/RawLaw.lean,12,HiddenDimension
+§9,8,Lower bound at eight for actual draws with mean constraints,ThreeLevels.units,definition,src/lean/HiddenDimension/RawLaw.lean,13,HiddenDimension
+§9,8,Lower bound at eight for actual draws with mean constraints,ThreeLevels.mixed,definition,src/lean/HiddenDimension/RawLaw.lean,14,HiddenDimension
+§9,8,Lower bound at eight for actual draws with mean constraints,ThreeLevels.counts_of_draw,theorem,src/lean/HiddenDimension/RawLaw.lean,16,HiddenDimension
+§9,8,Lower bound at eight for actual draws with mean constraints,ThreeLevels.arbitrary_law,theorem,src/lean/HiddenDimension/RawLaw.lean,31,HiddenDimension
+Theorem 12.4,19,Compatible slots and the highest occupied level,LastCut.budget,definition,src/lean/HiddenDimension/Reach.lean,11,HiddenDimension
+Theorem 12.4,19,Compatible slots and the highest occupied level,LastCut.budget_step,theorem,src/lean/HiddenDimension/Reach.lean,14,HiddenDimension
+Theorem 12.4,19,Compatible slots and the highest occupied level,LastCut.Frame.remaining,theorem,src/lean/HiddenDimension/Reach.lean,33,HiddenDimension
+Theorem 12.4,19,Compatible slots and the highest occupied level,LastCut.Flow.room,theorem,src/lean/HiddenDimension/Reach.lean,47,HiddenDimension
+Theorem 12.4,19,Compatible slots and the highest occupied level,LastCut.Flow.adjacent,theorem,src/lean/HiddenDimension/Reach.lean,65,HiddenDimension
+Theorem 12.4,19,Compatible slots and the highest occupied level,LastCut.Flow.exists_root,theorem,src/lean/HiddenDimension/Reach.lean,73,HiddenDimension
+Theorem 12.4,19,Compatible slots and the highest occupied level,LastCut.Frame.has_jump,theorem,src/lean/HiddenDimension/Reach.lean,101,HiddenDimension
+Theorem 12.4,19,Compatible slots and the highest occupied level,LastCut.no_first_jump,theorem,src/lean/HiddenDimension/Reach.lean,113,HiddenDimension
+§9,8,Worked example or rejected input,Reading.before,theorem,src/lean/HiddenDimension/Reader.lean,10,HiddenDimension.All
+§9,8,Worked example or rejected input,Reading.after,theorem,src/lean/HiddenDimension/Reader.lean,13,HiddenDimension.All
+§9,8,Worked example or rejected input,Reading.rejected,theorem,src/lean/HiddenDimension/Reader.lean,16,HiddenDimension.All
+§9,8,Worked example or rejected input,Reading.seven,theorem,src/lean/HiddenDimension/Reader.lean,18,HiddenDimension.All
+§12.2.2,20,The three probabilities for seven nodes,Reading.weights,theorem,src/lean/HiddenDimension/Reader.lean,21,HiddenDimension.All
+Theorem 5.2,5,From integer mixed differences to flags and back,Atoms.readout,definition,src/lean/HiddenDimension/Realization.lean,11,HiddenDimension
+Theorem 5.2,5,From integer mixed differences to flags and back,Atoms.invert,theorem,src/lean/HiddenDimension/Realization.lean,14,HiddenDimension
+Theorem 5.2,5,From integer mixed differences to flags and back,Atoms.Space,definition,src/lean/HiddenDimension/Realization.lean,32,HiddenDimension
+Theorem 5.2,5,From integer mixed differences to flags and back,Atoms.size,theorem,src/lean/HiddenDimension/Realization.lean,34,HiddenDimension
+Theorem 5.2,5,From integer mixed differences to flags and back,Atoms.realize,theorem,src/lean/HiddenDimension/Realization.lean,40,HiddenDimension
+Theorem 5.2,5,From integer mixed differences to flags and back,Atoms.required,theorem,src/lean/HiddenDimension/Realization.lean,60,HiddenDimension
+Theorem 5.2,5,From integer mixed differences to flags and back,Atoms.cells_iff,theorem,src/lean/HiddenDimension/Realization.lean,75,HiddenDimension
+Theorem 12.2,18,Realizing one joint finite law with all original readings,LastCut.equal_sheets,theorem,src/lean/HiddenDimension/Recover.lean,11,HiddenDimension
+Theorem 12.2,18,Realizing one joint finite law with all original readings,LastCut.Family,definition,src/lean/HiddenDimension/Recover.lean,33,HiddenDimension
+Theorem 12.2,18,Realizing one joint finite law with all original readings,LastCut.marginal,theorem,src/lean/HiddenDimension/Recover.lean,36,HiddenDimension
+Theorem 12.2,18,Realizing one joint finite law with all original readings,LastCut.finite_law,theorem,src/lean/HiddenDimension/Recover.lean,59,HiddenDimension
+Theorem 5.2,5,One space in a specified positive dimension,FullTable.Sheet,definition,src/lean/HiddenDimension/Scale.lean,12,HiddenDimension
+Theorem 5.2,5,One space in a specified positive dimension,FullTable.mass,definition,src/lean/HiddenDimension/Scale.lean,14,HiddenDimension
+Theorem 5.2,5,One space in a specified positive dimension,FullTable.Feasible,definition,src/lean/HiddenDimension/Scale.lean,17,HiddenDimension
+Theorem 5.2,5,One space in a specified positive dimension,FullTable.Clears,definition,src/lean/HiddenDimension/Scale.lean,23,HiddenDimension
+Theorem 5.2,5,One space in a specified positive dimension,FullTable.OneSpace,definition,src/lean/HiddenDimension/Scale.lean,26,HiddenDimension
+Theorem 5.2,5,One space in a specified positive dimension,FullTable.count_mass,theorem,src/lean/HiddenDimension/Scale.lean,33,HiddenDimension
+Theorem 5.2,5,One space in a specified positive dimension,FullTable.legal_counts,theorem,src/lean/HiddenDimension/Scale.lean,48,HiddenDimension
+Theorem 5.2,5,One space in a specified positive dimension,FullTable.match_cells,theorem,src/lean/HiddenDimension/Scale.lean,63,HiddenDimension
+Theorem 5.2,5,One space in a specified positive dimension,FullTable.dimension_criterion,theorem,src/lean/HiddenDimension/Scale.lean,88,HiddenDimension
+Theorem C.1,34,From subspaces to a bound on each draw,FlagRanks.reading,definition,src/lean/HiddenDimension/Score.lean,13,HiddenDimension
+Theorem C.1,34,From subspaces to a bound on each draw,FlagRanks.observation,definition,src/lean/HiddenDimension/Score.lean,16,HiddenDimension
+Theorem C.1,34,From subspaces to a bound on each draw,FlagRanks.score,definition,src/lean/HiddenDimension/Score.lean,21,HiddenDimension
+Theorem C.1,34,From subspaces to a bound on each draw,FlagRanks.reading_pairs,theorem,src/lean/HiddenDimension/Score.lean,27,HiddenDimension
+Theorem C.1,34,From subspaces to a bound on each draw,FlagRanks.reads_from_spaces,theorem,src/lean/HiddenDimension/Score.lean,31,HiddenDimension
+Theorem C.1,34,From subspaces to a bound on each draw,FlagRanks.pointwise,theorem,src/lean/HiddenDimension/Score.lean,41,HiddenDimension
+Theorem C.1,34,From subspaces to a bound on each draw,FlagRanks.normalized,theorem,src/lean/HiddenDimension/Score.lean,46,HiddenDimension
+Theorem 5.1,5,One stage of simultaneous descent,Opposite.kernel_compl,theorem,src/lean/HiddenDimension/Step.lean,12,HiddenDimension
+Theorem 5.1,5,One stage of simultaneous descent,Opposite.relative_dimension,theorem,src/lean/HiddenDimension/Step.lean,30,HiddenDimension
+Theorem 5.1,5,One stage of simultaneous descent,Opposite.descend,theorem,src/lean/HiddenDimension/Step.lean,39,HiddenDimension
+Theorem C.1,34,Dyadic bound from integer row inequalities,Tail.Row,inductive,src/lean/HiddenDimension/Tail.lean,15,HiddenDimension
+Theorem C.1,34,Dyadic bound from integer row inequalities,Tail.Pairs,definition,src/lean/HiddenDimension/Tail.lean,23,HiddenDimension
+Theorem C.1,34,Dyadic bound from integer row inequalities,Tail.Central,definition,src/lean/HiddenDimension/Tail.lean,27,HiddenDimension
+Theorem C.1,34,Dyadic bound from integer row inequalities,Tail.Adjacent,definition,src/lean/HiddenDimension/Tail.lean,29,HiddenDimension
+Theorem C.1,34,Dyadic bound from integer row inequalities,Tail.signed,definition,src/lean/HiddenDimension/Tail.lean,32,HiddenDimension
+Theorem C.1,34,Dyadic bound from integer row inequalities,Tail.Reads,inductive,src/lean/HiddenDimension/Tail.lean,35,HiddenDimension
+Theorem C.1,34,Dyadic bound from integer row inequalities,Tail.center,theorem,src/lean/HiddenDimension/Tail.lean,40,HiddenDimension
+Theorem C.1,34,Dyadic bound from integer row inequalities,Tail.step,theorem,src/lean/HiddenDimension/Tail.lean,46,HiddenDimension
+Theorem C.1,34,Dyadic bound from integer row inequalities,Tail.dyadic,theorem,src/lean/HiddenDimension/Tail.lean,52,HiddenDimension
+Theorem C.1,34,Dyadic bound from integer row inequalities,Tail.cutoff,theorem,src/lean/HiddenDimension/Tail.lean,64,HiddenDimension
+Theorem C.1,34,Dyadic bound from integer row inequalities,Tail.bound,theorem,src/lean/HiddenDimension/Tail.lean,72,HiddenDimension
+§9,8,Three levels and the lower bound for count arrays,ThreeLevels.grid,definition,src/lean/HiddenDimension/Three.lean,13,HiddenDimension
+§9,8,Three levels and the lower bound for count arrays,ThreeLevels.patterns,definition,src/lean/HiddenDimension/Three.lean,16,HiddenDimension
+§9,8,Three levels and the lower bound for count arrays,ThreeLevels.dim,definition,src/lean/HiddenDimension/Three.lean,21,HiddenDimension
+§9,8,Three levels and the lower bound for count arrays,ThreeLevels.legal_patterns,theorem,src/lean/HiddenDimension/Three.lean,23,HiddenDimension
+§9,8,Three levels and the lower bound for count arrays,ThreeLevels.one_draw,theorem,src/lean/HiddenDimension/Three.lean,27,HiddenDimension
+§9,8,Three levels and the lower bound for count arrays,ThreeLevels.entry,definition,src/lean/HiddenDimension/Three.lean,47,HiddenDimension
+§9,8,Three levels and the lower bound for count arrays,ThreeLevels.eight_lower,theorem,src/lean/HiddenDimension/Three.lean,49,HiddenDimension
+Theorem 8.1,7,Extreme points and their bijection to nonempty subsets,LastCut.view_mix,theorem,src/lean/HiddenDimension/Vertices.lean,12,HiddenDimension
+Theorem 8.1,7,Extreme points and their bijection to nonempty subsets,LastCut.Path.extreme,theorem,src/lean/HiddenDimension/Vertices.lean,16,HiddenDimension
+Theorem 8.1,7,Extreme points and their bijection to nonempty subsets,LastCut.vertices,theorem,src/lean/HiddenDimension/Vertices.lean,61,HiddenDimension
+Theorem 8.1,7,Extreme points and their bijection to nonempty subsets,LastCut.seen,definition,src/lean/HiddenDimension/Vertices.lean,75,HiddenDimension
+Theorem 8.1,7,Extreme points and their bijection to nonempty subsets,LastCut.Path.seen_mask,theorem,src/lean/HiddenDimension/Vertices.lean,78,HiddenDimension
+Theorem 8.1,7,Extreme points and their bijection to nonempty subsets,LastCut.vertex_bijection,theorem,src/lean/HiddenDimension/Vertices.lean,81,HiddenDimension
+Theorem 8.1,7,Extreme points and their bijection to nonempty subsets,LastCut.vertex_count,theorem,src/lean/HiddenDimension/Vertices.lean,99,HiddenDimension
+Theorem 8.1,7,Normalized path rigidity for both observations,LastCut.Record,definition,src/lean/HiddenDimension/Views.lean,13,HiddenDimension
+Theorem 8.1,7,Normalized path rigidity for both observations,LastCut.view,definition,src/lean/HiddenDimension/Views.lean,15,HiddenDimension
+Theorem 8.1,7,Normalized path rigidity for both observations,LastCut.polytope,definition,src/lean/HiddenDimension/Views.lean,18,HiddenDimension
+Theorem 8.1,7,Normalized path rigidity for both observations,LastCut.normed,definition,src/lean/HiddenDimension/Views.lean,21,HiddenDimension
+Theorem 8.1,7,Normalized path rigidity for both observations,LastCut.row_scale,theorem,src/lean/HiddenDimension/Views.lean,23,HiddenDimension
+Theorem 8.1,7,Normalized path rigidity for both observations,LastCut.volume_scale,theorem,src/lean/HiddenDimension/Views.lean,26,HiddenDimension
+Theorem 8.1,7,Normalized path rigidity for both observations,LastCut.Flow.scale,theorem,src/lean/HiddenDimension/Views.lean,29,HiddenDimension
+Theorem 8.1,7,Normalized path rigidity for both observations,LastCut.Flow.normal,theorem,src/lean/HiddenDimension/Views.lean,39,HiddenDimension
+Theorem 8.1,7,Normalized path rigidity for both observations,LastCut.normed_mask,theorem,src/lean/HiddenDimension/Views.lean,43,HiddenDimension
+Theorem 8.1,7,Normalized path rigidity for both observations,LastCut.Path.normal_data,theorem,src/lean/HiddenDimension/Views.lean,48,HiddenDimension
+Theorem 8.1,7,Normalized path rigidity for both observations,LastCut.Path.rigid,theorem,src/lean/HiddenDimension/Views.lean,52,HiddenDimension
+Theorem 8.1,7,Normalized path rigidity for both observations,LastCut.Path.same_mask,theorem,src/lean/HiddenDimension/Views.lean,65,HiddenDimension
+Theorem 8.1,7,Normalized path rigidity for both observations,LastCut.Flow.cut_path,theorem,src/lean/HiddenDimension/Views.lean,90,HiddenDimension

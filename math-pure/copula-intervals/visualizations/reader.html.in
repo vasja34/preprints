@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Seven Rooks and a Half-Integer Obstruction · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="copula-intervals-companion.pdf">Companion <span>PDF</span></a>
+   <a href="copula-intervals.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Rooks"><span aria-hidden="true">01</span><b>Rooks</b></a>
+ <a href="#repair" title="Repairs"><span aria-hidden="true">02</span><b>Repairs</b></a>
+ <a href="#joint" title="Four weights"><span aria-hidden="true">03</span><b>Four weights</b></a>
+ <a href="#payments" title="Seven people"><span aria-hidden="true">04</span><b>Seven people</b></a>
+ <a href="#arity" title="Hidden sum"><span aria-hidden="true">05</span><b>Hidden sum</b></a>
+ <a href="#scope" title="Limits"><span aria-hidden="true">06</span><b>Limits</b></a>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">01 · Rooks and rectangles</p>
+   <h1 id="title">Seven rooks and a half-integer obstruction</h1>
+   <p class="standfirst">Put one rook in each row and column. Take two such placements and give every rook half weight. For every upper-left rectangle, round its total down and up. Can whole rooks meet all those bounds at once?</p>
+   <p class="guide-note">Start with two rows. A word lists columns in row order, so 12 means the main diagonal. The top-left square gets half a rook. Both diagonals work. Predict what happens on seven rows before trying them.</p>
+   <div class="paths-in"><a href="#repair">Change one bound</a><a href="#joint">Cross two signals</a><a href="#payments">Try the larger example</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Rounded bounds for two placements">
+   <p class="cap" id="pair">Two placements, one average</p>
+   <svg class="figure" id="rooks" viewBox="0 0 334 196" role="img" aria-label="Words 12 and 21, with the first 1 rows and columns outlined."><line x1="12" y1="13" x2="152" y2="13" stroke="#83a5b4" stroke-width="1"></line><line x1="12" y1="13" x2="12" y2="153" stroke="#83a5b4" stroke-width="1"></line><line x1="12" y1="83" x2="152" y2="83" stroke="#83a5b4" stroke-width="1"></line><line x1="82" y1="13" x2="82" y2="153" stroke="#83a5b4" stroke-width="1"></line><line x1="12" y1="153" x2="152" y2="153" stroke="#83a5b4" stroke-width="1"></line><line x1="152" y1="13" x2="152" y2="153" stroke="#83a5b4" stroke-width="1"></line><circle cx="47" cy="48" r="13" stroke="#bce3f8" fill="#bce3f8" stroke-width="2"></circle><circle cx="117" cy="118" r="13" stroke="#bce3f8" fill="#bce3f8" stroke-width="2"></circle><rect x="12" y="13" width="70" height="70" stroke="#a9ecd2" fill="none" stroke-width="3"></rect><text x="82" y="181" fill="#fcfaf4" text-anchor="middle" font-size="15">12</text><line x1="181" y1="13" x2="321" y2="13" stroke="#83a5b4" stroke-width="1"></line><line x1="181" y1="13" x2="181" y2="153" stroke="#83a5b4" stroke-width="1"></line><line x1="181" y1="83" x2="321" y2="83" stroke="#83a5b4" stroke-width="1"></line><line x1="251" y1="13" x2="251" y2="153" stroke="#83a5b4" stroke-width="1"></line><line x1="181" y1="153" x2="321" y2="153" stroke="#83a5b4" stroke-width="1"></line><line x1="321" y1="13" x2="321" y2="153" stroke="#83a5b4" stroke-width="1"></line><rect x="273" y="35" width="26" height="26" stroke="#f5b6de" fill="#f5b6de" stroke-width="1"></rect><rect x="203" y="105" width="26" height="26" stroke="#f5b6de" fill="#f5b6de" stroke-width="1"></rect><rect x="181" y="13" width="70" height="70" stroke="#a9ecd2" fill="none" stroke-width="3"></rect><text x="251" y="181" fill="#fcfaf4" text-anchor="middle" font-size="15">21</text></svg>
+   <p class="legend">Dots and squares mark the two placements. The outline asks for the same upper-left count on both.</p>
+   <div class="live actions">
+    <label>Dot word<input id="wordA" type="text" inputmode="numeric" maxlength="12" value="12" autocomplete="off"></label>
+    <label>Square word<input id="wordB" type="text" inputmode="numeric" maxlength="12" value="21" autocomplete="off"></label>
+    <button type="button" class="primary" id="seven">Seven rows</button><button type="button" data-reset>Reset all</button>
+   </div>
+   <p id="answer" class="output" role="status">At 11, (1 + 0)/2 = 1/2. Bounds 0 to 1. Both placements fit.</p>
+  </div>
+ </div>
+ <p class="fallback">Static version. On seven rows trace 4137526 and 2561374. At 33 the former gives two and the latter one. The argument below eliminates all whole placements, including these two.</p>
+ <p class="proof">On seven rows the words 4137526 and 2561374 give 3/2 inside the first three rows and columns. The bounds there allow one or two. Other rectangles force exactly 3/2.</p>
+ <p id="search" role="status">Two of two permutations meet all the bounds. The first is 12.</p>
+ <p>Enter any two words of the same length from two through eight. Each must use all the columns exactly once. The calculation tests every permutation. The size limit belongs to the calculator.</p>
+ <h3>Why 3/2 is forced in the seven-row example</h3>
+ <p>Write F for the count at 33. Use rows and columns two through four and skip squares 33 and 44. The remaining weights sum to 3 − 2F. In rows and columns four through six, skip 55 and count 44 twice. This gives 2F − 3. Neither sum can be negative. Hence 2F = 3. Doubling works because the two original words together give a whole placement of twice the size in every row and column.</p>
+ <p class="dest"><a href="copula-intervals-companion.pdf#page=2">Check both sums by hand</a> · <a href="copula-intervals.pdf#page=3">The seven-row certificate</a></p>
+</section>
+<section id="repair" tabindex="-1">
+ <p class="kicker">02 · A fixed seven-row test</p>
+ <h2>Which change actually lets a placement through?</h2>
+ <div class="layout"><div>
+  <p>Begin with the seven-row average above, whatever words you tried. Shift halves from 53 and 62 to 52 and 63. Only the count at 52 changes, from 3/2 to 2. Round outwards again. This is the board K<sub>*</sub>.</p>
+  <p>A plus raises the indicated upper bound by one. A minus lowers the lower bound by one. Try +34 alone. Count the first five letters of 4137526 that are at most two. Will the word pass?</p>
+  <div class="live controls"><label>Change to the bounds<select id="allow"><option value="">Keep every bound</option><option value="+34">Try +34 alone</option><option value="-52">Try −52 alone</option><option value="+43">Try +43 alone</option><option value="-25">Try −25 alone</option><option value="+11">Allow +11</option><option value="-14">Allow −14</option><option value="-22">Allow −22</option><option value="+23">Allow +23</option><option value="+32">Allow +32</option><option value="-34">Allow −34</option><option value="-36">Allow −36</option><option value="-41">Allow −41</option><option value="-43">Allow −43</option><option value="+45">Allow +45</option><option value="+54">Allow +54</option><option value="-55">Allow −55</option><option value="-63">Allow −63</option><option value="+66">Allow +66</option><option value="+43,-25">Allow +43,−25</option><option value="+34,-52">Allow +34,−52</option></select></label><button type="button" data-reset>Reset all</button></div>
+  <p id="repairOut" class="reading" role="status">All 5,040 permutations fail. The word 4137526 misses +34 and −52.</p>
+  <p id="failures">At 34 the word has 3, above 2. At 52 it has 1, below 2.</p>
+ </div><div>
+  <div class="graphic"><svg class="figure" id="repairBoard" viewBox="0 0 294 292" role="img" aria-label="Prefix counts for 4137526. 34 gives 3 above 2. 52 gives 1 below 2."><text x="49" y="18" fill="#196e70" text-anchor="middle" font-size="14">1</text><text x="12" y="54" fill="#196e70" text-anchor="middle" font-size="14">1</text><text x="86" y="18" fill="#196e70" text-anchor="middle" font-size="14">2</text><text x="12" y="91" fill="#196e70" text-anchor="middle" font-size="14">2</text><text x="123" y="18" fill="#196e70" text-anchor="middle" font-size="14">3</text><text x="12" y="128" fill="#196e70" text-anchor="middle" font-size="14">3</text><text x="160" y="18" fill="#196e70" text-anchor="middle" font-size="14">4</text><text x="12" y="165" fill="#196e70" text-anchor="middle" font-size="14">4</text><text x="197" y="18" fill="#196e70" text-anchor="middle" font-size="14">5</text><text x="12" y="202" fill="#196e70" text-anchor="middle" font-size="14">5</text><text x="234" y="18" fill="#196e70" text-anchor="middle" font-size="14">6</text><text x="12" y="239" fill="#196e70" text-anchor="middle" font-size="14">6</text><text x="271" y="18" fill="#196e70" text-anchor="middle" font-size="14">7</text><text x="12" y="276" fill="#196e70" text-anchor="middle" font-size="14">7</text><text x="49" y="54" fill="#192b36" text-anchor="middle" font-size="14">0</text><text x="86" y="54" fill="#192b36" text-anchor="middle" font-size="14">0</text><text x="123" y="54" fill="#192b36" text-anchor="middle" font-size="14">0</text><text x="160" y="54" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="197" y="54" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="234" y="54" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="271" y="54" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="49" y="91" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="86" y="91" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="123" y="91" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="160" y="91" fill="#192b36" text-anchor="middle" font-size="14">2</text><text x="197" y="91" fill="#192b36" text-anchor="middle" font-size="14">2</text><text x="234" y="91" fill="#192b36" text-anchor="middle" font-size="14">2</text><text x="271" y="91" fill="#192b36" text-anchor="middle" font-size="14">2</text><text x="49" y="128" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="86" y="128" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="123" y="128" fill="#192b36" text-anchor="middle" font-size="14">2</text><rect x="148" y="111" width="24" height="24" stroke="#71426e" fill="#faeaf5" stroke-width="2"></rect><text x="160" y="128" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="197" y="128" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="234" y="128" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="271" y="128" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="49" y="165" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="86" y="165" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="123" y="165" fill="#192b36" text-anchor="middle" font-size="14">2</text><text x="160" y="165" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="197" y="165" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="234" y="165" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="271" y="165" fill="#192b36" text-anchor="middle" font-size="14">4</text><text x="49" y="202" fill="#192b36" text-anchor="middle" font-size="14">1</text><rect x="74" y="185" width="24" height="24" stroke="#71426e" fill="#faeaf5" stroke-width="2"></rect><text x="86" y="202" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="123" y="202" fill="#192b36" text-anchor="middle" font-size="14">2</text><text x="160" y="202" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="197" y="202" fill="#192b36" text-anchor="middle" font-size="14">4</text><text x="234" y="202" fill="#192b36" text-anchor="middle" font-size="14">4</text><text x="271" y="202" fill="#192b36" text-anchor="middle" font-size="14">5</text><text x="49" y="239" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="86" y="239" fill="#192b36" text-anchor="middle" font-size="14">2</text><text x="123" y="239" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="160" y="239" fill="#192b36" text-anchor="middle" font-size="14">4</text><text x="197" y="239" fill="#192b36" text-anchor="middle" font-size="14">5</text><text x="234" y="239" fill="#192b36" text-anchor="middle" font-size="14">5</text><text x="271" y="239" fill="#192b36" text-anchor="middle" font-size="14">6</text><text x="49" y="276" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="86" y="276" fill="#192b36" text-anchor="middle" font-size="14">2</text><text x="123" y="276" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="160" y="276" fill="#192b36" text-anchor="middle" font-size="14">4</text><text x="197" y="276" fill="#192b36" text-anchor="middle" font-size="14">5</text><text x="234" y="276" fill="#192b36" text-anchor="middle" font-size="14">6</text><text x="271" y="276" fill="#192b36" text-anchor="middle" font-size="14">7</text></svg></div>
+  <p class="legend">The top-left cell is 11. Each entry is the sample word’s prefix count. A plum square marks a failed comparison. A teal ring marks a changed bound.</p>
+ </div></div>
+ <p>For +34 alone, 4137526 still fails at 52. In fact any placement satisfies F(34) + F(52) ≤ F(54) + F(32) = 4 under the remaining bounds. It cannot raise F(34) to three while keeping F(52) at two. Allow +34 and −52 together and the word works. A single change at +11 also works, with 1536274.</p>
+ <p class="dest"><a href="copula-intervals.pdf#page=5">All sixteen repairs</a> · <a href="copula-intervals-companion.pdf#page=3">Trace the swap</a></p>
+</section>
+<section id="joint" tabindex="-1">
+ <p class="kicker">03 · Free inputs at one crossing</p>
+ <h2>Can two counts pass through one another?</h2>
+ <div class="layout"><div>
+  <p>Split k counters into boxes 00, 01, 10 and 11. The bottom row must contain X, the right column Y. Some boxes may be forbidden. Predict whether closing 00 and 11 together still works. Try increasing Y by one.</p>
+  <div class="live controls">
+   <label>Total k<input type="number" id="k" inputmode="numeric" min="1" max="99" value="3"></label>
+   <label>Bottom X<input type="number" id="x" inputmode="numeric" min="0" max="99" value="2"></label>
+   <label>Right Y<input type="number" id="y" inputmode="numeric" min="0" max="99" value="1"></label>
+  </div>
+  <div class="live actions">
+   <label>Allowed labels<input id="allowed" type="text" maxlength="24" value="00 01 10 11" autocomplete="off"></label>
+   <button type="button" id="off">Allow only 01 and 10</button>
+   <button type="button" data-reset>Reset all</button>
+  </div>
+  <p id="jointOut" class="reading" role="status">0 ≤ t ≤ 1. Both integer choices work. Showing t = 1.</p>
+  <div class="live actions"><button id="other" type="button">Show smallest t</button><input id="which" type="hidden" value="high"></div>
+ </div><div>
+  <div class="graphic"><svg class="figure" id="jointWeights" viewBox="0 0 296 235" role="img" aria-label="Before exclusions, 0 ≤ t ≤ 1. Allowed range 0 to 1. Showing t = 1. Weights 00, 01, 10, 11 are 1, 0, 1, 1."><rect x="42" y="20" width="84" height="84" stroke="#809099" fill="#fffefb" stroke-width="1"></rect><text x="60" y="40" fill="#244d88" text-anchor="middle" font-size="13">00</text><text x="86" y="75" fill="#192b36" text-anchor="middle" font-size="24">1</text><rect x="126" y="20" width="84" height="84" stroke="#809099" fill="#fffefb" stroke-width="1"></rect><text x="144" y="40" fill="#244d88" text-anchor="middle" font-size="13">01</text><text x="170" y="75" fill="#192b36" text-anchor="middle" font-size="24">0</text><rect x="42" y="104" width="84" height="84" stroke="#809099" fill="#fffefb" stroke-width="1"></rect><text x="60" y="124" fill="#244d88" text-anchor="middle" font-size="13">10</text><text x="86" y="159" fill="#192b36" text-anchor="middle" font-size="24">1</text><rect x="126" y="104" width="84" height="84" stroke="#71426e" fill="#faeaf5" stroke-width="3"></rect><text x="144" y="124" fill="#244d88" text-anchor="middle" font-size="13">11</text><text x="170" y="159" fill="#192b36" text-anchor="middle" font-size="24">1</text><text x="253" y="67" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="253" y="151" fill="#192b36" text-anchor="middle" font-size="14">X = 2</text><text x="84" y="214" fill="#192b36" text-anchor="middle" font-size="14">2</text><text x="168" y="214" fill="#192b36" text-anchor="middle" font-size="14">Y = 1</text><text x="253" y="214" fill="#192b36" text-anchor="middle" font-size="14">k = 3</text></svg></div>
+  <p class="legend">The outlined box is 11. A slash means the box must be empty. The margins are the two signals and their complements.</p>
+ </div></div>
+ <p>Place t in 11. Its neighbours are Y − t and X − t. This leaves k − X − Y + t for 00. Nonnegativity requires max(0, X + Y − k) ≤ t ≤ min(X, Y). An absent box fixes t by setting its weight to zero. For k = 3, X = 2 and Y = 1, closing 00 and 11 forces t = 0. Increasing Y to 2 makes those requirements inconsistent.</p>
+ <p>The interval endpoints are integers for integer inputs. The general construction uses a hypothesis on the possible pairs to guarantee a nonempty interval. A separate argument keeps every intermediate prefix within a range of length one at unit scale. This calculator covers one crossing with k up to 99.</p>
+ <p class="dest"><a href="copula-intervals.pdf#page=14">The unit-width theorem</a> · <a href="copula-intervals.pdf#page=15">Place the crossings</a></p>
+</section>
+<section id="payments" tabindex="-1">
+ <p class="kicker">04 · Six plans, eleven payments</p>
+ <h2>What if every bound can be reached?</h2>
+ <div class="layout"><div>
+  <p>Seven people each need one unit. A shared payment counts at both ends. Each digit below is a payment in half-units, in the order printed above the drawing. Check that the digits touching each person add to two. Find a plan giving 03 a full unit.</p>
+  <div class="live controls"><label>Half-units in column order<select id="plan"><option value="0">1 · 00000211012</option><option value="1">2 · 00110120200</option><option value="2">3 · 01202001100</option><option value="3">4 · 02110100020</option><option value="4">5 · 10102002001</option><option value="5">6 · 20020011010</option></select></label><button type="button" data-reset>Reset all</button></div>
+  <p id="payOut" role="status" class="reading">Plan 1 gives all seven people one unit. At 0 the four digits are 0, 0, 0, 2.</p>
+  <p id="cancel">At the split of 01 the payment and its complement cancel. The result is 1 + w(03) = 1. At 04 the four weights sum to 1.</p>
+ </div><div>
+  <div class="graphic"><svg class="figure" id="bars" viewBox="0 0 367 245" role="img" aria-label="In order 03, 01, 34, 45, 56, 35, 16, 12, 02, 26, 04. Plan 1 (00000211012) gives all seven people one unit. At 0 the four digits are 0, 0, 0, 2."><line x1="29" y1="42" x2="341" y2="42" stroke="#244d88" stroke-width="2"></line><text x="11" y="47" fill="#192b36" text-anchor="middle" font-size="14">0</text><line x1="59" y1="68" x2="251" y2="68" stroke="#244d88" stroke-width="2"></line><text x="11" y="73" fill="#192b36" text-anchor="middle" font-size="14">1</text><line x1="239" y1="94" x2="311" y2="94" stroke="#244d88" stroke-width="2"></line><text x="11" y="99" fill="#192b36" text-anchor="middle" font-size="14">2</text><line x1="29" y1="120" x2="191" y2="120" stroke="#244d88" stroke-width="2"></line><text x="11" y="125" fill="#192b36" text-anchor="middle" font-size="14">3</text><line x1="119" y1="146" x2="191" y2="146" stroke="#244d88" stroke-width="2"></line><text x="11" y="151" fill="#192b36" text-anchor="middle" font-size="14">5</text><line x1="149" y1="172" x2="311" y2="172" stroke="#244d88" stroke-width="2"></line><text x="11" y="177" fill="#192b36" text-anchor="middle" font-size="14">6</text><line x1="89" y1="198" x2="341" y2="198" stroke="#244d88" stroke-width="2"></line><text x="11" y="203" fill="#192b36" text-anchor="middle" font-size="14">4</text><text x="35" y="16" fill="#192b36" text-anchor="middle" font-size="13">03</text><line x1="35" y1="42" x2="35" y2="120" stroke="#192b36" stroke-width="1.5"></line><circle cx="35" cy="42" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><circle cx="35" cy="120" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><text x="35" y="230" fill="#192b36" text-anchor="middle" font-size="16">0</text><text x="65" y="16" fill="#192b36" text-anchor="middle" font-size="13">01</text><line x1="65" y1="42" x2="65" y2="68" stroke="#192b36" stroke-width="1.5"></line><circle cx="65" cy="42" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><circle cx="65" cy="68" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><text x="65" y="230" fill="#192b36" text-anchor="middle" font-size="16">0</text><text x="95" y="16" fill="#192b36" text-anchor="middle" font-size="13">34</text><line x1="95" y1="120" x2="95" y2="198" stroke="#192b36" stroke-width="1.5"></line><circle cx="95" cy="120" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><circle cx="95" cy="198" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><text x="95" y="230" fill="#192b36" text-anchor="middle" font-size="16">0</text><text x="125" y="16" fill="#192b36" text-anchor="middle" font-size="13">45</text><line x1="125" y1="198" x2="125" y2="146" stroke="#192b36" stroke-width="1.5"></line><circle cx="125" cy="198" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><circle cx="125" cy="146" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><text x="125" y="230" fill="#192b36" text-anchor="middle" font-size="16">0</text><text x="155" y="16" fill="#192b36" text-anchor="middle" font-size="13">56</text><line x1="155" y1="146" x2="155" y2="172" stroke="#192b36" stroke-width="1.5"></line><circle cx="155" cy="146" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><circle cx="155" cy="172" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><text x="155" y="230" fill="#192b36" text-anchor="middle" font-size="16">0</text><text x="185" y="16" fill="#71426e" text-anchor="middle" font-size="13">35</text><line x1="185" y1="120" x2="185" y2="146" stroke="#71426e" stroke-width="4"></line><rect x="181.5" y="116.5" width="7" height="7" stroke="#71426e" fill="#71426e" stroke-width="2"></rect><rect x="181.5" y="142.5" width="7" height="7" stroke="#71426e" fill="#71426e" stroke-width="2"></rect><text x="185" y="230" fill="#71426e" text-anchor="middle" font-size="16">2</text><text x="215" y="16" fill="#192b36" text-anchor="middle" font-size="13">16</text><line x1="215" y1="68" x2="215" y2="172" stroke="#192b36" stroke-width="1.5"></line><circle cx="215" cy="68" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><circle cx="215" cy="172" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><text x="215" y="230" fill="#192b36" text-anchor="middle" font-size="16">1</text><text x="245" y="16" fill="#192b36" text-anchor="middle" font-size="13">12</text><line x1="245" y1="68" x2="245" y2="94" stroke="#192b36" stroke-width="1.5"></line><circle cx="245" cy="68" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><circle cx="245" cy="94" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><text x="245" y="230" fill="#192b36" text-anchor="middle" font-size="16">1</text><text x="275" y="16" fill="#192b36" text-anchor="middle" font-size="13">02</text><line x1="275" y1="42" x2="275" y2="94" stroke="#192b36" stroke-width="1.5"></line><circle cx="275" cy="42" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><circle cx="275" cy="94" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><text x="275" y="230" fill="#192b36" text-anchor="middle" font-size="16">0</text><text x="305" y="16" fill="#71426e" text-anchor="middle" font-size="13">26</text><line x1="305" y1="94" x2="305" y2="172" stroke="#71426e" stroke-width="1.5"></line><rect x="301.5" y="90.5" width="7" height="7" stroke="#71426e" fill="#71426e" stroke-width="2"></rect><rect x="301.5" y="168.5" width="7" height="7" stroke="#71426e" fill="#71426e" stroke-width="2"></rect><text x="305" y="230" fill="#71426e" text-anchor="middle" font-size="16">1</text><text x="335" y="16" fill="#71426e" text-anchor="middle" font-size="13">04</text><line x1="335" y1="42" x2="335" y2="198" stroke="#71426e" stroke-width="4"></line><rect x="331.5" y="38.5" width="7" height="7" stroke="#71426e" fill="#71426e" stroke-width="2"></rect><rect x="331.5" y="194.5" width="7" height="7" stroke="#71426e" fill="#71426e" stroke-width="2"></rect><text x="335" y="230" fill="#71426e" text-anchor="middle" font-size="16">2</text></svg></div>
+  <p class="legend">Each horizontal bar is a person. Each vertical pair of endpoints shares the indicated number of half-units. Square ends carry the last payment for both people.</p>
+ </div></div>
+ <p>Plan 6 pays a full unit on 03. Between them the six plans let each payment reach one. On bar 0 the split at 01 sees w(03) + w(01) + 1 − w(01). At 04 the fourth term completes the sum. This cancellation is part of the reason that the envelopes of the six boards have whole bounds.</p>
+ <h3>One triple with a hidden half</h3>
+ <p>Look at (8, 48), (22, 32) and (38, 21) on the board built from this plan. Choose plans 1, 2 and 5 in turn. Can any two of these counts be whole? Add the first two values and subtract the third.</p>
+ <p id="triple" class="reading" role="status">Plan 1 gives 5 + 19/2 − 14 = 1/2.</p>
+ <p>Each pair is integral in one of the three plans. For every possible board in the interval the signed sum is forced to be one half. <a href="copula-intervals.pdf#page=18">Twenty-four empty rectangles</a> prove this for the whole interval.</p>
+ <p>The full construction uses 54 rows. A whole plan would give an even total across all seven people, yet they require seven units. At scale two the half-units become integers. This example has attainable bounds and no permutation. The smallest possible order remains between 8 and 54.</p>
+ <p class="dest"><a href="copula-intervals.pdf#page=17">Read the six witnesses</a> · <a href="copula-intervals.pdf#page=16">Check the other cuts</a></p>
+</section>
+<section id="arity" tabindex="-1">
+ <p class="kicker">05 · The joint question</p>
+ <h2>Can the fraction move to the one place you hide?</h2>
+ <div class="layout"><div>
+  <p>Take five numbers from zero to one. Their sum must be 2½. Cover any one number. Can you make all four others whole? What changes if all five answers must be whole on the same try?</p>
+  <p>Now choose the number of readings r, a reduced fraction a/d and a scale k. Each reading is between zero and k. Put k in two visible places and the leftover in the hidden one.</p>
+  <div class="live controls">
+   <label>Readings r<input id="length" type="number" min="5" max="20" value="5"></label>
+   <label>Top a<input id="numer" type="number" min="1" max="98" value="1"></label>
+   <label>Bottom d<input id="denom" type="number" min="2" max="99" value="2"></label>
+   <label>Scale k<input id="scale" type="number" min="1" max="99" value="1"></label>
+   <label>Hide place<input id="hide" type="number" min="1" max="20" value="5"></label>
+  </div>
+  <div class="live"><button type="button" id="lift">Set k to d</button><button type="button" data-reset>Reset all</button></div>
+  <p id="slice" class="reading" role="status">At scale 1 the total is 5/2. Hide place 5. The readings are (1, 1, 0, 0, 1/2). All visible readings are integers. The full list cannot be integral.</p>
+ </div><div class="inset">
+  <h3>Where did the total come from?</h3>
+  <p>The construction collects three colour totals at a hundred positions. Their sum is (30 + a/d) × k. Twenty-eight rows take k each. The new readings share the rest.</p>
+  <p class="proof" id="pool">At k = 1, 61/2 − 28 = 5/2. The missing entry needs 1/2.</p>
+  <p>The picture behind a reading is a rectangle count measured from a known endpoint. Its sign may be reversed. The article proves that every possible list lifts to a real board and every whole list to a whole board.</p>
+ </div></div>
+ <p>At k = 2 for the starting example the sum is five. Even (1, 1, 1, 1, 1) works. The calculator displays one witness, with r from 5 to 20 and d and k up to 99. It does not generate the full board. Smaller sets of <em>other</em> readings may reveal trouble sooner.</p>
+ <p class="dest"><a href="copula-intervals.pdf#page=21">The exact image and integer lift</a> · <a href="copula-intervals-companion.pdf#page=5">Five readings on paper</a></p>
+</section>
+<section id="scope" tabindex="-1">
+ <p class="kicker">06 · Limits</p>
+ <h2>What can a local calculation decide?</h2>
+ <p>Each experiment has separate inputs. The first two search whole placements directly. The other three check steps of the construction. None of them enumerates a 54-row board. The accompanying programs build its bounds and check the obstruction by independent methods. A bound may have its own fractional witness even though no whole board meets all bounds together.</p>
+ <p class="dest"><a href="copula-intervals.pdf#page=7">Construction Algorithm</a> · <a href="copula-intervals.pdf#page=23">Formal scope</a> · <a href="src/lean/results.csv">Proof index</a> · <a href="#question">Start again</a></p>
+ <div class="live"><button type="button" data-reset>Reset all</button></div>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

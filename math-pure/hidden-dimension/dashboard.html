@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-frnYY6sxcX2wyFAmTuX6UFX0QLoMILeAL0nL8kcOCLk=' 'sha256-929uEPDuCWOiO0UlDmkdSLwnaw2aR8KB4We7jkl8vNM='; style-src 'sha256-S6x5axD3bZU63pgsIYU8YCeYrd8BGbk2WMiXkPC1VEc='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Five Nodes and the Eight-Dimensional Threshold · Reader Lab</title>
+<style>* {box-sizing:border-box}
+[hidden],html:not(.ready) .live,html.ready .fallback {display:none!important}
+body,h1,h2,h3,p {margin:0}
+body {font:16px/1.55 system-ui,sans-serif; overflow-wrap:anywhere}
+.skip {position:absolute; left:12px; top:-99px; background:white}
+.skip:focus {top:8px}
+:focus-visible {outline:3px solid #903f1c; outline-offset:3px}
+section {padding:32px 0; border-bottom:1px solid var(--rule)}
+h2 {font:normal clamp(1.72rem,3.1vw,2.5rem)/1.1 var(--serif); letter-spacing:-.022em}
+h3,.cap {font:normal 1.48rem/1.2 var(--serif)}
+p {max-width:72ch; margin:12px 0}
+.kicker,.eyebrow {font-size:.78rem; color:var(--plum); font-weight:700; letter-spacing:.08em; text-transform:uppercase}
+.first-instrument {padding:clamp(14px,2vw,30px)}
+.first-instrument :focus-visible {outline-color:#fff8cc}
+.live,.actions {display:flex; align-items:center; gap:9px; flex-wrap:wrap}
+.controls {margin:1em 0}
+button,input,select {min-height:44px; max-width:100%; font:inherit; cursor:pointer; min-width:0}
+input,select {background:white; padding:5px 7px; color:#192b36; border:1px solid #71808b; border-radius:3px}
+input {width:7em; cursor:text; font-variant-numeric:tabular-nums}
+input[type="number"] {width:4.5em}
+label {max-width:100%; display:flex; flex-direction:column; gap:3px; font-size:.93rem; font-weight:550}
+button {background:transparent; color:inherit; border:1px solid #627d8a; padding:6px 11px; border-radius:3px}
+button:hover,button[aria-pressed=true] {background:#244d88; color:white}
+.first-instrument button {border-color:#9abdc7}
+.first-instrument button:hover {background:#355b72}
+.first-instrument .primary {background:#ace1cd; border-color:#ace1cd; color:#112f40; font-weight:650}
+.first-instrument .primary:hover {background:white}
+svg.figure {display:block; max-width:100%; width:100%; margin:12px auto; max-height:315px}
+figure {margin:0}
+.graphic {color:#192b36; margin:8px 0; max-width:370px}
+.reading,.output {font-variant-numeric:tabular-nums; line-height:1.5}
+.output {font-size:1.1em; border-top:1px solid #8cafbd; padding-top:11px; margin-bottom:0}
+.reading {padding:12px 16px; margin:16px 0 12px; border-left:4px solid #196e70; background:#eaf4f1}
+.reading[data-error=true] {border-color:#973f20; background:#f7e9df}
+.proof {max-width:70ch; font:normal 1.23rem/1.45 var(--serif)}
+.layout {display:grid; grid-template-columns: minmax(0,1.17fr) minmax(0,1fr); align-items:start; gap:5%}
+.inset {background:#f0eee8; padding:clamp(12px,1.6vw,22px); margin:14px 0}
+.inset p:last-child {margin-bottom:0}
+.fallback {padding:10px 0; border-block:1px solid #71426e}
+code {color:#71426e; white-space:normal; font-size:.97em}
+.first-instrument code {color:#ffcdf4}
+.legend {font-size:.88rem}
+.first-instrument .legend {color:#c6e1e6}
+.dest {font-size:.9rem}
+footer {padding:8px 0 22px; font-size:.88rem}
+@media(max-width:1030px){.layout {display:block}.graphic {margin-inline:auto}}
+@media print {
+  :root {--ink:#192b36; --blue:#244d88; --plum:#71426e; --serif:Georgia,serif}
+  header,.live,.skip,.paths-in {display:none!important}
+  section {padding:10pt 0}
+  .layout {display:block}
+  p {max-width:none}
+  .first-instrument,.graphic,.reading {break-inside:avoid; padding:4pt 0}
+  .first-instrument code,.first-instrument .legend {color:#192b36}
+  svg.figure {max-width:290px; max-height:185px}
+  .first-instrument svg {background:#112f40!important; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  h1,h2,h3 {break-after:avoid}
+  body {font:11pt/1.35 Georgia,serif}
+  .reading {border:0}
+  a {color:#244d88}
+}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="hidden-dimension-companion.pdf">Companion <span>PDF</span></a>
+   <a href="hidden-dimension.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Five nodes"><span aria-hidden="true">01</span><b>Five nodes</b></a>
+ <a href="#counts" title="The excess"><span aria-hidden="true">02</span><b>The excess</b></a>
+ <a href="#support" title="Outcomes"><span aria-hidden="true">03</span><b>Outcomes</b></a>
+ <a href="#stability" title="Distance"><span aria-hidden="true">04</span><b>Distance</b></a>
+ <a href="#scope" title="Limits"><span aria-hidden="true">05</span><b>Limits</b></a>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">01 · Five nodes, two groups</p>
+   <h1 id="title">Five nodes and the eight-dimensional threshold</h1>
+   <p class="standfirst">Pick one of five nodes at random. Take the whole group attached to it. Each node in that group costs two dimensions. How often will you need eight?</p>
+   <p class="guide-note">Make a prediction before moving the square. There are two groups, but are their chances equal? Count the nodes that would lead you to each group.</p>
+   <div class="paths-in"><a href="#counts">Build your own example</a><a href="#support">Count different outcomes</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Two ways to group five nodes">
+   <p class="cap" id="pair">Four together, one alone</p>
+   <svg class="figure" id="trees" viewBox="0 0 330 210" role="img" aria-label="Four together, one alone. The outlined node is attached to 2."><path d="M91 24V83L50 142 M91 83L132 142" stroke="#c0d8e1" stroke-width="2.5" fill="none"></path><circle cx="91" cy="24" r="17" stroke="#bce3f8" stroke-width="2" fill="#192b36"></circle><text x="91" y="24" text-anchor="middle" dy="5" fill="white" font-size="16">3</text><circle cx="242" cy="24" r="17" stroke="#bce3f8" stroke-width="2" fill="#192b36"></circle><text x="242" y="24" text-anchor="middle" dy="5" fill="white" font-size="16">3</text><circle cx="91" cy="83" r="17" stroke="#bce3f8" stroke-width="2" fill="#bce3f8"></circle><text x="91" y="83" text-anchor="middle" dy="5" fill="#192b36" font-size="16">2</text><circle cx="50" cy="142" r="17" stroke="#bce3f8" stroke-width="2" fill="#bce3f8"></circle><text x="50" y="142" text-anchor="middle" dy="5" fill="#192b36" font-size="16">1</text><rect x="115" y="125" width="34" height="34" rx="2" fill="#38273a" stroke="#ffbdeb" stroke-width="3"></rect><text x="132" y="142" text-anchor="middle" dy="5" fill="#ffdeef" font-size="16">1</text><text x="91" y="192" text-anchor="middle" dy="5" fill="#fcfaf4" font-size="16">4 × 2 = 8</text><text x="242" y="192" text-anchor="middle" dy="5" fill="#fcfaf4" font-size="16">1 × 2 = 2</text></svg>
+   <p class="legend">Dark discs start groups. The outlined square keeps its number and changes its parent.</p>
+   <div class="live">
+    <label for="parent">Parent of the square<select id="parent"><option value="2">Label 2</option><option value="3">Label 3</option></select></label>
+    <button type="button" id="move" class="primary">Move square</button><button type="button" data-reset>Reset all</button>
+   </div>
+   <p id="answer" class="output" role="status">Four picks lead to 8 dimensions. One leads to 2. Chance of needing at least eight = 4/5.</p>
+  </div>
+ </div>
+ <p class="fallback">Static version. Trace the square to the other root. The new group sizes are three and two, and the new costs are six and four. Continue with the worked inputs below.</p>
+ <p class="proof">Four of five picks give the large group. Moving the square changes the sizes to three and two, so the chance drops to zero. This is the cost of a drawing. To rule out a cheaper explanation, we need an inequality.</p>
+ <p id="trade">There are two children of type 12 and none of type 13. The measured corner T(0,2) is 2/10.</p>
+ <p>The type of a child is its label followed by its parent’s label. A root repeats its own label. Each count is divided by twice the number of nodes. Only one corner of the measured table changes. If we hide that corner, the other readings alone cannot tell us which price applies.</p>
+</section>
+<section id="counts" tabindex="-1">
+ <p class="kicker">02 · Six free counts</p>
+ <h2>Why can no model do better?</h2>
+ <div class="layout"><div>
+  <p>Labels decrease away from each root. A root can take one child. Every other parent can take two. This is a separate input, initially the first drawing. Enter six whole counts between 0 and 99. Try seven nodes and predict the cost before checking the excess.</p>
+  <div class="live controls"><label>Type 11<input type="number" inputmode="numeric" id="c11" min="0" max="99" step="1" value="0"></label><label>Type 12<input type="number" inputmode="numeric" id="c12" min="0" max="99" step="1" value="2"></label><label>Type 13<input type="number" inputmode="numeric" id="c13" min="0" max="99" step="1" value="0"></label><label>Type 22<input type="number" inputmode="numeric" id="c22" min="0" max="99" step="1" value="0"></label><label>Type 23<input type="number" inputmode="numeric" id="c23" min="0" max="99" step="1" value="1"></label><label>Type 33<input type="number" inputmode="numeric" id="c33" min="0" max="99" step="1" value="2"></label></div>
+  <div class="live actions"><button type="button" id="seven">Seven nodes</button><button type="button" id="ten">Ten nodes</button><button type="button" id="defect">One missing child</button><button type="button" id="bad">Break a capacity</button><button type="button" data-reset>Reset all</button></div>
+  <p id="countsOut" class="reading" role="status">Five nodes. Label 3 has 1 request for 2 slots. Label 2 has 2 requests for 2 slots. Excess = 2 − 0 − 1 = 1. Minimum chance = 4/5.</p>
+  <p id="sizes">One optimal drawing has one group of four and one singleton. One space needs dimension 10.</p>
+  <div class="graphic"><svg class="figure" id="groups" viewBox="0 0 320 150" role="img" aria-label="Number of groups of sizes one to four, in order, is 1, 0, 0, 1."><g transform="translate(0 3)"><text x="3" y="19" font-size="14" fill="#192b36">1 × 1</text><rect x="87" y="3" width="134" height="20" fill="#e1e8ee" stroke="none"></rect><rect x="87" y="3" width="26.8" height="20" fill="#244d88"></rect><text x="237" y="19" font-size="14" fill="#192b36">1/5</text></g><g transform="translate(0 40)"><text x="3" y="19" font-size="14" fill="#192b36">0 × 2</text><rect x="87" y="3" width="134" height="20" fill="#e1e8ee" stroke="none"></rect><rect x="87" y="3" width="0" height="20" fill="#244d88"></rect><text x="237" y="19" font-size="14" fill="#192b36">0</text></g><g transform="translate(0 77)"><text x="3" y="19" font-size="14" fill="#192b36">0 × 3</text><rect x="87" y="3" width="134" height="20" fill="#e1e8ee" stroke="none"></rect><rect x="87" y="3" width="0" height="20" fill="#244d88"></rect><text x="237" y="19" font-size="14" fill="#192b36">0</text></g><g transform="translate(0 114)"><text x="3" y="19" font-size="14" fill="#192b36">1 × 4</text><rect x="87" y="3" width="134" height="20" fill="#e1e8ee" stroke="#71426e"></rect><rect x="87" y="3" width="107.2" height="20" fill="#71426e"></rect><text x="237" y="19" font-size="14" fill="#192b36">4/5</text></g></svg></div>
+  <p class="legend">Each band counts nodes, weighted by group size. A group of size s costs 2s dimensions. The outlined last band is the event we pay for.</p>
+ </div><div class="inset">
+  <h3>First place one child per parent</h3>
+  <p>A label 3 must have room for the requests 13 and 23. A parent of type 22 has one slot. One of type 23 has two. Check those capacities first.</p>
+  <p>Give each available parent labelled 2 one child before filling any second slot. There are as many such parents as the counts of 22 and 23 combined. Every excess 12 forces a second slot on a 23. That group needs a 33, the 23 and two children. No two excesses can share any of those four nodes.</p>
+  <p class="proof">Minimum chance = four times the positive excess divided by the total number of nodes.</p>
+  <p>The inequality holds on each possible draw after division by its dimension. Taking averages keeps it true. The placement above reaches it. The general proof first turns subspace measurements into these capacities.</p>
+ </div></div>
+ <p><strong>Check by hand.</strong> The list (0, 3, 0, 1, 1, 2) has one excess and seven nodes. Its optimum is 4/7. In (0, 0, 2, 0, 1, 2), three requests compete for two roots labelled 3. The drawing is impossible, even though there is no excess at label 2.</p>
+ <p><strong>One missing child.</strong> Try (0, 1, 0, 0, 1, 1). The three nodes make a chain. Its only unused slot above label 1 is at label 2. The excess is zero. Change the count 12 from one to two. Every slot is full and every pick now costs eight dimensions. The <a href="hidden-dimension.pdf#page=19">general algorithm</a> uses trees with exactly one defect to stay on the boundary between the two cases.</p>
+ <p class="dest"><a href="hidden-dimension.pdf#page=5">The subspace construction</a> · <a href="hidden-dimension.pdf#page=8">The corner calculation</a> · <a href="hidden-dimension-companion.pdf#page=2">Work it on paper</a></p>
+</section>
+<section id="support" tabindex="-1">
+ <p class="kicker">03 · A different price</p>
+ <h2>How many different outcomes must there be?</h2>
+ <div class="layout"><div>
+  <p>Here every draw must use exactly four dimensions. Its outcome is a square. Multiply every probability by seven. Every row and column then totals one. The first picture puts half a unit on each mark. A prefix ij asks for the total in the first i rows and first j columns.</p>
+  <p>Fourteen whole prefix answers are fixed. Could seven marks suffice? Predict what happens if one answer is erased. Pick any of the fourteen.</p>
+  <div class="live controls"><label>Answer to erase<select id="erase"><option value="">Keep all</option><option value="11">11 = 0</option><option value="14">14 = 1</option><option value="22">22 = 1</option><option value="23">23 = 1</option><option value="32">32 = 1</option><option value="34">34 = 2</option><option value="36">36 = 3</option><option value="41">41 = 1</option><option value="43">43 = 2</option><option value="45">45 = 3</option><option value="54">54 = 3</option><option value="55">55 = 4</option><option value="63">63 = 3</option><option value="66">66 = 5</option></select></label><button type="button" data-reset>Reset all</button></div>
+  <p class="reading" id="pinOut" role="status">All 14 answers kept. Every row needs two marks. Minimum 14 outcomes. Least single dimension 56.</p>
+  <p id="pinCheck">The two lists 4137526 and 2561374 have three marks inside 33. Its total is 3/2.</p>
+ </div><div>
+  <div class="graphic"><svg class="figure" id="board" viewBox="0 0 277 277" role="img" aria-label="The two lists 4137526 and 2561374 have three marks inside 33. Its total is 3/2."><path d="M28 28h238 M28 28v238" stroke="#97a3af"></path><g font-size="13" fill="#192b36"><text x="41" y="17">1</text><text x="8" y="50">1</text></g><path d="M28 62h238 M62 28v238" stroke="#97a3af"></path><g font-size="13" fill="#192b36"><text x="75" y="17">2</text><text x="8" y="84">2</text></g><path d="M28 96h238 M96 28v238" stroke="#97a3af"></path><g font-size="13" fill="#192b36"><text x="109" y="17">3</text><text x="8" y="118">3</text></g><path d="M28 130h238 M130 28v238" stroke="#97a3af"></path><g font-size="13" fill="#192b36"><text x="143" y="17">4</text><text x="8" y="152">4</text></g><path d="M28 164h238 M164 28v238" stroke="#97a3af"></path><g font-size="13" fill="#192b36"><text x="177" y="17">5</text><text x="8" y="186">5</text></g><path d="M28 198h238 M198 28v238" stroke="#97a3af"></path><g font-size="13" fill="#192b36"><text x="211" y="17">6</text><text x="8" y="220">6</text></g><path d="M28 232h238 M232 28v238" stroke="#97a3af"></path><g font-size="13" fill="#192b36"><text x="245" y="17">7</text><text x="8" y="254">7</text></g><path d="M28 266h238 M266 28v238" stroke="#97a3af"></path><circle cx="147" cy="45" r="8" fill="#244d88"></circle><circle cx="45" cy="79" r="8" fill="#244d88"></circle><circle cx="113" cy="113" r="8" fill="#244d88"></circle><circle cx="249" cy="147" r="8" fill="#244d88"></circle><circle cx="181" cy="181" r="8" fill="#244d88"></circle><circle cx="79" cy="215" r="8" fill="#244d88"></circle><circle cx="215" cy="249" r="8" fill="#244d88"></circle><rect x="72" y="38" width="14" height="14" fill="#71426e"></rect><rect x="174" y="72" width="14" height="14" fill="#71426e"></rect><rect x="208" y="106" width="14" height="14" fill="#71426e"></rect><rect x="38" y="140" width="14" height="14" fill="#71426e"></rect><rect x="106" y="174" width="14" height="14" fill="#71426e"></rect><rect x="242" y="208" width="14" height="14" fill="#71426e"></rect><rect x="140" y="242" width="14" height="14" fill="#71426e"></rect><rect x="28" y="28" width="102" height="102" fill="none" stroke="#196e70" stroke-width="3"></rect></svg></div>
+  <p class="legend">Rows run downwards. The teal outline marks 33. Blue discs and plum squares are half-units. A ring with a centre dot is a whole unit.</p>
+ </div></div>
+ <p>With seven marks there must be one per row and column, so all totals are integers. The fourteen answers trap the total at 33 between 3/2 and 3/2. Each row has a forced half, as the companion shows. Erase 11 and the single list 1536274 works. Its first count is one instead of zero. This exercise varies the omitted answer on one board. The theorem treats arbitrary integer prefix records.</p>
+ <p class="dest"><a href="hidden-dimension.pdf#page=12">The support theorem</a> · <a href="hidden-dimension-companion.pdf#page=4">Find a half in every row</a></p>
+</section>
+<section id="stability" tabindex="-1">
+ <p class="kicker">04 · The same averages</p>
+ <h2>A small price error can hide a different outcome</h2>
+ <div class="layout"><div>
+  <p>Use the four-node tree F from the first puzzle and a single root Z labelled 1. The optimal draw picks F or Z with equal chances. The price at eight dimensions is 1/2. Now pack <i>k</i> copies of F and one Z into a single large outcome P. The other outcome is still Z.</p>
+  <p>As <i>k</i> grows, which tends to zero, the chance of seeing a new table or the transport distance to the optimum?</p>
+  <div class="live controls"><label>Copies of F, from 1 to 1000<input id="copies" type="number" min="1" max="1000" step="1" inputmode="numeric" value="1"></label><button type="button" id="packTen">Try ten</button><button type="button" data-reset>Reset all</button></div>
+  <p id="packOut" role="status" class="reading">1 copy. P uses 10 dimensions. Its F share is 4/5. Pick P with chance 5/8. Excess over 1/2 = 1/8.</p>
+  <p id="packWhy">The product (4/5)(5/8) is 1/2. The mean share of Z is 1/2, including its share inside P.</p>
+ </div><div>
+  <div class="graphic" id="packGraphic"><svg class="figure" id="packLine" viewBox="0 0 330 200" role="img" aria-label="F shares in the optimal and packed laws. P lies at 4/5 with probability 5/8."><g fill="#192b36" font-size="14"><text x="34" y="18">Optimal draws</text><text x="34" y="44">Z · 1/2</text><text x="296" y="44" text-anchor="end">F · 1/2</text><text x="50" y="103">Packed draws</text><text x="34" y="157">Z · 3/8</text><text x="243.6" y="157" text-anchor="end">P · 5/8</text><text x="34" y="192" text-anchor="middle">0</text><text x="165" y="192" text-anchor="middle">1/2</text><text x="296" y="192" text-anchor="middle">1</text></g><path d="M34 62 H296 M34 128 H296 M34 170 V176 M165 170 V176 M296 170 V176" stroke="#465765" stroke-width="1.4"></path><path d="M34 62 V128 M296 62 V128" stroke="#196e70" stroke-width="1.6" stroke-dasharray="4 4"></path><g fill="#244d88"><circle cx="34" cy="62" r="7"></circle><circle cx="296" cy="62" r="7"></circle></g><circle cx="34" cy="128" r="6" stroke="#71426e" fill="white" stroke-width="2"></circle><rect x="236.6" y="121" width="14" height="14" fill="#71426e"></rect></svg></div>
+  <p class="legend">The axis is the share of F in one normalized table. Blue discs show the optimum. A plum square marks P. Dashed lines join equal shares. The printed fractions give the exact values.</p>
+  <p id="packCost" class="reading">Total variation = 5/8. Transport distance = 1/5. Distance divided by excess = 8/5.</p>
+ </div></div>
+ <p>All the probability at P counts as a new outcome. For transport, first keep the common mass at Z. Move half of the total probability from P to F, then send the excess back to Z. The two journeys cost the same because the average is unchanged. At one copy each costs 1/10. Whenever P is drawn, pick a node uniformly inside it and take its group. This recovers the original optimum exactly.</p>
+ <p>F and Z have disjoint sets of occupied cells. The distance between their tables is one when we add the absolute changes of the normalized cell weights. On the line between them this distance is the difference in F shares. The control stops at 1000 for display. The argument allows any positive number of copies.</p>
+ <p class="dest"><a href="hidden-dimension.pdf#page=22">Why the optimum is forced</a> · <a href="hidden-dimension.pdf#page=23">The sharp factor two</a> · <a href="hidden-dimension-companion.pdf#page=5">Check the two journeys</a></p>
+</section>
+<section id="scope" tabindex="-1">
+ <p class="kicker">05 · What was measured?</p>
+ <h2>One space and random spaces answer different questions</h2>
+ <p>Three nested sequences of subspaces are probed by dimensions of intersections, divided by the dimension of the ambient space. An absolute shtuka motivates the choice of probes. The finite construction works over any field. It factors the data through a triangular array of counts.</p>
+ <p>The six-count calculator uses all readings for three levels and one threshold, eight. It allows a single random choice of the run for the entire table. Different choices for different entries would change the problem. The input bound 99 is a display limit.</p>
+ <p class="dest"><a href="hidden-dimension.pdf#page=6">Construction Algorithm</a> · <a href="hidden-dimension.pdf#page=32">Formal scope</a> · <a href="src/lean/results.csv">Proof index</a> · <a href="#question">Start again</a></p>
+ <div class="live"><button type="button" data-reset>Reset all</button></div>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>const parents = ["4137526", "2561374"];
+const pins = {"11": 0, "14": 1, "22": 1, "23": 1, "32": 1, "34": 2, "36": 3, "41": 1, "43": 2, "45": 3, "54": 3, "55": 4, "63": 3, "66": 5};
+const drops = {"11": "1536274", "14": "5136274", "22": "3516274", "23": "3156274", "32": "2516374", "34": "2561374", "36": "2471536", "41": "2536174", "43": "4157236", "45": "2451736", "54": "2461375", "55": "2461735", "63": "2461573", "66": "2461537"};
+</script>
+<script>"use strict";
+(() => {
+  const get = id => document.getElementById(id);
+  const fields = [...document.querySelectorAll(".live input, .live select")];
+  const snapshot = () => Object.fromEntries(fields.map(field => [field.id, field.value]));
+  const defaults = snapshot();
+  function put(id, text, error = false) {
+    get(id).textContent = text;
+    get(id).dataset.error = String(error);
+  }
+  function restore(state) {
+    for (const f of fields) f.value = state[f.id] ?? defaults[f.id];
+    draw();
+  }
+  function keep() {
+    const state = snapshot();
+    if (JSON.stringify(history.state) !== JSON.stringify(state))
+      history.pushState(state, "", location.href);
+  }
+  function change(state) {
+    restore({...snapshot(), ...state});
+    keep();
+  }
+  function integer(id, lo, hi) {
+    const raw = get(id).value;
+    if (!/^\d+$/.test(raw) || +raw < lo || +raw > hi) return NaN;
+    return +raw;
+  }
+  function prefix(word, i, j) {
+    let count = 0;
+    for (let i0 = 0; i0 < i; i0++) count += Number(+word[i0] <= j);
+    return count;
+  }
+  function drawing(id, description, markup) {
+    const svg = get(id);
+    svg.setAttribute("aria-label", description);
+    svg.innerHTML = markup;
+  }
+  const ids = ["c11","c12","c13","c22","c23","c33"];
+  function setCounts(values) {
+    change(Object.fromEntries(ids.map((key,i) => [key, String(values[i])])));
+  }
+  function gcd(a,b) { return b ? gcd(b,a % b) : a; }
+  function ratio(a,b) {
+    const g = gcd(a,b);
+    return g === b ? String(a/b) : a/g + "/" + b/g;
+  }
+  function drawPair() {
+    const moved = get("parent").value === "3";
+    const shape = moved ? "Three together, two together" : "Four together, one alone";
+    put("pair",shape);
+    const x = moved ? 242 : 132, y = moved ? 83 : 142;
+    const text = (a,b,n,color) => '<text x="'+a+'" y="'+b+'" text-anchor="middle" dy="5" fill="'+color+'" font-size="16">'+n+'</text>';
+    function disc(a,b,n,root) {
+      return '<circle cx="'+a+'" cy="'+b+'" r="17" stroke="#bce3f8" stroke-width="2" fill="'+(root?"#192b36":"#bce3f8")+'"/>'+text(a,b,n,root?"white":"#192b36");
+    }
+    const leaves = moved ? 91 : 50;
+    const link = moved ? "M242 24V83" : "M91 83L132 142";
+    const path = '<path d="M91 24V83L'+leaves+' 142 '+link+'" stroke="#c0d8e1" stroke-width="2.5" fill="none"/>';
+    drawing("trees",shape+". The outlined node is attached to "+get("parent").value+".",
+      path + disc(91,24,3,true) + disc(242,24,3,true) + disc(91,83,2,false) + disc(leaves,142,1,false) +
+      '<rect x="'+(x-17)+'" y="'+(y-17)+'" width="34" height="34" rx="2" fill="#38273a" stroke="#ffbdeb" stroke-width="3"/>'+
+      text(x,y,1,"#ffdeef")+text(91,192,moved?"3 × 2 = 6":"4 × 2 = 8","#fcfaf4")+
+      text(242,192,moved?"2 × 2 = 4":"1 × 2 = 2","#fcfaf4"));
+    put("answer",moved ? "Three picks lead to 6 dimensions. Two lead to 4. Chance of needing at least eight = 0." :
+      "Four picks lead to 8 dimensions. One leads to 2. Chance of needing at least eight = 4/5.");
+    put("trade",moved ? "There is one child of type 12 and one of type 13. The measured corner T(0,2) is 1/10." :
+      "There are two children of type 12 and none of type 13. The measured corner T(0,2) is 2/10.");
+  }
+  function drawCounts() {
+    const counts = ids.map(key => integer(key,0,99));
+    const [a,b,c,d,e,f] = counts;
+    const s = a+b+c+d+e+f;
+    const fault = !Number.isFinite(s) ? "Enter six whole counts from 0 through 99." :
+      !s ? "No nodes. A positive number is required to define a probability." :
+      c+e > f ? "Impossible at label 3. Requests "+(c+e)+" exceed "+f+" slots." :
+      b > d+2*e ? "Impossible at label 2. Requests "+b+" exceed "+(d+2*e)+" slots." : "";
+    get("groups").parentElement.hidden = Boolean(fault);
+    if (fault) {
+      put("countsOut",fault,true);
+      put("sizes","");
+      drawing("groups","No grouping",""); return;
+    }
+    const double = Math.max(0,b-d-e);
+    const byRoot = Math.min(b,d);
+    const single = b-byRoot-2*double;
+    const sizes = [a+d-byRoot+f-c-e, c+byRoot+e-single-double, single, double];
+    const total = sizes.reduce((v,n,i) => v+n*(i+1),0);
+    if (total!==s || sizes.some(x=>x<0)) throw Error("Invalid group count");
+    put("countsOut",s+" nodes. At 3, requests / slots = "+(c+e)+" / "+f+". At 2, requests / slots = "+b+" / "+(d+2*e)+
+      ". Excess = max(0, "+b+" − "+d+" − "+e+") = "+double+". Minimum chance = "+ratio(4*double,s)+".");
+    put("sizes","Counts in order 11, 12, 13, 22, 23, 33 are ("+counts.join(", ")+"). Normalize by "+2*s+
+      ". The least dimension in one space is "+2*s/counts.reduce(gcd)+".");
+    drawing("groups","Number of groups of sizes one to four, in order, is "+sizes.join(", ")+".",
+      sizes.map((n,i) => {
+        const mass = n*(i+1), width=134*mass/s;
+        return '<g transform="translate(0 '+(i*37+3)+')"><text x="3" y="19" font-size="14" fill="#192b36">'+
+          n+' × '+(i+1)+'</text><rect x="87" y="3" width="134" height="20" fill="#e1e8ee" stroke="'+
+          (i===3?"#71426e":"none")+'"/><rect x="87" y="3" width="'+width+'" height="20" fill="'+
+          (i===3?"#71426e":"#244d88")+'"/><text x="237" y="19" font-size="14" fill="#192b36">'+ratio(mass,s)+'</text></g>';
+      }).join(""));
+  }
+  function drawSupport() {
+    const erase = get("erase").value;
+    const words = erase ? [drops[erase]] : parents;
+    const total = ij => words.reduce((v,w) => v+prefix(w,+ij[0],+ij[1]),0);
+    const mistakes = Object.keys(pins).filter(ij => total(ij)!==words.length*pins[ij]);
+    if (mistakes.join("")!==erase) throw Error("Bad deletion witness");
+    put("pinOut",erase ? "Erased "+erase+". All 13 other counts agree. Minimum 7 outcomes. Least single dimension 28." :
+      "All 14 answers kept. Every row needs two marks. Minimum 14 outcomes. Least single dimension 56.");
+    put("pinCheck",erase ? "Word "+words[0]+" gives "+total(erase)+" at "+erase+" instead of "+pins[erase]+". The count at 33 is "+total("33")+"." :
+      "The two lists 4137526 and 2561374 have three marks inside 33. Its total is 3/2.");
+    let lines = "";
+    for(let i=0;i<=7;i++){
+      const a = 28+i*34;
+      lines += '<path d="M28 '+a+'h238 M'+a+' 28v238" stroke="#97a3af"/>';
+      if(i<7) lines+='<g font-size="13" fill="#192b36"><text x="'+(a+13)+'" y="17">'+(i+1)+'</text><text x="8" y="'+(a+22)+'">'+(i+1)+'</text></g>';
+    }
+    words.forEach((word,j)=>[...word].forEach((digit,i)=>{
+      const x=11+34*(+digit), y=45+34*i;
+      if(erase) lines+='<circle cx="'+x+'" cy="'+y+'" r="11" stroke="#244d88" stroke-width="2" fill="none"/>';
+      lines += j ? '<rect x="'+(x-7)+'" y="'+(y-7)+'" width="14" height="14" fill="#71426e"/>' :
+        '<circle cx="'+x+'" cy="'+y+'" r="'+(erase?5:8)+'" fill="#244d88"/>';
+    }));
+    drawing("board",get("pinCheck").textContent,lines+'<rect x="28" y="28" width="102" height="102" fill="none" stroke="#196e70" stroke-width="3"/>');
+  }
+  get("move").onclick = () => change({parent:get("parent").value==="2" ? "3" : "2"});
+  get("seven").onclick = () => setCounts([0,3,0,1,1,2]);
+  get("ten").onclick = () => setCounts([1,4,0,1,2,2]);
+  get("defect").onclick = () => setCounts([0,1,0,0,1,1]);
+  get("bad").onclick = () => setCounts([0,0,2,0,1,2]);
+  function drawDistance() {
+    const k = integer("copies",1,1000), ok = Number.isFinite(k);
+    get("packGraphic").hidden = !ok;
+    if (!ok) {
+      put("packOut","Enter a whole number from 1 to 1000.",true);
+      put("packWhy",""); put("packCost","");
+      return;
+    }
+    const n = 4*k, w = ratio(n,n+1), p = ratio(n+1,2*n), x = 34+262*n/(n+1);
+    put("packOut",k+(k===1?" copy.":" copies.")+" P uses "+(2*n+2)+" dimensions. Its F share is "+w+". Pick P with chance "+p+". Excess over 1/2 = 1/"+(2*n)+".");
+    put("packWhy","The product ("+w+")("+p+") is 1/2. The mean share of Z is 1/2, including its share inside P.");
+    put("packCost","Total variation = "+p+". Transport distance = 1/"+(n+1)+". Distance divided by excess = "+ratio(2*n,n+1)+".");
+    const title = "F shares in the optimal and packed laws. P lies at "+w+" with probability "+p+".";
+    const s = '<g fill="#192b36" font-size="14"><text x="34" y="18">Optimal draws</text>'+
+      '<text x="34" y="44">Z · 1/2</text><text x="296" y="44" text-anchor="end">F · 1/2</text>'+
+      '<text x="50" y="103">Packed draws</text><text x="34" y="157">Z · '+ratio(n-1,2*n)+'</text>'+
+      '<text x="'+x+'" y="157" text-anchor="end">P · '+p+'</text>'+
+      '<text x="34" y="192" text-anchor="middle">0</text><text x="165" y="192" text-anchor="middle">1/2</text>'+
+      '<text x="296" y="192" text-anchor="middle">1</text></g>'+
+      '<path d="M34 62 H296 M34 128 H296 M34 170 V176 M165 170 V176 M296 170 V176" stroke="#465765" stroke-width="1.4"/>'+
+      '<path d="M34 62 V128 M296 62 V128" stroke="#196e70" stroke-width="1.6" stroke-dasharray="4 4"/>'+
+      '<g fill="#244d88"><circle cx="34" cy="62" r="7"/><circle cx="296" cy="62" r="7"/></g>'+
+      '<circle cx="34" cy="128" r="6" stroke="#71426e" fill="white" stroke-width="2"/>'+
+      '<rect x="'+(x-7)+'" y="121" width="14" height="14" fill="#71426e"/>';
+    drawing("packLine",title,s);
+  }
+  get("packTen").onclick = () => change({copies:"10"});
+  function draw() {
+    drawDistance();
+    drawPair();
+    drawCounts();
+    drawSupport();
+  }
+  for (const field of fields) {
+    field.addEventListener("input", draw);
+    field.addEventListener("change", () => { draw(); keep(); });
+  }
+  for (const button of document.querySelectorAll("[data-reset]"))
+    button.addEventListener("click", () => change(defaults));
+  window.addEventListener("popstate", e => {
+    if (e.state) restore(e.state);
+    else history.replaceState(snapshot(), "", location.href);
+  });
+  addEventListener("pageshow", () => restore(history.state ?? defaults));
+  if (history.state) restore(history.state);
+  else {
+    restore(defaults);
+    history.replaceState(defaults, "", location.href);
+  }
+  document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

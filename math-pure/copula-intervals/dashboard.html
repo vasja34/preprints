@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Dre5kxb3afPzWlkSB3V2h70fZJXgvGJTIIknHyRS4rg=' 'sha256-Y/Malp9Z2TXhkQY00SM9Y3KjyxXGLFVz7BnOSWJdZ2A='; style-src 'sha256-S6x5axD3bZU63pgsIYU8YCeYrd8BGbk2WMiXkPC1VEc='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Seven Rooks and a Half-Integer Obstruction · Reader Lab</title>
+<style>* {box-sizing:border-box}
+[hidden],html:not(.ready) .live,html.ready .fallback {display:none!important}
+body,h1,h2,h3,p {margin:0}
+body {font:16px/1.55 system-ui,sans-serif; overflow-wrap:anywhere}
+.skip {position:absolute; left:12px; top:-99px; background:white}
+.skip:focus {top:8px}
+:focus-visible {outline:3px solid #903f1c; outline-offset:3px}
+section {padding:32px 0; border-bottom:1px solid var(--rule)}
+h2 {font:normal clamp(1.72rem,3.1vw,2.5rem)/1.1 var(--serif); letter-spacing:-.022em}
+h3,.cap {font:normal 1.48rem/1.2 var(--serif)}
+p {max-width:72ch; margin:12px 0}
+.kicker,.eyebrow {font-size:.78rem; color:var(--plum); font-weight:700; letter-spacing:.08em; text-transform:uppercase}
+.first-instrument {padding:clamp(14px,2vw,30px)}
+.first-instrument :focus-visible {outline-color:#fff8cc}
+.live,.actions {display:flex; align-items:center; gap:9px; flex-wrap:wrap}
+.controls {margin:1em 0}
+button,input,select {min-height:44px; max-width:100%; font:inherit; cursor:pointer; min-width:0}
+input,select {background:white; padding:5px 7px; color:#192b36; border:1px solid #71808b; border-radius:3px}
+input {width:7em; cursor:text; font-variant-numeric:tabular-nums}
+input[type="number"] {width:4.5em}
+label {max-width:100%; display:flex; flex-direction:column; gap:3px; font-size:.93rem; font-weight:550}
+button {background:transparent; color:inherit; border:1px solid #627d8a; padding:6px 11px; border-radius:3px}
+button:hover,button[aria-pressed=true] {background:#244d88; color:white}
+.first-instrument button {border-color:#9abdc7}
+.first-instrument button:hover {background:#355b72}
+.first-instrument .primary {background:#ace1cd; border-color:#ace1cd; color:#112f40; font-weight:650}
+.first-instrument .primary:hover {background:white}
+svg.figure {display:block; max-width:100%; width:100%; margin:12px auto; max-height:315px}
+figure {margin:0}
+.graphic {color:#192b36; margin:8px 0; max-width:370px}
+.reading,.output {font-variant-numeric:tabular-nums; line-height:1.5}
+.output {font-size:1.1em; border-top:1px solid #8cafbd; padding-top:11px; margin-bottom:0}
+.reading {padding:12px 16px; margin:16px 0 12px; border-left:4px solid #196e70; background:#eaf4f1}
+.reading[data-error=true] {border-color:#973f20; background:#f7e9df}
+.proof {max-width:70ch; font:normal 1.23rem/1.45 var(--serif)}
+.layout {display:grid; grid-template-columns: minmax(0,1.17fr) minmax(0,1fr); align-items:start; gap:5%}
+.inset {background:#f0eee8; padding:clamp(12px,1.6vw,22px); margin:14px 0}
+.inset p:last-child {margin-bottom:0}
+.fallback {padding:10px 0; border-block:1px solid #71426e}
+code {color:#71426e; white-space:normal; font-size:.97em}
+.first-instrument code {color:#ffcdf4}
+.legend {font-size:.88rem}
+.first-instrument .legend {color:#c6e1e6}
+.dest {font-size:.9rem}
+footer {padding:8px 0 22px; font-size:.88rem}
+@media(max-width:1030px){.layout {display:block}.graphic {margin-inline:auto}}
+@media print {
+  :root {--ink:#192b36; --blue:#244d88; --plum:#71426e; --serif:Georgia,serif}
+  header,.live,.skip,.paths-in {display:none!important}
+  section {padding:10pt 0}
+  .layout {display:block}
+  p {max-width:none}
+  .first-instrument,.graphic,.reading {break-inside:avoid; padding:4pt 0}
+  .first-instrument code,.first-instrument .legend {color:#192b36}
+  svg.figure {max-width:290px; max-height:185px}
+  .first-instrument svg {background:#112f40!important; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  h1,h2,h3 {break-after:avoid}
+  body {font:11pt/1.35 Georgia,serif}
+  .reading {border:0}
+  a {color:#244d88}
+}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="copula-intervals-companion.pdf">Companion <span>PDF</span></a>
+   <a href="copula-intervals.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Rooks"><span aria-hidden="true">01</span><b>Rooks</b></a>
+ <a href="#repair" title="Repairs"><span aria-hidden="true">02</span><b>Repairs</b></a>
+ <a href="#joint" title="Four weights"><span aria-hidden="true">03</span><b>Four weights</b></a>
+ <a href="#payments" title="Seven people"><span aria-hidden="true">04</span><b>Seven people</b></a>
+ <a href="#arity" title="Hidden sum"><span aria-hidden="true">05</span><b>Hidden sum</b></a>
+ <a href="#scope" title="Limits"><span aria-hidden="true">06</span><b>Limits</b></a>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">01 · Rooks and rectangles</p>
+   <h1 id="title">Seven rooks and a half-integer obstruction</h1>
+   <p class="standfirst">Put one rook in each row and column. Take two such placements and give every rook half weight. For every upper-left rectangle, round its total down and up. Can whole rooks meet all those bounds at once?</p>
+   <p class="guide-note">Start with two rows. A word lists columns in row order, so 12 means the main diagonal. The top-left square gets half a rook. Both diagonals work. Predict what happens on seven rows before trying them.</p>
+   <div class="paths-in"><a href="#repair">Change one bound</a><a href="#joint">Cross two signals</a><a href="#payments">Try the larger example</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Rounded bounds for two placements">
+   <p class="cap" id="pair">Two placements, one average</p>
+   <svg class="figure" id="rooks" viewBox="0 0 334 196" role="img" aria-label="Words 12 and 21, with the first 1 rows and columns outlined."><line x1="12" y1="13" x2="152" y2="13" stroke="#83a5b4" stroke-width="1"></line><line x1="12" y1="13" x2="12" y2="153" stroke="#83a5b4" stroke-width="1"></line><line x1="12" y1="83" x2="152" y2="83" stroke="#83a5b4" stroke-width="1"></line><line x1="82" y1="13" x2="82" y2="153" stroke="#83a5b4" stroke-width="1"></line><line x1="12" y1="153" x2="152" y2="153" stroke="#83a5b4" stroke-width="1"></line><line x1="152" y1="13" x2="152" y2="153" stroke="#83a5b4" stroke-width="1"></line><circle cx="47" cy="48" r="13" stroke="#bce3f8" fill="#bce3f8" stroke-width="2"></circle><circle cx="117" cy="118" r="13" stroke="#bce3f8" fill="#bce3f8" stroke-width="2"></circle><rect x="12" y="13" width="70" height="70" stroke="#a9ecd2" fill="none" stroke-width="3"></rect><text x="82" y="181" fill="#fcfaf4" text-anchor="middle" font-size="15">12</text><line x1="181" y1="13" x2="321" y2="13" stroke="#83a5b4" stroke-width="1"></line><line x1="181" y1="13" x2="181" y2="153" stroke="#83a5b4" stroke-width="1"></line><line x1="181" y1="83" x2="321" y2="83" stroke="#83a5b4" stroke-width="1"></line><line x1="251" y1="13" x2="251" y2="153" stroke="#83a5b4" stroke-width="1"></line><line x1="181" y1="153" x2="321" y2="153" stroke="#83a5b4" stroke-width="1"></line><line x1="321" y1="13" x2="321" y2="153" stroke="#83a5b4" stroke-width="1"></line><rect x="273" y="35" width="26" height="26" stroke="#f5b6de" fill="#f5b6de" stroke-width="1"></rect><rect x="203" y="105" width="26" height="26" stroke="#f5b6de" fill="#f5b6de" stroke-width="1"></rect><rect x="181" y="13" width="70" height="70" stroke="#a9ecd2" fill="none" stroke-width="3"></rect><text x="251" y="181" fill="#fcfaf4" text-anchor="middle" font-size="15">21</text></svg>
+   <p class="legend">Dots and squares mark the two placements. The outline asks for the same upper-left count on both.</p>
+   <div class="live actions">
+    <label>Dot word<input id="wordA" type="text" inputmode="numeric" maxlength="12" value="12" autocomplete="off"></label>
+    <label>Square word<input id="wordB" type="text" inputmode="numeric" maxlength="12" value="21" autocomplete="off"></label>
+    <button type="button" class="primary" id="seven">Seven rows</button><button type="button" data-reset>Reset all</button>
+   </div>
+   <p id="answer" class="output" role="status">At 11, (1 + 0)/2 = 1/2. Bounds 0 to 1. Both placements fit.</p>
+  </div>
+ </div>
+ <p class="fallback">Static version. On seven rows trace 4137526 and 2561374. At 33 the former gives two and the latter one. The argument below eliminates all whole placements, including these two.</p>
+ <p class="proof">On seven rows the words 4137526 and 2561374 give 3/2 inside the first three rows and columns. The bounds there allow one or two. Other rectangles force exactly 3/2.</p>
+ <p id="search" role="status">Two of two permutations meet all the bounds. The first is 12.</p>
+ <p>Enter any two words of the same length from two through eight. Each must use all the columns exactly once. The calculation tests every permutation. The size limit belongs to the calculator.</p>
+ <h3>Why 3/2 is forced in the seven-row example</h3>
+ <p>Write F for the count at 33. Use rows and columns two through four and skip squares 33 and 44. The remaining weights sum to 3 − 2F. In rows and columns four through six, skip 55 and count 44 twice. This gives 2F − 3. Neither sum can be negative. Hence 2F = 3. Doubling works because the two original words together give a whole placement of twice the size in every row and column.</p>
+ <p class="dest"><a href="copula-intervals-companion.pdf#page=2">Check both sums by hand</a> · <a href="copula-intervals.pdf#page=3">The seven-row certificate</a></p>
+</section>
+<section id="repair" tabindex="-1">
+ <p class="kicker">02 · A fixed seven-row test</p>
+ <h2>Which change actually lets a placement through?</h2>
+ <div class="layout"><div>
+  <p>Begin with the seven-row average above, whatever words you tried. Shift halves from 53 and 62 to 52 and 63. Only the count at 52 changes, from 3/2 to 2. Round outwards again. This is the board K<sub>*</sub>.</p>
+  <p>A plus raises the indicated upper bound by one. A minus lowers the lower bound by one. Try +34 alone. Count the first five letters of 4137526 that are at most two. Will the word pass?</p>
+  <div class="live controls"><label>Change to the bounds<select id="allow"><option value="">Keep every bound</option><option value="+34">Try +34 alone</option><option value="-52">Try −52 alone</option><option value="+43">Try +43 alone</option><option value="-25">Try −25 alone</option><option value="+11">Allow +11</option><option value="-14">Allow −14</option><option value="-22">Allow −22</option><option value="+23">Allow +23</option><option value="+32">Allow +32</option><option value="-34">Allow −34</option><option value="-36">Allow −36</option><option value="-41">Allow −41</option><option value="-43">Allow −43</option><option value="+45">Allow +45</option><option value="+54">Allow +54</option><option value="-55">Allow −55</option><option value="-63">Allow −63</option><option value="+66">Allow +66</option><option value="+43,-25">Allow +43,−25</option><option value="+34,-52">Allow +34,−52</option></select></label><button type="button" data-reset>Reset all</button></div>
+  <p id="repairOut" class="reading" role="status">All 5,040 permutations fail. The word 4137526 misses +34 and −52.</p>
+  <p id="failures">At 34 the word has 3, above 2. At 52 it has 1, below 2.</p>
+ </div><div>
+  <div class="graphic"><svg class="figure" id="repairBoard" viewBox="0 0 294 292" role="img" aria-label="Prefix counts for 4137526. 34 gives 3 above 2. 52 gives 1 below 2."><text x="49" y="18" fill="#196e70" text-anchor="middle" font-size="14">1</text><text x="12" y="54" fill="#196e70" text-anchor="middle" font-size="14">1</text><text x="86" y="18" fill="#196e70" text-anchor="middle" font-size="14">2</text><text x="12" y="91" fill="#196e70" text-anchor="middle" font-size="14">2</text><text x="123" y="18" fill="#196e70" text-anchor="middle" font-size="14">3</text><text x="12" y="128" fill="#196e70" text-anchor="middle" font-size="14">3</text><text x="160" y="18" fill="#196e70" text-anchor="middle" font-size="14">4</text><text x="12" y="165" fill="#196e70" text-anchor="middle" font-size="14">4</text><text x="197" y="18" fill="#196e70" text-anchor="middle" font-size="14">5</text><text x="12" y="202" fill="#196e70" text-anchor="middle" font-size="14">5</text><text x="234" y="18" fill="#196e70" text-anchor="middle" font-size="14">6</text><text x="12" y="239" fill="#196e70" text-anchor="middle" font-size="14">6</text><text x="271" y="18" fill="#196e70" text-anchor="middle" font-size="14">7</text><text x="12" y="276" fill="#196e70" text-anchor="middle" font-size="14">7</text><text x="49" y="54" fill="#192b36" text-anchor="middle" font-size="14">0</text><text x="86" y="54" fill="#192b36" text-anchor="middle" font-size="14">0</text><text x="123" y="54" fill="#192b36" text-anchor="middle" font-size="14">0</text><text x="160" y="54" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="197" y="54" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="234" y="54" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="271" y="54" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="49" y="91" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="86" y="91" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="123" y="91" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="160" y="91" fill="#192b36" text-anchor="middle" font-size="14">2</text><text x="197" y="91" fill="#192b36" text-anchor="middle" font-size="14">2</text><text x="234" y="91" fill="#192b36" text-anchor="middle" font-size="14">2</text><text x="271" y="91" fill="#192b36" text-anchor="middle" font-size="14">2</text><text x="49" y="128" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="86" y="128" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="123" y="128" fill="#192b36" text-anchor="middle" font-size="14">2</text><rect x="148" y="111" width="24" height="24" stroke="#71426e" fill="#faeaf5" stroke-width="2"></rect><text x="160" y="128" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="197" y="128" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="234" y="128" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="271" y="128" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="49" y="165" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="86" y="165" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="123" y="165" fill="#192b36" text-anchor="middle" font-size="14">2</text><text x="160" y="165" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="197" y="165" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="234" y="165" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="271" y="165" fill="#192b36" text-anchor="middle" font-size="14">4</text><text x="49" y="202" fill="#192b36" text-anchor="middle" font-size="14">1</text><rect x="74" y="185" width="24" height="24" stroke="#71426e" fill="#faeaf5" stroke-width="2"></rect><text x="86" y="202" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="123" y="202" fill="#192b36" text-anchor="middle" font-size="14">2</text><text x="160" y="202" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="197" y="202" fill="#192b36" text-anchor="middle" font-size="14">4</text><text x="234" y="202" fill="#192b36" text-anchor="middle" font-size="14">4</text><text x="271" y="202" fill="#192b36" text-anchor="middle" font-size="14">5</text><text x="49" y="239" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="86" y="239" fill="#192b36" text-anchor="middle" font-size="14">2</text><text x="123" y="239" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="160" y="239" fill="#192b36" text-anchor="middle" font-size="14">4</text><text x="197" y="239" fill="#192b36" text-anchor="middle" font-size="14">5</text><text x="234" y="239" fill="#192b36" text-anchor="middle" font-size="14">5</text><text x="271" y="239" fill="#192b36" text-anchor="middle" font-size="14">6</text><text x="49" y="276" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="86" y="276" fill="#192b36" text-anchor="middle" font-size="14">2</text><text x="123" y="276" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="160" y="276" fill="#192b36" text-anchor="middle" font-size="14">4</text><text x="197" y="276" fill="#192b36" text-anchor="middle" font-size="14">5</text><text x="234" y="276" fill="#192b36" text-anchor="middle" font-size="14">6</text><text x="271" y="276" fill="#192b36" text-anchor="middle" font-size="14">7</text></svg></div>
+  <p class="legend">The top-left cell is 11. Each entry is the sample word’s prefix count. A plum square marks a failed comparison. A teal ring marks a changed bound.</p>
+ </div></div>
+ <p>For +34 alone, 4137526 still fails at 52. In fact any placement satisfies F(34) + F(52) ≤ F(54) + F(32) = 4 under the remaining bounds. It cannot raise F(34) to three while keeping F(52) at two. Allow +34 and −52 together and the word works. A single change at +11 also works, with 1536274.</p>
+ <p class="dest"><a href="copula-intervals.pdf#page=5">All sixteen repairs</a> · <a href="copula-intervals-companion.pdf#page=3">Trace the swap</a></p>
+</section>
+<section id="joint" tabindex="-1">
+ <p class="kicker">03 · Free inputs at one crossing</p>
+ <h2>Can two counts pass through one another?</h2>
+ <div class="layout"><div>
+  <p>Split k counters into boxes 00, 01, 10 and 11. The bottom row must contain X, the right column Y. Some boxes may be forbidden. Predict whether closing 00 and 11 together still works. Try increasing Y by one.</p>
+  <div class="live controls">
+   <label>Total k<input type="number" id="k" inputmode="numeric" min="1" max="99" value="3"></label>
+   <label>Bottom X<input type="number" id="x" inputmode="numeric" min="0" max="99" value="2"></label>
+   <label>Right Y<input type="number" id="y" inputmode="numeric" min="0" max="99" value="1"></label>
+  </div>
+  <div class="live actions">
+   <label>Allowed labels<input id="allowed" type="text" maxlength="24" value="00 01 10 11" autocomplete="off"></label>
+   <button type="button" id="off">Allow only 01 and 10</button>
+   <button type="button" data-reset>Reset all</button>
+  </div>
+  <p id="jointOut" class="reading" role="status">0 ≤ t ≤ 1. Both integer choices work. Showing t = 1.</p>
+  <div class="live actions"><button id="other" type="button">Show smallest t</button><input id="which" type="hidden" value="high"></div>
+ </div><div>
+  <div class="graphic"><svg class="figure" id="jointWeights" viewBox="0 0 296 235" role="img" aria-label="Before exclusions, 0 ≤ t ≤ 1. Allowed range 0 to 1. Showing t = 1. Weights 00, 01, 10, 11 are 1, 0, 1, 1."><rect x="42" y="20" width="84" height="84" stroke="#809099" fill="#fffefb" stroke-width="1"></rect><text x="60" y="40" fill="#244d88" text-anchor="middle" font-size="13">00</text><text x="86" y="75" fill="#192b36" text-anchor="middle" font-size="24">1</text><rect x="126" y="20" width="84" height="84" stroke="#809099" fill="#fffefb" stroke-width="1"></rect><text x="144" y="40" fill="#244d88" text-anchor="middle" font-size="13">01</text><text x="170" y="75" fill="#192b36" text-anchor="middle" font-size="24">0</text><rect x="42" y="104" width="84" height="84" stroke="#809099" fill="#fffefb" stroke-width="1"></rect><text x="60" y="124" fill="#244d88" text-anchor="middle" font-size="13">10</text><text x="86" y="159" fill="#192b36" text-anchor="middle" font-size="24">1</text><rect x="126" y="104" width="84" height="84" stroke="#71426e" fill="#faeaf5" stroke-width="3"></rect><text x="144" y="124" fill="#244d88" text-anchor="middle" font-size="13">11</text><text x="170" y="159" fill="#192b36" text-anchor="middle" font-size="24">1</text><text x="253" y="67" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="253" y="151" fill="#192b36" text-anchor="middle" font-size="14">X = 2</text><text x="84" y="214" fill="#192b36" text-anchor="middle" font-size="14">2</text><text x="168" y="214" fill="#192b36" text-anchor="middle" font-size="14">Y = 1</text><text x="253" y="214" fill="#192b36" text-anchor="middle" font-size="14">k = 3</text></svg></div>
+  <p class="legend">The outlined box is 11. A slash means the box must be empty. The margins are the two signals and their complements.</p>
+ </div></div>
+ <p>Place t in 11. Its neighbours are Y − t and X − t. This leaves k − X − Y + t for 00. Nonnegativity requires max(0, X + Y − k) ≤ t ≤ min(X, Y). An absent box fixes t by setting its weight to zero. For k = 3, X = 2 and Y = 1, closing 00 and 11 forces t = 0. Increasing Y to 2 makes those requirements inconsistent.</p>
+ <p>The interval endpoints are integers for integer inputs. The general construction uses a hypothesis on the possible pairs to guarantee a nonempty interval. A separate argument keeps every intermediate prefix within a range of length one at unit scale. This calculator covers one crossing with k up to 99.</p>
+ <p class="dest"><a href="copula-intervals.pdf#page=14">The unit-width theorem</a> · <a href="copula-intervals.pdf#page=15">Place the crossings</a></p>
+</section>
+<section id="payments" tabindex="-1">
+ <p class="kicker">04 · Six plans, eleven payments</p>
+ <h2>What if every bound can be reached?</h2>
+ <div class="layout"><div>
+  <p>Seven people each need one unit. A shared payment counts at both ends. Each digit below is a payment in half-units, in the order printed above the drawing. Check that the digits touching each person add to two. Find a plan giving 03 a full unit.</p>
+  <div class="live controls"><label>Half-units in column order<select id="plan"><option value="0">1 · 00000211012</option><option value="1">2 · 00110120200</option><option value="2">3 · 01202001100</option><option value="3">4 · 02110100020</option><option value="4">5 · 10102002001</option><option value="5">6 · 20020011010</option></select></label><button type="button" data-reset>Reset all</button></div>
+  <p id="payOut" role="status" class="reading">Plan 1 gives all seven people one unit. At 0 the four digits are 0, 0, 0, 2.</p>
+  <p id="cancel">At the split of 01 the payment and its complement cancel. The result is 1 + w(03) = 1. At 04 the four weights sum to 1.</p>
+ </div><div>
+  <div class="graphic"><svg class="figure" id="bars" viewBox="0 0 367 245" role="img" aria-label="In order 03, 01, 34, 45, 56, 35, 16, 12, 02, 26, 04. Plan 1 (00000211012) gives all seven people one unit. At 0 the four digits are 0, 0, 0, 2."><line x1="29" y1="42" x2="341" y2="42" stroke="#244d88" stroke-width="2"></line><text x="11" y="47" fill="#192b36" text-anchor="middle" font-size="14">0</text><line x1="59" y1="68" x2="251" y2="68" stroke="#244d88" stroke-width="2"></line><text x="11" y="73" fill="#192b36" text-anchor="middle" font-size="14">1</text><line x1="239" y1="94" x2="311" y2="94" stroke="#244d88" stroke-width="2"></line><text x="11" y="99" fill="#192b36" text-anchor="middle" font-size="14">2</text><line x1="29" y1="120" x2="191" y2="120" stroke="#244d88" stroke-width="2"></line><text x="11" y="125" fill="#192b36" text-anchor="middle" font-size="14">3</text><line x1="119" y1="146" x2="191" y2="146" stroke="#244d88" stroke-width="2"></line><text x="11" y="151" fill="#192b36" text-anchor="middle" font-size="14">5</text><line x1="149" y1="172" x2="311" y2="172" stroke="#244d88" stroke-width="2"></line><text x="11" y="177" fill="#192b36" text-anchor="middle" font-size="14">6</text><line x1="89" y1="198" x2="341" y2="198" stroke="#244d88" stroke-width="2"></line><text x="11" y="203" fill="#192b36" text-anchor="middle" font-size="14">4</text><text x="35" y="16" fill="#192b36" text-anchor="middle" font-size="13">03</text><line x1="35" y1="42" x2="35" y2="120" stroke="#192b36" stroke-width="1.5"></line><circle cx="35" cy="42" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><circle cx="35" cy="120" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><text x="35" y="230" fill="#192b36" text-anchor="middle" font-size="16">0</text><text x="65" y="16" fill="#192b36" text-anchor="middle" font-size="13">01</text><line x1="65" y1="42" x2="65" y2="68" stroke="#192b36" stroke-width="1.5"></line><circle cx="65" cy="42" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><circle cx="65" cy="68" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><text x="65" y="230" fill="#192b36" text-anchor="middle" font-size="16">0</text><text x="95" y="16" fill="#192b36" text-anchor="middle" font-size="13">34</text><line x1="95" y1="120" x2="95" y2="198" stroke="#192b36" stroke-width="1.5"></line><circle cx="95" cy="120" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><circle cx="95" cy="198" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><text x="95" y="230" fill="#192b36" text-anchor="middle" font-size="16">0</text><text x="125" y="16" fill="#192b36" text-anchor="middle" font-size="13">45</text><line x1="125" y1="198" x2="125" y2="146" stroke="#192b36" stroke-width="1.5"></line><circle cx="125" cy="198" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><circle cx="125" cy="146" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><text x="125" y="230" fill="#192b36" text-anchor="middle" font-size="16">0</text><text x="155" y="16" fill="#192b36" text-anchor="middle" font-size="13">56</text><line x1="155" y1="146" x2="155" y2="172" stroke="#192b36" stroke-width="1.5"></line><circle cx="155" cy="146" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><circle cx="155" cy="172" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><text x="155" y="230" fill="#192b36" text-anchor="middle" font-size="16">0</text><text x="185" y="16" fill="#71426e" text-anchor="middle" font-size="13">35</text><line x1="185" y1="120" x2="185" y2="146" stroke="#71426e" stroke-width="4"></line><rect x="181.5" y="116.5" width="7" height="7" stroke="#71426e" fill="#71426e" stroke-width="2"></rect><rect x="181.5" y="142.5" width="7" height="7" stroke="#71426e" fill="#71426e" stroke-width="2"></rect><text x="185" y="230" fill="#71426e" text-anchor="middle" font-size="16">2</text><text x="215" y="16" fill="#192b36" text-anchor="middle" font-size="13">16</text><line x1="215" y1="68" x2="215" y2="172" stroke="#192b36" stroke-width="1.5"></line><circle cx="215" cy="68" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><circle cx="215" cy="172" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><text x="215" y="230" fill="#192b36" text-anchor="middle" font-size="16">1</text><text x="245" y="16" fill="#192b36" text-anchor="middle" font-size="13">12</text><line x1="245" y1="68" x2="245" y2="94" stroke="#192b36" stroke-width="1.5"></line><circle cx="245" cy="68" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><circle cx="245" cy="94" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><text x="245" y="230" fill="#192b36" text-anchor="middle" font-size="16">1</text><text x="275" y="16" fill="#192b36" text-anchor="middle" font-size="13">02</text><line x1="275" y1="42" x2="275" y2="94" stroke="#192b36" stroke-width="1.5"></line><circle cx="275" cy="42" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><circle cx="275" cy="94" r="3" stroke="#192b36" fill="#192b36" stroke-width="2"></circle><text x="275" y="230" fill="#192b36" text-anchor="middle" font-size="16">0</text><text x="305" y="16" fill="#71426e" text-anchor="middle" font-size="13">26</text><line x1="305" y1="94" x2="305" y2="172" stroke="#71426e" stroke-width="1.5"></line><rect x="301.5" y="90.5" width="7" height="7" stroke="#71426e" fill="#71426e" stroke-width="2"></rect><rect x="301.5" y="168.5" width="7" height="7" stroke="#71426e" fill="#71426e" stroke-width="2"></rect><text x="305" y="230" fill="#71426e" text-anchor="middle" font-size="16">1</text><text x="335" y="16" fill="#71426e" text-anchor="middle" font-size="13">04</text><line x1="335" y1="42" x2="335" y2="198" stroke="#71426e" stroke-width="4"></line><rect x="331.5" y="38.5" width="7" height="7" stroke="#71426e" fill="#71426e" stroke-width="2"></rect><rect x="331.5" y="194.5" width="7" height="7" stroke="#71426e" fill="#71426e" stroke-width="2"></rect><text x="335" y="230" fill="#71426e" text-anchor="middle" font-size="16">2</text></svg></div>
+  <p class="legend">Each horizontal bar is a person. Each vertical pair of endpoints shares the indicated number of half-units. Square ends carry the last payment for both people.</p>
+ </div></div>
+ <p>Plan 6 pays a full unit on 03. Between them the six plans let each payment reach one. On bar 0 the split at 01 sees w(03) + w(01) + 1 − w(01). At 04 the fourth term completes the sum. This cancellation is part of the reason that the envelopes of the six boards have whole bounds.</p>
+ <h3>One triple with a hidden half</h3>
+ <p>Look at (8, 48), (22, 32) and (38, 21) on the board built from this plan. Choose plans 1, 2 and 5 in turn. Can any two of these counts be whole? Add the first two values and subtract the third.</p>
+ <p id="triple" class="reading" role="status">Plan 1 gives 5 + 19/2 − 14 = 1/2.</p>
+ <p>Each pair is integral in one of the three plans. For every possible board in the interval the signed sum is forced to be one half. <a href="copula-intervals.pdf#page=18">Twenty-four empty rectangles</a> prove this for the whole interval.</p>
+ <p>The full construction uses 54 rows. A whole plan would give an even total across all seven people, yet they require seven units. At scale two the half-units become integers. This example has attainable bounds and no permutation. The smallest possible order remains between 8 and 54.</p>
+ <p class="dest"><a href="copula-intervals.pdf#page=17">Read the six witnesses</a> · <a href="copula-intervals.pdf#page=16">Check the other cuts</a></p>
+</section>
+<section id="arity" tabindex="-1">
+ <p class="kicker">05 · The joint question</p>
+ <h2>Can the fraction move to the one place you hide?</h2>
+ <div class="layout"><div>
+  <p>Take five numbers from zero to one. Their sum must be 2½. Cover any one number. Can you make all four others whole? What changes if all five answers must be whole on the same try?</p>
+  <p>Now choose the number of readings r, a reduced fraction a/d and a scale k. Each reading is between zero and k. Put k in two visible places and the leftover in the hidden one.</p>
+  <div class="live controls">
+   <label>Readings r<input id="length" type="number" min="5" max="20" value="5"></label>
+   <label>Top a<input id="numer" type="number" min="1" max="98" value="1"></label>
+   <label>Bottom d<input id="denom" type="number" min="2" max="99" value="2"></label>
+   <label>Scale k<input id="scale" type="number" min="1" max="99" value="1"></label>
+   <label>Hide place<input id="hide" type="number" min="1" max="20" value="5"></label>
+  </div>
+  <div class="live"><button type="button" id="lift">Set k to d</button><button type="button" data-reset>Reset all</button></div>
+  <p id="slice" class="reading" role="status">At scale 1 the total is 5/2. Hide place 5. The readings are (1, 1, 0, 0, 1/2). All visible readings are integers. The full list cannot be integral.</p>
+ </div><div class="inset">
+  <h3>Where did the total come from?</h3>
+  <p>The construction collects three colour totals at a hundred positions. Their sum is (30 + a/d) × k. Twenty-eight rows take k each. The new readings share the rest.</p>
+  <p class="proof" id="pool">At k = 1, 61/2 − 28 = 5/2. The missing entry needs 1/2.</p>
+  <p>The picture behind a reading is a rectangle count measured from a known endpoint. Its sign may be reversed. The article proves that every possible list lifts to a real board and every whole list to a whole board.</p>
+ </div></div>
+ <p>At k = 2 for the starting example the sum is five. Even (1, 1, 1, 1, 1) works. The calculator displays one witness, with r from 5 to 20 and d and k up to 99. It does not generate the full board. Smaller sets of <em>other</em> readings may reveal trouble sooner.</p>
+ <p class="dest"><a href="copula-intervals.pdf#page=21">The exact image and integer lift</a> · <a href="copula-intervals-companion.pdf#page=5">Five readings on paper</a></p>
+</section>
+<section id="scope" tabindex="-1">
+ <p class="kicker">06 · Limits</p>
+ <h2>What can a local calculation decide?</h2>
+ <p>Each experiment has separate inputs. The first two search whole placements directly. The other three check steps of the construction. None of them enumerates a 54-row board. The accompanying programs build its bounds and check the obstruction by independent methods. A bound may have its own fractional witness even though no whole board meets all bounds together.</p>
+ <p class="dest"><a href="copula-intervals.pdf#page=7">Construction Algorithm</a> · <a href="copula-intervals.pdf#page=23">Formal scope</a> · <a href="src/lean/results.csv">Proof index</a> · <a href="#question">Start again</a></p>
+ <div class="live"><button type="button" data-reset>Reset all</button></div>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>const parents = ["4137526", "2561374"];
+const pins = {"11": 0, "14": 1, "22": 1, "23": 1, "32": 1, "34": 2, "36": 3, "41": 1, "43": 2, "45": 3, "54": 3, "55": 4, "63": 3, "66": 5};
+const triples = [[10, 19, 28], [10, 18, 27], [10, 19, 28], [10, 18, 27], [9, 20, 28], [8, 19, 26]];
+const changes = {"+11": "1536274", "-14": "5136274", "-22": "3516274", "+23": "3156274", "+32": "2516374", "-34": "2561374", "-36": "2471536", "-41": "2536174", "-43": "4157236", "+45": "2451736", "+54": "2461375", "-55": "2461735", "-63": "2461573", "+66": "2461537", "+43,-25": "2631574", "+34,-52": "4137526"};
+const plans = ["00000211012", "00110120200", "01202001100", "02110100020", "10102002001", "20020011010"];
+const edges = ["03", "01", "34", "45", "56", "35", "16", "12", "02", "26", "04"];
+</script>
+<script>"use strict";
+(() => {
+  const get = id => document.getElementById(id);
+  const fields = [...document.querySelectorAll(".live input, .live select")];
+  const snapshot = () => Object.fromEntries(fields.map(field => [field.id, field.value]));
+  const defaults = snapshot();
+  function put(id, text, error = false) {
+    get(id).textContent = text;
+    get(id).dataset.error = String(error);
+  }
+  function restore(state) {
+    for (const f of fields) f.value = state[f.id] ?? defaults[f.id];
+    draw();
+  }
+  function keep() {
+    const state = snapshot();
+    if (JSON.stringify(history.state) !== JSON.stringify(state))
+      history.pushState(state, "", location.href);
+  }
+  function change(state) {
+    restore({...snapshot(), ...state});
+    keep();
+  }
+  function integer(id, lo, hi) {
+    const raw = get(id).value;
+    if (!/^\d+$/.test(raw) || +raw < lo || +raw > hi) return NaN;
+    return +raw;
+  }
+  function prefix(word, i, j) {
+    let count = 0;
+    for (let i0 = 0; i0 < i; i0++) count += Number(+word[i0] <= j);
+    return count;
+  }
+  function drawing(id, description, markup) {
+    const svg = get(id);
+    svg.setAttribute("aria-label", description);
+    svg.innerHTML = markup;
+  }
+  function line(x1,y1,x2,y2,color,weight=1) {
+    return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+weight+'"/>';
+  }
+  function text(x,y,label,fill="#192b36",size=14) {
+    return '<text x="'+x+'" y="'+y+'" fill="'+fill+'" text-anchor="middle" font-size="'+size+'">'+label+'</text>';
+  }
+  function box(x,y,side,color,fill="none",weight=2) {
+    return '<rect x="'+x+'" y="'+y+'" width="'+side+'" height="'+side+'" stroke="'+color+'" fill="'+fill+'" stroke-width="'+weight+'"/>';
+  }
+  function circle(x,y,r,color,fill="none") {
+    return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+color+'" fill="'+fill+'" stroke-width="2"/>';
+  }
+  function half(a) { return a%2 ? a+"/2" : String(a/2); }
+  function sites(a,b,shuffle,tokens) {
+    const rules=[];
+    for(let i=1;i<a.length;i++) for(let j=1;j<a.length;j++){
+      const id = String(i)+j;
+      const twice = prefix(a,i,j)+prefix(b,i,j)+(shuffle && id==="52" ? 1 : 0);
+      rules.push({i,j,id,lo:Math.floor(twice/2)-Number(tokens.includes("-"+id)),
+                        hi:Math.ceil(twice/2)+Number(tokens.includes("+"+id))});
+    }
+    return rules;
+  }
+  function find(n,rules) {
+    let count=0, first="", tried=0;
+    function next(word) {
+      if(word.length===n) {
+        tried++;
+        for(const {i,j,lo,hi} of rules) {
+          const h=prefix(word,i,j);
+          if(h<lo || h>hi) return;
+        }
+        if (!count++) first=word;
+      } else {
+        for(let i=1;i<=n;i++) if(!word.includes(i)) next(word+i);
+      }
+    }
+    next("");
+    return {count,first,tried};
+  }
+  function drawRooks() {
+    const a=get("wordA").value.trim(), b=get("wordB").value.trim();
+    const n=a.length;
+    const good=w=>[...w].sort().join("")==="12345678".slice(0,n);
+    if(n<2 || n>8 || !good(a) || !good(b)){
+      get("rooks").setAttribute("hidden","");
+      drawing("rooks","No placements","");
+      put("answer","Use two words of equal length 2 to 8, each containing every column exactly once.",true);
+      put("search","No search for an invalid word.",true);
+      return;
+    }
+    get("rooks").removeAttribute("hidden");
+    const m=Math.floor(n/2),step=140/n;
+    let chart="";
+    for(const [i,w] of [a,b].entries()) {
+      const left=12+i*169;
+      for(let k=0;k<=n;k++) {
+        chart+=line(left,13+step*k,left+140,13+step*k,"#83a5b4");
+        chart+=line(left+step*k,13,left+step*k,153,"#83a5b4");
+      }
+      for(let row=0;row<n;row++){
+        const x=left+(+w[row]-.5)*step,y=13+(row+.5)*step,r=Math.min(13,step*.26);
+        chart+=i ? box(x-r,y-r,r*2,"#f5b6de","#f5b6de",1) : circle(x,y,r,"#bce3f8","#bce3f8");
+      }
+      chart+=box(left,13,m*step,"#a9ecd2","none",3)+text(left+70,181,w,"#fcfaf4",15);
+    }
+    drawing("rooks","Words "+a+" and "+b+", with the first "+m+" rows and columns outlined.",chart);
+    const p=prefix(a,m,m),q=prefix(b,m,m);
+    put("answer","At "+m+m+", ("+p+" + "+q+")/2 = "+half(p+q)+". Bounds "+Math.floor((p+q)/2)+" to "+Math.ceil((p+q)/2)+".");
+    const {count,first,tried}=find(n,sites(a,b,false,[]));
+    put("search",count+" of "+tried+" permutations meet all the bounds. "+(count?"The first is "+first+".":"No whole placement works."));
+  }
+  function drawRepairs() {
+    const rule=get("allow").value, tokens=rule.split(",");
+    const rules=sites(parents[0],parents[1],true,tokens);
+    const word=changes[rule] ?? (rule==="+43" || rule==="-25" ? "2631574" : "4137526");
+    const {count,tried}=find(7,rules);
+    let chart="";
+    for(let i=1;i<=7;i++) chart+=text(i*37+12,18,i,"#196e70")+text(12,i*37+17,i,"#196e70");
+    const misses=[];
+    for(let i=1;i<=7;i++) for(let j=1;j<=7;j++) {
+      const id=String(i)+j,h=prefix(word,i,j);
+      const x=j*37+12,y=i*37+12;
+      const r=rules.find(z=>z.id===id);
+      const fails=r && (h<r.lo || h>r.hi);
+      if(fails) misses.push(id+" gives "+h+(h<r.lo?" below "+r.lo:" above "+r.hi));
+      if(tokens.some(t=>t.slice(1)===id)) chart+=circle(x,y,16,"#196e70");
+      if(fails) chart+=box(x-12,y-12,24,"#71426e","#faeaf5");
+      chart+=text(x,y+5,h);
+    }
+    if(Boolean(changes[rule])!==Boolean(count) || Boolean(count)===Boolean(misses.length)) throw Error("Bad repair");
+    put("repairOut",(rule ? rule.replaceAll("-","−") : "No changes")+". "+count+" of "+tried+" permutations fit. Testing "+word+".");
+    put("failures",misses.length ? misses.join(". ")+".":"All 49 prefix checks pass for this word.");
+    drawing("repairBoard","Prefix counts for "+word+". "+get("failures").textContent,chart);
+  }
+  function drawJoint() {
+    const k=integer("k",1,99),x=integer("x",0,k),y=integer("y",0,k);
+    const support=get("allowed").value.trim().split(/\s+/);
+    const words=["00","01","10","11"];
+    function fail(message) {
+      put("jointOut",message,true);
+      get("jointWeights").parentElement.hidden=true;
+      drawing("jointWeights","No admissible joint table","");
+      get("other").disabled=true;
+    }
+    if(!Number.isFinite(k+x+y)) return fail("Use a whole total from 1 to 99 and whole margins from 0 through k.");
+    if(support.some(s=>!words.includes(s)) || new Set(support).size!==support.length)
+      return fail("Enter distinct allowed labels from 00, 01, 10, 11 separated by spaces.");
+    let lo=Math.max(0,x+y-k),hi=Math.min(x,y);
+    let route="Before exclusions, "+lo+" ≤ t ≤ "+hi+". ";
+    words.forEach((w,j)=>{
+      if(!support.includes(w)){
+        const p=[x+y-k,y,x,0][j];
+        lo=Math.max(lo,p); hi=Math.min(hi,p);
+        route+="Empty "+w+" forces "+p+". ";
+      }
+    });
+    if(lo>hi) return fail(route+"No common t exists.");
+    const high=get("which").value==="high", t=high ? hi : lo;
+    const weights=[k-x-y+t,y-t,x-t,t];
+    put("jointOut",route+"Allowed range "+lo+" to "+hi+". Showing t = "+t+". Weights 00, 01, 10, 11 are "+weights.join(", ")+".");
+    get("jointWeights").parentElement.hidden=false;
+    get("other").disabled=lo===hi;
+    put("other",lo===hi?"Unique t":high?"Show smallest t":"Show largest t");
+    let chart="";
+    weights.forEach((value,j)=>{
+      const left=42+84*(j%2),top=20+84*Math.floor(j/2);
+      chart+=box(left,top,84,j===3?"#71426e":"#809099",j===3?"#faeaf5":"#fffefb",j===3?3:1);
+      chart+=text(left+18,top+20,words[j],"#244d88",13)+text(left+44,top+55,value,"#192b36",24);
+      if(!support.includes(words[j])) chart+=line(left+9,top+74,left+74,top+9,"#71426e",2);
+    });
+    chart+=text(253,67,k-x)+text(253,151,"X = "+x)+text(84,214,k-y)+text(168,214,"Y = "+y)+text(253,214,"k = "+k);
+    drawing("jointWeights",get("jointOut").textContent,chart);
+  }
+  function drawPlan() {
+    const index=Number(get("plan").value), digits=plans[index];
+    const bars=[0,1,2,3,5,6,4].map(String);
+    const col=i=>35+30*i,row=v=>42+bars.indexOf(v)*26;
+    let chart="";
+    for (const v of bars){
+      const incident=edges.map((e,i)=>e.includes(v)?i:-1).filter(i=>i>=0);
+      if(incident.reduce((a,i)=>a+Number(digits[i]),0)!==2) throw Error("Broken payment");
+      chart+=line(col(incident[0])-6,row(v),col(incident.at(-1))+6,row(v),"#244d88",2);
+      chart+=text(11,row(v)+5,v);
+    }
+    edges.forEach((e,i)=>{
+      const x=col(i),last=["35","26","04"].includes(e),color=last?"#71426e":"#192b36";
+      chart+=text(x,16,e,color,13)+line(x,row(e[0]),x,row(e[1]),color,digits[i]==="2"?4:1.5);
+      for(const v of e) chart+=last?box(x-3.5,row(v)-3.5,7,color,color):circle(x,row(v),3,color,color);
+      chart+=text(x,230,digits[i],color,16);
+    });
+    const atZero=[0,1,8,10].map(i=>digits[i]).join(", ");
+    put("payOut","Plan "+(index+1)+" ("+digits+") gives all seven people one unit. At 0 the four digits are "+atZero+".");
+    put("cancel","At 01, "+half(+digits[0])+" + "+half(+digits[1])+" + (1 − "+half(+digits[1])+") = "+half(2+Number(digits[0]))+". At 04 the four weights sum to 1.");
+    const [a,b,c]=triples[index];
+    if(a+b-c!==1) throw Error("Broken triple");
+    put("triple","Plan "+(index+1)+" gives "+half(a)+" + "+half(b)+" − "+half(c)+" = 1/2.");
+    drawing("bars","In order "+edges.join(", ")+". "+get("payOut").textContent,chart);
+  }
+  get("seven").onclick=()=>change({wordA:parents[0],wordB:parents[1]});
+  get("off").onclick=()=>change({allowed:"01 10"});
+  get("other").onclick=()=>change({which:get("which").value==="high"?"low":"high"});
+  function gcd(a,b) { return b ? gcd(b,a%b) : a; }
+  function frac(a,b) {
+    const g=gcd(a,b);
+    return b===g ? String(a/g) : a/g+"/"+b/g;
+  }
+  function drawSlice() {
+    const r=integer("length",5,20), d=integer("denom",2,99), a=integer("numer",1,d-1);
+    const k=integer("scale",1,99), j=integer("hide",1,r);
+    get("lift").disabled=!Number.isFinite(d);
+    if(!Number.isFinite(r+d+a+k+j) || gcd(a,d)!==1){
+      put("pool","");
+      put("slice","Use 5 to 20 readings, 1 ≤ k ≤ 99 and a reduced fraction 0 < a/d < 1 with d ≤ 99. Hide one of the r places.",true);
+      return;
+    }
+    const x=Array(r).fill("0");
+    x[j-1]=frac(a*k,d);
+    for(let i=0,taken=0;taken<2;i++) if(i!==j-1){x[i]=String(k); taken++;}
+    const total=frac((2*d+a)*k,d);
+    put("pool","At k = "+k+", "+frac((30*d+a)*k,d)+" − "+28*k+" = "+total+". The missing entry needs "+x[j-1]+".");
+    put("slice","At scale "+k+" the total is "+total+". Hide place "+j+". The readings are ("+x.join(", ")+"). All visible readings are integers. "+
+      (k%d ? "The full list cannot be integral." : "A whole board exists at this scale."));
+  }
+  get("lift").onclick=()=>change({scale:get("denom").value});
+  function draw() {
+    drawRooks();
+    drawRepairs();
+    drawJoint();
+    drawPlan();
+    drawSlice();
+  }
+  for (const field of fields) {
+    field.addEventListener("input", draw);
+    field.addEventListener("change", () => { draw(); keep(); });
+  }
+  for (const button of document.querySelectorAll("[data-reset]"))
+    button.addEventListener("click", () => change(defaults));
+  window.addEventListener("popstate", e => {
+    if (e.state) restore(e.state);
+    else history.replaceState(snapshot(), "", location.href);
+  });
+  addEventListener("pageshow", () => restore(history.state ?? defaults));
+  if (history.state) restore(history.state);
+  else {
+    restore(defaults);
+    history.replaceState(defaults, "", location.href);
+  }
+  document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>
