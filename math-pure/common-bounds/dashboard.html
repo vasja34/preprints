@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nHLmDjIQjONBp4iFECDHfZcJnXN1ggqk0PrkJfz+4J8=' 'sha256-MzptMf3L9D2tjehuh3pL6Yq2ju5JQJq9annZmqYF54I='; style-src 'sha256-ptnp0iOdCUXiwZmPFNrY013rlJfg5HzjyfhjN3i1M9I='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Five in 256 Still Leaves a Choice · Reader Lab</title>
+<style>* {box-sizing:border-box}
+[hidden],html:not(.ready) .live,html.ready .fallback {display:none!important}
+body,h1,h2,h3,p {margin:0}
+body {font:16px/1.55 system-ui,sans-serif; overflow-wrap:anywhere}
+.skip {position:absolute; left:12px; top:-99px; background:white}
+.skip:focus {top:8px}
+:focus-visible {outline:3px solid #903f1c; outline-offset:3px}
+section {padding:32px 0; border-bottom:1px solid var(--rule)}
+h2 {font:normal clamp(1.72rem,3.1vw,2.5rem)/1.1 var(--serif); letter-spacing:-.022em}
+h3,.cap {font:normal 1.48rem/1.2 var(--serif)}
+p {max-width:72ch; margin:12px 0}
+.kicker,.eyebrow {font-size:.78rem; color:var(--plum); font-weight:700; letter-spacing:.08em; text-transform:uppercase}
+.first-instrument {padding:clamp(14px,2vw,30px)}
+.first-instrument :focus-visible {outline-color:#fff8cc}
+.live,.actions {display:flex; align-items:center; gap:9px; flex-wrap:wrap}
+.controls {margin:1em 0}
+button,input,select {min-height:44px; max-width:100%; font:inherit; cursor:pointer; min-width:0}
+input,select {background:white; padding:5px 7px; color:#192b36; border:1px solid #71808b; border-radius:3px}
+input {width:7em; cursor:text; font-variant-numeric:tabular-nums}
+input[type="number"] {width:4.5em}
+label {max-width:100%; display:flex; flex-direction:column; gap:3px; font-size:.93rem; font-weight:550}
+button {background:transparent; color:inherit; border:1px solid #627d8a; padding:6px 11px; border-radius:3px}
+button:hover,button[aria-pressed=true] {background:#244d88; color:white}
+.first-instrument button {border-color:#9abdc7}
+.first-instrument button:hover {background:#355b72}
+.first-instrument .primary {background:#ace1cd; border-color:#ace1cd; color:#112f40; font-weight:650}
+.first-instrument .primary:hover {background:white}
+svg.figure {display:block; max-width:100%; width:100%; margin:12px auto; max-height:315px}
+figure {margin:0}
+.graphic {color:#192b36; margin:8px 0; max-width:370px}
+.reading,.output {font-variant-numeric:tabular-nums; line-height:1.5}
+.output {font-size:1.1em; border-top:1px solid #8cafbd; padding-top:11px; margin-bottom:0}
+.reading {padding:12px 16px; margin:16px 0 12px; border-left:4px solid #196e70; background:#eaf4f1}
+.reading[data-error=true] {border-color:#973f20; background:#f7e9df}
+.proof {max-width:70ch; font:normal 1.23rem/1.45 var(--serif)}
+.layout {display:grid; grid-template-columns: minmax(0,1.17fr) minmax(0,1fr); align-items:start; gap:5%}
+.inset {background:#f0eee8; padding:clamp(12px,1.6vw,22px); margin:14px 0}
+.inset p:last-child {margin-bottom:0}
+.fallback {padding:10px 0; border-block:1px solid #71426e}
+code {color:#71426e; white-space:normal; font-size:.97em}
+.first-instrument code {color:#ffcdf4}
+.legend {font-size:.88rem}
+.first-instrument .legend {color:#c6e1e6}
+.dest {font-size:.9rem}
+footer {padding:8px 0 22px; font-size:.88rem}
+@media(max-width:1030px){.layout {display:block}.graphic {margin-inline:auto}}
+@media print {
+  :root {--ink:#192b36; --blue:#244d88; --plum:#71426e; --serif:Georgia,serif}
+  header,.live,.skip,.paths-in {display:none!important}
+  section {padding:10pt 0}
+  .layout {display:block}
+  p {max-width:none}
+  .first-instrument,.graphic,.reading {break-inside:avoid; padding:4pt 0}
+  .first-instrument code,.first-instrument .legend {color:#192b36}
+  svg.figure {max-width:290px; max-height:185px}
+  .first-instrument svg {background:#112f40!important; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  h1,h2,h3 {break-after:avoid}
+  body {font:11pt/1.35 Georgia,serif}
+  .reading {border:0}
+  a {color:#244d88}
+}
+
+.cut-fields {margin:10px 0}
+.cut-fields .primary {align-self:flex-end}
+.cut-fields input {width:100%}
+.cut-fields label {width:7.3rem}
+.tables {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:22px}
+.tables table th:first-child, .tables tbody td:first-child {color:#17426a;font-weight:700}
+caption {font-weight:600;text-align:left;color:#234451;padding:9px 0}
+table {width:100%;font-size:.9rem;font-variant-numeric:tabular-nums;border-collapse:collapse}
+td,th {border-bottom:1px solid #b8c9ca;text-align:right;padding:7px 5px}
+thead {color:#234451;background:#e1ebea}
+details {padding:.7em 0;border-top:1px solid #cdd6d8}
+summary {width:fit-content;max-width:100%;cursor:pointer;color:#184e70;font-weight:600}
+summary:hover {text-decoration:underline}
+td {overflow-wrap:anywhere}
+#readbacks,#turns,#seam {max-width:100%;overflow:auto}
+#seam table,#turns table {table-layout:fixed}
+#rateTable table {font-size:.9rem}
+#rateTable td {white-space:nowrap;padding-inline:2px}
+#grid .controls input[type="number"] {width:5.25em}
+@media(max-width:480px){
+  .tables {display:block}
+  td,th {padding:6px 3px}
+  #rateTable table,#readbacks table,#turns table {font-size:.78rem}
+  .graphic {width:100%}
+}
+@media print {
+  .tables {display:flex;gap:12px}
+  .tables>div {flex:1}
+  .tables table {font-size:9pt}
+  #rates table {max-width:420px}
+  summary {display:none}
+  details:not([open]) {display:none}
+  figcaption {font-size:10pt}
+  thead {display:table-header-group}
+  tr,table,.tables {break-inside:avoid}
+  .graphic {max-width:370px}
+}
+@media print {
+  #carry,#rates,#grid,#prices {break-before:page}
+  section {padding:4pt 0}
+  section:not(#question) {line-height:1.29}
+  .graphic svg.figure {margin-block:2pt;max-height:145px}
+  footer {padding:2pt 0}
+  h2 {font-size:18pt}
+  h3,.cap {font-size:15pt}
+  p {margin:6pt 0;orphans:3;widows:3}
+  .proof,.output {font-size:12pt}
+  .output {padding:5pt 0}
+  #carry .layout,#contacts .layout,#prices .layout,#rates .layout,#inverse .layout {
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,38%);gap:14pt
+  }
+  .inset,.graphic,.reading {padding:0;margin:4pt 0}
+  .inset p {font-size:10.5pt}
+  #rates td,#rates th {padding:2pt;font-size:9pt}
+  .legend {font-size:10pt}
+  .tables {margin:5pt 0}
+  .tables td,.tables th {padding:4px}
+  #carry .graphic,#contacts .graphic {align-self:center}
+}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="common-bounds-companion.pdf">Companion <span>PDF</span></a>
+   <a href="common-bounds.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="One entry"><span aria-hidden="true">01</span><b>One entry</b></a>
+ <a href="#carry" title="Two moves"><span aria-hidden="true">02</span><b>Two moves</b></a>
+ <a href="#contacts" title="Five in 256"><span aria-hidden="true">03</span><b>Five in 256</b></a>
+ <a href="#rates" title="Three rates"><span aria-hidden="true">04</span><b>Three rates</b></a>
+ <a href="#inverse" title="Read back"><span aria-hidden="true">05</span><b>Read back</b></a>
+ <a href="#grid" title="Noisy grid"><span aria-hidden="true">06</span><b>Noisy grid</b></a>
+ <a href="#prices" title="Two bounds"><span aria-hidden="true">07</span><b>Two bounds</b></a>
+ <a href="#scope" title="Limits"><span aria-hidden="true">08</span><b>Limits</b></a>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">01 · A missing list of names</p>
+   <h1 id="title">One entry can fix the whole page</h1>
+   <p class="standfirst">The same runners enter two races. Their names disappear from both lists. You need one page of probabilities high enough to cover every possible pairing that obeys the rule below.</p>
+   <p>Take the first half of each list. Your page assigns the smallest possible chance of making both cuts. Could a second legal page tie you here and disagree anywhere else?</p>
+   <p class="guide-note">Predict first. Move both cuts from one half to one sixteenth. Each time assume the entry is as small as the two duties below allow.</p>
+   <div class="paths-in"><a href="#carry">Try two straight lines</a><a href="#contacts">Find the five in 256</a><a href="#prices">Keep two promises</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Check whether the sharp probability at two rank cuts determines the page">
+   <p class="cap" id="position">Both cuts at one half</p>
+   <svg class="figure" id="map" viewBox="0 0 356 212" role="img" aria-label="Cuts 8 and 8 in sixteenths. Interior. One page, exponent 2/3. The central square covers six through ten in both directions except the two crossed corners."><rect x="28" y="12" width="176" height="176" fill="#193e50" stroke="#89acb7"></rect><path d="M39 12 L39 188" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M28 23 L204 23" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M50 12 L50 188" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M28 34 L204 34" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M61 12 L61 188" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M28 45 L204 45" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M72 12 L72 188" fill="none" stroke="#447081" stroke-width="1"></path><path d="M28 56 L204 56" fill="none" stroke="#447081" stroke-width="1"></path><path d="M83 12 L83 188" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M28 67 L204 67" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M94 12 L94 188" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M28 78 L204 78" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M105 12 L105 188" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M28 89 L204 89" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M116 12 L116 188" fill="none" stroke="#447081" stroke-width="1"></path><path d="M28 100 L204 100" fill="none" stroke="#447081" stroke-width="1"></path><path d="M127 12 L127 188" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M28 111 L204 111" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M138 12 L138 188" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M28 122 L204 122" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M149 12 L149 188" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M28 133 L204 133" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M160 12 L160 188" fill="none" stroke="#447081" stroke-width="1"></path><path d="M28 144 L204 144" fill="none" stroke="#447081" stroke-width="1"></path><path d="M171 12 L171 188" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M28 155 L204 155" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M182 12 L182 188" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M28 166 L204 166" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M193 12 L193 188" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M28 177 L204 177" fill="none" stroke="#254a59" stroke-width="1"></path><text x="28" y="204" font-size="12" text-anchor="middle" fill="#f8f4ea">0</text><text x="19" y="192" font-size="12" text-anchor="end" fill="#f8f4ea">0</text><text x="72" y="204" font-size="12" text-anchor="middle" fill="#f8f4ea">4</text><text x="19" y="148" font-size="12" text-anchor="end" fill="#f8f4ea">4</text><text x="116" y="204" font-size="12" text-anchor="middle" fill="#f8f4ea">8</text><text x="19" y="104" font-size="12" text-anchor="end" fill="#f8f4ea">8</text><text x="160" y="204" font-size="12" text-anchor="middle" fill="#f8f4ea">12</text><text x="19" y="60" font-size="12" text-anchor="end" fill="#f8f4ea">12</text><text x="204" y="204" font-size="12" text-anchor="middle" fill="#f8f4ea">16</text><text x="19" y="16" font-size="12" text-anchor="end" fill="#f8f4ea">16</text><path d="M28 188 L204 12" fill="none" stroke="#86aab1" stroke-width="1" stroke-dasharray="3 5"></path><path d="M138 78 L215 51" fill="none" stroke="#a2c7c9" stroke-width="1" stroke-dasharray="4 4"></path><path d="M138 122 L215 140" fill="none" stroke="#a2c7c9" stroke-width="1" stroke-dasharray="4 4"></path><text x="292" y="22" font-size="13" text-anchor="middle" fill="#f8f4ea">Central square</text><text x="292" y="189" font-size="12" text-anchor="middle" fill="#f8f4ea">6/16 to 10/16</text><rect x="94" y="78" width="44" height="44" fill="#155d60" stroke="#a2ead5" stroke-width="2"></rect><path d="M105 78 L105 122" fill="none" stroke="#428586" stroke-width="1"></path><path d="M94 89 L138 89" fill="none" stroke="#428586" stroke-width="1"></path><path d="M116 78 L116 122" fill="none" stroke="#428586" stroke-width="1"></path><path d="M94 100 L138 100" fill="none" stroke="#428586" stroke-width="1"></path><path d="M127 78 L127 122" fill="none" stroke="#428586" stroke-width="1"></path><path d="M94 111 L138 111" fill="none" stroke="#428586" stroke-width="1"></path><circle cx="94" cy="78" r="4" fill="#112f40" stroke="#f8f4ea" stroke-width="1.8"></circle><circle cx="138" cy="122" r="4" fill="#112f40" stroke="#f8f4ea" stroke-width="1.8"></circle><circle cx="94" cy="122" r="3.8" fill="#a2ead5" stroke="#a2ead5" stroke-width="1"></circle><circle cx="138" cy="78" r="3.8" fill="#a2ead5" stroke="#a2ead5" stroke-width="1"></circle><rect x="240" y="42" width="104" height="104" fill="#155d60" stroke="#a2ead5" stroke-width="2"></rect><path d="M266 42 L266 146" fill="none" stroke="#428586" stroke-width="1"></path><path d="M240 68 L344 68" fill="none" stroke="#428586" stroke-width="1"></path><path d="M292 42 L292 146" fill="none" stroke="#428586" stroke-width="1"></path><path d="M240 94 L344 94" fill="none" stroke="#428586" stroke-width="1"></path><path d="M318 42 L318 146" fill="none" stroke="#428586" stroke-width="1"></path><path d="M240 120 L344 120" fill="none" stroke="#428586" stroke-width="1"></path><circle cx="240" cy="42" r="4" fill="#112f40" stroke="#f8f4ea" stroke-width="1.8"></circle><circle cx="344" cy="146" r="4" fill="#112f40" stroke="#f8f4ea" stroke-width="1.8"></circle><circle cx="240" cy="146" r="3.8" fill="#a2ead5" stroke="#a2ead5" stroke-width="1"></circle><circle cx="344" cy="42" r="3.8" fill="#a2ead5" stroke="#a2ead5" stroke-width="1"></circle><text x="240" y="164" font-size="12" text-anchor="middle" fill="#f8f4ea">6</text><text x="230" y="150" font-size="12" text-anchor="end" fill="#f8f4ea">6</text><text x="292" y="164" font-size="12" text-anchor="middle" fill="#f8f4ea">8</text><text x="230" y="98" font-size="12" text-anchor="end" fill="#f8f4ea">8</text><text x="344" y="164" font-size="12" text-anchor="middle" fill="#f8f4ea">10</text><text x="230" y="46" font-size="12" text-anchor="end" fill="#f8f4ea">10</text><circle cx="292" cy="94" r="8" fill="none" stroke="#ffcd75" stroke-width="2.4"></circle><circle cx="292" cy="94" r="1.7" fill="#ffcd75" stroke="#ffcd75" stroke-width="1"></circle><circle cx="116" cy="100" r="8" fill="none" stroke="#ffcd75" stroke-width="2.4"></circle><circle cx="116" cy="100" r="1.7" fill="#ffcd75" stroke="#ffcd75" stroke-width="1"></circle></svg>
+   <p class="legend">The gold ring marks your test. The shaded square includes its sides. The two hollow corners are excluded. Grid spacing is one sixteenth.</p>
+   <div class="live cut-fields">
+    <label>First cut / 16<input id="cutX" type="number" inputmode="numeric" min="0" max="16" step="1" value="8"></label>
+    <label>Second cut / 16<input id="cutY" type="number" inputmode="numeric" min="0" max="16" step="1" value="8"></label>
+    <button type="button" class="primary" id="sixteenth">Try 1/16</button>
+   </div>
+   <div class="live actions">
+    <button type="button" id="edge">Edge</button><button type="button" id="solid">Solid corner</button><button type="button" id="hollow">Hollow corner</button><button type="button" data-reset>Reset all</button>
+   </div>
+   <p id="answer" class="output" role="status">One page. At the center the minimum is 3/8 + 1/(96e). The uniform error has exponent 2/3.</p>
+  </div>
+ </div>
+ <p class="fallback">Static edition. At the first sixteenth the answer is 5/256 and many pages tie. At the center only one does. The worked changes below can all be followed on paper.</p>
+ <div class="layout">
+  <div><h2>The rule for the lost pairings</h2>
+   <p>Work with continuous ranks from zero to one. A cut at x takes the first fraction x of a list. For every t, the chance of being in the first fraction t of both lists is at most t². The rules apply to the entire lists, even when you move just one test.</p></div>
+  <div><h2>Two duties for your page</h2>
+   <p>Write a legal joint distribution with uniform ranks. It must cover every allowed pairing at every pair of cuts, including unequal cuts. And equal steps in either cut must add successively no more probability, holding the other cut fixed. This is the straight-line rule.</p></div>
+ </div>
+ <p class="proof">A <strong>sharp</strong> entry is the smallest possible one among all pages with both duties. Sharpness at (8,8) in sixteenths fixes the whole upper page. Sharpness at (1,1) leaves many choices. Neither test recovers the lost names.</p>
+ <p id="marginNote">A fixed identifying cut also controls error. An exponent of 2/3 means that reducing the tolerance by a factor of eight reduces the small-error power by a factor of four.</p>
+ <p class="dest"><a href="common-bounds-companion.pdf#page=6">Organizer experiment</a> · <a href="common-bounds.pdf#page=16">All cuts and three rates</a></p>
+</section>
+<section id="carry" tabindex="-1">
+ <p class="kicker">02 · Send an excess to the center</p>
+ <h2>Two moves explain the central square</h2>
+ <div class="layout"><div>
+  <p>Call the least upper page G. On the small square every row and column of G is straight. Subtract it from any legal upper page B. What remains, D, is nonnegative and stays above every horizontal and vertical chord. Assume P has nine extra units. How many must reach the center?</p>
+  <div class="controls live">
+   <label>P first / 16<input id="px" type="number" inputmode="numeric" min="6" max="10" value="7"></label>
+   <label>P second / 16<input id="py" type="number" inputmode="numeric" min="6" max="10" value="9"></label>
+   <label>Extra units<input id="surplus" type="number" inputmode="numeric" min="0" max="99" value="9"></label>
+  </div>
+  <div class="live"><button type="button" id="quarter">Worst fraction</button><button type="button" id="impossible">Try a hollow corner</button><button type="button" id="nine">Start with nine</button></div>
+  <p class="reading" role="status" id="carried">9 × 2/3 = 6 on the middle column. Then 6 × 2/3 = 4 at the center.</p>
+ </div><figure class="graphic"><svg class="figure" id="travel" viewBox="0 0 310 245" role="img" aria-label="From P at (7, 9) in sixteenths move horizontally to A, then vertically to O at (8, 8). The two weights are 2/3 and 2/3."><rect x="58" y="20" width="192" height="192" fill="#e7f1f1" stroke="#184e70"></rect><text x="58" y="232" font-size="12" text-anchor="middle" fill="#192b36">6</text><text x="45" y="216" font-size="12" text-anchor="end" fill="#184e70">6</text><path d="M106 20 L106 212" fill="none" stroke="#c6d2d5" stroke-width="1"></path><path d="M58 68 L250 68" fill="none" stroke="#c6d2d5" stroke-width="1"></path><text x="106" y="232" font-size="12" text-anchor="middle" fill="#192b36">7</text><text x="45" y="168" font-size="12" text-anchor="end" fill="#184e70">7</text><path d="M154 20 L154 212" fill="none" stroke="#c6d2d5" stroke-width="1"></path><path d="M58 116 L250 116" fill="none" stroke="#c6d2d5" stroke-width="1"></path><text x="154" y="232" font-size="12" text-anchor="middle" fill="#192b36">8</text><text x="45" y="120" font-size="12" text-anchor="end" fill="#184e70">8</text><path d="M202 20 L202 212" fill="none" stroke="#c6d2d5" stroke-width="1"></path><path d="M58 164 L250 164" fill="none" stroke="#c6d2d5" stroke-width="1"></path><text x="202" y="232" font-size="12" text-anchor="middle" fill="#192b36">9</text><text x="45" y="72" font-size="12" text-anchor="end" fill="#184e70">9</text><text x="250" y="232" font-size="12" text-anchor="middle" fill="#192b36">10</text><text x="45" y="24" font-size="12" text-anchor="end" fill="#184e70">10</text><path d="M106 68 L250 68" fill="none" stroke="#184e70" stroke-width="3"></path><path d="M154 68 L154 212" fill="none" stroke="#953e2b" stroke-width="3" stroke-dasharray="6 3"></path><circle cx="58" cy="20" r="5" fill="white" stroke="#184e70" stroke-width="2"></circle><circle cx="250" cy="212" r="5" fill="white" stroke="#184e70" stroke-width="2"></circle><circle cx="106" cy="68" r="4" fill="#953e2b" stroke="#953e2b" stroke-width="1"></circle><text x="106" y="58" font-size="13" text-anchor="middle" fill="#953e2b">P</text><circle cx="154" cy="68" r="4" fill="#184e70" stroke="#184e70" stroke-width="1"></circle><text x="164" y="59" font-size="13" text-anchor="start" fill="#184e70">A</text><circle cx="154" cy="116" r="4" fill="#184e70" stroke="#184e70" stroke-width="1"></circle><text x="164" y="107" font-size="13" text-anchor="start" fill="#184e70">O</text></svg><figcaption class="legend">First move horizontally, then vertically. Use zero as the lower bound at each distant endpoint. Coincident stops are shown together.</figcaption></figure></div>
+ <p>By hand, start at (7,9) and go from 7 toward 10 to reach 8, one third of the way. Then go from 9 toward 6 to reach 8. At least two thirds of the starting height survives each move. From any start in the square at least a quarter survives. If the center is sharp, every extra amount there must be zero, so the whole square agrees.</p>
+ <p>This is a conditional inequality in any common units. We are not constructing a page with an arbitrary excess. At a hollow corner even a tiny positive excess would exceed the smaller group. To go beyond the square the proof uses slopes at the diagonal.</p>
+ <p class="dest"><a href="common-bounds.pdf#page=19">How a value propagates</a> · <a href="common-bounds-companion.pdf#page=6">Follow the two moves</a></p>
+</section>
+<section id="contacts" tabindex="-1">
+ <p class="kicker">03 · The cost of the two duties</p>
+ <h2>Why four in 256 falls short</h2>
+ <div class="layout"><div>
+  <p>Choose s up to a half. Ask for the entry at two equal cuts t = s². Use t² as one unit. Some input fills the whole smaller group at (s, s²). A point like this is called a contact. Draw the line from zero to that height. Now use another contact to lift its left end.</p>
+  <div class="controls live">
+   <label>s numerator<input id="sTop" type="number" inputmode="numeric" min="1" max="12" value="1"></label>
+   <label>Denominator<input id="sBot" type="number" inputmode="numeric" min="2" max="24" value="4"></label>
+   <label>Contacts<input id="visits" type="number" inputmode="numeric" min="1" max="10" value="2"></label>
+  </div>
+  <div class="live"><button type="button" id="first">One contact</button><button type="button" id="second">Two contacts</button><button type="button" id="changed">Try the first quarter</button></div>
+  <p class="reading" role="status" id="price">At 1/16 the first contact forces 4 units. Two force 24/5. The exact least entry is 5 units.</p>
+ </div><figure class="graphic"><svg class="figure" id="chord" viewBox="0 0 330 218" role="img" aria-label="Last line starts at (1/64, 1/128) and ends at (1/4, 1/16). At 1/16 the lower bound is 3/160, compared with the exact 5/256."><path d="M32 190 L306 190" fill="none" stroke="#184e70" stroke-width="1"></path><path d="M32 190 L32 13" fill="none" stroke="#184e70" stroke-width="1"></path><path d="M48.375 169.375 L294 25" fill="none" stroke="#184e70" stroke-width="2.5"></path><path d="M97.5 190 L97.5 140.5" fill="none" stroke="#953e2b" stroke-width="1.4" stroke-dasharray="3 4"></path><circle cx="48.375" cy="169.375" r="3" fill="#184e70" stroke="#184e70" stroke-width="1"></circle><circle cx="294" cy="25" r="3" fill="#184e70" stroke="#184e70" stroke-width="1"></circle><circle cx="97.5" cy="140.5" r="4" fill="#953e2b" stroke="#953e2b" stroke-width="1"></circle><path d="M97.5 132.4375l6 6 -6 6 -6 -6z" fill="none" stroke="#116660" stroke-width="2"></path><text x="294" y="14" font-size="12" text-anchor="middle" fill="#184e70">Contact</text><text x="106.5" y="156.5" font-size="12" text-anchor="start" fill="#953e2b">Target</text><text x="28" y="207" font-size="12" text-anchor="middle" fill="#192b36">0</text><text x="294" y="207" font-size="12" text-anchor="middle" fill="#192b36">s</text><text x="97.5" y="207" font-size="11" text-anchor="middle" fill="#953e2b">t</text><text x="16" y="30" font-size="12" text-anchor="middle" fill="#192b36">t</text></svg><figcaption class="legend">The last row, from the previous base to the contact. The dot marks the target. The diamond gives the exact solution. Distances are scaled to the current cuts.</figcaption></figure></div>
+ <p id="chordMath">At s = 1/4 the second contact puts at least 2 units at the new base. The target is one fifth of the way to 16 units. We obtain 2 + (16 − 2)/5 = 24/5.</p>
+ <p>Keep the whole previous line when you turn from a column to a row. For consecutive marks p, q from 0 to s the base is p² − (p − q²)·slope, using the preceding slope and starting at zero. Join this height at p² to height q² at q. Evaluate at q². The exact answer in our units is (4/s − 1)/3.</p>
+ <details><summary>Inspect all the turns</summary><div id="turns"><table><caption>Raw probabilities and slopes before rescaling</caption><thead><tr><th scope="col">Mark q</th><th scope="col">Base height</th><th scope="col">Slope</th><th scope="col">Value at q²</th></tr></thead><tbody><tr><td>1/8</td><td>0</td><td>1/8</td><td>1/512</td></tr><tr><td>1/4</td><td>1/128</td><td>7/30</td><td>3/160</td></tr></tbody></table></div></details>
+ <p class="dest"><a href="common-bounds-companion.pdf#page=3">Draw it by hand</a> · <a href="common-bounds.pdf#page=22">Recursion and error bound</a></p>
+</section>
+<section id="rates" tabindex="-1">
+ <p class="kicker">04 · How sharp are the exponents?</p>
+ <h2>A small change can travel a long way</h2>
+ <p>To test the global rates we need actual legal pages, including the part outside the central square. The paper builds two changes at opposite ends. They must agree on the middle square. Try halving their main width h. Which entry changes faster, the one we check or the distant one?</p>
+ <div class="layout"><div>
+  <div class="controls live"><label>Check this entry<select id="style"><option value="0">Center</option><option value="1">Left edge midpoint</option><option value="2">Lower diagonal corner</option></select></label>
+   <label>Main width<select id="width"><option value="3">1/8</option><option value="4">1/16</option><option value="5">1/32</option><option value="6">1/64</option><option value="7">1/128</option></select></label>
+  </div>
+  <p class="reading" role="status" id="rateOut">With matching ends the center costs order h³ and a remote reading changes by order h². This gives exponent 2/3.</p>
+  <p id="join">The two ends must agree on three numbers. Compare their changes of slope and height before trusting the example.</p>
+ </div><div class="inset">
+  <h3>Two widths, same test</h3>
+  <div id="rateTable"><table><caption>Excesses, rounded</caption><thead><tr><th scope="col">Width</th><th scope="col">Observed</th><th scope="col">Remote</th></tr></thead><tbody><tr><td>1/8</td><td>7.629 × 10⁻⁶</td><td>1.097 × 10⁻⁵</td></tr><tr><td>1/16</td><td>9.537 × 10⁻⁷</td><td>2.265 × 10⁻⁶</td></tr></tbody></table></div>
+  <p class="legend">Numbers in the table are divided by the common positive scale 2/(3e). For the remote reading take t = 3/8 − h/2 and reflect (t, t + 1/8) to (1 − t, 1 − t − 1/8). This need not be the largest error.</p>
+ </div></div>
+ <details><summary>Check the three matching equations in exact fractions</summary>
+  <p>In the paper’s notation H = 1/4. Each end supplies a height λ, half a derivative U and a slope change V at its join. The equations are V₋ = V₊, U₋ + U₊ + HV₋ = 0 and λ₋ + HU₋ = λ₊ + HU₊.</p>
+  <div id="seam"><table><caption>Join data and observed versus remote excess in scaled units</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Lower</th><th scope="col">Upper</th></tr></thead><tbody><tr><td>λ</td><td>1/131072</td><td>1/131072</td></tr><tr><td>U</td><td>0</td><td>0</td></tr><tr><td>V</td><td>0</td><td>0</td></tr><tr><td>Excess</td><td>1/131072</td><td>23/2097152</td></tr></tbody></table></div>
+ </details>
+ <p>When one width is h³/256, the corner sees its cube and an edge sees its square. The other end still shows a change of order h². Eliminating h gives 2/9 and 1/3. The article proves the upper bounds for every cover, including nonsymmetric ones.</p>
+ <p class="dest"><a href="common-bounds.pdf#page=21">How the polynomials are fitted</a> · <a href="common-bounds.pdf#page=19">Upper estimates on the strips</a></p>
+</section>
+<section id="inverse" tabindex="-1">
+ <p class="kicker">05 · From the cover back to the rule</p>
+ <h2>A hidden ceiling leaves a visible edge</h2>
+ <p>Suppose you can ask for entries of the least page with rounding error. Can you read off the original ceiling? At z = 1/16 the diagonal says 5/256. Follow the row leftward to the first point that fills the entire smaller group. This happens at 1/256. That is the number we want.</p>
+ <div class="layout"><div>
+  <p>Try lengths t from 0 to z. Ask about the two pairs (z − t, z) and (z, z + t). Accept a length when either answer falls short of the smaller cut by at most the allowance ε. Predict whether an accepted length could be too short.</p>
+  <div class="controls live">
+   <label>z<select id="place"><option value="1">1/16</option><option value="2">1/8</option><option value="3">3/16</option><option value="4" selected>1/4</option></select></label>
+   <label>ε<select id="den"><option value="252">1/252</option><option value="4092" selected>1/4092</option><option value="65532">1/65532</option></select></label>
+   <label>Round<select id="direction"><option value="0">Down</option><option value="1">Up</option></select></label>
+   <label>Steps<input type="number" inputmode="numeric" id="steps" min="1" max="10" value="10"></label>
+  </div>
+  <div class="live"><button type="button" id="start">First step</button><button type="button" id="advance">Next step</button><button type="button" id="short">Too short</button></div>
+  <p class="reading" id="certificate" role="status">After ten steps b = 767/4096 passes. The true length is 768/4096. The certified interval still contains 1/16.</p>
+ </div><div class="inset">
+  <h3>The last decision</h3>
+  <p id="decision">At z = 1/4 the left answer is 64/1023. The smaller cut is 257/4096. Their difference is within 1/4092, so accept.</p>
+  <p id="rule">At each midpoint acceptance moves the right end b. Rejection moves the left end a. The ceiling lies between z − b − 1/62 and z − a.</p>
+ </div></div>
+ <details><summary>Trace both readings at every step</summary><div id="readbacks"><table><caption>Two readings, then the new ends</caption><thead><tr><th scope="col">t</th><th scope="col">Left</th><th scope="col">Right</th><th scope="col">Action</th><th scope="col">a</th><th scope="col">b</th></tr></thead><tbody><tr><td>1/8</td><td>379/4092</td><td>809/4092</td><td>Reject</td><td>1/8</td><td>1/4</td></tr><tr><td>3/16</td><td>85/1364</td><td>229/1023</td><td>Accept</td><td>1/8</td><td>3/16</td></tr><tr><td>5/32</td><td>80/1023</td><td>863/4092</td><td>Reject</td><td>5/32</td><td>3/16</td></tr><tr><td>11/64</td><td>289/4092</td><td>889/4092</td><td>Reject</td><td>11/64</td><td>3/16</td></tr><tr><td>23/128</td><td>68/1023</td><td>301/1364</td><td>Reject</td><td>23/128</td><td>3/16</td></tr><tr><td>47/256</td><td>2/31</td><td>303/1364</td><td>Reject</td><td>47/256</td><td>3/16</td></tr><tr><td>95/512</td><td>65/1023</td><td>83/372</td><td>Reject</td><td>95/512</td><td>3/16</td></tr><tr><td>191/1024</td><td>257/4092</td><td>457/2046</td><td>Reject</td><td>191/1024</td><td>3/16</td></tr><tr><td>383/2048</td><td>64/1023</td><td>305/1364</td><td>Reject</td><td>383/2048</td><td>3/16</td></tr><tr><td>767/4096</td><td>64/1023</td><td>229/1023</td><td>Accept</td><td>383/2048</td><td>767/4096</td></tr></tbody></table></div></details>
+ <p>In this exercise the exact quadratic solution supplies the data. Each response is rounded to a multiple of ε. The search sees only those responses. An accepted length can fall below the true one by at most 2ε + √(4ε² + ε). A rejected length must be shorter than the truth. This is why the two ends have different corrections. The data generator uses the small cuts z ≤ 1/4. The guarantee applies to every convex ceiling and any z.</p>
+ <p class="dest"><a href="common-bounds.pdf#page=8">Run the reverse search</a> · <a href="common-bounds.pdf#page=11">Sharp inverse modulus</a> · <a href="common-bounds.pdf#page=12">Optimal reconstruction</a></p>
+</section>
+<section id="grid" tabindex="-1">
+ <p class="kicker">06 · From five readings to a page</p>
+ <h2>A stationary table can still miss the answer</h2>
+ <p>Start with the quadratic rule at quarters. Put the largest possible input entry at each crossing of the grid lines. Does this give a legal page? Now raise each row to its highest chords, then do the same to each column. Predict which entries change if you add just 1/64 to the reading at the first quarter.</p>
+ <div class="live controls"><label>At 0<input id="g0" type="number" step="1" min="-16" max="80" value="0"></label><label>At 1/4<input id="g1" type="number" step="1" min="-16" max="80" value="4"></label><label>At 1/2<input id="g2" type="number" step="1" min="-16" max="80" value="16"></label><label>At 3/4<input id="g3" type="number" step="1" min="-16" max="80" value="36"></label><label>At 1<input id="g4" type="number" step="1" min="-16" max="80" value="64"></label></div>
+ <div class="live actions"><button type="button" id="clean">Exact readings</button><button type="button" id="noisy">Raise one reading</button><button type="button" id="break">Shift all down</button><button type="button" data-reset>Reset all</button></div>
+ <p class="legend">Enter integers from −16 to 80 in units of 1/64. The five inputs are readings at 0, 1/4, 1/2, 3/4 and 1. The allowance is the largest departure from these known quadratic values.</p>
+ <div class="tables" id="grids"><div id="grid0"><table><caption>Raw · units of 1/64</caption><thead><tr><th scope="col">y / x</th><th scope="col">¼</th><th scope="col">½</th><th scope="col">¾</th></tr></thead><tbody><tr><td>¼</td><td>4</td><td>16</td><td>16</td></tr><tr><td>½</td><td>16</td><td>16</td><td>32</td></tr><tr><td>¾</td><td>16</td><td>32</td><td>36</td></tr></tbody></table></div><div id="grid1"><table><caption>After rows · units of 1/64</caption><thead><tr><th scope="col">y / x</th><th scope="col">¼</th><th scope="col">½</th><th scope="col">¾</th></tr></thead><tbody><tr><td>¼</td><td>8</td><td>16</td><td>16</td></tr><tr><td>½</td><td>16</td><td>24</td><td>32</td></tr><tr><td>¾</td><td>16</td><td>32</td><td>40</td></tr></tbody></table></div><div id="grid2"><table><caption>After columns · units of 1/64</caption><thead><tr><th scope="col">y / x</th><th scope="col">¼</th><th scope="col">½</th><th scope="col">¾</th></tr></thead><tbody><tr><td>¼</td><td>8</td><td>16</td><td>16</td></tr><tr><td>½</td><td>16</td><td>24</td><td>32</td></tr><tr><td>¾</td><td>16</td><td>32</td><td>40</td></tr></tbody></table></div></div>
+ <p class="reading" id="gridOut" role="status">The raw rectangle has mass −3/16. The next sweep adds zero. The center of the corrected table reads 3/8, with a remaining allowance of 1/8.</p>
+ <p id="firstRow">In the middle row, the chord across 16, 16, 32 replaces the middle 16 by 24. The first-quarter reading can rise by one unit and still yield the same corrected table.</p>
+ <p id="allocation">A second batch can use nearby changes of slope. For clean data the four cells receive 4, 5, 5 and 4 equal pieces.</p>
+ <details><summary>Rebuild a row and budget another batch</summary>
+  <p>For x ≤ y take the largest reported deficit t − reading(t) among sites t from x through y. Subtract that number from y. Cap the result at x. Use symmetry for x &gt; y. Each chord uses two original values in the current row. Once all rows have been replaced, start the columns. A final horizontal check gives the largest remaining increase σ.</p>
+  <p>Multiply successive differences of the five readings by four to get estimated slopes. Place 0 before them and 2 after them. In each cell subtract the previous slope and 16 times the allowance from the next slope. Replace negatives by zero, multiply by four, round down and add one. This gives the number of equal subintervals. Keep every old endpoint.</p>
+ </details>
+ <p>On clean data the true center exceeds 3/8 by 1/(96e). Subtract 1/8 from every input to see the origin stay negative. A certificate for approximation does not guarantee legal probability values in the computed table.</p>
+ <p class="dest"><a href="common-bounds.pdf#page=34">Printed grid</a> · <a href="common-bounds.pdf#page=5">Optimal sampling rates</a> · <a href="common-bounds-companion.pdf#page=5">The signed rectangle</a></p>
+</section>
+<section id="prices" tabindex="-1">
+ <p class="kicker">07 · Two bounds on one page</p>
+ <h2>Keeping both promises would give negative probability</h2>
+ <p>Keep the duty to cover every allowed pairing everywhere. Set aside both straight-line rules. In units of 1/256 the largest input entries at two sixteenth cuts and two quarter cuts are 1 and 16. Can you keep both? How little can you add in total?</p>
+ <div class="layout"><div>
+  <p>Each of the two mixed entries must be 16. Write u and v for your final entries. The square between the cuts has mass u + v − 32 in our units. Enter only the increases above 1 and 16.</p>
+  <div class="live controls">
+   <label>Extra at 1/16<input id="sixCost" type="number" inputmode="decimal" min="0" max="15" step="0.5" value="7.5"></label>
+   <label>Extra at 1/4<input id="fourCost" type="number" inputmode="decimal" min="0" max="15" step="0.5" value="7.5"></label>
+  </div>
+  <div class="live actions"><button type="button" id="noExtra">Keep both</button><button type="button" id="keepOne">Keep 1</button><button type="button" id="keepOther">Keep 16</button><button type="button" id="shareBoth">Equal split</button></div>
+  <p class="reading" id="bill" role="status">Attainable. Entries 8.5 and 23.5. Mass 0. Total increase 15. Larger increase 7.5. This minimizes the larger increase.</p>
+ </div><figure class="graphic"><svg class="figure" id="balance" viewBox="0 0 330 264" role="img" aria-label="Extra at a sixteenth 7.5, extra at a quarter 7.5. Attainable. Entries 8.5 and 23.5. Mass 0. Total increase 15. Larger increase 7.5."><path d="M66 31 H246 V211 Z" fill="#e3efef"></path><path d="M66 31 L246 31" fill="none" stroke="#c6d2d5" stroke-width="1"></path><path d="M246 31 L246 211" fill="none" stroke="#c6d2d5" stroke-width="1"></path><path d="M66 21 L66 211" fill="none" stroke="#184e70" stroke-width="1"></path><path d="M66 211 L258 211" fill="none" stroke="#184e70" stroke-width="1"></path><text x="66" y="14" font-size="13" text-anchor="start" fill="#184e70">Extra at 1/4</text><text x="156" y="252" font-size="13" text-anchor="middle" fill="#184e70">Extra at 1/16</text><text x="66" y="230" font-size="12" text-anchor="middle" fill="#192b36">0</text><text x="55" y="215" font-size="12" text-anchor="end" fill="#184e70">0</text><text x="156" y="230" font-size="12" text-anchor="middle" fill="#192b36">7.5</text><text x="55" y="125" font-size="12" text-anchor="end" fill="#184e70">7.5</text><text x="246" y="230" font-size="12" text-anchor="middle" fill="#192b36">15</text><text x="55" y="35" font-size="12" text-anchor="end" fill="#184e70">15</text><path d="M66 31 L246 211" fill="none" stroke="#184e70" stroke-width="2.5"></path><path d="M66 121 L156 121" fill="none" stroke="#953e2b" stroke-width="1.4" stroke-dasharray="4 3"></path><path d="M156 211 L156 121" fill="none" stroke="#953e2b" stroke-width="1.4" stroke-dasharray="4 3"></path><circle cx="66" cy="31" r="3" fill="#184e70" stroke="#184e70" stroke-width="1"></circle><circle cx="246" cy="211" r="3" fill="#184e70" stroke="#184e70" stroke-width="1"></circle><circle cx="156" cy="121" r="6" fill="#116660" stroke="white" stroke-width="1.5"></circle></svg><figcaption class="legend">Every cheapest split lies on the solid line. The marked point is your choice. The axes show 0 to 15 extra units in half steps. The theorem allows every real split.</figcaption></figure></div>
+ <p id="exchange">Exchange the halves of [8.5, 23.5] and [23.5, 104.5] by translation. Keep all other ranks fixed on the scale from 0 to 256.</p>
+ <details><summary>Build the page</summary><p>The midpoints of [u, 32 − u] and [v, 128 − v] are 16 and 64. Move the first halves past those cuts. The intervals must have disjoint interiors. Their gap equals u + v − 32. Skip any interval of length zero. Each resulting page covers every allowed input.</p></details>
+ <p><strong>Now score only the sixteenth.</strong> With neither straight-line rule you can keep 1. With one the chord gives 1 + 15 × 15/63 = 32/7. With both the answer is 5. This measures extra room in the upper bounds. The race results have not changed.</p>
+ <p class="dest"><a href="common-bounds-companion.pdf#page=7">Two promises on paper</a> · <a href="common-bounds.pdf#page=23">Several cuts</a> · <a href="common-bounds.pdf#page=24">Every cheapest split</a> · <a href="common-bounds.pdf#page=24">The three minima</a></p>
+</section>
+<section id="scope" tabindex="-1">
+ <p class="kicker">08 · What has been checked?</p>
+ <h2>A law, its unknown inputs and an approximation</h2>
+ <p>We assumed uniform ranks and a ceiling at every equal cut. On the opening map a “one page” answer assumes all covering duties have been checked in advance. It certifies the complete upper model given an exact minimum. It does not determine the original pairing of the lists. Arbitrary ceilings can even lack a least covering copula with concave sections.</p>
+ <p>The first display uses the article’s proved classification. Displayed decimal probabilities and scientific notation are rounded. The fractions, chord decisions, polynomial matches and grid operations are exact. The experiments use restricted sizes for legibility. The inverse readings use the root branch of the known solution as a test case. The last grid approximates the forward problem.</p>
+ <p>For the full local check, open a terminal in the article directory and run <code>bash src/verify_results.sh --offline</code> with the dependencies described in the README. To inspect the individual computations start at <a href="src/python/reference.py">the Python source</a> or <a href="src/rust/src/lib.rs">the Rust control</a>.</p>
+ <p class="dest"><a href="common-bounds.pdf#page=7">Construction Algorithm</a> · <a href="common-bounds.pdf#page=34">Formal scope</a> · <a href="src/lean/results.csv">Proof index</a> · <a href="#question">Start again</a></p>
+ <div class="live"><button type="button" data-reset>Reset all</button></div>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>const cleanData = [0, 4, 16, 36, 64];
+</script>
+<script>"use strict";
+(() => {
+  const get = id => document.getElementById(id);
+  const fields = [...document.querySelectorAll(".live input, .live select")];
+  const snapshot = () => Object.fromEntries(fields.map(field => [field.id, field.value]));
+  const defaults = snapshot();
+  function put(id, text, error = false) {
+    get(id).textContent = text;
+    get(id).dataset.error = String(error);
+  }
+  function restore(state) {
+    for (const f of fields) f.value = state[f.id] ?? defaults[f.id];
+    draw();
+  }
+  function keep() {
+    const state = snapshot();
+    if (JSON.stringify(history.state) !== JSON.stringify(state))
+      history.pushState(state, "", location.href);
+  }
+  function change(state) {
+    restore({...snapshot(), ...state});
+    keep();
+  }
+  function integer(id, lo, hi) {
+    const raw = get(id).value;
+    if (!/^\d+$/.test(raw) || +raw < lo || +raw > hi) return NaN;
+    return +raw;
+  }
+  function drawing(id, description, markup) {
+    const svg = get(id);
+    svg.setAttribute("aria-label", description);
+    svg.innerHTML = markup;
+  }
+  // Fractions stay exact until coordinates or a marked decimal are requested.
+  function fraction(n,d=1) {
+    if (typeof n === 'object') return n;
+    n=BigInt(n); d=BigInt(d);
+    if (d===0n) throw RangeError('Zero denominator');
+    if (d<0n) { n=-n; d=-d; }
+    let g=n<0n?-n:n, b=d;
+    while (b) [g,b]=[b,g%b];
+    return {n:n/g, d:d/g,
+      toString(){return this.d===1n?String(this.n):this.n+'/'+this.d;},
+      valueOf(){return Number(this.n)/Number(this.d);}
+    };
+  }
+  const add=(...terms)=>terms.map(x=>fraction(x)).reduce((x,y)=>fraction(x.n*y.d+y.n*x.d,x.d*y.d));
+  const mul=(...terms)=>terms.map(x=>fraction(x)).reduce((x,y)=>fraction(x.n*y.n,x.d*y.d));
+  const sub=(x,y)=>add(x,mul(-1,y));
+  function div(x,y) {
+    const a=fraction(y);
+    return mul(x,fraction(a.d,a.n));
+  }
+  const sq=x=>mul(x,x);
+  const cube=x=>mul(x,x,x);
+  const le=(x,y)=>sub(x,y).n<=0n;
+  const max=(x,y)=>le(x,y)?y:x;
+  const sci=x=>Number(x).toExponential(3).replace('e-',' × 10⁻').replace(/⁻(\d+)$/,(_,digits)=>'⁻'+[...digits].map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join(''));
+  const four=fraction(1,4);
+  function table(id, headers, rows, caption) {
+    const el=document.createElement('table');
+    el.createCaption().textContent=caption;
+    const head=el.createTHead().insertRow();
+    for (const label of headers) {
+      const cell=document.createElement('th');
+      cell.scope='col';cell.textContent=label;head.appendChild(cell);
+    }
+    const body=el.createTBody();
+    for (const values of rows) {
+      const row=body.insertRow();
+      for(const x of values) row.insertCell().textContent=String(x);
+    }
+    get(id).replaceChildren(el);
+  }
+  const mark=(x,y,s,color='#192b36',anchor='middle',size=12)=>`<text x="${x}" y="${y}" font-size="${size}" text-anchor="${anchor}" fill="${color}">${s}</text>`;
+  const line=(x,y,u,v,color='#c6d2d5',w=1,dash='')=>`<path d="M${x} ${y} L${u} ${v}" fill="none" stroke="${color}" stroke-width="${w}"${dash?' stroke-dasharray="'+dash+'"':''}/>`;
+  const dot=(x,y,r,fill,stroke=fill,w=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
+  const teal='#116660', navy='#184e70', red='#953e2b';
+  function bad(reason, status, blanks) {
+    put(status,reason,true);
+    for (const id of blanks) {
+      const el=get(id);
+      if (el.tagName.toLowerCase()==='svg') drawing(id,reason,'');
+      else el.replaceChildren();
+    }
+  }
+  function value(x,y) {
+    const v=Math.min(x,y),u=Math.max(x,y),a=3/8,b=5/8;
+    if (u>=b && v>a) return v+u-1+value(1-u,1-v);
+    if (v<=a) {
+      const t=v<=.25?Math.sqrt(v):v+.25;
+      const k=v<=.25?t-v/3:.5-Math.exp(-8*(v-.25))/12;
+      return v-Math.max(0,t-u)*k;
+    }
+    const k=.5-1/(12*Math.E);
+    return a-k/4+(u+v-2*a)*k+4*(1-2*k)*(v-a)*(u-a);
+  }
+  function map() {
+    const i=integer('cutX',0,16),j=integer('cutY',0,16);
+    if(!Number.isFinite(i+j))return bad('Both cuts require whole numbers from 0 through 16.','answer',['position','map','marginNote']);
+    const side=Math.min(i,j),far=Math.max(i,j),inside=side>=6&&far<=10;
+    const hole=side===6&&far===10,corner=side===far&&(side===6||far===10);
+    const center=i===8&&j===8;
+    const kind=!inside?'Outside':hole?'Hollow corner':corner?'Diagonal corner':side===6||far===10?'Open edge':'Interior';
+    const power={'Interior':'2/3','Diagonal corner':'2/9','Open edge':'1/3'}[kind];
+    const minimum=center?'3/8 + 1/(96e)':i===1&&j===1?'5/256':hole?'3/8':'about '+value(i/16,j/16).toFixed(7);
+    put('position',center?'Both cuts at one half':kind+' · ('+String(fraction(i,16))+', '+String(fraction(j,16))+')');
+    put('answer',(power?'One page. ':'Many pages. ')+'The minimum is '+minimum+'. '+
+      (power?'The uniform error has exponent '+power+'.':'Exact equality still leaves a choice.'));
+    put('marginNote',!power?(hole?'Every legal page has to fill this entire smaller group. That leaves no test of the rest of the page.':'A second page can change near a diagonal corner while leaving this test unchanged. At a margin the entry is fixed already.'):
+      'At this fixed '+kind.toLowerCase()+' point the worst global error has order ε^('+power+'). '+(power==='2/3'?'Dividing the tolerance by eight divides the power by four.':power==='1/3'?'Dividing the tolerance by eight divides the power by two.':'Dividing the tolerance by 512 divides the power by four.')+' The theorem gives orders, not exact error bars.');
+    const paper='#112f40',light='#f8f4ea',mint='#a2ead5',gold='#ffcd75';
+    let s=`<rect x="28" y="12" width="176" height="176" fill="#193e50" stroke="#89acb7"/>`;
+    for(let a=1;a<16;a++) {
+      const c=a%4?'#254a59':'#447081';
+      s+=line(28+11*a,12,28+11*a,188,c)+line(28,12+11*a,204,12+11*a,c);
+    }
+    for(let a=0;a<=16;a+=4) s+=mark(28+11*a,204,a,light)+mark(19,192-11*a,a,light,'end');
+    s+=line(28,188,204,12,'#86aab1',1,'3 5');
+    s+=line(138,78,215,51,'#a2c7c9',1,'4 4')+line(138,122,215,140,'#a2c7c9',1,'4 4');
+    s+=mark(292,22,'Central square',light,'middle',13)+mark(292,189,'6/16 to 10/16',light);
+    for (const [x,y,h] of [[94,78,44],[240,42,104]]) {
+      s+=`<rect x="${x}" y="${y}" width="${h}" height="${h}" fill="#155d60" stroke="${mint}" stroke-width="2"/>`;
+      for(let a=1;a<4;a++)s+=line(x+h*a/4,y,x+h*a/4,y+h,'#428586')+line(x,y+h*a/4,x+h,y+h*a/4,'#428586');
+      s+=dot(x,y,4,paper,light,1.8)+dot(x+h,y+h,4,paper,light,1.8)+dot(x,y+h,3.8,mint)+dot(x+h,y,3.8,mint);
+    }
+    for (let a=6;a<=10;a+=2) s+=mark(240+26*(a-6),164,a,light)+mark(230,150-26*(a-6),a,light,'end');
+    const sel=(x,y)=>dot(x,y,8,'none',gold,2.4)+dot(x,y,1.7,gold);
+    if(inside)s+=sel(240+26*(i-6),146-26*(j-6));
+    s+=sel(28+11*i,188-11*j);
+    drawing('map',`Cuts ${i} and ${j} in sixteenths. ${kind}. ${power?'One page, exponent '+power:'Many sharp pages'}. The central square covers six through ten in both directions except the two crossed corners.`,s);
+  }
+
+  function carry() {
+    const i=integer('px',6,10), j=integer('py',6,10), d=integer('surplus',0,99);
+    if (!Number.isFinite(i+j+d))return bad('Use cuts from 6 through 10 and a whole excess from 0 through 99.','carried',['travel']);
+    const x=58+(i-6)*48,y=212-(j-6)*48;
+    const X=i<8?250:58,Y=j<8?20:212;
+    const p=fraction(2,2+Math.abs(i-8)),q=fraction(2,2+Math.abs(j-8));
+    const one=mul(d,p),two=mul(one,q),blocked=Math.abs(i-j)===4;
+    put('carried',blocked&&d>0?'Impossible. At this hollow corner the smaller margin is full. The excess must be zero.':
+      `${d} × ${p} = ${one} on the middle column. Then ${one} × ${q} = ${two} at the center. These are lower bounds.`,blocked&&d>0);
+    let s=`<rect x="58" y="20" width="192" height="192" fill="#e7f1f1" stroke="${navy}"/>`;
+    for(let k=0;k<5;k++){
+      if(k>0&&k<4)s+=line(58+k*48,20,58+k*48,212)+line(58,20+k*48,250,20+k*48);
+      s+=mark(58+k*48,232,k+6)+mark(45,216-k*48,k+6,navy,'end');
+    }
+    if(i!==8)s+=line(x,y,X,y,navy,3);
+    if(j!==8)s+=line(154,y,154,Y,red,3,'6 3');
+    s+=dot(58,20,5,'white',navy,2)+dot(250,212,5,'white',navy,2);
+    const stops=new Map();
+    for (const [a,b,name] of [[x,y,'P'],[154,y,'A'],[154,116,'O']]){
+      const key=[a,b].join(',');
+      stops.set(key,[...(stops.get(key)||[]),name]);
+    }
+    for (const [coord,names] of stops) {
+      const [a,b]=coord.split(',').map(Number);
+      const ink=names.includes('P')?red:navy;
+      const vertical=a===154&&j!==8;
+      s+=dot(a,b,4,ink)+mark(vertical?a+10:a,vertical?b-9:b-10,names.join('/'),ink,vertical?'start':'middle',13);
+    }
+    drawing('travel',`From P at (${i}, ${j}) in sixteenths move horizontally to A, then vertically to O at (8, 8). The two weights are ${p} and ${q}.`,s);
+  }
+  function chords() {
+    const a=integer('sTop',1,12),b=integer('sBot',2,24),n=integer('visits',1,10);
+    if (!Number.isFinite(a+b+n)||2*a>b) return bad('Use a numerator from 1 to 12, denominator from 2 to 24, s at most 1/2, and 1 to 10 contacts.','price',['chord','turns','chordMath']);
+    const s=fraction(a,b),t=sq(s),unit=sq(t),rows=[];
+    let p=fraction(0),m=p,base,last,height;
+    for (let k=1;k<=n;k++) {
+      const q=mul(s,fraction(k,n));
+      last=sq(p);
+      base=sub(last,mul(sub(p,sq(q)),m));
+      m=div(sub(sq(q),base),sub(q,last));
+      height=sub(sq(q),mul(sub(q,sq(q)),m));
+      rows.push([q,base,m,height]);
+      p=q;
+    }
+    table('turns',['Mark q','Base height','Slope','Value at q²'],rows,'Raw probabilities and slopes before rescaling');
+    const d=div(height,unit),exact=div(sub(div(4,s),1),3),pay=div(1,s),start=div(base,unit);
+    const weight=div(sub(t,last),sub(s,last));
+    put('price',`At t = ${t}, one unit is ${unit}. One contact forces ${pay} units. With ${n} we get ${d}. The exact minimum is ${exact} units.`);
+    put('chordMath',`On the last line the endpoints have ${start} and ${div(t,unit)} units. Use fraction ${weight} of the rise to get ${d}. The remaining gap is ${sub(exact,d)} units.`);
+    const x=z=>32+Number(div(z,s))*262, y=z=>190-Number(div(z,t))*165;
+    let svg=line(32,190,306,190,navy)+line(32,190,32,13,navy)+line(x(last),y(base),294,25,navy,2.5);
+    const xs=x(t);
+    svg+=line(xs,190,xs,y(height),red,1.4,'3 4')+dot(x(last),y(base),3,navy)+dot(294,25,3,navy);
+    const yy=y(mul(exact,unit));
+    svg+=dot(xs,y(height),4,red)+`<path d="M${xs} ${yy-6}l6 6 -6 6 -6 -6z" fill="none" stroke="${teal}" stroke-width="2"/>`;
+    svg+=mark(294,14,'Contact',navy)+mark(xs+9,Math.min(177,y(height)+16),'Target',red,'start')+mark(28,207,'0')+
+      mark(294,207,'s')+mark(xs,207,'t',red,'middle',11)+mark(16,30,'t');
+    drawing('chord',`Last line starts at (${last}, ${base}) and ends at (${s}, ${t}). At ${t} the lower bound is ${height}, compared with the exact ${mul(exact,unit)}.`,svg);
+  }
+
+  function pulse(h,mode) {
+    const r=fraction(1,256), p=mode?mul(r,cube(h)):h;
+    let a=r,b=mul(3,r),c=mul(6,r);
+    if (mode) {
+      a=mul(r,add(fraction(1,8),div(p,2),div(mul(2,sq(p)),3)));
+      const d=mul(r,h,add(1,mul(2,p))), f=mul(2,r,sq(h));
+      b=add(mul(3,a),d);
+      c=add(mul(6,a),mul(3,d),f);
+    }
+    const data=(t,A,B,C)=>[mul(cube(t),A),div(mul(sq(t),sub(mul(3,A),B)),2),mul(t,add(mul(3,sub(A,B)),C))];
+    const first=mode?data(p,fraction(2,3),0,0):data(p,a,b,c);
+    const last=data(h,a,b,c);
+    const [l,u,v]=first, [L,U,V]=last;
+    if (sub(v,V).n||add(u,U,div(v,4)).n||sub(add(l,div(u,4)),add(L,div(U,4))).n)
+      throw Error('End equations disagree');
+    const cost=mode===1?add(l,div(u,8)):l;
+    const f=div(add(a,div(b,2),div(c,4)),8), k=div(add(mul(3,a),b,div(c,4)),4);
+    const distant=add(mul(cube(h),f),div(mul(sq(h),k),16));
+    if(!le(distant,fraction(5,96)))throw Error('Witness fell beyond the protected part of the section');
+    return {h,p,cost,distant,first,last};
+  }
+  function rates() {
+    const mode=integer('style',0,2),h=fraction(1,2**integer('width',3,7));
+    const first=pulse(h,mode),second=pulse(div(h,2),mode);
+    const [power,rate]=[['h³','2/3'],['h⁶','1/3'],['h⁹','2/9']][mode];
+    put('rateOut',`The observed excess is of order ${power}. The remote excess is of order h². The resulting exponent is ${rate}.`);
+    put('join',`At h = ${h} the lower width is ${first.p}. All three matching equations hold exactly. After halving h the observed excess falls by a factor of about ${Number(div(first.cost,second.cost)).toFixed(3)}.`);
+    table('rateTable',['Width','Observed','Remote'],[first,second].map(v=>[v.h,sci(v.cost),sci(v.distant)]),'Excesses, rounded');
+    table('seam',['Quantity','Lower','Upper'],['λ','U','V','Excess'].map((key,i)=>
+      [key,i===3?first.cost:first.first[i],i===3?first.distant:first.last[i]]),'Join data and observed versus remote excess in scaled units');
+  }
+  // Compute a downward or upward multiple of 1/n by comparing j/n with
+  // min(v,(u+v/3)√v−uv/3). Both sides are nonnegative before squaring.
+  function sample(v,u,n,up) {
+    const square=mul(v,sq(add(u,div(v,3))));
+    const check=j=>{
+      const x=fraction(j,n);
+      const a=sub(v,x).n, b=sub(square,sq(add(x,div(mul(u,v),3)))).n;
+      return a<0n||b<0n ? -1 : a===0n||b===0n ? 0 : 1;
+    };
+    let lo=0, hi=n+1;
+    while(lo+1<hi) {
+      const mid=Math.floor((lo+hi)/2);
+      if(check(mid)<0) hi=mid; else lo=mid;
+    }
+    return fraction(lo+Number(up&&check(lo)>0),n);
+  }
+  function search(){
+    const z=fraction(integer('place',1,4),16), den=integer('den',252,65532);
+    const up=integer('direction',0,1)===1, n=integer('steps',1,10);
+    if(!Number.isFinite(n))return bad('Enter one through ten complete steps.','certificate',['decision','rule','readbacks']);
+    const e=fraction(1,den), trueGap=sub(z,sq(z)), trace=[];
+    let a=fraction(0),b=z;
+    for(let k=1;k<=n;k++){
+      const t=div(add(a,b),2),v=sub(z,t);
+      const l=sample(v,z,den,up),r=sample(z,add(z,t),den,up);
+      const left=sub(v,l),right=sub(z,r);
+      const pass=le(left,e)||le(right,e);
+      if(pass)b=t;else a=t;
+      trace.push([t,l,r,pass?'Accept':'Reject',a,b]);
+      if(k===n)put('decision',`Step ${k} at length ${t}. Left shortfall ${v} − ${l} = ${left}. Right shortfall ${z} − ${r} = ${right}. ${pass?'Accept':'Reject'} at ε = ${e}.`);
+    }
+    // All choices have den = m² − 4, giving an exact rational padding.
+    const pad=fraction(1,Math.sqrt(den+4)-2), lo=sub(sub(z,b),pad), hi=sub(z,a);
+    put('certificate',`With ${2*n} readings the ceiling lies in [${lo}, ${hi}]. The midpoint estimate is ${div(add(lo,hi),2)}. Check against z² = ${sq(z)}.`);
+    put('rule',`The final ends are a = ${a}, b = ${b}. The accepted end ${le(trueGap,b)?'reaches or exceeds':'falls short of'} the true length ${trueGap}. Add ${pad} to b before subtracting it from z.`);
+    table('readbacks',['t','Left','Right','Action','a','b'],trace,'Two readings, then the new ends');
+  }
+
+  function sweep(row) {
+    return row.map((v,i)=>{
+      let best=v;
+      for(let a=0;a<i;a++)for(let b=i+1;b<row.length;b++) {
+        const chord=div(add(mul(b-i,row[a]),mul(i-a,row[b])),b-a);
+        best=max(best,chord);
+      }
+      return best;
+    });
+  }
+  const transpose=a=>a[0].map((_,i)=>a.map(row=>row[i]));
+  function grids() {
+    const d=cleanData.map((_,i)=>{const x=get('g'+i).value;return /^-?\d+$/.test(x)?Number(x):NaN;});
+    if (d.some(x=>!Number.isInteger(x)||x< -16||x>80))return bad('Fill each reading with an integer between −16 and 80.','gridOut',['grids','firstRow','allocation']);
+    const error=Math.max(...d.map((x,i)=>Math.abs(x-cleanData[i])));
+    const start=d.map((_,j)=>d.map((_,i)=>{
+      const lo=Math.min(i,j),hi=Math.max(i,j);
+      let gap=-Infinity;
+      for(let k=lo;k<=hi;k++)gap=Math.max(gap,16*k-d[k]);
+      return fraction(Math.min(16*lo,16*hi-gap));
+    }));
+    const rows=start.map(sweep), cols=transpose(transpose(rows).map(sweep));
+    const sigma=cols.reduce((s,r)=>sweep(r).reduce((a,v,i)=>max(a,sub(v,r[i])),s),fraction(0));
+    const mass=add(start[1][1],start[2][2],mul(-1,start[1][2]),mul(-1,start[2][1]));
+    const names=['Raw','After rows','After columns'];
+    get('grids').replaceChildren();
+    [start,rows,cols].forEach((a,i)=>{
+      const box=document.createElement('div');
+      box.id='grid'+i;
+      get('grids').appendChild(box);
+      table(box.id,['y / x','¼','½','¾'],a.slice(1,4).map((r,k)=>[['¼','½','¾'][k],...r.slice(1,4)]),names[i]+' · units of 1/64');
+    });
+    const value=div(cols[2][2],64), bound=fraction(error+8,64);
+    const addOn=le(sigma,12)?div(sigma,16):fraction(3,4);
+    put('gridOut',`Raw central rectangle mass ${div(mass,64)}. Origin after the sweeps ${div(cols[0][0],64)}. Center ${value}. Defect σ = ${div(sigma,64)}. At the center the enclosure is [${sub(value,bound)}, ${add(value,bound,addOn)}].`,cols[0][0].n!==0n);
+    put('firstRow',`Middle row in units of 1/64. Start with [${start[2].join(', ')}]. After the upper chords [${rows[2].join(', ')}]. The data error allowance is ${fraction(error,64)}, plus a mesh allowance of 1/8.`);
+    const slopes=[0,...d.slice(1).map((v,i)=>v-d[i]),32];
+    const allocation=d.slice(1).map((_,i)=>1+Math.floor(Math.max(0,slopes[i+2]-slopes[i]-4*error)/4));
+    if (error>8) return put('allocation','The data allowance exceeds 1/8. The two-batch guarantee does not apply.');
+    put('allocation',`The second batch splits the four cells into ${allocation.join(', ')} pieces, with ${allocation.reduce((x,y)=>x+y-1,0)} new readings altogether. This shows the plan before any second answers.`);
+  }
+  function prices() {
+    const [a,b]=['sixCost','fourCost'].map(id=>get(id).valueAsNumber);
+    if (![a,b].every(x=>Number.isInteger(2*x)&&x>=0&&x<=15))
+      return bad('Enter increases from 0 to 15 in half units.','bill',['balance','exchange']);
+    const sum=a+b,mass=sum-15,u=a+1,v=b+16,ok=mass>=0;
+    const verdict=(ok?'Attainable.':'Impossible.')+' Entries '+u+' and '+v+'. Mass '+mass+'. Total increase '+sum+'. Larger increase '+Math.max(a,b)+'.';
+    const tail=!ok?' A square cannot have negative mass.':a===7.5&&b===7.5?' This minimizes the larger increase.':mass===0?' This minimizes the sum.':' You can lower the sum by '+mass+' units.';
+    put('bill',verdict+tail,!ok);
+    const intervals=(a===15?'Skip the first exchange. Exchange the halves of ':'Exchange the halves of ['+u+', '+(32-u)+'] and ')+'['+v+', '+(128-v)+']';
+    put('exchange',ok?intervals+' by translation. Keep all other ranks fixed on the scale from 0 to 256.':'The proposed intervals overlap by '+(-mass)+' units. Add at least that much between the two increases.');
+    const x=66+12*a,y=211-12*b;
+    let picture='<path d="M66 31 H246 V211 Z" fill="#e3efef"/>'+line(66,31,246,31)+line(246,31,246,211)+line(66,21,66,211,navy)+line(66,211,258,211,navy);
+    picture+=mark(66,14,'Extra at 1/4',navy,'start',13)+mark(156,252,'Extra at 1/16',navy,'middle',13);
+    for(const t of [0,7.5,15]) picture+=mark(66+12*t,230,t)+mark(55,215-12*t,t,navy,'end');
+    picture+=line(66,31,246,211,navy,2.5)+line(66,y,x,y,red,1.4,'4 3')+line(x,211,x,y,red,1.4,'4 3');
+    picture+=dot(66,31,3,navy)+dot(246,211,3,navy)+dot(x,y,6,ok?teal:red,'white',1.5);
+    drawing('balance','Extra at a sixteenth '+a+', extra at a quarter '+b+'. '+verdict,picture);
+  }
+  function draw() {map();carry();chords();rates();search();grids();prices();}
+  const setGrid=values=>Object.fromEntries(values.map((x,i)=>['g'+i,x]));
+  const cases={
+    sixteenth:{cutX:1,cutY:1},edge:{cutX:6,cutY:8},solid:{cutX:6,cutY:6},hollow:{cutX:6,cutY:10},
+    quarter:{px:6,py:6,surplus:8},impossible:{px:6,py:10,surplus:1},nine:{px:7,py:9,surplus:9},
+    first:{sTop:1,sBot:4,visits:1},second:{sTop:1,sBot:4,visits:2},changed:{sTop:1,sBot:2,visits:2},
+    start:{steps:1},short:{steps:10,place:4,den:4092,direction:0},
+    noExtra:{sixCost:0,fourCost:0},keepOne:{sixCost:0,fourCost:15},keepOther:{sixCost:15,fourCost:0},shareBoth:{sixCost:7.5,fourCost:7.5},
+    clean:setGrid(cleanData),noisy:setGrid([0,5,16,36,64]),break:setGrid(cleanData.map(v=>v-8))
+  };
+  for(const [id,state] of Object.entries(cases))get(id).addEventListener('click',()=>change(state));
+  get('advance').addEventListener('click',()=>change({steps:Math.min(10,(integer('steps',1,10)||0)+1)}));
+  for (const field of fields) {
+    field.addEventListener("input", draw);
+    field.addEventListener("change", () => { draw(); keep(); });
+  }
+  for (const button of document.querySelectorAll("[data-reset]"))
+    button.addEventListener("click", () => change(defaults));
+  window.addEventListener("popstate", e => {
+    if (e.state) restore(e.state);
+    else history.replaceState(snapshot(), "", location.href);
+  });
+  addEventListener("pageshow", () => restore(history.state ?? defaults));
+  if (history.state) restore(history.state);
+  else {
+    restore(defaults);
+    history.replaceState(defaults, "", location.href);
+  }
+  document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

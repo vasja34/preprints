@@ -1,0 +1,1 @@
+const cleanData = [0, 4, 16, 36, 64];

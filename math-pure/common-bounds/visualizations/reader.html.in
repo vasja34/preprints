@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Five in 256 Still Leaves a Choice · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="common-bounds-companion.pdf">Companion <span>PDF</span></a>
+   <a href="common-bounds.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="One entry"><span aria-hidden="true">01</span><b>One entry</b></a>
+ <a href="#carry" title="Two moves"><span aria-hidden="true">02</span><b>Two moves</b></a>
+ <a href="#contacts" title="Five in 256"><span aria-hidden="true">03</span><b>Five in 256</b></a>
+ <a href="#rates" title="Three rates"><span aria-hidden="true">04</span><b>Three rates</b></a>
+ <a href="#inverse" title="Read back"><span aria-hidden="true">05</span><b>Read back</b></a>
+ <a href="#grid" title="Noisy grid"><span aria-hidden="true">06</span><b>Noisy grid</b></a>
+ <a href="#prices" title="Two bounds"><span aria-hidden="true">07</span><b>Two bounds</b></a>
+ <a href="#scope" title="Limits"><span aria-hidden="true">08</span><b>Limits</b></a>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">01 · A missing list of names</p>
+   <h1 id="title">One entry can fix the whole page</h1>
+   <p class="standfirst">The same runners enter two races. Their names disappear from both lists. You need one page of probabilities high enough to cover every possible pairing that obeys the rule below.</p>
+   <p>Take the first half of each list. Your page assigns the smallest possible chance of making both cuts. Could a second legal page tie you here and disagree anywhere else?</p>
+   <p class="guide-note">Predict first. Move both cuts from one half to one sixteenth. Each time assume the entry is as small as the two duties below allow.</p>
+   <div class="paths-in"><a href="#carry">Try two straight lines</a><a href="#contacts">Find the five in 256</a><a href="#prices">Keep two promises</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Check whether the sharp probability at two rank cuts determines the page">
+   <p class="cap" id="position">Both cuts at one half</p>
+   <svg class="figure" id="map" viewBox="0 0 356 212" role="img" aria-label="Cuts 8 and 8 in sixteenths. Interior. One page, exponent 2/3. The central square covers six through ten in both directions except the two crossed corners."><rect x="28" y="12" width="176" height="176" fill="#193e50" stroke="#89acb7"></rect><path d="M39 12 L39 188" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M28 23 L204 23" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M50 12 L50 188" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M28 34 L204 34" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M61 12 L61 188" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M28 45 L204 45" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M72 12 L72 188" fill="none" stroke="#447081" stroke-width="1"></path><path d="M28 56 L204 56" fill="none" stroke="#447081" stroke-width="1"></path><path d="M83 12 L83 188" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M28 67 L204 67" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M94 12 L94 188" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M28 78 L204 78" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M105 12 L105 188" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M28 89 L204 89" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M116 12 L116 188" fill="none" stroke="#447081" stroke-width="1"></path><path d="M28 100 L204 100" fill="none" stroke="#447081" stroke-width="1"></path><path d="M127 12 L127 188" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M28 111 L204 111" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M138 12 L138 188" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M28 122 L204 122" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M149 12 L149 188" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M28 133 L204 133" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M160 12 L160 188" fill="none" stroke="#447081" stroke-width="1"></path><path d="M28 144 L204 144" fill="none" stroke="#447081" stroke-width="1"></path><path d="M171 12 L171 188" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M28 155 L204 155" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M182 12 L182 188" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M28 166 L204 166" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M193 12 L193 188" fill="none" stroke="#254a59" stroke-width="1"></path><path d="M28 177 L204 177" fill="none" stroke="#254a59" stroke-width="1"></path><text x="28" y="204" font-size="12" text-anchor="middle" fill="#f8f4ea">0</text><text x="19" y="192" font-size="12" text-anchor="end" fill="#f8f4ea">0</text><text x="72" y="204" font-size="12" text-anchor="middle" fill="#f8f4ea">4</text><text x="19" y="148" font-size="12" text-anchor="end" fill="#f8f4ea">4</text><text x="116" y="204" font-size="12" text-anchor="middle" fill="#f8f4ea">8</text><text x="19" y="104" font-size="12" text-anchor="end" fill="#f8f4ea">8</text><text x="160" y="204" font-size="12" text-anchor="middle" fill="#f8f4ea">12</text><text x="19" y="60" font-size="12" text-anchor="end" fill="#f8f4ea">12</text><text x="204" y="204" font-size="12" text-anchor="middle" fill="#f8f4ea">16</text><text x="19" y="16" font-size="12" text-anchor="end" fill="#f8f4ea">16</text><path d="M28 188 L204 12" fill="none" stroke="#86aab1" stroke-width="1" stroke-dasharray="3 5"></path><path d="M138 78 L215 51" fill="none" stroke="#a2c7c9" stroke-width="1" stroke-dasharray="4 4"></path><path d="M138 122 L215 140" fill="none" stroke="#a2c7c9" stroke-width="1" stroke-dasharray="4 4"></path><text x="292" y="22" font-size="13" text-anchor="middle" fill="#f8f4ea">Central square</text><text x="292" y="189" font-size="12" text-anchor="middle" fill="#f8f4ea">6/16 to 10/16</text><rect x="94" y="78" width="44" height="44" fill="#155d60" stroke="#a2ead5" stroke-width="2"></rect><path d="M105 78 L105 122" fill="none" stroke="#428586" stroke-width="1"></path><path d="M94 89 L138 89" fill="none" stroke="#428586" stroke-width="1"></path><path d="M116 78 L116 122" fill="none" stroke="#428586" stroke-width="1"></path><path d="M94 100 L138 100" fill="none" stroke="#428586" stroke-width="1"></path><path d="M127 78 L127 122" fill="none" stroke="#428586" stroke-width="1"></path><path d="M94 111 L138 111" fill="none" stroke="#428586" stroke-width="1"></path><circle cx="94" cy="78" r="4" fill="#112f40" stroke="#f8f4ea" stroke-width="1.8"></circle><circle cx="138" cy="122" r="4" fill="#112f40" stroke="#f8f4ea" stroke-width="1.8"></circle><circle cx="94" cy="122" r="3.8" fill="#a2ead5" stroke="#a2ead5" stroke-width="1"></circle><circle cx="138" cy="78" r="3.8" fill="#a2ead5" stroke="#a2ead5" stroke-width="1"></circle><rect x="240" y="42" width="104" height="104" fill="#155d60" stroke="#a2ead5" stroke-width="2"></rect><path d="M266 42 L266 146" fill="none" stroke="#428586" stroke-width="1"></path><path d="M240 68 L344 68" fill="none" stroke="#428586" stroke-width="1"></path><path d="M292 42 L292 146" fill="none" stroke="#428586" stroke-width="1"></path><path d="M240 94 L344 94" fill="none" stroke="#428586" stroke-width="1"></path><path d="M318 42 L318 146" fill="none" stroke="#428586" stroke-width="1"></path><path d="M240 120 L344 120" fill="none" stroke="#428586" stroke-width="1"></path><circle cx="240" cy="42" r="4" fill="#112f40" stroke="#f8f4ea" stroke-width="1.8"></circle><circle cx="344" cy="146" r="4" fill="#112f40" stroke="#f8f4ea" stroke-width="1.8"></circle><circle cx="240" cy="146" r="3.8" fill="#a2ead5" stroke="#a2ead5" stroke-width="1"></circle><circle cx="344" cy="42" r="3.8" fill="#a2ead5" stroke="#a2ead5" stroke-width="1"></circle><text x="240" y="164" font-size="12" text-anchor="middle" fill="#f8f4ea">6</text><text x="230" y="150" font-size="12" text-anchor="end" fill="#f8f4ea">6</text><text x="292" y="164" font-size="12" text-anchor="middle" fill="#f8f4ea">8</text><text x="230" y="98" font-size="12" text-anchor="end" fill="#f8f4ea">8</text><text x="344" y="164" font-size="12" text-anchor="middle" fill="#f8f4ea">10</text><text x="230" y="46" font-size="12" text-anchor="end" fill="#f8f4ea">10</text><circle cx="292" cy="94" r="8" fill="none" stroke="#ffcd75" stroke-width="2.4"></circle><circle cx="292" cy="94" r="1.7" fill="#ffcd75" stroke="#ffcd75" stroke-width="1"></circle><circle cx="116" cy="100" r="8" fill="none" stroke="#ffcd75" stroke-width="2.4"></circle><circle cx="116" cy="100" r="1.7" fill="#ffcd75" stroke="#ffcd75" stroke-width="1"></circle></svg>
+   <p class="legend">The gold ring marks your test. The shaded square includes its sides. The two hollow corners are excluded. Grid spacing is one sixteenth.</p>
+   <div class="live cut-fields">
+    <label>First cut / 16<input id="cutX" type="number" inputmode="numeric" min="0" max="16" step="1" value="8"></label>
+    <label>Second cut / 16<input id="cutY" type="number" inputmode="numeric" min="0" max="16" step="1" value="8"></label>
+    <button type="button" class="primary" id="sixteenth">Try 1/16</button>
+   </div>
+   <div class="live actions">
+    <button type="button" id="edge">Edge</button><button type="button" id="solid">Solid corner</button><button type="button" id="hollow">Hollow corner</button><button type="button" data-reset>Reset all</button>
+   </div>
+   <p id="answer" class="output" role="status">One page. At the center the minimum is 3/8 + 1/(96e). The uniform error has exponent 2/3.</p>
+  </div>
+ </div>
+ <p class="fallback">Static edition. At the first sixteenth the answer is 5/256 and many pages tie. At the center only one does. The worked changes below can all be followed on paper.</p>
+ <div class="layout">
+  <div><h2>The rule for the lost pairings</h2>
+   <p>Work with continuous ranks from zero to one. A cut at x takes the first fraction x of a list. For every t, the chance of being in the first fraction t of both lists is at most t². The rules apply to the entire lists, even when you move just one test.</p></div>
+  <div><h2>Two duties for your page</h2>
+   <p>Write a legal joint distribution with uniform ranks. It must cover every allowed pairing at every pair of cuts, including unequal cuts. And equal steps in either cut must add successively no more probability, holding the other cut fixed. This is the straight-line rule.</p></div>
+ </div>
+ <p class="proof">A <strong>sharp</strong> entry is the smallest possible one among all pages with both duties. Sharpness at (8,8) in sixteenths fixes the whole upper page. Sharpness at (1,1) leaves many choices. Neither test recovers the lost names.</p>
+ <p id="marginNote">A fixed identifying cut also controls error. An exponent of 2/3 means that reducing the tolerance by a factor of eight reduces the small-error power by a factor of four.</p>
+ <p class="dest"><a href="common-bounds-companion.pdf#page=6">Organizer experiment</a> · <a href="common-bounds.pdf#page=16">All cuts and three rates</a></p>
+</section>
+<section id="carry" tabindex="-1">
+ <p class="kicker">02 · Send an excess to the center</p>
+ <h2>Two moves explain the central square</h2>
+ <div class="layout"><div>
+  <p>Call the least upper page G. On the small square every row and column of G is straight. Subtract it from any legal upper page B. What remains, D, is nonnegative and stays above every horizontal and vertical chord. Assume P has nine extra units. How many must reach the center?</p>
+  <div class="controls live">
+   <label>P first / 16<input id="px" type="number" inputmode="numeric" min="6" max="10" value="7"></label>
+   <label>P second / 16<input id="py" type="number" inputmode="numeric" min="6" max="10" value="9"></label>
+   <label>Extra units<input id="surplus" type="number" inputmode="numeric" min="0" max="99" value="9"></label>
+  </div>
+  <div class="live"><button type="button" id="quarter">Worst fraction</button><button type="button" id="impossible">Try a hollow corner</button><button type="button" id="nine">Start with nine</button></div>
+  <p class="reading" role="status" id="carried">9 × 2/3 = 6 on the middle column. Then 6 × 2/3 = 4 at the center.</p>
+ </div><figure class="graphic"><svg class="figure" id="travel" viewBox="0 0 310 245" role="img" aria-label="From P at (7, 9) in sixteenths move horizontally to A, then vertically to O at (8, 8). The two weights are 2/3 and 2/3."><rect x="58" y="20" width="192" height="192" fill="#e7f1f1" stroke="#184e70"></rect><text x="58" y="232" font-size="12" text-anchor="middle" fill="#192b36">6</text><text x="45" y="216" font-size="12" text-anchor="end" fill="#184e70">6</text><path d="M106 20 L106 212" fill="none" stroke="#c6d2d5" stroke-width="1"></path><path d="M58 68 L250 68" fill="none" stroke="#c6d2d5" stroke-width="1"></path><text x="106" y="232" font-size="12" text-anchor="middle" fill="#192b36">7</text><text x="45" y="168" font-size="12" text-anchor="end" fill="#184e70">7</text><path d="M154 20 L154 212" fill="none" stroke="#c6d2d5" stroke-width="1"></path><path d="M58 116 L250 116" fill="none" stroke="#c6d2d5" stroke-width="1"></path><text x="154" y="232" font-size="12" text-anchor="middle" fill="#192b36">8</text><text x="45" y="120" font-size="12" text-anchor="end" fill="#184e70">8</text><path d="M202 20 L202 212" fill="none" stroke="#c6d2d5" stroke-width="1"></path><path d="M58 164 L250 164" fill="none" stroke="#c6d2d5" stroke-width="1"></path><text x="202" y="232" font-size="12" text-anchor="middle" fill="#192b36">9</text><text x="45" y="72" font-size="12" text-anchor="end" fill="#184e70">9</text><text x="250" y="232" font-size="12" text-anchor="middle" fill="#192b36">10</text><text x="45" y="24" font-size="12" text-anchor="end" fill="#184e70">10</text><path d="M106 68 L250 68" fill="none" stroke="#184e70" stroke-width="3"></path><path d="M154 68 L154 212" fill="none" stroke="#953e2b" stroke-width="3" stroke-dasharray="6 3"></path><circle cx="58" cy="20" r="5" fill="white" stroke="#184e70" stroke-width="2"></circle><circle cx="250" cy="212" r="5" fill="white" stroke="#184e70" stroke-width="2"></circle><circle cx="106" cy="68" r="4" fill="#953e2b" stroke="#953e2b" stroke-width="1"></circle><text x="106" y="58" font-size="13" text-anchor="middle" fill="#953e2b">P</text><circle cx="154" cy="68" r="4" fill="#184e70" stroke="#184e70" stroke-width="1"></circle><text x="164" y="59" font-size="13" text-anchor="start" fill="#184e70">A</text><circle cx="154" cy="116" r="4" fill="#184e70" stroke="#184e70" stroke-width="1"></circle><text x="164" y="107" font-size="13" text-anchor="start" fill="#184e70">O</text></svg><figcaption class="legend">First move horizontally, then vertically. Use zero as the lower bound at each distant endpoint. Coincident stops are shown together.</figcaption></figure></div>
+ <p>By hand, start at (7,9) and go from 7 toward 10 to reach 8, one third of the way. Then go from 9 toward 6 to reach 8. At least two thirds of the starting height survives each move. From any start in the square at least a quarter survives. If the center is sharp, every extra amount there must be zero, so the whole square agrees.</p>
+ <p>This is a conditional inequality in any common units. We are not constructing a page with an arbitrary excess. At a hollow corner even a tiny positive excess would exceed the smaller group. To go beyond the square the proof uses slopes at the diagonal.</p>
+ <p class="dest"><a href="common-bounds.pdf#page=19">How a value propagates</a> · <a href="common-bounds-companion.pdf#page=6">Follow the two moves</a></p>
+</section>
+<section id="contacts" tabindex="-1">
+ <p class="kicker">03 · The cost of the two duties</p>
+ <h2>Why four in 256 falls short</h2>
+ <div class="layout"><div>
+  <p>Choose s up to a half. Ask for the entry at two equal cuts t = s². Use t² as one unit. Some input fills the whole smaller group at (s, s²). A point like this is called a contact. Draw the line from zero to that height. Now use another contact to lift its left end.</p>
+  <div class="controls live">
+   <label>s numerator<input id="sTop" type="number" inputmode="numeric" min="1" max="12" value="1"></label>
+   <label>Denominator<input id="sBot" type="number" inputmode="numeric" min="2" max="24" value="4"></label>
+   <label>Contacts<input id="visits" type="number" inputmode="numeric" min="1" max="10" value="2"></label>
+  </div>
+  <div class="live"><button type="button" id="first">One contact</button><button type="button" id="second">Two contacts</button><button type="button" id="changed">Try the first quarter</button></div>
+  <p class="reading" role="status" id="price">At 1/16 the first contact forces 4 units. Two force 24/5. The exact least entry is 5 units.</p>
+ </div><figure class="graphic"><svg class="figure" id="chord" viewBox="0 0 330 218" role="img" aria-label="Last line starts at (1/64, 1/128) and ends at (1/4, 1/16). At 1/16 the lower bound is 3/160, compared with the exact 5/256."><path d="M32 190 L306 190" fill="none" stroke="#184e70" stroke-width="1"></path><path d="M32 190 L32 13" fill="none" stroke="#184e70" stroke-width="1"></path><path d="M48.375 169.375 L294 25" fill="none" stroke="#184e70" stroke-width="2.5"></path><path d="M97.5 190 L97.5 140.5" fill="none" stroke="#953e2b" stroke-width="1.4" stroke-dasharray="3 4"></path><circle cx="48.375" cy="169.375" r="3" fill="#184e70" stroke="#184e70" stroke-width="1"></circle><circle cx="294" cy="25" r="3" fill="#184e70" stroke="#184e70" stroke-width="1"></circle><circle cx="97.5" cy="140.5" r="4" fill="#953e2b" stroke="#953e2b" stroke-width="1"></circle><path d="M97.5 132.4375l6 6 -6 6 -6 -6z" fill="none" stroke="#116660" stroke-width="2"></path><text x="294" y="14" font-size="12" text-anchor="middle" fill="#184e70">Contact</text><text x="106.5" y="156.5" font-size="12" text-anchor="start" fill="#953e2b">Target</text><text x="28" y="207" font-size="12" text-anchor="middle" fill="#192b36">0</text><text x="294" y="207" font-size="12" text-anchor="middle" fill="#192b36">s</text><text x="97.5" y="207" font-size="11" text-anchor="middle" fill="#953e2b">t</text><text x="16" y="30" font-size="12" text-anchor="middle" fill="#192b36">t</text></svg><figcaption class="legend">The last row, from the previous base to the contact. The dot marks the target. The diamond gives the exact solution. Distances are scaled to the current cuts.</figcaption></figure></div>
+ <p id="chordMath">At s = 1/4 the second contact puts at least 2 units at the new base. The target is one fifth of the way to 16 units. We obtain 2 + (16 − 2)/5 = 24/5.</p>
+ <p>Keep the whole previous line when you turn from a column to a row. For consecutive marks p, q from 0 to s the base is p² − (p − q²)·slope, using the preceding slope and starting at zero. Join this height at p² to height q² at q. Evaluate at q². The exact answer in our units is (4/s − 1)/3.</p>
+ <details><summary>Inspect all the turns</summary><div id="turns"><table><caption>Raw probabilities and slopes before rescaling</caption><thead><tr><th scope="col">Mark q</th><th scope="col">Base height</th><th scope="col">Slope</th><th scope="col">Value at q²</th></tr></thead><tbody><tr><td>1/8</td><td>0</td><td>1/8</td><td>1/512</td></tr><tr><td>1/4</td><td>1/128</td><td>7/30</td><td>3/160</td></tr></tbody></table></div></details>
+ <p class="dest"><a href="common-bounds-companion.pdf#page=3">Draw it by hand</a> · <a href="common-bounds.pdf#page=22">Recursion and error bound</a></p>
+</section>
+<section id="rates" tabindex="-1">
+ <p class="kicker">04 · How sharp are the exponents?</p>
+ <h2>A small change can travel a long way</h2>
+ <p>To test the global rates we need actual legal pages, including the part outside the central square. The paper builds two changes at opposite ends. They must agree on the middle square. Try halving their main width h. Which entry changes faster, the one we check or the distant one?</p>
+ <div class="layout"><div>
+  <div class="controls live"><label>Check this entry<select id="style"><option value="0">Center</option><option value="1">Left edge midpoint</option><option value="2">Lower diagonal corner</option></select></label>
+   <label>Main width<select id="width"><option value="3">1/8</option><option value="4">1/16</option><option value="5">1/32</option><option value="6">1/64</option><option value="7">1/128</option></select></label>
+  </div>
+  <p class="reading" role="status" id="rateOut">With matching ends the center costs order h³ and a remote reading changes by order h². This gives exponent 2/3.</p>
+  <p id="join">The two ends must agree on three numbers. Compare their changes of slope and height before trusting the example.</p>
+ </div><div class="inset">
+  <h3>Two widths, same test</h3>
+  <div id="rateTable"><table><caption>Excesses, rounded</caption><thead><tr><th scope="col">Width</th><th scope="col">Observed</th><th scope="col">Remote</th></tr></thead><tbody><tr><td>1/8</td><td>7.629 × 10⁻⁶</td><td>1.097 × 10⁻⁵</td></tr><tr><td>1/16</td><td>9.537 × 10⁻⁷</td><td>2.265 × 10⁻⁶</td></tr></tbody></table></div>
+  <p class="legend">Numbers in the table are divided by the common positive scale 2/(3e). For the remote reading take t = 3/8 − h/2 and reflect (t, t + 1/8) to (1 − t, 1 − t − 1/8). This need not be the largest error.</p>
+ </div></div>
+ <details><summary>Check the three matching equations in exact fractions</summary>
+  <p>In the paper’s notation H = 1/4. Each end supplies a height λ, half a derivative U and a slope change V at its join. The equations are V₋ = V₊, U₋ + U₊ + HV₋ = 0 and λ₋ + HU₋ = λ₊ + HU₊.</p>
+  <div id="seam"><table><caption>Join data and observed versus remote excess in scaled units</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Lower</th><th scope="col">Upper</th></tr></thead><tbody><tr><td>λ</td><td>1/131072</td><td>1/131072</td></tr><tr><td>U</td><td>0</td><td>0</td></tr><tr><td>V</td><td>0</td><td>0</td></tr><tr><td>Excess</td><td>1/131072</td><td>23/2097152</td></tr></tbody></table></div>
+ </details>
+ <p>When one width is h³/256, the corner sees its cube and an edge sees its square. The other end still shows a change of order h². Eliminating h gives 2/9 and 1/3. The article proves the upper bounds for every cover, including nonsymmetric ones.</p>
+ <p class="dest"><a href="common-bounds.pdf#page=21">How the polynomials are fitted</a> · <a href="common-bounds.pdf#page=19">Upper estimates on the strips</a></p>
+</section>
+<section id="inverse" tabindex="-1">
+ <p class="kicker">05 · From the cover back to the rule</p>
+ <h2>A hidden ceiling leaves a visible edge</h2>
+ <p>Suppose you can ask for entries of the least page with rounding error. Can you read off the original ceiling? At z = 1/16 the diagonal says 5/256. Follow the row leftward to the first point that fills the entire smaller group. This happens at 1/256. That is the number we want.</p>
+ <div class="layout"><div>
+  <p>Try lengths t from 0 to z. Ask about the two pairs (z − t, z) and (z, z + t). Accept a length when either answer falls short of the smaller cut by at most the allowance ε. Predict whether an accepted length could be too short.</p>
+  <div class="controls live">
+   <label>z<select id="place"><option value="1">1/16</option><option value="2">1/8</option><option value="3">3/16</option><option value="4" selected>1/4</option></select></label>
+   <label>ε<select id="den"><option value="252">1/252</option><option value="4092" selected>1/4092</option><option value="65532">1/65532</option></select></label>
+   <label>Round<select id="direction"><option value="0">Down</option><option value="1">Up</option></select></label>
+   <label>Steps<input type="number" inputmode="numeric" id="steps" min="1" max="10" value="10"></label>
+  </div>
+  <div class="live"><button type="button" id="start">First step</button><button type="button" id="advance">Next step</button><button type="button" id="short">Too short</button></div>
+  <p class="reading" id="certificate" role="status">After ten steps b = 767/4096 passes. The true length is 768/4096. The certified interval still contains 1/16.</p>
+ </div><div class="inset">
+  <h3>The last decision</h3>
+  <p id="decision">At z = 1/4 the left answer is 64/1023. The smaller cut is 257/4096. Their difference is within 1/4092, so accept.</p>
+  <p id="rule">At each midpoint acceptance moves the right end b. Rejection moves the left end a. The ceiling lies between z − b − 1/62 and z − a.</p>
+ </div></div>
+ <details><summary>Trace both readings at every step</summary><div id="readbacks"><table><caption>Two readings, then the new ends</caption><thead><tr><th scope="col">t</th><th scope="col">Left</th><th scope="col">Right</th><th scope="col">Action</th><th scope="col">a</th><th scope="col">b</th></tr></thead><tbody><tr><td>1/8</td><td>379/4092</td><td>809/4092</td><td>Reject</td><td>1/8</td><td>1/4</td></tr><tr><td>3/16</td><td>85/1364</td><td>229/1023</td><td>Accept</td><td>1/8</td><td>3/16</td></tr><tr><td>5/32</td><td>80/1023</td><td>863/4092</td><td>Reject</td><td>5/32</td><td>3/16</td></tr><tr><td>11/64</td><td>289/4092</td><td>889/4092</td><td>Reject</td><td>11/64</td><td>3/16</td></tr><tr><td>23/128</td><td>68/1023</td><td>301/1364</td><td>Reject</td><td>23/128</td><td>3/16</td></tr><tr><td>47/256</td><td>2/31</td><td>303/1364</td><td>Reject</td><td>47/256</td><td>3/16</td></tr><tr><td>95/512</td><td>65/1023</td><td>83/372</td><td>Reject</td><td>95/512</td><td>3/16</td></tr><tr><td>191/1024</td><td>257/4092</td><td>457/2046</td><td>Reject</td><td>191/1024</td><td>3/16</td></tr><tr><td>383/2048</td><td>64/1023</td><td>305/1364</td><td>Reject</td><td>383/2048</td><td>3/16</td></tr><tr><td>767/4096</td><td>64/1023</td><td>229/1023</td><td>Accept</td><td>383/2048</td><td>767/4096</td></tr></tbody></table></div></details>
+ <p>In this exercise the exact quadratic solution supplies the data. Each response is rounded to a multiple of ε. The search sees only those responses. An accepted length can fall below the true one by at most 2ε + √(4ε² + ε). A rejected length must be shorter than the truth. This is why the two ends have different corrections. The data generator uses the small cuts z ≤ 1/4. The guarantee applies to every convex ceiling and any z.</p>
+ <p class="dest"><a href="common-bounds.pdf#page=8">Run the reverse search</a> · <a href="common-bounds.pdf#page=11">Sharp inverse modulus</a> · <a href="common-bounds.pdf#page=12">Optimal reconstruction</a></p>
+</section>
+<section id="grid" tabindex="-1">
+ <p class="kicker">06 · From five readings to a page</p>
+ <h2>A stationary table can still miss the answer</h2>
+ <p>Start with the quadratic rule at quarters. Put the largest possible input entry at each crossing of the grid lines. Does this give a legal page? Now raise each row to its highest chords, then do the same to each column. Predict which entries change if you add just 1/64 to the reading at the first quarter.</p>
+ <div class="live controls"><label>At 0<input id="g0" type="number" step="1" min="-16" max="80" value="0"></label><label>At 1/4<input id="g1" type="number" step="1" min="-16" max="80" value="4"></label><label>At 1/2<input id="g2" type="number" step="1" min="-16" max="80" value="16"></label><label>At 3/4<input id="g3" type="number" step="1" min="-16" max="80" value="36"></label><label>At 1<input id="g4" type="number" step="1" min="-16" max="80" value="64"></label></div>
+ <div class="live actions"><button type="button" id="clean">Exact readings</button><button type="button" id="noisy">Raise one reading</button><button type="button" id="break">Shift all down</button><button type="button" data-reset>Reset all</button></div>
+ <p class="legend">Enter integers from −16 to 80 in units of 1/64. The five inputs are readings at 0, 1/4, 1/2, 3/4 and 1. The allowance is the largest departure from these known quadratic values.</p>
+ <div class="tables" id="grids"><div id="grid0"><table><caption>Raw · units of 1/64</caption><thead><tr><th scope="col">y / x</th><th scope="col">¼</th><th scope="col">½</th><th scope="col">¾</th></tr></thead><tbody><tr><td>¼</td><td>4</td><td>16</td><td>16</td></tr><tr><td>½</td><td>16</td><td>16</td><td>32</td></tr><tr><td>¾</td><td>16</td><td>32</td><td>36</td></tr></tbody></table></div><div id="grid1"><table><caption>After rows · units of 1/64</caption><thead><tr><th scope="col">y / x</th><th scope="col">¼</th><th scope="col">½</th><th scope="col">¾</th></tr></thead><tbody><tr><td>¼</td><td>8</td><td>16</td><td>16</td></tr><tr><td>½</td><td>16</td><td>24</td><td>32</td></tr><tr><td>¾</td><td>16</td><td>32</td><td>40</td></tr></tbody></table></div><div id="grid2"><table><caption>After columns · units of 1/64</caption><thead><tr><th scope="col">y / x</th><th scope="col">¼</th><th scope="col">½</th><th scope="col">¾</th></tr></thead><tbody><tr><td>¼</td><td>8</td><td>16</td><td>16</td></tr><tr><td>½</td><td>16</td><td>24</td><td>32</td></tr><tr><td>¾</td><td>16</td><td>32</td><td>40</td></tr></tbody></table></div></div>
+ <p class="reading" id="gridOut" role="status">The raw rectangle has mass −3/16. The next sweep adds zero. The center of the corrected table reads 3/8, with a remaining allowance of 1/8.</p>
+ <p id="firstRow">In the middle row, the chord across 16, 16, 32 replaces the middle 16 by 24. The first-quarter reading can rise by one unit and still yield the same corrected table.</p>
+ <p id="allocation">A second batch can use nearby changes of slope. For clean data the four cells receive 4, 5, 5 and 4 equal pieces.</p>
+ <details><summary>Rebuild a row and budget another batch</summary>
+  <p>For x ≤ y take the largest reported deficit t − reading(t) among sites t from x through y. Subtract that number from y. Cap the result at x. Use symmetry for x &gt; y. Each chord uses two original values in the current row. Once all rows have been replaced, start the columns. A final horizontal check gives the largest remaining increase σ.</p>
+  <p>Multiply successive differences of the five readings by four to get estimated slopes. Place 0 before them and 2 after them. In each cell subtract the previous slope and 16 times the allowance from the next slope. Replace negatives by zero, multiply by four, round down and add one. This gives the number of equal subintervals. Keep every old endpoint.</p>
+ </details>
+ <p>On clean data the true center exceeds 3/8 by 1/(96e). Subtract 1/8 from every input to see the origin stay negative. A certificate for approximation does not guarantee legal probability values in the computed table.</p>
+ <p class="dest"><a href="common-bounds.pdf#page=34">Printed grid</a> · <a href="common-bounds.pdf#page=5">Optimal sampling rates</a> · <a href="common-bounds-companion.pdf#page=5">The signed rectangle</a></p>
+</section>
+<section id="prices" tabindex="-1">
+ <p class="kicker">07 · Two bounds on one page</p>
+ <h2>Keeping both promises would give negative probability</h2>
+ <p>Keep the duty to cover every allowed pairing everywhere. Set aside both straight-line rules. In units of 1/256 the largest input entries at two sixteenth cuts and two quarter cuts are 1 and 16. Can you keep both? How little can you add in total?</p>
+ <div class="layout"><div>
+  <p>Each of the two mixed entries must be 16. Write u and v for your final entries. The square between the cuts has mass u + v − 32 in our units. Enter only the increases above 1 and 16.</p>
+  <div class="live controls">
+   <label>Extra at 1/16<input id="sixCost" type="number" inputmode="decimal" min="0" max="15" step="0.5" value="7.5"></label>
+   <label>Extra at 1/4<input id="fourCost" type="number" inputmode="decimal" min="0" max="15" step="0.5" value="7.5"></label>
+  </div>
+  <div class="live actions"><button type="button" id="noExtra">Keep both</button><button type="button" id="keepOne">Keep 1</button><button type="button" id="keepOther">Keep 16</button><button type="button" id="shareBoth">Equal split</button></div>
+  <p class="reading" id="bill" role="status">Attainable. Entries 8.5 and 23.5. Mass 0. Total increase 15. Larger increase 7.5. This minimizes the larger increase.</p>
+ </div><figure class="graphic"><svg class="figure" id="balance" viewBox="0 0 330 264" role="img" aria-label="Extra at a sixteenth 7.5, extra at a quarter 7.5. Attainable. Entries 8.5 and 23.5. Mass 0. Total increase 15. Larger increase 7.5."><path d="M66 31 H246 V211 Z" fill="#e3efef"></path><path d="M66 31 L246 31" fill="none" stroke="#c6d2d5" stroke-width="1"></path><path d="M246 31 L246 211" fill="none" stroke="#c6d2d5" stroke-width="1"></path><path d="M66 21 L66 211" fill="none" stroke="#184e70" stroke-width="1"></path><path d="M66 211 L258 211" fill="none" stroke="#184e70" stroke-width="1"></path><text x="66" y="14" font-size="13" text-anchor="start" fill="#184e70">Extra at 1/4</text><text x="156" y="252" font-size="13" text-anchor="middle" fill="#184e70">Extra at 1/16</text><text x="66" y="230" font-size="12" text-anchor="middle" fill="#192b36">0</text><text x="55" y="215" font-size="12" text-anchor="end" fill="#184e70">0</text><text x="156" y="230" font-size="12" text-anchor="middle" fill="#192b36">7.5</text><text x="55" y="125" font-size="12" text-anchor="end" fill="#184e70">7.5</text><text x="246" y="230" font-size="12" text-anchor="middle" fill="#192b36">15</text><text x="55" y="35" font-size="12" text-anchor="end" fill="#184e70">15</text><path d="M66 31 L246 211" fill="none" stroke="#184e70" stroke-width="2.5"></path><path d="M66 121 L156 121" fill="none" stroke="#953e2b" stroke-width="1.4" stroke-dasharray="4 3"></path><path d="M156 211 L156 121" fill="none" stroke="#953e2b" stroke-width="1.4" stroke-dasharray="4 3"></path><circle cx="66" cy="31" r="3" fill="#184e70" stroke="#184e70" stroke-width="1"></circle><circle cx="246" cy="211" r="3" fill="#184e70" stroke="#184e70" stroke-width="1"></circle><circle cx="156" cy="121" r="6" fill="#116660" stroke="white" stroke-width="1.5"></circle></svg><figcaption class="legend">Every cheapest split lies on the solid line. The marked point is your choice. The axes show 0 to 15 extra units in half steps. The theorem allows every real split.</figcaption></figure></div>
+ <p id="exchange">Exchange the halves of [8.5, 23.5] and [23.5, 104.5] by translation. Keep all other ranks fixed on the scale from 0 to 256.</p>
+ <details><summary>Build the page</summary><p>The midpoints of [u, 32 − u] and [v, 128 − v] are 16 and 64. Move the first halves past those cuts. The intervals must have disjoint interiors. Their gap equals u + v − 32. Skip any interval of length zero. Each resulting page covers every allowed input.</p></details>
+ <p><strong>Now score only the sixteenth.</strong> With neither straight-line rule you can keep 1. With one the chord gives 1 + 15 × 15/63 = 32/7. With both the answer is 5. This measures extra room in the upper bounds. The race results have not changed.</p>
+ <p class="dest"><a href="common-bounds-companion.pdf#page=7">Two promises on paper</a> · <a href="common-bounds.pdf#page=23">Several cuts</a> · <a href="common-bounds.pdf#page=24">Every cheapest split</a> · <a href="common-bounds.pdf#page=24">The three minima</a></p>
+</section>
+<section id="scope" tabindex="-1">
+ <p class="kicker">08 · What has been checked?</p>
+ <h2>A law, its unknown inputs and an approximation</h2>
+ <p>We assumed uniform ranks and a ceiling at every equal cut. On the opening map a “one page” answer assumes all covering duties have been checked in advance. It certifies the complete upper model given an exact minimum. It does not determine the original pairing of the lists. Arbitrary ceilings can even lack a least covering copula with concave sections.</p>
+ <p>The first display uses the article’s proved classification. Displayed decimal probabilities and scientific notation are rounded. The fractions, chord decisions, polynomial matches and grid operations are exact. The experiments use restricted sizes for legibility. The inverse readings use the root branch of the known solution as a test case. The last grid approximates the forward problem.</p>
+ <p>For the full local check, open a terminal in the article directory and run <code>bash src/verify_results.sh --offline</code> with the dependencies described in the README. To inspect the individual computations start at <a href="src/python/reference.py">the Python source</a> or <a href="src/rust/src/lib.rs">the Rust control</a>.</p>
+ <p class="dest"><a href="common-bounds.pdf#page=7">Construction Algorithm</a> · <a href="common-bounds.pdf#page=34">Formal scope</a> · <a href="src/lean/results.csv">Proof index</a> · <a href="#question">Start again</a></p>
+ <div class="live"><button type="button" data-reset>Reset all</button></div>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>
