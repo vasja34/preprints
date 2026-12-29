@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+1jRjtaDdmMu2cVWZuLedr5yipMmFJcgtQYUa1V+KKo=' 'sha256-qKWb6YPEUge/CxUHNo5+lApFnsUjbZn4PfCAv2r0bZQ='; style-src 'sha256-1Qp4FxEycATUm4CBMrgnFu7FqupARE3+ynPPJXSnmAo='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>The Cost of One More Threshold · Reader Lab</title>
+<style>* {box-sizing:border-box}
+[hidden],html:not(.ready) .live,html.ready .fallback {display:none!important}
+body,h1,h2,h3,p {margin:0}
+body {font:16px/1.55 system-ui,sans-serif; overflow-wrap:anywhere}
+.skip {position:absolute; left:12px; top:-99px; background:white}
+.skip:focus {top:8px}
+:focus-visible {outline:3px solid #903f1c; outline-offset:3px}
+section {padding:32px 0; border-bottom:1px solid var(--rule)}
+h2 {font:normal clamp(1.72rem,3.1vw,2.5rem)/1.1 var(--serif); letter-spacing:-.022em}
+h3,.cap {font:normal 1.48rem/1.2 var(--serif)}
+p {max-width:72ch; margin:12px 0}
+.kicker,.eyebrow {font-size:.78rem; color:var(--plum); font-weight:700; letter-spacing:.08em; text-transform:uppercase}
+.first-instrument {padding:clamp(14px,2vw,30px)}
+.first-instrument :focus-visible {outline-color:#fff8cc}
+.live,.actions {display:flex; align-items:center; gap:9px; flex-wrap:wrap}
+.controls {margin:1em 0}
+button,input,select {min-height:44px; max-width:100%; font:inherit; cursor:pointer; min-width:0}
+input,select {background:white; padding:5px 7px; color:#192b36; border:1px solid #71808b; border-radius:3px}
+input {width:7em; cursor:text; font-variant-numeric:tabular-nums}
+input[type="number"] {width:4.5em}
+label {max-width:100%; display:flex; flex-direction:column; gap:3px; font-size:.93rem; font-weight:550}
+button {background:transparent; color:inherit; border:1px solid #627d8a; padding:6px 11px; border-radius:3px}
+button:hover,button[aria-pressed=true] {background:#244d88; color:white}
+.first-instrument button {border-color:#9abdc7}
+.first-instrument button:hover {background:#355b72}
+.first-instrument .primary {background:#ace1cd; border-color:#ace1cd; color:#112f40; font-weight:650}
+.first-instrument .primary:hover {background:white}
+svg.figure {display:block; max-width:100%; width:100%; margin:12px auto; max-height:315px}
+figure {margin:0}
+.graphic {color:#192b36; margin:8px 0; max-width:370px}
+.reading,.output {font-variant-numeric:tabular-nums; line-height:1.5}
+.output {font-size:1.1em; border-top:1px solid #8cafbd; padding-top:11px; margin-bottom:0}
+.reading {padding:12px 16px; margin:16px 0 12px; border-left:4px solid #196e70; background:#eaf4f1}
+.reading[data-error=true] {border-color:#973f20; background:#f7e9df}
+.proof {max-width:70ch; font:normal 1.23rem/1.45 var(--serif)}
+.layout {display:grid; grid-template-columns: minmax(0,1.17fr) minmax(0,1fr); align-items:start; gap:5%}
+.inset {background:#f0eee8; padding:clamp(12px,1.6vw,22px); margin:14px 0}
+.inset p:last-child {margin-bottom:0}
+.fallback {padding:10px 0; border-block:1px solid #71426e}
+code {color:#71426e; white-space:normal; font-size:.97em}
+.first-instrument code {color:#ffcdf4}
+.legend {font-size:.88rem}
+.first-instrument .legend {color:#c6e1e6}
+.dest {font-size:.9rem}
+footer {padding:8px 0 22px; font-size:.88rem}
+@media(max-width:1030px){.layout {display:block}.graphic {margin-inline:auto}}
+@media print {
+  :root {--ink:#192b36; --blue:#244d88; --plum:#71426e; --serif:Georgia,serif}
+  header,.live,.skip,.paths-in {display:none!important}
+  section {padding:10pt 0}
+  .layout {display:block}
+  p {max-width:none}
+  .first-instrument,.graphic,.reading {break-inside:avoid; padding:4pt 0}
+  .first-instrument code,.first-instrument .legend {color:#192b36}
+  svg.figure {max-width:290px; max-height:185px}
+  .first-instrument svg {background:#112f40!important; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  h1,h2,h3 {break-after:avoid}
+  body {font:11pt/1.35 Georgia,serif}
+  .reading {border:0}
+  a {color:#244d88}
+}
+.live.controls {align-items:flex-end}
+#num,#den,#tol {width:6em}
+#cap {width:8em}
+table {border-collapse:collapse; width:100%; font-size:.94em; font-variant-numeric:tabular-nums}
+th,td {text-align:right; padding:.43em .39em; border-bottom:1px solid #c7d0d2}
+th:first-child,caption {text-align:left}
+caption {color:#244d88; padding:.6em 0; font-weight:650}
+tbody tr:nth-child(odd) {background:#f1f3f1}
+tbody th {font-weight:500}
+thead tr {color:#192b36; background:#e2e8ed}
+.layout>* {min-width:0}
+svg.figure:not(#trays) {max-width:470px}
+svg.figure:empty {display:none}
+@media(max-width:520px) {
+ table {font-size:.83em;line-height:1.35}
+ th,td {padding:.46em .22em}
+}
+@media print {
+ tr, .legend, svg.figure {break-inside:avoid}
+ caption,thead,.kicker {break-after:avoid}
+}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --instrument:#112f40; --edge:#56b39d;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="flag-resolution-companion.pdf">Companion <span>PDF</span></a>
+   <a href="flag-resolution.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="First mark"><span aria-hidden="true">01</span><b>First mark</b></a>
+ <a href="#tickets" title="Tickets"><span aria-hidden="true">02</span><b>Tickets</b></a>
+ <a href="#counts" title="Joint counts"><span aria-hidden="true">03</span><b>Joint counts</b></a>
+ <a href="#grid" title="Grid tail"><span aria-hidden="true">04</span><b>Grid tail</b></a>
+ <a href="#window" title="Three cuts"><span aria-hidden="true">05</span><b>Three cuts</b></a>
+ <a href="#phases" title="Shared cuts"><span aria-hidden="true">06</span><b>Shared cuts</b></a>
+ <a href="#budget" title="Size cap"><span aria-hidden="true">07</span><b>Size cap</b></a>
+ <a href="#placement" title="Placement"><span aria-hidden="true">08</span><b>Placement</b></a>
+ <a href="#scope" title="Limits"><span aria-hidden="true">09</span><b>Limits</b></a>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">01 · A hidden size</p>
+   <h1 id="title">Will four slots do?</h1>
+   <p class="standfirst">A machine can pick a different tray on each run. Turn a dial from 2 to 1 to 0 on the same tray. More marks can appear, at most one per slot. You know only the exact average fraction filled at each setting.</p>
+   <p>The averages are <b>1/12, 1/4 and 1/2</b>. On every run the count must at least double on the first turn. The last count must be at least the sum of the first two. At least half the tray must stay empty.</p>
+   <p class="guide-note">Try one mark on a tray of four once every three runs. That gives 1/12. Can you finish that run? How rarely could you use a tray with more than four slots?</p>
+   <div class="paths-in"><a href="#tickets">Build a machine</a><a href="#counts">Test the rules</a><a href="#grid">Change the grid</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Try the same counts on two different tray sizes">
+   <p class="cap">Follow the first mark</p>
+   <svg class="figure" id="trays" viewBox="0 0 372 220" role="img" aria-label="Counts 1, 2, 3 at dial settings 2, 1, 0. A tray of 4 fails. A tray of 6 fits."><text x="8" y="57" text-anchor="start" fill="#8fecd7" font-size="16">2</text><text x="8" y="109" text-anchor="start" fill="#8fecd7" font-size="16">1</text><text x="8" y="161" text-anchor="start" fill="#8fecd7" font-size="16">0</text><text x="119" y="18" text-anchor="middle" fill="#97dbff" font-size="16">4 slots</text><rect x="75.7" y="40" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><circle cx="86" cy="52" r="5" fill="#97dbff"></circle><rect x="97.7" y="40" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><rect x="119.7" y="40" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><rect x="141.7" y="40" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><rect x="75.7" y="92" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><circle cx="86" cy="104" r="5" fill="#97dbff"></circle><rect x="97.7" y="92" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><circle cx="108" cy="104" r="5" fill="#97dbff"></circle><rect x="119.7" y="92" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><rect x="141.7" y="92" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><rect x="75.7" y="144" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><circle cx="86" cy="156" r="5" fill="#97dbff"></circle><rect x="97.7" y="144" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><circle cx="108" cy="156" r="5" fill="#97dbff"></circle><rect x="119.7" y="144" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><path d="M127 151l6 10m0 -10l-6 10" stroke="#ffc5ad" stroke-width="2"></path><rect x="141.7" y="144" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><path d="M119 28V182" stroke="#f3b6e0" stroke-width="2" stroke-dasharray="4 4"></path><text x="119" y="204" text-anchor="middle" fill="#ffc5ad" font-size="14">1 past halfway</text><text x="290" y="18" text-anchor="middle" fill="#97dbff" font-size="16">6 slots</text><rect x="224.7" y="40" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><circle cx="235" cy="52" r="5" fill="#97dbff"></circle><rect x="246.7" y="40" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><rect x="268.7" y="40" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><rect x="290.7" y="40" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><rect x="312.7" y="40" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><rect x="334.7" y="40" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><rect x="224.7" y="92" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><circle cx="235" cy="104" r="5" fill="#97dbff"></circle><rect x="246.7" y="92" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><circle cx="257" cy="104" r="5" fill="#97dbff"></circle><rect x="268.7" y="92" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><rect x="290.7" y="92" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><rect x="312.7" y="92" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><rect x="334.7" y="92" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><rect x="224.7" y="144" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><circle cx="235" cy="156" r="5" fill="#97dbff"></circle><rect x="246.7" y="144" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><circle cx="257" cy="156" r="5" fill="#97dbff"></circle><rect x="268.7" y="144" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><circle cx="279" cy="156" r="5" fill="#97dbff"></circle><rect x="290.7" y="144" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><rect x="312.7" y="144" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><rect x="334.7" y="144" width="20.6" height="24" rx="2" fill="none" stroke="#9abdc7"></rect><path d="M290 28V182" stroke="#f3b6e0" stroke-width="2" stroke-dasharray="4 4"></path><text x="290" y="204" text-anchor="middle" fill="#8fecd7" font-size="14">Half empty</text></svg>
+   <p class="legend">One box per slot. Dots are visible marks. A cross past the dashed halfway line breaks the last rule. Read down each column.</p>
+   <div class="live controls">
+    <label>Starting marks<select id="first"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+    <button type="button" class="primary" id="double">Try two marks</button>
+    <button type="button" data-section="question">Reset</button>
+   </div>
+   <p id="answer" class="output" aria-live="polite" data-error="false">Start with 1. You need 2, then 3 marks. Leave 3 slots empty. The smallest tray that fits has 6 slots. Its starting fraction is 1/6.</p>
+  </div>
+ </div>
+ <p class="fallback">Static edition. The diagrams show the starting inputs. Try each change with pencil and paper, or enable scripts to edit the numbers.</p>
+ <div class="layout">
+  <div>
+   <h2>Count before you average</h2>
+   <p class="proof">One mark forces at least six slots. Two force at least twelve. With x starting marks, you need at least 2x at the second setting, at least 3x at the last, then room for 3x empty slots. A tray smaller than six cannot supply even one starting mark.</p>
+   <p>So a large tray supplies at most 1/6 and a small one supplies zero. The chance of using six or more slots is at least <strong>(1/12) ÷ (1/6) = 1/2</strong>. Could you attain exactly half?</p>
+  </div>
+  <div class="inset">
+   <h3>Which rules are we allowed to use?</h3>
+   <p>Here the three rules are given. In the paper, slots count dimensions and a dial selects a subspace. The rules follow from additional questions about intersections. The averages alone would not force them.</p>
+   <p>Divide by that run’s size first. The final average is 1/2 and no run may exceed it. So with probability one the final fraction is exactly 1/2. Odd tray sizes cannot occur with positive probability.</p>
+   <p class="dest"><a href="flag-resolution-companion.pdf#page=2">Draw the trays</a> · <a href="flag-resolution.pdf#page=2">The opening example</a></p>
+  </div>
+ </div>
+</section>
+<section id="tickets" tabindex="-1" aria-labelledby="ticket-title">
+ <p class="kicker">02 · A construction that attains the lower bound</p>
+ <h2 id="ticket-title">How many tickets should carry a six?</h2>
+ <div class="layout">
+  <div>
+   <p>Use trays of size 2, 4 and 6. Fill half at setting 0. Going back up, hide one mark per step until none remain. Only the last tray supplies a mark at 2, so it must get six times the first average u.</p>
+   <table>
+    <caption>Visible counts on each tray</caption>
+    <thead><tr><th scope="col">Slots</th><th scope="col">At 2</th><th scope="col">At 1</th><th scope="col">At 0</th></tr></thead>
+    <tbody><tr><th scope="row">2</th><td>0</td><td>0</td><td>1</td></tr><tr><th scope="row">4</th><td>0</td><td>1</td><td>2</td></tr><tr><th scope="row">6</th><td>1</td><td>2</td><td>3</td></tr></tbody>
+   </table>
+   <p>Keep 1/4 and 1/2 fixed. Change only u, using whole numbers from 0 to 1,000 for the top and 1 to 1,000 for the bottom. Predict the answer for 1/10. Then try 1/6.</p>
+   <div class="live controls">
+    <label>Numerator<input id="num" type="number" min="0" max="1000" value="1" step="1"></label>
+    <label>Denominator<input id="den" type="number" min="1" max="1000" value="12" step="1"></label>
+    <button type="button" id="changed">Try 1/16</button><button type="button" id="reject">Try 1/6</button><button type="button" data-section="tickets">Reset</button>
+   </div>
+  </div>
+  <div>
+   <svg class="figure" id="ticketBars" viewBox="0 0 354 190" role="img" aria-label="2 slots with probability 1/6. 4 slots with probability 1/3. 6 slots with probability 1/2"><text x="2" y="42" text-anchor="start" fill="#192b36" font-size="14">2 slots</text><text x="350" y="42" text-anchor="end" fill="#244D88" font-size="15">1/6</text><path d="M80 37H271" stroke="#dae0e3" stroke-width="6"></path><path d="M80 37H111.83333333333333" stroke="#244D88" stroke-width="6"></path><rect x="106.83333333333333" y="32" width="10" height="10" fill="#244D88"></rect><text x="2" y="99" text-anchor="start" fill="#192b36" font-size="14">4 slots</text><text x="350" y="99" text-anchor="end" fill="#71426E" font-size="15">1/3</text><path d="M80 94H271" stroke="#dae0e3" stroke-width="6"></path><path d="M80 94H143.66666666666666" stroke="#71426E" stroke-width="6"></path><path d="M143.66666666666666 87l7 7 -7 7 -7 -7Z" fill="#71426E"></path><text x="2" y="156" text-anchor="start" fill="#192b36" font-size="14">6 slots</text><text x="350" y="156" text-anchor="end" fill="#196E70" font-size="15">1/2</text><path d="M80 151H271" stroke="#dae0e3" stroke-width="6"></path><path d="M80 151H175.5" stroke="#196E70" stroke-width="6"></path><circle cx="175.5" cy="151" r="6" fill="#196E70"></circle><text x="80" y="181" text-anchor="middle" fill="#192b36" font-size="14">0</text><text x="271" y="181" text-anchor="middle" fill="#192b36" font-size="14">1</text></svg>
+   <p class="legend">Exact probabilities. Each horizontal line spans zero to one. The squares, diamonds and dots mark the three shares.</p>
+   <p class="reading" id="weights" aria-live="polite" data-error="false">For u = 1/12, size 6 tickets contribute 1/6 at 1 on average. Still missing there is 1/12. Ticket counts out of 6 by size are 1 for 2, 2 for 4 and 3 for 6. Minimum chance of six or more = 1/2.</p>
+  </div>
+ </div>
+ <p><b>Check by hand.</b> At 1 the last row pays 6u × 1/3 = 2u. Supply the missing 1/4 − 2u from tickets that each pay 1/4. This leaves 2u of the tickets for size 2. The three shares are 2u, 1 − 8u and 6u. At 1/16 they are 1/8, 1/2 and 3/8.</p>
+ <p>A negative share rules out this recipe. The stronger obstruction comes from doubling on every run. The second average must be at least 2u, so <b>no machine obeying the rules</b> can use u above 1/8. At 1/8 there are simply no four-slot tickets.</p>
+ <p class="dest"><a href="flag-resolution-companion.pdf#page=3">A fresh case</a> · <a href="flag-resolution.pdf#page=22">Proof on the full grid</a></p>
+</section>
+<section id="counts" tabindex="-1" aria-labelledby="count-title">
+ <p class="kicker">03 · Intersections</p>
+ <h2 id="count-title">Three questions on the same ticket</h2>
+ <div class="layout">
+  <div>
+   <p>Give each tray three dials, C, A and B. Each dial imposes equations. The joint reading counts the dimensions left after all three sets of equations. A ticket for size 6 has scores −2.5, −1.5, −0.5, 0.5, 1.5, 2.5. For smaller trays remove the outside pairs.</p>
+   <p>Choose one integer from −3 to 3 per dial. For each, count scores <b>strictly below</b> its setting. In this construction subtract all three losses from the tray size and replace a negative result by zero. Divide by the size, then average using the tickets above.</p>
+   <div class="live controls">
+    <label>Cut C<input type="number" id="cCut" min="-3" max="3" step="1" value="1"></label>
+    <label>Cut A<input type="number" id="aCut" min="-3" max="3" step="1" value="-2"></label>
+    <label>Cut B<input type="number" id="bCut" min="-3" max="3" step="1" value="-2"></label>
+    <button type="button" id="other">Second check</button><button type="button" data-section="counts">Reset cuts</button>
+   </div>
+  </div>
+  <div>
+   <div class="tableBox" id="cutTable"><table><caption>Exact ticket calculation at u = 1/12</caption><thead><tr><th scope="col">Size</th><th scope="col">Losses</th><th scope="col">Left</th><th scope="col">Share</th></tr></thead><tbody><tr><th scope="row">2</th><td>2 + 0 + 0</td><td>0</td><td>0</td></tr><tr><th scope="row">4</th><td>3 + 0 + 0</td><td>1</td><td>1/12</td></tr><tr><th scope="row">6</th><td>4 + 1 + 1</td><td>0</td><td>0</td></tr></tbody></table></div>
+   <p class="reading" id="countAnswer" aria-live="polite" data-error="false">At (1, -2, -2), the average joint fraction is 1/12. The direct formula gives 1/12. Each ticket contributes its probability times the fraction left.</p>
+   <p>For the default tickets the first check gives 1/4 − 2u = 1/12. A proposed u of 1/6 would require −1/12, impossible even with different equations.</p>
+  </div>
+ </div>
+ <p><b>Why these two checks matter.</b> On almost every exact run the dials at opposite cuts on different labels use complementary dimensions. This follows from zero average intersection and a sum of average fractions equal to one. Write x, y, z for the counts on C at 2, 1, 0. The negative cuts on A and B cost x and x at (1, −2, −2), then x and y at (0, −2, −1). The remaining counts must be at least y − 2x and z − x − y.</p>
+ <p>The tickets attain both lower bounds, so their average excesses are zero. A competing machine with the same joint readings also has zero average excesses. Each is nonnegative, so both vanish almost surely. The remaining counts cannot be negative. This forces precisely 2x ≤ y and x + y ≤ z. At zero, the three complementary pairs give z = d/2.</p>
+ <p class="dest"><a href="flag-resolution-companion.pdf#page=4">Follow the equations</a> · <a href="flag-resolution.pdf#page=5">Why the score calculation works</a></p>
+</section>
+<section id="grid" tabindex="-1" aria-labelledby="grid-title">
+ <p class="kicker">04 · One infinite grid</p>
+ <h2 id="grid-title">How often must the dimension reach 2N?</h2>
+ <p>Switch to the flat Gaussian table. Its single reading Q(x) is the area beyond x under a standard bell curve. The joint readings are fixed by the table in the paper. One law must match all combinations on one grid of spacing h. It may miss each average by at most ε.</p>
+ <div class="layout">
+  <div>
+   <p>Choose N from 1 to 10, a spacing and a tolerance from 0 to 10,000 millionths. Predict whether the test still detects dimension six when the tolerance goes from zero to one thousand millionths.</p>
+   <div class="live controls">
+    <label>N<input id="target" type="number" min="1" max="10" step="1" value="3"></label>
+    <label>Spacing h<select id="pitch"><option value="2">1</option><option value="1">1/2</option></select></label>
+    <label>ε in millionths<input id="tol" type="number" min="0" max="10000" step="1" value="0"></label>
+    <button type="button" id="noisy">Try 1,000</button><button type="button" data-section="grid">Reset</button>
+   </div>
+   <p>Start at one. Read the remaining binary digits of N. Double for each digit, adding one more for a one. An addition p + q uses a triple at the new cut (N − p − q)h and the reflected cuts −(N − p)h and −(N − q)h. Each step costs Q(Nh), even if an earlier result is used twice.</p>
+  </div>
+  <div>
+   <div class="tableBox" id="chainTable"><table><caption>Binary 11 · triples at spacing 1</caption><thead><tr><th scope="col">Addition</th><th scope="col">C</th><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody><tr><th scope="row">1 + 1 = 2</th><td>1</td><td>-2</td><td>-2</td></tr><tr><th scope="row">1 + 2 = 3</th><td>0</td><td>-2</td><td>-1</td></tr></tbody></table></div>
+   <p class="reading" id="gridAnswer" aria-live="polite" data-error="false">N = 3, ε = 0 millionths. Start from at least 0.022750131. Subtract 2 × 0.001349899 and 0.000000000 for tolerance. The least chance of dimension ≥ 6 lies in [0.120301998, 0.131101200]. A positive tail is forced.</p>
+  </div>
+ </div>
+ <p><b>Recalculate.</b> For j additions, take Q((N − 1)h) − j Q(Nh) − 6(j + 1)ε, discard any negative value and multiply by 2N. This lower bound applies to every allowed machine. A single exact machine puts probability 2N Q((N − 1)h) − 2(N − 1) Q(Nh) on the same event. Its probability bounds the minimum from above.</p>
+ <p>Numbers are rounded outwards using verified billionths. A zero lower bound can be inconclusive. For each fixed h, the two bounds with zero tolerance have the same leading term as N grows. Every exact law needs arbitrarily large dimensions even on that single grid. Each run is still finite.</p>
+ <p class="dest"><a href="flag-resolution.pdf#page=8">The addition test</a> · <a href="flag-resolution.pdf#page=8">The limiting tail</a> · <a href="flag-resolution.pdf#page=18">Why a union differs from a sum</a></p>
+</section>
+<section id="window" tabindex="-1" aria-labelledby="window-title">
+ <p class="kicker">05 · The exact three-cut frontier</p>
+ <h2 id="window-title">Fewer large draws can force more medium ones</h2>
+ <div class="layout">
+  <div>
+   <p>Use only −h, 0 and h, with all 63 readings exact. Let a denote the chance of dimension at least four. Let b denote the chance of dimension at least six. Each six already counts toward a. Predict what decreasing b will do to a.</p>
+   <div class="live controls">
+    <label>Spacing h<select id="sample"><option value="2">1</option><option value="1">1/2</option></select></label>
+    <label>Steps along line (0–10)<input type="number" min="0" max="10" step="1" id="move" value="0"></label>
+    <button type="button" id="regular">Use regular rows</button><button type="button" data-section="window">Reset</button>
+   </div>
+   <p>For these three cuts only, small changes in the spacing can change the smallest allowed cap. It drops from six to four at a spacing between 0.628489 and 0.628490. At spacing one the two extra cuts −2 and 2 in the preceding test already rule out four.</p>
+  </div>
+  <div>
+   <svg class="figure" id="front" viewBox="0 0 355 225" role="img" aria-label="At h = 1, step 0, a ≈ 0.629221 and b ≈ 0.000000. Left endpoint at (0.586421, 0.128401), right endpoint at (0.629221, 0.000000)."><path d="M72 16V194H346" fill="none" stroke="#192b36"></path><path d="M92 34H72M310 177H72M92 34V194M310 177V194" stroke="#8d99a0" fill="none" stroke-dasharray="3 4"></path>
+      <path d="M92 34L310 177" stroke="#244D88" stroke-width="3"></path><path d="M310 194V177H72" stroke="#196E70" stroke-dasharray="6 3" stroke-width="2" fill="none"></path>
+      <circle cx="310" cy="177" r="7" fill="#fff" stroke="#71426E" stroke-width="4"></circle><text x="81" y="18" text-anchor="middle" fill="#192b36" font-size="15">b</text><text x="343" y="187" text-anchor="middle" fill="#192b36" font-size="14">a</text><text x="63" y="39" text-anchor="end" fill="#192b36" font-size="12">0.128401</text><text x="63" y="182" text-anchor="end" fill="#192b36" font-size="12">0.000000</text><text x="92" y="213" text-anchor="middle" fill="#192b36" font-size="12">0.586421</text><text x="310" y="213" text-anchor="middle" fill="#192b36" font-size="12">0.629221</text></svg>
+   <p class="legend">Horizontal distance measures a, vertical distance measures b. The line consists of efficient pairs. The ring marks the selected pair. The axes have different scales.</p>
+   <p id="windowAnswer" class="reading" aria-live="polite" data-error="false">At h = 1, step 0, a ≈ 0.629221 and b ≈ 0.000000. The exceptional pattern has probability ≈ 0.256803. Minimum cap for these three cuts = 4.</p>
+  </div>
+ </div>
+ <div class="tableBox" id="lawTable"><table><caption>One mixture at this point · rounded</caption><thead><tr><th scope="col">Ticket type</th><th scope="col">Size</th><th scope="col">Chance</th></tr></thead><tbody><tr><th scope="row">No shift</th><td>2</td><td>0.002700</td></tr><tr><th scope="row">Half shift</th><td>2</td><td>0.368079</td></tr><tr><th scope="row">Quarter shift</th><td>4</td><td>0.372419</td></tr><tr><th scope="row">Central A changed</th><td>4</td><td>0.085601</td></tr><tr><th scope="row">Central B changed</th><td>4</td><td>0.085601</td></tr><tr><th scope="row">Central C changed</th><td>4</td><td>0.085601</td></tr><tr><th scope="row">Sixth shift</th><td>6</td><td>0.000000</td></tr></tbody></table></div>
+ <p><b>Read the trade.</b> Along the line, a + b/3 stays constant. To lower b by three percentage points when the line permits, a must rise by one. The mixed triples with two negative cuts and one central cut explain the trade. An exceptional row raises just one of their counts from zero to one. On the line, every matching law uses that rank pattern with the indicated total probability, even if it uses other coordinates or larger dimensions.</p>
+ <p>For the exact formulas put mᵢ = Q(ih) − Q((i + 1)h), v = b/6. At the left end v = m₂. At the right end v = max(0, m₁ + m₂ − m₀, 2m₂ − m₁). Step zero chooses the right end. Increasing the step by one travels one tenth of the way to the left. The table shows one construction and is rounded to six decimals.</p>
+ <p class="dest"><a href="flag-resolution.pdf#page=11">All feasible pairs</a> · <a href="flag-resolution.pdf#page=12">One changed intersection</a> · <a href="flag-resolution.pdf#page=13">Identifiable frequency</a></p>
+</section>
+<section id="phases" tabindex="-1" aria-labelledby="phase-title">
+ <p class="kicker">06 · One radius, exact counts</p>
+ <h2 id="phase-title">Two equal cuts move together</h2>
+ <div class="layout">
+  <div>
+   <p>Use m cells between 0 and 1. Put an independent uniform point in each cell and reflect it through zero. Use these 2m scores on all three dials. A cut depends on at most one uncertain point. Two identical cuts always use the same point.</p>
+   <p>The three input numbers are signed distances in <b>quarters of a cell</b>, between −48 and 48. Divide each by 4m to get its cut. Try −12, −6, −6 with m = 6. Can the second dial jump up without the third?</p>
+   <div class="live controls">
+    <label>Cells m<select id="cells"><option>3</option><option selected>6</option><option>9</option><option>12</option></select></label>
+    <label>C<input id="posC" type="number" min="-48" max="48" step="1" value="-12"></label>
+    <label>A<input id="posA" type="number" min="-48" max="48" step="1" value="-6"></label>
+    <label>B<input id="posB" type="number" min="-48" max="48" step="1" value="-6"></label>
+    <button type="button" id="separate">Try a different B</button><button type="button" data-section="phases">Reset</button>
+   </div>
+   <p>Count scores at or above each cut. For each row, subtract 4m from the sum of the three counts. Keep the positive part. Compare its average with the positive part of the average before clipping.</p>
+  </div>
+  <div>
+   <div class="tableBox" id="phaseTable"><table><caption>m = 6, radius 1 · quarters (-12, -6, -6) · 4 equally likely cases</caption><thead><tr><th scope="col">C, A, B</th><th scope="col">Chance</th><th scope="col">Raw</th><th scope="col">Clipped</th></tr></thead><tbody><tr><th scope="row">9, 8, 8</th><td>1/2</td><td>1</td><td>1</td></tr><tr><th scope="row">9, 7, 7</th><td>1/2</td><td>-1</td><td>0</td></tr></tbody></table></div>
+   <p id="phaseAnswer" class="reading" aria-live="polite" data-error="false">m = 6, quarter-cell inputs (-12, -6, -6). Mean after clipping = 1/2. Clipping the mean gives 0. Excess = 1/2 in counts, 1/24 as a fraction of the space. At m = 9 and radius 3/2 the excess is 0 in counts.</p>
+  </div>
+ </div>
+ <p><b>Why the next resolution can help.</b> For the same cuts compare m + 3 cells at radius (m + 3)/m. The cell width stays fixed. At interior cuts the integer offset before the three uncertain bits falls by three. Only offsets −2 and −1 can have a clipping loss. If a cut reaches the boundary the loss is zero. Thus these two conditional losses cannot both be positive.</p>
+ <p class="legend">Exact finite calculation. Enumerate the four quarter-cell midpoints in every active cell. The probability of landing exactly at a cut is zero. The table groups equal count triples. These conditional calculations compare two radii at the same cell width. The full approximation averages over all radii.</p>
+ <p class="dest"><a href="flag-resolution-companion.pdf#page=5">Half a count</a> · <a href="flag-resolution.pdf#page=17">Aligned coordinates</a></p>
+</section>
+<section id="budget" tabindex="-1" aria-labelledby="budget-title">
+ <p class="kicker">07 · A hard cap on all real cuts</p>
+ <h2 id="budget-title">Should the machine always use its largest row?</h2>
+ <p>Allow only dimensions up to D. Choose a law in advance and compare its mean readings with the Gaussian target for every real query. We measure the largest absolute error. To compare different caps, multiply the error by D².</p>
+ <div class="layout">
+  <div>
+   <p>Try D from 6 to 1,000,000. The first rule uses m = 3⌊D/6⌋ cells on each positive half. The second uses a uniform choice among k = ⌊√⌊D/6⌋⌋ resolutions, decreasing the dimension by six at each step. Both keep all singles and pairs exact.</p>
+   <div class="live controls">
+    <label>Maximum D<input type="number" id="cap" min="6" max="1000000" step="1" value="6000"></label>
+    <button type="button" id="larger">Try 600,000</button>
+    <button type="button" data-section="budget">Reset</button>
+   </div>
+   <p>Write j = m − 3(k − 1) for the smallest number of positive cells and H for the peak 6√3 φ(√3), where φ is the standard bell density. The two guarantees before scaling are H/[3(m² − 4)] and H[2/3 − (k − 1)/(96k)]/[2j(j − 2)].</p>
+  </div>
+  <div>
+   <div class="tableBox" id="budgetTable"><table><caption>D = 6000 · scaled guarantees, rounded</caption><thead><tr><th scope="col">Rule</th><th scope="col">Sizes</th><th scope="col">D² bound</th><th scope="col">Limit</th></tr></thead><tbody><tr><th scope="row">Fixed</th><td>6000</td><td>1.233443</td><td>1.233443</td></tr><tr><th scope="row">Mixed</th><td>5820 to 6000</td><td>1.291983</td><td>1.214170</td></tr></tbody></table></div>
+   <p id="capAnswer" class="reading" aria-live="polite" data-error="false">m = 3000, k = 31, j = 2910. The single resolution gives the smaller guarantee. Before scaling, the smaller bound is approximately 3.42623e-8.</p>
+   <p>The single-resolution scaled error tends to 4H/3. The mixed <b>upper bound</b> tends to 21H/16, exactly 63/64 of that limit. A smaller bound at one finite D is not enough to prove a smaller actual error at that D. The two limits prove it for all sufficiently large D.</p>
+  </div>
+ </div>
+ <p class="dest"><a href="flag-resolution.pdf#page=16">A triple reaching the first limit</a> · <a href="flag-resolution.pdf#page=17">Strict gain</a> · <a href="flag-resolution.pdf#page=21">Bounds for the best possible error</a></p>
+</section>
+<section id="placement" tabindex="-1" aria-labelledby="place-title">
+ <p class="kicker">08 · A budget of observations</p>
+ <h2 id="place-title">Where should the thresholds go?</h2>
+ <div class="layout">
+  <div>
+   <p>This time keep only a short list of 6n questions. They use n levels starting at zero and their reflections. A machine that favors small dimension has a large average of 1/d. Choose a list that makes the <em>largest</em> compatible average, B, as small as possible.</p>
+   <p>Split the positive half-line into n intervals of equal area under g(x) = √(x φ(x)). Let I be the total area. Then try moving a fraction t of the whole distribution to the first interval, taking it proportionally from all intervals. Recompute the levels for those new area shares.</p>
+   <div class="live controls">
+    <label>Intervals n (2–32)<input type="number" id="levels" min="2" max="32" step="1" value="6"></label>
+    <label>Moved % (0–80)<input type="number" id="transfer" min="0" max="80" step="1" value="0"></label>
+    <button type="button" id="moveMass">Move 25%</button><button type="button" data-section="placement">Reset</button>
+   </div>
+  </div>
+  <div>
+   <svg class="figure" id="massBars" viewBox="0 0 350 200" role="img" aria-label="First share 0.166667, remaining 5 shares each 0.166667."><text x="5" y="16" text-anchor="start" fill="#192b36" font-size="14">Largest share ≈ 0.166667</text><rect x="19" y="33" width="51" height="141" fill="#244D88"></rect><rect x="72" y="33" width="51" height="141" fill="#244D88"></rect><rect x="125" y="33" width="51" height="141" fill="#244D88"></rect><rect x="178" y="33" width="51" height="141" fill="#244D88"></rect><rect x="231" y="33" width="51" height="141" fill="#244D88"></rect><rect x="284" y="33" width="51" height="141" fill="#244D88"></rect><path d="M16 174H338" stroke="#192b36"></path><path d="M14 33H340" stroke="white" stroke-width="3"></path><path d="M14 33H340" stroke="#192b36" stroke-width="1.5" stroke-dasharray="5 4"></path><text x="44.5" y="191" text-anchor="middle" fill="#192b36" font-size="14">1</text><text x="309.5" y="191" text-anchor="middle" fill="#192b36" font-size="14">6</text></svg>
+   <p class="legend">One bar per interval, including the last unbounded interval. Height is its share of area. The dashed line marks 1/n. Horizontal positions are interval numbers, not the real thresholds.</p>
+   <p id="designAnswer" class="reading" aria-live="polite" data-error="false">n = 6, moved 0%. B ≈ 0.185265. Scaled cost nB ≈ 1.111592. Squared discrepancy of shares times n = 0.</p>
+  </div>
+ </div>
+ <div class="tableBox" id="levelTable"><table><caption>n = 6, moved 0% · last cell ends at infinity</caption><thead><tr><th scope="col">Cell</th><th scope="col">Left cut</th><th scope="col">Area share</th><th scope="col">Term of B</th></tr></thead><tbody><tr><th scope="row">1</th><td>0.000000</td><td>0.166667</td><td>0.062910</td></tr><tr><th scope="row">2</th><td>0.586689</td><td>0.166667</td><td>0.034739</td></tr><tr><th scope="row">3</th><td>0.970563</td><td>0.166667</td><td>0.030426</td></tr><tr><th scope="row">4</th><td>1.347838</td><td>0.166667</td><td>0.026746</td></tr><tr><th scope="row">5</th><td>1.774599</td><td>0.166667</td><td>0.021285</td></tr><tr><th scope="row">6</th><td>2.359093</td><td>0.166667</td><td>0.009160</td></tr></tbody></table></div>
+ <p>For a finite interval with endpoints x and y add Q(x) − 2Q(y) + Q(2y − x). Add Q at the final level to get B. Numerical levels and costs are illustrative. The exact test for an efficient sequence is that <b>n times the sum of squared differences of area shares from 1/n</b> tends to zero. Here that expression is (n − 1)t².</p>
+ <p>Try the same small positive t with more intervals. Moving very little in total can still have a high cost. Even with t = (n + 1)<sup>−1/4</sup> tending to zero, the squared test diverges, and so does nB. For equal shares, nB tends to I² ≈ 1.198140. This is a different constant from the approximation bounds.</p>
+ <p class="dest"><a href="flag-resolution.pdf#page=9">The precise 6n readings</a> · <a href="flag-resolution.pdf#page=20">Stability</a> · <a href="flag-resolution.pdf#page=20">Failure after a small move</a></p>
+</section>
+<section id="scope" tabindex="-1" aria-labelledby="scope-title">
+ <p class="kicker">09 · What the calculations establish</p>
+ <h2 id="scope-title">One law must answer every allowed question</h2>
+ <p>In the full problem the hidden object is a random triple of nested families of subspaces. Every run has finite dimension. At fixed grid spacing the exact optimum concerns the probability of needing at least a specified dimension. On the whole real line the cap problem concerns the largest error of the means. In the last experiment the budget counts observations. Each question has its own optimum.</p>
+ <p>The paper starts from the explicit flat Gaussian table encountered in work on the absolute shtuka. Its conclusion does not require a proof of the existence of a full arithmetic object. Different triple readings can change the answers. The exact minimax coefficient for real cuts remains open.</p>
+ <p>Use the printed numbers for hand checks. The first experiments use fractions. The grid test rounds its bounds outwards. The window, budget and placement display ordinary numerical approximations. Input limits belong to this page. The theorems state the mathematical limits.</p>
+ <p><a href="flag-resolution.pdf#page=5">Construction Algorithm</a> · <a href="flag-resolution-companion.pdf#page=6">Glossary</a> · <a href="src/lean/results.csv">Proof index</a> · <a href="tests/README.md">Reproduce the tests</a></p>
+ <div class="live"><button type="button" data-reset>Reset all experiments</button></div>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>const qBounds = [[500000000, 500000000], [308537538, 308537539], [158655253, 158655254], [66807201, 66807202], [22750131, 22750132], [6209665, 6209666], [1349898, 1349899], [232629, 232630], [31671, 31672], [3397, 3398], [286, 287], [18, 19], [0, 1], [0, 1], [0, 1], [0, 1], [0, 1], [0, 1], [0, 1], [0, 1], [0, 1]];
+const normalTail = [0.5, 0.3085375387259869, 0.15865525393145707, 0.06680720126885809, 0.02275013194817922, 0.006209665325776139, 0.0013498980316300957, 0.00023262907903552504, 3.1671241833119965e-05, 3.3976731247300615e-06, 2.866515718791946e-07, 1.8989562465887738e-08, 9.865876450377012e-10, 4.016000583859125e-11, 1.279812543885835e-12, 3.19089167291092e-14, 6.220960574271819e-16, 9.479534822203355e-18, 1.1285884059538422e-19, 1.0494515075362727e-21, 7.619853024160593e-24];
+</script>
+<script>"use strict";
+(() => {
+  const get = id => document.getElementById(id);
+  const fields = [...document.querySelectorAll(".live input, .live select")];
+  const snapshot = () => Object.fromEntries(fields.map(field => [field.id, field.value]));
+  const defaults = snapshot();
+  function put(id, text, error = false) {
+    get(id).textContent = text;
+    get(id).dataset.error = String(error);
+  }
+  function restore(state) {
+    for (const f of fields) f.value = state[f.id] ?? defaults[f.id];
+    draw();
+  }
+  function keep() {
+    const state = snapshot();
+    if (JSON.stringify(history.state) !== JSON.stringify(state))
+      history.pushState(state, "", location.href);
+  }
+  function change(state) {
+    restore({...snapshot(), ...state});
+    keep();
+  }
+  function integer(id, lo, hi) {
+    const raw = get(id).value;
+    if (!/^-?\d+$/.test(raw) || +raw < lo || +raw > hi) return NaN;
+    return +raw;
+  }
+  function drawing(id, description, markup) {
+    const svg = get(id);
+    svg.setAttribute("aria-label", description);
+    svg.innerHTML = markup;
+  }
+  const blue = "#244D88", plum = "#71426E", teal = "#196E70", ink = "#192b36";
+  const light = "#97dbff", rose = "#f3b6e0", mint = "#8fecd7";
+  const sum = xs => xs.reduce((a,b) => a+b, 0);
+  const list = n => Array.from({length:n}, (_,i) => i);
+  const gcd = (a,b) => b ? gcd(b, a%b) : a;
+  function ratio(a, b = 1) {
+    const g = gcd(Math.abs(a), b);
+    return b === g ? String(a/g) : `${a/g}/${b/g}`;
+  }
+  const label = (x,y,str,anchor="middle",color=ink,size=14) =>
+    `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${color}" font-size="${size}">${str}</text>`;
+  function table(id, caption, headings, rows) {
+    const headers = headings.map(h => `<th scope="col">${h}</th>`).join("");
+    const body = rows.map(([first,...cells]) =>
+      `<tr><th scope="row">${first}</th>${cells.map(c => `<td>${c}</td>`).join("")}</tr>`).join("");
+    get(id).innerHTML = `<table><caption>${caption}</caption><thead><tr>${headers}</tr></thead><tbody>${body}</tbody></table>`;
+  }
+  function trays() {
+    const a = +get("first").value;
+    const x = [119,290];
+    const row = (size, origin) => {
+      const step = Math.min(22,154/size), w = step-1.4;
+      let code = label(origin,18,`${size} slots`,"middle",light,16);
+      for (let k=1; k<=3; k++) {
+        const cy=52*k;
+        for (let i=0; i<size; i++) {
+          const cx=origin+(i-size/2+.5)*step;
+          code += `<rect x="${cx-w/2}" y="${cy-12}" width="${w}" height="24" rx="2" fill="none" stroke="#9abdc7"/>`;
+          if (i >= k*a) continue;
+          if (i < size/2)
+            code += `<circle cx="${cx}" cy="${cy}" r="${Math.min(5,w/2.3)}" fill="${light}"/>`;
+          else
+            code += `<path d="M${cx-3} ${cy-5}l6 10m0 -10l-6 10" stroke="#ffc5ad" stroke-width="2"/>`;
+        }
+      }
+      code += `<path d="M${origin} 28V182" stroke="${rose}" stroke-width="2" stroke-dasharray="4 4"/>`;
+      return code+label(origin,204,size===4*a ? `${a} past halfway` : "Half empty","middle",size===4*a?"#ffc5ad":mint);
+    };
+    const title = `Counts ${a}, ${2*a}, ${3*a} at dial settings 2, 1, 0. A tray of ${4*a} fails. A tray of ${6*a} fits.`;
+    drawing("trays", title, [2,1,0].map((n,i)=>label(8,57+52*i,`${n}`,"start",mint,16)).join("") +
+      row(4*a, x[0]) + row(6*a, x[1]));
+    put("answer", `Start with ${a}. You need ${2*a}, then ${3*a} marks. Leave ${3*a} slots empty. The smallest tray that fits has ${6*a} slots. Its starting fraction is ${a===1?"1/6":`${a}/${6*a} = 1/6`}.${a===1?"":" The fraction has stayed the same."}`);
+    get("double").textContent = a===1 ? "Try two marks" : "Back to one mark";
+  }
+
+  function tickets() {
+    const n=integer("num",0,1000), d=integer("den",1,1000);
+    if (isNaN(n+d) || 8*n>d) {
+      const message=isNaN(n+d) ? "Use two whole numbers in range. This input is outside the calculator." :
+        `Impossible at u = ${ratio(n,d)}. The second average would have to reach ${ratio(2*n,d)}, above 1/4. The required triple at (1, −2, −2) is ${ratio(d-8*n,4*d)}.`;
+      drawing("ticketBars", "No ticket plot for this input.", "");
+      put("weights", message, true);
+      return null;
+    }
+    const nums=[2*n,d-8*n,6*n], g=gcd(nums[0],gcd(nums[1],nums[2]));
+    let text="", names=[];
+    nums.forEach((part,i)=>{
+      const y=37+57*i, x=80+191*part/d, color=[blue,plum,teal][i], d0=2*(i+1);
+      names.push(`${d0} slots with probability ${ratio(part,d)}`);
+      text += label(2,y+5,`${d0} slots`,"start")+label(350,y+5,ratio(part,d),"end",color,15);
+      text += `<path d="M80 ${y}H271" stroke="#dae0e3" stroke-width="6"/><path d="M80 ${y}H${x}" stroke="${color}" stroke-width="6"/>`;
+      if(i===0) text += `<rect x="${x-5}" y="${y-5}" width="10" height="10" fill="${color}"/>`;
+      else if(i===1) text += `<path d="M${x} ${y-7}l7 7 -7 7 -7 -7Z" fill="${color}"/>`;
+      else text += `<circle cx="${x}" cy="${y}" r="6" fill="${color}"/>`;
+    });
+    drawing("ticketBars",names.join(". "),text+label(80,181,0)+label(271,181,1));
+    put("weights", `For u = ${ratio(n,d)}, size 6 tickets contribute ${ratio(2*n,d)} at 1 on average. Still missing there is ${ratio(d-8*n,4*d)}. Ticket counts out of ${d/g} by size are ${nums[0]/g} for 2, ${nums[1]/g} for 4 and ${nums[2]/g} for 6. Minimum chance of six or more = ${ratio(6*n,d)}.`);
+    return {n,d,nums};
+  }
+
+  function readings(tickets) {
+    const cuts=["cCut","aCut","bCut"].map(id=>integer(id,-3,3));
+    if(!tickets || cuts.some(isNaN)) {
+      get("cutTable").replaceChildren();
+      return put("countAnswer",tickets ? "Use integer cuts from −3 to 3." :
+        "First supply a valid ticket fraction in experiment 2.",true);
+    }
+    const {nums,d,n}=tickets;
+    const rows=nums.map((p,i)=>{
+      const size=2*i+2;
+      const losses=cuts.map(c=>list(size).filter(j=>j+.5-size/2<c).length);
+      const left=Math.max(0,size-sum(losses));
+      return [size,losses.join(" + "),left,ratio(p*left,size*d),p*left*(12/size)];
+    });
+    const mean=sum(rows.map(r=>r.pop()));
+    function q(x) {
+      if(x<0) return 4*d-q(-x);
+      return [2*d,d,4*n][x]??0;
+    }
+    const target=cuts.some(x=>sum(cuts)-x>=0) ? 0 : sum(cuts.map(q))-8*d+q(-sum(cuts));
+    if(mean!==3*target) throw Error("The ticket law failed the target check.");
+    table("cutTable",`Exact ticket calculation at u = ${ratio(n,d)}`,["Size","Losses","Left","Share"],rows);
+    put("countAnswer",`At (${cuts.join(", ")}), the average joint fraction is ${ratio(mean,12*d)}. The direct formula gives ${ratio(target,4*d)}. Each ticket contributes its probability times the fraction left.`);
+  }
+  function chain() {
+    const n=integer("target",1,10), h=+get("pitch").value, eps=integer("tol",0,10000);
+    if(isNaN(n+eps)) {
+      get("chainTable").replaceChildren();
+      return put("gridAnswer","Use N from 1 to 10 and a whole number of millionths from 0 to 10,000.",true);
+    }
+    let a=1;
+    const rows=[];
+    function step(p,q) {
+      const t=i=>ratio((n-i)*h,2);
+      rows.push([`${p} + ${q} = ${p+q}`,t(p+q),t(2*n-p),t(2*n-q)]);
+      a=p+q;
+    }
+    for(const bit of n.toString(2).slice(1)){
+      step(a,a);
+      if(bit==="1") step(1,a);
+    }
+    const j=rows.length, q=qBounds[(n-1)*h], next=qBounds[n*h];
+    const lower=Math.max(0,2*n*(q[0]-j*next[1]-6*(j+1)*eps*1000));
+    const upper=Math.min(1e9,2*n*q[1]-2*(n-1)*next[0]);
+    const show=v=>(v/1e9).toFixed(9);
+    table("chainTable",`Binary ${n.toString(2)} · triples at spacing ${h/2}`,
+      ["Addition","C","A","B"],rows.length?rows:[["None","—","—","—"]]);
+    put("gridAnswer",`N = ${n}, ε = ${eps} millionths. Start from at least ${show(q[0])}. Subtract ${j} × ${show(next[1])} and ${show(6*(j+1)*eps*1000)} for tolerance. The least chance of dimension ≥ ${2*n} lies in [${show(lower)}, ${show(upper)}]. ${lower===0?"This test does not detect a positive tail.":"A positive tail is forced."}`);
+  }
+
+  function frontier() {
+    const h=+get("sample").value, move=integer("move",0,10);
+    if(isNaN(move)) {
+      get("lawTable").replaceChildren();
+      drawing("front","No selection.","");
+      return put("windowAnswer","Choose a whole number from 0 to 10.",true);
+    }
+    const [r,s,t]=[1,2,3].map(i=>normalTail[h*i]);
+    const x=.5-r,y=r-s,z=s-t, low=Math.max(0,y+z-x,2*z-y);
+    const p=move/10,v=move===10 ? z : low+p*(z-low);
+    const A=v=>4*(y+z)-2*v, B=v=>6*v;
+    const fmt=x=>Math.max(0,x).toFixed(6);
+    const weights=[2*t,2*(x-y-z+v),4*(y-2*z+v),...Array(3).fill(4*(z-v)),B(v)];
+    if(Math.abs(sum(weights)-1)>1e-12 || weights.some(a=>a< -1e-12)) throw Error("Invalid window law");
+    const name=`At h = ${h/2}, step ${move}, a ≈ ${fmt(A(v))} and b ≈ ${fmt(B(v))}.`;
+    const qx=310-p*218,qy=177-p*143;
+    drawing("front",name+` Left endpoint at (${fmt(A(z))}, ${fmt(B(z))}), right endpoint at (${fmt(A(low))}, ${fmt(B(low))}).`,
+      `<path d="M72 16V194H346" fill="none" stroke="${ink}"/><path d="M92 34H72M310 177H72M92 34V194M310 177V194" stroke="#8d99a0" fill="none" stroke-dasharray="3 4"/>
+      <path d="M92 34L310 177" stroke="${blue}" stroke-width="3"/><path d="M${qx} 194V${qy}H72" stroke="${teal}" stroke-dasharray="6 3" stroke-width="2" fill="none"/>
+      <circle cx="${qx}" cy="${qy}" r="7" fill="#fff" stroke="${plum}" stroke-width="4"/>`+
+      label(81,18,"b","middle",ink,15)+label(343,187,"a")+
+      label(63,39,fmt(B(z)),"end",ink,12)+label(63,182,fmt(B(low)),"end",ink,12)+
+      label(92,213,fmt(A(z)),"middle",ink,12)+label(310,213,fmt(A(low)),"middle",ink,12));
+    put("windowAnswer",name+` The exceptional pattern has probability ≈ ${fmt(12*(z-v))}. Minimum cap for these three cuts = ${h===1?6:4}.`);
+    const names=["No shift","Half shift","Quarter shift","Central A changed","Central B changed","Central C changed","Sixth shift"];
+    table("lawTable","One mixture at this point · rounded",["Ticket type","Size","Chance"],
+      weights.map((w,i)=>[names[i],[2,2,4,4,4,4,6][i],fmt(w)]));
+  }
+
+  // At fixed cell width, changing the count also changes the radius.
+  function phasesAt(m, cuts) {
+    const active=[...new Set(cuts.filter(x=>Math.abs(x)<4*m && x%4)
+      .map(x=>Math.floor(Math.abs(x)/4)))];
+    const total=4**active.length, rows=new Map();
+    let sumRaw=0, sumClipped=0;
+    for(let i=0;i<total;i++) {
+      const points=list(m).map(j=>8*j+1);
+      active.forEach((j,k)=>{points[j]+=2*(Math.floor(i/4**k)%4);});
+      const counts=cuts.map(x=>sum(points.map(y=>Number(y>=2*x)+Number(-y>=2*x))));
+      const key=counts.join(", "), raw=sum(counts)-4*m;
+      sumRaw+=raw;
+      sumClipped+=Math.max(raw,0);
+      if(!rows.has(key)) rows.set(key,{raw,frequency:0});
+      rows.get(key).frequency++;
+    }
+    return {rows,total,sumRaw,sumClipped,excess:sumClipped-Math.max(sumRaw,0)};
+  }
+  function phases() {
+    const cuts=["posC","posA","posB"].map(id=>integer(id,-48,48)), m=+get("cells").value;
+    if(cuts.some(isNaN)) {
+      get("phaseTable").replaceChildren();
+      return put("phaseAnswer","Use whole numbers of quarter cells from −48 to 48.",true);
+    }
+    const {rows,total,sumRaw,sumClipped,excess}=phasesAt(m,cuts);
+    const next=phasesAt(m+3,cuts);
+    if(excess*next.excess!==0) throw Error("Overlapping positive losses.");
+    table("phaseTable",`m = ${m}, radius 1 · quarters (${cuts.join(", ")}) · ${total===1?"one certain outcome":`${total} equally likely cases`}`,
+      ["C, A, B","Chance","Raw","Clipped"],
+      [...rows].map(([key,r])=>[key,ratio(r.frequency,total),r.raw,Math.max(r.raw,0)]));
+    put("phaseAnswer",`m = ${m}, quarter-cell inputs (${cuts.join(", ")}). Mean after clipping = ${ratio(sumClipped,total)}. Clipping the mean gives ${ratio(Math.max(sumRaw,0),total)}. Excess = ${ratio(excess,total)} in counts, ${ratio(excess,2*m*total)} as a fraction of the space. At m = ${m+3} and radius ${ratio(m+3,m)} the excess is ${ratio(next.excess,next.total)} in counts.`);
+  }
+
+  function budget() {
+    const d=integer("cap",6,1000000);
+    if(isNaN(d)) {
+      get("budgetTable").replaceChildren();
+      return put("capAnswer","Enter a whole cap between 6 and 1,000,000.",true);
+    }
+    const m=3*Math.floor(d/6), k=Math.floor(Math.sqrt(m/3)), j=m-3*(k-1);
+    const h=6*Math.sqrt(3/(2*Math.PI))*Math.exp(-1.5);
+    const fixed=d*d*h/(3*(m*m-4));
+    const mixed=d*d*h*(63*k+1)/(192*k*j*(j-2));
+    // Cancel the common factors before comparing. Both integers fit in 53 bits.
+    const gap=64*k*j*(j-2)-(63*k+1)*(m*m-4);
+    const verdict=gap>0 ? "Mixing gives the smaller guarantee." : gap<0 ?
+      "The single resolution gives the smaller guarantee." : "The two guarantees agree.";
+    table("budgetTable",`D = ${d} · scaled guarantees, rounded`,["Rule","Sizes","D² bound","Limit"],
+      [["Fixed",2*m,fixed.toFixed(6),(4*h/3).toFixed(6)],
+       ["Mixed",k===1 ? 2*m : `${2*j} to ${2*m}`,mixed.toFixed(6),(21*h/16).toFixed(6)]]);
+    put("capAnswer",`m = ${m}, k = ${k}, j = ${j}. ${verdict} Before scaling, the smaller bound is approximately ${(Math.min(fixed,mixed)/(d*d)).toExponential(5)}.`);
+  }
+
+  // Illustration only. x = w² removes the square root at the origin.
+  function integral(f,b) {
+    const step=b/512;
+    let v=f(0)+f(b);
+    for(let i=1;i<512;i++) v+=(i%2?4:2)*f(i*step);
+    return v*step/3;
+  }
+  const area=w=>integral(y=>y*y*Math.exp(-(y**4)/4),w);
+  const areaTotal=area(3);
+  function level(share) {
+    let lo=0, hi=3;
+    for(let i=0;i<38;i++) {
+      const w=(lo+hi)/2;
+      if(area(w)<areaTotal*share) lo=w;
+      else hi=w;
+    }
+    return ((lo+hi)/2)**2;
+  }
+  const tail=x=>.5-integral(y=>Math.exp(-y*y/2),x)/Math.sqrt(2*Math.PI);
+  function design() {
+    const n=integer("levels",2,32), t=integer("transfer",0,80)/100;
+    if(isNaN(n+t)) {
+      drawing("massBars","No design.","");
+      get("levelTable").replaceChildren();
+      return put("designAnswer","Use 2 to 32 intervals and a whole percentage from 0 to 80.",true);
+    }
+    const v=list(n).map(i=>i===0?0:level(t+(1-t)*i/n));
+    const masses=list(n).map(i=>(i===0?t:0)+(1-t)/n);
+    const costs=v.map((x,i)=> i===n-1 ? tail(x) : tail(x)-2*tail(v[i+1])+tail(2*v[i+1]-x));
+    const b=sum(costs), fixed=x=>x.toFixed(6);
+    const high=masses[0], y=a=>174-141*a/high;
+    let svg=label(5,16,`Largest share ≈ ${fixed(high)}`,"start");
+    masses.forEach((a,i)=>{
+      const x=18+318*i/n+1;
+      svg+=`<rect x="${x}" y="${y(a)}" width="${318/n-2}" height="${174-y(a)}" fill="${i===0 && t>0?plum:blue}"/>`;
+    });
+    svg+=`<path d="M16 174H338" stroke="${ink}"/><path d="M14 ${y(1/n)}H340" stroke="white" stroke-width="3"/><path d="M14 ${y(1/n)}H340" stroke="${ink}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+    const desc=`First share ${fixed(high)}, ${n===2?"second share":"remaining "+(n-1)+" shares each"} ${fixed(masses[1])}.`;
+    drawing("massBars",desc,svg+label(18+159/n,191,1)+label(336-159/n,191,n));
+    table("levelTable",`n = ${n}, moved ${Math.round(t*100)}% · last cell ends at infinity`,["Cell","Left cut","Area share","Term of B"],
+      v.map((x,i)=>[i+1,fixed(x),fixed(masses[i]),fixed(costs[i])]));
+    put("designAnswer",`n = ${n}, moved ${Math.round(t*100)}%. B ≈ ${fixed(b)}. Scaled cost nB ≈ ${fixed(n*b)}. Squared discrepancy of shares times n = ${+((n-1)*t*t).toFixed(4)}.`);
+  }
+  function draw() {
+    trays();
+    readings(tickets());
+    chain();
+    frontier();
+    phases();
+    budget();
+    design();
+  }
+  for(const button of document.querySelectorAll("[data-section]")) {
+    button.onclick=()=>{
+      const ids=fields.filter(f=>f.closest("section").id===button.dataset.section);
+      change(Object.fromEntries(ids.map(f=>[f.id,defaults[f.id]])));
+    };
+  }
+  get("double").onclick=()=>change({first:get("first").value==="1"?2:1});
+  get("changed").onclick=()=>change({num:1,den:16});
+  get("reject").onclick=()=>change({num:1,den:6});
+  get("other").onclick=()=>change({cCut:0,aCut:-2,bCut:-1});
+  get("noisy").onclick=()=>change({tol:1000});
+  get("regular").onclick=()=>change({move:10});
+  get("separate").onclick=()=>change({posB:-5});
+  get("larger").onclick=()=>change({cap:600000});
+  get("moveMass").onclick=()=>change({transfer:25});
+  for (const field of fields) {
+    field.addEventListener("input", draw);
+    field.addEventListener("change", () => { draw(); keep(); });
+  }
+  for (const button of document.querySelectorAll("[data-reset]"))
+    button.addEventListener("click", () => change(defaults));
+  window.addEventListener("popstate", e => {
+    if (e.state) restore(e.state);
+    else history.replaceState(snapshot(), "", location.href);
+  });
+  addEventListener("pageshow", () => restore(history.state ?? defaults));
+  if (history.state) restore(history.state);
+  else {
+    restore(defaults);
+    history.replaceState(defaults, "", location.href);
+  }
+  document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

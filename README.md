@@ -5,7 +5,7 @@
 **Vadim Moldavsky** · Independent Researcher  
 [ORCID 0009-0003-6223-4785](https://orcid.org/0009-0003-6223-4785) · [Contact](mailto:vajsa34@gmail.com)
 
-**42 preprints** · [Pure mathematics (37)](#pure-mathematics) · [Mathematical physics (5)](#mathematical-physics) · [Selected results](#selected-results) · [Reproducibility](#research-materials-and-reproducibility)
+**43 preprints** · [Pure mathematics (38)](#pure-mathematics) · [Mathematical physics (5)](#mathematical-physics) · [Selected results](#selected-results) · [Reproducibility](#research-materials-and-reproducibility)
 
 ## Research overview
 
@@ -42,6 +42,7 @@ Select a title to open the project overview, examples and verification instructi
 | [Why One More Measurement Is Unavoidable with Lengths Alone](math-pure/symplectic-tomography/) | [Paper](math-pure/symplectic-tomography/symplectic-tomography.pdf) · [Companion](math-pure/symplectic-tomography/symplectic-tomography-companion.pdf) | [Index](math-pure/symplectic-tomography/src/lean/results.csv) |
 | [What a Missing Point Reveals: Single-Harmonic Tomography of Cubic Lifts (p ≥ 41 vs p = 37)](math-pure/cubic-lifts/) | [Paper](math-pure/cubic-lifts/cubic-lifts.pdf) · [Companion](math-pure/cubic-lifts/cubic-lifts-companion.pdf) | [Index](math-pure/cubic-lifts/src/lean/results.csv) |
 | [The Geometry of Hidden Dimension for Three Flags — Structural Factorization of an Absolute Shtuka Experiment](math-pure/hidden-dimension/) | [Paper](math-pure/hidden-dimension/hidden-dimension.pdf) · [Companion](math-pure/hidden-dimension/hidden-dimension-companion.pdf) | [Index](math-pure/hidden-dimension/src/lean/results.csv) |
+| [One Grid Forces Unbounded Dimension for the Flat Gaussian Flag Table](math-pure/flag-resolution/) | [Paper](math-pure/flag-resolution/flag-resolution.pdf) · [Companion](math-pure/flag-resolution/flag-resolution-companion.pdf) | [Index](math-pure/flag-resolution/src/lean/results.csv) |
 | [Why Consistent Rank Prediction Costs More — Matrix Pencil Factorization and the Absolute Shtuka Ω′](math-pure/rank-prediction/) | [Paper](math-pure/rank-prediction/rank-prediction.pdf) · [Companion](math-pure/rank-prediction/rank-prediction-companion.pdf) | [Index](math-pure/rank-prediction/src/lean/results.csv) |
 | [Persistent Image Lengths from Fluctuations — Boundary Factorization in the Absolute Shtuka Ω′](math-pure/cycle-births/) | [Paper](math-pure/cycle-births/cycle-births.pdf) · [Companion](math-pure/cycle-births/cycle-births-companion.pdf) | [Index](math-pure/cycle-births/src/lean/results.csv) |
 | [How Long Can a Composite Image Stay Hidden? — Factorization in the Absolute Shtuka Ω′](math-pure/survival/) | [Paper](math-pure/survival/survival.pdf) · [Companion](math-pure/survival/survival-companion.pdf) | [Index](math-pure/survival/src/lean/results.csv) |
@@ -216,7 +217,7 @@ Quick mode does not certify the Lean proofs. Formal verification concerns the el
 
 | Area | Contents |
 |---|---|
-| [Pure mathematics](math-pure/) | 37 preprints |
+| [Pure mathematics](math-pure/) | 38 preprints |
 | [Mathematical physics](math-physics/) | 5 preprints |
 | [Mathematical biology](math-biology/) | Reserved for future work |
 | [Mathematical chemistry](math-chemistry/) | Reserved for future work |
