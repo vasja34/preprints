@@ -21,7 +21,7 @@ The programme combines mathematical constructions, proofs, explicit counterexamp
 
 Choose a **Primary Subject** below to open the filtered [catalogue](https://vasja34.github.io/preprints/#archive). Subject labels follow the [arXiv taxonomy](https://arxiv.org/category_taxonomy). Each project README lists its secondary subjects and [MSC2020](https://msc2020.org/) codes. Search the website by subject or MSC code to include secondary matches.
 
-Select a title for the abstract, keywords and downloadable BibTeX. Each article page offers **Main Paper** for the research PDF and **Illustrated Companion** for a worked introduction. Where available, **Zenodo** opens the archived version. **Project** contains the examples, code and verification instructions. **Lean** lists the formal declarations.
+Select a title for the abstract, keywords and downloadable BibTeX. Each article page offers **Main Paper** for the research PDF and **Illustrated Companion** for a worked introduction. **Zenodo** opens the archived version. **Project** contains the examples, code and verification instructions. **Lean** lists the formal declarations.
 
 Both PDFs end with two full, clickable URLs after **References**. **GitHub** opens the project folder. **Website** opens the article page.
 
@@ -115,8 +115,8 @@ The second paper asks when a shared observation can hide a difference. In the [o
 | Preprint | Primary Subject | PDFs | Reproducibility | Archive |
 |---|---|---|---|---|
 | [Mathematics of Splitting and Observation — Foundations](https://vasja34.github.io/preprints/math-SO/splitting-and-observation/) | [math.RA](https://vasja34.github.io/preprints/?subject=math.RA#archive "Rings and Algebras")<br>[MSC 20M14](math-SO/splitting-and-observation/#subject-classification) | [Paper](math-SO/splitting-and-observation/splitting-and-observation.pdf) · [Companion](math-SO/splitting-and-observation/splitting-and-observation-companion.pdf) | [Project](math-SO/splitting-and-observation/) · [Lean](math-SO/splitting-and-observation/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25772448) |
-| [Splitting and Observation: The Rules of Splitting, Observation and Counting](https://vasja34.github.io/preprints/math-SO/rules-of-observation/) | [math.RA](https://vasja34.github.io/preprints/?subject=math.RA#archive "Rings and Algebras")<br>[MSC 20M14](math-SO/rules-of-observation/#subject-classification) | [Paper](math-SO/rules-of-observation/rules-of-observation.pdf) · [Companion](math-SO/rules-of-observation/rules-of-observation-companion.pdf) | [Project](math-SO/rules-of-observation/) · [Lean](math-SO/rules-of-observation/src/lean/results.csv) | — |
-| [Arithmetic Laws Carried by the Same Splitting Rules](https://vasja34.github.io/preprints/math-SO/arithmetic-laws/) | [math.RA](https://vasja34.github.io/preprints/?subject=math.RA#archive "Rings and Algebras")<br>[MSC 16S50](math-SO/arithmetic-laws/#subject-classification) | [Paper](math-SO/arithmetic-laws/arithmetic-laws.pdf) · [Companion](math-SO/arithmetic-laws/arithmetic-laws-companion.pdf) | [Project](math-SO/arithmetic-laws/) · [Lean](math-SO/arithmetic-laws/src/lean/results.csv) | — |
+| [Splitting and Observation: The Rules of Splitting, Observation and Counting](https://vasja34.github.io/preprints/math-SO/rules-of-observation/) | [math.RA](https://vasja34.github.io/preprints/?subject=math.RA#archive "Rings and Algebras")<br>[MSC 20M14](math-SO/rules-of-observation/#subject-classification) | [Paper](math-SO/rules-of-observation/rules-of-observation.pdf) · [Companion](math-SO/rules-of-observation/rules-of-observation-companion.pdf) | [Project](math-SO/rules-of-observation/) · [Lean](math-SO/rules-of-observation/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25793604) |
+| [Arithmetic Laws Carried by the Same Splitting Rules](https://vasja34.github.io/preprints/math-SO/arithmetic-laws/) | [math.RA](https://vasja34.github.io/preprints/?subject=math.RA#archive "Rings and Algebras")<br>[MSC 16S50](math-SO/arithmetic-laws/#subject-classification) | [Paper](math-SO/arithmetic-laws/arithmetic-laws.pdf) · [Companion](math-SO/arithmetic-laws/arithmetic-laws-companion.pdf) | [Project](math-SO/arithmetic-laws/) · [Lean](math-SO/arithmetic-laws/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25793596) |
 
 ## Selected results
 
@@ -245,13 +245,13 @@ Quick mode does not certify the Lean proofs. Formal verification concerns the el
 | [Mathematical biology](math-biology/) | Reserved for future work |
 | [Mathematical chemistry](math-chemistry/) | Reserved for future work |
 
-The [Pages workflow](.github/workflows/pages.yml) rebuilds the [website](publishing/) on each push to `main`. It checks the catalogue, article metadata and downloadable files before deployment. The [publishing guide](publishing/README.md) explains how to add a paper, link its Zenodo release and preview the site locally.
+The [Pages workflow](.github/workflows/pages.yml) rebuilds the [website](publishing/) on each push to `main`. It checks the catalogue, article metadata and downloadable files before deployment. The [publishing guide](publishing/README.md) explains how to add a paper, run the [Zenodo release workflow](publishing/ZENODO.md#default-release-workflow) and preview the site locally.
 
 ## Research status, citation and feedback
 
 These manuscripts are research preprints. The individual papers document their assumptions, proof scope, computational evidence, prior literature and unresolved questions. Historical priority and originality remain subject to independent assessment.
 
-Vadim Moldavsky is the corresponding researcher. The manuscripts acknowledge AI assistance from Codex GPT-6.3 Astra Max. To cite a specific version, open its article page and select **Cite this preprint · BibTeX**. For the 44 papers linked to Zenodo, the entry includes the DOI for the archived version.
+Vadim Moldavsky is the corresponding researcher. The manuscripts acknowledge AI assistance from Codex GPT-6.3 Astra Max. To cite a specific version, open its article page and select **Cite this preprint · BibTeX**. The Zenodo link and the BibTeX DOI identify the archived version of each paper.
 
 Independent verification, mathematical corrections, counterexamples and scientific discussion are welcome.
 

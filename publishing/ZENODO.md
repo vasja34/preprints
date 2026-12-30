@@ -2,6 +2,22 @@
 
 Run from the root of the local preprints checkout. GitHub holds the reviewed reader PDFs. The private `omega-publication` preparation supplies their verified LaTeX abstracts. One preprint record contains the main PDF and its illustrated companion. Only a verified production DOI can be returned to GitHub. Pushing the DOI change triggers the normal Pages workflow.
 
+## Default release workflow
+
+```mermaid
+flowchart TD
+    A[Approved LaTeX sources and verified print] --> B[Create Zenodo draft]
+    B --> C[Reserve and check the version DOI]
+    C --> F[Upload both PDFs and metadata]
+    F --> G[Verify draft metadata, links, file sizes and checksums]
+    G --> H[Publish on Zenodo]
+    H --> H1[Read back the record, check DOI and download both PDFs]
+    H1 --> I[Update GitHub READMEs, BibTeX and site.json]
+    I --> J[Build and deploy GitHub Pages from main]
+```
+
+For an authorized production release, `create` and `version` with `--production --publish` run this sequence by default. Each article needs its usual Website line, BibTeX entry and a catalogue row ending in `| — |` or the previous Zenodo link. The publisher checks those templates before publishing. The publication step is permanent. A draft alone never changes GitHub.
+
 ## Install and protect credentials
 
 ```bash
@@ -90,12 +106,14 @@ Use this only for a separately authorized publication. The script checks the Git
 # Example for a revised paper already committed to main, with a new approved print.
 "$py" -B publishing/zenodo.py version "$article" --print "$print" --production
 # Review the draft before publishing.
-"$py" -B publishing/zenodo.py version "$article" --print "$print" --production --publish --write-site --push
+"$py" -B publishing/zenodo.py version "$article" --print "$print" --production --publish
 ```
 
 Use `create` in place of `version` for a new article. Use `edit` for a metadata correction with identical deposited PDFs. A metadata edit of a historical deposit can use the original print while GitHub continues to serve the reviewed linked copies. Leave the existing DOI pins intact for that case.
 
-`--write-site` requires the two downloaded production files to match the checkout byte for byte. It preserves other `site.json` fields, stores the version DOI and both SHA-256 hashes, then builds and checks the site. `--push` commits only that file and pushes main without force. Without `--push` the local change is available for review. The existing builder adds the DOI to the article, catalogue, metadata, BibTeX and CSV. Check [Pages deployment](https://github.com/vasja34/preprints/actions/workflows/pages.yml) after the push.
+After publication the public version DOI must match its reservation. Both downloads must match the approved PDFs by SHA-256. The publisher writes the Zenodo link in the catalogue README, the DOI link and BibTeX field in the article README, and the version DOI and two hashes in `site.json`. It preserves other metadata. It builds and checks the site locally, commits only these three files and pushes `main` without force. The [Pages workflow](https://github.com/vasja34/preprints/actions/workflows/pages.yml) then deploys the site. Verify the successful run at the pushed commit and open the live article page, `citation.bib` and [CSV index](https://vasja34.github.io/preprints/zenodo.csv).
+
+Use `--write-site` alone for local review without pushing. Add `--push` to push those changes. Use `--defer-site` to publish multiple records before a combined GitHub update. The Sandbox, `--original`, metadata-only edits and verification never trigger an automatic push.
 
 ## Recover
 

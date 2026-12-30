@@ -49,11 +49,13 @@ class API:
                 re.fullmatch(r'/api/[A-Za-z0-9/_-]+', location.path), 'Unexpected Zenodo URL')
         return location.path
 
-    def request(self, method, path, body=None, *, download=False):
+    def request(self, method, path, body=None, *, download=False, invenio=False):
         require(path.startswith('/api/') and '..' not in path, 'Invalid API path')
         headers = {'User-Agent': 'Preprints/1.0 (+https://github.com/vasja34/preprints)'}
         if not download:
             headers['Authorization'] = 'Bearer '+self.token
+        if invenio:
+            headers['Accept'] = 'application/vnd.inveniordm.v1+json'
         if isinstance(body, bytes):
             headers['Content-Type'] = 'application/octet-stream'
         elif body is not None:
@@ -205,6 +207,30 @@ def begin(api, action, parent, files, originals, journal):
     return record
 
 
+def reserved_doi(api, draft):
+    # Sandbox may use a provisional production prefix until the record is public.
+    reservation = draft.get('metadata', {}).get('prereserve_doi')
+    doi = reservation.get('doi') if isinstance(reservation, dict) else None
+    prefixes = ['10.5281', '10.5072'] if api.host == HOSTS['sandbox'] else ['10.5281']
+    require(doi in {f"{prefix}/zenodo.{numeric(draft['id'])}" for prefix in prefixes},
+            'Missing or incorrect Zenodo DOI reservation')
+    return doi
+
+
+def draft_dates(api, record_id):
+    """The legacy API can return only a date type for a single-day event."""
+    draft = api.request('GET', '/api/records/'+numeric(record_id)+'/draft', invenio=True)
+    dates = []
+    for item in draft['metadata']['dates']:
+        value = item['date']
+        require(re.fullmatch(r'\d{4}-\d{2}-\d{2}', value), 'Review partial dates or ranges in Zenodo')
+        entry = dict(type=item['type']['id'], date=value, start=value, end=value)
+        if item.get('description'):
+            entry['description'] = item['description']
+        dates.append(entry)
+    return dates
+
+
 def prepare_draft(api, record_id, action, metadata, files, originals):
     path = DEPOSITS+'/'+numeric(record_id)
     draft = api.request('GET', path)
@@ -212,12 +238,23 @@ def prepare_draft(api, record_id, action, metadata, files, originals):
             'Expected a writable draft')
     stored = inventory(draft)
     require(stored.keys() <= files.keys(), 'Unexpected files in draft')
+    desired = merge(draft.get('metadata', {}), metadata, action)
+    dates = desired.get('dates', [])
+    restore_dates = any(not d.get('start') and not d.get('date') for d in dates)
+    if restore_dates:
+        desired['dates'] = draft_dates(api, record_id)
+        require([d['type'] for d in dates] == [d['type'] for d in desired['dates']],
+                'Check the date types in Zenodo')
     if action == 'edit':
         require(same_files(draft, files) or same_files(draft, originals), 'Metadata edit cannot change files')
         if same_files(draft, originals):
             files = originals
     else:
         require(not draft.get('submitted'), 'Cannot replace files of a submitted deposition')
+        if action == 'version' or not isinstance(draft.get('metadata', {}).get('prereserve_doi'), dict):
+            api.request('PUT', path, {'metadata': desired})
+            draft = api.request('GET', path)
+        reservation = reserved_doi(api, draft)
         bucket = api.local_path(draft['links']['bucket'])
         require(re.fullmatch(r'/api/files/[\w-]+', bucket), 'Unexpected file bucket')
         for name, data in files.items():
@@ -229,9 +266,12 @@ def prepare_draft(api, record_id, action, metadata, files, originals):
                 api.request('DELETE', path+'/files/'+file_id)
             info = api.request('PUT', bucket+'/'+quote(name), data)
             require(matches(info, data), f'Bad upload checksum for {name}')
-    desired = merge(draft.get('metadata', {}), metadata, action)
     api.request('PUT', path, {'metadata': desired})
     saved = api.request('GET', path)
+    if restore_dates:
+        require(draft_dates(api, record_id) == desired['dates'], 'Zenodo changed the original dates')
+    if action != 'edit':
+        require(reserved_doi(api, saved) == reservation, 'DOI reservation changed')
     verify_metadata(saved['metadata'], desired)
     require(same_files(saved, files), 'Draft file verification failed')
     return saved

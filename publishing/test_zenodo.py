@@ -5,11 +5,12 @@ import json
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
-from build import deposit_edition, ROOT
-from zenodo import run, save, site_fields, push_site
+from build import bibtex_doi, deposit_edition, ROOT
+from zenodo import release_options, run, save, site_fields, push_site, write_site
 from zenodo_api import API, APIError, HOSTS, credential, verify_metadata
 from zenodo_description import article_links, digest, prepare, render
 
@@ -41,6 +42,7 @@ class Service:
             return deepcopy(rec)
         if parts[2] == 'files':
             assert method == 'PUT'
+            assert self.deposits[parts[3]]['metadata']['prereserve_doi']['doi'].endswith('.'+parts[3])
             self.uploads.append(parts[-1])
             self.deposits[parts[3]]['bytes'][parts[4]] = body
             return self.info(parts[4], body)
@@ -67,6 +69,8 @@ class Service:
             return {}
         if method == 'PUT':
             entry['metadata'] = deepcopy(body['metadata'])
+            if entry['metadata'].get('prereserve_doi') is True:
+                entry['metadata']['prereserve_doi'] = {'doi': f'10.5281/zenodo.{n}'}
             return self.metadata(n)
         if parts[-1] == 'edit':
             entry['state'] = 'inprogress'
@@ -119,6 +123,7 @@ class Pipeline(unittest.TestCase):
 
     def test_two_versions_and_metadata_edit(self):
         self.assertIsNone(self.send('create', publish=False))
+        self.assertEqual(json.loads(self.state.read_text())['reserved_doi'], '10.5281/zenodo.1')
         first, _ = self.send('create')
         self.assertEqual(len(self.api.uploads), 2)
         with self.assertRaises(ValueError):
@@ -151,6 +156,49 @@ class Pipeline(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'different draft'):
             self.send('create', self.new)
         self.assertFalse(self.api.records)
+
+    def test_wrong_reservation_stops_before_upload(self):
+        self.api = Service('production')
+        request = self.api.request
+        def wrong(method, path, *args, **opts):
+            result = request(method, path, *args, **opts)
+            if method == 'GET':
+                result['metadata']['prereserve_doi'] = {'doi': '10.5072/zenodo.1'}
+            return result
+        self.api.request = wrong
+        with self.assertRaisesRegex(ValueError, 'reservation'):
+            self.send('create')
+        self.assertFalse(self.api.uploads)
+        self.assertFalse(self.api.records)
+
+    def test_default_release(self):
+        def options(**overrides):
+            args = SimpleNamespace(action='create', publish=True, production=True,
+                                   original=False, write_site=False, push=False, defer_site=False)
+            vars(args).update(overrides)
+            release_options(args)
+            return args.write_site, args.push
+        self.assertEqual(options(), (True, True))
+        self.assertEqual(options(action='version'), (True, True))
+        self.assertEqual(options(write_site=True), (True, False))
+        for case in [dict(action='edit'), dict(production=False), dict(publish=False),
+                     dict(original=True), dict(defer_site=True), dict(action='verify', publish=False)]:
+            self.assertEqual(options(**case), (False, False))
+        with self.assertRaises(ValueError):
+            options(production=False, write_site=True, push=True)
+
+    def test_legacy_date_on_edit(self):
+        self.send('create')
+        self.api.deposits['1']['metadata']['dates'] = [{'type': 'submitted'}]
+        request = self.api.request
+        def read_full_date(method, path, *args, **kwargs):
+            if kwargs.get('invenio'):
+                self.assertEqual((method, path), ('GET', '/api/records/1/draft'))
+                return {'metadata': {'dates': [{'type': {'id': 'submitted'}, 'date': '2026-12-20'}]}}
+            return request(method, path, *args, **kwargs)
+        self.api.request = read_full_date
+        record, _ = self.send('edit')
+        self.assertEqual(record['metadata']['dates'][0]['start'], '2026-12-20')
 
     def test_private_inputs_and_urls(self):
         with patch.dict('os.environ', {}, clear=True):
@@ -260,13 +308,28 @@ $$\frac{1}{2}$$
             (folder/name).write_bytes(data)
         site = folder/'site.json'
         save(site,{'custom':'unchanged'})
-        git('add','math-pure')
+        _, url = article_links('math-pure/a')
+        paper = folder/'README.md'
+        paper.write_text(f'**Website** <{url}>\n\n@misc{{example,\n  year = {{2026}}\n}}\n')
+        index = repo/'README.md'
+        index.write_text(f'| [A]({url}) | Example | — |\n')
+        git('add','math-pure', 'README.md')
         git('commit','-qm','Input')
         fields = site_fields(folder,record,files)
         self.assertEqual(fields['custom'],'unchanged')
-        save(site,fields)
+        (folder/'a.pdf').write_bytes(self.old['a.pdf'])
+        write_site('math-pure/a', self.api.records['1'], self.old, repo)
+        (folder/'a.pdf').write_bytes(files['a.pdf'])
+        for _ in range(2):
+            write_site('math-pure/a',record,files,repo)
+        self.assertEqual(paper.read_text().count(record['doi']), 2)
+        self.assertNotIn('zenodo.1',paper.read_text())
+        self.assertEqual(index.read_text().count('https://zenodo.org/records/2'), 1)
+        self.assertNotIn('doi =', bibtex_doi(paper.read_text().split('@')[1], ''))
+        (repo/'private.txt').write_text('unrelated')
         push_site('math-pure/a',record['doi'],root=repo)
-        self.assertEqual(git('show','--format=','--name-only','HEAD'),'math-pure/a/site.json')
+        self.assertEqual(git('show','--format=','--name-only','HEAD').splitlines(),
+                         ['README.md', 'math-pure/a/README.md', 'math-pure/a/site.json'])
         self.assertEqual(deposit_edition(folder/'a.pdf',fields),'deposited')
         (folder/'a-companion.pdf').write_bytes(b'changed')
         self.assertEqual(deposit_edition(folder/'a.pdf',fields),'changed')

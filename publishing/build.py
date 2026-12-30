@@ -211,6 +211,16 @@ def buttons(p, catalogue=False):
     return '<div class="actions">' + ''.join(links) + '</div>'
 
 
+def bibtex_doi(entry, doi):
+    # README citations may refer to a previous edition. Export only verified DOIs.
+    entry = re.sub(r'(?im)^[ \t]*doi[ \t]*=.*\n', '', entry)
+    if not doi:
+        return entry
+    if not re.fullmatch(r'[A-Za-z0-9./_:()+;-]+', doi):
+        raise ValueError('Check DOI before BibTeX export')
+    return entry.replace('\n', '\n  doi = {' + doi + '},\n', 1)
+
+
 def paper(p, target):
     folder, name, path = p['folder'], p['name'], p['path']
     url = BASE + path + '/'
@@ -247,16 +257,7 @@ def paper(p, target):
     if readme.exists():
         bib = re.search(r'^@\w+\{.*?^\}', readme.read_text(), re.M | re.S)
         if bib:
-            entry = bib[0]
-            if p['doi']:
-                if not re.fullmatch(r'[A-Za-z0-9./_:()+;-]+', p['doi']):
-                    raise ValueError(f'{path}: check DOI before BibTeX export')
-                field = '  doi = {' + p['doi'] + '},'
-                existing = re.search(r'(?im)^\s*doi\s*=.*$', entry)
-                if existing:
-                    entry = entry[:existing.start()] + field + entry[existing.end():]
-                else:
-                    entry = entry.replace('\n', '\n' + field + '\n', 1)
+            entry = bibtex_doi(bib[0], p['doi'])
             (dest / 'citation.bib').write_text(entry + '\n')
             citation = f'''<details><summary>Cite this preprint · BibTeX</summary>
 <pre>{esc(entry)}</pre><a download href="citation.bib">Download BibTeX ↓</a></details>'''

@@ -129,12 +129,14 @@ The first command skips formal verification. The second builds the proofs and re
 ## Citation and corrections
 
 **GitHub** <https://github.com/vasja34/preprints/tree/main/math-SO/arithmetic-laws>\
-**Website** <https://vasja34.github.io/preprints/math-SO/arithmetic-laws/>
+**Website** <https://vasja34.github.io/preprints/math-SO/arithmetic-laws/>\
+**DOI** <https://doi.org/10.5281/zenodo.25793596>
 
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *Arithmetic Laws Carried by the Same Splitting Rules*. Research preprint, 2026. With the illustrated companion *Can One Piece Reach the Whole Grid?* Codex provided AI assistance. The ORCID identifies Vadim Moldavsky, the corresponding author. Send corrections to [vajsa34@gmail.com](mailto:vajsa34@gmail.com).
 
 ```bibtex
 @misc{moldavsky2026arithmetic,
+  doi = {10.5281/zenodo.25793596},
   author = {Moldavsky, Vadim and {Codex GPT-6.3 Astra Max}},
   title = {Arithmetic Laws Carried by the Same Splitting Rules},
   year = {2026},

@@ -11,9 +11,9 @@ import subprocess
 import sys
 import tempfile
 
-from build import ROOT, REPO
+from build import ROOT, REPO, bibtex_doi
 from zenodo_api import (API, APIError, DEPOSITS, HOSTS, begin, credential, numeric,
-                        prepare_draft, verify_public)
+                        prepare_draft, reserved_doi, verify_public)
 from zenodo_description import article_links, digest, prepare, require
 
 
@@ -57,13 +57,50 @@ def check_main(article):
         f'{article}/{name}-companion.pdf', f'{article}/README.md')
 
 
+def citation_updates(article, doi, root=ROOT):
+    """Compute both README changes before writing any public files."""
+    _, site = article_links(article)
+    match = re.fullmatch(r'10\.5281/zenodo\.([1-9]\d*)', doi)
+    require(match, 'A production version DOI is required')
+    index, paper = root/'README.md', root/article/'README.md'
+    text = paper.read_text()
+    website = f'**Website** <{site}>'
+    marker = re.escape(website) + r'(?:\\\n\*\*DOI\*\* <https://doi\.org/10\.5281/zenodo\.\d+>)?'
+    replacement = website + '\\\n**DOI** <https://doi.org/' + doi + '>'
+    text, count = re.subn(marker, lambda m: replacement, text)
+    require(count == 1 and text.count('**DOI**') == 1, 'Check Website and DOI in article README')
+    text, count = re.subn(r'(?ms)^@\w+\{.*?^\}', lambda m: bibtex_doi(m[0], doi), text, count=1)
+    require(count == 1, 'Expected a BibTeX entry in article README')
+    rows = index.read_text().splitlines(keepends=True)
+    positions = [i for i, row in enumerate(rows) if row.startswith('| ') and f']({site})' in row]
+    require(len(positions) == 1, 'Add the article row to the README catalogue before release')
+    pos = positions[0]
+    link = '[Zenodo](https://zenodo.org/records/' + match[1] + ')'
+    rows[pos], count = re.subn(r'\| (?:—|\[Zenodo\]\(https://zenodo.org/records/\d+\)) \|$',
+                               '| ' + link + ' |', rows[pos])
+    require(count == 1, 'Check the last column of the README catalogue')
+    return {index: ''.join(rows), paper: text}
+
+
+def write_site(article, record, files, root=ROOT):
+    folder = root/article
+    fields = site_fields(folder, record, files)
+    updates = citation_updates(article, fields['doi'], root)
+    if fields != read_json(folder/'site.json'):
+        save(folder/'site.json', fields)
+    for file, text in updates.items():
+        if file.read_text() != text:
+            file.write_text(text)
+
+
 def push_site(article, doi, root=ROOT):
-    path = article+'/site.json'
-    require(git('status', '--porcelain', '--', path, root=root), 'No new site metadata to commit')
+    paths = ['README.md', article+'/README.md', article+'/site.json']
+    if not git('status', '--porcelain', '--', *paths, root=root):
+        return
     require(not git('diff', '--cached', '--name-only', root=root), 'Keep the release index separate')
-    git('add', '--', path, root=root)
-    git('diff', '--cached', '--check', '--', path, root=root)
-    git('commit', '--only', '-m', f'Link {article} to {doi}', '--', path, root=root)
+    git('add', '--', *paths, root=root)
+    git('diff', '--cached', '--check', '--', *paths, root=root)
+    git('commit', '--only', '-m', f'Link {article} to {doi}', '--', *paths, root=root)
     git('push', 'origin', 'HEAD:refs/heads/main', root=root)
     require(git('ls-remote', 'origin', 'refs/heads/main', root=root).split()[0] ==
             git('rev-parse', 'HEAD', root=root), 'Check remote main')
@@ -105,8 +142,11 @@ def run(api, state_file, action, metadata, files, originals, *, parent=None, pub
     path = DEPOSITS+'/'+draft
     current = api.request('GET', path)
     if current['state'] != 'done' and not state.get('publishing'):
-        prepare_draft(api, draft, action, metadata, files, originals)
-        # Sandbox can report the production prefix in its provisional reservation.
+        saved = prepare_draft(api, draft, action, metadata, files, originals)
+        if action != 'edit':
+            state['reserved_doi'] = reserved_doi(api, saved)
+            save(state_file, state)
+            print('Reserved DOI', state['reserved_doi'])
         print('Verified draft', draft, 'on', api.host)
         if not publish:
             return None
@@ -120,6 +160,8 @@ def run(api, state_file, action, metadata, files, originals, *, parent=None, pub
                 save(state_file, state)
             raise
     record, verified = verify_public(api, draft, metadata, files, originals, action)
+    if api.host == HOSTS['production'] and action != 'edit':
+        require(record['doi'] == state.get('reserved_doi'), 'Published DOI differs from reservation')
     if action == 'version':
         previous = api.request('GET', '/api/records/'+numeric(parent))
         require(previous.get('conceptrecid') and str(previous['conceptrecid']) == str(record['conceptrecid'])
@@ -127,6 +169,25 @@ def run(api, state_file, action, metadata, files, originals, *, parent=None, pub
     save(state_file, {'operation': action, 'record': draft, 'doi': record['doi'], 'completed': fingerprint,
                       'sha256': {k:digest(v) for k,v in verified.items()}})
     return record, verified
+
+
+def release_options(args):
+    automatic = (args.action in ('create', 'version') and args.production and args.publish
+                 and not args.original and not args.defer_site and not args.write_site)
+    require(not args.defer_site or not (args.write_site or args.push), 'Conflicting site options')
+    args.write_site = args.write_site or automatic
+    args.push = args.push or automatic
+    require(not args.push or args.write_site, '--push needs --write-site')
+    require(not args.write_site or (args.production and not args.original and
+            (args.publish or args.action == 'verify')), 'Site updates require a verified production reading copy')
+    require(not args.publish or args.action in ('create','edit','version'), 'Choose create, edit or version')
+
+
+def check_release(article, push):
+    check_main(article)
+    require(not git('status', '--porcelain', '--', 'README.md'), 'Commit the reviewed catalogue first')
+    if push:
+        require(not git('diff', '--cached', '--name-only'), 'Keep the release index separate')
 
 
 def main():
@@ -140,19 +201,17 @@ def main():
     parser.add_argument('--original', action='store_true', help='Use original CAS files instead of linked reading copies')
     parser.add_argument('--note', default='', help='Optional Markdown after both abstracts')
     parser.add_argument('--record', type=numeric, help='Published version id for edit, version or verify')
-    parser.add_argument('--publish', action='store_true', help='Publish after checking the draft')
+    parser.add_argument('--publish', action='store_true', help='Publish the verified draft. Production create/version also push citations to main by default')
     parser.add_argument('--production', action='store_true', help='Use zenodo.org instead of Sandbox')
-    parser.add_argument('--write-site', action='store_true', help='Pin a verified production DOI in site.json')
-    parser.add_argument('--push', action='store_true', help='Commit only the DOI file and push main')
+    parser.add_argument('--write-site', action='store_true', help='Update site.json, README and BibTeX locally')
+    parser.add_argument('--push', action='store_true', help='Push the verified release to main')
+    parser.add_argument('--defer-site', action='store_true', help='Skip automatic Pages release for a batch')
     args = parser.parse_args()
     article_links(args.article)
     folder = ROOT/args.article
     require(folder.resolve() == folder and folder.is_dir(), 'Expected a local article directory')
     env = 'production' if args.production else 'sandbox'
-    require(not args.push or args.write_site, '--push needs --write-site')
-    require(not args.write_site or (args.production and not args.original and
-            (args.publish or args.action == 'verify')), 'Site updates require a verified production reading copy')
-    require(not args.publish or args.action in ('create','edit','version'), 'Choose create, edit or version')
+    release_options(args)
     if args.action != 'plan':
         api = API(env, credential(ROOT, env))
     if args.prep:
@@ -176,7 +235,12 @@ def main():
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         state = storage/'state.json'
         if args.production:
-            check_main(args.article)
+            if args.write_site:
+                check_release(args.article, args.push)
+                # Validate both citation templates before a public release.
+                citation_updates(args.article, '10.5281/zenodo.1')
+            else:
+                check_main(args.article)
             doi = read_json(folder/'site.json').get('doi')
             last = read_json(state).get('record')
             if doi:
@@ -192,17 +256,14 @@ def main():
             record, verified = result
             print(f"https://{api.host}/records/{record['id']}", record['doi'], 'verified both files')
             if args.write_site:
-                check_main(args.article)
-                file = folder/'site.json'
-                fields = site_fields(folder, record, verified)
-                if fields != read_json(file):
-                    save(file, fields)
-                    with tempfile.TemporaryDirectory() as temp:
-                        for script in ('build.py', 'check.py'):
-                            subprocess.run([sys.executable, '-B', ROOT/'publishing'/script, Path(temp)/'site'],
-                                           check=True)
-                    if args.push:
-                        push_site(args.article, record['doi'])
+                check_release(args.article, args.push)
+                write_site(args.article, record, verified)
+                with tempfile.TemporaryDirectory() as temp:
+                    for script in ('build.py', 'check.py'):
+                        subprocess.run([sys.executable, '-B', ROOT/'publishing'/script, Path(temp)/'site'],
+                                       check=True)
+                if args.push:
+                    push_site(args.article, record['doi'])
 
 
 if __name__ == '__main__':

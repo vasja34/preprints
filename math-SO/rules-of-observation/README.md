@@ -67,12 +67,14 @@ The driver prints a fresh run directory. Open `formal-verification.txt` beside `
 ## Citation and corrections
 
 **GitHub** <https://github.com/vasja34/preprints/tree/main/math-SO/rules-of-observation>\
-**Website** <https://vasja34.github.io/preprints/math-SO/rules-of-observation/>
+**Website** <https://vasja34.github.io/preprints/math-SO/rules-of-observation/>\
+**DOI** <https://doi.org/10.5281/zenodo.25793604>
 
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *Splitting and Observation: The Rules of Splitting, Observation and Counting*. Research preprint, 2026. Accompanied by *Can Two Pieces Hide a Difference?* Codex provided AI assistance. The ORCID belongs to Vadim Moldavsky, the corresponding author. Please send corrections to [vajsa34@gmail.com](mailto:vajsa34@gmail.com).
 
 ```bibtex
 @misc{moldavsky2026rules,
+  doi = {10.5281/zenodo.25793604},
   author = {Moldavsky, Vadim and {Codex GPT-6.3 Astra Max}},
   title = {Splitting and Observation: The Rules of Splitting, Observation and Counting},
   year = {2026},
