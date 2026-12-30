@@ -153,13 +153,14 @@ def buttons(p, catalogue=False):
     items = [('primary', p['name'] + '.pdf', 'Paper PDF', 'Read paper', 'PDF ↗')]
     companion = p['name'] + '-companion.pdf'
     if (p['folder'] / companion).is_file():
-        items.append(('companion', companion, 'Companion PDF', 'Illustrated companion', 'PDF ↗'))
+        items.append(('companion', companion, 'Companion Paper PDF', 'Companion Paper', 'PDF ↗'))
     if has_lab(p['folder']):
-        items.append(('lab', 'dashboard.html', 'Dashboard', 'Interactive dashboard', '↗'))
+        items.append(('lab', 'dashboard.html', 'Interactive Dashboard', 'Interactive Dashboard', '↗'))
     links = []
     for kind, filename, short, label, suffix in items:
         text = short if catalogue else f'{label} <span>{suffix}</span>'
-        links.append(f'<a class="action {kind}" href="{prefix}{filename}" aria-label="{short if catalogue else label} · {title}">{text}</a>')
+        accessible = short if catalogue else f"{label} {suffix}".removesuffix("↗").strip()
+        links.append(f'<a class="action {kind}" href="{prefix}{filename}" aria-label="{accessible} · {title}">{text}</a>')
     return '<div class="actions">' + ''.join(links) + '</div>'
 
 
