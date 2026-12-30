@@ -94,6 +94,9 @@ See [requirements and evidence](tests/README.md) before running. The quick check
 
 ## Citation and corrections
 
+**GitHub** <https://github.com/vasja34/preprints/tree/main/math-pure/microscope-telescope>\
+**Website** <https://vasja34.github.io/preprints/math-pure/microscope-telescope/>
+
 ```bibtex
 @misc{MoldavskyMultiscale,
   author = {Moldavsky, Vadim},

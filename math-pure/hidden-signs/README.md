@@ -40,6 +40,9 @@ The first run records a formal skip. The second builds Lean and replays both clo
 
 ## Citation and corrections
 
+**GitHub** <https://github.com/vasja34/preprints/tree/main/math-pure/hidden-signs>\
+**Website** <https://vasja34.github.io/preprints/math-pure/hidden-signs/>
+
 Moldavsky, Vadim & Codex GPT-6.3 Astra Max (2026). *How the Absolute Shtuka Ω′ Hides the Failure of Global Factorization from Local Tests*. Research preprint, 28 December 2026. Codex provided AI assistance. [Corrections to the corresponding author](mailto:vajsa34@gmail.com).
 
 ```bibtex

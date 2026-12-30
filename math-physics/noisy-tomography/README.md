@@ -120,6 +120,9 @@ Each run prints its directory under `$XDG_CACHE_HOME/absolute-shtuka/noisy-tomog
 
 ## Citation and corrections
 
+**GitHub** <https://github.com/vasja34/preprints/tree/main/math-physics/noisy-tomography>\
+**Website** <https://vasja34.github.io/preprints/math-physics/noisy-tomography/>
+
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *Stable from Every Pure Signal, Unstable Between Noisy Readings — Convex Tomography on a Marked Absolute Shtuka.* Research preprint, 27 December 2026.
 
 ```bibtex

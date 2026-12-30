@@ -16,10 +16,13 @@ TITLES = {MAIN:"Splitting and Observation: The Rules of Splitting, Observation a
           COMP:"Can Two Pieces Hide a Difference?"}
 BYLINE = "Vadim Moldavsky & Codex GPT-6.3 Astra Max"
 DIGESTS = {
-    MAIN: "b2bd0e7b7704e8f30fe46f4c7f650c8bd17bbf90f35d0a8aa68d27c963fda175",
-    COMP: "37c01fb9f01eb8c192d873135048a17ecc0ea3814509e89518e7ba561ddb8c70",
-    "abstract.md":"f5c6d94f1cf095056c6ff8e51ad4b7a505f99a178fd66e02b972ca3fe1696fe0",
-    "abstract-companion.md":"0ced7aa8fcd822a6e4f80c6407d62ed5c63f556ece8e65b4b398e398d3ed978e",
+    MAIN: "d4d396823b5ab1acc7d63c3db2a82301c277cfb33a84a4373ec99086f068a9b7",
+    COMP: "d7650e9c348f4e1c965c0ac00ed8031cf9f59f4bf602eb13dbca156887811ffb",
+}
+# Normalized abstracts from the previously verified CAS sources.
+ABSTRACT_DIGESTS = {
+    MAIN: "007bae344df9fcb8b1142fd601463d2339be19fca0762b2d143cc8ac4461dec0",
+    COMP: "7ee80f523ca8c84792a901829342d79ce1945e96e04d9e39e6653cddeb16e30f",
 }
 
 
@@ -54,10 +57,7 @@ def test_title_and_abstract(printed):
         assert "0009-0003-6223-4785" in first and "vajsa34@gmail.com" in first
         assert key("Codex provided AI assistance.") in first
         body=first.split("ABSTRACT")[1].split("Contents")[0]
-        abstract="abstract.md" if name==MAIN else "abstract-companion.md"
-        source=(ROOT/abstract).read_text().replace(r"\(AB\)","AB")
-        assert key(source)==body
-        assert "]("+abstract+")" in guide
+        assert sha256(body.encode()).hexdigest() == ABSTRACT_DIGESTS[name]
 
 
 # Match an explanation in the body, not just a heading in the contents.

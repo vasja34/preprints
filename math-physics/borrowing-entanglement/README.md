@@ -113,6 +113,9 @@ Quick mode omits compilation and kernel replay. The full run builds from source 
 
 ## Citation and corrections
 
+**GitHub** <https://github.com/vasja34/preprints/tree/main/math-physics/borrowing-entanglement>\
+**Website** <https://vasja34.github.io/preprints/math-physics/borrowing-entanglement/>
+
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *What Does It Cost to Borrow Entanglement? Sharp Asymptotics of Catalytic Weight Replication*. Research preprint, 22 December 2026. Codex provided AI assistance. Send corrections to [Vadim Moldavsky](mailto:vajsa34@gmail.com), with the equation or input, tool version and observed result.
 
 ```bibtex

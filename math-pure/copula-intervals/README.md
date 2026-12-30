@@ -108,6 +108,9 @@ The terminal names a new directory under `$XDG_CACHE_HOME/absolute-shtuka/copula
 
 ## Citation and corrections
 
+**GitHub** <https://github.com/vasja34/preprints/tree/main/math-pure/copula-intervals>\
+**Website** <https://vasja34.github.io/preprints/math-pure/copula-intervals/>
+
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *Individually Attainable Bounds on Discrete Copulas Can Exclude Every Permutation* (2026). Research manuscript. Codex provided AI assistance. For corrections, give the named result, the relevant input and the observed output to [Vadim Moldavsky](mailto:vajsa34@gmail.com), [ORCID 0009-0003-6223-4785](https://orcid.org/0009-0003-6223-4785).
 
 ```bibtex

@@ -12,7 +12,7 @@ from xml.etree import ElementTree as ET
 
 import pymupdf
 
-from build import BASE, ROOT, REPO, has_lab, pdf_edition
+from build import BASE, ROOT, REPO, has_lab, deposit_edition
 from subjects import Subjects, label
 
 
@@ -90,6 +90,9 @@ def check(target, live=False):
         assert index.links.count(prefix) == 1 and BASE + prefix in urls, prefix
         html = load(prefix + 'index.html')
         page = Page(html)
+        readme = (pdf.parent / 'README.md').read_text()
+        assert f'**GitHub** <{REPO}/tree/main/{prefix.rstrip("/")}>\\\n**Website** <{BASE}{prefix}>' in readme, prefix
+        assert '](abstract.md)' not in readme and '](abstract-companion.md)' not in readme, prefix
         subject = Subjects.read(pdf.parent / 'README.md')
         primary[subject.primary] += 1
         code, search = index.subjects[prefix]
@@ -125,7 +128,7 @@ def check(target, live=False):
         config = pdf.parent / 'site.json'
         fields = json.loads(config.read_text()) if config.exists() else {}
         doi = fields.get('doi')
-        edition = pdf_edition(pdf, fields.get('doi_pdf_sha256'))
+        edition = deposit_edition(pdf, fields)
         if doi and edition == 'linked':
             assert b'The DOI identifies the archived version.' in html, prefix
         if edition == 'changed':

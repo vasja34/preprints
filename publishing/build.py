@@ -85,6 +85,18 @@ def pdf_edition(source, expected):
     return 'changed'
 
 
+def deposit_edition(source, config):
+    """New records pin both files. Older deposits pin the research PDF only."""
+    edition = pdf_edition(source, config.get('doi_pdf_sha256'))
+    expected = config.get('doi_companion_sha256')
+    if expected:
+        companion = source.with_name(source.stem + '-companion.pdf')
+        if (edition != 'deposited' or not companion.is_file() or
+                hashlib.sha256(companion.read_bytes()).hexdigest() != expected):
+            return 'changed'
+    return edition
+
+
 def read(folder):
     name = folder.name
     path = folder.relative_to(ROOT).as_posix()
@@ -117,8 +129,9 @@ def read(folder):
     doi = overrides.get('doi', '')
     if doi and not re.fullmatch(r'10\.\d{4,9}/[^\s]+', doi):
         raise ValueError(f'{path}: use a bare DOI')
-    expected = overrides.get('doi_pdf_sha256')
-    edition = pdf_edition(source, expected)
+    if doi.lower().startswith('10.5072/'):
+        raise ValueError(f'{path}: sandbox DOI forbidden on Pages')
+    edition = deposit_edition(source, overrides)
     if edition == 'changed':
         print(f'::warning::{path}: PDF changed. Withholding DOI until the Zenodo version is checked.')
         doi = ''

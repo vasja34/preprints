@@ -109,6 +109,9 @@ The driver prints the run directory and saves `formal-verification.txt` beside `
 
 ## Citation and corrections
 
+**GitHub** <https://github.com/vasja34/preprints/tree/main/math-physics/four-quantum-channels>\
+**Website** <https://vasja34.github.io/preprints/math-physics/four-quantum-channels/>
+
 ```bibtex
 @unpublished{MoldavskyCodexFourChannels,
   title = {Four Quantum Channels under Independent Repetition --- A Cyclic Shift Test on the Marked Tables of an Absolute Shtuka},

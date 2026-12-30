@@ -82,6 +82,9 @@ The first command runs the standard-library reference checks. The `--quick` comm
 
 ## Citation and corrections
 
+**GitHub** <https://github.com/vasja34/preprints/tree/main/math-pure/binomial-predicates>\
+**Website** <https://vasja34.github.io/preprints/math-pure/binomial-predicates/>
+
 Research preprint, 27 December 2026. Codex provided AI assistance. Please send corrections to [Vadim Moldavsky](mailto:vajsa34@gmail.com) with the theorem or example and the relevant input.
 
 ```bibtex

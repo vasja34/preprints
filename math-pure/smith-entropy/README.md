@@ -101,6 +101,9 @@ The driver prints the run directory and the final report. Match each PASS to its
 
 ## Citation and corrections
 
+**GitHub** <https://github.com/vasja34/preprints/tree/main/math-pure/smith-entropy>\
+**Website** <https://vasja34.github.io/preprints/math-pure/smith-entropy/>
+
 ```bibtex
 @unpublished{MoldavskyCodexSmithEntropy,
   title = {Entropy and Hidden Smith Length on a Complementary Pair --- A Diagonal Test for the Product Inequality of Absolute Shtukas},

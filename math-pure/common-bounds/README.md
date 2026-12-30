@@ -106,6 +106,9 @@ The first line names a new directory under `$XDG_CACHE_HOME/absolute-shtuka/comm
 
 ## Citation and corrections
 
+**GitHub** <https://github.com/vasja34/preprints/tree/main/math-pure/common-bounds>\
+**Website** <https://vasja34.github.io/preprints/math-pure/common-bounds/>
+
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *One Sharp Probability Can Determine an Entire Copula — Three Stability Exponents for a Least Separately Concave Majorant*. Research manuscript, 29 December 2026. Codex provided AI assistance. Send corrections to [Vadim Moldavsky](mailto:vajsa34@gmail.com) · [ORCID](https://orcid.org/0009-0003-6223-4785).
 
 ```bibtex

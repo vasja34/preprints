@@ -79,6 +79,9 @@ The first run records a formal skip. The second builds Lean and replays both clo
 
 ## Citation and corrections
 
+**GitHub** <https://github.com/vasja34/preprints/tree/main/math-pure/gaussian-groups>\
+**Website** <https://vasja34.github.io/preprints/math-pure/gaussian-groups/>
+
 Moldavsky, Vadim & Codex GPT-6.3 Astra Max (2026). *Gaussian on Every Small Set of Coordinates — A Maximal Gap in Scalar Factorization for the Absolute Shtuka Ω′*. Research preprint, 28 December 2026. Codex provided AI assistance. [Corrections to the corresponding author](mailto:vajsa34@gmail.com).
 
 ```bibtex

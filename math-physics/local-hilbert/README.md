@@ -112,6 +112,9 @@ The first runs the non-compiling proof-source checks, exact computations, Rust c
 
 ## Citation and corrections
 
+**GitHub** <https://github.com/vasja34/preprints/tree/main/math-physics/local-hilbert>\
+**Website** <https://vasja34.github.io/preprints/math-physics/local-hilbert/>
+
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *No Uniform Hilbert Embedding for Marked Balls of an Absolute Shtuka — Sharp Bounds for Prescribed Pairs*. Research preprint, 27 December 2026. Codex provided AI assistance. The ORCID identifies Vadim Moldavsky. Send corrections to [vajsa34@gmail.com](mailto:vajsa34@gmail.com).
 
 ```bibtex

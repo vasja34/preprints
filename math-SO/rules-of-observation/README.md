@@ -28,8 +28,8 @@ This is the second paper in the Splitting and Observation series. It takes the t
 
 | To explore | Read or try |
 | --- | --- |
-| The two hidden bags, with paper and pencil | [Can Two Pieces Hide a Difference?](rules-of-observation-companion.pdf) · [Companion abstract in LaTeX](abstract-companion.md) |
-| The rules, construction and lower bounds | [Research paper][paper] · [Research abstract in LaTeX](abstract.md) |
+| The two hidden bags, with paper and pencil | [Can Two Pieces Hide a Difference?](rules-of-observation-companion.pdf) |
+| The rules, construction and lower bounds | [Research paper][paper] |
 | Products that agree on every identity with only C named | [Find the witness](dashboard.html#counts) · [The first success](rules-of-observation.pdf#page=10) |
 | Adding instructions and substituting one into another | [Counting](dashboard.html#counts) · [One expansion per type](rules-of-observation.pdf#page=30) |
 | A missing witness or a lost address | [One pair](dashboard.html#records) · [Six handles](dashboard.html#handles) |
@@ -65,6 +65,9 @@ The driver prints a fresh run directory. Open `formal-verification.txt` beside `
 - **[MSC2020](https://msc2020.org/)** Primary `20M14` · Secondary `08A30`, `68Q17`
 
 ## Citation and corrections
+
+**GitHub** <https://github.com/vasja34/preprints/tree/main/math-SO/rules-of-observation>\
+**Website** <https://vasja34.github.io/preprints/math-SO/rules-of-observation/>
 
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *Splitting and Observation: The Rules of Splitting, Observation and Counting*. Research preprint, 2026. Accompanied by *Can Two Pieces Hide a Difference?* Codex provided AI assistance. The ORCID belongs to Vadim Moldavsky, the corresponding author. Please send corrections to [vajsa34@gmail.com](mailto:vajsa34@gmail.com).
 

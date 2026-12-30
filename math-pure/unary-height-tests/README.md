@@ -150,6 +150,9 @@ The [Rust controls](src/rust/README.md) and [independent Python calculations](sr
 
 ## Citation and corrections
 
+**GitHub** <https://github.com/vasja34/preprints/tree/main/math-pure/unary-height-tests>\
+**Website** <https://vasja34.github.io/preprints/math-pure/unary-height-tests/>
+
 Vadim Moldavsky and Codex GPT-6.3 Astra Max. *Can Yes-or-No Questions Recover an Arithmetic Geometry?* Research preprint, 2026. Includes *Where Did the Second Point Go?* and the accompanying code.
 
 ```bibtex

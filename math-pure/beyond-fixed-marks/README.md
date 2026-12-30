@@ -138,6 +138,9 @@ The driver prints and saves the formal report beside `stages.tsv` in a unique di
 
 ## Citation and corrections
 
+**GitHub** <https://github.com/vasja34/preprints/tree/main/math-pure/beyond-fixed-marks>\
+**Website** <https://vasja34.github.io/preprints/math-pure/beyond-fixed-marks/>
+
 Vadim Moldavsky and Codex GPT-6.3 Astra Max. *Beyond Fixed Marks: Cantor Carrier Obstructions, Depth Limits, and One-Prime Reductions (Part II).* Research preprint, 21 December 2026. Includes the illustrated companion *Can Two Questions Catch an Exact Tie?*
 
 ```bibtex

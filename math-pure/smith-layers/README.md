@@ -70,6 +70,9 @@ The driver prints a fresh run directory and saves stages.tsv and formal-verifica
 
 ## Citation and corrections
 
+**GitHub** <https://github.com/vasja34/preprints/tree/main/math-pure/smith-layers>\
+**Website** <https://vasja34.github.io/preprints/math-pure/smith-layers/>
+
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *Smith Forms of Weighted Boolean Cuts and Sharp Local Lengths in Absolute Shtukas*. Research preprint, 26 December 2026. Codex provided AI assistance. Please send corrections to [Vadim Moldavsky](mailto:vajsa34@gmail.com) with the theorem, page or input that reproduces the issue.
 
 ```bibtex

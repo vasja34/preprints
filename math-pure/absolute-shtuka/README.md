@@ -156,6 +156,9 @@ Only a complete default or `--lean` run can issue **FORMAL VERIFICATION PASSED**
 
 ## Citation
 
+**GitHub** <https://github.com/vasja34/preprints/tree/main/math-pure/absolute-shtuka>\
+**Website** <https://vasja34.github.io/preprints/math-pure/absolute-shtuka/>
+
 Both PDFs share the title below. When referring to an illustration in the companion, identify it as the reader’s companion and give its page.
 
 ```bibtex

@@ -44,6 +44,9 @@ The first run records a formal skip. The second builds Lean and replays both clo
 
 ## Citation and corrections
 
+**GitHub** <https://github.com/vasja34/preprints/tree/main/math-pure/message-curve>\
+**Website** <https://vasja34.github.io/preprints/math-pure/message-curve/>
+
 Moldavsky, Vadim & Codex GPT-6.3 Astra Max (2026). *From Compression to Rare Events and Back — Information Factorization in the Absolute Shtuka Ω′*. Research preprint, 28 December 2026. Codex provided AI assistance. [Corrections to the corresponding author](mailto:vajsa34@gmail.com).
 
 ```bibtex

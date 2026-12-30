@@ -132,6 +132,9 @@ The command prints the run directory and saves `formal-verification.txt` beside 
 
 ## Citation and corrections
 
+**GitHub** <https://github.com/vasja34/preprints/tree/main/math-pure/cubic-lifts>\
+**Website** <https://vasja34.github.io/preprints/math-pure/cubic-lifts/>
+
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *What a Missing Point Reveals: Single-Harmonic Tomography of Cubic Lifts (p ≥ 41 vs p = 37).* Research preprint, 26 December 2026. [Contact Vadim Moldavsky](mailto:vajsa34@gmail.com) with the claim, example or run log in question. Codex provided AI assistance. The ORCID belongs to Vadim Moldavsky.
 
 ```bibtex

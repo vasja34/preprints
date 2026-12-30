@@ -113,6 +113,9 @@ The terminal names a new directory under `$XDG_CACHE_HOME/absolute-shtuka/hidden
 
 ## Citation and corrections
 
+**GitHub** <https://github.com/vasja34/preprints/tree/main/math-pure/hidden-dimension>\
+**Website** <https://vasja34.github.io/preprints/math-pure/hidden-dimension/>
+
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *The Geometry of Hidden Dimension for Three Flags — Structural Factorization of an Absolute Shtuka Experiment* (2026). Research manuscript. Codex provided AI assistance. For corrections, give the named result, the relevant input and the observed output to [Vadim Moldavsky](mailto:vajsa34@gmail.com), [ORCID 0009-0003-6223-4785](https://orcid.org/0009-0003-6223-4785).
 
 ```bibtex

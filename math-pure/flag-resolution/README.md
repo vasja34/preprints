@@ -2,8 +2,6 @@
 
 Vadim Moldavsky & Codex GPT-6.3 Astra Max · [vajsa34@gmail.com](mailto:vajsa34@gmail.com) · [ORCID 0009-0003-6223-4785](https://orcid.org/0009-0003-6223-4785)
 
-[Paper abstract (Markdown)](abstract.md) · [Companion abstract (Markdown)](abstract-companion.md)
-
 ## How rarely can the machine use a large tray?
 
 A machine picks a hidden tray at random. Turn the dial from 2 to 1 to 0. Each turn can reveal more marks, at most one per slot. The tray stays the same for the three readings. You are told the exact long-run averages of the **fraction** of slots showing a mark. They are 1/12 at 2, 1/4 at 1 and 1/2 at 0.
@@ -131,6 +129,9 @@ Read the final report on the terminal or in `formal-verification.txt` next to `s
 - **[MSC2020](https://msc2020.org/)** Primary `60E05` · Secondary `15A03`, `41A25`
 
 ## Citation and corrections
+
+**GitHub** <https://github.com/vasja34/preprints/tree/main/math-pure/flag-resolution>\
+**Website** <https://vasja34.github.io/preprints/math-pure/flag-resolution/>
 
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *One Grid Forces Unbounded Dimension for the Flat Gaussian Flag Table*. Research manuscript, 29 December 2026. Companion *The Cost of One More Threshold*. Codex provided AI assistance. Send corrections to [Vadim Moldavsky](mailto:vajsa34@gmail.com) · [ORCID](https://orcid.org/0009-0003-6223-4785).
 

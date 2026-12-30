@@ -157,6 +157,9 @@ Only a complete default or `--lean` run can issue **FORMAL VERIFICATION PASSED**
 
 ## Citation and corrections
 
+**GitHub** <https://github.com/vasja34/preprints/tree/main/math-pure/symplectic-tomography>\
+**Website** <https://vasja34.github.io/preprints/math-pure/symplectic-tomography/>
+
 ```bibtex
 @misc{Moldavsky2026SymplecticTomography,
   author = {Moldavsky, Vadim and {Codex GPT-6.3 Astra Max}},

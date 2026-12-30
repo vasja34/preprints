@@ -76,6 +76,9 @@ The first command runs the standard-library reference checks. The `--quick` comm
 
 ## Citation and corrections
 
+**GitHub** <https://github.com/vasja34/preprints/tree/main/math-pure/shorter-not-faster>\
+**Website** <https://vasja34.github.io/preprints/math-pure/shorter-not-faster/>
+
 Research preprint, 28 December 2026. Codex provided AI assistance. Please send corrections to [Vadim Moldavsky](mailto:vajsa34@gmail.com) with the theorem or example and the relevant input.
 
 ```bibtex

@@ -56,7 +56,6 @@ Pick two settings before anyone chooses the light. Join them by an edge if agree
 | Work with paper and a pencil | [A Card That Does Nothing](splitting-and-observation-companion.pdf) · [Last challenge](splitting-and-observation-companion.pdf#page=7) |
 | Run the experiments offline | [Reader Lab](dashboard.html) · [Unknown light](dashboard.html#labels) · [Controls and print](visualizations/README.md) |
 | Read the argument | [Research paper](splitting-and-observation.pdf) · [First principles](splitting-and-observation.pdf#page=2) · [Construction Algorithm](splitting-and-observation.pdf#page=6) · [Line](splitting-and-observation.pdf#page=15) |
-| Copy the abstracts | [Research abstract](abstract.md) · [Companion abstract](abstract-companion.md) |
 | Check the proofs | [Lean guide](src/lean/README.md) · [Index of declarations](src/lean/results.csv) |
 | Compare the calculations | [Card procedure in Python](src/python/README.md) · [Signed calculation in Rust](src/rust/README.md) |
 
@@ -75,6 +74,9 @@ The command prints the path of a fresh report. Proofs, tests on finite inputs an
 - **[MSC2020](https://msc2020.org/)** Primary `20M14` · Secondary `08A30`, `20K30`
 
 ## Citation and corrections
+
+**GitHub** <https://github.com/vasja34/preprints/tree/main/math-SO/splitting-and-observation>\
+**Website** <https://vasja34.github.io/preprints/math-SO/splitting-and-observation/>
 
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *Mathematics of Splitting and Observation — Foundations*. Research preprint, 2026. Accompanied by *A Card That Does Nothing*. Codex provided AI assistance. The ORCID belongs to Vadim Moldavsky, the corresponding author. Please send corrections to [vajsa34@gmail.com](mailto:vajsa34@gmail.com).
 

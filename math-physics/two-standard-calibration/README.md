@@ -82,6 +82,9 @@ The first command covers only numerical and integer examples. The quick run expl
 
 ## Citation and corrections
 
+**GitHub** <https://github.com/vasja34/preprints/tree/main/math-physics/two-standard-calibration>\
+**Website** <https://vasja34.github.io/preprints/math-physics/two-standard-calibration/>
+
 Research preprint, 26 December 2026. Codex provided AI assistance. Please send corrections to [Vadim Moldavsky](mailto:vajsa34@gmail.com) with the theorem or example and the relevant input.
 
 ```bibtex
