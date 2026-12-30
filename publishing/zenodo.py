@@ -13,7 +13,7 @@ import tempfile
 
 from build import ROOT, REPO, bibtex_doi
 from zenodo_api import (API, APIError, DEPOSITS, HOSTS, begin, credential, numeric,
-                        prepare_draft, reserved_doi, verify_public)
+                        main_pdf, prepare_draft, reserved_doi, verify_public)
 from zenodo_description import article_links, digest, prepare, require
 
 
@@ -108,6 +108,7 @@ def push_site(article, doi, root=ROOT):
 
 def run(api, state_file, action, metadata, files, originals, *, parent=None, publish=False):
     """Journal intent before mutation. A retry resumes the draft, never creates a second one."""
+    preview = main_pdf(files)
     state = read_json(state_file)
     if action == 'verify':
         record = numeric(parent or state.get('record'))
@@ -147,7 +148,7 @@ def run(api, state_file, action, metadata, files, originals, *, parent=None, pub
             state['reserved_doi'] = reserved_doi(api, saved)
             save(state_file, state)
             print('Reserved DOI', state['reserved_doi'])
-        print('Verified draft', draft, 'on', api.host)
+        print('Verified draft', draft, 'on', api.host, 'with Main Paper preview', preview)
         if not publish:
             return None
         state['publishing'] = True
@@ -225,7 +226,7 @@ def main():
     meta, files, originals = prepare(args.article, args.printed.resolve(), original=args.original,
                                      note=args.note, sandbox=not args.production)
     if args.action == 'plan':
-        print(json.dumps({'host': HOSTS[env], 'metadata': meta,
+        print(json.dumps({'host': HOSTS[env], 'default_preview': main_pdf(files), 'metadata': meta,
                           'sha256': {n:digest(b) for n,b in files.items()}}, indent=2, ensure_ascii=False))
         return
     parent = args.record
@@ -254,7 +255,8 @@ def main():
         result = run(api, state, args.action, meta, files, originals, parent=parent, publish=args.publish)
         if result:
             record, verified = result
-            print(f"https://{api.host}/records/{record['id']}", record['doi'], 'verified both files')
+            print(f"https://{api.host}/records/{record['id']}", record['doi'],
+                  'verified both files and Main Paper preview', main_pdf(verified))
             if args.write_site:
                 check_release(args.article, args.push)
                 write_site(args.article, record, verified)

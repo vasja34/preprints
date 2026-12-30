@@ -1,22 +1,25 @@
 # Publish a preprint on Zenodo
 
-Run from the root of the local preprints checkout. GitHub holds the reviewed reader PDFs. The private `omega-publication` preparation supplies their verified LaTeX abstracts. One preprint record contains the main PDF and its illustrated companion. Only a verified production DOI can be returned to GitHub. Pushing the DOI change triggers the normal Pages workflow.
+Run from the root of the local preprints checkout. Upload two ready-to-publish PDFs per record. **Main Paper** is always the default preview. **Illustrated Companion** remains available in Files. Source files and private preparation materials stay local. Only a verified production DOI can be returned to GitHub. Pushing the DOI change triggers the normal Pages workflow.
 
 ## Default release workflow
 
 ```mermaid
 flowchart TD
-    A[Approved LaTeX sources and verified print] --> B[Create Zenodo draft]
-    B --> C[Reserve and check the version DOI]
-    C --> F[Upload both PDFs and metadata]
-    F --> G[Verify draft metadata, links, file sizes and checksums]
+    A[Upload Main Paper and Illustrated Companion PDFs] --> B[Save the description and metadata]
+    B --> C[Select Main Paper for Preview]
+    C --> G[Verify preview, reserved DOI, links and PDF checksums]
     G --> H[Publish on Zenodo]
     H --> H1[Read back the record, check DOI and download both PDFs]
     H1 --> I[Update GitHub READMEs, BibTeX and site.json]
     I --> J[Build and deploy GitHub Pages from main]
 ```
 
-For an authorized production release, `create` and `version` with `--production --publish` run this sequence by default. Each article needs its usual Website line, BibTeX entry and a catalogue row ending in `| — |` or the previous Zenodo link. The publisher checks those templates before publishing. The publication step is permanent. A draft alone never changes GitHub.
+The uploader opens the Zenodo draft and reserves its version DOI before transferring the PDF bytes. For an authorized production release, `create` and `version` with `--production --publish` run this sequence by default. Each article needs its usual Website line, BibTeX entry and a catalogue row ending in `| — |` or the previous Zenodo link. The publisher checks those templates before publishing. The publication step is permanent. A draft alone never changes GitHub.
+
+### Main Paper preview
+
+Select `<slug>.pdf` in the **Preview** column under **Files**. Leave `<slug>-companion.pdf` unchecked. [Zenodo’s default ordering](https://help.zenodo.org/docs/deposit/manage-files/#set-the-default-preview) can put the companion first. The publisher explicitly sets `files.default_preview` on new drafts, metadata edits and new versions. It reads the selection back before publication and verifies it again on the public record. Open the public record and check the initial PDF viewer as well. A preview correction keeps the same DOI and files.
 
 ## Install and protect credentials
 
@@ -38,20 +41,15 @@ The default host uses only the Sandbox key. Keep tokens out of commands, issues,
 
 ## Prepare and preview
 
-For a new or revised paper, finish the scientific checks first. Put the approved reader package in `math-AREA/slug/` on GitHub. The publication command expects this reviewed snapshot in a synchronized local checkout. Keep private sources outside the public tree. Use the current skill to print an approved local preparation or reuse its accepted print.
+For a new or revised paper, finish the scientific checks first. Put the approved reader package in `math-AREA/slug/` on GitHub. The publication command expects this reviewed snapshot in a synchronized local checkout. Keep private sources outside the public tree. Use the accepted print directory to verify the two PDF hashes and obtain the matching abstracts locally. Only the two PDFs are attached to Zenodo.
 
 ```bash
 article=math-pure/common-factors
-prep="$HOME/Documents/ChatGPT/absolute-shtuka/planning/41-preparation-v1/draft/planning/41-preparation"
-"$py" -B publishing/zenodo.py plan "$article" --prep "$prep"
-```
-
-The offline plan prints the cache directory on stderr and JSON on stdout. Set `print` to the directory shown after **Print**. Pass `--skill DIR` for another installation. Use only trusted TeX preparations.
-
-```bash
 print=/path/to/approved/print
 "$py" -B publishing/zenodo.py plan "$article" --print "$print"
 ```
+
+The offline plan shows the selected `default_preview`, metadata and the two PDF hashes. If a local rebuild is needed before publication, `--prep DIR` can prepare a private print from trusted sources and reports its directory on stderr. Use `--skill DIR` for another installation.
 
 The private `abstracts.sha256` receipt covers both PDFs and the exact `tex/*.abs` files CAS wrote and read. For the historical linked reading copies the publisher also checks that each contains the original bytes and only the expected article links were appended to the extracted text. By default it deposits the PDFs in the checkout. Use `--original` to test the matching archival pair.
 
@@ -90,11 +88,11 @@ For other articles use the individual actions below. The first command prepares 
 
 | Action | When to use | Result |
 |---|---|---|
-| `plan` | Before contacting Zenodo | Local description, links and file hashes |
+| `plan` | Before contacting Zenodo | Main Paper preview, local description, links and PDF hashes |
 | `create` | First deposit only | New record with a reserved DOI until published |
 | `edit` | Same files | Update the title and description, merge subjects and article links, retain the existing DOI |
 | `version` | Changed files | Create a linked draft, replace only changed files and verify a distinct version DOI under the same concept |
-| `verify` | After publication | Read back metadata, DOI and both PDF downloads |
+| `verify` | After publication | Read back the Main Paper preview, metadata, DOI and both PDF downloads |
 
 Use the published **version record number** with `--record NUMBER` for an existing record without local state. Give the same note on retries and verification. Existing unrelated metadata is retained. Review any manually written description before replacing it. Zenodo manages the DOIs.
 
@@ -111,7 +109,7 @@ Use this only for a separately authorized publication. The script checks the Git
 
 Use `create` in place of `version` for a new article. Use `edit` for a metadata correction with identical deposited PDFs. A metadata edit of a historical deposit can use the original print while GitHub continues to serve the reviewed linked copies. Leave the existing DOI pins intact for that case.
 
-After publication the public version DOI must match its reservation. Both downloads must match the approved PDFs by SHA-256. The publisher writes the Zenodo link in the catalogue README, the DOI link and BibTeX field in the article README, and the version DOI and two hashes in `site.json`. It preserves other metadata. It builds and checks the site locally, commits only these three files and pushes `main` without force. The [Pages workflow](https://github.com/vasja34/preprints/actions/workflows/pages.yml) then deploys the site. Verify the successful run at the pushed commit and open the live article page, `citation.bib` and [CSV index](https://vasja34.github.io/preprints/zenodo.csv).
+After publication the public version DOI must match its reservation. The public preview must open the Main Paper. Both downloads must match the approved PDFs by SHA-256. The publisher writes the Zenodo link in the catalogue README, the DOI link and BibTeX field in the article README, and the version DOI and two hashes in `site.json`. It preserves other metadata. It builds and checks the site locally, commits only these three files and pushes `main` without force. The [Pages workflow](https://github.com/vasja34/preprints/actions/workflows/pages.yml) then deploys the site. Verify the successful run at the pushed commit and open the live article page, `citation.bib` and [CSV index](https://vasja34.github.io/preprints/zenodo.csv).
 
 Use `--write-site` alone for local review without pushing. Add `--push` to push those changes. Use `--defer-site` to publish multiple records before a combined GitHub update. The Sandbox, `--original`, metadata-only edits and verification never trigger an automatic push.
 

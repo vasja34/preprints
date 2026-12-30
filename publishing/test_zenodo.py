@@ -33,8 +33,19 @@ class Service:
     def info(self, name, data):
         return dict(key=name, checksum='md5:'+md5(data, usedforsecurity=False).hexdigest(), size=len(data))
 
-    def request(self, method, path, body=None, *, download=False):
+    def request(self, method, path, body=None, *, download=False, invenio=False):
         parts = path.split('/')
+        if invenio:
+            assert parts[2] == 'records'
+            draft = parts[-1] == 'draft'
+            rec = (self.deposits if draft else self.records)[parts[3]]
+            entries = {name: self.info(name, data) for name, data in rec['bytes'].items()}
+            if method == 'PUT':
+                assert draft and body['metadata'] == rec['metadata']
+                assert body['files']['default_preview'] in entries
+                rec['preview'] = body['files']['default_preview']
+            return dict(id=rec['id'], is_draft=draft, metadata=deepcopy(rec['metadata']),
+                        files=dict(enabled=True, entries=entries, default_preview=rec.get('preview')))
         if parts[2] == 'records':
             rec = self.records[parts[3]]
             if download:
@@ -126,16 +137,20 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(json.loads(self.state.read_text())['reserved_doi'], '10.5281/zenodo.1')
         first, _ = self.send('create')
         self.assertEqual(len(self.api.uploads), 2)
+        self.assertEqual(first['preview'], 'a.pdf')
+        self.api.deposits['1']['preview'] = 'a-companion.pdf'
         with self.assertRaises(ValueError):
             self.send('create')
         self.api.deposits['1']['metadata']['notes'] = 'Keep'
         self.meta['description'] += '<p>Correction</p>'
         edited, _ = self.send('edit')
         self.assertEqual(edited['doi'], first['doi'])
+        self.assertEqual(edited['preview'], 'a.pdf')
         self.assertEqual(edited['metadata']['notes'], 'Keep')
         self.assertEqual(len(self.api.uploads), 2)
         second, _ = self.send('version', self.new)
         self.assertNotEqual(second['doi'], first['doi'])
+        self.assertEqual(second['preview'], 'a.pdf')
         self.assertEqual(second['conceptrecid'], first['conceptrecid'])
         self.assertEqual(self.api.uploads[2:], ['a.pdf'])
         self.assertEqual(self.api.records['1']['bytes'], self.old)
@@ -156,6 +171,31 @@ class Pipeline(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'different draft'):
             self.send('create', self.new)
         self.assertFalse(self.api.records)
+
+    def test_preview_is_independent_of_file_order(self):
+        self.send('create', dict(reversed(self.old.items())))
+        self.assertEqual(self.api.records['1']['preview'], 'a.pdf')
+        self.api.records['1']['preview'] = 'a-companion.pdf'
+        with patch('zenodo_api.time.sleep'), self.assertRaisesRegex(ValueError, 'published preview'):
+            self.send('verify')
+
+    def test_refused_preview_blocks_publication(self):
+        request = self.api.request
+        def ignore(method, path, *args, **kwargs):
+            if method == 'PUT' and kwargs.get('invenio'):
+                return {}
+            return request(method, path, *args, **kwargs)
+        self.api.request = ignore
+        with self.assertRaisesRegex(ValueError, 'Main Paper preview'):
+            self.send('create')
+        self.assertFalse(self.api.records)
+
+    def test_only_the_pdf_pair_can_be_uploaded(self):
+        for bad in [{'a-companion.pdf': b'guide'}, {**self.old, 'source.tex': b'private'},
+                    {'a.pdf': b'first', 'b-companion.pdf': b'guide'}]:
+            with self.assertRaisesRegex(ValueError, 'slug.pdf'):
+                self.send('create', bad)
+        self.assertFalse(self.api.deposits)
 
     def test_wrong_reservation_stops_before_upload(self):
         self.api = Service('production')
@@ -192,10 +232,10 @@ class Pipeline(unittest.TestCase):
         self.api.deposits['1']['metadata']['dates'] = [{'type': 'submitted'}]
         request = self.api.request
         def read_full_date(method, path, *args, **kwargs):
-            if kwargs.get('invenio'):
-                self.assertEqual((method, path), ('GET', '/api/records/1/draft'))
-                return {'metadata': {'dates': [{'type': {'id': 'submitted'}, 'date': '2026-12-20'}]}}
-            return request(method, path, *args, **kwargs)
+            data = request(method, path, *args, **kwargs)
+            if kwargs.get('invenio') and method == 'GET':
+                data['metadata']['dates'] = [{'type': {'id': 'submitted'}, 'date': '2026-12-20'}]
+            return data
         self.api.request = read_full_date
         record, _ = self.send('edit')
         self.assertEqual(record['metadata']['dates'][0]['start'], '2026-12-20')

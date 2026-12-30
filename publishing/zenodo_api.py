@@ -148,6 +148,37 @@ def same_files(record, files):
     return stored.keys() == files.keys() and all(matches(stored[n], b) for n,b in files.items())
 
 
+def main_pdf(files):
+    """Accept just the two reader PDFs. Never rely on Zenodo's alphabetical order."""
+    for name in files:
+        if (re.fullmatch(r'[a-z][a-z0-9-]*\.pdf', name)
+                and set(files) == {name, name[:-4]+'-companion.pdf'}):
+            return name
+    raise ValueError('Expected only slug.pdf and slug-companion.pdf')
+
+
+def select_preview(api, record_id, files):
+    """The legacy deposit schema omits the default preview. Use the Invenio draft."""
+    path = '/api/records/'+numeric(record_id)+'/draft'
+    main = main_pdf(files)
+    draft = api.request('GET', path, invenio=True)
+    require(draft['is_draft'] and numeric(draft['id']) == str(record_id), 'Unexpected preview draft')
+    listing = draft['files']
+    require(listing['enabled'] and listing['entries'].keys() == files.keys()
+            and all(matches(listing['entries'][n], data) for n, data in files.items()),
+            'Preview files differ from the approved PDF pair')
+    if listing.get('default_preview') == main:
+        return
+    fields = ('metadata', 'custom_fields', 'access', 'pids')
+    payload = {key: draft[key] for key in fields if key in draft}
+    payload['files'] = {'enabled': True, 'default_preview': main}
+    api.request('PUT', path, payload, invenio=True)
+    saved = api.request('GET', path, invenio=True)
+    require(saved['files'].get('default_preview') == main, 'Zenodo did not save the Main Paper preview')
+    require(all(saved.get(k) == draft.get(k) for k in fields),
+            'Record metadata changed while selecting the preview')
+
+
 def merge(existing, desired, action):
     if action == 'create':
         return dict(desired, prereserve_doi=True)
@@ -267,6 +298,7 @@ def prepare_draft(api, record_id, action, metadata, files, originals):
             info = api.request('PUT', bucket+'/'+quote(name), data)
             require(matches(info, data), f'Bad upload checksum for {name}')
     api.request('PUT', path, {'metadata': desired})
+    select_preview(api, record_id, files)
     saved = api.request('GET', path)
     if restore_dates:
         require(draft_dates(api, record_id) == desired['dates'], 'Zenodo changed the original dates')
@@ -283,6 +315,9 @@ def verify_public(api, record_id, metadata, files, originals, action):
         try:
             record = api.request('GET', path)
             verify_metadata(record['metadata'], metadata)
+            public = api.request('GET', path, invenio=True)
+            require(public['files'].get('default_preview') == main_pdf(files),
+                    'The published preview must be the Main Paper')
             break
         except (APIError, ValueError) as exc:
             if attempt == 5 or (isinstance(exc, APIError) and exc.code != 404):

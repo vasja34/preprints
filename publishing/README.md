@@ -55,7 +55,7 @@ Use the exact case of the directory, including `math-SO`. Generate both URLs bef
 
 ## Linking a Zenodo release
 
-Use the [Zenodo publication workflow](ZENODO.md) for verified LaTeX abstracts, new deposits, edits, file versions and the DOI return to GitHub. For a new or revised paper, the [default release](ZENODO.md#default-release-workflow) reserves a DOI before file upload, verifies the public record and downloads, then updates the catalogue README, article README, BibTeX and `site.json`. A push to `main` deploys GitHub Pages. Sandbox uses separate credentials and cannot change the live catalogue. New automated deposits pin both PDFs using `doi_pdf_sha256` and `doi_companion_sha256`. The site withholds the DOI when either file changes.
+Use the [Zenodo publication workflow](ZENODO.md) to upload two approved PDFs and return the verified DOI to GitHub. The [default preview](ZENODO.md#main-paper-preview) always opens the Main Paper. The companion remains available in Files. Private sources stay local. For a new or revised paper, the [default release](ZENODO.md#default-release-workflow) reserves a DOI before file upload, verifies the public record and downloads, then updates the catalogue README, article README, BibTeX and `site.json`. A push to `main` deploys GitHub Pages. Sandbox uses separate credentials and cannot change the live catalogue. New automated deposits pin both PDFs using `doi_pdf_sha256` and `doi_companion_sha256`. The site withholds the DOI when either file changes.
 
 The publisher fills [two Zenodo fields](ZENODO.md#article-links) for each article. **Repository URL** points to its GitHub directory. **References** includes the article page on this site.
 
