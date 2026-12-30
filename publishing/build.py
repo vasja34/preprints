@@ -129,13 +129,8 @@ def frame(title, path, content, metadata='', script=''):
 {script}<script>{NAVIGATION}</script></body></html>'''
 
 
-# These projects are published as reading material only.
-READING_ONLY = {'binomial-predicates', 'cache-barriers', 'density-barriers',
-                'shorter-not-faster', 'two-beacons'}
-
-
 def has_lab(folder):
-    return folder.name not in READING_ONLY and (folder / 'dashboard.html').is_file()
+    return (folder / 'dashboard.html').is_file()
 
 
 LAB_ICON = ('<svg class="lab-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" '
