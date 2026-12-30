@@ -74,6 +74,12 @@ bash src/verify_results.sh
 
 The first command runs the standard-library reference checks. The `--quick` command verifies the Lean source inventory, dashboard bundle, zero-dependency Rust crate, Rust/Python parity, and Playwright browser tests while explicitly skipping Lean compilation. The full command additionally compiles all 11 Lean modules from a clean tree, runs negative statement-mutation controls, and replays both proof roots with `leanchecker --fresh`. See the [test guide](tests/README.md) for environment details and outputs.
 
+## Subject classification
+
+- **Primary Subject** `math.NT` — Number Theory
+- **Secondary Subjects** `cs.CC` — Computational Complexity · `math.CO` — Combinatorics
+- **[MSC2020](https://msc2020.org/)** Primary `11Y05` · Secondary `68Q17`, `11A51`, `11B65`, `46B07`
+
 ## Citation and corrections
 
 Research preprint, 27 December 2026. Codex provided AI assistance. Please send corrections to [Vadim Moldavsky](mailto:vajsa34@gmail.com) with the theorem or example and the relevant input.

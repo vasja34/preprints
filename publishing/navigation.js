@@ -22,7 +22,7 @@
     if (window.name === readerName) {
       if (link.matches('.back, header .brand, footer a') && window.opener && !window.opener.closed) {
         try {
-          if (window.opener.location.href.split('#')[0] === link.href) {
+          if (window.opener.location.pathname === link.pathname) {
             event.preventDefault();
             window.opener.focus();
           }

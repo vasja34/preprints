@@ -124,6 +124,12 @@ The first command checks sources, calculations and the Lab. Its successful recei
 
 The command prints the run directory and saves `formal-verification.txt` beside `stages.tsv` there. Check each PASS against its evidence, FAIL against the diagnostic and log, and SKIP against the mode or earlier failure. A failed check exits nonzero and retains partial results. The [reproduction guide](tests/README.md) explains the individual records.
 
+## Subject classification
+
+- **Primary Subject** `math.NT` — Number Theory
+- **Secondary Subjects** `math.AG` — Algebraic Geometry · `math.IT` — Information Theory
+- **[MSC2020](https://msc2020.org/)** Primary `11T23` · Secondary `11L07`, `11G20`, `94A12`
+
 ## Citation and corrections
 
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *What a Missing Point Reveals: Single-Harmonic Tomography of Cubic Lifts (p ≥ 41 vs p = 37).* Research preprint, 26 December 2026. [Contact Vadim Moldavsky](mailto:vajsa34@gmail.com) with the claim, example or run log in question. Codex provided AI assistance. The ORCID belongs to Vadim Moldavsky.

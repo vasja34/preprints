@@ -93,6 +93,12 @@ The quick run checks sources, calculations, browser behavior and reporting. Its 
 
 The driver prints the run directory and the final report. Match each PASS to its completed operation, each FAIL to the diagnostic and cited log, and each SKIP to its mode or missing prerequisite. The saved `formal-verification.txt` sits beside `stages.tsv`. Failures return a nonzero exit and keep the partial report. Check the [evidence paths](tests/README.md) before relying on a verdict.
 
+## Subject classification
+
+- **Primary Subject** `math.NT` — Number Theory
+- **Secondary Subjects** `math.IT` — Information Theory · `math.RA` — Rings and Algebras
+- **[MSC2020](https://msc2020.org/)** Primary `11H06` · Secondary `15A21`, `94A17`
+
 ## Citation and corrections
 
 ```bibtex

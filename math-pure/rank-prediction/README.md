@@ -38,6 +38,12 @@ bash src/verify_results.sh
 
 The first run records a formal skip. The second builds Lean and replays both closures. [Install the listed dependencies or choose offline mode](tests/README.md). Each command prints and saves `formal-verification.txt` below the displayed run directory. PASS points to completed evidence, FAIL names the failing stage and SKIP identifies an omitted check. Failure exits nonzero and retains partial evidence. The admitted logical foundations are propositional extensionality, classical choice and the quotient principle.
 
+## Subject classification
+
+- **Primary Subject** `math.RA` — Rings and Algebras
+- **Secondary Subjects** `math.NT` — Number Theory · `math.IT` — Information Theory
+- **[MSC2020](https://msc2020.org/)** Primary `16S85` · Secondary `15A22`, `11G50`, `41A46`, `94A17`
+
 ## Citation and corrections
 
 Moldavsky, Vadim & Codex GPT-6.3 Astra Max (2026). *Why Consistent Rank Prediction Costs More — Matrix Pencil Factorization and the Absolute Shtuka Ω′*. Research preprint, 28 December 2026. Codex provided AI assistance. [Corrections to the corresponding author](mailto:vajsa34@gmail.com).

@@ -86,6 +86,12 @@ bash src/verify_results.sh --offline
 
 See [requirements and evidence](tests/README.md) before running. The quick check includes the [Rust controls](src/rust/README.md), independent comparisons and browser tests. It reports formal verification as skipped. The second adds clean proof compilation, dependency checks and two fresh kernel replays. Each run prints its directory, saves stage logs and writes `formal-verification.txt` next to `stages.tsv`. A failed run returns a nonzero status. Read the first failure and any resulting skipped operations in that report.
 
+## Subject classification
+
+- **Primary Subject** `math.RA` — Rings and Algebras
+- **Secondary Subjects** `math.PR` — Probability · `math.AT` — Algebraic Topology · `math.OC` — Optimization and Control
+- **[MSC2020](https://msc2020.org/)** Primary `06C05` · Secondary `60E05`, `49Q22`, `55N31`
+
 ## Citation and corrections
 
 ```bibtex

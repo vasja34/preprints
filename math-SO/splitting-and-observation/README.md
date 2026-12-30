@@ -68,6 +68,12 @@ bash src/verify_results.sh --offline
 
 The command prints the path of a fresh report. Proofs, tests on finite inputs and the paper's cost analyses have different scopes. The [guide to the checks](tests/README.md) explains them.
 
+## Subject classification
+
+- **Primary Subject** `math.RA` — Rings and Algebras
+- **Secondary Subjects** `math.LO` — Logic · `math.GR` — Group Theory
+- **[MSC2020](https://msc2020.org/)** Primary `20M14` · Secondary `08A30`, `20K30`
+
 ## Citation and corrections
 
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *Mathematics of Splitting and Observation — Foundations*. Research preprint, 2026. Accompanied by *A Card That Does Nothing*. Codex provided AI assistance. The ORCID belongs to Vadim Moldavsky, the corresponding author. Please send corrections to [vajsa34@gmail.com](mailto:vajsa34@gmail.com).

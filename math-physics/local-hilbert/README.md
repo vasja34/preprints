@@ -104,6 +104,12 @@ bash src/verify_results.sh
 
 The first runs the non-compiling proof-source checks, exact computations, Rust controls and reader tests. Its formal result is **SKIPPED**. The second adds a clean project build, audits, negative controls and two fresh kernel replays. Use `--lean` for the formal path alone. Add `--offline` with the dependencies prepared. Each run prints a directory under `$XDG_CACHE_HOME/absolute-shtuka/local-hilbert/runs/` (default cache `~/.cache`). Read its `formal-verification.txt` and `stages.tsv`. Only a successful complete or formal-only report confirms the Lean statements. The permitted foundations are `propext`, `Classical.choice` and `Quot.sound`. The interpretation, priority and software remain separate review questions.
 
+## Subject classification
+
+- **Primary Subject** `math.FA` — Functional Analysis
+- **Secondary Subjects** `math.MG` — Metric Geometry · `quant-ph` — Quantum Physics
+- **[MSC2020](https://msc2020.org/)** Primary `46B85` · Secondary `51F30`, `05B25`, `81P45`
+
 ## Citation and corrections
 
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *No Uniform Hilbert Embedding for Marked Balls of an Absolute Shtuka — Sharp Bounds for Prescribed Pairs*. Research preprint, 27 December 2026. Codex provided AI assistance. The ORCID identifies Vadim Moldavsky. Send corrections to [vajsa34@gmail.com](mailto:vajsa34@gmail.com).

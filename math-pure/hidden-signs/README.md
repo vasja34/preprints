@@ -32,6 +32,12 @@ bash src/verify_results.sh
 
 The first run records a formal skip. The second builds Lean and replays both closures. [Install the listed dependencies or choose offline mode](tests/README.md). Each command prints and saves `formal-verification.txt` below the displayed run directory. PASS points to completed evidence, FAIL names the failing stage and SKIP identifies an omitted check. Failure exits nonzero and retains partial evidence. The admitted logical foundations are propositional extensionality, classical choice and the quotient principle.
 
+## Subject classification
+
+- **Primary Subject** `math.PR` — Probability
+- **Secondary Subjects** `math.CO` — Combinatorics · `math.OC` — Optimization and Control
+- **[MSC2020](https://msc2020.org/)** Primary `60E05` · Secondary `05C50`, `05C80`, `51F99`, `90C27`
+
 ## Citation and corrections
 
 Moldavsky, Vadim & Codex GPT-6.3 Astra Max (2026). *How the Absolute Shtuka Ω′ Hides the Failure of Global Factorization from Local Tests*. Research preprint, 28 December 2026. Codex provided AI assistance. [Corrections to the corresponding author](mailto:vajsa34@gmail.com).

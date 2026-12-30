@@ -124,6 +124,12 @@ The reference produces 42,756 records. The driver compares every byte with an in
 
 Read the final report on the terminal or in `formal-verification.txt` next to `stages.tsv` in the printed run directory. Each PASS has a check and a log. A FAIL includes a diagnostic, preserves partial results and exits nonzero. A SKIP explains the mode or missing prerequisite. Full success ends the report with `FORMAL VERIFICATION PASSED`. Proof checking covers the formal statements. It does not certify the software, attribution or applicability of the model.
 
+## Subject classification
+
+- **Primary Subject** `math.PR` — Probability
+- **Secondary Subjects** `math.RA` — Rings and Algebras · `math.CA` — Classical Analysis and ODEs
+- **[MSC2020](https://msc2020.org/)** Primary `60E05` · Secondary `15A03`, `41A25`
+
 ## Citation and corrections
 
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *One Grid Forces Unbounded Dimension for the Flat Gaussian Flag Table*. Research manuscript, 29 December 2026. Companion *The Cost of One More Threshold*. Codex provided AI assistance. Send corrections to [Vadim Moldavsky](mailto:vajsa34@gmail.com) · [ORCID](https://orcid.org/0009-0003-6223-4785).

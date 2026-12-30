@@ -18,6 +18,26 @@ The catalogue and the article page link directly to the main PDF, optional `slug
 
 Use the optional `doi` key for the paper's own bare DOI. Never copy identifiers from its references. The site does not register DOIs.
 
+## Subject classification
+
+Choose the primary subject by the main result and its intended audience. Use the [arXiv taxonomy](https://arxiv.org/category_taxonomy) and the [supported Hexagon labels](subjects.json). These editorial categories are independent of the folder and imply no submission to arXiv. Check each MSC code against [MSC2020](https://msc2020.org/).
+
+Put this block immediately before the citation in each article README. Keep the heading, punctuation and backticks. Replace the example with the actual classification.
+
+```markdown
+## Subject classification
+
+- **Primary Subject** `math.RA` — Rings and Algebras
+- **Secondary Subjects** `math.LO` — Logic · `cs.CC` — Computational Complexity
+- **[MSC2020](https://msc2020.org/)** Primary `20M14` · Secondary `08A30`, `68Q17`
+```
+
+The site reads this block at build time. Use one primary subject, relevant secondary subjects and unique MSC codes in the order printed on page one. For historical PDFs with several primary codes or no labels, the first printed code is the catalogue primary and the rest are secondary. Preserve archived PDFs.
+
+The dropdown groups only subjects with primary matches. Text search includes secondary subjects, every MSC code, titles, keywords and the original collection. To link a subject from the repository README, use [math.RA](https://vasja34.github.io/preprints/?subject=math.RA#archive). A new primary subject from the supported list appears automatically with its count.
+
+[msc2020.txt](msc2020.txt) contains the sorted five-character identifiers from the [MSC2020 table](https://msc2020.org/MSC_2020.csv), published by Mathematical Reviews and zbMATH under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The local list contains only identifiers. Keep the list and subject labels in sync with the publication template.
+
 ## Reader navigation
 
 On desktop, normal catalogue clicks open articles, PDFs and dashboards in one named reader tab. Selecting the same resource focuses it without reloading. Switching resources replaces the current view. Use Ctrl+Click or Cmd+Click to keep an experiment open for comparison. External web links open independently. Touch devices and windows up to 760 CSS pixels wide use native navigation. Downloads and modified clicks retain browser defaults.
@@ -41,3 +61,5 @@ python -m http.server --bind 127.0.0.1 --directory "$out"
 ```
 
 After deployment from the same commit, run `python publishing/check.py "$out" --live` to compare public responses with the local build. A failed build leaves the previous deployment online. GitHub Pages serves the site under the project prefix. Update BASE in build.py before changing the public domain or repository name.
+
+For a browser regression, run `python publishing/test_filters.py http://127.0.0.1:8000/` in a second terminal with Playwright and Chromium installed. It compares the visible articles with the classification in each README.

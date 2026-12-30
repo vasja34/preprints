@@ -142,6 +142,12 @@ The first command runs the calculations, source checks, browser and report tests
 
 The [Rust controls](src/rust/README.md) and [independent Python calculations](src/python/reference.py) must agree exactly with 64,728 rows across eight tables. The kernel verifies the proofs of the formal statements. Independent mathematical review checks that these statements express the claims in the article.
 
+## Subject classification
+
+- **Primary Subject** `math.AG` — Algebraic Geometry
+- **Secondary Subjects** `math.NT` — Number Theory · `math.RA` — Rings and Algebras
+- **[MSC2020](https://msc2020.org/)** Primary `11G99` · Secondary `06C05`, `68V20`
+
 ## Citation and corrections
 
 Vadim Moldavsky and Codex GPT-6.3 Astra Max. *Can Yes-or-No Questions Recover an Arithmetic Geometry?* Research preprint, 2026. Includes *Where Did the Second Point Go?* and the accompanying code.

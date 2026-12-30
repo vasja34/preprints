@@ -68,6 +68,12 @@ bash src/verify_results.sh
 
 The first run records a formal skip. The second builds Lean and replays both closures. [Install the listed dependencies or choose offline mode](tests/README.md). Each command prints and saves `formal-verification.txt` below the displayed run directory. PASS points to completed evidence, FAIL names the failing stage and SKIP identifies an omitted check. Failure exits nonzero and retains partial evidence. The admitted logical foundations are propositional extensionality, classical choice and the quotient principle.
 
+## Subject classification
+
+- **Primary Subject** `math.PR` — Probability
+- **Secondary Subjects** `math.AP` — Analysis of PDEs · `math.ST` — Statistics Theory
+- **[MSC2020](https://msc2020.org/)** Primary `60E05` · Secondary `35K08`, `62H20`, `60G15`, `68V20`
+
 ## Citation and corrections
 
 Moldavsky, Vadim & Codex GPT-6.3 Astra Max (2026). *How Far Can Noise Hide a Negative Box? — Scalar Factorization in the Absolute Shtuka Ω′*. Research preprint, 28 December 2026. Codex provided AI assistance. [Corrections to the corresponding author](mailto:vajsa34@gmail.com).

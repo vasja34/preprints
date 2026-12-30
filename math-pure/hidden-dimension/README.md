@@ -105,6 +105,12 @@ The first checks proof sources, reader experiments, exact Python calculations an
 
 The terminal names a new directory under `$XDG_CACHE_HOME/absolute-shtuka/hidden-dimension/runs`, using `$HOME/.cache` by default. Open `formal-verification.txt` beside `stages.tsv` there. Each PASS names its completed check. A FAIL records the cause and log, returns a nonzero exit and keeps the partial report. A SKIP identifies the mode or missing prerequisite. The only permitted foundations are `propext`, `Classical.choice` and `Quot.sound`. The [index](src/lean/results.csv) gives the exact scope. A successful replay certifies the statements in that scope.
 
+## Subject classification
+
+- **Primary Subject** `math.RA` — Rings and Algebras
+- **Secondary Subjects** `math.CO` — Combinatorics · `math.MG` — Metric Geometry
+- **[MSC2020](https://msc2020.org/)** Primary `15A03` · Secondary `52B12`, `05C05`
+
 ## Citation and corrections
 
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *The Geometry of Hidden Dimension for Three Flags — Structural Factorization of an Absolute Shtuka Experiment* (2026). Research manuscript. Codex provided AI assistance. For corrections, give the named result, the relevant input and the observed output to [Vadim Moldavsky](mailto:vajsa34@gmail.com), [ORCID 0009-0003-6223-4785](https://orcid.org/0009-0003-6223-4785).

@@ -58,6 +58,12 @@ bash src/verify_results.sh --offline
 
 The driver prints a fresh run directory. Open `formal-verification.txt` beside `stages.tsv` there. The [Rust calculation](src/rust/README.md) and [Python comparison](src/python/README.md) cover nine tables with 44,626 data rows. The default driver also builds the proofs and replays both roots. Adding `--quick` skips those formal steps.
 
+## Subject classification
+
+- **Primary Subject** `math.RA` — Rings and Algebras
+- **Secondary Subjects** `math.LO` — Logic · `cs.CC` — Computational Complexity
+- **[MSC2020](https://msc2020.org/)** Primary `20M14` · Secondary `08A30`, `68Q17`
+
 ## Citation and corrections
 
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *Splitting and Observation: The Rules of Splitting, Observation and Counting*. Research preprint, 2026. Accompanied by *Can Two Pieces Hide a Difference?* Codex provided AI assistance. The ORCID belongs to Vadim Moldavsky, the corresponding author. Please send corrections to [vajsa34@gmail.com](mailto:vajsa34@gmail.com).

@@ -105,6 +105,12 @@ bash src/verify_results.sh
 
 Quick mode omits compilation and kernel replay. The full run builds from source and replays two import roots. Both print and save `formal-verification.txt` beside `stages.tsv` under the run directory announced at startup. A PASS requires a completed check with matching evidence. FAIL names the diagnostic and log, exits nonzero and preserves the partial report. SKIP names the mode or unmet prerequisite. Allowed foundations are `propext`, `Classical.choice` and `Quot.sound`. A successful run certifies the indexed Lean terms. Reading the definitions and comparing them to the intended problem remains essential.
 
+## Subject classification
+
+- **Primary Subject** `quant-ph` — Quantum Physics
+- **Secondary Subjects** `math.IT` — Information Theory · `math.CA` — Classical Analysis and ODEs
+- **[MSC2020](https://msc2020.org/)** Primary `81P45` · Secondary `94A17`, `26D15`
+
 ## Citation and corrections
 
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *What Does It Cost to Borrow Entanglement? Sharp Asymptotics of Catalytic Weight Replication*. Research preprint, 22 December 2026. Codex provided AI assistance. Send corrections to [Vadim Moldavsky](mailto:vajsa34@gmail.com), with the equation or input, tool version and observed result.

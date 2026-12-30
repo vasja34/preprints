@@ -148,6 +148,12 @@ Each run prints **FORMAL VERIFICATION REPORT** and writes `formal-verification.t
 
 Only a complete default or `--lean` run can issue **FORMAL VERIFICATION PASSED**. The driver validates nine exits and log digests, the input manifest and the two axiom tables against Lean output. See `lean/core/axioms.tsv` and `lean/reader/axioms.tsv` for declaration details. A successful `--quick` run reports **FORMAL VERIFICATION SKIPPED**. Its source scans cannot certify proof dependencies. Review the match between the formal statements and the paper separately.
 
+## Subject classification
+
+- **Primary Subject** `math.AG` — Algebraic Geometry
+- **Secondary Subjects** `math.NT` — Number Theory · `math.RA` — Rings and Algebras
+- **[MSC2020](https://msc2020.org/)** Primary `11G99` · Secondary `06C05`, `68V20`
+
 ## Citation
 
 Both PDFs share the title below. When referring to an illustration in the companion, identify it as the reader’s companion and give its page.

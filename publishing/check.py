@@ -1,4 +1,5 @@
 """Check a Pages build locally, or compare its article URLs and PDFs with the live site."""
+from collections import Counter
 from html.parser import HTMLParser
 import csv
 import io
@@ -11,17 +12,27 @@ from urllib.request import urlopen
 from xml.etree import ElementTree as ET
 
 from build import BASE, ROOT, REPO, has_lab
+from subjects import Subjects, label
 
 
 class Page(HTMLParser):
     def __init__(self, data):
         super().__init__()
         self.links = []
+        self.options = []
+        self.subjects = {}
+        self.row = None
         self.tags = {}
         self.feed(data.decode())
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == 'option' and a.get('value'):
+            self.options.append(a['value'])
+        if tag == 'li' and 'data-subject' in a:
+            self.row = (a['data-subject'], a['data-keywords'])
+        if tag == 'a' and a.get('class') == 'title':
+            self.subjects[a['href']] = self.row
         if tag == 'meta' and 'name' in a:
             self.tags.setdefault(a['name'], []).append(a['content'])
         if tag == 'link' and a.get('rel') == 'canonical':
@@ -46,12 +57,22 @@ def check(target, live=False):
     records = list(csv.DictReader(io.StringIO(load('zenodo.csv').decode('utf-8-sig'))))
     by_url = {r['Article']: r for r in records}
     assert len(records) == len(by_url) == len(set(r['DOI'] for r in records))
+    primary = Counter()
     companions = labs = 0
     for pdf in papers:
         prefix = pdf.parent.relative_to(ROOT).as_posix() + '/'
         assert index.links.count(prefix) == 1 and BASE + prefix in urls, prefix
         html = load(prefix + 'index.html')
         page = Page(html)
+        subject = Subjects.read(pdf.parent / 'README.md')
+        primary[subject.primary] += 1
+        code, search = index.subjects[prefix]
+        assert code == subject.primary, prefix
+        assert all(c in search.split() for c in (*subject.secondary, *subject.codes)), prefix
+        expected = [label(c) for c in (subject.primary, *subject.secondary)]
+        expected.extend('MSC2020 ' + c for c in subject.codes)
+        assert page.tags['DC.subject'] == expected, prefix
+        assert f'../../?subject={code}#archive' in page.links, prefix
         assert page.canonical == BASE + prefix and b'<h2>Abstract</h2><p>' in html
         for key in ['citation_title', 'citation_author', 'citation_publication_date']:
             assert all(page.tags[key]), prefix
@@ -90,8 +111,11 @@ def check(target, live=False):
         for link in page.links:
             url = urljoin(page.canonical, link)
             if url.startswith(BASE):
-                assert (target / url[len(BASE):]).exists(), url
+                assert (target / urlsplit(url[len(BASE):]).path).exists(), url
     assert not by_url
+    assert len(index.subjects) == len(papers)
+    assert sorted(index.options) == sorted(primary), 'Missing or duplicate primary subject'
+    print(f'Checked {len(primary)} primary subjects across {sum(primary.values())} articles.')
     print(f'Checked {companions} companion PDFs and {labs} dashboards.')
     print(f'Checked {len(records)} Zenodo records.')
     print(f'Checked {len(papers)} linked articles, metadata records and matching PDFs.')

@@ -74,6 +74,12 @@ bash src/verify_results.sh
 
 The first command covers only numerical and integer examples. The quick run explicitly skips formal replay. The full run builds the proof sources and replays both roots. A new directory under the user cache contains `stages.tsv`, `formal-verification.txt` and the underlying logs.
 
+## Subject classification
+
+- **Primary Subject** `math.CA` — Classical Analysis and ODEs
+- **Secondary Subjects** `math.NT` — Number Theory · `math.NA` — Numerical Analysis
+- **[MSC2020](https://msc2020.org/)** Primary `41A55` · Secondary `11J71`, `26A48`
+
 ## Citation and corrections
 
 Research preprint, 26 December 2026. Codex provided AI assistance. Please send corrections to [Vadim Moldavsky](mailto:vajsa34@gmail.com) with the theorem or example and the relevant input.

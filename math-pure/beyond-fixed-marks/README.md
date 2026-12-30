@@ -130,6 +130,12 @@ The driver prints and saves the formal report beside `stages.tsv` in a unique di
 - Rick Durrett, [Probability: Theory and Examples](https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf), Theorem 2.3.7. Our question concerns fullness of one join.
 - F. William Lawvere, [Metric spaces, generalized logic, and closed categories](https://www.math.buffalo.edu/~sww/0papers/lawveres-metric-space-paper.pdf), p. 155. The restriction to arithmetic test destinations needs a separate approximation proof.
 
+## Subject classification
+
+- **Primary Subject** `math.RA` — Rings and Algebras
+- **Secondary Subjects** `math.AG` — Algebraic Geometry · `math.GN` — General Topology
+- **[MSC2020](https://msc2020.org/)** Primary `06C05` · Secondary `11G99`, `68V20`
+
 ## Citation and corrections
 
 Vadim Moldavsky and Codex GPT-6.3 Astra Max. *Beyond Fixed Marks: Cantor Carrier Obstructions, Depth Limits, and One-Prime Reductions (Part II).* Research preprint, 21 December 2026. Includes the illustrated companion *Can Two Questions Catch an Exact Tie?*

@@ -149,6 +149,12 @@ Each run prints **FORMAL VERIFICATION REPORT** and writes `formal-verification.t
 
 Only a complete default or `--lean` run can issue **FORMAL VERIFICATION PASSED**. The driver validates nine exits and log digests, the input manifest and the two axiom tables against Lean output. See `lean/core/axioms.tsv` and `lean/reader/axioms.tsv` for declaration details. A successful `--quick` run reports **FORMAL VERIFICATION SKIPPED**. Its source scans cannot certify proof dependencies. Review the match between the formal statements and the paper separately.
 
+## Subject classification
+
+- **Primary Subject** `math.SG` — Symplectic Geometry
+- **Secondary Subjects** `math.RA` — Rings and Algebras · `math.OC` — Optimization and Control
+- **[MSC2020](https://msc2020.org/)** Primary `15A29` · Secondary `15B48`, `68V20`
+
 ## Citation and corrections
 
 ```bibtex

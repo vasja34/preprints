@@ -112,6 +112,12 @@ The quick run compares [Python](src/python/README.md) with [Rust](src/rust/READM
 
 Each run prints its directory under `$XDG_CACHE_HOME/absolute-shtuka/noisy-tomography/runs/` (default `~/.cache` for the cache home). Read `formal-verification.txt` beside `stages.tsv`. Each PASS needs its own completed check and log. A FAIL names the diagnosis and causes a nonzero exit. A SKIP names the mode or the missing prerequisite. Partial evidence remains available. Only a validated full or proof-only report can confirm a replay.
 
+## Subject classification
+
+- **Primary Subject** `math.OC` — Optimization and Control
+- **Secondary Subjects** `math.IT` — Information Theory · `quant-ph` — Quantum Physics
+- **[MSC2020](https://msc2020.org/)** Primary `94A12` · Secondary `90C25`, `81P45`, `15B48`
+
 ## Citation and corrections
 
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *Stable from Every Pure Signal, Unstable Between Noisy Readings — Convex Tomography on a Marked Absolute Shtuka.* Research preprint, 27 December 2026.

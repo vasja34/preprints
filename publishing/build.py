@@ -1,4 +1,5 @@
 """Build the static preprint catalogue from the public manuscript packages."""
+from collections import Counter
 from datetime import datetime
 from html import escape as esc
 import base64
@@ -13,6 +14,8 @@ from urllib.parse import quote
 from xml.etree import ElementTree as ET
 
 import pymupdf
+
+from subjects import GROUPS, Subjects, label
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -73,8 +76,15 @@ def read(folder):
     source = folder / (name + '.pdf')
     config = folder / 'site.json'
     overrides = json.loads(config.read_text()) if config.exists() else {}
+    subjects = Subjects.read(folder / 'README.md')
     with pymupdf.open(source) as doc:
         page = doc[0]
+        # Older editions sometimes label two primary codes or give an unlabelled list.
+        # The catalogue keeps the printed order with the first code as primary.
+        match = re.search(r'MSC 2020\. ((?:Primary|Secondary|\d\d[A-Z-]\d\d|[.,; ])+)',
+                          ' '.join(page.get_text().split()))
+        if match and tuple(re.findall(r'\d\d[A-Z-]\d\d', match[1])) != subjects.codes:
+            raise ValueError(f'{path}: README and PDF disagree on MSC2020 codes')
         meta = doc.metadata
         date = overrides.get('date')
         if not date:
@@ -102,11 +112,13 @@ def read(folder):
         raise ValueError(f'{path}: missing title, authors or abstract')
     area = AREAS.get(folder.parent.name, folder.parent.name[5:].replace('-', ' ').title())
     return dict(folder=folder, path=path, name=name, source=source, date=datetime.strptime(date,'%Y-%m-%d'),
-                title=title, authors=authors, keywords=keywords, doi=doi, zenodo=zenodo, body=body, pages=pages, area=area)
+                title=title, authors=authors, keywords=keywords, doi=doi, zenodo=zenodo, body=body, pages=pages,
+                area=area, subjects=subjects)
 
 
 NAVIGATION = (HERE / 'navigation.js').read_text()
 NAV_HASH = base64.b64encode(hashlib.sha256(NAVIGATION.encode()).digest()).decode()
+FILTER_VERSION = hashlib.sha256((HERE / 'filter.js').read_bytes()).hexdigest()[:12]
 STYLE_VERSION = hashlib.sha256((HERE / 'style.css').read_bytes()).hexdigest()[:12]
 
 
@@ -182,6 +194,10 @@ def paper(p, target):
             ('citation_abstract_html_url', url), ('citation_pdf_url', url + pdf),
             ('citation_keywords', p['keywords']), ('keywords', p['keywords']),
             ('description', 'Research preprint. ' + p['title'])]
+    subject = p['subjects']
+    tags.extend(('DC.subject', label(code)) for code in (subject.primary, *subject.secondary))
+    tags.extend(('DC.subject', 'MSC2020 ' + code) for code in subject.codes)
+    secondary = ' · '.join(esc(label(code)) for code in subject.secondary)
     links = []
     if p['zenodo']:
         links.append(('View on Zenodo', p['zenodo']))
@@ -223,11 +239,17 @@ def paper(p, target):
 {resources}</aside>
 <section><h2>Abstract</h2><p>{p['body']}</p>
 <div class="terms"><b>Keywords</b> &nbsp; {esc(p['keywords'])}</div>
+<dl class="classification">
+<dt>Primary Subject</dt><dd><a href="../../?subject={subject.primary}#archive">{esc(label(subject.primary))}</a></dd>
+<dt>Secondary Subjects</dt><dd>{secondary}</dd>
+<dt><a href="https://msc2020.org/">MSC2020 ↗</a></dt><dd>Primary {subject.codes[0]} · Secondary {', '.join(subject.codes[1:])}</dd>
+</dl>
 {citation}</section></div></article>'''
     (dest / 'index.html').write_text(frame(p['title'], path + '/', content, metadata))
 
 
 def catalogue(papers):
+    counts = Counter(p['subjects'].primary for p in papers)
     rows = []
     for p in papers:
         href = p['path'] + '/'
@@ -235,11 +257,18 @@ def catalogue(papers):
         record = ''
         if p['zenodo']:
             record = f'<i>·</i> <a class="zenodo" href="{p["zenodo"]}">Zenodo ↗</a>'
-        rows.append(f'''<li data-area="{esc(p['area'])}" data-keywords="{esc(p['keywords'])}">
+        subject = p['subjects']
+        keywords = ' '.join([p['keywords'], p['area'], *(label(c) for c in subject.secondary), *subject.codes])
+        rows.append(f'''<li data-subject="{subject.primary}" data-keywords="{esc(keywords)}">
 <time datetime="{date:%Y-%m-%d}">{date:%d %b %Y}</time>
-<div><a class="title" href="{href}">{esc(p['title'])}</a><small>{esc(p['area'])} <i>·</i> {p['pages']} pages {record}</small></div>
+<div><a class="title" href="{href}">{esc(p['title'])}</a><small><span class="subject">{esc(label(subject.primary))}</span> <i>·</i> {p['pages']} pages {record}</small></div>
 {buttons(p, catalogue=True)}</li>''')
-    options = ''.join(f'<option>{esc(area)}</option>' for area in sorted({p['area'] for p in papers}))
+    options = []
+    for group, choices in GROUPS.items():
+        items = [f'<option value="{code}">{esc(label(code))} ({counts[code]})</option>'
+                 for code in choices if counts[code]]
+        if items:
+            options.append(f'<optgroup label="{esc(group)}">{"".join(items)}</optgroup>')
     content = f'''<div class="hero">
 <div><div class="label">Independent research</div>
 <h1>Mathematical<br><em>Preprints</em></h1></div>
@@ -247,15 +276,15 @@ def catalogue(papers):
 <section id="archive">
 <div class="tools"><h2>Publications <span id="count" aria-live="polite">{len(rows)}</span></h2>
 <div hidden id="filters"><label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
-<input type="search" placeholder="Search titles or keywords" aria-label="Search titles or keywords"></label>
-<select aria-label="Research area"><option value="">All areas</option>{options}</select></div></div>
+<input type="search" placeholder="Search titles, subjects or MSC" aria-label="Search titles, keywords, subjects or MSC codes"></label>
+<select aria-label="Primary Subject"><option value="">Primary Subject</option>{''.join(options)}</select></div></div>
 <ul>{''.join(rows)}</ul>
 <p hidden id="empty">No matching preprints. <button>Clear filters</button></p>
 </section>'''
     if any(p['zenodo'] for p in papers):
         content += '<p><a class="zenodo" download href="zenodo.csv">Download Zenodo links and DOIs (CSV) ↓</a></p>'
     return frame('Mathematical Preprints · Vadim Moldavsky', '', content,
-                 script='<script src="filter.js"></script>')
+                 script=f'<script src="filter.js?v={FILTER_VERSION}"></script>')
 
 
 def build(target):

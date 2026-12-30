@@ -62,6 +62,12 @@ bash src/verify_results.sh
 
 The driver prints a fresh run directory and saves stages.tsv and formal-verification.txt there, including on failure. The default mode builds the proof library and independently replays both import closures. Add --offline for installed tools and cached dependencies. Use --quick for controls without Lean compilation or --lean for formal checks alone. A quick success reports formal verification as skipped.
 
+## Subject classification
+
+- **Primary Subject** `math.CO` — Combinatorics
+- **Secondary Subjects** `math.RA` — Rings and Algebras · `math.AC` — Commutative Algebra
+- **[MSC2020](https://msc2020.org/)** Primary `05B20` · Secondary `15B36`, `15A21`, `13C13`
+
 ## Citation and corrections
 
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *Smith Forms of Weighted Boolean Cuts and Sharp Local Lengths in Absolute Shtukas*. Research preprint, 26 December 2026. Codex provided AI assistance. Please send corrections to [Vadim Moldavsky](mailto:vajsa34@gmail.com) with the theorem, page or input that reproduces the issue.

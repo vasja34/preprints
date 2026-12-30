@@ -98,6 +98,12 @@ The first command recalculates the examples. The [Rust comparison](src/rust/READ
 
 The first line names a new directory under `$XDG_CACHE_HOME/absolute-shtuka/common-bounds/runs` with `$HOME/.cache` as the default cache. Inspect `formal-verification.txt` beside `stages.tsv`. A PASS names its completed check. A FAIL gives a diagnosis and log, preserves the partial report and returns a nonzero exit. A SKIP identifies its mode or missing prerequisite. Only `propext`, `Classical.choice` and `Quot.sound` are allowed foundations. The replay covers the indexed statements. It cannot establish priority or the accuracy of a real-world data promise.
 
+## Subject classification
+
+- **Primary Subject** `math.PR` — Probability
+- **Secondary Subjects** `math.ST` — Statistics Theory · `math.CA` — Classical Analysis and ODEs
+- **[MSC2020](https://msc2020.org/)** Primary `60E05` · Secondary `60E15`, `62H05`, `26B25`
+
 ## Citation and corrections
 
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *One Sharp Probability Can Determine an Entire Copula — Three Stability Exponents for a Least Separately Concave Majorant*. Research manuscript, 29 December 2026. Codex provided AI assistance. Send corrections to [Vadim Moldavsky](mailto:vajsa34@gmail.com) · [ORCID](https://orcid.org/0009-0003-6223-4785).

@@ -101,6 +101,12 @@ bash src/verify_results.sh
 
 The driver prints the run directory and saves `formal-verification.txt` beside `stages.tsv`. Each PASS names completed evidence. FAIL identifies the error and log, preserves partial results and returns a nonzero exit. SKIP gives a mode or missing prerequisite. A successful `--quick` run ends with `FORMAL VERIFICATION SKIPPED (--quick)`. Full and `--lean` runs require fresh kernel replay of both roots and checked axiom dependencies limited to propositional extensionality, choice and quotient soundness. The report checks the formal development. Human comparison of theorem meanings with the manuscript remains essential.
 
+## Subject classification
+
+- **Primary Subject** `quant-ph` — Quantum Physics
+- **Secondary Subjects** `math.GR` — Group Theory · `cs.CC` — Computational Complexity
+- **[MSC2020](https://msc2020.org/)** Primary `81P47` · Secondary `20B15`, `15B48`
+
 ## Citation and corrections
 
 ```bibtex
