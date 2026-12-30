@@ -133,12 +133,6 @@ def has_lab(folder):
     return (folder / 'dashboard.html').is_file()
 
 
-LAB_ICON = ('<svg class="lab-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" '
-            'stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">'
-            '<path d="M2 4.5h2.5M8.5 4.5H14M2 11.5h6.5M12.5 11.5H14"/>'
-            '<circle cx="6.5" cy="4.5" r="1.9"/><circle cx="10.5" cy="11.5" r="1.9"/></svg>')
-
-
 def publish_resources(p, dest):
     folder = p['folder']
     companion = folder / (p['name'] + '-companion.pdf')
@@ -168,11 +162,7 @@ def buttons(p, catalogue=False):
         items.append(('lab', 'dashboard.html', 'Interactive Dashboard', 'Interactive Dashboard', '↗'))
     links = []
     for kind, filename, short, label, suffix in items:
-        if kind == 'lab':
-            text = (f'{LAB_ICON}{short}' if catalogue
-                    else f'<span class="lab-label">{LAB_ICON}{label}</span> <span>{suffix}</span>')
-        else:
-            text = short if catalogue else f'{label} <span>{suffix}</span>'
+        text = short if catalogue else f'{label} <span>{suffix}</span>'
         accessible = short if catalogue else f"{label} {suffix}".removesuffix("↗").strip()
         links.append(f'<a class="action {kind}" href="{prefix}{filename}" aria-label="{accessible} · {title}">{text}</a>')
     return '<div class="actions">' + ''.join(links) + '</div>'
