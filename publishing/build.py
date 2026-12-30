@@ -206,19 +206,17 @@ def publish_resources(p, dest):
 def buttons(p, catalogue=False):
     prefix = p['path'] + '/' if catalogue else ''
     title = esc(p['title'])
-    items = [('primary', p['name'] + '.pdf', 'Main Paper PDF', 'Main Paper', 'PDF ↗')]
+    items = [('primary', p['name'] + '.pdf', 'Main Paper PDF')]
     companion = p['name'] + '-companion.pdf'
     if (p['folder'] / companion).is_file():
-        items.append(('companion', companion, 'Companion Paper PDF', 'Illustrated Companion', 'PDF ↗'))
+        items.append(('companion', companion, 'Companion Paper PDF'))
     if (p['folder'] / GUIDED_COMPANION).is_file():
-        items.append(('guide', GUIDED_COMPANION, 'Companion + Guide PDF', 'Companion + Guide', 'PDF ↗'))
+        items.append(('guide', GUIDED_COMPANION, 'Companion + Guide PDF'))
     if has_lab(p['folder']):
-        items.append(('lab', 'dashboard.html', 'Interactive Dashboard', 'Interactive Dashboard', '↗'))
+        items.append(('lab', 'dashboard.html', 'Interactive Dashboard'))
     links = []
-    for kind, filename, short, label, suffix in items:
-        text = short if catalogue else f'{label} <span>{suffix}</span>'
-        accessible = short if catalogue else f"{label} {suffix}".removesuffix("↗").strip()
-        links.append(f'<a class="action {kind}" href="{prefix}{filename}" aria-label="{accessible} · {title}">{text}</a>')
+    for kind, filename, label in items:
+        links.append(f'<a class="action {kind}" href="{prefix}{filename}" aria-label="{label} · {title}">{label}</a>')
     return '<div class="actions">' + ''.join(links) + '</div>'
 
 

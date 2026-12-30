@@ -42,12 +42,42 @@ def check_focus(browser, base, *, touch=False, legacy=False):
     page.close()
 
 
+def check_buttons(browser, base):
+    """Compare each catalogue layout with the corresponding article controls."""
+    page = browser.new_page()
+    page.goto(base)
+    samples = page.locator('li').evaluate_all("""rows => Object.values(Object.fromEntries(
+        rows.map(row => [row.querySelectorAll('.action').length, row.querySelector('.title').href])
+    ))""")
+    for width in (320, 390, 900, 1280):
+        page.set_viewport_size({'width': width, 'height': 800})
+        size = None
+        for url in [base, *samples]:
+            page.goto(url)
+            groups = page.locator('.actions').evaluate_all("""groups => groups.map(group =>
+                Array.from(group.children, link => link.getBoundingClientRect().toJSON()))""")
+            assert groups, url
+            for buttons in groups:
+                first = buttons[0]
+                size = size or (first['width'], first['height'])
+                for i, box in enumerate(buttons):
+                    assert abs(box['width'] - size[0]) < 1 and abs(box['height'] - size[1]) < 1, (url, width)
+                    assert box['x'] == buttons[i % 2]['x'] and box['right'] <= width, (url, width)
+                    assert box['y'] == buttons[i - i % 2]['y'], (url, width)
+                    if i % 2:
+                        assert box['x'] > first['right'], (url, width)
+                    if i >= 2:
+                        assert box['y'] > first['bottom'], (url, width)
+    page.close()
+
+
 def check(base):
     entries = {f.parent.relative_to(ROOT).as_posix() + '/': Subjects.read(f.parent / 'README.md')
                for f in ROOT.glob('math-*/*/*.pdf') if f.parent.name == f.stem}
     primaries = {entry.primary for entry in entries.values()}
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
+        check_buttons(browser, base)
         check_focus(browser, base)
         check_focus(browser, base, legacy=True)
         check_focus(browser, base, touch=True)
