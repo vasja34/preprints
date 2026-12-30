@@ -1,0 +1,71 @@
+:root{--paper:#fbfaf6;--ink:#201e2b;--muted:#625f6a;--violet:#55369e;--rule:#d8d5d1;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Helvetica Neue",Arial,sans-serif}
+main,nav,footer{width:min(1100px,89%);margin:auto}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover{color:var(--violet);text-decoration:underline;text-underline-offset:.17em}
+:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
+header{border-bottom:1px solid var(--rule)}
+nav,footer,.brand,.tools,#filters,label,.hero,aside a{display:flex;align-items:center}
+nav,footer{gap:30px;height:84px;font-size:14px;font-weight:500}
+.brand{margin-right:auto;gap:12px;font:600 21px var(--serif);letter-spacing:-.55px}
+.hero,.tools,aside a,footer{justify-content:space-between}
+.hero{padding:34px 0 42px;min-height:365px}
+.hero img{width:46%;max-height:330px}
+.label,time,.pdf,aside span,#count{font:13px/1.5 "SFMono-Regular",Consolas,"Liberation Mono",monospace}
+.label{color:var(--violet);letter-spacing:.13em;text-transform:uppercase;font-weight:bold}
+h1,h2,.title{font:normal 32px/1.13 var(--serif);letter-spacing:-.035em;margin:0}
+.hero h1{font-size:clamp(60px,7.3vw,94px);letter-spacing:-.056em;line-height:.97;margin-top:20px}
+em{color:var(--violet);font-weight:400}
+.tools{gap:16px;border-bottom:1px solid;padding-bottom:19px}
+#count{font-size:15px;vertical-align:top;color:var(--violet);letter-spacing:0}
+#filters{gap:10px}
+input,select,label{color:inherit;font:14px Arial,sans-serif;min-width:0;background:transparent}
+label,select,.pdf{border:1px solid #c8c4c9;border-radius:6px;height:44px;padding:0 13px}
+label{gap:8px;width:286px;color:var(--muted)}
+input{border:none;width:100%;padding:0;color:var(--ink);height:100%}
+input:focus{outline:none}
+label:focus-within{outline:2px solid var(--violet)}
+input::placeholder{color:var(--muted)}
+select{width:168px;cursor:pointer;text-overflow:ellipsis}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:14% 1fr auto;gap:2%;padding:26px 0;border-bottom:1px solid var(--rule)}
+time{color:var(--muted);padding-top:6px}
+.title{font-size:25px;line-height:1.22;letter-spacing:-.018em;display:block;max-width:790px}
+small,.terms{display:block;margin-top:9px;color:var(--muted);font-size:14px}
+i{padding:0 5px}
+.pdf{display:flex;align-items:center;color:var(--violet);height:35px}
+.pdf:hover,aside .primary{background:var(--violet);color:white;text-decoration:none}
+footer{margin-top:50px;color:var(--muted)}
+button,summary{cursor:pointer;color:var(--violet)}
+article{margin:42px auto 0;max-width:1000px;overflow-wrap:anywhere}
+.back{color:var(--violet);font-size:15px}
+article .label{margin:46px 0 20px}
+article h1{font-size:clamp(36px,4.4vw,63px);line-height:1.06;text-wrap:balance}
+.byline{font:21px/1.4 var(--serif);margin-top:24px}
+.columns{margin-top:36px;padding:34px 0;border-block:1px solid var(--rule);display:grid;grid-template-columns:1fr 27%;gap:8%}
+aside{grid-column:2;grid-row:1}
+aside a{border-bottom:1px solid var(--rule);gap:8px;padding:16px 0;font-size:15px;color:var(--violet)}
+aside .primary{padding:14px 18px;border-radius:6px}
+aside .primary:hover{background:#38216d}
+p{font:20px/1.62 var(--serif);margin:16px 0 24px}
+sub,sup{line-height:0}
+.terms{line-height:1.8}
+details{margin-top:26px;border-top:1px solid var(--rule);padding-top:20px}
+pre{font-size:14px;white-space:pre-wrap}
+details a{text-decoration:underline}
+@media(max-width:850px){
+.hero{min-height:0;padding:50px 0}.hero h1{font-size:7.9vw}
+.tools{align-items:stretch;flex-direction:column}label{flex:1}
+li{grid-template-columns:1fr auto;gap:8px 12px}time{grid-column:1/-1;padding:0}
+.columns{display:block}aside{margin-bottom:28px}
+}
+@media(max-width:600px){
+nav,footer{height:68px;font-size:12px;gap:14px}.brand{font-size:17px;gap:5px}.brand img{width:26px}
+.hero{display:block;padding:36px 0 20px}.hero h1{font-size:14vw;margin-top:12px}.hero img{display:block;width:73%;margin:5px auto 0}
+.label{font-size:11px}h2{font-size:28px}.title{font-size:21px}
+select{width:32%;padding:0 5px}label{padding:0 8px;gap:4px}input,select{font-size:13px}
+.pdf{padding:0 8px;font-size:12px}small{font-size:13px}li{padding:20px 0}
+article{margin-top:25px}article .label{margin:32px 0 14px}.columns{padding-top:22px}p{font-size:18px}
+}

@@ -5,6 +5,8 @@
 **Vadim Moldavsky** · Independent Researcher  
 [ORCID 0009-0003-6223-4785](https://orcid.org/0009-0003-6223-4785) · [Contact](mailto:vajsa34@gmail.com)
 
+[Browse all preprints](https://vasja34.github.io/preprints/) · [Publishing guide](publishing/README.md)
+
 **44 preprints** · [Pure mathematics (38)](#pure-mathematics) · [Mathematical physics (5)](#mathematical-physics) · [Splitting and Observation (1)](#splitting-and-observation) · [Selected results](#selected-results) · [Reproducibility](#research-materials-and-reproducibility)
 
 ## Research overview

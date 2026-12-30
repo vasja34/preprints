@@ -1,0 +1,221 @@
+"""Build the static preprint catalogue from the public manuscript packages."""
+from datetime import datetime
+from html import escape as esc
+import json
+from pathlib import Path
+import re
+import shutil
+import sys
+from urllib.parse import quote
+from xml.etree import ElementTree as ET
+
+import pymupdf
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+BASE = 'https://vasja34.github.io/preprints/'
+REPO = 'https://github.com/vasja34/preprints'
+AREAS = {'math-SO': 'Splitting and Observation', 'math-pure': 'Pure mathematics',
+         'math-physics': 'Mathematical physics', 'math-applied': 'Applied mathematics',
+         'math-biology': 'Mathematical biology', 'math-chemistry': 'Mathematical chemistry'}
+
+
+def abstract(page):
+    """Read the right-hand abstract between the abstract heading and contents."""
+    parts = []
+    active = False
+    for block in page.get_text('dict', flags=pymupdf.TEXTFLAGS_DICT & ~pymupdf.TEXT_PRESERVE_IMAGES)['blocks']:
+        spans = [s for line in block['lines'] for s in line['spans']]
+        label = ''.join(s['text'] for s in spans).replace(' ', '')
+        if label == 'ABSTRACT':
+            active = True
+            continue
+        if not active:
+            continue
+        if label.startswith('Contents'):
+            break
+        parts.extend(spans)
+    else:
+        raise ValueError('Unknown abstract layout. Supply plain text in site.json (abstract).')
+    # A plain PDF text dump flattens exponents and subscripts. Use glyph baselines.
+    result = []
+    baseline = right = 0
+    for s in parts:
+        x, y = s['origin']
+        text = s['text']
+        if not text.strip():
+            result.append(' ')
+            continue
+        if y > baseline + 6 or x > right + 1.15:
+            result.append(' ')
+        if s['size'] > 7 and '√' not in text:
+            baseline = y
+        tag = None
+        if s['size'] < 7 and abs(y - baseline) > .8:
+            tag = 'sup' if y < baseline else 'sub'
+        value = esc(text)
+        result.append(f'<{tag}>{value}</{tag}>' if tag else value)
+        right = s['bbox'][2]
+    body = ' '.join(''.join(result).split())
+    if len(body) < 100 or '�' in body:
+        raise ValueError('Check abstract or provide site.json')
+    return body
+
+
+def read(folder):
+    name = folder.name
+    path = folder.relative_to(ROOT).as_posix()
+    if not re.fullmatch(r'math-[a-zA-Z0-9-]+/[a-zA-Z0-9_-]+', path):
+        raise ValueError(path)
+    source = folder / (name + '.pdf')
+    config = folder / 'site.json'
+    overrides = json.loads(config.read_text()) if config.exists() else {}
+    with pymupdf.open(source) as doc:
+        page = doc[0]
+        meta = doc.metadata
+        date = overrides.get('date')
+        if not date:
+            match = re.search(r'\b(\d{1,2} [A-Za-z]+ 20\d\d)\b', page.get_text()[-160:])
+            if not match:
+                raise ValueError(f'{path}: provide date in site.json')
+            date = datetime.strptime(match[1], '%d %B %Y').date().isoformat()
+        body = esc(overrides['abstract']) if 'abstract' in overrides else abstract(page)
+        pages = len(doc)
+    title = overrides.get('title', meta['title'])
+    authors = overrides.get('authors', meta['author'].split(' & '))
+    keywords = overrides.get('keywords', meta['keywords'])
+    doi = overrides.get('doi', '')
+    if doi and not re.fullmatch(r'10\.\d{4,9}/[^\s]+', doi):
+        raise ValueError(f'{path}: use a bare DOI')
+    if not title or not isinstance(authors, list) or not authors or not all(authors) or not body:
+        raise ValueError(f'{path}: missing title, authors or abstract')
+    area = AREAS.get(folder.parent.name, folder.parent.name[5:].replace('-', ' ').title())
+    return dict(folder=folder, path=path, name=name, source=source, date=datetime.strptime(date,'%Y-%m-%d'),
+                title=title, authors=authors, keywords=keywords, doi=doi, body=body, pages=pages, area=area)
+
+
+def frame(title, path, content, metadata='', script=''):
+    prefix = '../../' if path else './'
+    return f'''<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<link rel="canonical" href="{BASE}{path}">
+<link rel="stylesheet" href="{prefix}style.css">
+<link rel="icon" href="{prefix}mark.svg">
+{metadata}
+</head><body>
+<header><nav><a class="brand" href="{prefix}"><img src="{prefix}mark.svg" width="35" height="35" alt="">Vadim Moldavsky</a>
+<a href="https://orcid.org/0009-0003-6223-4785">ORCID ↗</a><a href="{REPO}">GitHub ↗</a></nav></header>
+<main>{content}</main>
+<footer><a href="{prefix}">Preprint archive</a><a href="mailto:vajsa34@gmail.com">Contact the author ↗</a></footer>
+{script}</body></html>'''
+
+
+def paper(p, target):
+    folder, name, path = p['folder'], p['name'], p['path']
+    url = BASE + path + '/'
+    pdf = name + '.pdf'
+    dest = target / path
+    dest.mkdir(parents=True)
+    shutil.copyfile(p['source'], dest / pdf)
+    date = p['date']
+    tags = [('citation_title', p['title']), *[('citation_author', a) for a in p['authors']],
+            ('citation_publication_date', date.strftime('%Y/%m/%d')),
+            ('citation_abstract_html_url', url), ('citation_pdf_url', url + pdf),
+            ('citation_keywords', p['keywords']), ('keywords', p['keywords']),
+            ('description', 'Research preprint. ' + p['title'])]
+    links = []
+    companion = name + '-companion.pdf'
+    if (folder / companion).exists():
+        links.append(('Illustrated companion', f'{REPO}/blob/main/{path}/{companion}'))
+    if (folder / 'src/lean/results.csv').exists():
+        links.append(('Lean proof index', f'{REPO}/blob/main/{path}/src/lean/results.csv'))
+    links.append(('Project files', f'{REPO}/tree/main/{path}'))
+    if p['doi']:
+        tags.append(('citation_doi', p['doi']))
+        links.append(('DOI ' + p['doi'], 'https://doi.org/' + quote(p['doi'])))
+    metadata = '\n'.join(f'<meta name="{key}" content="{esc(value)}">' for key, value in tags if value)
+    resources = ''.join(f'<a href="{link}">{esc(label)} <span>↗</span></a>' for label, link in links)
+    authors = esc(' & '.join(p['authors']))
+    credit = '<small>Codex provided AI assistance.</small>' if 'Codex' in authors else ''
+    citation = ''
+    readme = folder / 'README.md'
+    if readme.exists():
+        bib = re.search(r'^@\w+\{.*?^\}', readme.read_text(), re.M | re.S)
+        if bib:
+            (dest / 'citation.bib').write_text(bib[0] + '\n')
+            citation = f'''<details><summary>Cite this preprint · BibTeX</summary>
+<pre>{esc(bib[0])}</pre><a download href="citation.bib">Download BibTeX ↓</a></details>'''
+    content = f'''<article>
+<a class="back" href="../../">← All preprints</a>
+<div class="label">{esc(p['area'])} &nbsp; / &nbsp; {date:%d %B %Y}</div>
+<h1>{esc(p['title'])}</h1>
+<div class="byline">{authors}</div>{credit}
+<div class="columns"><aside>
+<a class="primary" href="{pdf}">Read paper <span>PDF ↗</span></a>
+{resources}</aside>
+<section><h2>Abstract</h2><p>{p['body']}</p>
+<div class="terms"><b>Keywords</b> &nbsp; {esc(p['keywords'])}</div>
+{citation}</section></div></article>'''
+    (dest / 'index.html').write_text(frame(p['title'], path + '/', content, metadata))
+
+
+def catalogue(papers):
+    rows = []
+    for p in papers:
+        href = p['path'] + '/'
+        date = p['date']
+        rows.append(f'''<li data-area="{esc(p['area'])}" data-keywords="{esc(p['keywords'])}">
+<time datetime="{date:%Y-%m-%d}">{date:%d %b %Y}</time>
+<div><a class="title" href="{href}">{esc(p['title'])}</a><small>{esc(p['area'])} <i>·</i> {p['pages']} pages</small></div>
+<a class="pdf" href="{href}{p['name']}.pdf" aria-label="PDF of {esc(p['title'])}">PDF ↗</a></li>''')
+    options = ''.join(f'<option>{esc(area)}</option>' for area in sorted({p['area'] for p in papers}))
+    content = f'''<div class="hero">
+<div><div class="label">Independent research</div>
+<h1>Mathematical<br><em>Preprints</em></h1></div>
+<img src="orbit.svg" alt=""></div>
+<section id="archive">
+<div class="tools"><h2>Publications <span id="count" aria-live="polite">{len(rows)}</span></h2>
+<div hidden id="filters"><label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+<input type="search" placeholder="Search titles or keywords" aria-label="Search titles or keywords"></label>
+<select aria-label="Research area"><option value="">All areas</option>{options}</select></div></div>
+<ul>{''.join(rows)}</ul>
+<p hidden id="empty">No matching preprints. <button>Clear filters</button></p>
+</section>'''
+    return frame('Mathematical Preprints · Vadim Moldavsky', '', content,
+                 script='<script src="filter.js"></script>')
+
+
+def build(target):
+    if target.exists() and any(target.iterdir()):
+        raise ValueError('Use an empty output directory')
+    target.mkdir(parents=True, exist_ok=True)
+    papers = []
+    for folder in sorted(ROOT.glob('math-*/*')):
+        if not folder.is_dir():
+            continue
+        if not (folder / (folder.name + '.pdf')).exists():
+            if list(folder.glob('*.pdf')) or (folder / 'site.json').exists():
+                raise ValueError(f'Missing {folder.name}.pdf in {folder}')
+            continue
+        print(folder.relative_to(ROOT))
+        p = read(folder)
+        paper(p, target)
+        papers.append(p)
+    if not papers:
+        raise ValueError('No manuscripts found')
+    papers.sort(key=lambda p: (-p['date'].toordinal(), p['title']))
+    (target / 'index.html').write_text(catalogue(papers))
+    for asset in ['style.css', 'filter.js', 'mark.svg', 'orbit.svg']:
+        shutil.copyfile(HERE / asset, target / asset)
+    sitemap = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+    for path in [''] + [p['path'] + '/' for p in papers]:
+        ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = BASE + path
+    ET.ElementTree(sitemap).write(target / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
+    print(f'Built {len(papers)} preprint pages.')
+
+
+if __name__ == '__main__':
+    build(Path(sys.argv[1]))
