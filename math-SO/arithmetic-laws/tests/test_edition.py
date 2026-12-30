@@ -12,12 +12,12 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 MAIN = "arithmetic-laws.pdf"
 COMP = "arithmetic-laws-companion.pdf"
-TITLES = {MAIN:"Arithmetic Laws Carried by the Same Splitting Rules",
+TITLES = {MAIN:"Splitting and Observation: Arithmetic Laws Carried by the Same Splitting Rules",
           COMP:"Can One Piece Reach the Whole Grid?"}
 BYLINE = "Vadim Moldavsky & Codex GPT-6.3 Astra Max"
 DIGESTS = {
-    "arithmetic-laws.pdf": "df17a5ae143ebbca21c73f5edb2ba45a1bea039d9fe9c197119b0ef71f07fd99",
-    "arithmetic-laws-companion.pdf": "a4e7486245969450ccaa23a288513aef70681100f7fa30318c150e1b65d06067",
+    "arithmetic-laws.pdf": "8d09973231586d5f4cba7c589aaec63bf93264f1577be99d87084ff46ab01e30",
+    "arithmetic-laws-companion.pdf": "dfeebfceed70b19760de01d5afb20b7764852a2041be027374053bc9380cb10e",
 }
 
 def key(s):
@@ -39,6 +39,10 @@ def test_title_and_abstract(printed):
             assert entry in text
     assert guide.count("\n# ")==0 and guide.count("<br>")==1
     assert guide.split("\n",1)[0].replace("<br>"," ")=="# ["+TITLES[MAIN]+"][paper]"
+    assert "title = {"+TITLES[MAIN]+"}" in guide
+    assert f'href="{MAIN}">{TITLES[MAIN]}</a>' in dashboard
+    assert key(TITLES[MAIN]) in printed[COMP][-1]
+    assert all(key(TITLES[MAIN]) in page for page in printed[MAIN])
     assert "[paper]: "+MAIN in guide and guide.splitlines()[2].startswith(BYLINE)
     for f,digest in DIGESTS.items():
         assert sha256((ROOT/f).read_bytes()).hexdigest()==digest
