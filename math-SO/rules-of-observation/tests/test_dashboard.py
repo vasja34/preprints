@@ -43,7 +43,7 @@ def test_reader_lab_header_and_index(browser, active):
     with browser.new_context(offline=True,java_script_enabled=active) as ctx:
         view=ctx.new_page()
         view.goto((ROOT/"dashboard.html").as_uri())
-        assert view.locator("header .mast .brand").inner_text().split()==["Absolute","Shtuka","Reader","Lab"]
+        assert view.locator("header .mast .brand").inner_text().split()==["Splitting","and","Observation","Reader","Lab"]
         links=view.locator(".mast nav a").evaluate_all("a=>a.map(n=>n.getAttribute('href'))")
         assert links==[ROOT.name+"-companion.pdf",ROOT.name+".pdf","README.md"]
         for width,height in sizes:
