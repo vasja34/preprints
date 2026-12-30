@@ -57,6 +57,8 @@ Use the exact case of the directory, including `math-SO`. Generate both URLs bef
 
 Use the [Zenodo publication workflow](ZENODO.md) for verified LaTeX abstracts, new deposits, edits, file versions and the DOI return to GitHub. Sandbox uses separate credentials and cannot change the live catalogue. New automated deposits pin both PDFs using `doi_pdf_sha256` and `doi_companion_sha256`. The site withholds the DOI when either file changes.
 
+The publisher fills [two Zenodo fields](ZENODO.md#article-links) for each article. **Repository URL** points to its GitHub directory. **References** includes the article page on this site.
+
 For manual linking, follow the procedure below.
 
 After publishing a version on Zenodo, copy its **version DOI** into the paper's `site.json`. [Example for Common Factors](../math-pure/common-factors/site.json). Use the record containing this PDF, not the DOI for all versions. Check the deposited PDF against the local file. To pin the link to that exact file, set `doi_pdf_sha256` to the first column of `sha256sum slug.pdf`. The build omits a pinned DOI if the PDF changes and logs a warning. When replacing the PDF, update the hash only after checking the new Zenodo record.

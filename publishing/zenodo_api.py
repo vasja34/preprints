@@ -120,8 +120,15 @@ def verify_metadata(actual, expected):
     require(remote.words == local.words and remote.urls == local.urls,
             'Zenodo altered the abstract, math or links. Inspect the draft before publishing.')
     require(set(expected['keywords']) <= set(actual.get('keywords', [])), 'Missing keywords')
+    require(actual.get('custom', {}).get('code:codeRepository') == expected['custom']['code:codeRepository'],
+            'Missing or incorrect Repository URL')
+    references = actual.get('references', [])
+    require(all(ref in references for ref in expected['references']), 'Missing entry in References')
+    site = expected['references'][-1]
+    require(sum(ref.strip().rstrip('/') == site.rstrip('/') for ref in references) == 1,
+            'Duplicate article URL in References')
     links = {i['identifier'] for i in actual.get('related_identifiers', [])}
-    require(all(i['identifier'] in links for i in expected['related_identifiers']),
+    require(all(i['identifier'] in links for i in expected.get('related_identifiers', [])),
             'Missing related identifier')
 
 
@@ -151,10 +158,17 @@ def merge(existing, desired, action):
     if action == 'version':
         updated.update(publication_date=desired['publication_date'],
                        prereserve_doi=True)
-    links = desired['related_identifiers']
-    urls = {i['identifier'] for i in links}
-    updated['related_identifiers'] = [i for i in existing.get('related_identifiers', [])
-                                      if i['identifier'] not in urls] + links
+    github = desired['custom']['code:codeRepository']
+    site = desired['references'][-1]
+    updated['custom'] = {**existing.get('custom', {}), **desired['custom']}
+    updated['references'] = [ref for ref in existing.get('references', [])
+                             if ref.strip().rstrip('/') != site.rstrip('/')] + [site]
+    # Remove only the two relationships the earlier publisher generated.
+    if 'related_identifiers' in existing:
+        old = {(github, 'isSupplementedBy'), (site, 'isDescribedBy')}
+        updated['related_identifiers'] = [
+            item for item in existing['related_identifiers']
+            if (item['identifier'], item.get('relation')) not in old]
     updated['keywords'] = list(dict.fromkeys([*existing.get('keywords', []), *desired['keywords']]))
     return updated
 

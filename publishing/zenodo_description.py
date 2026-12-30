@@ -113,8 +113,6 @@ def prepare(path, printed, *, original=False, note='', sandbox=True, root=ROOT):
                 '<p><strong>Illustrated Companion</strong> — ' + escape(meta['companion']) + '</p>', bodies[1]]
     if note.strip():
         sections.append(render(note))
-    sections.extend(f'<p><strong>{label}</strong> <a href="{url}">{url}</a></p>'
-                    for label, url in [('GitHub', github), ('Website', site)])
     metadata = {
         'title': ('[Sandbox test] ' if sandbox else '') + meta['title'],
         'description': '\n'.join(sections),
@@ -122,7 +120,6 @@ def prepare(path, printed, *, original=False, note='', sandbox=True, root=ROOT):
         'creators': [{'name': 'Moldavsky, Vadim', 'orcid': '0009-0003-6223-4785'}],
         'publication_date': meta['date'], 'access_right': 'open', 'license': 'cc-by-4.0',
         'keywords': [subjects.primary, *subjects.secondary, *('MSC2020 '+c for c in subjects.codes)],
-        'related_identifiers': [
-            {'identifier': github, 'relation': 'isSupplementedBy', 'scheme': 'url'},
-            {'identifier': site, 'relation': 'isDescribedBy', 'scheme': 'url'}]}
+        'custom': {'code:codeRepository': github},
+        'references': [site]}
     return metadata, files, originals

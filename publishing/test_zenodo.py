@@ -89,11 +89,33 @@ class Pipeline(unittest.TestCase):
         self.api = Service()
         self.old = {'a.pdf': b'first', 'a-companion.pdf': b'guide'}
         self.new = {**self.old, 'a.pdf': b'second'}
+        self.github, self.site = article_links('math-pure/common-factors')
         self.meta = {'title': 'Title', 'keywords': ['math.PR'], 'publication_date': '2026-12-28',
-                     'description': render('A **test** $a_1<b$'), 'related_identifiers': []}
+                     'description': render('A **test** $a_1<b$'),
+                     'custom': {'code:codeRepository': self.github}, 'references': [self.site]}
 
     def send(self, action, files=None, publish=True):
         return run(self.api, self.state, action, self.meta, files or self.old, self.old, publish=publish)
+
+    def test_article_fields_on_edit_and_version(self):
+        self.send('create')
+        citation = {'identifier': '10.1234/other', 'relation': 'cites', 'scheme': 'doi'}
+        self.api.deposits['1']['metadata'].update(
+            custom={'other': 'Retain'}, references=['Author reference', self.site.rstrip('/'), self.site],
+            related_identifiers=[citation,
+                {'identifier': self.github, 'relation': 'isSupplementedBy', 'scheme': 'url'},
+                {'identifier': self.site, 'relation': 'isDescribedBy', 'scheme': 'url'}])
+        for action, files in [('edit', self.old), ('version', self.new)]:
+            meta = self.send(action, files)[0]['metadata']
+            self.assertEqual(meta['custom'], {'other': 'Retain', 'code:codeRepository': self.github})
+            self.assertEqual(meta['references'], ['Author reference', self.site])
+            self.assertEqual(meta['related_identifiers'], [citation])
+        with self.assertRaisesRegex(ValueError, 'Repository URL'):
+            verify_metadata({**meta, 'custom': {'code:codeRepository': self.site}}, self.meta)
+        with self.assertRaisesRegex(ValueError, 'References'):
+            verify_metadata({**meta, 'references': [self.github]}, self.meta)
+        with self.assertRaisesRegex(ValueError, 'Duplicate'):
+            verify_metadata({**meta, 'references': [self.site, self.site.rstrip('/')]}, self.meta)
 
     def test_two_versions_and_metadata_edit(self):
         self.assertIsNone(self.send('create', publish=False))
@@ -205,9 +227,13 @@ $$\frac{1}{2}$$
             receipt += f'{digest(data)}  {name}\n{digest((self.root/source).read_bytes())}  {source}\n'
         save(self.root/'edition.json',meta)
         (self.root/'abstracts.sha256').write_text(receipt)
-        description = prepare(path,self.root)[0]['description']
+        fields = prepare(path,self.root)[0]
+        self.assertEqual(fields['custom'], {'code:codeRepository': self.github})
+        self.assertEqual(fields['references'], [self.site])
+        self.assertNotIn('related_identifiers', fields)
+        description = fields['description']
         for link in article_links(path):
-            self.assertIn(f'href="{link}"', description)
+            self.assertNotIn(link, description)
         self.assertIn('Abstract of research_pdf',description)
         self.assertIn('Abstract of companion_pdf',description)
         (self.root/source).write_text('edited')
