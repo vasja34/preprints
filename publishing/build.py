@@ -1,6 +1,7 @@
 """Build the static preprint catalogue from the public manuscript packages."""
 from datetime import datetime
 from html import escape as esc
+import base64
 import csv
 import hashlib
 import json
@@ -104,6 +105,8 @@ def read(folder):
                 title=title, authors=authors, keywords=keywords, doi=doi, zenodo=zenodo, body=body, pages=pages, area=area)
 
 
+NAVIGATION = (HERE / 'navigation.js').read_text()
+NAV_HASH = base64.b64encode(hashlib.sha256(NAVIGATION.encode()).digest()).decode()
 STYLE_VERSION = hashlib.sha256((HERE / 'style.css').read_bytes()).hexdigest()[:12]
 
 
@@ -123,7 +126,7 @@ def frame(title, path, content, metadata='', script=''):
 <a href="https://orcid.org/0009-0003-6223-4785">ORCID ↗</a><a href="{REPO}">GitHub ↗</a></nav></header>
 <main>{content}</main>
 <footer><a href="{prefix}">Preprint archive</a><a href="mailto:vajsa34@gmail.com">Contact the author ↗</a></footer>
-{script}</body></html>'''
+{script}<script>{NAVIGATION}</script></body></html>'''
 
 
 # These projects are published as reading material only.
@@ -147,6 +150,9 @@ def publish_resources(p, dest):
         html = html.replace(nav, nav + '<a href="./">← Article</a>', 1)
         html = re.sub(r'(<a\s+[^>]*?href=")(?=README\.md|src/|tests/|visualizations/)',
                       rf'\1{REPO}/blob/main/{p["path"]}/', html)
+        # Authorize only the extra navigation script under the lab's existing CSP.
+        html = html.replace("script-src ", f"script-src 'sha256-{NAV_HASH}' ", 1)
+        html = html.replace('</body>', f'<script>{NAVIGATION}</script></body>', 1)
         (dest / 'dashboard.html').write_text(html)
 
 

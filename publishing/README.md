@@ -18,6 +18,10 @@ The catalogue and the article page link directly to the main PDF, optional `slug
 
 Use the optional `doi` key for the paper's own bare DOI. Never copy identifiers from its references. The site does not register DOIs.
 
+## Reader navigation
+
+On desktop, normal catalogue clicks open articles, PDFs and dashboards in one named reader tab. Selecting the same resource focuses it without reloading. Switching resources replaces the current view. Use Ctrl+Click or Cmd+Click to keep an experiment open for comparison. External web links open independently. Touch devices and windows up to 760 CSS pixels wide use native navigation. Downloads and modified clicks retain browser defaults.
+
 ## Linking a Zenodo release
 
 After publishing a version on Zenodo, copy its **version DOI** into the paper's `site.json`. [Example for Common Factors](../math-pure/common-factors/site.json). Use the record containing this PDF, not the DOI for all versions. Check the deposited PDF against the local file. To pin the link to that exact file, set `doi_pdf_sha256` to the first column of `sha256sum slug.pdf`. The build omits a pinned DOI if the PDF changes and logs a warning. When replacing the PDF, update the hash only after checking the new Zenodo record.
