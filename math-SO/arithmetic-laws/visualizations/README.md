@@ -1,5 +1,7 @@
 # Try it without a server
 
+**Website** <https://vasja34.github.io/preprints/math-SO/arithmetic-laws/>
+
 Open [dashboard.html](../dashboard.html) in a modern browser. The numbered index stays on the right. Select **Labels** on a small screen and use Escape to close it. Use Tab and Enter for the buttons. Undo and Redo work separately in each activity, keeping up to 50 changes. The reset in the index restores all the starting problems. Section links use the browser’s own history.
 
 ## Three paper routes

@@ -1,5 +1,7 @@
 # Proof guide
 
+**Website** <https://vasja34.github.io/preprints/math-physics/two-standard-calibration/>
+
 Start with [the observation model](Calibration/Core.lean). The optional next query, including stopping, is determined by the earlier endpoint replies. There is no free observation at zero. [The budget proof](Calibration/Gap.lean) forces the first sampled time zero to occur somewhere on the identity trace, then counts untouched open intervals. [The wave](Calibration/Ripple.lean) passes every permitted query without requiring identical replies.
 
 [The schedule](Calibration/Schedule.lean), [bracketing lemma](Calibration/Mesh.lean) and [Pell cutoff](Calibration/Scale.lean) give a concrete witness for the upper bound. [The minimax theorem](Calibration/Rate.lean) uses an infimum of uniform certificates. [Infimum and order](Calibration/Infimum.lean) transfers the arithmetic criterion to that value. [The binary ray](Calibration/Binary.lean) begins at the entropy profile of a two-symbol mark. The identification of its integral with the distance in a numerical absolute shtuka is a [cited input](../../two-standard-calibration.pdf#page=3). [The return equations](Calibration/Returns.lean) use a prescribed motion and travel rule.

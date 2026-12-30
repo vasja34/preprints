@@ -1,5 +1,7 @@
 # Do Four Observers See the Same Six Edges?
 
+**Website** <https://vasja34.github.io/preprints/math-pure/dimension-tables/>
+
 [DimensionTables](DimensionTables.lean) collects the research arguments. [DimensionTables.All](DimensionTables/All.lean) adds the [worked statements](DimensionTables/Examples.lean). The [index](results.csv) links each statement to the article and its source. The [toolchain](lean-toolchain) and [dependencies](lake-manifest.json) are pinned. A lattice interface from the first preprint is included with its [ledger](Foundations/upstream.tsv), [notice](Foundations/NOTICE) and [licence](Foundations/LICENSE).
 
 [Area](DimensionTables/Area.lean), [Chain](DimensionTables/Chain.lean) and [Channel](DimensionTables/Channel.lean) prove the greedy construction at the table level. The input includes all subset constraints, the size bounds, monotonicity and decreasing gains. The conclusion supplies one probability distribution on nested groups with the support, cost and logarithmic residual bounds for every receiver. The printed implementation as a randomized channel, the entropy argument giving the premises and the stronger fixed-size estimate require the paper.

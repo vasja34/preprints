@@ -1,5 +1,7 @@
 # The numerical absolute shtuka in Lean
 
+**Website** <https://vasja34.github.io/preprints/math-pure/absolute-shtuka/>
+
 Start with [the statement](AbsoluteShtuka/Results/Statement.lean) and [the proof of existence](AbsoluteShtuka/Results/Construction.lean). The witness is [Construction.omega](AbsoluteShtuka/Construction/Assembly.lean). The arithmetic laws and the Frobenius rank test apply to that very term. The theorem [simultaneous](AbsoluteShtuka.lean) also supplies a half step and calibrated readings.
 
 For the inverse problem, start with [Thresholds](AbsoluteShtuka/Recognition/Thresholds.lean). Theorems `finite_panel`, `recognition` and `carrier_boundary` give the three headlines. Use `same_ranks` and [Comparisons](AbsoluteShtuka/Profiles/Comparisons.lean) for the data preserved along the family. Here a full comparison may consist of a finite chain of maps with either orientation. The predicate `Verified` is a collection of additional mathematical hypotheses on a presentation.

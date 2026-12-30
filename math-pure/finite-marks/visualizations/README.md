@@ -1,5 +1,7 @@
 # Is there a last lit lamp?
 
+**Website** <https://vasja34.github.io/preprints/math-pure/finite-marks/>
+
 Start in the [two-row experiment](../dashboard.html#lamps). **Inspect three** should give 5/8 twice. **Try base three** separates the two rows. Change the flash to a half. Both totals return to 1/3. The controls show only three brightness levels. The theorem uses the whole interval.
 
 At [one fading band](../dashboard.html#bands), try 5/6. One centre has weight 1/2 while its neighbour stays at one. They must use different coordinates. At [depth 4096](../dashboard.html#survive) change one piece to half its size and double the depth. The guaranteed lower bound returns to 24. Stage one illustrates the missing divisibility hypothesis. In [prime streams](../dashboard.html#primes) compare a moving prime with repeated use of prime two.

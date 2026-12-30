@@ -1,5 +1,7 @@
 # Checks from the extracted directory
 
+**Website** <https://vasja34.github.io/preprints/math-physics/two-standard-calibration/>
+
 Run in Linux with Bash, Git, coreutils, Python 3.12 with pip and venv, Chromium, a Rust 2024 toolchain with Cargo, rustfmt and Clippy, and [Elan with the pinned Lean toolchain](../src/lean/README.md). Use writable cache and temporary directories outside the extracted folder. Keep Python assertions enabled.
 
 ```bash

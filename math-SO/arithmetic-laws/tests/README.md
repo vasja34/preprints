@@ -1,5 +1,7 @@
 # Repeat the checks
 
+**Website** <https://vasja34.github.io/preprints/math-SO/arithmetic-laws/>
+
 Start in the [extracted article folder](../README.md). Keep the two PDFs, the two Markdown abstracts and the other reader files together. Nothing has to be uploaded. The offline checks need an installed toolchain and packages. Reading the worked examples needs only a browser.
 
 ## Choose the scope

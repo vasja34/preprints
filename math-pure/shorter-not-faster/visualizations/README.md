@@ -1,5 +1,7 @@
 # Offline Reader Lab (`dashboard.html`)
 
+**Website** <https://vasja34.github.io/preprints/math-pure/shorter-not-faster/>
+
 Fully offline, zero-dependency, CSP-locked HTML laboratory built from `visualizations/{reader.html.in,reader.css,navigation.css,tables.js,reader.js,navigation.js}` using `python3 visualizations/dashboard.py --write`.
 
 ## Interactive Instruments

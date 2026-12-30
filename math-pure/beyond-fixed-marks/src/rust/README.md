@@ -1,5 +1,7 @@
 # Finite counts in Rust
 
+**Website** <https://vasja34.github.io/preprints/math-pure/beyond-fixed-marks/>
+
 The crate uses the standard library, the Rust 2024 edition and [Cargo.lock](Cargo.lock). Release builds keep overflow checks and assertions. The programs enumerate finite examples. They have no access to an arithmetic Gaussian geometry. All displayed CSV entries are integers.
 
 ## Two experiments

@@ -1,5 +1,7 @@
 # Exact integer walks
 
+**Website** <https://vasja34.github.io/preprints/math-pure/symplectic-tomography/>
+
 The library [symplectic-walks](src/lib.rs) evaluates integer step counts by adding the four coordinates, then squaring. It also computes doubled shears for the plane tie, signed disk remainders and the budget rows. No external crates are required. Checked `i128` arithmetic distinguishes overflow, invalid inputs and centres off the half-integer grid. An intermediate result outside the type can produce an error even when the final mathematical value would fit.
 
 From the extracted directory, with Rust 1.96.1, Cargo, rustfmt and Clippy installed, run

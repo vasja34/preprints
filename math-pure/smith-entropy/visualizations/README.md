@@ -1,5 +1,7 @@
 # Using the offline Reader Lab
 
+**Website** <https://vasja34.github.io/preprints/math-pure/smith-entropy/>
+
 Open [the Lab](../dashboard.html) in a modern browser. Use the numbered index or follow a path below the opening question. On a phone choose Labels to see the section names. Escape closes them. Enter or leave a field to commit a change to browser history. Back and Forward restore committed states. Reset restores a single experiment. Reset all restores the opening cases. The static worksheets remain readable with scripts disabled.
 
 ## Decide, change, check

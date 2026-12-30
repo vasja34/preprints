@@ -1,5 +1,7 @@
 # Exact native calculations
 
+**Website** <https://vasja34.github.io/preprints/math-SO/arithmetic-laws/>
+
 Run the commands from the [reader folder](../../README.md) with a Rust toolchain supporting the 2024 edition. The crate has no third-party dependencies. [Cargo.toml](Cargo.toml) keeps overflow checks enabled in the release profile. Cargo uses a fresh output directory below. Keep it outside the reader folder.
 
 ```bash

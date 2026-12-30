@@ -1,5 +1,7 @@
 # Independent numerical controls
 
+**Website** <https://vasja34.github.io/preprints/math-physics/noisy-tomography/>
+
 This dependency-free Rust 2024 crate is a reference calculation. It reads the same [integer directions](../data/labels.tsv) as the Python solver. Run these commands in the extracted article directory with Cargo, rustfmt, Clippy and Python 3.12.
 
 ```bash

@@ -1,5 +1,7 @@
 # Independent finite controls
 
+**Website** <https://vasja34.github.io/preprints/math-pure/absolute-shtuka/>
+
 The [Rust enumerator](../src/bin/shtuka-controls.rs) computes the tables from scratch. It uses only the standard library. The formula library computes ranks and periods separately. Each Python driver checks every row by a different method and compares the entire output with the supplied CSV, including the header. Run these commands from the article directory with Cargo and Python 3.12.
 
 ```sh

@@ -1,5 +1,7 @@
 # Check the same cases in integer coordinates
 
+**Website** <https://vasja34.github.io/preprints/math-SO/splitting-and-observation/>
+
 The [Rust library](src/lib.rs) uses the [dictionary proved in the paper](../../splitting-and-observation.pdf#page=9). A contributes one, B contributes minus one and C contributes zero. This calculation is independent of the stack and prefix search in [Python](../python/README.md).
 
 For a failed pair the constructed light asks whether the residual weight is divisible by twice the difference. If the settings coincide after trading, accept precisely a zero residual. For the raw recipe output a separate nested loop writes each slot, since an integer cannot recover the spelling.

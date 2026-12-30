@@ -1,5 +1,7 @@
 # What the kernel is asked to check
 
+**Website** <https://vasja34.github.io/preprints/math-pure/path-factorization/>
+
 Use [the declaration index](results.csv) with [the scope statement](../../path-factorization.pdf#page=13). From the article root run `bash src/verify_results.sh --lean` or the full command in the [test guide](../../tests/README.md). [Lean](lean-toolchain) and [package revisions](lake-manifest.json) are pinned. The build runs in a private copy. A successful report requires two independent fresh kernel replays of the listed roots and rejects unapproved axioms.
 
 [PathFactorization](PathFactorization.lean) imports the research development. [PathFactorization.All](PathFactorization/All.lean) adds [the worked controls](PathFactorization/Examples.lean). Inputs include the numerical geometry from [the foundational preprint](https://github.com/vasja34/preprints/tree/6b44283926756029db8532364c091d21eb0c15e1/math-pure/absolute-shtuka/src/lean). The borrowed foundation has its own [source ledger](Foundations/upstream.tsv), [notice](Foundations/NOTICE) and [Apache 2.0 licence](Foundations/LICENSE). Mathlib is fetched separately.

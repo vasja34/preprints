@@ -1,5 +1,7 @@
 # Reader Lab
 
+**Website** <https://vasja34.github.io/preprints/math-SO/emergence-of-constants/>
+
 Open the bundled dashboard locally. The application has no remote data or fonts. The first diagram uses the prices in tables.js. The histogram decoder accepts up to 26 bins and eight draws. It uses exact integer prices and BigInt list counts. The stage experiment also uses BigInt. Only small fixed powers occur in the scale sliders. The long decimal comparisons are fixed readings, certified by the Python command in the reader guide.
 
 ## The Birth of Constants

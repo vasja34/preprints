@@ -1,5 +1,7 @@
 # Reproducing the checks
 
+**Website** <https://vasja34.github.io/preprints/math-pure/microscope-telescope/>
+
 Extract the entire archive. Work from the folder containing [the article guide](../README.md). Open the PDFs and [offline lab](../dashboard.html) without installing any tools. The commands below are for Linux and Bash.
 
 ## Requirements

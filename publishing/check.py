@@ -4,13 +4,16 @@ from html.parser import HTMLParser
 import csv
 import io
 import json
+import os
 from pathlib import Path
+import subprocess
 import sys
 from urllib.parse import urljoin, urlsplit
 from urllib.request import urlopen
 from xml.etree import ElementTree as ET
 
 import pymupdf
+from markdown_it import MarkdownIt
 
 from build import BASE, ROOT, REPO, GUIDED_COMPANION, has_lab, deposit_edition
 from subjects import Subjects, label
@@ -67,6 +70,26 @@ def check_article_links(pdf, prefix):
         assert max(github.x1, site.x1) <= page.rect.x1, pdf
 
 
+def check_readme_links(papers):
+    """Check actual Markdown links, excluding URLs shown only in code examples."""
+    folders = {pdf.parent.relative_to(ROOT) for pdf in papers}
+    if (ROOT / '.git').exists():
+        files = subprocess.check_output(
+            ['git', 'ls-files', '-z', '--', ':(icase)README.md', ':(icase)*/README.md'], cwd=ROOT)
+        paths = [Path(os.fsdecode(name)) for name in files.split(b'\0') if name]
+    else:
+        paths = [p.relative_to(ROOT) for p in ROOT.rglob('README.md')]
+    markdown = MarkdownIt()
+    for path in paths:
+        project = Path(*path.parts[:2])
+        expected = BASE + project.as_posix() + '/' if project in folders else BASE
+        tokens = markdown.parse((ROOT / path).read_text(encoding='utf-8'))
+        links = [t.attrGet('href') for block in tokens for t in block.children or []
+                 if t.type == 'link_open']
+        assert expected in links, f'{path} needs a clickable link to {expected}'
+    print(f'Checked website links in {len(paths)} READMEs.')
+
+
 def check(target, live=False):
     def load(path):
         data = (target / path).read_bytes()
@@ -79,6 +102,7 @@ def check(target, live=False):
     assert index.canonical == BASE
     urls = [e.text for e in ET.fromstring(load('sitemap.xml')).findall('./{*}url/{*}loc')]
     papers = [f for f in ROOT.glob('math-*/*/*.pdf') if f.stem == f.parent.name]
+    check_readme_links(papers)
     assert len(urls) == len(papers) + 1 and len(set(urls)) == len(urls)
     records = list(csv.DictReader(io.StringIO(load('zenodo.csv').decode('utf-8-sig'))))
     by_url = {r['Article']: r for r in records}

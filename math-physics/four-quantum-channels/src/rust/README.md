@@ -1,5 +1,7 @@
 # Independent shift control
 
+**Website** <https://vasja34.github.io/preprints/math-physics/four-quantum-channels/>
+
 The [library](src/lib.rs) and [command](src/main.rs) use stable Rust with the 2024 edition. The crate has no third-party dependencies. Run these commands here with Cargo, rustfmt and Clippy installed. Use a target directory outside the reader folder to keep the extraction clean.
 
 ```bash

@@ -1,5 +1,7 @@
 # Using the Reader Lab
 
+**Website** <https://vasja34.github.io/preprints/math-pure/copula-intervals/>
+
 Open [dashboard.html](../dashboard.html) directly from disk. Keep the two PDFs beside it. No service, extension or external script is required. Use the numbered links to move between experiments. Use **Reset all** to restore the initial values. Without scripting the page retains the starting examples and their explanations.
 
 In [Rooks](../dashboard.html#question), predict whether the two placements can be replaced by a single permutation. The two words are editable. The [repair selector](../dashboard.html#repair) uses the separate board after a specified swap. [Four weights](../dashboard.html#joint) exposes one crossing with an editable set of support labels. [Seven people](../dashboard.html#payments) uses six prepared plans. [Hidden sum](../dashboard.html#arity) accepts a reduced fraction and varies the number of inputs and the scale. It explores the projection specified in the theorem. The complete large board is outside the calculator.

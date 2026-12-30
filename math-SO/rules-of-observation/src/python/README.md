@@ -1,5 +1,7 @@
 # Independent finite checks
 
+**Website** <https://vasja34.github.io/preprints/math-SO/rules-of-observation/>
+
 Use the standard library for a single instance. From the reader folder run
 
 ```bash

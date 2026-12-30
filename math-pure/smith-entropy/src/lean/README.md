@@ -1,5 +1,7 @@
 # Proofs for the entropy and Smith length paper
 
+**Website** <https://vasja34.github.io/preprints/math-pure/smith-entropy/>
+
 Use the [indexed declarations](results.csv) beside the [research paper](../../smith-entropy.pdf#page=16). The index binds printed claim, PDF page, role, declaration kind, source path relative to the article, line and inspection root. Multiple lines can support one printed statement. None of these counts include the declarations generated automatically for a structure.
 
 ## Correspondence

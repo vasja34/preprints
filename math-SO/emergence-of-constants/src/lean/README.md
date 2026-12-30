@@ -1,5 +1,7 @@
 # What the kernel checks
 
+**Website** <https://vasja34.github.io/preprints/math-SO/emergence-of-constants/>
+
 The [index](results.csv) gives the printed address, role, file, line, kind and audit root of each statement. Run `bash src/verify_results.sh --lean --offline` at the article root with [the pinned dependencies](../../tests/README.md). For the elaborated types read `lean/core/statements.log` and `lean/reader/statements.log` in the reported run. The latter lists the additional declarations. Its replay imports the core as well.
 
 ## Reading the statements

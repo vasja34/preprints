@@ -1,5 +1,7 @@
 # Integral controls
 
+**Website** <https://vasja34.github.io/preprints/math-pure/smith-layers/>
+
 Run from the extracted root with a writable scratch directory.
 
 ```bash

@@ -1,5 +1,7 @@
 # Independent finite control
 
+**Website** <https://vasja34.github.io/preprints/math-biology/observed-together/>
+
 Run from this folder with stable Rust supporting edition 2024. There are no third-party crates. Direct build products outside the reader folder.
 
 ```bash

@@ -1,5 +1,7 @@
 # Offline experiments
 
+**Website** <https://vasja34.github.io/preprints/math-physics/local-hilbert/>
+
 Open [dashboard.html](../dashboard.html) in a browser. The HTML file contains its drawings, styles, navigation, data and calculations. Keep it beside the PDFs for page links. The [opening drawing](signs.svg) is also embedded in the [article README](../README.md). A circle or square containing 1 denotes a changed parity answer.
 
 - [Six answers](../dashboard.html#question) and [the sphere](../dashboard.html#sphere) share the card and move. Click bits or choose a preset. The selected word changes the sample answers. All sixteen words determine the joint count. No single sample decides the distance.

@@ -1,5 +1,7 @@
 # Proof guide
 
+**Website** <https://vasja34.github.io/preprints/math-physics/borrowing-entanglement/>
+
 Begin with [the printed theorem](../../borrowing-entanglement.pdf#page=2) and [its Lean statement](Borrowing/Uniform.lean). In [results.csv](results.csv), find `Borrowing.uniform_entropy_estimate` and follow the source line. Check what the alphabet, log rank and sorted distance quantify over before reading the proof. [Physics](Borrowing/Physics.lean) relates the sorted optimum to complex local isometries. [Quantile](Borrowing/Quantile.lean) treats two lists at the same position. [Hierarchy](Borrowing/Hierarchy.lean) treats the first unequal information moment for a fixed pair.
 
 [Borrowing.lean](Borrowing.lean) imports the research development. [Borrowing.All](Borrowing/All.lean) adds the exercises. The index lists definitions and structures alongside theorems. A definition fixes meaning and is not an extra proved assertion. Each entry gives a location and the root under which to inspect it.

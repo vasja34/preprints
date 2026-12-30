@@ -1,5 +1,7 @@
 # Independent relation control
 
+**Website** <https://vasja34.github.io/preprints/math-pure/path-factorization/>
+
 [The Rust library](src/lib.rs) works on the eight letters ordered by (S,U,V). It forms orbits of unordered pairs under the two flips and the swap. It adjoins the diagonal, takes unions of orbits and checks transitivity by equality of related rows. The Python control instead enumerates every set partition and checks the generators. Rust tests balance by row and column sums and counts erasures by multiplication. Python tests independence by conditional tables and lists individual outcomes.
 
 Run in this directory with stable Rust supporting edition 2024 and Cargo. The crate uses only the standard library. Place build output outside the reader tree.

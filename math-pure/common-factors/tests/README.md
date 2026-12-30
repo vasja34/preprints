@@ -1,5 +1,7 @@
 # Reproduce the edition
 
+**Website** <https://vasja34.github.io/preprints/math-pure/common-factors/>
+
 Use Linux, Bash, Python 3.12 with venv, Chromium, Rust with Cargo, rustfmt and Clippy supporting edition 2024, and elan with [Lean 4.37.1](../src/lean/lean-toolchain). The [test dependencies](requirements.txt) and [Lake inputs](../src/lean/lake-manifest.json) are pinned. Run from the unzipped article root. Keep caches outside it.
 
 ```bash

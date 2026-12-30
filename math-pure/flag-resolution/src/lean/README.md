@@ -1,5 +1,7 @@
 # Reading the formal statements
 
+**Website** <https://vasja34.github.io/preprints/math-pure/flag-resolution/>
+
 Start with [results.csv](results.csv). Its rows give the printed result, page, mathematical role, declaration, kind, source, line and audit root. Use the file path relative to the article directory. The names below omit the namespace `FlagResolution`.
 
 The [research import](FlagResolution.lean) covers 140 project modules. The [extended import](FlagResolution/All.lean) adds the [variable exercise](FlagResolution/Reader.lean) and the extended root itself. The index assigns 1,144 declarations including 811 theorems to the first inspection, 15 further declarations including 14 theorems to the second. Both imports receive their own kernel replay. Generated declarations in a module inventory are a different count from the 1,159 named entries in the index.

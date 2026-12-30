@@ -1,5 +1,7 @@
 # Replaying the paper
 
+**Website** <https://vasja34.github.io/preprints/math-SO/emergence-of-constants/>
+
 From the extracted article root use a Linux shell with Bash, Git, coreutils, Python 3.11 or later with venv, Chromium, Rust with the 2024 edition, rustfmt and Clippy, and Lean through elan. The Python versions are in [requirements.txt](requirements.txt). The [Lean toolchain](../src/lean/lean-toolchain) pins 4.37.1 and the [lockfile](../src/lean/lake-manifest.json) pins nine Git revisions. The large dependency is mathlib. Keep the two PDFs beside one another.
 
 ```bash

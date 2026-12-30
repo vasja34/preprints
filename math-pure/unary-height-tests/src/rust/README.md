@@ -1,5 +1,7 @@
 # Counting without a rank oracle
 
+**Website** <https://vasja34.github.io/preprints/math-pure/unary-height-tests/>
+
 A projection can have the right image size for the wrong reason. To check the kernel as well, [the Rust program](src/main.rs) visits points. [An independent Python calculation](../python/reference.py) uses divisibility, determinants and subgroup closure. Both have to match the same eight [tables](../../tests/fixtures/). Every cell is an integer. The comparison allows zero error and checks order, multiplicity, headers and row counts. The Rust output must match the CSV bytes, including line endings.
 
 ## One row by hand

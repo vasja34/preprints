@@ -1,5 +1,7 @@
 # Reproduce the results
 
+**Website** <https://vasja34.github.io/preprints/math-pure/absolute-shtuka/>
+
 From the directory containing the PDFs, choose one command.
 
 | Command | What it checks |

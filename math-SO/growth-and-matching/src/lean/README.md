@@ -1,5 +1,7 @@
 # Proofs and assumptions
 
+**Website** <https://vasja34.github.io/preprints/math-SO/growth-and-matching/>
+
 Open [the index](results.csv). Each row identifies the printed statement, PDF page, local role, Lean declaration, kind, source, line and audit target. The modules use Lean 4.37.1. The toolchain, Lake settings and all nine dependency revisions are pinned.
 
 - [Trade](Matching/Trade.lean) proves permutation of both bags with independent integer factors, changes at each position, rigidity for a swapped pair, proportionality given cross-products, and an interval bound given its padding premises. Extend H at zero by its value at one.

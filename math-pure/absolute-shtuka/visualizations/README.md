@@ -1,5 +1,7 @@
 # Experiments with absolute shtukas
 
+**Website** <https://vasja34.github.io/preprints/math-pure/absolute-shtuka/>
+
 Open [dashboard.html](../dashboard.html) directly in a browser. All the styles, diagrams, scripts and small data tables are embedded. Navigation within the page and the worked examples are available with scripting disabled. External files in this directory are the inputs for a rebuild.
 
 ## Three experiments to try first

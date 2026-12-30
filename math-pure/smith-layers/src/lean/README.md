@@ -1,5 +1,7 @@
 # Reading the proofs
 
+**Website** <https://vasja34.github.io/preprints/math-pure/smith-layers/>
+
 Open the [index](results.csv) and search by printed result, role or declaration. Each row names its exact source line and import root. [SmithLayers](SmithLayers.lean) has 1,679 article entries and [SmithLayers.All](SmithLayers/All.lean) adds 129. These counts exclude inherited library declarations. Names in this guide have the prefix `SmithLayers` unless otherwise stated.
 
 ## From the object to two inputs

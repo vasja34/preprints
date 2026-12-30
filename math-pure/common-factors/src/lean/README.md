@@ -1,5 +1,7 @@
 # Algebra behind the strip estimate
 
+**Website** <https://vasja34.github.io/preprints/math-pure/common-factors/>
+
 [CommonFactors](CommonFactors.lean) collects the research arguments. [CommonFactors.All](CommonFactors/All.lean) adds the [eleven checks of worked statements](CommonFactors/Examples.lean). The [index](results.csv) records 79 declarations, including 51 theorems in the research part and 11 in the reader part. The [toolchain](lean-toolchain) and [dependencies](lake-manifest.json) are pinned. A lattice interface from the first preprint is included with its [ledger](Foundations/upstream.tsv), [notice](Foundations/NOTICE) and [licence](Foundations/LICENSE).
 
 * [Rank](CommonFactors/Rank.lean) uses an arbitrary complete rank lattice. It proves contraction, an exact diagonal test and an iterated loss inequality. `transfer` assumes the three rank-nullity equations. `midpoint_exact` takes the integrated two-step bound.

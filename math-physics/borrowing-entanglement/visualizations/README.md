@@ -1,5 +1,7 @@
 # Reader Lab
 
+**Website** <https://vasja34.github.io/preprints/math-physics/borrowing-entanglement/>
+
 Open [dashboard.html](../dashboard.html) from the extracted folder in a modern browser with JavaScript and BigInt. It works offline. Keep both PDFs and the source folders beside it for the reading links. Static captions remain readable without scripting.
 
 Start with [four squares](../dashboard.html#question). Predict what changing the list will do before switching to the sine. Then [match the labels](../dashboard.html#match) for sides 0.8 and 0.6. Try target areas 0.75 and 0.25, then 0.64 and 0.36. The two middle products tie in the second trial. An invalid negative area should give a reason and no new distance. Reset before comparing to the printed example. [Higher orders](../dashboard.html#orders) distinguish equal entropy from identical spectra.

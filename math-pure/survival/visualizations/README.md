@@ -1,5 +1,7 @@
 # Which missing piece survived?
 
+**Website** <https://vasja34.github.io/preprints/math-pure/survival/>
+
 Start at [the dials](../dashboard.html#dials). Choose **First difference**, then **Split in half**. The last operation splits the old parcel between the two receivers, with a complementary split for the new one. Circle and square symbols in the opening identify the rows. In the dynamic chart a dot marks each active position and an outline picks out the observed layer.
 
 Compare **First at four** and **Wait until six**. The columns record probability gaps for pure histories at a fixed mass of one quarter. The text includes the probability for the selected mixture. Stars mark the best depths. Choose **Compare at five** to compute the same two readings by subtracting loop lengths. Under [Keep a few depths](../dashboard.html#settings), move the first weight one step above each threshold and look for the extra setting at 72.

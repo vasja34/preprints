@@ -1,5 +1,7 @@
 # Reproduction
 
+**Website** <https://vasja34.github.io/preprints/math-pure/smith-layers/>
+
 Use Linux with Bash, Python 3.12 or newer, venv, Git, a recent stable Rust with Cargo, rustfmt and Clippy, Elan with the compiler in [lean-toolchain](../src/lean/lean-toolchain), Lake and Chromium. The driver uses the versions in [requirements.txt](requirements.txt), the Cargo lock and the Lean manifest. No TeX installation is needed. Run from the extracted folder root.
 
 ```bash

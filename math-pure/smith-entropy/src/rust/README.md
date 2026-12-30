@@ -1,5 +1,7 @@
 # Independent finite controls
 
+**Website** <https://vasja34.github.io/preprints/math-pure/smith-entropy/>
+
 The crate uses the standard library, Rust 2024 and checked release arithmetic. It has no registry dependencies. From the article root, with a recent stable toolchain including rustfmt and Clippy, run
 
 ```bash

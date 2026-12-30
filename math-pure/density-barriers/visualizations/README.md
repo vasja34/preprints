@@ -1,5 +1,7 @@
 # Reader Lab
 
+**Website** <https://vasja34.github.io/preprints/math-pure/density-barriers/>
+
 Open [dashboard.html](../dashboard.html) directly in a browser. No local server or network connection is needed, and the file enforces a strict `default-src 'none'` Content Security Policy with SHA-256 script and style digests.
 
 ## What you can explore

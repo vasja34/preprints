@@ -1,5 +1,7 @@
 # Repeating the checks
 
+**Website** <https://vasja34.github.io/preprints/math-SO/rules-of-observation/>
+
 Run from the [extracted reader folder](../README.md), keeping the PDFs and their companion files together. The driver builds in a new directory below `$XDG_CACHE_HOME/absolute-shtuka/rules-of-observation/runs`, defaulting to the user's cache. It leaves the reader files untouched. Keep the cache outside the extraction.
 
 ## Prerequisites

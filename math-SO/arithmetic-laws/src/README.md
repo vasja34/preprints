@@ -1,5 +1,7 @@
 # A guide to the calculations
 
+**Website** <https://vasja34.github.io/preprints/math-SO/arithmetic-laws/>
+
 For the first example use the five printed trades as input to [the Python procedure](python/from_sheet.py). For a second calculation, [the Rust program](rust/README.md) and [the Python reference](python/README.md) can each produce the following tables. For a proof, follow the [statement index](lean/results.csv) using the [Lean guide](lean/README.md). See the [computational section](../arithmetic-laws.pdf#page=19) for the precise assertions.
 
 ## Read the tables

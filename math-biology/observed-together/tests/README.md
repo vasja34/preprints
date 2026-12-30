@@ -1,5 +1,7 @@
 # Running and interpreting the checks
 
+**Website** <https://vasja34.github.io/preprints/math-biology/observed-together/>
+
 Run these commands from the directory containing [the paper](../observed-together.pdf). A full run uses Bash, GNU core utilities, Git, Python 3.11+ with venv and pip, Chromium, stable Rust with rustfmt and clippy for edition 2024, and elan with the [selected Lean toolchain](../src/lean/lean-toolchain). Allow space for the locked Mathlib dependencies. Installing missing packages or a browser and the initial dependency fetch require a connection. No external service is used to evaluate the mathematics.
 
 ```bash

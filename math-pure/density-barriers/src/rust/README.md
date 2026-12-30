@@ -1,5 +1,7 @@
 # Rust computational controls
 
+**Website** <https://vasja34.github.io/preprints/math-pure/density-barriers/>
+
 Zero-dependency Rust 2024 crate (`density-barriers-controls`, `unsafe_code = "forbid"`, `overflow-checks = true`) that independently verifies every finite numerical, algebraic, and statistical control reported in the paper:
 
 1. **CRT modular-map linear algebra (`crt_axes_report`, `mod64_dyadic_bands`):** constructs both the binary admissibility matrices $A_m$ and exact witness-count matrices $C_m$ across all seven CRT axes $m \in \{64, 3, 5, 7, 11, 13, 17\}$ ($M = 16\,336\,320$), verifies exact ranks `(11, 2, 3, 4, 6, 7, 9)` (global rank `99,792`), nonzero counts `(1216, 5, 14, 27, 65, 90, 152)` (global `2,043,595,008,000`), nonzero Gram determinants over $\mathbb{F}_{10^9+7}$ across `8,423,415` distinct scaled tables (`2,949,120` unit tables), minimal three-row dyadic band coverage `{1, 3, 5}` modulo `64`, and invertible vs. unrestricted row-density ranks (`128` vs. `2,187`).

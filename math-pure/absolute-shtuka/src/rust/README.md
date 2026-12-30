@@ -1,5 +1,7 @@
 # Exact finite arithmetic
 
+**Website** <https://vasja34.github.io/preprints/math-pure/absolute-shtuka/>
+
 This Rust 2024 crate supplies independent checks of the field operations and diagonal grids. We tested it with Rust and Cargo 1.96.1. It has no third-party crates. Release arithmetic checks overflow and the library forbids unsafe code.
 
 Run from this directory. If you use an external `CARGO_TARGET_DIR`, keep it exported for the Python tests.

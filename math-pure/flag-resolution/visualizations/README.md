@@ -1,5 +1,7 @@
 # The Cost of One More Threshold
 
+**Website** <https://vasja34.github.io/preprints/math-pure/flag-resolution/>
+
 Open [the Reader Lab](../dashboard.html) directly in a browser. It runs without a server. The [companion](../flag-resolution-companion.pdf) develops the first exercise with pencil and paper. All initial answers, diagrams and calculation tables are also present when scripting is disabled. The first drawing is shared with the [article guide](../README.md).
 
 ## How to use it

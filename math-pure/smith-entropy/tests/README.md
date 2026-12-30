@@ -1,5 +1,7 @@
 # Reproducing the article
 
+**Website** <https://vasja34.github.io/preprints/math-pure/smith-entropy/>
+
 Extract the entire directory to a local disk. Open a shell beside the two PDFs, one level above this guide. The Lab itself needs only a modern browser. The verification driver uses a Linux environment with Bash, GNU coreutils, Git and Python. Python 3.12, Chromium, stable Rust with the 2024 edition, and Lean 4.37.1 form the reference setup.
 
 ## Select the check

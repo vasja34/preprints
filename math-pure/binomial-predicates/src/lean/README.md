@@ -1,5 +1,7 @@
 # Proof guide
 
+**Website** <https://vasja34.github.io/preprints/math-pure/binomial-predicates/>
+
 Start with [the safe-window staircase](BinomialPredicates/Staircase.lean), which proves `C(N, k) ≡ 1 + mass(N, k) (mod N)`, `mass(N, k) < N`, the one-bit threshold equivalence `threshold_iff`, and unique dual-number decoding `jet_decode` modulo `N^2`. [The boundary module](BinomialPredicates/Boundary.lean) proves the universal `k = 2p` congruence `boundary_formula` and the complete collapse criteria for odd integers (`boundary_odd_iff`, prime-square uniqueness `prime_square_collapse_iff`, odd semiprimes `semiprime_collapse_iff`) and even integers (`boundary_even_iff`).
 
 [The search module](BinomialPredicates/Search.lean) defines `locateSharp`, `locateBounded`, and `factorSharp`, proves complete safe factorization in at most `2(b(N) - 1)` queries (`factor_sharp_complete`), and proves the exact matching minimax lower bounds `2r - 1` (`safe_bounded_lower`) and `2r` (`safe_unbounded_lower`). [The cost module](BinomialPredicates/Cost.lean) pairs conditional polynomial transfer (`conditional_poly_cost`) with the universal direct-tariff lower bound (`any_tree_direct_cost`) and the Bertrand balanced-semiprime barrier (`no_direct_poly`).

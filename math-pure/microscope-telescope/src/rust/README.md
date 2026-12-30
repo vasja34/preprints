@@ -1,5 +1,7 @@
 # Finite controls
 
+**Website** <https://vasja34.github.io/preprints/math-pure/microscope-telescope/>
+
 The [library](src/lib.rs) and [row writer](src/main.rs) use Rust 2024 with checked release arithmetic and no external crates. The [article driver](../verify_results.sh) keeps the build outside the reader folder and runs formatting, Clippy, release compilation, tests, documentation and the Python comparison. To check just the numerical part in a Linux shell, start in the [reader folder](../../README.md).
 
 ```bash

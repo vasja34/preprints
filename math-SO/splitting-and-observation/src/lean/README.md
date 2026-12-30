@@ -1,5 +1,7 @@
 # From a printed result to its proof
 
+**Website** <https://vasja34.github.io/preprints/math-SO/splitting-and-observation/>
+
 Look up the number in [results.csv](results.csv). It gives the page of the research statement, the role of each declaration, its fully qualified name, kind, file, line and inspection root. A result may require several rows. The 389 distinct names include 278 theorems, 95 definitions and 16 inductive declarations. Intermediate lemmas count as theorems in this inventory.
 
 ## Why counting is intrinsic

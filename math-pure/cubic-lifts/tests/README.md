@@ -1,5 +1,7 @@
 # Reproduce the cubic experiments
 
+**Website** <https://vasja34.github.io/preprints/math-pure/cubic-lifts/>
+
 Start in the extracted `cubic-lifts` directory. The [paper](../cubic-lifts.pdf#page=16), [companion](../cubic-lifts-companion.pdf#page=6) and [Lab](../dashboard.html) can be read offline. The following commands need only Python's standard library.
 
 ```bash

@@ -1,5 +1,7 @@
 # Proofs of the rules and the two price tests
 
+**Website** <https://vasja34.github.io/preprints/math-SO/rules-of-observation/>
+
 Start with the [index](results.csv). Each entry names a printed result, its page, the role of the declaration, its fully qualified name, its source and line, and the root through which the declaration is audited. File paths start at the [reader folder](../../README.md). Several declarations can contribute to a single result. The printed statement supplies the context, including imported facts.
 
 ## Follow a statement back to the question

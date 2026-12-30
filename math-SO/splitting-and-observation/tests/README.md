@@ -1,5 +1,7 @@
 # How to check the results
 
+**Website** <https://vasja34.github.io/preprints/math-SO/splitting-and-observation/>
+
 Keep the unversioned reader folder intact. Run the commands from that folder. No external observations or datasets are needed. Reading the [paper](../splitting-and-observation.pdf) or using the [Lab](../dashboard.html) requires none of the build tools.
 
 ## Local setup

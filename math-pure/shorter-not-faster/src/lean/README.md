@@ -1,5 +1,7 @@
 # Formal Verification in Lean 4 (`ShorterNotFaster`)
 
+**Website** <https://vasja34.github.io/preprints/math-pure/shorter-not-faster/>
+
 This library formalizes the algebraic, scheduling, combinatorial, modular, group, and audit components of **Shorter Is Not Faster: Reproducible Benchmarks, Negative Controls, and Audits of Integer Factorization in an Absolute Shtuka** under pinned Lean `4.37.1` and Mathlib `58f6e1ab`.
 
 ## Import Roots and Module Map

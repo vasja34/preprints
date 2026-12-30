@@ -1,5 +1,7 @@
 # Independent finite controls
 
+**Website** <https://vasja34.github.io/preprints/math-pure/copula-intervals/>
+
 From the unzipped reader root, with Rust edition 2024, Cargo, rustfmt, Clippy, Bash and Python 3.11 or later, run
 
 ```bash

@@ -1,5 +1,7 @@
 # Experiments to try
 
+**Website** <https://vasja34.github.io/preprints/math-SO/splitting-and-observation/>
+
 Open [the Reader Lab](../dashboard.html) directly. Each experiment starts from the same three trades unless you add the extra rule in the second one. No installation or network connection is needed. Read the cards as a row without spaces.
 
 | Experiment | Prediction to make before checking |

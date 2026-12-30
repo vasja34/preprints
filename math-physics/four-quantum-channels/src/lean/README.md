@@ -1,5 +1,7 @@
 # Formal statements for four quantum channels
 
+**Website** <https://vasja34.github.io/preprints/math-physics/four-quantum-channels/>
+
 The [index](results.csv) connects 48 numbered claims to 559 distinct declarations, including 368 theorem entries. Each line gives a label and page in the [paper](../../four-quantum-channels.pdf), a role, a fully qualified name, its kind, a source path relative to the article root, a one-based line and an audit target. A definition can carry essential data. In particular [Marked.actionIso](FourChannels/Marked.lean) constructs the supported action.
 
 ## Reading paths

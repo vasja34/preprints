@@ -1,5 +1,7 @@
 # Where did the five points land?
 
+**Website** <https://vasja34.github.io/preprints/math-pure/cubic-lifts/>
+
 Open [the Reader Lab](../dashboard.html) as a local file. No server, installation, font download or network request is needed. Predict a landing place before revealing the row. Use the numbered rail to move between experiments. On narrow screens **Labels** expands it and Escape closes it. **Reset all** restores the first experiment. Browser history recalls submitted records, including generated replies.
 
 ## Try three runs

@@ -1,5 +1,7 @@
 # Can every three questions look independent?
 
+**Website** <https://vasja34.github.io/preprints/math-pure/independent-groups/>
+
 [IndependentGroups](IndependentGroups.lean) collects the research arguments. [IndependentGroups.All](IndependentGroups/All.lean) adds the [worked statements](IndependentGroups/Examples.lean). The [index](results.csv) links each statement to the article and its source. The [toolchain](lean-toolchain) and [dependencies](lake-manifest.json) are pinned. A lattice interface from the first preprint is included with its [ledger](Foundations/upstream.tsv), [notice](Foundations/NOTICE) and [licence](Foundations/LICENSE).
 
 [Payment](IndependentGroups/Payment.lean) proves the finite fractional payment inequality for an arbitrary complete rank lattice and nonnegative weights covering each item. [Price](IndependentGroups/Price.lean) proves the endpoint branches and conditional tangent implications. It assumes the supporting inequality and global angle budget. [Stability](IndependentGroups/Stability.lean) takes the ordered defect comparisons as inputs and obtains quantitative consequences.

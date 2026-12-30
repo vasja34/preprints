@@ -1,5 +1,7 @@
 # Rust 2024 Controls (`shorter-not-faster-controls`)
 
+**Website** <https://vasja34.github.io/preprints/math-pure/shorter-not-faster/>
+
 Zero-dependency Rust 2024 verification crate (`unsafe_code = "forbid"`, `overflow-checks = true` in release profile) independently reproducing all seven deterministic control families of **Shorter Is Not Faster: Reproducible Benchmarks, Negative Controls, and Audits of Integer Factorization in an Absolute Shtuka**:
 
 1. **Cost inversion, optimal depth, and slope separation (`run_cost_and_depth`):** Witness W1 (`1000 < 1040` on `80 < 100`), audited `trade371` trade-off rows, 25-pair optimal probe-depth sweep (`t* = a / b`), and 60-pair unimodular lattice slope-separation check.

@@ -1,5 +1,7 @@
 # Where Did the Second Point Go?
 
+**Website** <https://vasja34.github.io/preprints/math-pure/unary-height-tests/>
+
 Open [the Reader Lab](../dashboard.html) directly after unpacking. It runs offline in a current Chromium browser. The entire exercise, its styles, figures, arithmetic and history logic are already inside that file. Local links open the two PDFs, proof index, examples and guides. Author links are optional external destinations.
 
 [Compile the two lists](../src/python/compiler.py) with `compile_word` and [run the grid or bisection](../src/python/protocol.py). For a separate count, [the reference calculation](../src/python/reference.py) takes any valid generators of V from the plane editor. It lists the image and zero-fibre sizes for each order by enumerating the sixteen pairs. Run these commands from the article root.

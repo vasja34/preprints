@@ -1,5 +1,7 @@
 # Exact finite experiments
 
+**Website** <https://vasja34.github.io/preprints/math-physics/local-hilbert/>
+
 From the article directory use Python 3.12. No numerical packages or network access are required.
 
 ```bash

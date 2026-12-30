@@ -1,5 +1,7 @@
 # What the formal statements test
 
+**Website** <https://vasja34.github.io/preprints/math-pure/common-bounds/>
+
 Start with the [index](results.csv). Each row links a printed result to a declaration, its role and its source line. Definitions, intermediate claims and complete assertions have different roles. The two audit roots are [CommonBounds](CommonBounds.lean) for the mathematics and [CommonBounds.All](CommonBounds/All.lean) for that material plus the [companion exercises](CommonBounds/Reader.lean).
 
 ### Which law is forced

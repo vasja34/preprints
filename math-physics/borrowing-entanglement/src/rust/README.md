@@ -1,5 +1,7 @@
 # Uniform-copy control
 
+**Website** <https://vasja34.github.io/preprints/math-physics/borrowing-entanglement/>
+
 Run from the extracted folder with Cargo, rustfmt and Clippy. The crate uses Rust 2024 and the standard library. The comparison was developed with rustc 1.96.1. The binary takes no arguments and writes CSV to standard output.
 
 ```bash

@@ -1,5 +1,7 @@
 # Reconstructing a table from the paid answers
 
+**Website** <https://vasja34.github.io/preprints/math-pure/symplectic-tomography/>
+
 The [reference calculation](reference.py) implements the inverse from [§7](../../symplectic-tomography.pdf#page=9). Use Python 3.12. All four programs in this directory use only the standard library. Run them from the extracted article directory.
 
 ```bash

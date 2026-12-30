@@ -1,5 +1,7 @@
 # Reading the checked claims
 
+**Website** <https://vasja34.github.io/preprints/math-SO/hidden-laws/>
+
 [Start with the index](results.csv). Its addresses point to the [research PDF](../../hidden-laws.pdf#page=20) and to the first line of each declaration. Run `bash src/verify_results.sh --lean --offline` at the article root with the [pinned environment](../../tests/README.md). The proof sources import Mathlib under the toolchain and revisions recorded here.
 
 - [Observer](Hidden/Observer.lean) uses a set of maps closed under pointwise addition and negation, zero, identity and composition. Its result applies also without the assumption that each map is additive. A stable subgroup contains the simultaneous image of each member. The matching map may change between tuples.

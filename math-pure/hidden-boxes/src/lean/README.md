@@ -1,5 +1,7 @@
 # Proof scope
 
+**Website** <https://vasja34.github.io/preprints/math-pure/hidden-boxes/>
+
 [HiddenBoxes](HiddenBoxes.lean) imports the research part. [HiddenBoxes.All](HiddenBoxes/All.lean) adds the [reader examples](HiddenBoxes/Examples.lean). The [index](results.csv) links 86 declarations, including 55 theorems, to their printed locations. The research and reader checks inspect 73 and 13 declarations respectively. The nine project modules include one upstream lattice file. See its [ledger](Foundations/upstream.tsv), [notice](Foundations/NOTICE) and [Apache 2.0 licence](Foundations/LICENSE). Mathlib is installed separately.
 
 * [Rank](HiddenBoxes/Rank.lean) assumes a complete rank lattice. The contraction, reference loss inequality and half-rank sector identity use its order and valuation. The existence of the marked configuration and the independent coordinates is proved in the paper.

@@ -1,5 +1,7 @@
 # Following a proof
 
+**Website** <https://vasja34.github.io/preprints/math-pure/symplectic-tomography/>
+
 Open the [paper](../../symplectic-tomography.pdf#page=2) beside the [index](results.csv). Search for the printed label, then open the source at the given line. An equation can require several proofs. The page is the location of the printed statement or formula the declaration supports. The proof itself may continue on a later page. The last column gives the import under which the declaration is inspected.
 
 Start with [SymplecticTomography.lean](SymplecticTomography.lean). Its theorem `budgets` states the five equivalences for four rows. The first row has two interchangeable observations. For every natural number `n` each statement is an **if and only if**. Thus, for example, at `n = g(g+1)` the energy problem is unsolvable and the mixed problem is solvable. All the general budget statements take a nonempty finite linearly ordered type `ι` of size `g`. Label indices are in `ι ⊕ ι`, first the x block and then the y block. The two copies are ordered internally. The displayed matrices use that order.

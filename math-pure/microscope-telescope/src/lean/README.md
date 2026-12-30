@@ -1,5 +1,7 @@
 # What is proved here?
 
+**Website** <https://vasja34.github.io/preprints/math-pure/microscope-telescope/>
+
 The paper studies the range of an instrument. This library verifies particular mathematical steps in its demonstrations. The formal statements fix their own hypotheses. [The proof index](results.csv) leads from a printed location to a declaration, source line and inspection root.
 
 ## The two-way experiment

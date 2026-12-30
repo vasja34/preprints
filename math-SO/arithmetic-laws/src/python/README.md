@@ -1,5 +1,7 @@
 # Start with the child list
 
+**Website** <https://vasja34.github.io/preprints/math-SO/arithmetic-laws/>
+
 Run the examples from the [article folder](../../README.md) with Python 3.12. These commands need only the standard library. Start from a nonempty, mutually reachable binary sheet. Give one case-sensitive letter per name, exactly one child pair for every name, and nonempty piles for e and w. The order of the rules fixes the order of the columns.
 
 ```bash

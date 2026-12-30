@@ -1,5 +1,7 @@
 # From ranks and records to a fit
 
+**Website** <https://vasja34.github.io/preprints/math-physics/noisy-tomography/>
+
 Run from the extracted article directory. Python 3.12 and its standard library suffice. The inputs are public measurement labels and numbers in the stated units. No part of the general solver takes a hidden matrix.
 
 ```bash

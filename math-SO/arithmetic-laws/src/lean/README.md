@@ -1,5 +1,7 @@
 # Reading the formal statements
 
+**Website** <https://vasja34.github.io/preprints/math-SO/arithmetic-laws/>
+
 The [formal section](../../arithmetic-laws.pdf#page=21) uses the namespace `SplitArithmetic`. The [proof index](results.csv) gives the printed number, page, purpose, declaration, kind, path relative to the reader root, source line and target audit. It covers 960 named declarations, including 656 theorems, 283 definitions and 21 inductive or structure entries. These counts describe the indexed names. Generated projection and recursion declarations need separate inspection.
 
 | Import root | Project modules in the closure | Newly indexed names | Theorems among those names |

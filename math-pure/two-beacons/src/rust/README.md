@@ -1,5 +1,7 @@
 # Zero-Dependency Rust Controls (`two-beacons-controls`)
 
+**Website** <https://vasja34.github.io/preprints/math-pure/two-beacons/>
+
 Pure Rust 2024 crate (`unsafe_code = "forbid"`, `overflow-checks = true`, zero external dependencies) reproducing every quantitative sweep and negative control for **Two Beacons on Frequency One**:
 
 1. **Divisor spheres & two-phase separation (`run_sphere_sweep`):** 261,632 `(N, d)` threshold/projection checks (`2 <= N <= 512`), 1,533 continuous hyperbolic-arc `η*(N)` alien-leak checks (`N = 77` leaks `0, 14, 41` with max heights `0, 1/3, 3/4`), and normalized second-moment product recovery.

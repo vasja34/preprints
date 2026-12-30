@@ -1,5 +1,7 @@
 # One dial and two fields
 
+**Website** <https://vasja34.github.io/preprints/math-pure/two-copies/>
+
 [Open the local experiment](../dashboard.html). With degree seven, two copies produce an agreement excess of one seventh. Change to the quadratic and both readings agree. Use the height controls to keep the total size fixed and move it among blocks. The separate three-name game and precision panel concern probability and bounds. They are not instantiations of the full arithmetic hypotheses.
 
 ![Two assemblies](drawing.svg)

@@ -1,5 +1,7 @@
 # Two calculations of the same finite observations
 
+**Website** <https://vasja34.github.io/preprints/math-pure/common-bounds/>
+
 Run these commands from the article root with Python 3.11 or later and a Rust toolchain for edition 2024.
 
 ```bash

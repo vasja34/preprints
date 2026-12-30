@@ -1,5 +1,7 @@
 # Can every three questions look independent?
 
+**Website** <https://vasja34.github.io/preprints/math-pure/independent-groups/>
+
 Start at the [first row](../dashboard.html#triple). The orange fourth entry completes an even total. Change the hidden column. A question mark conceals the digit before the displayed answer.
 
 In the [posterior experiment](../dashboard.html#message), the selected inputs have dark buttons and the word IN. Toggle any nonempty subset. The four columns are the three coins and their parity. With seven columns read a, b, a+b, c, a+c, b+c, a+b+c, where addition is modulo two. A row updates the marginal counts, squared biases, divergence in bits and the mean for both replies. Change one input and see what remains true.

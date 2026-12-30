@@ -1,5 +1,7 @@
 # Offline Reader Lab (`visualizations/`)
 
+**Website** <https://vasja34.github.io/preprints/math-pure/cache-barriers/>
+
 Builds the single-file offline interactive dashboard `../dashboard.html` with strict SHA-256 CSP digests, zero third-party packages, script-free static fallbacks, print styles, and five live instruments:
 
 1. **Opening prediction puzzle (`#question`):** spoiler-free prediction on the 4×4 unitriangular shift matrix for `N = 77, k = 3` vs. the `O(1)` sliding counter.

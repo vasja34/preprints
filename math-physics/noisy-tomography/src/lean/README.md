@@ -1,5 +1,7 @@
 # The formal statements
 
+**Website** <https://vasja34.github.io/preprints/math-physics/noisy-tomography/>
+
 The [index](results.csv) gives one address for each of 308 declarations. Read the column `kind` before counting theorems. There are 232 theorems. The remaining 76 entries specify objects, hypotheses and intermediate definitions. See the [formal scope](../../noisy-tomography.pdf#page=15).
 
 | Import | Closure | Additional material indexed |

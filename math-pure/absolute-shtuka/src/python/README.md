@@ -1,5 +1,7 @@
 # Exact local readings
 
+**Website** <https://vasja34.github.io/preprints/math-pure/absolute-shtuka/>
+
 [observations.py](observations.py) evaluates the power-tower formula of Theorem 12.1. Run it with small primes and nonzero integer multipliers. The last row always names the first separating power, even when it already occurs in the input. The values `width_h` and `width_k` are measured codimensions of the full images. The CSV records one place of the construction. All other primes can be treated independently.
 
 ```bash

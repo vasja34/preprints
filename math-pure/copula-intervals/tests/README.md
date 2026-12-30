@@ -1,5 +1,7 @@
 # Reproducing the checks
 
+**Website** <https://vasja34.github.io/preprints/math-pure/copula-intervals/>
+
 Start in the unzipped **copula-intervals** directory. Use Bash and GNU tools on Linux with a writable cache outside the article. No server is required. Keep Python assertions enabled. Allow enough space for new build products. The programs create a distinct run directory and leave the reader files untouched.
 
 | Goal | Command | Successful result |

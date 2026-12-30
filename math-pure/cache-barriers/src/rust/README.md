@@ -1,5 +1,7 @@
 # Rust Controls (`cache-barriers-controls`)
 
+**Website** <https://vasja34.github.io/preprints/math-pure/cache-barriers/>
+
 Zero-dependency Rust 2024 crate (`unsafe_code = "forbid"`, `[profile.release] overflow-checks = true`) independently reproducing all seven numerical control families and eight primary worked witnesses of **Breaking Linear Cache Barriers: Nonlinear Sliding Counters, Dual Phase Filters, and Montgomery Content for Integer Factorization in an Absolute Shtuka**:
 
 1. Monotone binomial-GCD threshold vs. boundary rebounds (`N = 85`, `2 <= N <= 256`).

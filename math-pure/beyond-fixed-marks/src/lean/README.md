@@ -1,5 +1,7 @@
 # Reading the proofs
 
+**Website** <https://vasja34.github.io/preprints/math-pure/beyond-fixed-marks/>
+
 Start with the [main question](../../beyond-fixed-marks.pdf#page=2) and the [result index](results.csv). Each row identifies a printed claim, its first page, the role of a declaration, the declaration name, kind, reader-relative source path, line and audit root. A single claim can need several intermediate results and an input can occur more than once. An entry marked **Input** or **Framework** indicates a dependency. The [comparison note](Predecessor.md) identifies earlier printed results.
 
 ## How to read one row

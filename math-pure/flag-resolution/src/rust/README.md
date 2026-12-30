@@ -1,5 +1,7 @@
 # Reconstructing the finite examples in Rust
 
+**Website** <https://vasja34.github.io/preprints/math-pure/flag-resolution/>
+
 From the extracted article directory run `bash src/verify_results.sh --quick` to check formatting, Clippy, a release build, unit tests, documentation and the independent comparison, along with the Python, browser and report tests. This mode skips the proof build. Use a Rust toolchain with edition 2024, Cargo, rustfmt and Clippy. The crate has no external dependencies. Integer overflow checks are enabled in release mode.
 
 For the native comparison alone use the following commands in Bash. Build outside the article directory.

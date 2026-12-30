@@ -1,5 +1,7 @@
 # Independent control
 
+**Website** <https://vasja34.github.io/preprints/math-pure/survival/>
+
 The Rust program uses integer layer formulas and the support intervals of cyclic maps. It computes the coefficient bound by eliminating all forced margins, duplicating the free row and column positions and solving an assignment problem with dual potentials. For the sign moments it multiplies Laurent polynomials using integer frequencies. The Python calculation directly enumerates finite residue sets, solves the unreduced transportation network by augmenting paths and lists the possible sign choices.
 
 In the comparison records, the two block families share four equal mass parts, with midpoint errors in eighths. A chain record has twice the two candidate errors in its penultimate numeric columns. The price rows use an integer common denominator and ceiling logarithms of actual nonzero coefficients. They do not include the entropy term. Each signed sum is on the grid of integers 0, 1 and 2, with the coordinates scaled by two when interpreted as a cube point.

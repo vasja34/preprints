@@ -1,5 +1,7 @@
 # Reading one entry
 
+**Website** <https://vasja34.github.io/preprints/math-pure/common-bounds/>
+
 Open [the lab](../dashboard.html) directly after extraction. Use the numbered sections or the browser history. The first picture is also [a standalone drawing](opening.svg). All data stay on the page. Reset restores the starting examples. With scripting disabled, follow the printed calculations and the links to the two PDFs.
 
 | Stop | Prediction to make | A check |

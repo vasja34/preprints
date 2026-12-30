@@ -1,5 +1,7 @@
 # Formal results for copula intervals
 
+**Website** <https://vasja34.github.io/preprints/math-pure/copula-intervals/>
+
 The [declaration index](results.csv) gives the relevant printed statement, role, source and line. A row can identify a definition, a local implication or a complete special case. A reference to a theorem does not automatically cover all its quantifiers.
 
 ## Domains and endpoints

@@ -1,5 +1,7 @@
 # Formal Verification in Lean 4 (`CacheBarriers`)
 
+**Website** <https://vasja34.github.io/preprints/math-pure/cache-barriers/>
+
 This library formalizes the algebraic, discrete-valuation, finite-field, combinatorial, and algorithmic components of **Breaking Linear Cache Barriers: Nonlinear Sliding Counters, Dual Phase Filters, and Montgomery Content for Integer Factorization in an Absolute Shtuka** under pinned Lean `4.37.1` and Mathlib `58f6e1ab`.
 
 ## Import Roots and Module Map

@@ -1,5 +1,7 @@
 # Formal Verification in Lean 4 (`TwoBeacons`)
 
+**Website** <https://vasja34.github.io/preprints/math-pure/two-beacons/>
+
 This library formalizes the discrete, algebraic, finite-field, and divisor-lattice components of **Two Beacons on Frequency One: Orthogonal Character Channels, Divisor Spheres, and Optimal Route Costs for Integer Factorization in an Absolute Shtuka** under pinned Lean `4.37.1` and Mathlib `58f6e1ab`.
 
 ## Import Roots and Module Map

@@ -1,5 +1,7 @@
 # Reader Lab
 
+**Website** <https://vasja34.github.io/preprints/math-SO/rules-of-observation/>
+
 Open [dashboard.html](../dashboard.html) locally. The navigation index is numbered, and each entry is a real link. On a small screen use **Labels** to expand the names. Escape closes the index. The arrow controls undo and redo edits to one experiment. The index resets the whole page. The sealed bags and both resource calculations share four bounds. The positive-excess question always uses the sole packet AB. The restricted-addition experiment starts a separate setup.
 
 The page has a paper route. With scripts disabled the worked problems, diagrams and PDF links remain available. Printing gives the fixed exercises, even if you changed the hidden device or selected just one of the two comparison rows.

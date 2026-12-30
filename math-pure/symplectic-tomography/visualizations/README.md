@@ -1,5 +1,7 @@
 # What the experiments measure
 
+**Website** <https://vasja34.github.io/preprints/math-pure/symplectic-tomography/>
+
 Open [dashboard.html](../dashboard.html) from the extracted directory. An internet connection is unnecessary. The first scene asks for a prediction. Change one input at a time. Use the fixed list on the right for navigation. On a narrow screen, Labels reveals the names. Tab moves between controls. Enter or Space selects a button. Arrow keys change the focused slider. Browser Back and Forward restore earlier choices. Reset all restores the initial values. The printable layout includes questions to try by hand.
 
 The first letters x and y name paired arrows. A walk tells how many times to use each arrow. Energy is its squared length. A shared arc is the probability that both arrows have nonnegative dot product with the same isotropic Gaussian direction. In a plane it is measured in turns. A shadow in the unit-axis example is a signed cosine.

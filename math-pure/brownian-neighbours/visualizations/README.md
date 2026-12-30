@@ -1,5 +1,7 @@
 # One past, many observations
 
+**Website** <https://vasja34.github.io/preprints/math-pure/brownian-neighbours/>
+
 Use [the laboratory](../dashboard.html) to change one row, a band and its lag, the phase of a four-cell walk and a prediction frequency. At 0.16 the sign test rules out a common history. Try 0.32 and explain why it no longer does so. The arch walk illustrates a different profile from the sign test.
 
 The [model](tables.js) evaluates normal integrals by series and a Simpson sum. The [controls](reader.js) keep all seven choices in browser history. The [drawing](drawing.svg) is one sign row. Compare [the reference](../src/python/reference.py).

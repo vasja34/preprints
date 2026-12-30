@@ -1,5 +1,7 @@
 # Formal results for hidden dimension
 
+**Website** <https://vasja34.github.io/preprints/math-pure/hidden-dimension/>
+
 A [row in the index](results.csv) gives the printed location, the role of the declaration there, its source line and its import root. A row may supply a definition or just one step of an argument. Read its role before assigning the scope of a proof. The paper's cells ij are indexed from one. In the unpadded Lean array, use indices i − 1, j − 1. In the padded array, use i, j as in the paper, with row zero reserved for vacancies. A threshold index itself is unchanged.
 
 ## From an observation to subspaces and back

@@ -1,5 +1,7 @@
 # Formal statements
 
+**Website** <https://vasja34.github.io/preprints/math-physics/local-hilbert/>
+
 Open [results.csv](results.csv) for 461 printed addresses, one per distinct indexed declaration. The core has 304 theorems among 448 entries. The additional reader layer has 12 theorems among 13 entries. Definitions, instances and inductive declarations have their own roles. The numerical construction relies on substantive imported mathematics.
 
 ## Start from the conclusion

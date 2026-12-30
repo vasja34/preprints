@@ -1,5 +1,7 @@
 # Reader Lab
 
+**Website** <https://vasja34.github.io/preprints/math-pure/microscope-telescope/>
+
 Open [the local Lab](../dashboard.html) directly. It needs neither a server nor an internet connection. The [template](reader.html.in) contains the worked run. The controls appear only after initialization. With scripts off the diagrams, intermediate tables and answers stay visible. The only random action is dealing four hidden scores in section 04. Use Reset all to restore the initial run.
 
 * Sections 01 and 02 explore the line and the number of usable digits. Inputs include the slope, a positive integer multiplier through 90, one of four prime bases and a depth through four. Enumeration is exact. The list of residues is abbreviated when long.

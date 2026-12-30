@@ -1,5 +1,7 @@
 # Python 3 Standard-Library Reference (`reference.py`)
 
+**Website** <https://vasja34.github.io/preprints/math-pure/shorter-not-faster/>
+
 Zero-dependency Python 3 reference script matching `src/rust` bit-for-bit across all seven deterministic control families and validating `controls.csv`.
 
 ## Usage

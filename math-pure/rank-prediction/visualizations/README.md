@@ -1,5 +1,7 @@
 # When does one law cost more?
 
+**Website** <https://vasja34.github.io/preprints/math-pure/rank-prediction/>
+
 Try [two and three boxes](../dashboard.html#boxes). The same total budget of one unit must now explain every reading. Play **Try halves**. A third half exceeds the budget. Buy the answer at box 1, then give zero to the excluded box. Each remaining index can take a half. Enter a quarter at box 0 to see why the worst error rises to three quarters. **Split among survivors** achieves the best feasible score. Set the hidden index to 1 and try the same purchase again.
 
 In [adaptive sampling](../dashboard.html#skip), use **Skip five**. With last position four and last slope 1/8, the jump is the ceiling of 4/3. Reading six costs six units. The chord fills the missed loss with 9/16. The orange stroke shows what the observer could not see. Change the block length to six and compare the purchased steps. The limit on the normalized error here is 1/D.

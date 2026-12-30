@@ -1,5 +1,7 @@
 # Counting by individual objects
 
+**Website** <https://vasja34.github.io/preprints/math-SO/emergence-of-constants/>
+
 From this directory, with a Rust 2024 toolchain including Clippy and rustfmt, run
 
 ```bash

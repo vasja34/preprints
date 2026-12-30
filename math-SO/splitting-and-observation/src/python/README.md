@@ -1,5 +1,7 @@
 # Follow the cards
 
+**Website** <https://vasja34.github.io/preprints/math-SO/splitting-and-observation/>
+
 [reference.py](reference.py) implements the [construction](../../splitting-and-observation.pdf#page=6) with nonempty words. From the extracted reader directory, run
 
 ```bash

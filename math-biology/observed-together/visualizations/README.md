@@ -1,5 +1,7 @@
 # Reading the examples offline
 
+**Website** <https://vasja34.github.io/preprints/math-biology/observed-together/>
+
 Open [dashboard.html](../dashboard.html) directly in a browser. Its six sections follow the [illustrated companion](../observed-together-companion.pdf). All figures, counts and code are local. The printed explanations and worked cases are usable without scripting. Use the section index for navigation. Browser Back and Forward revisit changes. Reset all restores the examples.
 
 * Start with the [four cells](../dashboard.html#question). The dot and stroke name signals. Choose one to twelve cells and move the overlap between the attainable limits. The [static field](cells.svg) shows the initial case.

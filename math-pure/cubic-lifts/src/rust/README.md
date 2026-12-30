@@ -1,5 +1,7 @@
 # Integer controls
 
+**Website** <https://vasja34.github.io/preprints/math-pure/cubic-lifts/>
+
 The crate uses Rust 2024 and the standard library. The release profile checks overflow. See [the manifest](Cargo.toml) and [lockfile](Cargo.lock). From this directory, with Cargo 1.96.1, rustfmt, Clippy and a system linker, run
 
 ```bash

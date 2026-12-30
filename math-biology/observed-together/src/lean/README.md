@@ -1,5 +1,7 @@
 # What is proved
 
+**Website** <https://vasja34.github.io/preprints/math-biology/observed-together/>
+
 Begin with the [printed scope](../../observed-together.pdf#page=11) and [proof index](results.csv). Every entry gives a printed location, role, exact name, kind, source line and audit target. The index covers 72 theorems and 21 definitions, once each. The second root imports the first.
 
 | Root | Modules including imports in this project | Entries introduced at this stage |

@@ -1,5 +1,7 @@
 # Publishing the archive
 
+Every GitHub README links to the website. In an article directory, use the exact article URL in all nested READMEs, including source, test and visualization instructions. Put the link below the heading, for example `**Website** <https://vasja34.github.io/preprints/math-SO/hidden-laws/>`. Repository-wide READMEs link to [the archive homepage](https://vasja34.github.io/preprints/). The Pages check verifies clickable Markdown links and ignores examples inside code blocks.
+
 Every push to `main` rebuilds [the archive](https://vasja34.github.io/preprints/) through [GitHub Actions](https://github.com/vasja34/preprints/actions/workflows/pages.yml). The build reads the manuscript directories directly. Editing the root catalogue is optional for Pages.
 
 Add `math-AREA/slug/slug.pdf` using the existing article layout. Keep the path stable after publication. The generator reads the title, author line (separated by ` & `) and keywords from PDF metadata, the preprint date from the first-page footer and the abstract between ABSTRACT and Contents. Check the rendered mathematics against the PDF, especially fractions, stacked indices and radicals. The original PDF is served unchanged beside the HTML page.

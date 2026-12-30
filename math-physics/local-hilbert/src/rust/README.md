@@ -1,5 +1,7 @@
 # Independent finite controls
 
+**Website** <https://vasja34.github.io/preprints/math-physics/local-hilbert/>
+
 The [library](src/lib.rs) and [command](src/main.rs) use stable Rust, edition 2024, a lockfile, release overflow checks and no external dependencies. Run these commands in this directory.
 
 ```bash

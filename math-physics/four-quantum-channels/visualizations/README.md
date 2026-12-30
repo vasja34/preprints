@@ -1,5 +1,7 @@
 # Using the clock
 
+**Website** <https://vasja34.github.io/preprints/math-physics/four-quantum-channels/>
+
 Open [the offline Lab](../dashboard.html). Start with a prediction before looking at the two rows. Solid blue marks the original trip, dashed plum the shifted trip. A stay and a flip carry their own labels and numbers. The [ticket drawing](tickets.svg) shows the initial state. In the companion the same calculation appears on [the second page](../four-quantum-channels-companion.pdf#page=2).
 
 ## Four routes through the proof

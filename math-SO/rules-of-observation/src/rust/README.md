@@ -1,5 +1,7 @@
 # Native calculation
 
+**Website** <https://vasja34.github.io/preprints/math-SO/rules-of-observation/>
+
 The crate uses Rust 2024, the standard library and checked release arithmetic. It has no downloaded dependencies. The [driver](../verify_results.sh) checks formatting, lints, builds, tests and documentation, keeping build products in a separate run directory. It then passes the compiled executable to the [Python comparison](../python/README.md).
 
 To inspect just one design from the extracted root, direct Cargo's output to a fresh temporary folder.

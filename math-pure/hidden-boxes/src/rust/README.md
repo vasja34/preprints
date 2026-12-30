@@ -1,5 +1,7 @@
 # Interval integrals
 
+**Website** <https://vasja34.github.io/preprints/math-pure/hidden-boxes/>
+
 The [Rust library](src/lib.rs) integrates products of one-dimensional factors on their true intervals of constancy. This gives both box masses and cumulative values directly. [Python](../python/reference.py) reconstructs the fine cells, regroups them and takes successive prefix sums. The two methods use different denominators internally. Every reported row uses 1/32768. Columns are placement, three right endpoints in sixteenths, original mass, repaired mass, original CDF, repaired CDF. The first bit selects the first axis. One denotes an interior interval.
 
 Run in this directory with stable Rust supporting edition 2024. This crate uses only the standard library.

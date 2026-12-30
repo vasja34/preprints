@@ -1,5 +1,7 @@
 # Exact Integer Controls (Rust)
 
+**Website** <https://vasja34.github.io/preprints/math-pure/binomial-predicates/>
+
 This crate provides zero-dependency integer controls in pure Rust (`edition = "2024"`,
 `overflow-checks = true`, `unsafe_code = "forbid"`).
 

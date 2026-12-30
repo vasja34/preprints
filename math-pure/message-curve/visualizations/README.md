@@ -1,5 +1,7 @@
 # Two probes of a public message
 
+**Website** <https://vasja34.github.io/preprints/math-pure/message-curve/>
+
 The [experiment](../dashboard.html) starts with a choice of a public bit. Keep the [diagram](drawing.svg) in receiver order while the [calculations](tables.js) change the points and the budget. The next panel extracts a count from three energies. The fixed-threshold comparison then changes the weights to pay exactly the same claims in list B.
 
 [Controls](reader.js) preserve the browser history. The [template](reader.html.in) and [style sheet](reader.css) include figures and calculations available with scripts disabled.

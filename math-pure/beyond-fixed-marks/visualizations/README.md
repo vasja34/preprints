@@ -1,5 +1,7 @@
 # Reader Lab
 
+**Website** <https://vasja34.github.io/preprints/math-pure/beyond-fixed-marks/>
+
 Open [dashboard.html](../dashboard.html) from the extracted directory. All computations and drawings run locally. Keep the PDFs, this directory and the rest of the reader tree together for the companion links and source checks. No server or network is needed.
 
 ## Try a question before looking at the answer

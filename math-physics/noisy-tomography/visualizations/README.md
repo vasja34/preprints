@@ -1,5 +1,7 @@
 # Rebuilding the offline experiments
 
+**Website** <https://vasja34.github.io/preprints/math-physics/noisy-tomography/>
+
 Open [dashboard.html](../dashboard.html) directly. All styles, tables and scripts are embedded with content hashes. There are no network requests for calculations. The links to the two papers use files in the same folder. With scripts disabled or during printing the hand calculations remain.
 
 From the extracted article directory run
