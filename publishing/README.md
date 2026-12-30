@@ -42,9 +42,15 @@ The dropdown groups only subjects with primary matches. Text search includes sec
 
 On desktop, normal catalogue clicks open articles, PDFs and dashboards in one named reader tab. Selecting the same resource focuses it without reloading. Switching resources replaces the current view. Use Ctrl+Click or Cmd+Click to keep an experiment open for comparison. External web links open independently. Touch devices and windows up to 760 CSS pixels wide use native navigation. Downloads and modified clicks retain browser defaults.
 
+## Links after References
+
+End both PDFs with a left-aligned **Online resources** line below the bibliography. Link **GitHub project** to `https://github.com/vasja34/preprints/tree/main/<area>/<slug>` and **Article page** to `https://vasja34.github.io/preprints/<area>/<slug>/`. Use the exact case of the directory, including `math-SO`. Generate both URLs before publication. The Pages check verifies that the labels on the last page are clickable and target this article.
+
 ## Linking a Zenodo release
 
 After publishing a version on Zenodo, copy its **version DOI** into the paper's `site.json`. [Example for Common Factors](../math-pure/common-factors/site.json). Use the record containing this PDF, not the DOI for all versions. Check the deposited PDF against the local file. To pin the link to that exact file, set `doi_pdf_sha256` to the first column of `sha256sum slug.pdf`. The build omits a pinned DOI if the PDF changes and logs a warning. When replacing the PDF, update the hash only after checking the new Zenodo record.
+
+For the existing deposits, [linked-pdfs.json](linked-pdfs.json) records the original byte length and the full SHA-256 of each reviewed copy with links added. The original bytes must still be present as a prefix matching the deposit hash in `site.json`. Both checks must pass for a modified copy to retain its DOI. Its article page explains the difference. New PDFs should include the links before deposit and use the ordinary exact hash. Remove the old entry when replacing a deposit.
 
 The build adds the Zenodo record link to the catalogue and article, sets `citation_doi`, and includes the DOI in the displayed and downloadable BibTeX from the project README. The [CSV index](https://vasja34.github.io/preprints/zenodo.csv) lists linked versions. A new paper without a DOI still appears on the site.
 

@@ -4,14 +4,15 @@ from html.parser import HTMLParser
 import csv
 import io
 import json
-import hashlib
 from pathlib import Path
 import sys
 from urllib.parse import urljoin, urlsplit
 from urllib.request import urlopen
 from xml.etree import ElementTree as ET
 
-from build import BASE, ROOT, REPO, has_lab
+import pymupdf
+
+from build import BASE, ROOT, REPO, has_lab, pdf_edition
 from subjects import Subjects, label
 
 
@@ -39,6 +40,18 @@ class Page(HTMLParser):
             self.canonical = a['href']
         if tag == 'a':
             self.links.append(a['href'])
+
+
+def check_article_links(pdf, prefix):
+    expected = {REPO + '/tree/main/' + prefix.rstrip('/'): 'GitHub project',
+                BASE + prefix: 'Article page'}
+    with pymupdf.open(pdf) as doc:
+        page = doc[-1]
+        links = page.get_links()
+        for uri, caption in expected.items():
+            matches = [link['from'] for link in links if link.get('uri') == uri]
+            boxes = page.search_for(caption)
+            assert any(rect.intersects(box) for rect in matches for box in boxes), (pdf, uri)
 
 
 def check(target, live=False):
@@ -78,10 +91,12 @@ def check(target, live=False):
             assert all(page.tags[key]), prefix
         assert page.tags['citation_pdf_url'] == [BASE + prefix + pdf.name]
         assert pdf.name in page.links and load(prefix + pdf.name) == pdf.read_bytes()
+        check_article_links(pdf, prefix)
         companion = pdf.with_name(pdf.stem + '-companion.pdf')
         if companion.is_file():
             assert companion.name in page.links and prefix + companion.name in index.links
             assert load(prefix + companion.name) == companion.read_bytes(), prefix
+            check_article_links(companion, prefix)
             companions += 1
         if has_lab(pdf.parent):
             lab_path = prefix + 'dashboard.html'
@@ -97,7 +112,10 @@ def check(target, live=False):
         config = pdf.parent / 'site.json'
         fields = json.loads(config.read_text()) if config.exists() else {}
         doi = fields.get('doi')
-        if fields.get('doi_pdf_sha256') and fields['doi_pdf_sha256'] != hashlib.sha256(pdf.read_bytes()).hexdigest():
+        edition = pdf_edition(pdf, fields.get('doi_pdf_sha256'))
+        if doi and edition == 'linked':
+            assert b'The DOI identifies the archived version.' in html, prefix
+        if edition == 'changed':
             doi = None
         assert page.tags.get('citation_doi') == ([doi] if doi else None), prefix
         if doi and doi.startswith('10.5281/zenodo.'):

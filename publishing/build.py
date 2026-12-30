@@ -21,6 +21,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 BASE = 'https://vasja34.github.io/preprints/'
 REPO = 'https://github.com/vasja34/preprints'
+LINKED_PDFS = json.loads((HERE / 'linked-pdfs.json').read_text())
 AREAS = {'math-SO': 'Splitting and Observation', 'math-pure': 'Pure mathematics',
          'math-physics': 'Mathematical physics', 'math-applied': 'Applied mathematics',
          'math-biology': 'Mathematical biology', 'math-chemistry': 'Mathematical chemistry'}
@@ -68,6 +69,22 @@ def abstract(page):
     return body
 
 
+def pdf_edition(source, expected):
+    """Accept only the deposit itself or its reviewed, append-only link update."""
+    if not expected:
+        return 'unpinned'
+    data = source.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    if digest == expected:
+        return 'deposited'
+    entry = LINKED_PDFS.get(source.parent.relative_to(ROOT).as_posix())
+    if entry and digest == entry['linked_sha256']:
+        size = entry['original_bytes']
+        if 0 < size < len(data) and hashlib.sha256(data[:size]).hexdigest() == expected:
+            return 'linked'
+    return 'changed'
+
+
 def read(folder):
     name = folder.name
     path = folder.relative_to(ROOT).as_posix()
@@ -101,7 +118,8 @@ def read(folder):
     if doi and not re.fullmatch(r'10\.\d{4,9}/[^\s]+', doi):
         raise ValueError(f'{path}: use a bare DOI')
     expected = overrides.get('doi_pdf_sha256')
-    if expected and hashlib.sha256(source.read_bytes()).hexdigest() != expected:
+    edition = pdf_edition(source, expected)
+    if edition == 'changed':
         print(f'::warning::{path}: PDF changed. Withholding DOI until the Zenodo version is checked.')
         doi = ''
     zenodo = ''
@@ -113,7 +131,7 @@ def read(folder):
     area = AREAS.get(folder.parent.name, folder.parent.name[5:].replace('-', ' ').title())
     return dict(folder=folder, path=path, name=name, source=source, date=datetime.strptime(date,'%Y-%m-%d'),
                 title=title, authors=authors, keywords=keywords, doi=doi, zenodo=zenodo, body=body, pages=pages,
-                area=area, subjects=subjects)
+                area=area, subjects=subjects, edition=edition)
 
 
 NAVIGATION = (HERE / 'navigation.js').read_text()
@@ -229,6 +247,9 @@ def paper(p, target):
             (dest / 'citation.bib').write_text(entry + '\n')
             citation = f'''<details><summary>Cite this preprint · BibTeX</summary>
 <pre>{esc(entry)}</pre><a download href="citation.bib">Download BibTeX ↓</a></details>'''
+    note = ''
+    if p['doi'] and p['edition'] == 'linked':
+        note = '<small>The DOI identifies the archived version. This PDF adds project links after the references.</small>'
     content = f'''<article>
 <a class="back" href="../../">← All preprints</a>
 <div class="label">{esc(p['area'])} &nbsp; / &nbsp; {date:%d %B %Y}</div>
@@ -236,7 +257,7 @@ def paper(p, target):
 <div class="byline">{authors}</div>{credit}
 <div class="columns"><aside>
 {buttons(p)}
-{resources}</aside>
+{resources}{note}</aside>
 <section><h2>Abstract</h2><p>{p['body']}</p>
 <div class="terms"><b>Keywords</b> &nbsp; {esc(p['keywords'])}</div>
 <dl class="classification">

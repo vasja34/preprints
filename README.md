@@ -23,6 +23,8 @@ Choose a **Primary Subject** below to open the filtered [catalogue](https://vasj
 
 Select a title for the abstract, keywords and downloadable BibTeX. Each article page offers **Main Paper** for the research PDF and **Illustrated Companion** for a worked introduction. Where available, **Zenodo** opens the archived version. **Project** contains the examples, code and verification instructions. **Lean** lists the formal declarations.
 
+At the end of **References** in either PDF, use **GitHub project** to open the project folder or **Article page** to return to the paper on this site.
+
 The [online archive](https://vasja34.github.io/preprints/#archive) includes 45 interactive dashboards, one for each preprint. To try an experiment, select the **Interactive Dashboard** button in the catalogue or on the article page. Try [Best Coupling](https://vasja34.github.io/preprints/math-pure/common-factors/dashboard.html) to see how moving a threshold changes the result.
 
 On desktop, selecting a paper, companion or dashboard from the archive reuses one reader tab and keeps your search and scroll position. Use Ctrl+Click or Cmd+Click to compare papers in separate tabs.
