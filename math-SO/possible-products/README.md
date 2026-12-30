@@ -89,12 +89,14 @@ Each run prints its evidence directory under `$XDG_CACHE_HOME/absolute-shtuka/po
 ## Citation and corrections
 
 **GitHub** <https://github.com/vasja34/preprints/tree/main/math-SO/possible-products>\
-**Website** <https://vasja34.github.io/preprints/math-SO/possible-products/>
+**Website** <https://vasja34.github.io/preprints/math-SO/possible-products/>\
+**DOI** <https://doi.org/10.5281/zenodo.25808241>
 
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *Splitting and Observation: Parity on Row Triples Reveals Which Multiplications Fit*. Research preprint, 2026. Codex provided AI assistance. Corrections to [Vadim Moldavsky](mailto:vajsa34@gmail.com), [ORCID 0009-0003-6223-4785](https://orcid.org/0009-0003-6223-4785).
 
 ```bibtex
 @misc{MoldavskyPossibleProducts2026,
+  doi = {10.5281/zenodo.25808241},
   author = {Moldavsky, Vadim and {Codex GPT-6.3 Astra Max}},
   orcid = {https://orcid.org/0009-0003-6223-4785},
   title = {{Splitting and Observation: Parity on Row Triples Reveals Which Multiplications Fit}},

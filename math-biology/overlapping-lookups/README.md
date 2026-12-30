@@ -110,12 +110,14 @@ The first command skips proof compilation and replay. The second runs all stages
 ## Citation and corrections
 
 **GitHub** <https://github.com/vasja34/preprints/tree/main/math-biology/overlapping-lookups>\
-**Website** <https://vasja34.github.io/preprints/math-biology/overlapping-lookups/>
+**Website** <https://vasja34.github.io/preprints/math-biology/overlapping-lookups/>\
+**DOI** <https://doi.org/10.5281/zenodo.25808246>
 
 Moldavsky, Vadim, with Codex GPT-6.3 Astra Max. *Splitting and Observation: Overlapping Lookups in the Standard Genetic Code Leave at Most Eight Possible DNA Sequences*. Research preprint, 2026. Codex provided AI assistance.
 
 ```bibtex
 @misc{moldavsky2026overlap,
+  doi = {10.5281/zenodo.25808246},
   author = {Moldavsky, Vadim and {Codex GPT-6.3 Astra Max}},
   orcid = {https://orcid.org/0009-0003-6223-4785},
   title = {Splitting and Observation: Overlapping Lookups in the Standard Genetic Code Leave at Most Eight Possible DNA Sequences},
