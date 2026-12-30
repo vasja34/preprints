@@ -1,0 +1,790 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Section 3,3,Classical existence of the two-answer detector for arbitrary data,Splitting.indicator,definition,src/lean/Splitting/Arbitrary.lean,7,Splitting
+Section 3,3,Classical existence of the two-answer detector for arbitrary data,Splitting.indicator_iff,theorem,src/lean/Splitting/Arbitrary.lean,10,Splitting
+Section 3,3,Structural generation is necessary and sufficient for a nonempty family,Splitting.settings_iff,theorem,src/lean/Splitting/Arbitrary.lean,15,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.Slot,inductive,src/lean/Splitting/Device.lean,6,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.layout,definition,src/lean/Splitting/Device.lean,9,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.deviceBit,definition,src/lean/Splitting/Device.lean,14,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.Pattern,definition,src/lean/Splitting/Device.lean,17,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.recorded,definition,src/lean/Splitting/Device.lean,19,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.Possible,definition,src/lean/Splitting/Device.lean,22,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.MatchesReference,definition,src/lean/Splitting/Device.lean,25,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.Progression,definition,src/lean/Splitting/Device.lean,28,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.EvenTrial,definition,src/lean/Splitting/Device.lean,31,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.device_bit,theorem,src/lean/Splitting/Device.lean,37,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.device_input,theorem,src/lean/Splitting/Device.lean,42,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.device_neutral,theorem,src/lean/Splitting/Device.lean,50,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.device_mirror,theorem,src/lean/Splitting/Device.lean,55,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.reference_allows,theorem,src/lean/Splitting/Device.lean,59,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.reference_identity,theorem,src/lean/Splitting/Device.lean,71,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.necessary_trial,theorem,src/lean/Splitting/Device.lean,76,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.substituted_trial,theorem,src/lean/Splitting/Device.lean,85,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.advance_sign,theorem,src/lean/Splitting/Device.lean,98,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.trial_progression,theorem,src/lean/Splitting/Device.lean,106,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.embedAt,definition,src/lean/Splitting/Device.lean,118,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.embed_ok,theorem,src/lean/Splitting/Device.lean,120,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.embed_faithful,theorem,src/lean/Splitting/Device.lean,123,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.pullReader,definition,src/lean/Splitting/Device.lean,128,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.pull_ok,theorem,src/lean/Splitting/Device.lean,130,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.liftReader,definition,src/lean/Splitting/Device.lean,135,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.lift_ok,theorem,src/lean/Splitting/Device.lean,139,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.lift_lit,theorem,src/lean/Splitting/Device.lean,144,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.outside_dark,theorem,src/lean/Splitting/Device.lean,150,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.lift_embedded,theorem,src/lean/Splitting/Device.lean,159,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.recover_reader,theorem,src/lean/Splitting/Device.lean,175,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.chosen_nonneutral,theorem,src/lean/Splitting/Device.lean,179,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.layout_image,theorem,src/lean/Splitting/Device.lean,188,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.image_input,theorem,src/lean/Splitting/Device.lean,202,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.transferred_bit,theorem,src/lean/Splitting/Device.lean,206,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.progression_suffices,theorem,src/lean/Splitting/Device.lean,218,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.device_iff,theorem,src/lean/Splitting/Device.lean,234,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.trial_iff,theorem,src/lean/Splitting/Device.lean,238,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.no_neutral_step,theorem,src/lean/Splitting/Device.lean,242,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.any_step,theorem,src/lean/Splitting/Device.lean,245,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.Letter,definition,src/lean/Splitting/Device.lean,254,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.HasUnit,definition,src/lean/Splitting/Device.lean,256,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.unit_letter,theorem,src/lean/Splitting/Device.lean,258,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.letter_equiv,theorem,src/lean/Splitting/Device.lean,263,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.letter_mirror,theorem,src/lean/Splitting/Device.lean,267,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.letter_chosen,theorem,src/lean/Splitting/Device.lean,277,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.neighbouring_step,theorem,src/lean/Splitting/Device.lean,282,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.double_not_letter,theorem,src/lean/Splitting/Device.lean,287,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.adjacency_constraints,theorem,src/lean/Splitting/Device.lean,298,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.neighbouring_units,theorem,src/lean/Splitting/Device.lean,307,Splitting
+Theorem 1.1,2,Equal families with opposite unit status,Splitting.Marks.hidden_unit,theorem,src/lean/Splitting/Device.lean,314,Splitting
+Section 1,1,"Doubled objects, nonneutral substitution and the hidden unit",Splitting.Marks.changed_coefficient,theorem,src/lean/Splitting/Device.lean,331,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.Reader,definition,src/lean/Splitting/Erase.lean,7,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.bit,definition,src/lean/Splitting/Erase.lean,9,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.delta,definition,src/lean/Splitting/Erase.lean,12,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.SameTest,definition,src/lean/Splitting/Erase.lean,14,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.Intact,definition,src/lean/Splitting/Erase.lean,16,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.Recovers,definition,src/lean/Splitting/Erase.lean,18,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.product_bit,theorem,src/lean/Splitting/Erase.lean,24,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.input_bit,theorem,src/lean/Splitting/Erase.lean,27,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.bit_congr,theorem,src/lean/Splitting/Erase.lean,31,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.bit_exchange,theorem,src/lean/Splitting/Erase.lean,36,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.bit_same,theorem,src/lean/Splitting/Erase.lean,41,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.SameEntry,definition,src/lean/Splitting/Erase.lean,49,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.entry_iff,theorem,src/lean/Splitting/Erase.lean,53,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.bit_trivial,theorem,src/lean/Splitting/Erase.lean,75,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.cross_eq,theorem,src/lean/Splitting/Erase.lean,80,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.delta_respects,theorem,src/lean/Splitting/Erase.lean,83,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.equal_bit,theorem,src/lean/Splitting/Erase.lean,88,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.intact_iff,theorem,src/lean/Splitting/Erase.lean,92,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.everywhere_iff,theorem,src/lean/Splitting/Erase.lean,96,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.recovers_iff,theorem,src/lean/Splitting/Erase.lean,100,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.complete_criterion,theorem,src/lean/Splitting/Erase.lean,116,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.Visible,definition,src/lean/Splitting/Erase.lean,122,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.Survives,definition,src/lean/Splitting/Erase.lean,124,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.omit_trivial,theorem,src/lean/Splitting/Erase.lean,127,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.jump,definition,src/lean/Splitting/Erase.lean,136,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.jump_nontrivial,theorem,src/lean/Splitting/Erase.lean,138,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.jump_period,theorem,src/lean/Splitting/Erase.lean,143,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.visit,definition,src/lean/Splitting/Erase.lean,152,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.visit_injective,theorem,src/lean/Splitting/Erase.lean,156,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.shifted,definition,src/lean/Splitting/Erase.lean,164,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.shifted_injective,theorem,src/lean/Splitting/Erase.lean,167,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.shifted_record,theorem,src/lean/Splitting/Erase.lean,173,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.distinct_visits,theorem,src/lean/Splitting/Erase.lean,180,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.take_hit,theorem,src/lean/Splitting/Erase.lean,194,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.tally,theorem,src/lean/Splitting/Erase.lean,206,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.trials,definition,src/lean/Splitting/Erase.lean,218,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.trials_spec,theorem,src/lean/Splitting/Erase.lean,222,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.escape,theorem,src/lean/Splitting/Erase.lean,235,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.repair_reflections,theorem,src/lean/Splitting/Erase.lean,262,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.repair,theorem,src/lean/Splitting/Erase.lean,273,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.repair_all,theorem,src/lean/Splitting/Erase.lean,280,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.point,definition,src/lean/Splitting/Erase.lean,291,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.point_ok,theorem,src/lean/Splitting/Erase.lean,293,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.point_at,theorem,src/lean/Splitting/Erase.lean,298,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.point_input,theorem,src/lean/Splitting/Erase.lean,301,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.offset_zero,theorem,src/lean/Splitting/Erase.lean,306,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.point_intact,theorem,src/lean/Splitting/Erase.lean,310,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.point_survives,theorem,src/lean/Splitting/Erase.lean,324,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.point_missing,theorem,src/lean/Splitting/Erase.lean,337,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.point_exact,theorem,src/lean/Splitting/Erase.lean,348,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.point_failure,theorem,src/lean/Splitting/Erase.lean,368,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.Schedule,definition,src/lean/Splitting/Erase.lean,376,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.Mask,definition,src/lean/Splitting/Erase.lean,377,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.Distinct,definition,src/lean/Splitting/Erase.lean,379,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.Valid,definition,src/lean/Splitting/Erase.lean,381,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.cost,definition,src/lean/Splitting/Erase.lean,385,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.Restores,definition,src/lean/Splitting/Erase.lean,389,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.Protects,definition,src/lean/Splitting/Erase.lean,393,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.clean_one,theorem,src/lean/Splitting/Erase.lean,398,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.clean_two,theorem,src/lean/Splitting/Erase.lean,412,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.budget_suffices,theorem,src/lean/Splitting/Erase.lean,432,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.spikes,definition,src/lean/Splitting/Erase.lean,443,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.spikes_valid,theorem,src/lean/Splitting/Erase.lean,446,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.spikes_cost,theorem,src/lean/Splitting/Erase.lean,456,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.spikes_fail,theorem,src/lean/Splitting/Erase.lean,469,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.no_loss_necessary,theorem,src/lean/Splitting/Erase.lean,482,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.threshold,theorem,src/lean/Splitting/Erase.lean,491,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.anchored_threshold,theorem,src/lean/Splitting/Erase.lean,508,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.pair_threshold,theorem,src/lean/Splitting/Erase.lean,512,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.Entry,definition,src/lean/Splitting/Erase.lean,523,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.Available,definition,src/lean/Splitting/Erase.lean,525,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.evaluate,definition,src/lean/Splitting/Erase.lean,528,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.Formula,definition,src/lean/Splitting/Erase.lean,532,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.formula_self,theorem,src/lean/Splitting/Erase.lean,536,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.formula_congr,theorem,src/lean/Splitting/Erase.lean,540,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.xor_step,theorem,src/lean/Splitting/Erase.lean,552,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.extend,theorem,src/lean/Splitting/Erase.lean,555,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.formula_edge,theorem,src/lean/Splitting/Erase.lean,566,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.reconstruct,theorem,src/lean/Splitting/Erase.lean,578,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.formula_required,theorem,src/lean/Splitting/Erase.lean,597,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.formula_iff,theorem,src/lean/Splitting/Erase.lean,624,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.flipForm,definition,src/lean/Splitting/Erase.lean,640,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.flip_normal,theorem,src/lean/Splitting/Erase.lean,645,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.pulse,definition,src/lean/Splitting/Erase.lean,653,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.level,definition,src/lean/Splitting/Erase.lean,656,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.shade,definition,src/lean/Splitting/Erase.lean,661,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.probe,definition,src/lean/Splitting/Erase.lean,665,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.probe_ok,theorem,src/lean/Splitting/Erase.lean,667,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.probe_intact,theorem,src/lean/Splitting/Erase.lean,672,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.pulse_up,theorem,src/lean/Splitting/Erase.lean,680,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.pulse_down,theorem,src/lean/Splitting/Erase.lean,690,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.single_pulse,theorem,src/lean/Splitting/Erase.lean,698,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.moved,theorem,src/lean/Splitting/Erase.lean,713,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.probe_exact,theorem,src/lean/Splitting/Erase.lean,718,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.adjacent_reverse,theorem,src/lean/Splitting/Erase.lean,740,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.full_needed,theorem,src/lean/Splitting/Erase.lean,745,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.indispensable,theorem,src/lean/Splitting/Erase.lean,749,Splitting
+Section 3,3,"Binary marks, invariant readings and changes of orientation",Splitting.Marks.pair_mask,theorem,src/lean/Splitting/Erase.lean,760,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.InFibre,definition,src/lean/Splitting/Fibres.lean,10,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.fibre_refl,theorem,src/lean/Splitting/Fibres.lean,12,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.fibre_congr,theorem,src/lean/Splitting/Fibres.lean,15,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.fibre_symm,theorem,src/lean/Splitting/Fibres.lean,19,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.fibre_trans,theorem,src/lean/Splitting/Fibres.lean,25,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.fibre_eq,theorem,src/lean/Splitting/Fibres.lean,30,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.fibre_intersect,theorem,src/lean/Splitting/Fibres.lean,34,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.Panel,definition,src/lean/Splitting/Fibres.lean,39,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.PanelEq,definition,src/lean/Splitting/Fibres.lean,42,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.panel_row_valid,theorem,src/lean/Splitting/Fibres.lean,45,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.Chart,definition,src/lean/Splitting/Fibres.lean,56,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.chart_exists,theorem,src/lean/Splitting/Fibres.lean,59,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.chart_separate,theorem,src/lean/Splitting/Fibres.lean,63,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.chart_unique,theorem,src/lean/Splitting/Fibres.lean,68,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.chart_panel,theorem,src/lean/Splitting/Fibres.lean,72,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.Region,definition,src/lean/Splitting/Fibres.lean,86,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.Restricted,definition,src/lean/Splitting/Fibres.lean,89,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.restrict_panel,theorem,src/lean/Splitting/Fibres.lean,92,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.glue_panels,theorem,src/lean/Splitting/Fibres.lean,98,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.split_panels,theorem,src/lean/Splitting/Fibres.lean,121,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.fibre_factorization,theorem,src/lean/Splitting/Fibres.lean,127,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.Rule,definition,src/lean/Splitting/Fibres.lean,141,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.SameRules,definition,src/lean/Splitting/Fibres.lean,145,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.rule_act,theorem,src/lean/Splitting/Fibres.lean,149,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.chart_rule,theorem,src/lean/Splitting/Fibres.lean,155,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.act_nonzero,theorem,src/lean/Splitting/Fibres.lean,171,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.rule_fibre,theorem,src/lean/Splitting/Fibres.lean,176,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.rule_transfer,theorem,src/lean/Splitting/Fibres.lean,186,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.panel_rules,theorem,src/lean/Splitting/Fibres.lean,195,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.rules_swap,theorem,src/lean/Splitting/Fibres.lean,200,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.rules_subpanel,theorem,src/lean/Splitting/Fibres.lean,203,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.separate_subpanel,theorem,src/lean/Splitting/Fibres.lean,210,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.large_fibre,theorem,src/lean/Splitting/Fibres.lean,217,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.laws_on_charts,theorem,src/lean/Splitting/Fibres.lean,232,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.aligned_on_charts,theorem,src/lean/Splitting/Fibres.lean,240,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.send_to_fibre,theorem,src/lean/Splitting/Fibres.lean,249,Splitting
+Section 7,6,Independent ranges and equality of record families,Splitting.Panels.rules_suffice,theorem,src/lean/Splitting/Fibres.lean,266,Splitting
+Theorem 7.1,6,Agreement of the parity laws is equivalent to agreement of realized families,Splitting.Panels.panel_iff_rules,theorem,src/lean/Splitting/Fibres.lean,280,Splitting
+Section 3,3,Reading the possible shapes of a preimage,Splitting.prefixes,definition,src/lean/Splitting/Finite.lean,7,Splitting
+Section 3,3,Reading the possible shapes of a preimage,Splitting.own_prefix,theorem,src/lean/Splitting/Finite.lean,11,Splitting
+Section 3,3,Reading the possible shapes of a preimage,Splitting.stays_prefix,theorem,src/lean/Splitting/Finite.lean,14,Splitting
+Section 3,3,Reading the possible shapes of a preimage,Splitting.bounded_code,theorem,src/lean/Splitting/Finite.lean,20,Splitting
+Section 3,3,Exhaustive finite candidates and exact membership test,Splitting.candidates,definition,src/lean/Splitting/Finite.lean,25,Splitting
+Section 3,3,Exhaustive finite candidates and exact membership test,Splitting.matching_candidate,theorem,src/lean/Splitting/Finite.lean,29,Splitting
+Section 3,3,Exhaustive finite candidates and exact membership test,Splitting.allPrefixes,definition,src/lean/Splitting/Finite.lean,39,Splitting
+Section 3,3,Exhaustive finite candidates and exact membership test,Splitting.all_prefixes_iff,theorem,src/lean/Splitting/Finite.lean,42,Splitting
+Section 3,3,Exhaustive finite candidates and exact membership test,Splitting.reachable,definition,src/lean/Splitting/Finite.lean,52,Splitting
+Section 3,3,Exhaustive finite candidates and exact membership test,Splitting.reachable_iff,theorem,src/lean/Splitting/Finite.lean,57,Splitting
+Section 11,9,"Complete rows, local anchors and sharpness",Splitting.Gluing.AtHome,definition,src/lean/Splitting/Glue.lean,10,Splitting
+Section 11,9,"Complete rows, local anchors and sharpness",Splitting.Gluing.glue_at_home,theorem,src/lean/Splitting/Glue.lean,14,Splitting
+Section 11,9,"Complete rows, local anchors and sharpness",Splitting.Gluing.bit_rebase,theorem,src/lean/Splitting/Glue.lean,42,Splitting
+Section 11,9,"Complete rows, local anchors and sharpness",Splitting.Gluing.allows_anchor,theorem,src/lean/Splitting/Glue.lean,50,Splitting
+Section 11,9,"Complete rows, local anchors and sharpness",Splitting.Gluing.RangeAnchors,definition,src/lean/Splitting/Glue.lean,67,Splitting
+Theorem 11.1,9,An anchor per occupied range suffices,Splitting.Gluing.panel_anchored,theorem,src/lean/Splitting/Glue.lean,76,Splitting
+Section 11,9,"Complete rows, local anchors and sharpness",Splitting.Gluing.panel_of_triples,theorem,src/lean/Splitting/Glue.lean,97,Splitting
+Theorem 11.1,9,One total detector iff every triple including repeats has a local detector,Splitting.Gluing.complete_rows,theorem,src/lean/Splitting/Glue.lean,106,Splitting
+Section 11,9,"Complete rows, local anchors and sharpness",Splitting.Gluing.complete_distinct,theorem,src/lean/Splitting/Glue.lean,118,Splitting
+Section 11,9,"Complete rows, local anchors and sharpness",Splitting.Gluing.any_two_rows,theorem,src/lean/Splitting/Glue.lean,159,Splitting
+Section 11,9,"Complete rows, local anchors and sharpness",Splitting.Gluing.oneSwitch,definition,src/lean/Splitting/Glue.lean,186,Splitting
+Section 11,9,"Complete rows, local anchors and sharpness",Splitting.Gluing.one_switch_valid,theorem,src/lean/Splitting/Glue.lean,191,Splitting
+Theorem 11.1,9,Pairwise realization can fail to extend to three complete rows,Splitting.Gluing.sharp_rows,theorem,src/lean/Splitting/Glue.lean,198,Splitting
+Section 11,9,"Complete rows, local anchors and sharpness",Splitting.Gluing.one_switch_input,theorem,src/lean/Splitting/Glue.lean,217,Splitting
+Section 11,9,"Complete rows, local anchors and sharpness",Splitting.Gluing.two_triples_four,theorem,src/lean/Splitting/Glue.lean,236,Splitting
+Section 11,9,"Complete rows, local anchors and sharpness",Splitting.Gluing.spacedFour,definition,src/lean/Splitting/Glue.lean,255,Splitting
+Section 11,9,"Complete rows, local anchors and sharpness",Splitting.Gluing.no_generating_pair,theorem,src/lean/Splitting/Glue.lean,260,Splitting
+Section 11,9,"Complete rows, local anchors and sharpness",Splitting.Gluing.insideThree,definition,src/lean/Splitting/Glue.lean,278,Splitting
+Section 11,9,"Complete rows, local anchors and sharpness",Splitting.Gluing.external_range,theorem,src/lean/Splitting/Glue.lean,280,Splitting
+Section 11,9,"Complete rows, local anchors and sharpness",Splitting.Gluing.outside_anchor_dark,theorem,src/lean/Splitting/Glue.lean,287,Splitting
+Section 11,9,A single external anchor can miss an inconsistent range,Splitting.Gluing.outside_anchor_fails,theorem,src/lean/Splitting/Glue.lean,300,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.Marked,definition,src/lean/Splitting/GlueActions.lean,7,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.Motion,definition,src/lean/Splitting/GlueActions.lean,8,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.MotionFamily,definition,src/lean/Splitting/GlueActions.lean,9,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.atMark,definition,src/lean/Splitting/GlueActions.lean,11,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.Keeps,definition,src/lean/Splitting/GlueActions.lean,12,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.Covers,definition,src/lean/Splitting/GlueActions.lean,13,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.viewBy,definition,src/lean/Splitting/GlueActions.lean,15,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.across,definition,src/lean/Splitting/GlueActions.lean,18,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.turn,definition,src/lean/Splitting/GlueActions.lean,19,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.slide,definition,src/lean/Splitting/GlueActions.lean,20,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.repeated,definition,src/lean/Splitting/GlueActions.lean,21,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.at_ext,theorem,src/lean/Splitting/GlueActions.lean,26,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.at_same,theorem,src/lean/Splitting/GlueActions.lean,33,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.view_apply,theorem,src/lean/Splitting/GlueActions.lean,36,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.view_covers,theorem,src/lean/Splitting/GlueActions.lean,42,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.covers_congr,theorem,src/lean/Splitting/GlueActions.lean,45,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.covers_comp,theorem,src/lean/Splitting/GlueActions.lean,50,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.view_same,theorem,src/lean/Splitting/GlueActions.lean,58,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.view_chain,theorem,src/lean/Splitting/GlueActions.lean,64,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.view_idle,theorem,src/lean/Splitting/GlueActions.lean,73,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.across_keeps,theorem,src/lean/Splitting/GlueActions.lean,78,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.partner_keeps,theorem,src/lean/Splitting/GlueActions.lean,81,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.slide_same,theorem,src/lean/Splitting/GlueActions.lean,84,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.slide_idle,theorem,src/lean/Splitting/GlueActions.lean,87,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.across_pair,theorem,src/lean/Splitting/GlueActions.lean,91,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.slide_join,theorem,src/lean/Splitting/GlueActions.lean,94,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.turn_twice,theorem,src/lean/Splitting/GlueActions.lean,98,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.home_reflection,theorem,src/lean/Splitting/GlueActions.lean,102,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.slide_turn,theorem,src/lean/Splitting/GlueActions.lean,105,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.turn_slide,theorem,src/lean/Splitting/GlueActions.lean,110,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.turn_start,theorem,src/lean/Splitting/GlueActions.lean,115,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.reflected_input,theorem,src/lean/Splitting/GlueActions.lean,120,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.turn_input,theorem,src/lean/Splitting/GlueActions.lean,123,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.center_ext,theorem,src/lean/Splitting/GlueActions.lean,129,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.turn_unique,theorem,src/lean/Splitting/GlueActions.lean,137,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.localBit,definition,src/lean/Splitting/GlueActions.lean,145,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.bit_from_turn,theorem,src/lean/Splitting/GlueActions.lean,148,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.turn_agreement,theorem,src/lean/Splitting/GlueActions.lean,153,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.local_apply,theorem,src/lean/Splitting/GlueActions.lean,157,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.local_reverse,theorem,src/lean/Splitting/GlueActions.lean,163,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.local_congr,theorem,src/lean/Splitting/GlueActions.lean,173,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.local_valid,theorem,src/lean/Splitting/GlueActions.lean,177,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.local_turn,theorem,src/lean/Splitting/GlueActions.lean,187,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.two_turns,theorem,src/lean/Splitting/GlueActions.lean,194,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.Powers,inductive,src/lean/Splitting/GlueActions.lean,206,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.powers_undo,theorem,src/lean/Splitting/GlueActions.lean,213,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.powers_restore,theorem,src/lean/Splitting/GlueActions.lean,216,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.powers_injective,theorem,src/lean/Splitting/GlueActions.lean,220,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.powers_swap,theorem,src/lean/Splitting/GlueActions.lean,227,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.powers_from_a,theorem,src/lean/Splitting/GlueActions.lean,230,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.repeated_powers,theorem,src/lean/Splitting/GlueActions.lean,242,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.repeat_single,theorem,src/lean/Splitting/GlueActions.lean,247,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.repeated_same,theorem,src/lean/Splitting/GlueActions.lean,250,Splitting
+Section 11,9,"Repetitions, reversals and marked motions",Splitting.Gluing.repeated_reverse,theorem,src/lean/Splitting/GlueActions.lean,263,Splitting
+Section 11,9,Shortest positive generator and finite expressions,Splitting.Gluing.Woven,inductive,src/lean/Splitting/GlueBasis.lean,9,Splitting
+Section 11,9,Shortest positive generator and finite expressions,Splitting.Gluing.strokes,definition,src/lean/Splitting/GlueBasis.lean,16,Splitting
+Section 11,9,Shortest positive generator and finite expressions,Splitting.Gluing.strokes_join,theorem,src/lean/Splitting/GlueBasis.lean,20,Splitting
+Section 11,9,Shortest positive generator and finite expressions,Splitting.Gluing.strokes_run,theorem,src/lean/Splitting/GlueBasis.lean,27,Splitting
+Section 11,9,Shortest positive generator and finite expressions,Splitting.Gluing.strokes_cover,theorem,src/lean/Splitting/GlueBasis.lean,34,Splitting
+Section 11,9,Shortest positive generator and finite expressions,Splitting.Gluing.least_strokes,theorem,src/lean/Splitting/GlueBasis.lean,51,Splitting
+Section 11,9,Shortest positive generator and finite expressions,Splitting.Gluing.woven_strokes,theorem,src/lean/Splitting/GlueBasis.lean,62,Splitting
+Section 11,9,Shortest positive generator and finite expressions,Splitting.Gluing.packets,theorem,src/lean/Splitting/GlueBasis.lean,72,Splitting
+Section 11,9,Shortest positive generator and finite expressions,Splitting.Gluing.woven_generator,theorem,src/lean/Splitting/GlueBasis.lean,94,Splitting
+Section 11,9,Shortest positive generator and finite expressions,Splitting.Gluing.woven_lift,theorem,src/lean/Splitting/GlueBasis.lean,106,Splitting
+Section 11,9,Shortest positive generator and finite expressions,Splitting.Gluing.primitive_codes,theorem,src/lean/Splitting/GlueBasis.lean,122,Splitting
+Section 11,9,Shortest positive generator and finite expressions,Splitting.Gluing.doubles_closed,theorem,src/lean/Splitting/GlueBasis.lean,132,Splitting
+Section 11,9,Shortest positive generator and finite expressions,Splitting.Gluing.doubles_cases,theorem,src/lean/Splitting/GlueBasis.lean,148,Splitting
+Section 11,9,Shortest positive generator and finite expressions,Splitting.Gluing.odd_name,theorem,src/lean/Splitting/GlueBasis.lean,164,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.Follows,definition,src/lean/Splitting/GlueCore.lean,11,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.JointMoves,definition,src/lean/Splitting/GlueCore.lean,14,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.Built,inductive,src/lean/Splitting/GlueCore.lean,17,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.moves_commute,theorem,src/lean/Splitting/GlueCore.lean,25,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.motion_shuffle,theorem,src/lean/Splitting/GlueCore.lean,31,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.motion_follows,theorem,src/lean/Splitting/GlueCore.lean,35,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.covers_across,theorem,src/lean/Splitting/GlueCore.lean,42,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.build_idle,theorem,src/lean/Splitting/GlueCore.lean,46,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.build_replace,theorem,src/lean/Splitting/GlueCore.lean,60,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.reverse_match,theorem,src/lean/Splitting/GlueCore.lean,68,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.build_flip,theorem,src/lean/Splitting/GlueCore.lean,75,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.build_pair,theorem,src/lean/Splitting/GlueCore.lean,88,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.lift_expression,theorem,src/lean/Splitting/GlueCore.lean,111,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.Samples,inductive,src/lean/Splitting/GlueCore.lean,130,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.slidesBy,definition,src/lean/Splitting/GlueCore.lean,138,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.sample_shared,theorem,src/lean/Splitting/GlueCore.lean,143,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.matched_names,theorem,src/lean/Splitting/GlueCore.lean,153,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.sample_initial,theorem,src/lean/Splitting/GlueCore.lean,159,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.home_and_generator,theorem,src/lean/Splitting/GlueCore.lean,176,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.generator_covers,theorem,src/lean/Splitting/GlueCore.lean,182,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.generator_square,theorem,src/lean/Splitting/GlueCore.lean,189,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.odd_move,theorem,src/lean/Splitting/GlueCore.lean,197,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.odd_conjugacy,theorem,src/lean/Splitting/GlueCore.lean,201,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.odd_destination,theorem,src/lean/Splitting/GlueCore.lean,208,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.initial_turn,theorem,src/lean/Splitting/GlueCore.lean,214,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.generator_fixed,theorem,src/lean/Splitting/GlueCore.lean,221,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.recover_powers,theorem,src/lean/Splitting/GlueCore.lean,236,Splitting
+Section 11,9,"One generated motion, its fixed mark and recovery of all rows",Splitting.Gluing.sample_glue,theorem,src/lean/Splitting/GlueCore.lean,249,Splitting
+Section 3,3,Reversing the types twice restores every letter,Splitting.mirror,definition,src/lean/Splitting/Instructions.lean,7,Splitting
+Section 3,3,Reversing the types twice restores every letter,Splitting.reverse_twice,theorem,src/lean/Splitting/Instructions.lean,13,Splitting
+Section 3,3,"Pairing opposites, cancellation and uniqueness of inverses",Splitting.shuffle,theorem,src/lean/Splitting/Instructions.lean,16,Splitting
+Section 3,3,"Pairing opposites, cancellation and uniqueness of inverses",Splitting.opposite,theorem,src/lean/Splitting/Instructions.lean,22,Splitting
+Section 3,3,"Pairing opposites, cancellation and uniqueness of inverses",Splitting.first_neutral,theorem,src/lean/Splitting/Instructions.lean,29,Splitting
+Section 3,3,"Pairing opposites, cancellation and uniqueness of inverses",Splitting.undo_common,theorem,src/lean/Splitting/Instructions.lean,32,Splitting
+Section 3,3,"Pairing opposites, cancellation and uniqueness of inverses",Splitting.cancel,theorem,src/lean/Splitting/Instructions.lean,35,Splitting
+Section 3,3,"Pairing opposites, cancellation and uniqueness of inverses",Splitting.inverse_unique,theorem,src/lean/Splitting/Instructions.lean,38,Splitting
+Section 3,3,"Pairing opposites, cancellation and uniqueness of inverses",Splitting.mirror_congr,theorem,src/lean/Splitting/Instructions.lean,41,Splitting
+Section 3,3,"Simultaneous substitution, independent of both representatives",Splitting.act,definition,src/lean/Splitting/Instructions.lean,44,Splitting
+Section 3,3,"Simultaneous substitution, independent of both representatives",Splitting.change_code,theorem,src/lean/Splitting/Instructions.lean,50,Splitting
+Section 3,3,"Simultaneous substitution, independent of both representatives",Splitting.change_data,theorem,src/lean/Splitting/Instructions.lean,62,Splitting
+Section 3,3,"Additivity, evaluations at both letters and commutation",Splitting.join_data,theorem,src/lean/Splitting/Instructions.lean,69,Splitting
+Section 3,3,"Additivity, evaluations at both letters and commutation",Splitting.act_mark,theorem,src/lean/Splitting/Instructions.lean,75,Splitting
+Section 3,3,"Additivity, evaluations at both letters and commutation",Splitting.act_reverse,theorem,src/lean/Splitting/Instructions.lean,78,Splitting
+Section 3,3,"Additivity, evaluations at both letters and commutation",Splitting.act_neutral,theorem,src/lean/Splitting/Instructions.lean,81,Splitting
+Section 3,3,"Additivity, evaluations at both letters and commutation",Splitting.interchange,theorem,src/lean/Splitting/Instructions.lean,86,Splitting
+Section 3,3,Preserving structural equivalence and joining,Splitting.AddMap,definition,src/lean/Splitting/Instructions.lean,94,Splitting
+Section 3,3,All codes work and every device is represented,Splitting.lawful,theorem,src/lean/Splitting/Instructions.lean,97,Splitting
+Section 3,3,All codes work and every device is represented,Splitting.must_fix,theorem,src/lean/Splitting/Instructions.lean,100,Splitting
+Section 3,3,All codes work and every device is represented,Splitting.must_reverse,theorem,src/lean/Splitting/Instructions.lean,104,Splitting
+Section 3,3,All codes work and every device is represented,Splitting.from_mark,theorem,src/lean/Splitting/Instructions.lean,108,Splitting
+Section 3,3,All codes work and every device is represented,Splitting.represent,theorem,src/lean/Splitting/Instructions.lean,116,Splitting
+Section 3,3,All codes work and every device is represented,Splitting.code_iff,theorem,src/lean/Splitting/Instructions.lean,119,Splitting
+Section 3,3,Substitution also gives composition on codes in the device theorem,Splitting.nesting_action,theorem,src/lean/Splitting/Instructions.lean,124,Splitting
+Section 3,3,Joining codes gives the pointwise sum on devices,Splitting.join_code,theorem,src/lean/Splitting/Instructions.lean,133,Splitting
+Section 3,3,One reversal changes the result and two cancel,Splitting.acted_mirror,theorem,src/lean/Splitting/Instructions.lean,135,Splitting
+Section 3,3,One reversal changes the result and two cancel,Splitting.two_flips,theorem,src/lean/Splitting/Instructions.lean,138,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.panel,definition,src/lean/Splitting/Ladder.lean,6,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.partner,definition,src/lean/Splitting/Ladder.lean,8,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.square,definition,src/lean/Splitting/Ladder.lean,10,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.Squares,definition,src/lean/Splitting/Ladder.lean,17,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.WellFormed,definition,src/lean/Splitting/Ladder.lean,19,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.fromReader,definition,src/lean/Splitting/Ladder.lean,21,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.partner_input,theorem,src/lean/Splitting/Ladder.lean,25,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.partner_involution,theorem,src/lean/Splitting/Ladder.lean,29,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.three_turns,theorem,src/lean/Splitting/Ladder.lean,35,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.square_returns,theorem,src/lean/Splitting/Ladder.lean,42,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.partner_bit,theorem,src/lean/Splitting/Ladder.lean,46,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.cancel_square,theorem,src/lean/Splitting/Ladder.lean,51,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.reader_squares,theorem,src/lean/Splitting/Ladder.lean,55,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.pair_realization,theorem,src/lean/Splitting/Ladder.lean,60,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.same_remaining,theorem,src/lean/Splitting/Ladder.lean,76,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.recover_third,theorem,src/lean/Splitting/Ladder.lean,81,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.complete_squares,theorem,src/lean/Splitting/Ladder.lean,93,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.reference_squares,theorem,src/lean/Splitting/Ladder.lean,109,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.Cell,definition,src/lean/Splitting/Ladder.lean,115,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.FitsCell,definition,src/lean/Splitting/Ladder.lean,117,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.Joint,definition,src/lean/Splitting/Ladder.lean,120,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.Local,definition,src/lean/Splitting/Ladder.lean,123,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.squareCells,definition,src/lean/Splitting/Ladder.lean,126,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.joint_square,theorem,src/lean/Splitting/Ladder.lean,132,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.four_local,theorem,src/lean/Splitting/Ladder.lean,147,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.fourA,definition,src/lean/Splitting/Ladder.lean,156,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.isolated,definition,src/lean/Splitting/Ladder.lean,158,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.blank_valid,theorem,src/lean/Splitting/Ladder.lean,163,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.isolated_on,theorem,src/lean/Splitting/Ladder.lean,165,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.isolated_valid,theorem,src/lean/Splitting/Ladder.lean,170,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.sixA,definition,src/lean/Splitting/Ladder.lean,186,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.concrete_return,theorem,src/lean/Splitting/Ladder.lean,190,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.violated_square,theorem,src/lean/Splitting/Ladder.lean,198,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.four_fail,theorem,src/lean/Splitting/Ladder.lean,200,Splitting
+Theorem 12.1,10,No detector realizes the full isolated record,Splitting.Panels.isolated_impossible,theorem,src/lean/Splitting/Ladder.lean,203,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.two_bits,theorem,src/lean/Splitting/Ladder.lean,207,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.xor_reader,theorem,src/lean/Splitting/Ladder.lean,215,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.gate,definition,src/lean/Splitting/Ladder.lean,221,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.gate_ok,theorem,src/lean/Splitting/Ladder.lean,223,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.gated_bit,theorem,src/lean/Splitting/Ladder.lean,228,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.missing_pattern,theorem,src/lean/Splitting/Ladder.lean,234,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.isolated_sorted,theorem,src/lean/Splitting/Ladder.lean,259,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.isolated_pair,theorem,src/lean/Splitting/Ladder.lean,288,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.isolated_three_cells,theorem,src/lean/Splitting/Ladder.lean,296,Splitting
+Theorem 12.1,10,All sublists through size three pass for the isolated switch,Splitting.Panels.isolated_three,theorem,src/lean/Splitting/Ladder.lean,323,Splitting
+Section 12,10,"Equal gaps, square tests and failure of three individual entries",Splitting.Panels.SufficientSize,definition,src/lean/Splitting/Ladder.lean,344,Splitting
+Theorem 12.1,10,Four entries suffice and three can fail on the reference panel,Splitting.Panels.exact_width,theorem,src/lean/Splitting/Ladder.lean,347,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.gap,definition,src/lean/Splitting/Names.lean,6,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.Incident,definition,src/lean/Splitting/Names.lean,8,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.Edge,definition,src/lean/Splitting/Names.lean,10,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.Triangle,definition,src/lean/Splitting/Names.lean,13,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.Three,definition,src/lean/Splitting/Names.lean,17,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.Nonloops,definition,src/lean/Splitting/Names.lean,19,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.Inputs,definition,src/lean/Splitting/Names.lean,21,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.parity,definition,src/lean/Splitting/Names.lean,24,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.Universal,definition,src/lean/Splitting/Names.lean,27,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.Singles,definition,src/lean/Splitting/Names.lean,30,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.edge_first,theorem,src/lean/Splitting/Names.lean,35,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.edge_second,theorem,src/lean/Splitting/Names.lean,38,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.edge_ne,theorem,src/lean/Splitting/Names.lean,41,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.edge_mid,theorem,src/lean/Splitting/Names.lean,49,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.two_hits,theorem,src/lean/Splitting/Names.lean,57,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.single_hit,theorem,src/lean/Splitting/Names.lean,65,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.one_other,theorem,src/lean/Splitting/Names.lean,76,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.finish_triangle,theorem,src/lean/Splitting/Names.lean,81,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.singles_triangle,theorem,src/lean/Splitting/Names.lean,117,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.gap_reverse,theorem,src/lean/Splitting/Names.lean,130,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.endpoint,theorem,src/lean/Splitting/Names.lean,134,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.corner,theorem,src/lean/Splitting/Names.lean,137,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.label_from,theorem,src/lean/Splitting/Names.lean,147,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.triangle_inputs,theorem,src/lean/Splitting/Names.lean,155,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.corner_bit,theorem,src/lean/Splitting/Names.lean,164,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.cyclic_xor,theorem,src/lean/Splitting/Names.lean,169,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.inputs_universal,theorem,src/lean/Splitting/Names.lean,172,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.triangle_iff,theorem,src/lean/Splitting/Names.lean,179,Splitting
+Theorem 5.1,4,Compulsory parity specifies exactly the three opposite gaps,Splitting.Marks.inputs_iff,theorem,src/lean/Splitting/Names.lean,184,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.singleton_iff,theorem,src/lean/Splitting/Names.lean,188,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.gap_test,theorem,src/lean/Splitting/Names.lean,192,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.gap_nonloops,theorem,src/lean/Splitting/Names.lean,196,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.Separate,definition,src/lean/Splitting/Names.lean,206,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.AtLeastThree,definition,src/lean/Splitting/Names.lean,208,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.Allows,definition,src/lean/Splitting/Names.lean,210,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.SameRecords,definition,src/lean/Splitting/Names.lean,213,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.SameLaws,definition,src/lean/Splitting/Names.lean,216,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.Aligned,definition,src/lean/Splitting/Names.lean,220,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.Unsigned,definition,src/lean/Splitting/Names.lean,223,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.agrees_law,theorem,src/lean/Splitting/Names.lean,226,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.records_laws,theorem,src/lean/Splitting/Names.lean,234,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.three_slots,theorem,src/lean/Splitting/Names.lean,238,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.decide_token,theorem,src/lean/Splitting/Names.lean,242,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.third_slot,theorem,src/lean/Splitting/Names.lean,247,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.laws_unsigned,theorem,src/lean/Splitting/Names.lean,261,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.gap_chain,theorem,src/lean/Splitting/Names.lean,273,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.directed_anchor,theorem,src/lean/Splitting/Names.lean,276,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.translate_from,theorem,src/lean/Splitting/Names.lean,291,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.unsigned_aligned,theorem,src/lean/Splitting/Names.lean,298,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.aligned_reverse,theorem,src/lean/Splitting/Names.lean,321,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.transport_record,theorem,src/lean/Splitting/Names.lean,330,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.aligned_records,theorem,src/lean/Splitting/Names.lean,349,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.laws_iff_aligned,theorem,src/lean/Splitting/Names.lean,352,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.records_iff_aligned,theorem,src/lean/Splitting/Names.lean,357,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.laws_complete,theorem,src/lean/Splitting/Names.lean,361,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.ends,definition,src/lean/Splitting/Names.lean,365,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.check_ends,theorem,src/lean/Splitting/Names.lean,368,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.distinguish_at,theorem,src/lean/Splitting/Names.lean,386,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.ValidRow,definition,src/lean/Splitting/Names.lean,408,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.Lane,inductive,src/lean/Splitting/Names.lean,411,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.Step,definition,src/lean/Splitting/Names.lean,416,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.reverse_step,theorem,src/lean/Splitting/Names.lean,421,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.step_start,theorem,src/lean/Splitting/Names.lean,428,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.step_end,theorem,src/lean/Splitting/Names.lean,432,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.step_unique,theorem,src/lean/Splitting/Names.lean,435,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.step_loop,theorem,src/lean/Splitting/Names.lean,440,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.step_input,theorem,src/lean/Splitting/Names.lean,444,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.Advance,definition,src/lean/Splitting/Names.lean,450,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.two_moves,theorem,src/lean/Splitting/Names.lean,453,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.advance_chain,theorem,src/lean/Splitting/Names.lean,462,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.advance_open,theorem,src/lean/Splitting/Names.lean,469,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.Zig,inductive,src/lean/Splitting/Names.lean,488,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.LastStep,inductive,src/lean/Splitting/Names.lean,493,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.prepend_last,theorem,src/lean/Splitting/Names.lean,498,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.zig_shape,theorem,src/lean/Splitting/Names.lean,506,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.zig_closed_bound,theorem,src/lean/Splitting/Names.lean,516,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.zig_closed,theorem,src/lean/Splitting/Names.lean,536,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.Travel,inductive,src/lean/Splitting/Names.lean,541,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.ReducedWalk,definition,src/lean/Splitting/Names.lean,546,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.reverse_lanes,theorem,src/lean/Splitting/Names.lean,549,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.zig_start,theorem,src/lean/Splitting/Names.lean,552,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.prepend_walk,theorem,src/lean/Splitting/Names.lean,557,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.reduce_travel,theorem,src/lean/Splitting/Names.lean,572,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.travel_closed,theorem,src/lean/Splitting/Names.lean,580,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.travel_start,theorem,src/lean/Splitting/Names.lean,586,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.travel_join,theorem,src/lean/Splitting/Names.lean,591,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.travel_one,theorem,src/lean/Splitting/Names.lean,601,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.travel_reverse,theorem,src/lean/Splitting/Names.lean,605,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.travel_unique,theorem,src/lean/Splitting/Names.lean,612,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.component,definition,src/lean/Splitting/Names.lean,619,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.basepoint,definition,src/lean/Splitting/Names.lean,621,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.reaches_base,theorem,src/lean/Splitting/Names.lean,624,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.common_base,theorem,src/lean/Splitting/Names.lean,627,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.paint,definition,src/lean/Splitting/Names.lean,639,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.paint_path,theorem,src/lean/Splitting/Names.lean,641,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.paint_difference,theorem,src/lean/Splitting/Names.lean,645,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.paint_respects,theorem,src/lean/Splitting/Names.lean,651,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.realize_lanes,theorem,src/lean/Splitting/Names.lean,657,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.valid_of_allows,theorem,src/lean/Splitting/Names.lean,664,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.two_realize,theorem,src/lean/Splitting/Names.lean,674,Splitting
+Section 5,4,Admissible rows at at most two separated settings can always be realized,Splitting.Marks.small_patterns,theorem,src/lean/Splitting/Names.lean,686,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.small_assignment_records,theorem,src/lean/Splitting/Names.lean,709,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.complete_boundary,theorem,src/lean/Splitting/Names.lean,713,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.translated_gap,theorem,src/lean/Splitting/Names.lean,724,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.aligned_unsigned,theorem,src/lean/Splitting/Names.lean,729,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.neighboursA,definition,src/lean/Splitting/Names.lean,735,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.distantB,definition,src/lean/Splitting/Names.lean,739,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.sharp_pair,theorem,src/lean/Splitting/Names.lean,743,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.bright,definition,src/lean/Splitting/Names.lean,766,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.bright_valid,theorem,src/lean/Splitting/Names.lean,768,Splitting
+Section 5,4,"Endpoint triangles, signed alignment and the two-row forest",Splitting.Marks.no_small_triple,theorem,src/lean/Splitting/Names.lean,785,Splitting
+Section 3,3,"One occurrence, substitution and context closure",Splitting.Hole,inductive,src/lean/Splitting/Observers.lean,9,Splitting
+Section 3,3,"One occurrence, substitution and context closure",Splitting.plug,definition,src/lean/Splitting/Observers.lean,14,Splitting
+Section 3,3,"One occurrence, substitution and context closure",Splitting.nest,definition,src/lean/Splitting/Observers.lean,19,Splitting
+Section 3,3,"One occurrence, substitution and context closure",Splitting.nesting,theorem,src/lean/Splitting/Observers.lean,24,Splitting
+Section 3,3,"One occurrence, substitution and context closure",Splitting.plug_eqv,theorem,src/lean/Splitting/Observers.lean,27,Splitting
+Section 3,3,Total object tests and the extra stability condition,Splitting.Respects,definition,src/lean/Splitting/Observers.lean,34,Splitting
+Section 3,3,Total object tests and the extra stability condition,Splitting.Stable,definition,src/lean/Splitting/Observers.lean,37,Splitting
+Section 3,3,Agreement in every context and its universal property,Splitting.SameIn,definition,src/lean/Splitting/Observers.lean,40,Splitting
+Section 3,3,Agreement in every context and its universal property,Splitting.contexts_equivalence,theorem,src/lean/Splitting/Observers.lean,43,Splitting
+Section 3,3,Agreement in every context and its universal property,Splitting.contexts_object,theorem,src/lean/Splitting/Observers.lean,46,Splitting
+Section 3,3,Agreement in every context and its universal property,Splitting.contexts_agree,theorem,src/lean/Splitting/Observers.lean,50,Splitting
+Section 3,3,Agreement in every context and its universal property,Splitting.contexts_closed,theorem,src/lean/Splitting/Observers.lean,53,Splitting
+Section 3,3,Agreement in every context and its universal property,Splitting.coarsest,theorem,src/lean/Splitting/Observers.lean,58,Splitting
+Section 3,3,Agreement in every context and its universal property,Splitting.stable_iff,theorem,src/lean/Splitting/Observers.lean,64,Splitting
+Section 3,3,At most two stable answers and the exact separation premise,Splitting.reduced_read,theorem,src/lean/Splitting/Observers.lean,76,Splitting
+Section 3,3,At most two stable answers and the exact separation premise,Splitting.ceiling,theorem,src/lean/Splitting/Observers.lean,80,Splitting
+Section 3,3,At most two stable answers and the exact separation premise,Splitting.TwoAnswers,definition,src/lean/Splitting/Observers.lean,104,Splitting
+Section 3,3,At most two stable answers and the exact separation premise,Splitting.two_iff,theorem,src/lean/Splitting/Observers.lean,107,Splitting
+Section 3,3,A stable object reader with one answer,Splitting.blank,definition,src/lean/Splitting/Observers.lean,115,Splitting
+Section 3,3,A stable object reader with one answer,Splitting.one_answer,theorem,src/lean/Splitting/Observers.lean,117,Splitting
+Section 3,3,"Zero detector, replacement and failure of stability",Splitting.lamp,definition,src/lean/Splitting/Observers.lean,121,Splitting
+Section 3,3,"Zero detector, replacement and failure of stability",Splitting.lamp_iff,theorem,src/lean/Splitting/Observers.lean,123,Splitting
+Section 3,3,"Zero detector, replacement and failure of stability",Splitting.lamp_object,theorem,src/lean/Splitting/Observers.lean,127,Splitting
+Section 3,3,"Zero detector, replacement and failure of stability",Splitting.lamp_unstable,theorem,src/lean/Splitting/Observers.lean,130,Splitting
+Section 3,3,A raw spelling test violates replacement,Splitting.spelling,definition,src/lean/Splitting/Observers.lean,133,Splitting
+Section 3,3,A raw spelling test violates replacement,Splitting.syntax_trap,theorem,src/lean/Splitting/Observers.lean,137,Splitting
+Section 3,3,Toggle and the sharp two-answer case,Splitting.toggle,definition,src/lean/Splitting/Observers.lean,144,Splitting
+Section 3,3,Toggle and the sharp two-answer case,Splitting.toggle_object,theorem,src/lean/Splitting/Observers.lean,149,Splitting
+Section 3,3,Toggle and the sharp two-answer case,Splitting.toggle_stable,theorem,src/lean/Splitting/Observers.lean,160,Splitting
+Section 3,3,Toggle and the sharp two-answer case,Splitting.toggle_two,theorem,src/lean/Splitting/Observers.lean,162,Splitting
+Section 3,3,An ordered choice of two settings and its structural difference,Splitting.PairOf,definition,src/lean/Splitting/Pairs.lean,7,Splitting
+Section 3,3,An ordered choice of two settings and its structural difference,Splitting.Adjacent,definition,src/lean/Splitting/Pairs.lean,9,Splitting
+Section 3,3,An ordered choice of two settings and its structural difference,Splitting.near,theorem,src/lean/Splitting/Pairs.lean,11,Splitting
+Section 3,3,The generated family is precisely a substitution image,Splitting.generated_pair,theorem,src/lean/Splitting/Pairs.lean,21,Splitting
+Section 3,3,Finite Boolean detector realizes the anchored predicate,Splitting.screen,definition,src/lean/Splitting/Pairs.lean,53,Splitting
+Section 3,3,Finite Boolean detector realizes the anchored predicate,Splitting.screen_exact,theorem,src/lean/Splitting/Pairs.lean,57,Splitting
+Section 3,3,"Pair criterion, failed-pair witness, minimum and degenerate selections",Splitting.pair_span,theorem,src/lean/Splitting/Pairs.lean,69,Splitting
+Section 3,3,"Pair criterion, failed-pair witness, minimum and degenerate selections",Splitting.two_settings,theorem,src/lean/Splitting/Pairs.lean,73,Splitting
+Section 3,3,"Pair criterion, failed-pair witness, minimum and degenerate selections",Splitting.pair_witness,theorem,src/lean/Splitting/Pairs.lean,82,Splitting
+Section 3,3,"Pair criterion, failed-pair witness, minimum and degenerate selections",Splitting.one_never,theorem,src/lean/Splitting/Pairs.lean,89,Splitting
+Section 3,3,"Pair criterion, failed-pair witness, minimum and degenerate selections",Splitting.neighbours,theorem,src/lean/Splitting/Pairs.lean,95,Splitting
+Section 3,3,"Pair criterion, failed-pair witness, minimum and degenerate selections",Splitting.empty_fails,theorem,src/lean/Splitting/Pairs.lean,98,Splitting
+Section 3,3,Three sufficient settings with no sufficient pair,Splitting.two,definition,src/lean/Splitting/Pairs.lean,103,Splitting
+Section 3,3,Three sufficient settings with no sufficient pair,Splitting.five,definition,src/lean/Splitting/Pairs.lean,104,Splitting
+Section 3,3,Three sufficient settings with no sufficient pair,Splitting.ThreeSides,definition,src/lean/Splitting/Pairs.lean,105,Splitting
+Section 3,3,Three sufficient settings with no sufficient pair,Splitting.triple_settings,theorem,src/lean/Splitting/Pairs.lean,107,Splitting
+Section 3,3,Two separately additive slots without symmetry or unit assumptions,Splitting.Bi,definition,src/lean/Splitting/Products.lean,7,Splitting
+Section 3,3,A multiplication specified by a coefficient,Splitting.law,definition,src/lean/Splitting/Products.lean,10,Splitting
+Section 3,3,"Closure of additive maps, every law and its unique coefficient",Splitting.compose_add,theorem,src/lean/Splitting/Products.lean,12,Splitting
+Section 3,3,"Closure of additive maps, every law and its unique coefficient",Splitting.code_add,theorem,src/lean/Splitting/Products.lean,17,Splitting
+Section 3,3,"Closure of additive maps, every law and its unique coefficient",Splitting.bilinear,theorem,src/lean/Splitting/Products.lean,20,Splitting
+Section 3,3,"Closure of additive maps, every law and its unique coefficient",Splitting.classify,theorem,src/lean/Splitting/Products.lean,24,Splitting
+Section 3,3,"Closure of additive maps, every law and its unique coefficient",Splitting.observe_mark,theorem,src/lean/Splitting/Products.lean,29,Splitting
+Section 3,3,"Closure of additive maps, every law and its unique coefficient",Splitting.coefficient_iff,theorem,src/lean/Splitting/Products.lean,31,Splitting
+Section 3,3,Commutation and associativity forced by separate additivity,Splitting.symmetric,theorem,src/lean/Splitting/Products.lean,36,Splitting
+Section 3,3,Commutation and associativity forced by separate additivity,Splitting.same_order,theorem,src/lean/Splitting/Products.lean,40,Splitting
+Section 3,3,Commutation and associativity forced by separate additivity,Splitting.reassociate,theorem,src/lean/Splitting/Products.lean,50,Splitting
+Section 3,3,Both unit identities and the exact coefficient and unit choices,Splitting.UnitAt,definition,src/lean/Splitting/Products.lean,53,Splitting
+Section 3,3,Both unit identities and the exact coefficient and unit choices,Splitting.test_unit,theorem,src/lean/Splitting/Products.lean,56,Splitting
+Section 3,3,Both unit identities and the exact coefficient and unit choices,Splitting.unit_choices,theorem,src/lean/Splitting/Products.lean,66,Splitting
+Section 3,3,Both unit identities and the exact coefficient and unit choices,Splitting.two_units,theorem,src/lean/Splitting/Products.lean,70,Splitting
+Section 3,3,Both unit identities and the exact coefficient and unit choices,Splitting.unital,theorem,src/lean/Splitting/Products.lean,76,Splitting
+Section 3,3,Transport by the type swap and the impossibility of a fixed unital table,Splitting.reflected_inputs,theorem,src/lean/Splitting/Products.lean,86,Splitting
+Section 3,3,Transport by the type swap and the impossibility of a fixed unital table,Splitting.reflect_law,theorem,src/lean/Splitting/Products.lean,90,Splitting
+Section 3,3,Transport by the type swap and the impossibility of a fixed unital table,Splitting.fixed_table,theorem,src/lean/Splitting/Products.lean,94,Splitting
+Section 3,3,Transport by the type swap and the impossibility of a fixed unital table,Splitting.no_fixed_unit,theorem,src/lean/Splitting/Products.lean,102,Splitting
+Section 3,3,Same ternary operation for the two homogeneous choices,Splitting.same_triple,theorem,src/lean/Splitting/Products.lean,108,Splitting
+Section 3,3,Contextual rows as functions with answer labels,Splitting.record,definition,src/lean/Splitting/Reading.lean,10,Splitting
+Section 3,3,Contextual rows as functions with answer labels,Splitting.record_respects,theorem,src/lean/Splitting/Reading.lean,12,Splitting
+Section 3,3,Contextual rows as functions with answer labels,Splitting.record_stable,theorem,src/lean/Splitting/Reading.lean,15,Splitting
+Section 3,3,Contextual rows as functions with answer labels,Splitting.bare,theorem,src/lean/Splitting/Reading.lean,21,Splitting
+Section 3,3,"Stability, all contexts, every additive map and both slots",Splitting.record_iff,theorem,src/lean/Splitting/Reading.lean,24,Splitting
+Section 3,3,"Stability, all contexts, every additive map and both slots",Splitting.record_pair,theorem,src/lean/Splitting/Reading.lean,32,Splitting
+Section 3,3,"Stability, all contexts, every additive map and both slots",Splitting.record_mirror,theorem,src/lean/Splitting/Reading.lean,38,Splitting
+Section 3,3,"Stability, all contexts, every additive map and both slots",Splitting.record_act,theorem,src/lean/Splitting/Reading.lean,46,Splitting
+Section 3,3,"Stability, all contexts, every additive map and both slots",Splitting.record_map,theorem,src/lean/Splitting/Reading.lean,54,Splitting
+Section 3,3,"Stability, all contexts, every additive map and both slots",Splitting.descends,theorem,src/lean/Splitting/Reading.lean,60,Splitting
+Section 3,3,Exact comparison of arbitrary distributive products,Splitting.readings,theorem,src/lean/Splitting/Reading.lean,65,Splitting
+Section 3,3,Indistinguishability of the two unital choices,Splitting.Blind,definition,src/lean/Splitting/Reading.lean,73,Splitting
+Section 3,3,Indistinguishability of the two unital choices,Splitting.blind_iff,theorem,src/lean/Splitting/Reading.lean,76,Splitting
+Section 3,3,Indistinguishability of the two unital choices,Splitting.record_cancel,theorem,src/lean/Splitting/Reading.lean,79,Splitting
+Section 3,3,"The two-record boundary, including one record",Splitting.Small,definition,src/lean/Splitting/Reading.lean,85,Splitting
+Section 3,3,"The two-record boundary, including one record",Splitting.small_records,theorem,src/lean/Splitting/Reading.lean,87,Splitting
+Section 3,3,Zero has a complete contextual record,Splitting.lamp_complete,theorem,src/lean/Splitting/Reading.lean,103,Splitting
+Section 3,3,All bare answers agree and one side differs,Splitting.lamp_mirror,theorem,src/lean/Splitting/Reading.lean,109,Splitting
+Section 3,3,All bare answers agree and one side differs,Splitting.one_side,theorem,src/lean/Splitting/Reading.lean,115,Splitting
+Section 3,3,Blank and toggle miss every difference,Splitting.blind_readers,theorem,src/lean/Splitting/Reading.lean,120,Splitting
+Section 3,3,Finite nonempty syntax for the three specified types,Splitting.Term,inductive,src/lean/Splitting/Rules.lean,6,Splitting
+Section 3,3,Reversible structural congruence with the three trades,Splitting.Eqv,inductive,src/lean/Splitting/Rules.lean,14,Splitting
+Section 3,3,Neutrality by expansion and absorption,Splitting.cc,theorem,src/lean/Splitting/Rules.lean,27,Splitting
+Section 3,3,Neutrality by expansion and absorption,Splitting.neutral,theorem,src/lean/Splitting/Rules.lean,31,Splitting
+Section 3,3,Composition of structural derivations in calculation notation,Splitting.eqvTrans,definition,src/lean/Splitting/Rules.lean,39,Splitting
+Section 3,3,Pure nonempty strokes and the two inverse stack operations,Splitting.Run,inductive,src/lean/Splitting/Rules.lean,42,Splitting
+Section 3,3,Pure nonempty strokes and the two inverse stack operations,Splitting.Form,inductive,src/lean/Splitting/Rules.lean,48,Splitting
+Section 3,3,Pure nonempty strokes and the two inverse stack operations,Splitting.up,definition,src/lean/Splitting/Rules.lean,54,Splitting
+Section 3,3,Pure nonempty strokes and the two inverse stack operations,Splitting.down,definition,src/lean/Splitting/Rules.lean,60,Splitting
+Section 3,3,Pure nonempty strokes and the two inverse stack operations,Splitting.cancel_up,theorem,src/lean/Splitting/Rules.lean,66,Splitting
+Section 3,3,Pure nonempty strokes and the two inverse stack operations,Splitting.cancel_down,theorem,src/lean/Splitting/Rules.lean,71,Splitting
+Section 3,3,Invariance under every derivation in every starting state,Splitting.feed,definition,src/lean/Splitting/Rules.lean,77,Splitting
+Section 3,3,Invariance under every derivation in every starting state,Splitting.normal,definition,src/lean/Splitting/Rules.lean,83,Splitting
+Section 3,3,Invariance under every derivation in every starting state,Splitting.feed_up,theorem,src/lean/Splitting/Rules.lean,85,Splitting
+Section 3,3,Invariance under every derivation in every starting state,Splitting.feed_down,theorem,src/lean/Splitting/Rules.lean,91,Splitting
+Section 3,3,Invariance under every derivation in every starting state,Splitting.feed_swap,theorem,src/lean/Splitting/Rules.lean,94,Splitting
+Section 3,3,Invariance under every derivation in every starting state,Splitting.invariant,theorem,src/lean/Splitting/Rules.lean,101,Splitting
+Section 3,3,Realizing any form and reducing by legal moves,Splitting.runOf,definition,src/lean/Splitting/Rules.lean,113,Splitting
+Section 3,3,Realizing any form and reducing by legal moves,Splitting.showForm,definition,src/lean/Splitting/Rules.lean,117,Splitting
+Section 3,3,Realizing any form and reducing by legal moves,Splitting.add_a,theorem,src/lean/Splitting/Rules.lean,122,Splitting
+Section 3,3,Realizing any form and reducing by legal moves,Splitting.add_b,theorem,src/lean/Splitting/Rules.lean,133,Splitting
+Section 3,3,Realizing any form and reducing by legal moves,Splitting.append_form,theorem,src/lean/Splitting/Rules.lean,144,Splitting
+Section 3,3,Realizing any form and reducing by legal moves,Splitting.reduces,theorem,src/lean/Splitting/Rules.lean,152,Splitting
+Section 3,3,Retraction and exact equality of normal forms,Splitting.normal_show,theorem,src/lean/Splitting/Rules.lean,155,Splitting
+Section 3,3,Retraction and exact equality of normal forms,Splitting.normal_iff,theorem,src/lean/Splitting/Rules.lean,167,Splitting
+Section 3,3,Retraction and exact equality of normal forms,Splitting.unique_form,theorem,src/lean/Splitting/Rules.lean,171,Splitting
+Section 3,3,"One type with reversible doubling, even without exchange",Splitting.Plain,inductive,src/lean/Splitting/Rules.lean,175,Splitting
+Section 3,3,"One type with reversible doubling, even without exchange",Splitting.PlainEq,inductive,src/lean/Splitting/Rules.lean,179,Splitting
+Section 3,3,"One type with reversible doubling, even without exchange",Splitting.one_class,theorem,src/lean/Splitting/Rules.lean,186,Splitting
+Section 3,3,Distinct forms for single letters and a double,Splitting.distinct_letters,theorem,src/lean/Splitting/Rules.lean,191,Splitting
+Section 3,3,Joining and copying nonempty runs,Splitting.stitch,definition,src/lean/Splitting/Runs.lean,7,Splitting
+Section 3,3,Joining and copying nonempty runs,Splitting.copiesOf,definition,src/lean/Splitting/Runs.lean,11,Splitting
+Section 3,3,Joining and copying nonempty runs,Splitting.joining_runs,theorem,src/lean/Splitting/Runs.lean,15,Splitting
+Section 3,3,Criterion for a single surviving stroke,Splitting.copies_tip,theorem,src/lean/Splitting/Runs.lean,21,Splitting
+Section 3,3,Copying a pure run with either direction,Splitting.mirror_run,theorem,src/lean/Splitting/Runs.lean,26,Splitting
+Section 3,3,Copying a pure run with either direction,Splitting.substitute_run,theorem,src/lean/Splitting/Runs.lean,30,Splitting
+Section 3,3,Computing substitution entirely on forms,Splitting.traceShape,definition,src/lean/Splitting/Runs.lean,39,Splitting
+Section 3,3,Computing substitution entirely on forms,Splitting.trace_show,theorem,src/lean/Splitting/Runs.lean,44,Splitting
+Section 3,3,Computing substitution entirely on forms,Splitting.trace_correct,theorem,src/lean/Splitting/Runs.lean,59,Splitting
+Section 3,3,Exact neutral and single letter cases,Splitting.no_zero,theorem,src/lean/Splitting/Runs.lean,64,Splitting
+Section 3,3,Exact neutral and single letter cases,Splitting.build_mark,theorem,src/lean/Splitting/Runs.lean,69,Splitting
+Section 3,3,Nonzero cancellation and injectivity of doubling,Splitting.faithful,theorem,src/lean/Splitting/Runs.lean,75,Splitting
+Section 3,3,Nonzero cancellation and injectivity of doubling,Splitting.double_cancel,theorem,src/lean/Splitting/Runs.lean,84,Splitting
+Section 3,3,A class equal to its opposite is neutral,Splitting.fixed,theorem,src/lean/Splitting/Runs.lean,87,Splitting
+Section 8,7,Join and product isomorphism on unmarked classes,Splitting.Panels.JoinBijection,definition,src/lean/Splitting/Scale.lean,8,Splitting
+Section 8,7,Join and product isomorphism on unmarked classes,Splitting.Panels.CarriesProduct,definition,src/lean/Splitting/Scale.lean,13,Splitting
+Section 8,7,Join and product isomorphism on unmarked classes,Splitting.Panels.ArithmeticIso,definition,src/lean/Splitting/Scale.lean,16,Splitting
+Section 8,7,Join and product isomorphism on unmarked classes,Splitting.Panels.join_directions,theorem,src/lean/Splitting/Scale.lean,23,Splitting
+Section 8,7,Join and product isomorphism on unmarked classes,Splitting.Panels.product_congr,theorem,src/lean/Splitting/Scale.lean,31,Splitting
+Section 8,7,Join and product isomorphism on unmarked classes,Splitting.Panels.iso_necessary,theorem,src/lean/Splitting/Scale.lean,35,Splitting
+Section 8,7,Join and product isomorphism on unmarked classes,Splitting.Panels.identity_bijection,theorem,src/lean/Splitting/Scale.lean,48,Splitting
+Section 8,7,Join and product isomorphism on unmarked classes,Splitting.Panels.mirror_bijection,theorem,src/lean/Splitting/Scale.lean,51,Splitting
+Section 8,7,Join and product isomorphism on unmarked classes,Splitting.Panels.mirror_carries,theorem,src/lean/Splitting/Scale.lean,60,Splitting
+Theorem 8.1,7,A change of orientation is the only additional join and product isomorphism,Splitting.Panels.arithmetic_iso_iff,theorem,src/lean/Splitting/Scale.lean,66,Splitting
+Section 3,3,The anchored double of the generated family,Splitting.Inside,definition,src/lean/Splitting/Separation.lean,8,Splitting
+Section 3,3,The anchored double of the generated family,Splitting.inside_congr,theorem,src/lean/Splitting/Separation.lean,11,Splitting
+Section 3,3,The anchored double of the generated family,Splitting.inside_anchor,theorem,src/lean/Splitting/Separation.lean,14,Splitting
+Section 3,3,The anchored double of the generated family,Splitting.inside_reverse,theorem,src/lean/Splitting/Separation.lean,17,Splitting
+Section 3,3,The anchored double of the generated family,Splitting.inside_step,theorem,src/lean/Splitting/Separation.lean,22,Splitting
+Section 3,3,The anchored double of the generated family,Splitting.inside_slide,theorem,src/lean/Splitting/Separation.lean,27,Splitting
+Section 3,3,Invariance at all selected settings and separation at the missing one,Splitting.Marks,definition,src/lean/Splitting/Separation.lean,35,Splitting
+Section 3,3,Invariance at all selected settings and separation at the missing one,Splitting.indicator_object,theorem,src/lean/Splitting/Separation.lean,40,Splitting
+Section 3,3,Invariance at all selected settings and separation at the missing one,Splitting.indicator_on,theorem,src/lean/Splitting/Separation.lean,45,Splitting
+Section 3,3,Invariance at all selected settings and separation at the missing one,Splitting.chosen,theorem,src/lean/Splitting/Separation.lean,52,Splitting
+Section 3,3,Invariance at all selected settings and separation at the missing one,Splitting.at_next,theorem,src/lean/Splitting/Separation.lean,62,Splitting
+Section 3,3,Invariance at all selected settings and separation at the missing one,Splitting.differs,theorem,src/lean/Splitting/Separation.lean,74,Splitting
+Section 3,3,Exact criterion given a decision function for membership,Splitting.selection,theorem,src/lean/Splitting/Separation.lean,83,Splitting
+Section 3,3,A full comparison row and the reduction to one variable,Splitting.Like,definition,src/lean/Splitting/Settings.lean,9,Splitting
+Section 3,3,A full comparison row and the reduction to one variable,Splitting.reflection,theorem,src/lean/Splitting/Settings.lean,12,Splitting
+Section 3,3,A full comparison row and the reduction to one variable,Splitting.like_equiv,theorem,src/lean/Splitting/Settings.lean,22,Splitting
+Section 3,3,Removing a setting and translating a test,Splitting.place,theorem,src/lean/Splitting/Settings.lean,29,Splitting
+Section 3,3,Removing a setting and translating a test,Splitting.difference,theorem,src/lean/Splitting/Settings.lean,32,Splitting
+Section 3,3,Removing a setting and translating a test,Splitting.good_shift,theorem,src/lean/Splitting/Settings.lean,35,Splitting
+Section 3,3,Equivalence to unchanged answers after adjoining AA,Splitting.periodic,theorem,src/lean/Splitting/Settings.lean,53,Splitting
+Section 3,3,A fixed family sufficient for all Boolean object tests,Splitting.Tells,definition,src/lean/Splitting/Settings.lean,66,Splitting
+Section 3,3,Structural generation by differences and sufficiency for all answer types,Splitting.Span,inductive,src/lean/Splitting/Settings.lean,70,Splitting
+Section 3,3,Structural generation by differences and sufficiency for all answer types,Splitting.span_implies,theorem,src/lean/Splitting/Settings.lean,77,Splitting
+Section 3,3,Structural generation by differences and sufficiency for all answer types,Splitting.sufficient,theorem,src/lean/Splitting/Settings.lean,90,Splitting
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.strip,definition,src/lean/Splitting/Return.lean,10,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.doubledStrip,definition,src/lean/Splitting/Return.lean,14,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.strip_one,theorem,src/lean/Splitting/Return.lean,16,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.strip_run,theorem,src/lean/Splitting/Return.lean,18,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.strip_pos,theorem,src/lean/Splitting/Return.lean,26,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.strip_injective,theorem,src/lean/Splitting/Return.lean,33,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.strip_add,theorem,src/lean/Splitting/Return.lean,48,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.block_add,theorem,src/lean/Splitting/Return.lean,53,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.block_injective,theorem,src/lean/Splitting/Return.lean,57,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.strip_off,theorem,src/lean/Splitting/Return.lean,60,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.split_run,theorem,src/lean/Splitting/Return.lean,65,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.toggle_double,theorem,src/lean/Splitting/Return.lean,75,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.even_run,theorem,src/lean/Splitting/Return.lean,78,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.toggle_off_iff,theorem,src/lean/Splitting/Return.lean,86,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.ThreeRows,definition,src/lean/Splitting/Return.lean,100,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.longOnly,definition,src/lean/Splitting/Return.lean,104,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.toggle_pair,theorem,src/lean/Splitting/Return.lean,107,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.end_sum,theorem,src/lean/Splitting/Return.lean,113,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.longOnly_same,theorem,src/lean/Splitting/Return.lean,116,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.longOnly_spec,theorem,src/lean/Splitting/Return.lean,125,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.settings_distinct,theorem,src/lean/Splitting/Return.lean,131,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.Crossing,definition,src/lean/Splitting/Return.lean,141,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.Journey,inductive,src/lean/Splitting/Return.lean,144,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.crossing_symm,theorem,src/lean/Splitting/Return.lean,149,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.crossing_first,theorem,src/lean/Splitting/Return.lean,152,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.crossing_sum,theorem,src/lean/Splitting/Return.lean,155,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.journey_start,theorem,src/lean/Splitting/Return.lean,160,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.journey_join,theorem,src/lean/Splitting/Return.lean,165,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.journey_back,theorem,src/lean/Splitting/Return.lean,171,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.journey_end,theorem,src/lean/Splitting/Return.lean,178,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.journey_of_walk,theorem,src/lean/Splitting/Return.lean,181,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.journey_split,theorem,src/lean/Splitting/Return.lean,188,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.journey_subset,theorem,src/lean/Splitting/Return.lean,198,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.repeated_entry,theorem,src/lean/Splitting/Return.lean,209,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.match_crossings,theorem,src/lean/Splitting/Return.lean,220,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.closed_nodup,theorem,src/lean/Splitting/Return.lean,228,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.blink,definition,src/lean/Splitting/Return.lean,273,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.crossing_mark,theorem,src/lean/Splitting/Return.lean,277,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.crossing_strip,theorem,src/lean/Splitting/Return.lean,284,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.count_step,theorem,src/lean/Splitting/Return.lean,288,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.Balanced,definition,src/lean/Splitting/Return.lean,319,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.alternating_balance,theorem,src/lean/Splitting/Return.lean,327,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.alternating_counts,theorem,src/lean/Splitting/Return.lean,351,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.odd_return_off,theorem,src/lean/Splitting/Return.lean,362,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.short_return,theorem,src/lean/Splitting/Return.lean,369,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.journey_enlarge,theorem,src/lean/Splitting/Return.lean,380,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.all_short_fit,theorem,src/lean/Splitting/Return.lean,388,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.row_step,theorem,src/lean/Splitting/Return.lean,400,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.landing,definition,src/lean/Splitting/Return.lean,434,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.landing_on,theorem,src/lean/Splitting/Return.lean,436,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.landing_next,theorem,src/lean/Splitting/Return.lean,440,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.launch,theorem,src/lean/Splitting/Return.lean,444,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.arrive,theorem,src/lean/Splitting/Return.lean,448,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.outward,theorem,src/lean/Splitting/Return.lean,453,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.finalCorner,definition,src/lean/Splitting/Return.lean,467,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.long_leg,theorem,src/lean/Splitting/Return.lean,469,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.closing_leg,theorem,src/lean/Splitting/Return.lean,476,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.exact_return,theorem,src/lean/Splitting/Return.lean,480,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.complete_failure,theorem,src/lean/Splitting/Return.lean,491,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.restrict_walk,theorem,src/lean/Splitting/Return.lean,498,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.exact_failure,theorem,src/lean/Splitting/Return.lean,508,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.subrecord_threshold,theorem,src/lean/Splitting/Return.lean,519,Splitting.All
+Section 17,12,Every fixed entry budget fails for some complete triple,Splitting.Panels.unbounded_obstruction,theorem,src/lean/Splitting/Return.lean,530,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.complete_dark,theorem,src/lean/Splitting/Return.lean,540,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.CopiesOfEntries,definition,src/lean/Splitting/Return.lean,545,Splitting.All
+Section 17,12,"Obstructions on full triples at settings zero, two and twice a tally",Splitting.Panels.copies_iff,theorem,src/lean/Splitting/Return.lean,548,Splitting.All
+Section 17,12,"At zero, two and twice n the designated record passes all lists through k exactly for k below twice n",Splitting.Panels.unordered_threshold,theorem,src/lean/Splitting/Return.lean,561,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.Kept,definition,src/lean/Splitting/Walk.lean,6,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.Answers,definition,src/lean/Splitting/Walk.lean,7,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.firstEnd,definition,src/lean/Splitting/Walk.lean,9,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.lastEnd,definition,src/lean/Splitting/Walk.lean,10,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.Walk,inductive,src/lean/Splitting/Walk.lean,14,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.Linked,definition,src/lean/Splitting/Walk.lean,21,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.switches,definition,src/lean/Splitting/Walk.lean,23,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.Fits,definition,src/lean/Splitting/Walk.lean,27,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.Realized,definition,src/lean/Splitting/Walk.lean,30,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.Forced,definition,src/lean/Splitting/Walk.lean,32,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.ClosedDark,definition,src/lean/Splitting/Walk.lean,35,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.switches_join,theorem,src/lean/Splitting/Walk.lean,41,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.switches_back,theorem,src/lean/Splitting/Walk.lean,47,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.read_walk,theorem,src/lean/Splitting/Walk.lean,55,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.linked_forces,theorem,src/lean/Splitting/Walk.lean,66,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.linked_self,theorem,src/lean/Splitting/Walk.lean,70,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.linked_join,theorem,src/lean/Splitting/Walk.lean,73,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.linked_reverse,theorem,src/lean/Splitting/Walk.lean,78,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.linked_along,theorem,src/lean/Splitting/Walk.lean,82,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.side,definition,src/lean/Splitting/Walk.lean,86,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.side_at,theorem,src/lean/Splitting/Walk.lean,89,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.side_along,theorem,src/lean/Splitting/Walk.lean,93,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.side_invariant,theorem,src/lean/Splitting/Walk.lean,96,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.flip_preserves,theorem,src/lean/Splitting/Walk.lean,99,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.flip_changes,theorem,src/lean/Splitting/Walk.lean,107,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.other_world,theorem,src/lean/Splitting/Walk.lean,115,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.forced_iff,theorem,src/lean/Splitting/Walk.lean,119,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.target_walk,theorem,src/lean/Splitting/Walk.lean,129,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.GlobalRecovery,definition,src/lean/Splitting/Walk.lean,134,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.global_iff_walk,theorem,src/lean/Splitting/Walk.lean,138,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.schedule_walk,theorem,src/lean/Splitting/Walk.lean,150,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.realized_closed,theorem,src/lean/Splitting/Walk.lean,164,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.same_switches,theorem,src/lean/Splitting/Walk.lean,169,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.origin,definition,src/lean/Splitting/Walk.lean,176,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.reaches_origin,theorem,src/lean/Splitting/Walk.lean,179,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.origin_same,theorem,src/lean/Splitting/Walk.lean,182,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.route,definition,src/lean/Splitting/Walk.lean,189,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.route_walk,theorem,src/lean/Splitting/Walk.lean,192,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.propagated,definition,src/lean/Splitting/Walk.lean,196,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.propagated_walk,theorem,src/lean/Splitting/Walk.lean,199,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.propagated_fits,theorem,src/lean/Splitting/Walk.lean,207,Splitting.All
+Section 10,8,Parity on comparison walks characterizes existence of a total detector,Splitting.Marks.realization_iff,theorem,src/lean/Splitting/Walk.lean,219,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.Mark3,inductive,src/lean/Splitting/Walk.lean,223,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.tint,definition,src/lean/Splitting/Walk.lean,227,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.contrast,definition,src/lean/Splitting/Walk.lean,232,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.tint_respects,theorem,src/lean/Splitting/Walk.lean,235,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.tint_changes_only,theorem,src/lean/Splitting/Walk.lean,240,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.tint_BB,theorem,src/lean/Splitting/Walk.lean,245,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.tint_partner,theorem,src/lean/Splitting/Walk.lean,250,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.incident_contrast,theorem,src/lean/Splitting/Walk.lean,256,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.contrast_reverse,theorem,src/lean/Splitting/Walk.lean,261,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.contrast_same,theorem,src/lean/Splitting/Walk.lean,267,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.three_marks,theorem,src/lean/Splitting/Walk.lean,280,Splitting.All
+Section 10,8,"Comparison walks, forcing, propagation and invariance on components",Splitting.Marks.three_mark_walk,theorem,src/lean/Splitting/Walk.lean,290,Splitting.All

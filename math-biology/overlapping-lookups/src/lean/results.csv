@@ -1,0 +1,45 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Section 3,2,One reply at the specified address of an open word,Sliding.ask,definition,src/lean/Sliding/Local.lean,7,Sliding
+Section 3,2,Only the first n reports and n plus two letters are used,Sliding.Fits,definition,src/lean/Sliding/Local.lean,10,Sliding
+Theorem 7.1,5,A word realizes the indicated consecutive replies at their actual addresses,Sliding.Block,definition,src/lean/Sliding/Local.lean,13,Sliding
+Theorem 5.1,4,Equality of two consecutive answers forces equality of letter two,Sliding.Fixes,definition,src/lean/Sliding/Local.lean,16,Sliding
+Theorem 5.1,4,The first letter of one realization can replace that of any other,Sliding.Swap,definition,src/lean/Sliding/Local.lean,19,Sliding
+Theorem 5.1,4,The rectangular condition includes a fixed second coordinate,Sliding.Rect,definition,src/lean/Sliding/Local.lean,23,Sliding
+Theorem 7.1,5,The first letter can be moved within an equal pair at any address,Sliding.splice,theorem,src/lean/Sliding/Local.lean,26,Sliding
+Theorem 7.1,5,"Unique interior on any interval, in zero-based coordinates",Sliding.interior,theorem,src/lean/Sliding/Local.lean,33,Sliding
+Section 4,3,A target descends to the attained reports exactly when it agrees on each fibre,Sliding.report_test,theorem,src/lean/Sliding/Local.lean,40,Sliding
+Theorem 7.1,5,"Keep the left word through address i, then switch to the right word",Sliding.cut,definition,src/lean/Sliding/Splice.lean,7,Sliding
+Theorem 7.1,5,Extend a prefix with a block agreeing on its last two replies,Sliding.join_at,theorem,src/lean/Sliding/Splice.lean,10,Sliding
+Theorem 7.1,5,Local to global feasibility at every length of at least three replies,Sliding.triples,theorem,src/lean/Sliding/Splice.lean,40,Sliding
+Theorem 7.1,5,"With feasibility given, combine any first-pair start and last-pair tail",Sliding.independent_ends,theorem,src/lean/Sliding/Splice.lean,56,Sliding
+Section 3,2,Frozen standard AAs row packed as low-to-high digits in base 32,Sliding.standard,definition,src/lean/Sliding/Code.lean,8,Sliding
+Section 3,2,Indexed lookup with digits TCAG and the last letter fastest,Sliding.code,definition,src/lean/Sliding/Code.lean,11,Sliding
+Theorem 5.1,4,The second reply recognizes G at its first base,Sliding.middle,definition,src/lean/Sliding/Code.lean,14,Sliding
+Theorem 5.1,4,All 256 four-letter inputs have the stated middle base decoder,Sliding.adjacent,theorem,src/lean/Sliding/Code.lean,23,Sliding
+Theorem 5.1,4,Equal pairs agree at the second base on row one,Sliding.fixed,theorem,src/lean/Sliding/Code.lean,27,Sliding
+Theorem 5.1,4,Finite check of first-letter exchange at a shared second base,Sliding.corners,theorem,src/lean/Sliding/Code.lean,32,Sliding
+Theorem 5.1,4,The standard table satisfies both local hypotheses,Sliding.rectangle,theorem,src/lean/Sliding/Code.lean,37,Sliding
+Theorem 7.1,5,Unbounded standard-row recognition from consecutive feasible triples,Sliding.recognize,theorem,src/lean/Sliding/Code.lean,45,Sliding
+Theorem 7.2,5,"Within one suffix and reply, parity distinguishes possible first bases",Sliding.left_bit,theorem,src/lean/Sliding/Boundary.lean,7,Sliding.All
+Theorem 7.2,5,Two-bit tag for the final ordered pair of bases,Sliding.tailTag,definition,src/lean/Sliding/Boundary.lean,11,Sliding.All
+Theorem 7.2,5,Known first base and final reply make the two-bit tag injective,Sliding.right_bits,theorem,src/lean/Sliding/Boundary.lean,14,Sliding.All
+Theorem 7.2,5,A three-bit identifier inside a fibre at width n plus two,Sliding.slot,definition,src/lean/Sliding/Boundary.lean,18,Sliding.All
+Theorem 7.2,5,"At every width at least two, the three-bit identifier resolves all positions",Sliding.separate,theorem,src/lean/Sliding/Boundary.lean,22,Sliding.All
+Theorem 7.2,5,Any finite collection of distinct words with the same report has size at most eight,Sliding.limit,theorem,src/lean/Sliding/Boundary.lean,51,Sliding.All
+Theorem 7.2,5,Eight named words with a run of G between the two ends,Sliding.family,definition,src/lean/Sliding/Boundary.lean,60,Sliding.All
+Theorem 7.2,5,Every word in this family gives arginine then only glycine,Sliding.same_record,theorem,src/lean/Sliding/Boundary.lean,65,Sliding.All
+Theorem 7.2,5,The eight indices give pairwise distinct finite words for every width,Sliding.distinct_words,theorem,src/lean/Sliding/Boundary.lean,82,Sliding.All
+Section 1,1,The first notebook resolves G and the second C,Sliding.notebooks,theorem,src/lean/Sliding/Worked.lean,8,Sliding.All
+Section 1,1,All possible last letters give the printed two answers,Sliding.strips,theorem,src/lean/Sliding/Worked.lean,11,Sliding.All
+Section 10,10,Shared flanks leave the lost middle reply undetectable,Sliding.missing,theorem,src/lean/Sliding/Worked.lean,15,Sliding.All
+Section 10,10,Both short pieces ER and RA occur,Sliding.pieces,theorem,src/lean/Sliding/Worked.lean,19,Sliding.All
+Section 10,10,No standard five-letter word gives ERA,Sliding.absent,theorem,src/lean/Sliding/Worked.lean,23,Sliding.All
+Section 10,10,Only CTG changes between the standard row and row twelve,Sliding.dozen,definition,src/lean/Sliding/Worked.lean,27,Sliding.All
+Section 10,10,Extra serine case for CTG in table twelve,Sliding.twelveRead,definition,src/lean/Sliding/Worked.lean,31,Sliding.All
+Section 10,10,A modified formula still recovers the second base on row twelve,Sliding.dozen_middle,theorem,src/lean/Sliding/Worked.lean,35,Sliding.All
+Section 10,10,The two triples of SL star D both occur in row twelve,Sliding.dozen_pieces,theorem,src/lean/Sliding/Worked.lean,39,Sliding.All
+Section 10,10,The whole four-reply record fails on row twelve,Sliding.dozen_fails,theorem,src/lean/Sliding/Worked.lean,43,Sliding.All
+Theorem 9.1,8,Four sense groups t c a g with a separate stop,Sliding.group,definition,src/lean/Sliding/Worked.lean,47,Sliding.All
+Theorem 9.1,8,Decode a base from a row selector and two grouped replies,Sliding.rowStep,definition,src/lean/Sliding/Worked.lean,53,Sliding.All
+Theorem 9.1,8,Use four marks to select the row and recover base four,Sliding.groupedRead,definition,src/lean/Sliding/Worked.lean,62,Sliding.All
+Theorem 9.1,8,The printed four-group hand rule succeeds on all 4096 six-letter words,Sliding.grouped_inverse,theorem,src/lean/Sliding/Worked.lean,65,Sliding.All

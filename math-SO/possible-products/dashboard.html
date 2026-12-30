@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6/sHu6S00XzthTEyqfKgkvQet/QEUn5h14xumh9PcRQ=' 'sha256-9wxuqZVf70Ic8vV98KFV5gd/J2WddgHeS7BZ5ZKJdUw='; style-src 'sha256-LgRLBABFwaFAnIYap9nMEKewl3fsWBmyg00M8yEx5eI='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>The Lamps Behind the Answers · Reader Lab</title>
+<style>*{box-sizing:border-box}
+[hidden],html:not(.ready) .live{display:none!important}
+body,h1,h2,h3,p{margin:0}
+body{font:16px/1.57 system-ui,sans-serif;overflow-wrap:anywhere}
+.skip{position:absolute;left:12px;top:-99px;background:white}.skip:focus{top:8px;z-index:30}
+:focus-visible{outline:3px solid #55369e;outline-offset:3px}
+section{padding:38px 0;border-bottom:1px solid var(--rule)}
+h2,.cap{font:normal clamp(1.65rem,3vw,2.65rem)/1.12 var(--serif);letter-spacing:-.025em;max-width:36ch}
+h3{font:normal 1.4rem/1.22 var(--serif);color:#55369e;margin:1em 0 .25em}
+p{max-width:77ch;margin:12px 0}
+.kicker{font-size:.78rem;color:#55369e;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.first-instrument,.bench{padding:clamp(14px,2vw,28px)}
+.first-instrument svg,.bench svg{width:100%;display:block;text-anchor:middle;font:17px system-ui,sans-serif;max-width:430px;margin:10px auto}
+.bench svg{max-width:540px}
+.tiny{font-size:.91rem}
+.first-instrument .cap{font-size:1.85rem;margin-top:0}
+.live{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.picks{align-items:flex-end;gap:10px;margin-bottom:12px}
+button,select{min-height:44px;max-width:100%;font:inherit;cursor:pointer;background:white;color:#392574;border:1px solid #9887bf;padding:5px 11px;border-radius:4px}
+select{min-width:78px;display:block;font:600 1rem/1.3 var(--sans);margin-top:4px}
+label{font-size:.87rem;font-weight:550}
+button:hover,select:hover{background:#eae5f8}
+button[aria-pressed=true]{background:#55369e;color:white}
+button.back{background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+#answer,.bench{font-variant-numeric:tabular-nums}
+#answer{font-weight:620}
+.bench{margin:24px 0 18px;max-width:840px;background:#f6f4fc;border-top:3px solid #55369e}
+.bench p:first-child{margin-top:0}
+.bench p:last-child{margin-bottom:0}
+table{width:100%;max-width:720px;text-align:left;border-collapse:collapse;margin:14px 0}
+td,th{border-bottom:1px solid #cec5e5;padding:7px 6px}
+th{font-size:.88rem;color:#46337c}
+.em{color:#8a365c;font-weight:650}
+footer{font-size:.9rem;padding:25px 0}
+@media screen and (max-width:560px){
+ .bench{padding-inline:9px}
+ table,th{font-size:clamp(.73rem,3.15vw,.92rem)}
+ td,th{padding:6px 3px}
+ button{padding:6px 9px}
+ #walk td:first-child{min-width:4.3em}
+}
+@media print{
+ :root{--ink:#231f36;--blue:#55369e;--plum:#8a365c;--serif:Georgia,serif;--sans:system-ui,sans-serif}
+ header,.live,.skip,.paths-in,.rail{display:none!important}
+ body{font:11pt/1.35 Georgia,serif;color:#231f36}
+ main section{padding:0;break-before:page;border:0}
+ main section:first-of-type{break-before:auto}
+ .first-instrument,.bench{break-inside:avoid;padding:5pt;margin:5pt 0}
+ .first-instrument svg,.bench svg{max-width:280px}
+ h2{font-size:21pt}
+ h2,h3{break-after:avoid}
+ p{margin:6pt 0;max-width:none}
+ a{color:#55369e}
+}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf8; --white:#fff; --ink:#231f36; --mute:#5b556e;
+    --blue:#55369e; --plum:#55369e; --violet:#55369e; --muted:#5b556e; --rule:#d9d3e6;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#eae5f8; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:start; padding:0 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38304f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #9685bc; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #231f3624; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+/* Paper and Indigo. Only the opening instrument changes palette. */
+@media screen {
+  :root { --opening-gap:16px; --opening-line:46px }
+  .rail a:first-of-type { min-height:var(--opening-line); padding-block:2px }
+  main > section[id]:has(> .lab-opening) { margin-top:0; padding-top:var(--opening-gap) !important }
+  main .lab-opening { padding-top:0; margin-top:0; align-items:start }
+  .lab-opening .opening-copy { padding-block:0; margin-block:0 }
+  .lab-opening .opening-copy > .kicker {
+    margin:0 0 4px; min-height:var(--opening-line); align-content:center; font:700 .77rem/20px var(--sans);
+    letter-spacing:.085em; text-transform:uppercase; max-width:none
+  }
+  .lab-opening .opening-copy > h1 { margin-top:0; text-box:trim-start cap alphabetic }
+  .lab-opening .first-instrument {
+    --instrument:#f6f4fc; --edge:#55369e; --ink:#231f36; --mute:#5b556e;
+    --blue:#55369e; --plum:#8a365c; --rule:#c6bcdc;
+    --lab-soft:#e5def8; --lab-rose:#f8e8ef;
+    background:var(--instrument); color:var(--ink); border-top:4px solid var(--edge);
+    color-scheme:light; box-shadow:inset 0 0 0 1px #ded8ec; min-width:0
+  }
+  .lab-opening .first-instrument :is(.caption,.cap,.strap,.eyebrow,output,strong) { color:var(--edge) }
+  .lab-opening .first-instrument :is(label,.cap small,.cap span:last-child,.hint,.tiny) { color:var(--mute) }
+  .lab-opening .first-instrument :is(p,#answer,.strap) { color:var(--ink); border-color:var(--rule) }
+  .lab-opening .first-instrument :is(.warning,.error) { color:var(--plum) }
+  .lab-opening .first-instrument input { accent-color:var(--edge) }
+  .lab-opening .first-instrument :is(button,select,option) {
+    background:#ffffff; color:#38304f; border-color:#c6bcdc
+  }
+  .lab-opening .first-instrument button:enabled:hover { background:#eae5f8; color:#38304f; border-color:var(--edge) }
+  .lab-opening .first-instrument button[aria-pressed=true],
+  .lab-opening .first-instrument button:enabled:active { background:var(--edge); color:#ffffff; border-color:var(--edge) }
+  .lab-opening .first-instrument :focus-visible { outline:2px solid var(--edge); outline-offset:2px }
+  .lab-opening .first-instrument ::selection { background:#d7ccf5; color:var(--ink) }
+}
+@media screen and (min-width:1111px) {
+  /* The single full-width eyebrow precedes two top-aligned columns.
+     Extra height from a tall figure stays below the copy. */
+
+  main .lab-opening { row-gap:0; grid-template-rows:repeat(9,max-content) 1fr }
+  .lab-opening .opening-copy { display:contents }
+  .lab-opening .opening-copy > * { grid-column:1 }
+  .lab-opening .opening-copy > .kicker { grid-column:1/-1; grid-row:1 }
+  .lab-opening .opening-copy > h1 { grid-row:2 }
+  .lab-opening .first-instrument { grid-column:2; grid-row:2/11; align-self:start; margin-block:0 }
+  @supports not (text-box:trim-start cap alphabetic) {
+    .lab-opening .opening-copy > h1 { margin-top:-.18em }
+  }
+}
+
+@media screen and (max-width:760px) {
+  :root { --opening-gap:7px; --opening-line:44px }
+  body:has(.rail .labels:not([hidden])) { --opening-gap:49px }
+}
+@media screen and (max-width:490px) {
+  .lab-opening .opening-copy > .kicker { font-size:.7rem; line-height:14px; letter-spacing:.045em }
+}
+@media screen and (max-width:315px) {
+  :root { --opening-line:56px }
+}
+/* Pages adds an Article link. Keep the masthead height stable offline too. */
+@media screen and (min-width:611px) and (max-width:1050px) {
+  .mast:has(nav a:nth-child(4)) nav { gap:8px; font-size:.81rem }
+  .mast:has(nav a:nth-child(4)) nav span { display:none }
+}
+@media screen and (min-width:611px) and (max-width:675px) {
+  .mast:has(nav a:nth-child(4)) .brand svg { display:none }
+  .mast:has(nav a:nth-child(4)) { min-height:76px }
+}
+@media screen and (max-width:380px) {
+  :root:has(.mast nav a:nth-child(4)) { --mast-height:126px }
+  .mast:has(nav a:nth-child(4)) { min-height:126px }
+  .mast nav:has(a:nth-child(4)) { display:grid; grid-template-columns:1fr 1fr; gap:0 8px }
+  .mast nav:has(a:nth-child(4)) a:nth-child(even) { text-align:right }
+}
+/* Paper and Indigo throughout the experiments and their live controls. */
+@media screen {
+  ::selection{color:#231f36;background:#ded4f7}
+  :focus-visible{outline-color:#55369e}
+  /* Align the controls in each wrapped row, leaving labels above the fields. */
+  main.frame :is(button, select, input:not([type]), input[type=text], input[type=number]) {
+    box-sizing:border-box;
+    min-height:44px;
+  }
+  main.frame select:not([multiple],[size]) {
+    height:44px;
+    padding-block:0;
+  }
+  :where(main .presets) {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  main .live:has(> label > :is(select, input)):has(> button) {
+    align-items:flex-end;
+  }
+  input,select,button,progress{accent-color:#55369e}
+  input[type=range]{accent-color:#55369e;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{accent-color:#55369e}
+  input[type=range]::-moz-range-thumb{background:#55369e;border:2px solid white;box-shadow:0 0 0 1px #55369e}
+  input[type=range]::-moz-range-progress{background:#55369e}
+  input[type=range]::-moz-range-track{background:#ded8ec}
+  .mast .brand span,.rail-title,.rail a span,.kicker,main output,.adjust label output,main label output,.sliderbox output{color:#55369e}
+  .rail a[aria-current]{background:#eee9fb;color:#452a8b;border-color:#55369e}
+  .rail a:hover{color:#452a8b;background:#f4f1fc}
+  .rail .reset,main button,main select,main input:is([type=text],[type=number],:not([type])){background-color:white;color:#43277d;border-color:#a596c9}
+  main select{border:1px solid #a596c9}
+  .rail button:enabled:hover,main button:enabled:hover{background:#eee8fc;color:#38216d;border-color:#55369e}
+  main button:is([aria-pressed=true],[aria-selected=true],.active,.selected),main button:is([aria-pressed=true],[aria-selected=true]):enabled:hover,main button:enabled:active{background:#55369e;color:white;border-color:#55369e}
+  main .note{background:#f1eefb;border-color:#6243ab;color:#231f36}
+  main .note strong,main .note b{color:#3d286d}
+  main .adjust label,main .sliderbox label{color:#302647}
+  main a, .mast nav a{color:#55369e}
+  main a:hover, .mast nav a:hover{color:#37196f}
+  main table :is(th,td){border-color:#d9d3e6}
+  main :is(.error,.warning,.warn){color:#8a365c}
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+
+/* Splitting and Observation keeps the mark beside the full series name. */
+.mast .brand b { font-weight:inherit }
+.mast .brand svg { flex:none }
+@media screen and (max-width:1000px) {
+  .mast .brand { font-size:1.22rem; gap:8px }
+  .mast nav { gap:12px }
+}
+@media screen and (max-width:830px) {
+  .mast .brand { font-size:1.1rem; gap:7px }
+  .mast .brand span { padding-left:8px }
+}
+@media screen and (max-width:610px) {
+  .mast nav { gap:4px }
+}
+@media screen and (max-width:425px) {
+  :root { --mast-height:106px }
+  .mast { min-height:106px }
+  .mast .brand { font-size:clamp(.96rem,5.5vw,1.175rem) }
+}
+/* On Pages, the fourth link takes a second row on narrow phones. */
+@media screen and (max-width:380px) {
+  :root:has(.mast nav a:nth-child(4)) { --mast-height:136px }
+  .mast:has(nav a:nth-child(4)) { min-height:136px }
+}
+@media screen and (min-width:611px) {
+  .mast { min-height:76px }
+}
+/* Stack the subtitle where the index leaves too little room for one line. */
+@media screen and (max-width:425px),
+       screen and (min-width:611px) and (max-width:700px),
+       screen and (min-width:761px) and (max-width:830px) {
+  .mast .brand {
+    display:grid; grid-template-columns:auto 1fr; gap:1px 7px; line-height:1.1
+  }
+  .mast .brand svg, .mast:has(nav a:nth-child(4)) .brand svg {
+    display:block; grid-row:1 / 3; width:32px; height:32px
+  }
+  .mast .brand span { padding:0; border:0; font-size:.92rem; letter-spacing:normal }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg xmlns="http://www.w3.org/2000/svg" width="39" height="39" viewBox="0 0 40 40" aria-hidden="true" fill="none"><path d="M33.6 9.8a17 17 0 1 0 0 20.4M3 20h4c9 0 10-10.2 21-10.2h5.6M7 20c9 0 10 10.2 21 10.2h5.6" stroke="#55369e" stroke-width="2.25" stroke-linecap="round"/><circle cx="24" cy="20" r="4.25" fill="#55369e"/><g fill="#8a365c"><circle cx="33.6" cy="9.8" r="3.35"/><circle cx="33.6" cy="30.2" r="3.35"/></g></svg><b>Splitting and Observation</b> <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="possible-products-companion.pdf">Companion <span>PDF</span></a>
+   <a href="possible-products.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Three lamps"><span aria-hidden="true">01</span><b>Three lamps</b></a>
+ <a href="#plane" title="Double the wiring"><span aria-hidden="true">02</span><b>Double the wiring</b></a>
+ <a href="#turn" title="Recover the strips"><span aria-hidden="true">03</span><b>Recover the strips</b></a>
+ <a href="#lines" title="The four-card trap"><span aria-hidden="true">04</span><b>The four-card trap</b></a>
+ <a href="#trees" title="A missing row"><span aria-hidden="true">05</span><b>A missing row</b></a>
+ <a href="#signs" title="How many cards?"><span aria-hidden="true">06</span><b>How many cards?</b></a>
+ <a href="#proof" title="Omissions"><span aria-hidden="true">07</span><b>Omissions</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+<div class="lab-opening"><div class="opening-copy">
+ <p class="kicker">01 · Three lamps</p>
+ <h1 id="title">Can just one card say different?</h1>
+ <p class="standfirst">Three hidden lamps. Three cards, one for each pair. A card reads 1 if its lamps differ and 0 if they agree. Can you make Red read 1 while Blue and Gold read 0?</p>
+ <p class="guide-note">Predict which two cards will change when you flip the middle lamp. Try three coins, heads for on. Then try turning all three over.</p>
+ <div class="paths-in"><a href="#plane">Double the wiring</a><a href="#turn">Recover the strips</a></div>
+</div>
+<div class="first-instrument" role="group" aria-label="Three lamps">
+ <p class="cap">Flip a lamp</p>
+ <svg viewBox="0 0 360 218" role="img" aria-label="Left off, middle on, right off. Red and Gold say different." id="triangle"><path id="edge0" d="M60 155L180 39" fill="none" stroke="#8a365c" stroke-dasharray="7 5" stroke-width="3"/><path id="edge1" d="M60 155H300" fill="none" stroke="#55369e" stroke-dasharray="none" stroke-width="3"/><path id="edge2" d="M180 39L300 155" fill="none" stroke="#8a365c" stroke-dasharray="7 5" stroke-width="3"/><circle cx="60" cy="155" r="30" stroke-width="2" stroke="#55369e" id="lamp0" fill="white"/><text x="60" y="161" font-weight="bold" id="word0" fill="#231f36">off</text><circle cx="180" cy="39" r="30" stroke-width="2" stroke="#55369e" id="lamp1" fill="#55369e"/><text x="180" y="45" font-weight="bold" id="word1" fill="white">on</text><circle cx="300" cy="155" r="30" stroke-width="2" stroke="#55369e" id="lamp2" fill="white"/><text x="300" y="161" font-weight="bold" id="word2" fill="#231f36">off</text><text x="71" y="75" id="card0">Red 1</text><text x="180" y="184" id="card1">Blue 0</text><text x="290" y="75" id="card2">Gold 1</text><text x="60" y="211" font-size="14">Left</text><text x="180" y="211" font-size="14">Middle</text><text x="300" y="211" font-size="14">Right</text></svg>
+ <div class="live"><button type="button" id="l0">Left</button><button type="button" id="l1">Middle</button><button type="button" id="l2">Right</button><button type="button" id="all">Flip all</button><button type="button" class="back" data-reset="0">Reset</button></div>
+ <p id="answer" aria-live="polite">Red, Blue, Gold read 1, 0, 1. Two changes.</p>
+ <p class="tiny">Filled means on. A dashed line means different.</p>
+</div></div>
+<h3>Walk round the triangle</h3>
+<p>The two zeros would make both left and middle agree with right. So Red cannot say different. A full circuit must bring you home with the same face up. Every lamp touches two cards. Flipping any one lamp keeps the number of differences even.</p>
+<p>This is <strong>parity</strong>. It rules out four of the eight possible triples of bits. It cannot tell you which lamp was on. Now hide even the wiring. We will use a rule true for <em>every</em> lighting to measure a distance, then see which arithmetic could have produced the cards.</p>
+</section>
+<section id="plane" tabindex="-1"><p class="kicker">02 · Double the wiring</p><h2>Can you tell which machine has a unit?</h2>
+<p>Build a strip of lamps. A right step A and a left step B cancel to home C. Call these places 1, −1 and 0. Copy a run once per right step of another run, reversing it for left steps. This gives ordinary multiplication on the strip. Copy the output twice and you get a second multiplication, 2xy.</p>
+<p>Keep one fixed nonzero coefficient and give different tags distinct centers. A detector assigns on or off to every lamp for the entire sheet. A row has one center and a card at each positive radius. Multiply the radius by one using the chosen product and step that far on either side of the center. Red, Blue, Gold use radii <strong>1, 2, 1</strong> here. Will the same pattern survive if the wiring doubles?</p>
+<div class="bench">
+<div class="live"><button type="button" id="single">Single</button><button type="button" id="double">Double both</button><button type="button" id="only">Double product only</button><button type="button" id="named">Light only position 1</button><button type="button" class="back" data-reset="1">Reset</button></div>
+<div id="machine" aria-live="polite"><h3>Single · xy</h3><p>Only position 1 is lit.</p>
+<table><thead><tr><th>Card</th><th>Center</th><th>Ends</th><th>Bit</th></tr></thead><tbody>
+<tr><td>Red</td><td>0</td><td>−1, 1</td><td>1</td></tr><tr><td>Blue</td><td>1</td><td>−1, 3</td><td>0</td></tr><tr><td>Gold</td><td>2</td><td>1, 3</td><td>1</td></tr></tbody></table></div>
+</div>
+<h3>Copy a whole sheet</h3>
+<p>Double the product and every center. The pairs become (−2, 2), (−2, 6), (2, 6). Move the light from 1 to 2. The answers stay 1, 0, 1. Every lamp used by a card now has an even address. Odd positions are free. Move <em>all</em> lit positions in this way or read back only the even positions. This works for all rows and radii at once. Every possible sheet survives.</p>
+<p>Yet 1 is a unit for xy, since 1 times x returns x. No integer works for 2xy even at x = 1. Losing detector names hides a law of multiplication. Fixing the lamp at 1 on both machines breaks the tie. So does doubling only the product and lighting 2. You get 1, 0, 0.</p>
+<p><a href="possible-products.pdf#page=2">Two products in the paper</a> · <a href="possible-products-companion.pdf#page=2">Build the strip from pieces</a></p></section>
+<section id="turn" tabindex="-1"><p class="kicker">03 · Recover the strips</p><h2>Find the shortest coefficient</h2>
+<p>Now use a fresh puzzle. No centers are given. Just one triple of cards always has even parity. The three inputs below are its radii. Every other triple of tags is known to have no law at any radii. Loose tags are the remaining rows. This information concerns all possible sheets. A stack of samples cannot certify it.</p>
+<h3>Why read the opposite gap?</h3>
+<p>Light one lamp at a time. Any lamp used an odd number of times would wreck the law. So the three pairs must close into a triangle. Take pairs (−1, 3) and (3, 5). Their midpoints are 1 and 4. Subtract them. The shared 3 cancels. The gap of 3 is half the span from −1 to 5, the radius of the <em>other</em> card. Count in local steps within one strip.</p>
+<div class="bench">
+<p>Put Red at zero and Blue to its right. Predict which side Gold must take. Then try a shorter coefficient.</p>
+<div class="live picks">
+<label>Red<select id="x"><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label><label>Blue<select id="y"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label><label>Gold<select id="z"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label>
+<label>Loose tags<select id="loose"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label><label>Coefficient<select id="coeff"><option>-9</option><option>-8</option><option>-7</option><option>-6</option><option>-5</option><option>-4</option><option>-3</option><option>-2</option><option>-1</option><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label>
+</div>
+<div class="live"><button type="button" id="other">Gold on the left</button><button type="button" id="bad">Impossible gaps</button><button type="button" id="short">Try length 2</button><button type="button" class="back" data-reset="2">Reset</button></div>
+<div id="build" aria-live="polite"><h3>Radii 1, 3, 2 · three loose tags</h3>
+<p>Gold gives the Red to Blue gap of 2. Blue puts Gold at +3 or −3. The two gaps to Blue are 1 and 5. Red requires 1. Keep +3.</p>
+<p>One visible group and three loose tags need 1 + 2 = 3 strips. At coefficient 3 use centers 0, 6, 9, 1, 4, 2.</p></div></div>
+<p>With coefficient length d each strip advances by d. Three tags on a strip always produce another triangle. Keep the visible group alone. Pair up the loose tags elsewhere. A pair can realize every sheet because two distinct reflections give paths with no cycles. A single tag can too.</p>
+<p>For a consistent list with b visible groups and f loose tags, round half of f up, add b and use at least one strip. <strong>Every length at or above this minimum works</strong> with either sign. A negative coefficient reverses the local direction. The selector covers one group, radii 1–9, up to nine loose tags and lengths 1–9. The paper treats arbitrary finite lists.</p>
+<h3>Four tags with no compulsory triple</h3>
+<p>Try this case on paper. Pair up four loose tags. A step of 2 gives centers 0, 2, 1, 3. Two strips of two tags each allow every answer sheet. A step of 1 would force a triangle. For every d ≥ 2 use 0, d, 1, 1 + d. These multiplications have exactly the same evidence and none has a unit.</p>
+<p><a href="possible-products.pdf#page=5">Construction Algorithm</a> · <a href="possible-products.pdf#page=6">Classification and possible lengths</a> · <a href="possible-products-companion.pdf#page=3">See the midpoint drawing</a></p>
+</section>
+<section id="lines" tabindex="-1"><p class="kicker">04 · The four-card trap</p><h2>A sheet that passes every three-card test</h2>
+<p>Fix centers 0, 1, 2 and coefficient 1. Return to a single proposed sheet. Its only 1 is at center 0, radius 4. The only possible triangle uses radii 1, 2, 1, so any three individual cards can be satisfied. Start at lamp 4 with a coin showing tails. Follow the four arrows. Predict which face comes back.</p>
+<div class="bench">
+<div class="live"><button type="button" id="sw">Toggle first demand</button><button type="button" id="missing">Omit last card</button><button type="button" id="head">Start on</button><button type="button" class="back" data-reset="3">Reset</button></div>
+<div id="walk" aria-live="polite"><h3>Start off at 4 · return on</h3>
+<table><thead><tr><th>Move</th><th>Center</th><th>Radius</th><th>Card</th><th>Arrival</th></tr></thead>
+<tbody><tr><td>4 → −4</td><td>0</td><td>4</td><td>1</td><td>on</td></tr>
+<tr><td>−4 → 6</td><td>1</td><td>5</td><td>0</td><td>on</td></tr>
+<tr><td>6 → −2</td><td>2</td><td>4</td><td>0</td><td>on</td></tr>
+<tr><td>−2 → 4</td><td>1</td><td>3</td><td>0</td><td>on</td></tr></tbody></table>
+<p>Contradiction. The same lamp must be off and on.</p></div></div>
+<h3>Compare a shortcut with a detour</h3>
+<p>Start at 6. Reflection at 2 leads to −2. Reflections at 1, 0, 1 take you to −4, 4, −2. For any start p this detour ends at 4 − p. If every four cards pass, both routes carry the same mark. The first two rows can always be lit together. The shortcut forces the third. This proves the upper bound here.</p>
+<p><a href="possible-products.pdf#page=10">Why exactly four</a> · <a href="possible-products-companion.pdf#page=4">Walk the square on paper</a></p></section>
+<section id="trees" tabindex="-1"><p class="kicker">05 · A missing row</p><h2>Make the move no row offers</h2>
+<p>Keep every card. Give each team up to three <strong>whole rows</strong> on the same proposed sheet. Each team must choose one lighting that works at every radius in its rows. If every team succeeds, a single lighting exists for all rows together. Within each strip you can fix an anchor and keep just teams including it.</p>
+<h3>Reflect twice to make a shift</h3>
+<p>Use centers 0, 2, 5, 7. Reflecting at 0 and then at 5 adds ten. Reflecting at 2 and then at 0 subtracts four. Make the first move once and the second twice. Can you move just two places without a pair of neighboring centers?</p>
+<div class="bench">
+<div class="live picks"><label>Start<select id="start"><option>-4</option><option>-3</option><option>-2</option><option>-1</option><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Lit position<select id="light"><option>-15</option><option>-14</option><option>-13</option><option>-12</option><option>-11</option><option>-10</option><option>-9</option><option>-8</option><option>-7</option><option>-6</option><option>-5</option><option>-4</option><option>-3</option><option>-2</option><option>-1</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option></select></label><button type="button" class="back" data-reset="4">Reset</button></div>
+<div id="carry" aria-live="polite"><h3>0 → 10 → 6 → 2</h3><p>With only position 6 lit the four marks are off, off, on, off. Start with a reflection at 0 before this shift and you have a reflection at 1.</p></div></div>
+<p>Every pair of shifts can be compared on one team with the anchor. Routes with the same endpoints then agree on the mark. Hence shifts commute on marks too. Five shifts of four equal two of ten. Repeating the new shift twice gives the shift by four, including its flips.</p>
+<p>Reflect at zero then add two. The new row at 1 must preserve the lamp at 1. Sliding it four places sends it to the observed row at 5, which cannot change the mark at its own center. You can now mark paths using rows 0 and 1. All original rows follow. The example uses one lit position. The proof works with arbitrary detectors, even for infinitely many rows.</p>
+<p><a href="possible-products.pdf#page=9">Construct a common detector</a> · <a href="possible-products-companion.pdf#page=5">Build a shift by hand</a></p></section>
+<section id="signs" tabindex="-1"><p class="kicker">06 · How many cards?</p><h2>The same three rows can need more cards</h2>
+<p>Entry width is the smallest size that suffices when you check every set of up to that many cells. You have the complete sheet. It can take many such checks. Keep the actual centers 0, 2, 10. Predict the change when you replace coefficient 1 by 2.</p>
+<div class="bench">
+<div class="live picks"><label>Middle<select id="v"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label><label>Last<select id="w"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option selected>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option></select></label><label>Length<select id="d"><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label><button type="button" id="scale">Try length 2</button><button type="button" id="equal">Equal spacing</button><button type="button" class="back" data-reset="5">Reset</button></div>
+<div id="width" aria-live="polite"><h3>Width 10 · length 1</h3><p>Local centers 0, 2, 10. The greatest common divisor is 2. Divide 10 by 2 to get 5. A test can need 2 × 5 = 10 cards.</p></div>
+</div>
+<p>If the actual centers occupy several strips, all answers are possible. Otherwise count in local steps. Equal spacing gives 4. For unequal spacing, take the greatest common divisor g of the two positive local centers. If g is 1, the answer is 6. Otherwise double the larger local center divided by g.</p>
+<p>For 0, 2, 10 with coefficient 1, a reflection at 0 followed by one at 2 adds four. Five such shifts agree on positions with one shift of twenty. Odd lamps never reach the even centers. A disagreement can hide there. With length 2 the same centers become 0, 1, 5 locally and the bound drops to 6. The controls show small integers. The proof gives both bounds for all triples.</p>
+<p><a href="possible-products.pdf#page=12">Read the sharp bound</a></p></section>
+<section id="proof" tabindex="-1"><p class="kicker">07 · Omissions</p><h2>An omitted answer can hide the conflict</h2>
+<p>Take lamps 4, −4, 8, −6, 6, −2 and back to 4. Only the first pair asks for different. Cover the middle card joining −4 to 6. Now there is just one six-step circuit. Which square will reveal the fault when you uncover the card?</p>
+<div class="bench">
+<div class="live"><button type="button" id="hiddenCard">Cover</button><button type="button" id="same">Same</button><button type="button" id="different">Different</button><button type="button" class="back" data-reset="6">Reset</button></div>
+<div id="squares" aria-live="polite"><h3>Middle card covered</h3><p>The outer route fails. Any five retained cards leave a path. Fill in 0 and the left square fails. Fill in 1 and the right square fails.</p></div></div>
+<p>Every completion fails somewhere. The failing square depends on the missing bit. Keep extending the ladder and cover the inner cards. Even on these same three rows the number of individual cards needed together has no uniform bound.</p>
+<h3>What if the surviving cards are genuine?</h3>
+<p>In a separate hand calculation, change the first demand to 0. Now the outside has no changes. Follow either path from −4 to 6. Both say same, so the missing bit must be 0. On genuine data a path forces the lost answer. Without a path, turning over every lamp in one component changes that answer while preserving all retained cards. <a href="possible-products.pdf#page=15">Read the recovery argument</a>.</p>
+<h3>Take one card from each of four rows</h3>
+<p>Use 5 → −5 → 7 → −1 → 5. The centers are 0, 1, 3, 2. Ask for different only on the first step. Any three rows work, yet the loop fails. With arbitrary omissions there is no uniform bound on the number of rows either.</p>
+<p>The circuit test is classical. The new part here comes from how arithmetic wires the lamps. From <em>all</em> possible sheets we recover the possible products. From a proposed sheet we test compatibility by complete rows. Missing entries change that second question.</p>
+<p><a href="possible-products.pdf#page=14">Both omission constructions</a> · <a href="possible-products-companion.pdf#page=7">Try two groups</a> · <a href="src/lean/results.csv">Proof index</a> · <a href="#question">Three lamps</a></p></section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>"use strict";
+const initial = Object.freeze({l0:0,l1:1,l2:0,mode:0,named:false,x:1,y:3,z:2,loose:3,coeff:3,
+    sw:1,missing:false,head:0,start:0,light:6,v:2,w:10,d:1,cover:-1});
+const groups = [["l0","l1","l2"],["mode","named"],["x","y","z","loose","coeff"],
+    ["sw","missing","head"],["start","light"],["v","w","d"],["cover"]];
+</script>
+<script>"use strict";
+(() => {
+  const get=id=>document.getElementById(id);
+  const keys=["Red","Blue","Gold"], names=["off","on"], pairs=[[0,1],[0,2],[1,2]];
+  const pos=n=>n>0?"+"+n:String(n);
+  const press=(k,on)=>get(k).setAttribute("aria-pressed",String(Boolean(on)));
+  const html=(k,text)=>{ if(get(k).innerHTML!==text) get(k).innerHTML=text; };
+  const text=(k,v)=>{ if(get(k).textContent!==v) get(k).textContent=v; };
+  const table=(heads,rows)=>"<table><thead><tr>"+heads.map(h=>"<th>"+h+"</th>").join("")+
+    "</tr></thead><tbody>"+rows.map(cols=>"<tr>"+cols.map(c=>"<td>"+c+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+  let state={...initial};
+  function lamps(s){
+    const a=[s.l0,s.l1,s.l2], b=pairs.map(([i,j])=>a[i]^a[j]);
+    for(let i=0;i<3;i++){
+      press("l"+i,a[i]);
+      get("lamp"+i).setAttribute("fill",a[i]?"#55369e":"white");
+      get("word"+i).setAttribute("fill",a[i]?"white":"#231f36");
+      text("word"+i,names[a[i]]);
+      get("edge"+i).setAttribute("stroke",b[i]?"#8a365c":"#55369e");
+      get("edge"+i).setAttribute("stroke-dasharray",b[i]?"7 5":"none");
+      text("card"+i,keys[i]+" "+b[i]);
+    }
+    get("triangle").setAttribute("aria-label",["Left","Middle","Right"].map((v,i)=>v+" "+names[a[i]]).join(", ")+". Cards "+b.join(", "));
+    text("answer","Red, Blue, Gold read "+b.join(", ")+". "+(b.includes(1)?"Two":"Zero")+" changes.");
+  }
+  function machine({mode,named}){
+    const d=mode===0?1:2, step=mode===1?2:1, lit=named?1:d;
+    ["single","double","only"].forEach((k,i)=>press(k,i===mode));
+    press("named",named);
+    const rows=[1,2,1].map((r,i)=>{
+      const c=step*i, a=c-d*r, b=c+d*r;
+      return [keys[i],c,a+", "+b,(a===lit)^(b===lit)];
+    });
+    const bits=rows.map(r=>r[3]);
+    html("machine","<h3>"+["Single · xy","Double both · 2xy","Double product only · 2xy"][mode]+"</h3><p>"+
+      (named?"Fixed detector. ":"Move the light with the product. ")+"Only position "+lit+" is lit.</p>"+
+      table(["Card","Center","Ends","Bit"],rows)+"<p>Read "+bits.join(", ")+". "+
+      (mode===2?"The ends no longer close into a triangle.":"Each lamp is used twice.")+"</p>");
+  }
+  function build({x,y,z,loose,coeff}){
+    const left=y+z,right=Math.abs(y-z), m=1+Math.ceil(loose/2);
+    let out="<h3>Radii "+[x,y,z].join(", ")+" · "+loose+" loose "+(loose===1?"tag":"tags")+"</h3>"+
+      "<p>Put Red at 0. Gold puts Blue at "+z+". Blue puts Gold at ±"+y+". Red requires gap "+x+".</p>"+
+      table(["Gold","Gap to Blue","Test"],[[pos(y),right,right===x?"Keep":"Reject"],[-y,left,left===x?"Keep":"Reject"]]);
+    if(x!==left && x!==right) return html("build",out+'<p class="em">Neither position fits. These gaps are impossible at every length.</p>');
+    const v=(x===left?-y:y),d=Math.abs(coeff);
+    out+="<p>Local centers 0, "+z+", "+v+". Strip count 1 + "+Math.ceil(loose/2)+" = "+m+
+      ". The minimum is "+m+". A unit is "+(m===1?"possible, never forced.":"impossible.")+"</p>";
+    if(d<m) return html("build",out+'<p class="em">Length '+d+" is too short. Only "+(d-1)+(d===2?" strip remains for ":" strips remain for ")+loose+" loose "+(loose===1?"tag":"tags")+".</p>");
+    const settings=[0,z*coeff,v*coeff], rows=[[0,"Red, Blue, Gold",settings.join(", ")]];
+    for(let i=0;i<loose;i+=2){
+      const t=1+i/2, pair=i+1<loose;
+      settings.push(t);
+      if(pair) settings.push(t+coeff);
+      rows.push([t,(i+1)+(pair?", "+(i+2):""),t+(pair?", "+(t+coeff):"")]);
+    }
+    html("build",out+"<p>Coefficient "+coeff+" fits. Start at the strip number, then add the coefficient for each local step. Loose tags are numbered separately.</p>"+
+      table(["Strip","Tags","Centers"],rows)+"<p>In order, "+settings.join(", ")+". Unused strips "+(d-m)+".</p>");
+  }
+  function walk({sw,missing,head}){
+    press("sw",sw);press("missing",missing);press("head",head);
+    const end=[4,-4,6,-2,4],rows=[];
+    let bit=head;
+    for(let i=0;i<(missing?3:4);i++){
+      const a=end[i],b=end[i+1],val=i===0?sw:0;
+      bit^=val;
+      rows.push([a+" → "+b,(a+b)/2,Math.abs(a-b)/2,val,names[bit]]);
+    }
+    html("walk","<h3>Start "+names[head]+" at 4 · "+(missing?"end "+names[bit]+" at −2":"return "+names[bit])+"</h3>"+
+      table(["Move","Center","Radius","Card","Arrival"],rows)+"<p>"+(missing?"Only three retained cards. These marks satisfy the path. Other cards are untested.":sw?
+      "Contradiction. The same lamp must be off and on.":"All demands on the sheet are now zero. A constant lighting works.")+"</p>");
+  }
+  function carry({start,light}){
+    const stops=[start],rows=[];
+    let p=start, b=Number(p===light);
+    for(const c of [0,5,2,0,2,0]){
+      const t=2*c-p,flip=Number(p===light)^Number(t===light);
+      b^=flip;
+      rows.push([c,p+" → "+t,p===t?"stay":flip?"turn":"keep",names[b]]);
+      p=t;
+      if(rows.length%2===0) stops.push(p);
+    }
+    html("carry","<h3>"+stops.join(" → ")+"</h3><p>Only position "+light+" is lit. Start "+names[Number(start===light)]+". The table includes both reflections in each shift.</p>"+
+      table(["Center","Move","Coin","Arrival"],rows)+"<p>Net shift "+pos(p-start)+". A stationary reflection uses no card.</p>");
+  }
+  function width({v,w,d}){
+    if(v>=w) return html("width",'<h3>Check the order</h3><p>Choose a middle center strictly below the last. This tool uses three increasing positions.</p>');
+    let out="<p>Actual centers 0, "+v+", "+w+". Length "+d+".</p>";
+    if(v%d || w%d) return html("width","<h3>Width 0</h3>"+out+"<p>The strip numbers are 0, "+v%d+", "+w%d+". No strip holds all three. Every sheet works.</p>");
+    const a=v/d,b=w/d;
+    let g=a,t=b;
+    while(t){[g,t]=[t,g%t];}
+    const r=b/g,k=r===2?4:g===1?6:2*r;
+    const why=r===2?"Equal spacing. The four-card shortcut works.":g===1?"Unequal spacing and no common factor above 1. Six cards suffice and can be needed.":
+      "Double the quotient. A test can need 2 × "+r+" = "+k+" cards.";
+    html("width","<h3>Width "+k+"</h3>"+out+"<p>Local centers 0, "+a+", "+b+". The greatest common divisor is "+g+". Divide "+b+" by "+g+" to get "+r+".</p><p>"+why+"</p>");
+  }
+  function squares({cover}){
+    ["hiddenCard","same","different"].forEach((k,i)=>press(k,i===cover+1));
+    const title=["Middle card covered","Same · left square fails","Different · right square fails"][cover+1];
+    const inside=cover<0?"?":String(cover);
+    let fig='<svg role="img" aria-label="'+title+'. The outer route has one change." viewBox="0 0 340 165">'+
+      '<path d="M30 35V130H310V35H170" fill="none" stroke="#55369e" stroke-width="2"/>'+
+      '<path d="M30 35H170" stroke="#8a365c" stroke-dasharray="7 4" stroke-width="3"/><text x="100" y="24">1</text>';
+    if(cover>=0) fig+='<path d="M170 35V130" stroke="'+(cover?"#8a365c":"#55369e")+'" stroke-dasharray="'+(cover?"7 4":"none")+'" stroke-width="3"/>';
+    fig+='<circle cx="170" cy="82" r="16" fill="white" stroke="#55369e"/><text x="170" y="88">'+inside+'</text>';
+    [4,-4,8,-2,6,-6].forEach((n,i)=>{
+      const x=30+i%3*140,y=i<3?35:130;
+      fig+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="#55369e"/><text x="'+x+'" y="'+(i<3?22:154)+'">'+n+'</text>';
+    });
+    if(cover>=0) fig+='<text x="100" y="88">'+(cover?"even":"odd")+'</text><text x="240" y="88">'+(cover?"odd":"even")+'</text>';
+    html("squares","<h3>"+title+"</h3>"+fig+"</svg><p>"+(cover<0?"Any five of the six cards leave a path. The outer loop has one change.": "Left changes "+(1+cover)+". Right changes "+cover+". The outside still has one change.")+" A dashed edge asks for a change.</p>");
+  }
+  function show(s){
+    state={...s};
+    for(const el of document.querySelectorAll("select")) el.value=String(s[el.id]);
+    for(const draw of [lamps,machine,build,walk,carry,width,squares]) draw(s);
+  }
+  function update(patch){
+    const s={...state,...patch};
+    if(Object.keys(patch).every(k=>state[k]===s[k]))return;
+    history.pushState({lab:s},"",location.href);
+    show(s);
+  }
+  const bind=(key,fn)=>{get(key).onclick=()=>update(fn());};
+  for(const k of ["l0","l1","l2","sw","head"]) bind(k,()=>({[k]:1-state[k]}));
+  for(const k of ["named","missing"]) bind(k,()=>({[k]:!state[k]}));
+  bind("all",()=>({l0:1-state.l0,l1:1-state.l1,l2:1-state.l2}));
+  ["single","double","only"].forEach((k,mode)=>bind(k,()=>({mode})));
+  ["hiddenCard","same","different"].forEach((k,n)=>bind(k,()=>({cover:n-1})));
+  bind("short",()=>({coeff:2}));
+  bind("other",()=>({x:5,y:3,z:2,loose:2,coeff:2}));
+  bind("bad",()=>({x:1,y:1,z:1}));
+  bind("scale",()=>({d:2}));
+  bind("equal",()=>({v:1,w:2,d:1}));
+  for(const el of document.querySelectorAll("select")) el.onchange=()=>update({[el.id]:Number(el.value)});
+  for(const el of document.querySelectorAll("[data-reset]")) el.onclick=()=>update(Object.fromEntries(groups[+el.dataset.reset].map(k=>[k,initial[k]])));
+  document.querySelector(".reset").onclick=()=>update(initial);
+  if(!history.state?.lab) history.replaceState({lab:state},"",location.href);
+  addEventListener("popstate",e=>{
+    if(!e.state?.lab) history.replaceState({lab:state},"",location.href);
+    show(history.state.lab);
+  });
+  show(history.state.lab);
+  document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Splitting and Observation: A Second Lookup Reveals the Middle Base of a Serine Codon · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg xmlns="http://www.w3.org/2000/svg" width="39" height="39" viewBox="0 0 40 40" aria-hidden="true" fill="none"><path d="M33.6 9.8a17 17 0 1 0 0 20.4M3 20h4c9 0 10-10.2 21-10.2h5.6M7 20c9 0 10 10.2 21 10.2h5.6" stroke="#55369e" stroke-width="2.25" stroke-linecap="round"/><circle cx="24" cy="20" r="4.25" fill="#55369e"/><g fill="#8a365c"><circle cx="33.6" cy="9.8" r="3.35"/><circle cx="33.6" cy="30.2" r="3.35"/></g></svg><b>Splitting and Observation</b> <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="overlapping-lookups-companion.pdf">Companion <span>PDF</span></a>
+   <a href="overlapping-lookups.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Serine"><span aria-hidden="true">01</span><b>Serine</b></a>
+ <a href="#recover" title="All spellings"><span aria-hidden="true">02</span><b>All spellings</b></a>
+ <a href="#join" title="Join pieces"><span aria-hidden="true">03</span><b>Join pieces</b></a>
+ <a href="#gap" title="Lost reply"><span aria-hidden="true">04</span><b>Lost reply</b></a>
+ <a href="#loss" title="Uncertainty"><span aria-hidden="true">05</span><b>Uncertainty</b></a>
+ <a href="#groups" title="Four groups"><span aria-hidden="true">06</span><b>Four groups</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Splitting and Observation: DNA</p>
+   <h1 id="title">A second lookup reveals the middle base of a serine codon</h1>
+   <p class="standfirst">Four DNA letters are hidden. The first three give serine. Initially the last three give alanine. Both readings constrain the second letter.</p>
+   <p>Circle the middle of the first triplet. The next triplet begins at that same position. Keep your finger there as you read the second line.</p>
+   <p class="guide-note">Each answer comes from looking up a triplet in the genetic code. An ordinary peptide would give successive codons three spaces apart. Here we move just one space.</p>
+   <div class="paths-in"><a href="#recover">Find a spelling</a><a href="#join">Try another table</a></div>
+  </div>
+  <div class="first-instrument">
+   <div class="cap">A shared position</div>
+   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 170" role="img" aria-label="Serine occupies spaces one through three. The next triplet begins at the circled second space.">
+<title>Two overlapping triplets</title>
+<desc>The same DNA base is in the middle of the upper triplet and at the beginning of the lower one.</desc>
+<rect width="360" height="170" rx="10" fill="#f6f4fc"/>
+<g font-size="14" text-anchor="middle" font-family="system-ui,sans-serif" fill="#645d79">
+<text x="34" y="22">1</text><text x="90" y="22">2</text><text x="146" y="22">3</text><text x="202" y="22">4</text></g>
+<rect x="8" y="34" width="164" height="54" rx="8" stroke="#55369e" stroke-width="2" fill="#ebe6f8"/>
+<rect x="64" y="104" width="164" height="54" rx="8" stroke="#8a365c" stroke-width="2" fill="#f7eaf1"/>
+<path d="M90 82V110" stroke="#231f36" stroke-width="2" stroke-dasharray="3 3"/>
+<g stroke="#231f36" stroke-width="1.8" fill="white"><circle cx="90" cy="61" r="20"/><circle cx="90" cy="131" r="20"/></g>
+<g font-size="24" text-anchor="middle" font-family="monospace" fill="#231f36">
+<text x="34" y="69" id="x11">·</text><text x="90" y="69" id="x12">·</text><text x="146" y="69" id="x13">·</text>
+<text x="90" y="139" id="x22">·</text><text x="146" y="139" id="x23">·</text><text x="202" y="139">·</text></g>
+<g font-family="system-ui,sans-serif" font-size="18"><text x="188" y="67" fill="#55369e">Serine</text><text id="amino" x="244" y="137" fill="#8a365c">Alanine</text></g>
+</svg>
+
+   <p>Serine can be TCT, TCC, TCA, TCG, AGT or AGC. Alanine begins with GC. Proline begins with CC.</p>
+   <div class="live"><label>Second reply <select id="second"><option value="A">Alanine</option><option value="P">Proline</option></select></label></div>
+   <div class="live"><span>Try a base</span><button id="guessC">C</button><button id="guessG">G</button><button id="clearGuess">Cover</button></div>
+   <p id="answer" role="status">The middle of serine can be C or G. The same base must start the alanine codon.</p>
+   <noscript>GC fixes spaces 2 and 3. Only AGC ends with GC. With proline the same rule gives TCC.</noscript>
+  </div>
+ </div>
+ <h2>Shared positions connect the two triplets</h2>
+ <p>The first paper asked what we lose if we count replies separately. Here the two windows share addresses. The letter under your finger has to satisfy both replies. This is the part of Splitting and Observation we use throughout the experiment.</p>
+ <p>In the human gene <i>CDKN2A</i>, transcripts for two proteins share exon 2 and use it in different frames. Our exercise goes further by asking for a table entry at every start. <a href="overlapping-lookups.pdf#page=1">Read the biological example and its source</a>.</p>
+</section>
+<section id="recover" tabindex="-1">
+ <h2>At most eight DNA sequences fit the replies</h2>
+ <p>S stands for serine, A for alanine and P for proline. A star means stop. Keep writing replies after a star in this table exercise. A reply is a name. In a DNA spelling, A means adenine.</p>
+ <p>All alanine spellings begin with GC. For SA only AGC fits the first three spaces and the last base is free. That gives four ways to fill four spaces. If you saw two independent codons in a peptide instead, you would have six times four ways to fill six spaces.</p>
+ <div class="instrument">
+  <div class="cap">One start at a time</div>
+  <div class="live"><label>Standard table replies <input id="record" maxlength="40" value="SA" spellcheck="false"></label><button id="read">Find all</button></div>
+  <div class="live"><button data-report="SA">SA</button><button data-report="RGGG">RGGG</button><button data-report="*D">*D</button><button data-report="*K">*K</button><button data-report="ERA">ERA</button></div>
+  <p>Use 1 to 40 symbols from ACDEFGHIKLMNPQRSTVWY or *. This limit keeps the display short.</p>
+  <div role="status"><p class="result" id="found">SA has 4 spellings.</p><div class="tracks" id="steps">SA → G in space 2</div>
+  <div class="tracks" id="ends">A + G + CT, CC, CA or CG</div><div id="solutions" class="tracks">AGCT · AGCC · AGCA · AGCG</div></div>
+ </div>
+ <h3>From a reply to one base</h3>
+ <p>Read the first reply in each pair. If it is S or *, ask whether the next triplet begins with G. Exactly the replies A, D, E, G and V answer yes. Thus *D requires G in the shared space and *K requires A.</p>
+ <table><thead><tr><th>First reply</th><th>Second base</th></tr></thead><tbody>
+ <tr><td>F I L M V</td><td>T</td></tr><tr><td>A P T</td><td>C</td></tr><tr><td>D E H K N Q Y</td><td>A</td></tr><tr><td>C G R W</td><td>G</td></tr><tr><td>S</td><td>G if yes, C otherwise</td></tr><tr><td>*</td><td>G if yes, A otherwise</td></tr></tbody></table>
+ <p>For RGGG, trace the three pairs RG, GG and GG. They fix GGG in spaces 2 to 4. Choose A or C before it and GT, GC, GA or GG after it. Eight words work. Each further G keeps eight choices. One extra start on the left and two on the right would move the entire original word inside the known part.</p>
+ <p>Try ERA. ER can use GAGA or GAGG. RA needs CGC followed by any base. The shared arginine would need AGA or AGG on the left and CGC on the right. Every pair exists and the triple fails. <a href="overlapping-lookups.pdf#page=5">Read the algorithm</a>.</p>
+</section>
+<section id="join" tabindex="-1">
+ <h2>A complete grid allows the pieces to join</h2>
+ <p>To realize SL*D, try joining SL* with L*D. Their common replies are leucine and stop. The second base of L* is T. Combine a first base from the left with a two-base ending from the right. The combination of C and GA decides this case.</p>
+ <div class="instrument">
+  <div class="cap">Inside L*</div>
+  <div class="live"><label>Printed table <select id="table"><option value="1">1 · standard</option><option value="12">12 · CTG gives serine</option></select></label>
+  <label>Start <select id="start"><option>C</option><option>T</option></select></label>
+  <label>Tail <select id="tail"><option>GA</option><option>AA</option><option>AG</option></select></label></div>
+  <p>Read the chosen row and column. A cross means the spelling gives a different pair.</p>
+  <table id="corner"><thead><tr><th>Start</th><th>AA</th><th>AG</th><th>GA</th></tr></thead>
+  <tbody><tr><th>T</th><td>TTAA</td><td>TTAG</td><td>TTGA</td></tr><tr><th>C</th><td>CTAA</td><td>CTAG</td><td class="chosen">CTGA</td></tr></tbody></table>
+  <div role="status"><p class="result" id="pairOut">CTGA gives L*.</p><div class="tracks" id="pieces">SL* → TCTAA, TCTAG, TCTGA<br>L*D → TTGAT, TTGAC, CTGAT, CTGAC</div>
+  <p id="joined">The full report SL*D allows TCTGAT and TCTGAC.</p></div>
+ </div>
+ <h3>The one step that needs proof</h3>
+ <p>Keep the prefix through the second space of the shared pair. Copy the rest from the new piece. An earlier start still sees its original letters. The first shared reply now mixes the two pieces. The full grid guarantees it still works. All 90 attained pairs in the standard table have complete grids. So each new triple adds one reply, however long the word becomes.</p>
+ <p>Table 12 moves CTG from leucine to serine. All 97 attained pairs still determine the second space. Yet SL* forces the C row and L*D forces the GA column. The missing corner rules out the whole record. Try another corner. That corner can work for L* alone while the full record still fails. <a href="overlapping-lookups-companion.pdf#page=3">Follow the join on paper</a>.</p>
+</section>
+<section id="gap" tabindex="-1">
+ <h2>Distant starts can leave a gap unresolved</h2>
+ <p>Compare two possible five-letter fragments. Asparagine (N) and leucine (L) survive at both ends. The central bases are different. Hide the middle reply, then add the same flanks to both fragments.</p>
+ <div class="instrument">
+  <div class="live"><label><input id="missing" type="checkbox" checked>Hide middle reply</label><label><input id="flanks" type="checkbox">Extend both sides</label></div>
+  <div class="tracks" id="aligned">AATTA → N · L<br>AACTA → N · L</div>
+  <p class="result" role="status" id="gapOut">The visible replies agree. Space 3 may hold T or C.</p>
+ </div>
+ <p>The missing start gives ATT or ACT, hence isoleucine (I) or threonine (T). Only three starts touch the changed base. The other two already agree. Any common flanks preserve the collision. A missing address can matter even when many others are available.</p>
+ <p>Try a different convention on one triplet. If you repeat it, three indexed cyclic starts separate all 64 spellings under the standard table. Forget which start was first and only 24 rotation classes survive. This separate experiment wraps the ends together. <a href="overlapping-lookups.pdf#page=2">Compare all three records</a>.</p>
+</section>
+<section id="loss" tabindex="-1">
+ <h2>The worst case costs three bits</h2>
+ <p>To choose one of eight spellings, three yes-or-no questions suffice. Most inputs leave fewer choices. The mean uncertainty depends on how often each size occurs. Look at one bar for each possible size. The bars count input words, so a report with eight spellings has eight votes.</p>
+ <div class="instrument">
+  <div class="live"><label>Replies <input id="width" type="range" min="1" max="10" value="2"></label><output id="widthOut" for="width">2</output>
+  <label>Input <select id="law"><option value="uniform">Independent uniform</option><option value="phase">Phase of TTAACTGA</option></select></label></div>
+  <div id="dist" aria-label="Words at each number of spellings">At two replies, sizes 1, 2, 3, 4, 6 and 8 have 7, 84, 15, 136, 6 and 8 words.</div>
+  <p class="result" id="bits" role="status">1.637829 bits remain about the whole word.</p>
+  <p id="explain">Only one report leaves eight choices at width two. The mean counts each input once.</p>
+ </div>
+ <h3>Two thresholds</h3>
+ <p>Multiply each bar's fraction of the inputs by log₂ of its size and add. For independent uniform bases the mean is constant from two replies on. At three replies the first three bases suffice for the left count and the last four for the right count. Their logarithms add even where these stretches overlap. The direct count at two replies gives the same mean. From five replies the two stretches no longer overlap, and the entire distribution stays fixed.</p>
+ <p>Now select a random start in repeated TTAACTGA. TTAA and CTGA both give L*. The next reply separates them. The mean loss falls from 0.25 bits at two replies to zero at three. Under a stationary first-order source, knowing the present base suffices for predicting the next one given the past. Then the two ends have separate probability weights and the loss stays constant, though its value can change. The repeating example needs a longer memory. <a href="overlapping-lookups.pdf#page=6">Check the counts and the source assumptions</a>.</p>
+</section>
+<section id="groups" tabindex="-1">
+ <h2>Shorter records require more groups</h2>
+ <p>Pool the twenty names into groups and keep stop separate. Before seeing the DNA, choose one space that must always be recovered. The marks t, c, a and g stand for FILMV, CDEPTW, AHKNQY and GRS. Try to recover space 4 from four marks alone. Each row below is selected by the first base of a triplet.</p>
+ <table><thead><tr><th>First</th><th>Mid T</th><th>Mid C</th><th>Mid A</th><th>Mid G</th></tr></thead>
+ <tbody><tr><th>T</th><td>t</td><td>g</td><td>a or *</td><td>c or *</td></tr><tr><th>A, C</th><td>t</td><td>c</td><td>a</td><td>g</td></tr><tr><th>G</th><td>t</td><td>a</td><td>c</td><td>g</td></tr></tbody></table>
+ <p>Mark 1 detects T in space 2. If that base is T, use the top row for mark 2. Otherwise either lower row suffices to tell whether space 3 is T, G or A/C. This selects the row for mark 3. In the top row a star followed by c means G, while a or g means A. A stop TGA continues with GA, unlike TAA or TAG.</p>
+ <div class="instrument">
+  <div class="live"><label>Six bases <input id="dna" maxlength="6" value="TCTGAT" spellcheck="false"></label><button id="decode">Decode</button><button id="other">Change fourth base</button></div>
+  <div role="status"><div id="marks" class="tracks">TCTGAT → SL*D → g t * c</div><p id="selector">Space 2 is not T. Mark 2 selects row T. A star followed by c gives G.</p><p id="decoded" class="result">Space 4 is G.</p></div>
+ </div>
+ <h3>Regrouping can cost less than splitting</h3>
+ <p>GCGT and AAGA give AR and KR. Today both look like a g. Their second bases are C and A. For two replies, A and K have to part company. Three more conflicts force the other original groups to split as well.</p>
+ <div class="instrument">
+  <div class="live"><label>Number of replies <select id="count"><option>4</option><option>3</option><option>2</option></select></label><label>Groups <select id="policy"><option value="keep">Unchanged</option><option value="free">Redesign</option><option value="split">Split only</option></select></label></div>
+  <div id="blocks" class="tracks">FILMV / CDEPTW / AHKNQY / GRS</div>
+  <p class="result" role="status" id="audit">4 groups. Space 4 works on all 4096 words.</p>
+  <p id="collision">All 323 grouped records agree internally at the chosen space.</p>
+  <table><thead><tr><th>Replies</th><th>4</th><th>3</th><th>2</th></tr></thead><tbody>
+  <tr><th>Redesign</th><td>4</td><td>5</td><td>6</td></tr>
+  <tr><th>Split only</th><td>4</td><td>6</td><td>8</td></tr></tbody></table>
+ </div>
+ <p>At two replies the six names A, E, K, L, P and V conflict pairwise. Six groups suffice if you may move names to new neighbours. When a previous distinction must survive, you need eight. The controls enumerate all inputs for each displayed choice. The <a href="overlapping-lookups.pdf#page=8">group theorem</a> explains the lower bounds and all four optimal initial partitions.</p>
+ <h3>Some collisions persist at every length</h3>
+ <p>The four constant words force F, P, K and G into distinct groups in table 1. Repeated words give stronger tests. Try catalogue row 2 with groups FHLNQ, MPRS, DEIKVWY and ACGT numbered from zero. All periods three and four pass the test. Compare two longer repeats.</p>
+ <div class="instrument">
+  <div class="live"><button id="shift">Move both starts</button><button id="origin">Restore starts</button></div>
+  <div class="tracks" role="status" id="cycle">CTGAA → 02203<br>CAAAA → 02203</div>
+  <p id="period">Space 2 differs. Repeating both records hides the difference at any length.</p>
+ </div>
+ <p>Shift a disagreement to the proposed target. No group reader can resolve it. To test every width for any grouping, follow two rival spellings one letter at a time, keeping only steps giving equal replies. The two last letters of each spelling define one of 256 states. Cross out any state with no way in or out. Repeat. A surviving disagreement can be extended in both directions forever. <a href="overlapping-lookups.pdf#page=10">Inspect the graph proof and the 27 rows</a>.</p>
+ <p>These groups test the preservation of a letter. They do not establish chemical equivalence or explain the origin of the genetic code. <a href="src/lean/results.csv">Proof index</a> · <a href="#question">Return to serine</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>
