@@ -4,22 +4,22 @@ body,h1,h2,p {margin:0}
 body {font:16px/1.55 system-ui,sans-serif; overflow-wrap:anywhere}
 .skip {position:absolute; left:12px; top:-99px; background:white}
 .skip:focus {top:8px}
-:focus-visible {outline:3px solid #973f20; outline-offset:3px}
+:focus-visible {outline:3px solid #55369e; outline-offset:3px}
 section {padding:32px 0; border-bottom:1px solid var(--rule)}
 h2,.cap {font:normal 2rem/1.18 var(--serif)}
 p {max-width:72ch; margin:12px 0}
 .kicker {font-size:.78rem; color:var(--plum); font-weight:700; letter-spacing:.08em; text-transform:uppercase}
 .first-instrument {padding:clamp(14px,2vw,32px)}
 .first-instrument svg {width:100%; display:block}
-.first-instrument :focus-visible {outline-color:#fff8cc}
+.first-instrument :focus-visible {outline-color:#ebe6f8}
 .live {display:flex; align-items:center; gap:8px; flex-wrap:wrap}
 button,input {min-height:44px; max-width:100%; font:inherit; cursor:pointer}
-input {accent-color:#97dbff}
-button {background:transparent; color:inherit; border:1px solid #8cabb9; padding:6px 12px; border-radius:3px}
-button:hover {background:#355b72; color:white}
+input {accent-color:#d5c7f6}
+button {background:transparent; color:inherit; border:1px solid #9685bc; padding:6px 12px; border-radius:3px}
+button:hover {background:#55369e; color:white}
 #answer {font-variant-numeric:tabular-nums}
 @media print {
-  :root {--ink:#202737; --blue:#244d88; --plum:#71426e; --serif:Georgia,serif}
+  :root {--ink:#231f36; --blue:#55369e; --plum:#8a365c; --serif:Georgia,serif}
   header,.live,.skip,.paths-in {display:none!important}
   .first-instrument {break-inside:avoid; padding:0}
   .first-instrument svg {max-width:280px}
@@ -27,21 +27,21 @@ button:hover {background:#355b72; color:white}
 }
 .controls {align-items:end;gap:12px;margin:16px 0}
 .controls label {display:grid;min-width:0;gap:4px;font-size:.9rem;font-weight:600}
-.controls input,.controls select {max-width:100%;width:10rem;min-height:44px;font:inherit;background:white;color:#192b36;border:1px solid #7d9098;padding:6px}
+.controls input,.controls select {max-width:100%;width:10rem;min-height:44px;font:inherit;background:white;color:#231f36;border:1px solid #7b65af;padding:6px}
 .controls input[type=number] {width:6rem}
-.controls button {background:#184e70;color:white}
-.controls button:hover {background:#112f40}
-.readout {background:#eef4fa;border-left:4px solid #244d88;padding:10px 16px;max-width:100%;font-variant-numeric:tabular-nums}
+.controls button {background:#55369e;color:white}
+.controls button:hover {background:#231f36}
+.readout {background:#f6f4fc;border-left:4px solid #55369e;padding:10px 16px;max-width:100%;font-variant-numeric:tabular-nums}
 .table-scroll {max-width:100%;overflow-x:auto}
 @media screen {
- .table-scroll th:first-child {position:sticky;left:0;background:#eef4fa}
+ .table-scroll th:first-child {position:sticky;left:0;background:#f6f4fc}
 }
 .readout table {width:100%;border-collapse:collapse;white-space:nowrap}
-.readout td,.readout th {padding:5px;text-align:center;border-bottom:1px solid #a2b6c4}
+.readout td,.readout th {padding:5px;text-align:center;border-bottom:1px solid #a593ce}
 .readout th:first-child {text-align:left}
-.readout tr:nth-child(3) {color:#71426e}
+.readout tr:nth-child(3) {color:#8a365c}
 .readout tr:nth-child(4) {font-weight:bold}
-[role=alert],.wrong {color:#842f42;font-weight:bold}
+[role=alert],.wrong {color:#8a365c;font-weight:bold}
 #clue {min-height:4.8em}
 #tick {width:min(140px,100%)}
 #dial {max-width:420px;margin:auto}
@@ -49,8 +49,8 @@ button:hover {background:#355b72; color:white}
  .table-scroll {overflow:visible}
  .readout {font-size:9pt;overflow:visible;break-inside:avoid}
  .readout td,.readout th {padding:2px}
- #dial text {fill:#192b36}
- #dial rect {stroke:#192b36}
+ #dial text {fill:#231f36}
+ #dial rect {stroke:#231f36}
  #clue {min-height:0}
  h1,h2,.kicker {break-after:avoid}
 }
@@ -62,4 +62,13 @@ button:hover {background:#355b72; color:white}
   .lab-opening .first-instrument [fill="#fff" i] { fill:var(--ink) }
   .lab-opening .first-instrument [stroke="#97dbff" i] { stroke:var(--edge) }
   .lab-opening .first-instrument [stroke="#f3b6e0" i] { stroke:var(--plum) }
+}
+
+/* Inline figures and SVG attributes set by the live controls. */
+@media screen {
+  svg [fill="#97dbff" i] { fill:#d5c7f6 }
+  svg [stroke="#97dbff" i] { stroke:#d5c7f6 }
+  svg [fill="#f3b6e0" i] { fill:#eed2df }
+  svg [stroke="#f3b6e0" i] { stroke:#eed2df }
+  svg [fill="#fff" i] { fill:#ffffff }
 }

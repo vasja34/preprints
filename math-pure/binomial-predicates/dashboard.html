@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ajgzprX6YJy24di6ZHy5fCaiyhzFq6XEyaC91ryrvFc=' 'sha256-dMcb7Ry7cy6tXn1XglRUkFg3HpQ52v4SNIo5rqSe6BQ='; style-src 'sha256-BZI0aCNvtszUeypDlCff/c1NTcc+y4zys93+bqN1xog='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ajgzprX6YJy24di6ZHy5fCaiyhzFq6XEyaC91ryrvFc=' 'sha256-dMcb7Ry7cy6tXn1XglRUkFg3HpQ52v4SNIo5rqSe6BQ='; style-src 'sha256-rkbzQtfM+NWF853g3Gpfhf9MUbhy/92/hDqOebOvoHk='; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
 <title>One Yes-or-No Test That Splits Any Composite Number in an Absolute Shtuka · Reader Lab</title>
 <style>* {box-sizing:border-box}
@@ -13,57 +13,57 @@ body,h1,h2,p {margin:0}
 body {font:16px/1.55 system-ui,sans-serif; overflow-wrap:anywhere}
 .skip {position:absolute; left:12px; top:-99px; background:white}
 .skip:focus {top:8px}
-:focus-visible {outline:3px solid #973f20; outline-offset:3px}
+:focus-visible {outline:3px solid #55369e; outline-offset:3px}
 section {padding:32px 0; border-bottom:1px solid var(--rule)}
 h2,.cap {font:normal 2rem/1.18 var(--serif)}
 p {max-width:72ch; margin:12px 0}
 .kicker {font-size:.78rem; color:var(--plum); font-weight:700; letter-spacing:.08em; text-transform:uppercase}
 .first-instrument {padding:clamp(14px,2vw,32px)}
 .first-instrument svg {width:100%; display:block}
-.first-instrument :focus-visible {outline-color:#fff8cc}
+.first-instrument :focus-visible {outline-color:#ebe6f8}
 .live {display:flex; align-items:center; gap:8px; flex-wrap:wrap}
 button,input,select {min-height:44px; max-width:100%; font:inherit; cursor:pointer}
-input[type=range] {accent-color:#244d88}
-input[type=number] {width:6.2em; padding:6px 10px; border:1px solid #768f9e; border-radius:3px; background:#fffefb; color:var(--ink)}
-button {background:transparent; color:inherit; border:1px solid #8cabb9; padding:6px 12px; border-radius:3px}
-button:hover {background:#355b72}
+input[type=range] {accent-color:#55369e}
+input[type=number] {width:6.2em; padding:6px 10px; border:1px solid #7b65af; border-radius:3px; background:#fbfaf8; color:var(--ink)}
+button {background:transparent; color:inherit; border:1px solid #9685bc; padding:6px 12px; border-radius:3px}
+button:hover {background:#55369e}
 #answer {font-variant-numeric:tabular-nums}
 .ready .fallback {display:none}
-.box {padding:clamp(14px,2.4vw,28px); background:#fffefb; border:1px solid var(--rule); margin:20px 0; max-width:900px}
+.box {padding:clamp(14px,2.4vw,28px); background:#fbfaf8; border:1px solid var(--rule); margin:20px 0; max-width:900px}
 .plot {display:block; width:100%; max-width:680px; margin:0 auto 18px}
-select {border:1px solid #768f9e; color:var(--ink); background:#fffefb; border-radius:3px; padding:6px 10px}
-.box button {border-color:#74868d}
-.box button:hover,.box button[aria-pressed=true] {background:#244d88; color:white}
-.first-instrument button[aria-pressed=true] {background:#d5f2ee; color:#112f40}
+select {border:1px solid #7b65af; color:var(--ink); background:#fbfaf8; border-radius:3px; padding:6px 10px}
+.box button {border-color:#7b65af}
+.box button:hover,.box button[aria-pressed=true] {background:#55369e; color:white}
+.first-instrument button[aria-pressed=true] {background:#ebe6f8; color:#231f36}
 button:disabled {opacity:.52; cursor:default}
 .settings,.controls {margin:14px 0}
 label,output,summary {font-weight:650}
-summary {cursor:pointer; padding:10px 0; color:#244d88}
-.formula {font:normal clamp(1.18rem,2.1vw,1.58rem)/1.25 var(--serif); color:#244d88}
+summary {cursor:pointer; padding:10px 0; color:#55369e}
+.formula {font:normal clamp(1.18rem,2.1vw,1.58rem)/1.25 var(--serif); color:#55369e}
 #answer,.box {font-variant-numeric:tabular-nums}
-.result {border-left:3px solid var(--plum); padding:8px 12px; background:#f5ecf4}
-.warn {border-left:3px solid #842f42; padding:8px 12px; background:#fbe9ed; color:#4f1622}
+.result {border-left:3px solid var(--plum); padding:8px 12px; background:#f8e8ef}
+.warn {border-left:3px solid #8a365c; padding:8px 12px; background:#f8e8ef; color:#302343}
 .scroll {overflow:auto; max-height:24em}
 table {width:100%; border-collapse:collapse; text-align:right; white-space:nowrap}
-th,td {padding:8px 10px; border-bottom:1px solid #d6d3cd}
+th,td {padding:8px 10px; border-bottom:1px solid #c6bcdc}
 th {text-align:right}
 td.txt,th.txt {text-align:left}
-tr[aria-current=true] {background:#e4f0f0}
-tr.cliff {background:#fbe9ed}
+tr[aria-current=true] {background:#eae5f8}
+tr.cliff {background:#f8e8ef}
 @media(max-width:520px) {
   .box {padding:12px}
   .plot {margin-bottom:8px}
   input[type=range] {max-width:130px}
 }
 @media print {
-  :root {--ink:#202737; --blue:#244d88; --plum:#71426e; --serif:Georgia,serif}
+  :root {--ink:#231f36; --blue:#55369e; --plum:#8a365c; --serif:Georgia,serif}
   header,.rail,.fallback,.live,.skip,.paths-in {display:none!important}
   body {font:11pt/1.35 Georgia,serif; color:black}
   .first-instrument,.box {break-inside:avoid; padding:0; border:0}
   svg {max-height:185px}
   details {display:none}
   .first-instrument {color:black}
-  .first-instrument path,.first-instrument circle {stroke:#244d88}
+  .first-instrument path,.first-instrument circle {stroke:#55369e}
 }
 
 /* Paper and Indigo — opening figure, including its interactive states. */
@@ -72,18 +72,49 @@ tr.cliff {background:#fbe9ed}
   .lab-opening .first-instrument [fill="#5e2130" i] { fill:var(--lab-rose) }
   .lab-opening .first-instrument [fill="#97dbff" i] { fill:var(--edge) }
   .lab-opening .first-instrument [fill="#ff9ea8" i] { fill:var(--plum) }
-  .lab-opening .first-instrument [fill="#f6bd77" i] { fill:#885015 }
-  .lab-opening .first-instrument [stroke="#96b2bf" i] { stroke:#a79bc7 }
+  .lab-opening .first-instrument [fill="#f6bd77" i] { fill:#8a365c }
+  .lab-opening .first-instrument [stroke="#96b2bf" i] { stroke:#9685bc }
   .lab-opening .first-instrument [stroke="#f2a6b6" i] { stroke:var(--plum) }
   .lab-opening .first-instrument [stroke="#97dbff" i] { stroke:var(--edge) }
-  .lab-opening .first-instrument [stroke="#f6bd77" i] { stroke:#885015 }
+  .lab-opening .first-instrument [stroke="#f6bd77" i] { stroke:#8a365c }
+}
+
+/* Inline figures and SVG attributes set by the live controls. */
+@media screen {
+  svg [fill="#17384d" i] { fill:#231f36 }
+  svg [fill="#196e70" i] { fill:#4d529d }
+  svg [stroke="#196e70" i] { stroke:#4d529d }
+  svg [fill="#202737" i] { fill:#231f36 }
+  svg [stroke="#202737" i] { stroke:#231f36 }
+  svg [fill="#244d88" i] { fill:#55369e }
+  svg [stroke="#244d88" i] { stroke:#55369e }
+  svg [fill="#5e2130" i] { fill:#662440 }
+  svg [fill="#65788f" i] { fill:#5b556e }
+  svg [stroke="#65788f" i] { stroke:#5b556e }
+  svg [fill="#71426e" i] { fill:#8a365c }
+  svg [stroke="#71426e" i] { stroke:#8a365c }
+  svg [fill="#842f42" i] { fill:#8a365c }
+  svg [stroke="#842f42" i] { stroke:#8a365c }
+  svg [stroke="#96b2bf" i] { stroke:#a593ce }
+  svg [fill="#97dbff" i] { fill:#dfd6f5 }
+  svg [stroke="#97dbff" i] { stroke:#dfd6f5 }
+  svg [fill="#eef4fa" i] { fill:#f6f4fc }
+  svg [stroke="#eef4fa" i] { stroke:#f6f4fc }
+  svg [stroke="#f2a6b6" i] { stroke:#eed2df }
+  svg [fill="#f5ecf4" i] { fill:#f8e8ef }
+  svg [stroke="#f5ecf4" i] { stroke:#f8e8ef }
+  svg [fill="#f6bd77" i] { fill:#bc82a0 }
+  svg [stroke="#f6bd77" i] { stroke:#bc82a0 }
+  svg [fill="#fbe9ed" i] { fill:#f8e8ef }
+  svg [stroke="#fbe9ed" i] { stroke:#f8e8ef }
+  svg [fill="#ff9ea8" i] { fill:#c67999 }
 }
 /* The masthead and the right-hand index share a baseline. Keep a readable
    index in the space reserved for it, even at high magnification. */
 @media screen {
   :root {
-    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
-    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --paper:#fbfaf8; --white:#fff; --ink:#231f36; --mute:#5b556e;
+    --blue:#55369e; --plum:#55369e; --violet:#55369e; --muted:#5b556e; --rule:#d9d3e6;
     --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
     --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
     --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
@@ -117,7 +148,7 @@ tr.cliff {background:#fbe9ed}
     font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
   }
   .rail a:first-of-type { margin-top:16px }
-  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a[aria-current] { border-color:var(--blue); background:#eae5f8; color:var(--blue); text-shadow:.35px 0 currentColor }
   .rail a:hover { color:var(--blue); text-decoration:underline }
   .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
   .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
@@ -127,7 +158,7 @@ tr.cliff {background:#fbe9ed}
   [id] { scroll-margin-top:18px }
   .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:start; padding:0 0 12px }
   .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
-  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38304f }
   .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
   .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
   .paths-in a { padding:5px 0 }
@@ -167,11 +198,11 @@ tr.cliff {background:#fbe9ed}
   .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
   .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
   .rail { scroll-padding-top:46px }
-  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #9685bc; border-radius:3px }
   .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
   .rail.expanded {
     width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
-    box-shadow:0 4px 18px #20273724; background:var(--white)
+    box-shadow:0 4px 18px #231f3624; background:var(--white)
   }
   .rail.expanded a { justify-content:start; padding-left:8px }
   .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
@@ -219,11 +250,11 @@ tr.cliff {background:#fbe9ed}
   }
   .lab-opening .opening-copy > h1 { margin-top:0; text-box:trim-start cap alphabetic }
   .lab-opening .first-instrument {
-    --instrument:#f8f7fc; --edge:#55369e; --ink:#221e35; --mute:#58526a;
-    --blue:#55369e; --plum:#88374c; --rule:#c8c0de;
-    --lab-soft:#e9e4f5; --lab-rose:#f6e7e9;
+    --instrument:#f6f4fc; --edge:#55369e; --ink:#231f36; --mute:#5b556e;
+    --blue:#55369e; --plum:#8a365c; --rule:#c6bcdc;
+    --lab-soft:#e5def8; --lab-rose:#f8e8ef;
     background:var(--instrument); color:var(--ink); border-top:4px solid var(--edge);
-    color-scheme:light; box-shadow:inset 0 0 0 1px #e2dfee; min-width:0
+    color-scheme:light; box-shadow:inset 0 0 0 1px #ded8ec; min-width:0
   }
   .lab-opening .first-instrument :is(.caption,.cap,.strap,.eyebrow,output,strong) { color:var(--edge) }
   .lab-opening .first-instrument :is(label,.cap small,.cap span:last-child,.hint,.tiny) { color:var(--mute) }
@@ -231,13 +262,13 @@ tr.cliff {background:#fbe9ed}
   .lab-opening .first-instrument :is(.warning,.error) { color:var(--plum) }
   .lab-opening .first-instrument input { accent-color:var(--edge) }
   .lab-opening .first-instrument :is(button,select,option) {
-    background:#fff; color:#38216d; border-color:#b7add4
+    background:#ffffff; color:#38304f; border-color:#c6bcdc
   }
-  .lab-opening .first-instrument button:enabled:hover { background:#ebe6f8; color:#38216d; border-color:var(--edge) }
+  .lab-opening .first-instrument button:enabled:hover { background:#eae5f8; color:#38304f; border-color:var(--edge) }
   .lab-opening .first-instrument button[aria-pressed=true],
-  .lab-opening .first-instrument button:enabled:active { background:var(--edge); color:#fff; border-color:var(--edge) }
+  .lab-opening .first-instrument button:enabled:active { background:var(--edge); color:#ffffff; border-color:var(--edge) }
   .lab-opening .first-instrument :focus-visible { outline:2px solid var(--edge); outline-offset:2px }
-  .lab-opening .first-instrument ::selection { background:#ded3fa; color:var(--ink) }
+  .lab-opening .first-instrument ::selection { background:#d7ccf5; color:var(--ink) }
 }
 @media screen and (min-width:1111px) {
   /* The single full-width eyebrow precedes two top-aligned columns.
@@ -279,6 +310,31 @@ tr.cliff {background:#fbe9ed}
   .mast nav:has(a:nth-child(4)) { display:grid; grid-template-columns:1fr 1fr; gap:0 8px }
   .mast nav:has(a:nth-child(4)) a:nth-child(even) { text-align:right }
 }
+/* Paper and Indigo throughout the experiments and their live controls. */
+@media screen {
+  ::selection{color:#231f36;background:#ded4f7}
+  :focus-visible{outline-color:#55369e}
+  input,select,button,progress{accent-color:#55369e}
+  input[type=range]{accent-color:#55369e;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{accent-color:#55369e}
+  input[type=range]::-moz-range-thumb{background:#55369e;border:2px solid white;box-shadow:0 0 0 1px #55369e}
+  input[type=range]::-moz-range-progress{background:#55369e}
+  input[type=range]::-moz-range-track{background:#ded8ec}
+  .mast .brand span,.rail-title,.rail a span,.kicker,main output,.adjust label output,main label output,.sliderbox output{color:#55369e}
+  .rail a[aria-current]{background:#eee9fb;color:#452a8b;border-color:#55369e}
+  .rail a:hover{color:#452a8b;background:#f4f1fc}
+  .rail .reset,main button,main select,main input:is([type=text],[type=number],:not([type])){background-color:white;color:#43277d;border-color:#a596c9}
+  main select{border:1px solid #a596c9}
+  .rail button:enabled:hover,main button:enabled:hover{background:#eee8fc;color:#38216d;border-color:#55369e}
+  main button:is([aria-pressed=true],[aria-selected=true],.active,.selected),main button:is([aria-pressed=true],[aria-selected=true]):enabled:hover,main button:enabled:active{background:#55369e;color:white;border-color:#55369e}
+  main .note{background:#f1eefb;border-color:#6243ab;color:#231f36}
+  main .note strong,main .note b{color:#3d286d}
+  main .adjust label,main .sliderbox label{color:#302647}
+  main a, .mast nav a{color:#55369e}
+  main a:hover, .mast nav a:hover{color:#37196f}
+  main table :is(th,td){border-color:#d9d3e6}
+  main :is(.error,.warning,.warn){color:#8a365c}
+}
 @media (forced-colors:active) {
   .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
 }
@@ -289,7 +345,7 @@ tr.cliff {background:#fbe9ed}
 <a class="skip" href="#question">Skip to the question</a>
 <header>
  <div class="mast frame">
-  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#55369e"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#8a365c"/><path d="M20 3v34" stroke="#55369e"/></g><circle cx="34" cy="10" r="3.4" fill="#8a365c"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
   <nav aria-label="Reading"><a href="binomial-predicates-companion.pdf">Companion <span>PDF</span></a>
    <a href="binomial-predicates.pdf">Research <span>PDF</span></a>
    <a href="README.md">Reproduce</a></nav>

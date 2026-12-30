@@ -13,7 +13,7 @@
 <a class="skip" href="#question">Skip to the question</a>
 <header>
  <div class="mast frame">
-  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#55369e"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#8a365c"/><path d="M20 3v34" stroke="#55369e"/></g><circle cx="34" cy="10" r="3.4" fill="#8a365c"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
   <nav aria-label="Reading"><a href="hidden-runs-companion.pdf">Companion <span>PDF</span></a>
    <a href="hidden-runs.pdf">Research <span>PDF</span></a>
    <a href="README.md">Reproduce</a></nav>
@@ -52,7 +52,7 @@
 <g transform="translate(0 81)"><text x="55" y="6" font-size="17">Word 0</text><path d="M133 0h186" stroke="#6e7d83" stroke-width="2.5"/><g transform="translate(133 0)"><circle r="19" fill="#126f64"/><text fill="#fff" font-weight="650" y="6" font-size="17">10</text></g><g transform="translate(195 0)"><circle r="19" fill="#126f64"/><text fill="#fff" font-weight="650" y="6" font-size="17">7</text></g><g transform="translate(319 0)"><circle r="19" fill="#126f64"/><text fill="#fff" font-weight="650" y="6" font-size="17">7</text></g></g><g transform="translate(0 135)"><text x="55" y="6" font-size="17">Word 1</text><path d="M195 0h186" stroke="#6e7d83" stroke-width="2.5"/><g transform="translate(195 0)"><circle r="19" fill="#126f64"/><text fill="#fff" font-weight="650" y="6" font-size="17">10</text></g><g transform="translate(257 0)"><circle r="19" fill="#677384"/><text fill="#fff" font-weight="650" y="6" font-size="17">7</text></g><g transform="translate(381 0)"><circle r="19" fill="#677384"/><text fill="#fff" font-weight="650" y="6" font-size="17">7</text></g></g><g transform="translate(0 189)"><text x="55" y="6" font-size="17">Word 2</text><path d="M257 0h186" stroke="#6e7d83" stroke-width="2.5"/><g transform="translate(257 0)"><circle r="19" fill="#677384"/><text fill="#fff" font-weight="650" y="6" font-size="17">10</text></g><g transform="translate(319 0)"><circle r="19" fill="#126f64"/><text fill="#fff" font-weight="650" y="6" font-size="17">7</text></g><g transform="translate(443 0)"><circle r="19" fill="#677384"/><text fill="#fff" font-weight="650" y="6" font-size="17">7</text></g></g>
 <text x="250" y="252" font-size="17">Only word 0 has all three reports selected</text>
 </g></svg>
-  <p>Numbers inside a report count bits. A row is a word. A column is a date. Green columns are observed.</p></div>
+  <p>Numbers inside a report count bits. A row is a word. A column is a date. Outlined columns are observed.</p></div>
  </div>
 </section>
 <section id="wordtest" tabindex="-1">
@@ -66,7 +66,7 @@
 </section>
 <section id="calendar" tabindex="-1">
  <h2>Build an observation calendar</h2>
- <p>Toggle any of eight dates. A filled dot means the report is observed. A green line joins all reports of a complete word. Only the five origins that could be complete are drawn. Other incoming reports still contribute to the price.</p>
+ <p>Toggle any of eight dates. A filled dot means the report is observed. A solid line joins all reports of a complete word. Only the five origins that could be complete are drawn. Other incoming reports still contribute to the price.</p>
  <div class="live adjust">
   <div class="days"><button id="day0" type="button" aria-pressed="true">Day 0<span></span></button><button id="day1" type="button" aria-pressed="true">Day 1<span></span></button><button id="day2" type="button" aria-pressed="false">Day 2<span></span></button><button id="day3" type="button" aria-pressed="true">Day 3<span></span></button><button id="day4" type="button" aria-pressed="false">Day 4<span></span></button><button id="day5" type="button" aria-pressed="false">Day 5<span></span></button><button id="day6" type="button" aria-pressed="false">Day 6<span></span></button><button id="day7" type="button" aria-pressed="false">Day 7<span></span></button></div>
   <div class="presets"><button type="button" id="early">0, 1, 2</button> <button type="button" id="moved">0, 1, 3</button> <button type="button" id="reversed">0, 2, 3</button> <button type="button" id="overlap">Two full words</button> <button type="button" id="all">All dates</button> <button type="button" id="empty">Clear dates</button></div>

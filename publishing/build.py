@@ -70,7 +70,7 @@ def abstract(page):
 
 
 def pdf_edition(source, expected):
-    """Accept only the deposit itself or its reviewed, append-only link update."""
+    """Accept only the deposit itself or its reviewed, append-only reading copy."""
     if not expected:
         return 'unpinned'
     data = source.read_bytes()
@@ -249,7 +249,7 @@ def paper(p, target):
 <pre>{esc(entry)}</pre><a download href="citation.bib">Download BibTeX ↓</a></details>'''
     note = ''
     if p['doi'] and p['edition'] == 'linked':
-        note = '<small>The DOI identifies the archived version. This PDF adds project links after the references.</small>'
+        note = '<small>The DOI identifies the archived version. This reading copy uses indigo accents and adds project links after the references.</small>'
     content = f'''<article>
 <a class="back" href="../../">← All preprints</a>
 <div class="label">{esc(p['area'])} &nbsp; / &nbsp; {date:%d %B %Y}</div>

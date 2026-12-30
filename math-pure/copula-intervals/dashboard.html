@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Dre5kxb3afPzWlkSB3V2h70fZJXgvGJTIIknHyRS4rg=' 'sha256-Y/Malp9Z2TXhkQY00SM9Y3KjyxXGLFVz7BnOSWJdZ2A='; style-src 'sha256-QQBYInT2UwlnsYUCXH6u565z89ATUu6iXXE97bJ4054='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Dre5kxb3afPzWlkSB3V2h70fZJXgvGJTIIknHyRS4rg=' 'sha256-Y/Malp9Z2TXhkQY00SM9Y3KjyxXGLFVz7BnOSWJdZ2A='; style-src 'sha256-iNIVlAs2uTyA3q5JE8WvlYcTiJvTY9pc5cAK+HtmDbA='; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
 <title>Seven Rooks and a Half-Integer Obstruction · Reader Lab</title>
 <style>* {box-sizing:border-box}
@@ -13,60 +13,60 @@ body,h1,h2,h3,p {margin:0}
 body {font:16px/1.55 system-ui,sans-serif; overflow-wrap:anywhere}
 .skip {position:absolute; left:12px; top:-99px; background:white}
 .skip:focus {top:8px}
-:focus-visible {outline:3px solid #903f1c; outline-offset:3px}
+:focus-visible {outline:3px solid #8a365c; outline-offset:3px}
 section {padding:32px 0; border-bottom:1px solid var(--rule)}
 h2 {font:normal clamp(1.72rem,3.1vw,2.5rem)/1.1 var(--serif); letter-spacing:-.022em}
 h3,.cap {font:normal 1.48rem/1.2 var(--serif)}
 p {max-width:72ch; margin:12px 0}
 .kicker,.eyebrow {font-size:.78rem; color:var(--plum); font-weight:700; letter-spacing:.08em; text-transform:uppercase}
 .first-instrument {padding:clamp(14px,2vw,30px)}
-.first-instrument :focus-visible {outline-color:#fff8cc}
+.first-instrument :focus-visible {outline-color:#ebe6f8}
 .live,.actions {display:flex; align-items:center; gap:9px; flex-wrap:wrap}
 .controls {margin:1em 0}
 button,input,select {min-height:44px; max-width:100%; font:inherit; cursor:pointer; min-width:0}
-input,select {background:white; padding:5px 7px; color:#192b36; border:1px solid #71808b; border-radius:3px}
+input,select {background:white; padding:5px 7px; color:#231f36; border:1px solid #7b65af; border-radius:3px}
 input {width:7em; cursor:text; font-variant-numeric:tabular-nums}
 input[type="number"] {width:4.5em}
 label {max-width:100%; display:flex; flex-direction:column; gap:3px; font-size:.93rem; font-weight:550}
-button {background:transparent; color:inherit; border:1px solid #627d8a; padding:6px 11px; border-radius:3px}
-button:hover,button[aria-pressed=true] {background:#244d88; color:white}
-.first-instrument button {border-color:#9abdc7}
-.first-instrument button:hover {background:#355b72}
-.first-instrument .primary {background:#ace1cd; border-color:#ace1cd; color:#112f40; font-weight:650}
+button {background:transparent; color:inherit; border:1px solid #59506a; padding:6px 11px; border-radius:3px}
+button:hover,button[aria-pressed=true] {background:#55369e; color:white}
+.first-instrument button {border-color:#a593ce}
+.first-instrument button:hover {background:#55369e}
+.first-instrument .primary {background:#c9bbec; border-color:#c9bbec; color:#231f36; font-weight:650}
 .first-instrument .primary:hover {background:white}
 svg.figure {display:block; max-width:100%; width:100%; margin:12px auto; max-height:315px}
 figure {margin:0}
-.graphic {color:#192b36; margin:8px 0; max-width:370px}
+.graphic {color:#231f36; margin:8px 0; max-width:370px}
 .reading,.output {font-variant-numeric:tabular-nums; line-height:1.5}
-.output {font-size:1.1em; border-top:1px solid #8cafbd; padding-top:11px; margin-bottom:0}
-.reading {padding:12px 16px; margin:16px 0 12px; border-left:4px solid #196e70; background:#eaf4f1}
-.reading[data-error=true] {border-color:#973f20; background:#f7e9df}
+.output {font-size:1.1em; border-top:1px solid #a593ce; padding-top:11px; margin-bottom:0}
+.reading {padding:12px 16px; margin:16px 0 12px; border-left:4px solid #4d529d; background:#ebe6f8}
+.reading[data-error=true] {border-color:#55369e; background:#f5e4ec}
 .proof {max-width:70ch; font:normal 1.23rem/1.45 var(--serif)}
 .layout {display:grid; grid-template-columns: minmax(0,1.17fr) minmax(0,1fr); align-items:start; gap:5%}
-.inset {background:#f0eee8; padding:clamp(12px,1.6vw,22px); margin:14px 0}
+.inset {background:#ebe6f8; padding:clamp(12px,1.6vw,22px); margin:14px 0}
 .inset p:last-child {margin-bottom:0}
-.fallback {padding:10px 0; border-block:1px solid #71426e}
-code {color:#71426e; white-space:normal; font-size:.97em}
-.first-instrument code {color:#ffcdf4}
+.fallback {padding:10px 0; border-block:1px solid #8a365c}
+code {color:#8a365c; white-space:normal; font-size:.97em}
+.first-instrument code {color:#f5e4ec}
 .legend {font-size:.88rem}
-.first-instrument .legend {color:#c6e1e6}
+.first-instrument .legend {color:#dfd6f5}
 .dest {font-size:.9rem}
 footer {padding:8px 0 22px; font-size:.88rem}
 @media(max-width:1030px){.layout {display:block}.graphic {margin-inline:auto}}
 @media print {
-  :root {--ink:#192b36; --blue:#244d88; --plum:#71426e; --serif:Georgia,serif}
+  :root {--ink:#231f36; --blue:#55369e; --plum:#8a365c; --serif:Georgia,serif}
   header,.live,.skip,.paths-in {display:none!important}
   section {padding:10pt 0}
   .layout {display:block}
   p {max-width:none}
   .first-instrument,.graphic,.reading {break-inside:avoid; padding:4pt 0}
-  .first-instrument code,.first-instrument .legend {color:#192b36}
+  .first-instrument code,.first-instrument .legend {color:#231f36}
   svg.figure {max-width:290px; max-height:185px}
-  .first-instrument svg {background:#112f40!important; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  .first-instrument svg {background:#231f36!important; print-color-adjust:exact; -webkit-print-color-adjust:exact}
   h1,h2,h3 {break-after:avoid}
   body {font:11pt/1.35 Georgia,serif}
   .reading {border:0}
-  a {color:#244d88}
+  a {color:#55369e}
 }
 
 /* Paper and Indigo — opening figure, including its interactive states. */
@@ -74,16 +74,44 @@ footer {padding:8px 0 22px; font-size:.88rem}
   .lab-opening .first-instrument [fill="#bce3f8" i] { fill:var(--edge) }
   .lab-opening .first-instrument [fill="#f5b6de" i] { fill:var(--plum) }
   .lab-opening .first-instrument [fill="#fcfaf4" i] { fill:var(--ink) }
-  .lab-opening .first-instrument [stroke="#83a5b4" i] { stroke:#a79bc7 }
+  .lab-opening .first-instrument [stroke="#83a5b4" i] { stroke:#9685bc }
   .lab-opening .first-instrument :is([stroke="#bce3f8" i], [stroke="#a9ecd2" i]) { stroke:var(--edge) }
   .lab-opening .first-instrument [stroke="#f5b6de" i] { stroke:var(--plum) }
+}
+
+/* Inline figures and SVG attributes set by the live controls. */
+@media screen {
+  svg [fill="#192b36" i] { fill:#231f36 }
+  svg [stroke="#192b36" i] { stroke:#231f36 }
+  svg [fill="#196e70" i] { fill:#4d529d }
+  svg [stroke="#196e70" i] { stroke:#4d529d }
+  svg [fill="#244d88" i] { fill:#55369e }
+  svg [stroke="#244d88" i] { stroke:#55369e }
+  svg [fill="#71426e" i] { fill:#8a365c }
+  svg [stroke="#71426e" i] { stroke:#8a365c }
+  svg [fill="#809099" i] { fill:#605678 }
+  svg [stroke="#809099" i] { stroke:#605678 }
+  svg [fill="#83a5b4" i] { fill:#9685bc }
+  svg [stroke="#83a5b4" i] { stroke:#9685bc }
+  svg [fill="#a9ecd2" i] { fill:#e2e4f7 }
+  svg [stroke="#a9ecd2" i] { stroke:#e2e4f7 }
+  svg [fill="#bce3f8" i] { fill:#e5def8 }
+  svg [stroke="#bce3f8" i] { stroke:#e5def8 }
+  svg [fill="#f5b6de" i] { fill:#f8e8ef }
+  svg [stroke="#f5b6de" i] { stroke:#f8e8ef }
+  svg [fill="#faeaf5" i] { fill:#f9f0f5 }
+  svg [stroke="#faeaf5" i] { stroke:#f9f0f5 }
+  svg [fill="#fcfaf4" i] { fill:#f6f4fc }
+  svg [stroke="#fcfaf4" i] { stroke:#f6f4fc }
+  svg [fill="#fffefb" i] { fill:#fbfaf8 }
+  svg [stroke="#fffefb" i] { stroke:#fbfaf8 }
 }
 /* The masthead and the right-hand index share a baseline. Keep a readable
    index in the space reserved for it, even at high magnification. */
 @media screen {
   :root {
-    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
-    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --paper:#fbfaf8; --white:#fff; --ink:#231f36; --mute:#5b556e;
+    --blue:#55369e; --plum:#55369e; --violet:#55369e; --muted:#5b556e; --rule:#d9d3e6;
     --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
     --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
     --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
@@ -117,7 +145,7 @@ footer {padding:8px 0 22px; font-size:.88rem}
     font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
   }
   .rail a:first-of-type { margin-top:16px }
-  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a[aria-current] { border-color:var(--blue); background:#eae5f8; color:var(--blue); text-shadow:.35px 0 currentColor }
   .rail a:hover { color:var(--blue); text-decoration:underline }
   .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
   .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
@@ -127,7 +155,7 @@ footer {padding:8px 0 22px; font-size:.88rem}
   [id] { scroll-margin-top:18px }
   .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:start; padding:0 0 12px }
   .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
-  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38304f }
   .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
   .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
   .paths-in a { padding:5px 0 }
@@ -167,11 +195,11 @@ footer {padding:8px 0 22px; font-size:.88rem}
   .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
   .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
   .rail { scroll-padding-top:46px }
-  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #9685bc; border-radius:3px }
   .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
   .rail.expanded {
     width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
-    box-shadow:0 4px 18px #20273724; background:var(--white)
+    box-shadow:0 4px 18px #231f3624; background:var(--white)
   }
   .rail.expanded a { justify-content:start; padding-left:8px }
   .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
@@ -219,11 +247,11 @@ footer {padding:8px 0 22px; font-size:.88rem}
   }
   .lab-opening .opening-copy > h1 { margin-top:0; text-box:trim-start cap alphabetic }
   .lab-opening .first-instrument {
-    --instrument:#f8f7fc; --edge:#55369e; --ink:#221e35; --mute:#58526a;
-    --blue:#55369e; --plum:#88374c; --rule:#c8c0de;
-    --lab-soft:#e9e4f5; --lab-rose:#f6e7e9;
+    --instrument:#f6f4fc; --edge:#55369e; --ink:#231f36; --mute:#5b556e;
+    --blue:#55369e; --plum:#8a365c; --rule:#c6bcdc;
+    --lab-soft:#e5def8; --lab-rose:#f8e8ef;
     background:var(--instrument); color:var(--ink); border-top:4px solid var(--edge);
-    color-scheme:light; box-shadow:inset 0 0 0 1px #e2dfee; min-width:0
+    color-scheme:light; box-shadow:inset 0 0 0 1px #ded8ec; min-width:0
   }
   .lab-opening .first-instrument :is(.caption,.cap,.strap,.eyebrow,output,strong) { color:var(--edge) }
   .lab-opening .first-instrument :is(label,.cap small,.cap span:last-child,.hint,.tiny) { color:var(--mute) }
@@ -231,13 +259,13 @@ footer {padding:8px 0 22px; font-size:.88rem}
   .lab-opening .first-instrument :is(.warning,.error) { color:var(--plum) }
   .lab-opening .first-instrument input { accent-color:var(--edge) }
   .lab-opening .first-instrument :is(button,select,option) {
-    background:#fff; color:#38216d; border-color:#b7add4
+    background:#ffffff; color:#38304f; border-color:#c6bcdc
   }
-  .lab-opening .first-instrument button:enabled:hover { background:#ebe6f8; color:#38216d; border-color:var(--edge) }
+  .lab-opening .first-instrument button:enabled:hover { background:#eae5f8; color:#38304f; border-color:var(--edge) }
   .lab-opening .first-instrument button[aria-pressed=true],
-  .lab-opening .first-instrument button:enabled:active { background:var(--edge); color:#fff; border-color:var(--edge) }
+  .lab-opening .first-instrument button:enabled:active { background:var(--edge); color:#ffffff; border-color:var(--edge) }
   .lab-opening .first-instrument :focus-visible { outline:2px solid var(--edge); outline-offset:2px }
-  .lab-opening .first-instrument ::selection { background:#ded3fa; color:var(--ink) }
+  .lab-opening .first-instrument ::selection { background:#d7ccf5; color:var(--ink) }
 }
 @media screen and (min-width:1111px) {
   /* The single full-width eyebrow precedes two top-aligned columns.
@@ -279,6 +307,31 @@ footer {padding:8px 0 22px; font-size:.88rem}
   .mast nav:has(a:nth-child(4)) { display:grid; grid-template-columns:1fr 1fr; gap:0 8px }
   .mast nav:has(a:nth-child(4)) a:nth-child(even) { text-align:right }
 }
+/* Paper and Indigo throughout the experiments and their live controls. */
+@media screen {
+  ::selection{color:#231f36;background:#ded4f7}
+  :focus-visible{outline-color:#55369e}
+  input,select,button,progress{accent-color:#55369e}
+  input[type=range]{accent-color:#55369e;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{accent-color:#55369e}
+  input[type=range]::-moz-range-thumb{background:#55369e;border:2px solid white;box-shadow:0 0 0 1px #55369e}
+  input[type=range]::-moz-range-progress{background:#55369e}
+  input[type=range]::-moz-range-track{background:#ded8ec}
+  .mast .brand span,.rail-title,.rail a span,.kicker,main output,.adjust label output,main label output,.sliderbox output{color:#55369e}
+  .rail a[aria-current]{background:#eee9fb;color:#452a8b;border-color:#55369e}
+  .rail a:hover{color:#452a8b;background:#f4f1fc}
+  .rail .reset,main button,main select,main input:is([type=text],[type=number],:not([type])){background-color:white;color:#43277d;border-color:#a596c9}
+  main select{border:1px solid #a596c9}
+  .rail button:enabled:hover,main button:enabled:hover{background:#eee8fc;color:#38216d;border-color:#55369e}
+  main button:is([aria-pressed=true],[aria-selected=true],.active,.selected),main button:is([aria-pressed=true],[aria-selected=true]):enabled:hover,main button:enabled:active{background:#55369e;color:white;border-color:#55369e}
+  main .note{background:#f1eefb;border-color:#6243ab;color:#231f36}
+  main .note strong,main .note b{color:#3d286d}
+  main .adjust label,main .sliderbox label{color:#302647}
+  main a, .mast nav a{color:#55369e}
+  main a:hover, .mast nav a:hover{color:#37196f}
+  main table :is(th,td){border-color:#d9d3e6}
+  main :is(.error,.warning,.warn){color:#8a365c}
+}
 @media (forced-colors:active) {
   .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
 }
@@ -289,7 +342,7 @@ footer {padding:8px 0 22px; font-size:.88rem}
 <a class="skip" href="#question">Skip to the question</a>
 <header>
  <div class="mast frame">
-  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#55369e"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#8a365c"/><path d="M20 3v34" stroke="#55369e"/></g><circle cx="34" cy="10" r="3.4" fill="#8a365c"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
   <nav aria-label="Reading"><a href="copula-intervals-companion.pdf">Companion <span>PDF</span></a>
    <a href="copula-intervals.pdf">Research <span>PDF</span></a>
    <a href="README.md">Reproduce</a></nav>
@@ -346,7 +399,7 @@ footer {padding:8px 0 22px; font-size:.88rem}
   <p id="failures">At 34 the word has 3, above 2. At 52 it has 1, below 2.</p>
  </div><div>
   <div class="graphic"><svg class="figure" id="repairBoard" viewBox="0 0 294 292" role="img" aria-label="Prefix counts for 4137526. 34 gives 3 above 2. 52 gives 1 below 2."><text x="49" y="18" fill="#196e70" text-anchor="middle" font-size="14">1</text><text x="12" y="54" fill="#196e70" text-anchor="middle" font-size="14">1</text><text x="86" y="18" fill="#196e70" text-anchor="middle" font-size="14">2</text><text x="12" y="91" fill="#196e70" text-anchor="middle" font-size="14">2</text><text x="123" y="18" fill="#196e70" text-anchor="middle" font-size="14">3</text><text x="12" y="128" fill="#196e70" text-anchor="middle" font-size="14">3</text><text x="160" y="18" fill="#196e70" text-anchor="middle" font-size="14">4</text><text x="12" y="165" fill="#196e70" text-anchor="middle" font-size="14">4</text><text x="197" y="18" fill="#196e70" text-anchor="middle" font-size="14">5</text><text x="12" y="202" fill="#196e70" text-anchor="middle" font-size="14">5</text><text x="234" y="18" fill="#196e70" text-anchor="middle" font-size="14">6</text><text x="12" y="239" fill="#196e70" text-anchor="middle" font-size="14">6</text><text x="271" y="18" fill="#196e70" text-anchor="middle" font-size="14">7</text><text x="12" y="276" fill="#196e70" text-anchor="middle" font-size="14">7</text><text x="49" y="54" fill="#192b36" text-anchor="middle" font-size="14">0</text><text x="86" y="54" fill="#192b36" text-anchor="middle" font-size="14">0</text><text x="123" y="54" fill="#192b36" text-anchor="middle" font-size="14">0</text><text x="160" y="54" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="197" y="54" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="234" y="54" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="271" y="54" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="49" y="91" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="86" y="91" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="123" y="91" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="160" y="91" fill="#192b36" text-anchor="middle" font-size="14">2</text><text x="197" y="91" fill="#192b36" text-anchor="middle" font-size="14">2</text><text x="234" y="91" fill="#192b36" text-anchor="middle" font-size="14">2</text><text x="271" y="91" fill="#192b36" text-anchor="middle" font-size="14">2</text><text x="49" y="128" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="86" y="128" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="123" y="128" fill="#192b36" text-anchor="middle" font-size="14">2</text><rect x="148" y="111" width="24" height="24" stroke="#71426e" fill="#faeaf5" stroke-width="2"></rect><text x="160" y="128" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="197" y="128" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="234" y="128" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="271" y="128" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="49" y="165" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="86" y="165" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="123" y="165" fill="#192b36" text-anchor="middle" font-size="14">2</text><text x="160" y="165" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="197" y="165" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="234" y="165" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="271" y="165" fill="#192b36" text-anchor="middle" font-size="14">4</text><text x="49" y="202" fill="#192b36" text-anchor="middle" font-size="14">1</text><rect x="74" y="185" width="24" height="24" stroke="#71426e" fill="#faeaf5" stroke-width="2"></rect><text x="86" y="202" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="123" y="202" fill="#192b36" text-anchor="middle" font-size="14">2</text><text x="160" y="202" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="197" y="202" fill="#192b36" text-anchor="middle" font-size="14">4</text><text x="234" y="202" fill="#192b36" text-anchor="middle" font-size="14">4</text><text x="271" y="202" fill="#192b36" text-anchor="middle" font-size="14">5</text><text x="49" y="239" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="86" y="239" fill="#192b36" text-anchor="middle" font-size="14">2</text><text x="123" y="239" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="160" y="239" fill="#192b36" text-anchor="middle" font-size="14">4</text><text x="197" y="239" fill="#192b36" text-anchor="middle" font-size="14">5</text><text x="234" y="239" fill="#192b36" text-anchor="middle" font-size="14">5</text><text x="271" y="239" fill="#192b36" text-anchor="middle" font-size="14">6</text><text x="49" y="276" fill="#192b36" text-anchor="middle" font-size="14">1</text><text x="86" y="276" fill="#192b36" text-anchor="middle" font-size="14">2</text><text x="123" y="276" fill="#192b36" text-anchor="middle" font-size="14">3</text><text x="160" y="276" fill="#192b36" text-anchor="middle" font-size="14">4</text><text x="197" y="276" fill="#192b36" text-anchor="middle" font-size="14">5</text><text x="234" y="276" fill="#192b36" text-anchor="middle" font-size="14">6</text><text x="271" y="276" fill="#192b36" text-anchor="middle" font-size="14">7</text></svg></div>
-  <p class="legend">The top-left cell is 11. Each entry is the sample word’s prefix count. A plum square marks a failed comparison. A teal ring marks a changed bound.</p>
+  <p class="legend">The top-left cell is 11. Each entry is the sample word’s prefix count. A plum square marks a failed comparison. A ring marks a changed bound.</p>
  </div></div>
  <p>For +34 alone, 4137526 still fails at 52. In fact any placement satisfies F(34) + F(52) ≤ F(54) + F(32) = 4 under the remaining bounds. It cannot raise F(34) to three while keeping F(52) at two. Allow +34 and −52 together and the word works. A single change at +11 also works, with 1536274.</p>
  <p class="dest"><a href="copula-intervals.pdf#page=5">All sixteen repairs</a> · <a href="copula-intervals-companion.pdf#page=3">Trace the swap</a></p>

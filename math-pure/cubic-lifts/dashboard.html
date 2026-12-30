@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NF+WKsigGZoKWqiEzB6AqDTH6pvU6UP36jMHi7vMiTQ=' 'sha256-MwLAdQboCAitSdTzyZd+5pc8C0QvVKXVcvdiitk1a2g='; style-src 'sha256-lKsbCaqZdFXWJ4H6VZN0Mgq4LcaX6ZD2wLZPYLxBcAs='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NF+WKsigGZoKWqiEzB6AqDTH6pvU6UP36jMHi7vMiTQ=' 'sha256-MwLAdQboCAitSdTzyZd+5pc8C0QvVKXVcvdiitk1a2g='; style-src 'sha256-hJkiuoxarhTybQKahfrUl8459Wy2vH0Uca91tmibbSE='; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
 <title>Where Did the Other Points Go? · Reader Lab</title>
 <style>* {box-sizing:border-box}
 [hidden],html:not(.ready) .live,html.ready .paper,html.ready #offline,html.ready.covered #reveal {display:none!important}
-html {--primary:#244d88;--secondary:#71426e;--teal:#17605e;--faint:#e9eff5;--ink:#192b36;--rule:#d6d3cd;--serif:Georgia,serif;--white:#fffefb}
+html {--primary:#55369e;--secondary:#8a365c;--teal:#50559e;--faint:#ebe6f8;--ink:#231f36;--rule:#c6bcdc;--serif:Georgia,serif;--white:#fbfaf8}
 body,h1,h2,h3,p,figure,pre {margin:0}
 body {font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
 .skip {position:absolute;left:12px;top:-99px;background:white}
 .skip:focus {top:8px}
-:focus-visible {outline:3px solid #973f20;outline-offset:4px}
+:focus-visible {outline:3px solid #55369e;outline-offset:4px}
 section {padding:clamp(26px,3.3vw,50px) 0;border-bottom:1px solid var(--rule)}
 section:focus {outline:none}
 h2,.cap {font:normal clamp(1.8rem,3.3vw,2.55rem)/1.1 var(--serif);letter-spacing:-.022em;max-width:31ch}
@@ -26,30 +26,30 @@ b,strong {font-weight:650}
 .cap {font-size:clamp(1.42rem,2.2vw,1.85rem);margin:0 0 6px}
 .first-instrument svg,.paperFigure svg,figure svg,#zeroPlot svg {width:100%;display:block}
 .first-instrument svg {max-width:520px;margin:0 auto}
-.first-instrument :focus-visible {outline-color:#fff8cc}
-.first-instrument button {border-color:#8cabb9;color:#fcfaf4}
-.first-instrument button:hover,.first-instrument button[aria-pressed=true] {background:#355b72}
-.first-instrument button[aria-pressed=true] {border-color:#97dbff;outline:2px solid #97dbff;outline-offset:-3px}
-.key {font-size:.875rem;color:#cae0e9;margin:7px 0 16px}
+.first-instrument :focus-visible {outline-color:#ebe6f8}
+.first-instrument button {border-color:#9685bc;color:#f6f4fc}
+.first-instrument button:hover,.first-instrument button[aria-pressed=true] {background:#55369e}
+.first-instrument button[aria-pressed=true] {border-color:#dfd6f5;outline:2px solid #dfd6f5;outline-offset:-3px}
+.key {font-size:.875rem;color:#dfd6f5;margin:7px 0 16px}
 #answer {font-variant-numeric:tabular-nums;font-size:.96rem}
 .buttons,.fields {display:flex;align-items:flex-end;gap:8px 12px;flex-wrap:wrap;margin:12px 0}
 .choices {max-width:480px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .choices button {padding:6px}
 button,input,select,textarea {min-height:44px;min-width:0;max-width:100%;font:inherit;line-height:1.4}
 label {font-weight:620;display:block;font-size:.89rem;max-width:100%}
-label input,label select,textarea {display:block;background:white;border:1px solid #8293a2;color:var(--ink);font:400 1rem/1.4 system-ui,sans-serif;border-radius:3px;padding:8px 11px;margin:4px 0 0}
+label input,label select,textarea {display:block;background:white;border:1px solid #7b65af;color:var(--ink);font:400 1rem/1.4 system-ui,sans-serif;border-radius:3px;padding:8px 11px;margin:4px 0 0}
 textarea {width:100%;font:400 1rem/1.4 ui-monospace,monospace;resize:vertical}
 input {width:9em;font-variant-numeric:tabular-nums}
 select {width:auto;text-overflow:ellipsis}
 .fields label {flex:1 1 6.1rem}
 .fields input {width:100%}
 button,summary,select {cursor:pointer}
-button {background:transparent;color:var(--primary);border:1px solid #71879d;font-size:.92rem;font-weight:550;padding:8px 14px;border-radius:3px}
+button {background:transparent;color:var(--primary);border:1px solid #7b65af;font-size:.92rem;font-weight:550;padding:8px 14px;border-radius:3px}
 button.action {color:white;border-color:var(--primary);background:var(--primary)}
 button:disabled {opacity:.58;cursor:default}
 button:hover:enabled {background:var(--faint);color:var(--primary)}
-button.action:hover:enabled {color:white;background:#16385c}
-button[aria-pressed=true]:enabled {border-color:var(--primary);background:#e4eaf4;box-shadow:inset 0 -3px var(--primary)}
+button.action:hover:enabled {color:white;background:#55369e}
+button[aria-pressed=true]:enabled {border-color:var(--primary);background:#eae5f8;box-shadow:inset 0 -3px var(--primary)}
 .controls {border-top:2px solid var(--primary);background:var(--white);padding:clamp(12px,2.4vw,28px);margin:22px 0;max-width:900px}
 .controls h3:first-child {margin-top:0}
 .controls label+label {margin-top:10px}
@@ -62,8 +62,8 @@ figure {max-width:530px}
 figcaption,.fine {font-size:.9rem;color:var(--mute);margin:8px 0 0;max-width:74ch}
 #grid svg {max-height:440px}
 .note,.success,.reject,[role=alert]:not(:empty) {font-size:.98rem;padding:12px 16px;border-left:3px solid var(--primary);background:var(--faint);max-width:86ch}
-.success {border-left-color:var(--teal);background:#e2f0ed;color:#124846}
-.reject,[role=alert]:not(:empty) {border-left-color:#842f42;color:#772539;background:#fbe9ed}
+.success {border-left-color:var(--teal);background:#ebe6f8;color:#231f36}
+.reject,[role=alert]:not(:empty) {border-left-color:#8a365c;color:#8a365c;background:#f8e8ef}
 p:empty {display:none}
 .table,pre {overflow:auto;max-width:100%;margin:16px 0}
 .table:focus-visible,pre:focus-visible {outline-offset:1px}
@@ -75,15 +75,15 @@ thead th {border-top:1px solid var(--ink);border-bottom-color:var(--ink)}
 .matrix {min-width:100%;width:max-content}
 .matrix td,.matrix th {padding:8px 11px;text-align:right;white-space:nowrap}
 .matrix th {position:sticky;left:0;background:var(--paper);text-align:left;border-right:1px solid var(--rule)}
-.matrix .hot {color:var(--primary);font-weight:750;background:#e4eaf4;box-shadow:inset 0 -2px var(--primary)}
-.matrix .tied {color:var(--secondary);background:#f5ecf4}
-pre {background:#f0efe9;padding:14px;font:500 1rem/1.6 ui-monospace,monospace;max-height:14em;white-space:pre-wrap;overflow-wrap:anywhere}
+.matrix .hot {color:var(--primary);font-weight:750;background:#eae5f8;box-shadow:inset 0 -2px var(--primary)}
+.matrix .tied {color:var(--secondary);background:#f8e8ef}
+pre {background:#ebe6f8;padding:14px;font:500 1rem/1.6 ui-monospace,monospace;max-height:14em;white-space:pre-wrap;overflow-wrap:anywhere}
 details {margin:16px 0;max-width:880px}
 summary {color:var(--primary);font-weight:580;padding:10px 0}
 #verify {margin:.25em 0}
 #checked .result {font:normal 1.8rem/1.3 var(--serif);color:var(--teal)}
 #zeroPlot {max-width:415px}
-#sample,#segment {display:block;width:100%;max-width:575px;accent-color:#17605e}
+#sample,#segment {display:block;width:100%;max-width:575px;accent-color:#50559e}
 #segment svg {display:block;width:100%}
 #zero .controls,#obstruction .controls {padding-block:16px}
 #fieldCounts {max-width:69ch}
@@ -113,7 +113,7 @@ footer p {font-size:.88rem;max-width:90ch}
   html.ready .paper,html.ready.covered #reveal {display:block!important}
   #counterView,.key {display:none}
   .cap {display:none}
-  :root {--ink:#192b36;--plum:#71426e;--mute:#455361;--rule:#b2b7c2}
+  :root {--ink:#231f36;--plum:#8a365c;--mute:#59506a;--rule:#c9bbec}
   body {font:11pt/1.35 Georgia,serif;color:var(--ink);background:white}
   h1 {font-size:24pt}
   h2 {font-size:18pt;max-width:none}
@@ -141,15 +141,55 @@ footer p {font-size:.88rem;max-width:90ch}
   .lab-opening .first-instrument :is([fill="#a8dcff" i], [fill="#97dbff" i]) { fill:var(--edge) }
   .lab-opening .first-instrument [fill="#193e50" i] { fill:var(--lab-soft) }
   .lab-opening .first-instrument [fill="#eee8dd" i] { fill:var(--plum) }
-  .lab-opening .first-instrument [stroke="#6a8c9c" i] { stroke:#a79bc7 }
+  .lab-opening .first-instrument [stroke="#6a8c9c" i] { stroke:#9685bc }
   .lab-opening .first-instrument [stroke="#97dbff" i] { stroke:var(--edge) }
+}
+
+/* Inline figures and SVG attributes set by the live controls. */
+@media screen {
+  svg [fill="#112f40" i] { fill:#231f36 }
+  svg [fill="#17605e" i] { fill:#50559e }
+  svg [stroke="#17605e" i] { stroke:#50559e }
+  svg [fill="#192b36" i] { fill:#231f36 }
+  svg [stroke="#192b36" i] { stroke:#231f36 }
+  svg [fill="#193e50" i] { fill:#38216d }
+  svg [fill="#243844" i] { fill:#231f36 }
+  svg [stroke="#243844" i] { stroke:#231f36 }
+  svg [fill="#244d88" i] { fill:#55369e }
+  svg [stroke="#244d88" i] { stroke:#55369e }
+  svg [fill="#245898" i] { fill:#55369e }
+  svg [stroke="#245898" i] { stroke:#55369e }
+  svg [fill="#263947" i] { fill:#55369e }
+  svg [stroke="#263947" i] { stroke:#55369e }
+  svg [fill="#314758" i] { fill:#55369e }
+  svg [stroke="#314758" i] { stroke:#55369e }
+  svg [fill="#617788" i] { fill:#605678 }
+  svg [stroke="#617788" i] { stroke:#605678 }
+  svg [stroke="#6a8c9c" i] { stroke:#7b65af }
+  svg [fill="#71426e" i] { fill:#8a365c }
+  svg [stroke="#71426e" i] { stroke:#8a365c }
+  svg [fill="#814978" i] { fill:#8a365c }
+  svg [stroke="#814978" i] { stroke:#8a365c }
+  svg [fill="#8facc0" i] { fill:#a593ce }
+  svg [stroke="#8facc0" i] { stroke:#a593ce }
+  svg [fill="#97dbff" i] { fill:#dfd6f5 }
+  svg [stroke="#97dbff" i] { stroke:#dfd6f5 }
+  svg [fill="#a8dcff" i] { fill:#dfd6f5 }
+  svg [stroke="#a8dcff" i] { stroke:#dfd6f5 }
+  svg [fill="#c5ced3" i] { fill:#dfd6f5 }
+  svg [stroke="#c5ced3" i] { stroke:#dfd6f5 }
+  svg [fill="#d0d9dc" i] { fill:#dfd6f5 }
+  svg [stroke="#d0d9dc" i] { stroke:#dfd6f5 }
+  svg [fill="#eee8dd" i] { fill:#f5e4ec }
+  svg [fill="#fcfaf4" i] { fill:#f6f4fc }
+  svg [fill="#fff9ef" i] { fill:#f9f0f5 }
 }
 /* The masthead and the right-hand index share a baseline. Keep a readable
    index in the space reserved for it, even at high magnification. */
 @media screen {
   :root {
-    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
-    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --paper:#fbfaf8; --white:#fff; --ink:#231f36; --mute:#5b556e;
+    --blue:#55369e; --plum:#55369e; --violet:#55369e; --muted:#5b556e; --rule:#d9d3e6;
     --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
     --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
     --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
@@ -183,7 +223,7 @@ footer p {font-size:.88rem;max-width:90ch}
     font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
   }
   .rail a:first-of-type { margin-top:16px }
-  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a[aria-current] { border-color:var(--blue); background:#eae5f8; color:var(--blue); text-shadow:.35px 0 currentColor }
   .rail a:hover { color:var(--blue); text-decoration:underline }
   .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
   .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
@@ -193,7 +233,7 @@ footer p {font-size:.88rem;max-width:90ch}
   [id] { scroll-margin-top:18px }
   .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:start; padding:0 0 12px }
   .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
-  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38304f }
   .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
   .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
   .paths-in a { padding:5px 0 }
@@ -233,11 +273,11 @@ footer p {font-size:.88rem;max-width:90ch}
   .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
   .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
   .rail { scroll-padding-top:46px }
-  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #9685bc; border-radius:3px }
   .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
   .rail.expanded {
     width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
-    box-shadow:0 4px 18px #20273724; background:var(--white)
+    box-shadow:0 4px 18px #231f3624; background:var(--white)
   }
   .rail.expanded a { justify-content:start; padding-left:8px }
   .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
@@ -285,11 +325,11 @@ footer p {font-size:.88rem;max-width:90ch}
   }
   .lab-opening .opening-copy > h1 { margin-top:0; text-box:trim-start cap alphabetic }
   .lab-opening .first-instrument {
-    --instrument:#f8f7fc; --edge:#55369e; --ink:#221e35; --mute:#58526a;
-    --blue:#55369e; --plum:#88374c; --rule:#c8c0de;
-    --lab-soft:#e9e4f5; --lab-rose:#f6e7e9;
+    --instrument:#f6f4fc; --edge:#55369e; --ink:#231f36; --mute:#5b556e;
+    --blue:#55369e; --plum:#8a365c; --rule:#c6bcdc;
+    --lab-soft:#e5def8; --lab-rose:#f8e8ef;
     background:var(--instrument); color:var(--ink); border-top:4px solid var(--edge);
-    color-scheme:light; box-shadow:inset 0 0 0 1px #e2dfee; min-width:0
+    color-scheme:light; box-shadow:inset 0 0 0 1px #ded8ec; min-width:0
   }
   .lab-opening .first-instrument :is(.caption,.cap,.strap,.eyebrow,output,strong) { color:var(--edge) }
   .lab-opening .first-instrument :is(label,.cap small,.cap span:last-child,.hint,.tiny) { color:var(--mute) }
@@ -297,13 +337,13 @@ footer p {font-size:.88rem;max-width:90ch}
   .lab-opening .first-instrument :is(.warning,.error) { color:var(--plum) }
   .lab-opening .first-instrument input { accent-color:var(--edge) }
   .lab-opening .first-instrument :is(button,select,option) {
-    background:#fff; color:#38216d; border-color:#b7add4
+    background:#ffffff; color:#38304f; border-color:#c6bcdc
   }
-  .lab-opening .first-instrument button:enabled:hover { background:#ebe6f8; color:#38216d; border-color:var(--edge) }
+  .lab-opening .first-instrument button:enabled:hover { background:#eae5f8; color:#38304f; border-color:var(--edge) }
   .lab-opening .first-instrument button[aria-pressed=true],
-  .lab-opening .first-instrument button:enabled:active { background:var(--edge); color:#fff; border-color:var(--edge) }
+  .lab-opening .first-instrument button:enabled:active { background:var(--edge); color:#ffffff; border-color:var(--edge) }
   .lab-opening .first-instrument :focus-visible { outline:2px solid var(--edge); outline-offset:2px }
-  .lab-opening .first-instrument ::selection { background:#ded3fa; color:var(--ink) }
+  .lab-opening .first-instrument ::selection { background:#d7ccf5; color:var(--ink) }
 }
 @media screen and (min-width:1111px) {
   /* The single full-width eyebrow precedes two top-aligned columns.
@@ -345,6 +385,31 @@ footer p {font-size:.88rem;max-width:90ch}
   .mast nav:has(a:nth-child(4)) { display:grid; grid-template-columns:1fr 1fr; gap:0 8px }
   .mast nav:has(a:nth-child(4)) a:nth-child(even) { text-align:right }
 }
+/* Paper and Indigo throughout the experiments and their live controls. */
+@media screen {
+  ::selection{color:#231f36;background:#ded4f7}
+  :focus-visible{outline-color:#55369e}
+  input,select,button,progress{accent-color:#55369e}
+  input[type=range]{accent-color:#55369e;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{accent-color:#55369e}
+  input[type=range]::-moz-range-thumb{background:#55369e;border:2px solid white;box-shadow:0 0 0 1px #55369e}
+  input[type=range]::-moz-range-progress{background:#55369e}
+  input[type=range]::-moz-range-track{background:#ded8ec}
+  .mast .brand span,.rail-title,.rail a span,.kicker,main output,.adjust label output,main label output,.sliderbox output{color:#55369e}
+  .rail a[aria-current]{background:#eee9fb;color:#452a8b;border-color:#55369e}
+  .rail a:hover{color:#452a8b;background:#f4f1fc}
+  .rail .reset,main button,main select,main input:is([type=text],[type=number],:not([type])){background-color:white;color:#43277d;border-color:#a596c9}
+  main select{border:1px solid #a596c9}
+  .rail button:enabled:hover,main button:enabled:hover{background:#eee8fc;color:#38216d;border-color:#55369e}
+  main button:is([aria-pressed=true],[aria-selected=true],.active,.selected),main button:is([aria-pressed=true],[aria-selected=true]):enabled:hover,main button:enabled:active{background:#55369e;color:white;border-color:#55369e}
+  main .note{background:#f1eefb;border-color:#6243ab;color:#231f36}
+  main .note strong,main .note b{color:#3d286d}
+  main .adjust label,main .sliderbox label{color:#302647}
+  main a, .mast nav a{color:#55369e}
+  main a:hover, .mast nav a:hover{color:#37196f}
+  main table :is(th,td){border-color:#d9d3e6}
+  main :is(.error,.warning,.warn){color:#8a365c}
+}
 @media (forced-colors:active) {
   .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
 }
@@ -355,7 +420,7 @@ footer p {font-size:.88rem;max-width:90ch}
 <a class="skip" href="#question">Skip to the question</a>
 <header>
  <div class="mast frame">
-  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#55369e"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#8a365c"/><path d="M20 3v34" stroke="#55369e"/></g><circle cx="34" cy="10" r="3.4" fill="#8a365c"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
   <nav aria-label="Reading"><a href="cubic-lifts-companion.pdf">Companion <span>PDF</span></a>
    <a href="cubic-lifts.pdf">Research <span>PDF</span></a>
    <a href="README.md">Reproduce</a></nav>
@@ -405,7 +470,7 @@ footer p {font-size:.88rem;max-width:90ch}
   <div class="spread">
    <div><p>The counts must be 1, 1, 1, 1, 6. No strip is empty. Lines 1, 6, 11, 16 missed the group. Move it to 11 and the record becomes 0, 0, 5, 0. Just two counts moved, but all four comparisons changed.</p>
     <p>Put an arrow at each label on a 25-step dial. The five arrows one fifth-turn apart sum to zero. Replacing arrow 21 by the negative of the other four turns its count into a subtraction. The exact answer is supplied as signed integer weights on the remaining ticks.</p></div>
-   <figure class="paperFigure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 380" role="img" aria-label="The five points land on line 21, then on line 11"><title>The five points land on line 21, then on line 11</title><desc>The counts are 1, 1, 1, 1, 6 and then 1, 1, 6, 1, 1. The four comparisons go from four negatives to a single plus five at 11.</desc><rect width="460" height="380" rx="5" fill="#112f40"/><g font-family="system-ui,sans-serif" font-size="18" text-anchor="middle" fill="#fcfaf4"><g transform="translate(0,0)"><text x="230" y="28" fill="#a8dcff" font-weight="600">Group on line 21</text><rect x="14" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="50" y="69">1</text><circle cx="31" cy="94" r="5" fill="#eee8dd"/><text x="50" y="169" fill="#fff9ef">−5</text><rect x="104" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="140" y="69">6</text><circle cx="121" cy="94" r="5" fill="#eee8dd"/><text x="140" y="169" fill="#fff9ef">−5</text><rect x="194" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="230" y="69">11</text><circle cx="211" cy="94" r="5" fill="#eee8dd"/><text x="230" y="169" fill="#fff9ef">−5</text><rect x="284" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="320" y="69">16</text><circle cx="301" cy="94" r="5" fill="#eee8dd"/><text x="320" y="169" fill="#fff9ef">−5</text><rect x="374" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#97dbff" stroke-width="2"/><text x="410" y="69">21</text><circle cx="391" cy="94" r="5" fill="#eee8dd"/><text x="410" y="169" fill="#97dbff">Ref.</text><circle cx="410" cy="94" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="429" cy="94" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="391" cy="118" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="410" cy="118" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="429" cy="118" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/></g><g transform="translate(0,184)"><text x="230" y="28" fill="#a8dcff" font-weight="600">Group on line 11</text><rect x="14" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="50" y="69">1</text><circle cx="31" cy="94" r="5" fill="#eee8dd"/><text x="50" y="169" fill="#fff9ef">0</text><rect x="104" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="140" y="69">6</text><circle cx="121" cy="94" r="5" fill="#eee8dd"/><text x="140" y="169" fill="#fff9ef">0</text><rect x="194" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="230" y="69">11</text><circle cx="211" cy="94" r="5" fill="#eee8dd"/><text x="230" y="169" fill="#fff9ef">+5</text><circle cx="230" cy="94" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="249" cy="94" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="211" cy="118" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="230" cy="118" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="249" cy="118" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><rect x="284" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="320" y="69">16</text><circle cx="301" cy="94" r="5" fill="#eee8dd"/><text x="320" y="169" fill="#fff9ef">0</text><rect x="374" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#97dbff" stroke-width="2"/><text x="410" y="69">21</text><circle cx="391" cy="94" r="5" fill="#eee8dd"/><text x="410" y="169" fill="#97dbff">Ref.</text></g></g></svg><figcaption>Each blue ring is one extra point. The two rows use the same reference.</figcaption></figure>
+   <figure class="paperFigure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 380" role="img" aria-label="The five points land on line 21, then on line 11"><title>The five points land on line 21, then on line 11</title><desc>The counts are 1, 1, 1, 1, 6 and then 1, 1, 6, 1, 1. The four comparisons go from four negatives to a single plus five at 11.</desc><rect width="460" height="380" rx="5" fill="#112f40"/><g font-family="system-ui,sans-serif" font-size="18" text-anchor="middle" fill="#fcfaf4"><g transform="translate(0,0)"><text x="230" y="28" fill="#a8dcff" font-weight="600">Group on line 21</text><rect x="14" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="50" y="69">1</text><circle cx="31" cy="94" r="5" fill="#eee8dd"/><text x="50" y="169" fill="#fff9ef">−5</text><rect x="104" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="140" y="69">6</text><circle cx="121" cy="94" r="5" fill="#eee8dd"/><text x="140" y="169" fill="#fff9ef">−5</text><rect x="194" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="230" y="69">11</text><circle cx="211" cy="94" r="5" fill="#eee8dd"/><text x="230" y="169" fill="#fff9ef">−5</text><rect x="284" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="320" y="69">16</text><circle cx="301" cy="94" r="5" fill="#eee8dd"/><text x="320" y="169" fill="#fff9ef">−5</text><rect x="374" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#97dbff" stroke-width="2"/><text x="410" y="69">21</text><circle cx="391" cy="94" r="5" fill="#eee8dd"/><text x="410" y="169" fill="#97dbff">Ref.</text><circle cx="410" cy="94" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="429" cy="94" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="391" cy="118" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="410" cy="118" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="429" cy="118" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/></g><g transform="translate(0,184)"><text x="230" y="28" fill="#a8dcff" font-weight="600">Group on line 11</text><rect x="14" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="50" y="69">1</text><circle cx="31" cy="94" r="5" fill="#eee8dd"/><text x="50" y="169" fill="#fff9ef">0</text><rect x="104" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="140" y="69">6</text><circle cx="121" cy="94" r="5" fill="#eee8dd"/><text x="140" y="169" fill="#fff9ef">0</text><rect x="194" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="230" y="69">11</text><circle cx="211" cy="94" r="5" fill="#eee8dd"/><text x="230" y="169" fill="#fff9ef">+5</text><circle cx="230" cy="94" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="249" cy="94" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="211" cy="118" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="230" cy="118" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><circle cx="249" cy="118" r="6" fill="none" stroke="#97dbff" stroke-width="2.5"/><rect x="284" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#6a8c9c" stroke-width="1"/><text x="320" y="69">16</text><circle cx="301" cy="94" r="5" fill="#eee8dd"/><text x="320" y="169" fill="#fff9ef">0</text><rect x="374" y="43" width="72" height="97" rx="5" fill="#193e50" stroke="#97dbff" stroke-width="2"/><text x="410" y="69">21</text><circle cx="391" cy="94" r="5" fill="#eee8dd"/><text x="410" y="169" fill="#97dbff">Ref.</text></g></g></svg><figcaption>Each indigo ring is one extra point. The two rows use the same reference.</figcaption></figure>
   </div>
   <p>At a useful tilt two groups each give one equation for the hidden digits. The hard step is keeping them apart. The dial alone proves neither that such a tilt exists nor that a rounded picture can be read exactly. <a href="cubic-lifts.pdf#page=4">See why the weights are unique</a>.</p>
  </div>
@@ -452,7 +517,7 @@ footer p {font-size:.88rem;max-width:90ch}
    </div>
    <figure id="gridBox">
     <div id="grid"></div>
-    <figcaption>Each dot is a reduced solution. After selection blue rings are the two ordinary points used. Plum triangles flag flexes. Axes show least residues, with y increasing upwards.</figcaption>
+    <figcaption>Each dot is a reduced solution. After selection indigo rings are the two ordinary points used. Plum triangles flag flexes. Axes show least residues, with y increasing upwards.</figcaption>
    </figure>
   </div>
   <div id="markList"></div>

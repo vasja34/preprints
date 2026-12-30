@@ -19,17 +19,24 @@ nav,footer{gap:30px;height:var(--nav-height);font-size:14px;font-weight:500}
 h1,h2,.title{font:normal 32px/1.13 var(--serif);letter-spacing:-.035em;margin:0}
 .hero h1{font-size:clamp(60px,7.3vw,94px);letter-spacing:-.056em;line-height:.97;margin-top:20px}
 em{color:var(--violet);font-weight:400}
+#archive{min-height:calc(100svh - 2 * var(--nav-height) - 62px)}
 .tools{gap:16px;border-bottom:1px solid;padding-bottom:19px}
 #count{font-size:15px;vertical-align:top;color:var(--violet);letter-spacing:0}
 #filters{gap:10px}
-input,select,label{color:inherit;font:14px Arial,sans-serif;min-width:0;background:transparent}
-label,select{border:1px solid #c8c4c9;border-radius:6px;height:44px;padding:0 13px}
+input,select,label,#filters button{color:inherit;font:14px Arial,sans-serif;min-width:0;background:transparent}
+label,select,#filters button{border:1px solid #c8c4c9;border-radius:6px;height:44px;padding:0 13px}
 label{gap:8px;width:275px;color:var(--muted)}
 input{border:none;width:100%;padding:0;color:var(--ink);height:100%}
 input:focus{outline:none}
-label:focus-within,select:focus{outline:2px solid var(--violet);outline-offset:0}
+label:focus-within,select:focus,#filters button:focus{outline:2px solid var(--violet);outline-offset:0}
+#filters:has(:popover-open) button{outline:2px solid var(--violet);outline-offset:0}
 input::placeholder{color:var(--muted)}
-select{width:310px;cursor:pointer;text-overflow:ellipsis}
+select,#filters button{width:310px;cursor:pointer;text-overflow:ellipsis}
+#filters button{position:relative;text-align:left;padding-right:24px;white-space:nowrap;overflow:hidden}
+#filters button::after{content:"";position:absolute;right:10px;top:16px;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+select[popover]{position:fixed;inset:auto;margin:0;height:auto;padding:4px;background:white;outline:none}
+select[popover] option{padding-block:4px}
+select[popover] option:hover{background:#eee9fb;color:var(--ink)}
 ul{list-style:none;margin:0;padding:0}
 li{display:grid;grid-template-columns:13% 1fr auto;gap:2%;padding:26px 0;border-bottom:1px solid var(--rule)}
 time{color:var(--muted);padding-top:6px}
@@ -86,7 +93,7 @@ html{--nav-height:68px}
 nav,footer{font-size:12px;gap:14px}.brand{font-size:clamp(16px,8vw - 8px,26px);gap:5px}.brand img{width:1em;height:1em}
 .hero{display:block;padding:36px 0 20px}.hero h1{font-size:14vw;margin-top:12px}.hero img{display:block;width:73%;margin:5px auto 0}
 .label{font-size:11px}h2{font-size:28px}.title{font-size:21px}
-select{width:100%;padding:0 10px}label{padding:0 8px;gap:4px}input,select{font-size:13px}
+select,#filters button{width:100%;padding:0 10px}label{padding:0 8px;gap:4px}input,select,#filters button{font-size:13px}
 li .action{padding:11px 8px;font-size:12px}li .actions{gap:5px}small{font-size:13px}li{padding:20px 0}
 article{margin-top:25px}article .label{margin:32px 0 14px}.columns{padding-top:22px}p{font-size:18px}
 }

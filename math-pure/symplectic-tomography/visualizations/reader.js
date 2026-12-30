@@ -119,7 +119,7 @@
         dot(px,py,12,"sector-pin") + label(px,py+5,names[s.slot],"tiny strong paint-white");
     }
     g += arrow(230,205,335,205,"blue") + dot(230,205,4,"paint-blue");
-    const caption = guess ? `The blue and plum semicircles record the two yes regions. Their thick green overlap is ${180-angle}°, or ${arcText} of a turn.` :
+    const caption = guess ? `The blue and plum semicircles record the two yes regions. Their thick overlap is ${180-angle}°, or ${arcText} of a turn.` :
       "The tips lie on the upper dashed line. The vertical drop to the blue line measures one step.";
     draw("compass",g,guess ? `An opening of ${angle} degrees leaves ${arcText} of a turn in common. ${sectors[s.slot].reading}.` :
       "Both possible plum arrows rise one step. Their tips are one step left or right of the centre.");
@@ -422,8 +422,8 @@
       r===0 ? "Zero remains. No finite partner length can supply a rise of one." :
       `The remainder ${number(r)}/25 is negative. Even a unit vector with these shadows is impossible.`;
     say("disk-caption",space ?
-      "The grid shows the upper half of a unit sphere. The green segment marks the rise above the base where it exists. The view can rotate without moving the selected point." :
-      "The green disk is open. Hollow grid points on the rim are excluded. Each grid step changes one score by a fifth.");
+      "The grid shows the upper half of a unit sphere. The vertical segment marks the rise above the base where it exists. The view can rotate without moving the selected point." :
+      "The disk is open. Hollow grid points on the rim are excluded. Each grid step changes one score by a fifth.");
     draw("disk-plot",g,`${space ? "Hemisphere" : "Disk"} at ${xy}. ${status}`);
     let strip = box(8,10,250,23,"wash") + box(8,10,m*m*10,23,"paint-blue") + box(8+m*m*10,10,n*n*10,23,"paint-plum");
     for (let i=1;i<32;i++) strip += line(8+i*10,34,8+i*10,39,"tick");
@@ -634,7 +634,7 @@
     draw("rank-plot",g,dir+" lean. "+record+(k>1?" Shared boxes "+cells.split("").join(", ")+".":"")+(k===3?" Local rank at "+p+" is "+n+"/8.":""));
     say("rank-l1",k===3?"Subspace at "+p:"Blue at zero"); say("rank-a",k===3?"Realization of U":"1/2");
     say("rank-l2",k===3?"First relative index":"Plum at zero"); say("rank-b",k===3?n+"/8":"1/2");
-    say("rank-caption",record+" The letters are successive eighths of the dial. "+(k>1?"Green marks their common part.":"Line up the rows to compare the two tests."));
+    say("rank-caption",record+" The letters are successive eighths of the dial. "+(k>1?"The highlighted cells mark their common part.":"Line up the rows to compare the two tests."));
     const reply = (right?"Your prediction fits. ":"You predicted "+expected+". ")+
       "The "+dir.toLowerCase()+" lean gives "+n+"/8. "+
       (guess===2?"Multiplying the halves assumes independence. Both cuts use the same direction.":"Changing the prime preserves this answer. Changing the lean switches it.");

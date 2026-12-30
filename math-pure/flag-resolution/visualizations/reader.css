@@ -4,71 +4,71 @@ body,h1,h2,h3,p {margin:0}
 body {font:16px/1.55 system-ui,sans-serif; overflow-wrap:anywhere}
 .skip {position:absolute; left:12px; top:-99px; background:white}
 .skip:focus {top:8px}
-:focus-visible {outline:3px solid #903f1c; outline-offset:3px}
+:focus-visible {outline:3px solid #8a365c; outline-offset:3px}
 section {padding:32px 0; border-bottom:1px solid var(--rule)}
 h2 {font:normal clamp(1.72rem,3.1vw,2.5rem)/1.1 var(--serif); letter-spacing:-.022em}
 h3,.cap {font:normal 1.48rem/1.2 var(--serif)}
 p {max-width:72ch; margin:12px 0}
 .kicker,.eyebrow {font-size:.78rem; color:var(--plum); font-weight:700; letter-spacing:.08em; text-transform:uppercase}
 .first-instrument {padding:clamp(14px,2vw,30px)}
-.first-instrument :focus-visible {outline-color:#fff8cc}
+.first-instrument :focus-visible {outline-color:#ebe6f8}
 .live,.actions {display:flex; align-items:center; gap:9px; flex-wrap:wrap}
 .controls {margin:1em 0}
 button,input,select {min-height:44px; max-width:100%; font:inherit; cursor:pointer; min-width:0}
-input,select {background:white; padding:5px 7px; color:#192b36; border:1px solid #71808b; border-radius:3px}
+input,select {background:white; padding:5px 7px; color:#231f36; border:1px solid #7b65af; border-radius:3px}
 input {width:7em; cursor:text; font-variant-numeric:tabular-nums}
 input[type="number"] {width:4.5em}
 label {max-width:100%; display:flex; flex-direction:column; gap:3px; font-size:.93rem; font-weight:550}
-button {background:transparent; color:inherit; border:1px solid #627d8a; padding:6px 11px; border-radius:3px}
-button:hover,button[aria-pressed=true] {background:#244d88; color:white}
-.first-instrument button {border-color:#9abdc7}
-.first-instrument button:hover {background:#355b72}
-.first-instrument .primary {background:#ace1cd; border-color:#ace1cd; color:#112f40; font-weight:650}
+button {background:transparent; color:inherit; border:1px solid #59506a; padding:6px 11px; border-radius:3px}
+button:hover,button[aria-pressed=true] {background:#55369e; color:white}
+.first-instrument button {border-color:#a191cc}
+.first-instrument button:hover {background:#55369e}
+.first-instrument .primary {background:#c9bbec; border-color:#c9bbec; color:#231f36; font-weight:650}
 .first-instrument .primary:hover {background:white}
 svg.figure {display:block; max-width:100%; width:100%; margin:12px auto; max-height:315px}
 figure {margin:0}
-.graphic {color:#192b36; margin:8px 0; max-width:370px}
+.graphic {color:#231f36; margin:8px 0; max-width:370px}
 .reading,.output {font-variant-numeric:tabular-nums; line-height:1.5}
-.output {font-size:1.1em; border-top:1px solid #8cafbd; padding-top:11px; margin-bottom:0}
-.reading {padding:12px 16px; margin:16px 0 12px; border-left:4px solid #196e70; background:#eaf4f1}
-.reading[data-error=true] {border-color:#973f20; background:#f7e9df}
+.output {font-size:1.1em; border-top:1px solid #a593ce; padding-top:11px; margin-bottom:0}
+.reading {padding:12px 16px; margin:16px 0 12px; border-left:4px solid #4d529d; background:#ebe6f8}
+.reading[data-error=true] {border-color:#55369e; background:#f5e4ec}
 .proof {max-width:70ch; font:normal 1.23rem/1.45 var(--serif)}
 .layout {display:grid; grid-template-columns: minmax(0,1.17fr) minmax(0,1fr); align-items:start; gap:5%}
-.inset {background:#f0eee8; padding:clamp(12px,1.6vw,22px); margin:14px 0}
+.inset {background:#ebe6f8; padding:clamp(12px,1.6vw,22px); margin:14px 0}
 .inset p:last-child {margin-bottom:0}
-.fallback {padding:10px 0; border-block:1px solid #71426e}
-code {color:#71426e; white-space:normal; font-size:.97em}
-.first-instrument code {color:#ffcdf4}
+.fallback {padding:10px 0; border-block:1px solid #8a365c}
+code {color:#8a365c; white-space:normal; font-size:.97em}
+.first-instrument code {color:#f5e4ec}
 .legend {font-size:.88rem}
-.first-instrument .legend {color:#c6e1e6}
+.first-instrument .legend {color:#dfd6f5}
 .dest {font-size:.9rem}
 footer {padding:8px 0 22px; font-size:.88rem}
 @media(max-width:1030px){.layout {display:block}.graphic {margin-inline:auto}}
 @media print {
-  :root {--ink:#192b36; --blue:#244d88; --plum:#71426e; --serif:Georgia,serif}
+  :root {--ink:#231f36; --blue:#55369e; --plum:#8a365c; --serif:Georgia,serif}
   header,.live,.skip,.paths-in {display:none!important}
   section {padding:10pt 0}
   .layout {display:block}
   p {max-width:none}
   .first-instrument,.graphic,.reading {break-inside:avoid; padding:4pt 0}
-  .first-instrument code,.first-instrument .legend {color:#192b36}
+  .first-instrument code,.first-instrument .legend {color:#231f36}
   svg.figure {max-width:290px; max-height:185px}
-  .first-instrument svg {background:#112f40!important; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  .first-instrument svg {background:#231f36!important; print-color-adjust:exact; -webkit-print-color-adjust:exact}
   h1,h2,h3 {break-after:avoid}
   body {font:11pt/1.35 Georgia,serif}
   .reading {border:0}
-  a {color:#244d88}
+  a {color:#55369e}
 }
 .live.controls {align-items:flex-end}
 #num,#den,#tol {width:6em}
 #cap {width:8em}
 table {border-collapse:collapse; width:100%; font-size:.94em; font-variant-numeric:tabular-nums}
-th,td {text-align:right; padding:.43em .39em; border-bottom:1px solid #c7d0d2}
+th,td {text-align:right; padding:.43em .39em; border-bottom:1px solid #dfd6f5}
 th:first-child,caption {text-align:left}
-caption {color:#244d88; padding:.6em 0; font-weight:650}
-tbody tr:nth-child(odd) {background:#f1f3f1}
+caption {color:#55369e; padding:.6em 0; font-weight:650}
+tbody tr:nth-child(odd) {background:#f6f4fc}
 tbody th {font-weight:500}
-thead tr {color:#192b36; background:#e2e8ed}
+thead tr {color:#231f36; background:#ebe6f8}
 .layout>* {min-width:0}
 svg.figure:not(#trays) {max-width:470px}
 svg.figure:empty {display:none}
@@ -85,6 +85,34 @@ svg.figure:empty {display:none}
 @media screen {
   .lab-opening .first-instrument :is([fill="#8fecd7" i], [fill="#97dbff" i]) { fill:var(--edge) }
   .lab-opening .first-instrument [fill="#ffc5ad" i] { fill:var(--plum) }
-  .lab-opening .first-instrument [stroke="#9abdc7" i] { stroke:#a79bc7 }
+  .lab-opening .first-instrument [stroke="#9abdc7" i] { stroke:#9685bc }
   .lab-opening .first-instrument :is([stroke="#ffc5ad" i], [stroke="#f3b6e0" i]) { stroke:var(--plum) }
+}
+
+/* Inline figures and SVG attributes set by the live controls. */
+@media screen {
+  svg [fill="#192b36" i] { fill:#231f36 }
+  svg [stroke="#192b36" i] { stroke:#231f36 }
+  svg [fill="#196e70" i] { fill:#4d529d }
+  svg [stroke="#196e70" i] { stroke:#4d529d }
+  svg [fill="#244d88" i] { fill:#55369e }
+  svg [stroke="#244d88" i] { stroke:#55369e }
+  svg [fill="#71426e" i] { fill:#8a365c }
+  svg [stroke="#71426e" i] { stroke:#8a365c }
+  svg [fill="#8d99a0" i] { fill:#605678 }
+  svg [stroke="#8d99a0" i] { stroke:#605678 }
+  svg [fill="#8fecd7" i] { fill:#c9bbec }
+  svg [stroke="#8fecd7" i] { stroke:#c9bbec }
+  svg [fill="#97dbff" i] { fill:#dfd6f5 }
+  svg [stroke="#97dbff" i] { stroke:#dfd6f5 }
+  svg [fill="#9abdc7" i] { fill:#a191cc }
+  svg [stroke="#9abdc7" i] { stroke:#a191cc }
+  svg [fill="#dae0e3" i] { fill:#dfd6f5 }
+  svg [stroke="#dae0e3" i] { stroke:#dfd6f5 }
+  svg [fill="#f3b6e0" i] { fill:#eed2df }
+  svg [stroke="#f3b6e0" i] { stroke:#eed2df }
+  svg [fill="#ffc5ad" i] { fill:#f8e8ef }
+  svg [stroke="#ffc5ad" i] { stroke:#f8e8ef }
+  svg [fill="#fff" i] { fill:#ffffff }
+  svg [stroke="#fff" i] { stroke:#ffffff }
 }

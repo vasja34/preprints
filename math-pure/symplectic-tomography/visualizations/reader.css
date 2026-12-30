@@ -1,17 +1,17 @@
 :root {
-  --ink: #202737;
-  --muted: #505968;
-  --blue: #244d88;
-  --plum: #71426e;
-  --teal: #126965;
-  --alert: #8e3043;
-  --paper: #faf8f3;
-  --surface: #fffefa;
+  --ink: #231f36;
+  --muted: #5b556e;
+  --blue: #55369e;
+  --plum: #8a365c;
+  --teal: #50559e;
+  --alert: #89314d;
+  --paper: #f9f0f5;
+  --surface: #ffffff;
   --rule: #c9cbc9;
-  --faint: #e6e5e0;
-  --slate: #e9eff6;
-  --lilac: #f1e7f0;
-  --aqua: #e2f1ee;
+  --faint: #ebe6f8;
+  --slate: #eae5fa;
+  --lilac: #f7e8f2;
+  --aqua: #e2e4f7;
   --serif: Georgia, "Liberation Serif", "Times New Roman", serif;
   --sans: "Helvetica Neue", "Liberation Sans", Arial, sans-serif;
   --gutter: clamp(22px, 4vw, 82px);
@@ -29,10 +29,10 @@ body {
   font: 1.23rem/1.51 var(--serif);
   -webkit-font-smoothing: antialiased;
 }
-::selection {color: var(--ink); background: #d9e5f5}
+::selection {color: var(--ink); background: #ebe6f8}
 a {color: var(--blue); text-decoration-thickness: .055em; text-underline-offset: .19em}
-a:hover {color: var(--plum); text-decoration-thickness: .1em}
-:focus-visible {outline: 3px solid #a04322; outline-offset: 4px}
+a:hover {color: var(--comparison, #8a365c); text-decoration-thickness: .1em}
+:focus-visible {outline: 3px solid #55369e; outline-offset: 4px}
 section:focus {outline: none}
 .skip {position: absolute; top: -100px; padding: 6px 16px; background: white; z-index: 4}
 .skip:focus {top: 8px; left: 12px}
@@ -47,7 +47,7 @@ p {margin: 0 0 1em; max-width: 78ch}
 p:last-child {margin-bottom: 0}
 h1, h2, h3 {text-wrap: balance; font-weight: 400; margin: 0}
 h1 {font-size: clamp(3.3rem,5.45vw,5.23rem); line-height: .98; letter-spacing: -.044em; margin: 23px 0 26px}
-h1 em {color: var(--plum); font-weight: 400}
+h1 em {color: var(--comparison, #8a365c); font-weight: 400}
 h2 {font-size: clamp(2.5rem,4.3vw,4rem); line-height: 1.04; letter-spacing: -.034em; max-width: 26ch; margin: 14px 0 26px}
 h3 {font-size: clamp(1.58rem,2vw,1.94rem); line-height: 1.13; letter-spacing: -.015em; margin: 0 0 .57em}
 .standfirst, .lead {font-size: clamp(1.35rem,1.78vw,1.68rem); line-height: 1.34; max-width: 66ch}
@@ -56,7 +56,7 @@ h3 {font-size: clamp(1.58rem,2vw,1.94rem); line-height: 1.13; letter-spacing: -.
   font: 700 .77rem/1.35 var(--sans);
   letter-spacing: .129em;
   text-transform: uppercase;
-  color: var(--plum);
+  color: var(--comparison, #8a365c);
 }
 .kicker {margin: 0}
 .eyebrow {color: var(--blue)}
@@ -79,7 +79,7 @@ footer b {color: var(--ink)}
 details {max-width: 83ch; margin: 1em 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule)}
 details p {font-size: 1.09rem; margin-bottom: .89em !important}
 summary {padding: 15px 0; cursor: pointer; color: var(--blue); font-weight: 600}
-summary:hover {color: var(--plum)}
+summary:hover {color: var(--comparison, #8a365c)}
 #read details {border-bottom: 0; margin: 0}
 #read summary {padding: 12px 0}
 .panel, .folio, .instrument {background: var(--surface); border-block: 1.5px solid var(--blue)}
@@ -91,11 +91,11 @@ figure {margin: 0}
   padding: 20px 24px 24px;
   border-top: 2px solid var(--blue);
   border-bottom-color: var(--rule);
-  background-image: linear-gradient(90deg,#244d8809 1px,transparent 1px),linear-gradient(#244d8809 1px,transparent 1px);
+  background-image: linear-gradient(90deg,#55369e09 1px,transparent 1px),linear-gradient(#55369e09 1px,transparent 1px);
   background-size: 24px 24px;
 }
 .capline {justify-content: space-between; color: var(--blue); gap: .3em 1em; margin-bottom: 4px}
-.capline span:last-child {color: var(--plum)}
+.capline span:last-child {color: var(--comparison, #8a365c)}
 figcaption {border-top: 1px solid var(--faint); padding-top: 14px; margin-top: 14px}
 .instrument figcaption {color: var(--ink); border-color: var(--rule)}
 .units {max-width: 850px; margin: 0 auto 25px}
@@ -112,18 +112,18 @@ button {
   background: var(--surface);
   color: var(--blue);
   cursor: pointer;
-  border: 1px solid #899aad;
+  border: 1px solid #a593ce;
   border-radius: 4px;
   font: 600 .962rem/1.23 var(--sans);
 }
 button:disabled {color: var(--muted); border-color: var(--rule); background: var(--paper); cursor: default}
 button:hover:enabled {background: var(--slate); border-color: var(--blue)}
 button.primary, button[aria-pressed="true"] {background: var(--blue); border-color: var(--blue); color: white}
-button.primary:hover:enabled, button[aria-pressed="true"]:hover {background: #183963}
+button.primary:hover:enabled, button[aria-pressed="true"]:hover {background: #55369e}
 .range {max-width: 590px; margin-bottom: 1.14em}
 .range label {gap: .35em; font: 600 1rem/1.45 var(--sans)}
 .range label i {font: italic 1.19rem/1 var(--serif)}
-.range output {color: var(--plum); margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 700}
+.range output {color: var(--comparison, #8a365c); margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 700}
 #energies {color:var(--ink);background:var(--paper);border:1px solid currentColor;border-radius:4px;padding:.65rem;font:inherit;width:16em;max-width:100%;min-height:44px}
 #receipt-answer {white-space:pre-line;font-variant-numeric:tabular-nums}
 #new-receipt {margin-block:1.3rem}
@@ -131,7 +131,7 @@ button.primary:hover:enabled, button[aria-pressed="true"]:hover {background: #18
 @media print {#new-receipt {break-inside:avoid;margin-block:6pt;padding:0;border:0}
  #new-receipt details, #new-receipt > p:not(.worksheet) {display:none}}
 input[type=range] {width: 100%; display: block; min-height: 35px; margin: 4px 0; accent-color: var(--blue); cursor: pointer}
-.outcome {display: block; margin: 19px 0 0; padding: .2em 0 .2em 1em; border-left: 3px solid var(--teal); font: 1.08rem/1.47 var(--serif); color: #104f50}
+.outcome {display: block; margin: 19px 0 0; padding: .2em 0 .2em 1em; border-left: 3px solid var(--teal); font: 1.08rem/1.47 var(--serif); color: #231f36}
 .outcome.bad {border-color: var(--alert); color: var(--alert)}
 .outcome + p {margin-top: 1.2em}
 .formula {color: var(--blue); font: 1.37rem/1.34 var(--serif); margin: 1em 0 0}
@@ -147,9 +147,9 @@ thead th {color: var(--muted); background: var(--paper); font-size: .93em; borde
 caption {text-align: left; font: 1.36rem/1.25 var(--serif); margin-bottom: .64em}
 .counts td:nth-child(3), .coordinates .copy {background: var(--slate); color: var(--blue); font-weight: 700}
 .counts :is(td,th):last-child {padding-left: 1.64em; text-align: left}
-.coordinates .variable {background: var(--lilac); color: var(--plum); font-weight: 700}
+.coordinates .variable {background: var(--lilac); color: var(--comparison, #8a365c); font-weight: 700}
 tr.selected {background: var(--slate); color: var(--blue)}
-td.collision {background: var(--lilac); color: var(--plum)}
+td.collision {background: var(--lilac); color: var(--comparison, #8a365c)}
 .construction {margin: 38px 0}
 .fork, .decode-body {margin-top: 32px}
 .pick {margin-top: 20px}
@@ -158,20 +158,20 @@ td.collision {background: var(--lilac); color: var(--plum)}
 .compare div {padding: 15px 0; border-block: 1px solid var(--rule)}
 .compare span {display: block; font: 500 .98rem/1.4 var(--sans)}
 .compare b {display: block; color: var(--blue); font: 400 clamp(1.6rem,2.47vw,2.4rem)/1.32 var(--serif); font-variant-numeric: tabular-nums}
-.compare div:last-child b {color: var(--plum)}
+.compare div:last-child b {color: var(--comparison, #8a365c)}
 figure svg, #strip {display: block; width: 100%; overflow: visible}
 svg text {fill: var(--ink); text-anchor: middle; font: 500 17px var(--sans)}
 svg text.math {font: 24px var(--serif)}
 svg text.tiny {font: 500 15px var(--sans)}
 svg text.strong {font-weight: 700}
-svg :is(.axes,.guide,.rim,.line,.tick,.hollow,.path,.mesh,.needle) {stroke: #939faa; stroke-width: 1.4; fill: none}
-svg .guide {stroke-dasharray: 6 5; stroke: #8393a5}
+svg :is(.axes,.guide,.rim,.line,.tick,.hollow,.path,.mesh,.needle) {stroke: #a593ce; stroke-width: 1.4; fill: none}
+svg .guide {stroke-dasharray: 6 5; stroke: #7b65af}
 svg .tick {stroke-width: 1.1}
 svg .line {stroke-width: 3.7; stroke-linecap: round; stroke-linejoin: round}
-svg .path {stroke: #b1bfcb; stroke-width: 2}
-svg .mesh {stroke-width: .93; stroke: #8da9bd}
+svg .path {stroke: #c9bbec; stroke-width: 2}
+svg .mesh {stroke-width: .93; stroke: #a593ce}
 svg .blue {stroke: var(--blue)}
-svg .plum {stroke: var(--plum)}
+svg .plum {stroke: var(--comparison, #8a365c)}
 svg .teal {stroke: var(--teal)}
 svg .red {stroke: var(--alert)}
 svg .heavy {stroke-width: 8}
@@ -179,13 +179,13 @@ svg .wash {fill: var(--slate)}
 svg .tint {fill: var(--lilac)}
 svg .sea {fill: var(--aqua)}
 svg .paint-blue {fill: var(--blue)}
-svg .paint-plum {fill: var(--plum)}
+svg .paint-plum {fill: var(--comparison, #8a365c)}
 svg .paint-teal {fill: var(--teal)}
 svg .paint-red {fill: var(--alert)}
 svg .paint-white {fill: var(--surface)}
 svg .paint-grey {fill: var(--muted)}
-svg .mark {fill: var(--plum); stroke: var(--surface); stroke-width: 2}
-svg .hollow {fill: var(--surface); stroke: var(--plum); stroke-width: 3}
+svg .mark {fill: var(--comparison, #8a365c); stroke: var(--surface); stroke-width: 2}
+svg .hollow {fill: var(--surface); stroke: var(--comparison, #8a365c); stroke-width: 3}
 svg .needle {stroke-width: 3; stroke: var(--teal)}
 #disk-plot {touch-action: none; cursor: crosshair}
 #disk-plot.drag {cursor: grab}
@@ -282,10 +282,10 @@ svg .needle {stroke-width: 3; stroke: var(--teal)}
 .eighths span, .eighths i {display: block; line-height: 1.41}
 .eighths i {font-style: normal}
 .eighths .yes {background: var(--slate); color: var(--blue)}
-.eighths i:last-of-type.yes {background: var(--lilac); color: var(--plum)}
+.eighths i:last-of-type.yes {background: var(--lilac); color: var(--comparison, #8a365c)}
 .eighths .both {border: 1.5px solid var(--teal)}
 .eighths [aria-pressed="true"] {outline: 2px solid var(--ink); outline-offset: 0}
-.eighths [aria-pressed="true"]:focus-visible {outline-color: #a04322; outline-offset: 2px}
+.eighths [aria-pressed="true"]:focus-visible {outline-color: #55369e; outline-offset: 2px}
 #slips #sector-reading {margin-top: 12px; color: var(--teal); font-weight: bold}
 svg .sector-pin {stroke: var(--surface); stroke-width: 1.5; fill: var(--ink)}
 svg .paper-rule {stroke: var(--rule); stroke-width: 1; fill: none}
@@ -297,14 +297,14 @@ svg .missing {stroke: var(--blue); stroke-width: 1.8; fill: var(--surface)}
 .card-body {margin: 26px 0; align-items: start}
 .card-body table {table-layout: fixed}
 .card-body caption {margin-bottom: 10px}
-#clues td {color: var(--plum)}
+#clues td {color: var(--comparison, #8a365c)}
 #clues .unasked {font-size: .91em; color: var(--muted)}
 #hidden-table {margin-top: 25px}
 #hidden-table :is(td,th) {text-align: center; padding: .63em .2em}
 #hidden-table th:first-child {text-align: left}
 #hidden-table td {font: 600 1.13em/1.33 var(--sans)}
 #hidden-table .blank {font-weight: 400; color: var(--muted)}
-#hidden-table .target {box-shadow: inset 0 0 0 2px var(--plum); color: var(--plum); background: var(--lilac)}
+#hidden-table .target {box-shadow: inset 0 0 0 2px var(--comparison, #8a365c); color: var(--comparison, #8a365c); background: var(--lilac)}
 #hidden-table .carried {color: var(--teal); background: var(--aqua)}
 #hidden-table .known {color: var(--blue); background: var(--slate)}
 .work .possible {display: grid; grid-template-columns: repeat(4,minmax(0,1fr))}
@@ -460,17 +460,17 @@ svg .projection {stroke: var(--ink); stroke-width: 2; stroke-dasharray: 4 3}
 }
 /* The ink colours of the vectors have the same meaning in every experiment. */
 @media screen {
-  .instrument, .panel, .folio, .compare {--plum:#71426e; --blue:#244d88}
+  .instrument, .panel, .folio, .compare {--plum:#8a365c; --blue:#55369e}
   .first-instrument {
-    --blue:#97dbff; --plum:#f3b6e0; --teal:#8fecd7; --ink:#fffefb; --muted:#d2e1eb;
-    --rule:#527082; --faint:#537486; --surface:#112f40; --slate:#244e68; --lilac:#573d60; --aqua:#245556;
+    --blue:#dfd6f5; --plum:#eed2df; --teal:#c9bbec; --ink:#fbfaf8; --muted:#dfd6f5;
+    --rule:#59506a; --faint:#59506a; --surface:#231f36; --slate:#55369e; --lilac:#59506a; --aqua:#4d529d;
     padding:clamp(20px,2.2vw,32px); border:0
   }
-  .first-instrument button {color:var(--ink); border-color:#8cabb9}
+  .first-instrument button {color:var(--ink); border-color:#9685bc}
   .first-instrument button[aria-pressed=true] {color:var(--surface); background:var(--blue); border-color:var(--blue)}
-  .first-instrument button:hover:enabled {background:#355b72; color:white}
-  .first-instrument button:focus-visible {outline-color:#fff8cc}
-  .first-instrument ::selection {background:#e4f5f2; color:#112f40}
+  .first-instrument button:hover:enabled {background:#55369e; color:white}
+  .first-instrument button:focus-visible {outline-color:#ebe6f8}
+  .first-instrument ::selection {background:#ebe6f8; color:#231f36}
   #compass {max-height:412px}
   .first-instrument .capline {font:1.7rem/1.2 var(--serif); text-transform:none; letter-spacing:-.02em; color:var(--ink)}
   .first-instrument .capline span:last-child {font:650 .74rem/1.38 var(--sans); text-transform:uppercase; letter-spacing:.08em; color:var(--teal)}
@@ -479,13 +479,13 @@ svg .projection {stroke: var(--ink); stroke-width: 2; stroke-dasharray: 4 3}
   .cover {align-items:start}
   .opening-copy {padding-block:14px}
   .opening-copy .standfirst {margin-top:0}
-  .lead {font:normal clamp(1.17rem,1.7vw,1.44rem)/1.38 var(--serif); max-width:79ch; color:#38404f}
+  .lead {font:normal clamp(1.17rem,1.7vw,1.44rem)/1.38 var(--serif); max-width:79ch; color:#38304f}
   .kicker {font:700 .725rem/1.42 var(--sans); letter-spacing:.13em}
   h2 {font:normal clamp(1.88rem,3.1vw,2.55rem)/1.1 var(--serif); margin:.26em 0 .45em; max-width:35ch; letter-spacing:-.028em}
   h3 {font:normal 1.52rem/1.15 var(--serif); letter-spacing:-.012em}
   section {padding:clamp(30px,4.3vw,56px) 0 clamp(28px,4vw,52px)}
   details p {font-size:1rem}
-  button.primary:disabled {background:#efeee8; color:#59656a; border-color:#cdcdc9}
+  button.primary:disabled {background:#ebe6f8; color:#59506a; border-color:#cdcdc9}
   .first-instrument svg text {font-family:var(--sans)}
   .opening-copy .outcome {font-size:1.09rem}
   .spread svg text {font-family:"Liberation Sans",Arial,sans-serif}
@@ -529,16 +529,16 @@ svg .projection {stroke: var(--ink); stroke-width: 2; stroke-dasharray: 4 3}
   #decoded-full .outcome {margin-bottom:16px}
   .gram-table {table-layout:fixed}
   .gram-table :is(td,th) {padding:.45em .3em; text-align:center}
-  .gram-table tr:nth-child(2) td,.gram-table tbody tr:nth-child(2) th {border-bottom:1px solid #8298ad}
-  .gram-table :is(td,th):nth-child(3) {border-right:1px solid #8298ad}
+  .gram-table tr:nth-child(2) td,.gram-table tbody tr:nth-child(2) th {border-bottom:1px solid #9685bc}
+  .gram-table :is(td,th):nth-child(3) {border-right:1px solid #9685bc}
   .gram-table .diagonal {background:var(--slate); color:var(--blue)}
-  .gram-table .unknown {color:#746578; background:#f6f2f5}
+  .gram-table .unknown {color:#59506a; background:#f9f0f5}
   .bench-key,.bench-columns {display:grid; grid-template-columns:1fr 1fr; gap:6%; margin:1.5em 0}
   .bench-key>*,.bench-columns>* {min-width:0}
   .bench-switches,.bench-head {display:flex; align-items:center; flex-wrap:wrap; gap:10px 22px; justify-content:space-between}
   .bench-switches .row {margin-top:0}
   .bench-head {margin-top:20px; border-block:1px solid var(--rule); padding:12px 0; color:var(--blue); font:650 .83rem/1.3 var(--sans); letter-spacing:.045em; text-transform:uppercase}
-  #bench-phase {color:var(--plum)}
+  #bench-phase {color:var(--comparison, #8a365c)}
   .receipt {margin:0 0 1.3em; display:grid; grid-template-columns:1fr 1fr; gap:5px 22px; font:1.05rem/1.5 var(--serif)}
   .receipt>div {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:3px; padding:4px 0; border-bottom:1px solid var(--faint)}
   .receipt dd {margin:0; font-weight:bold; color:var(--blue); font-variant-numeric:tabular-nums}
@@ -550,7 +550,7 @@ svg .projection {stroke: var(--ink); stroke-width: 2; stroke-dasharray: 4 3}
   .routes caption {font-size:1.15rem}
   .squares {display:grid; grid-template-columns:1fr 4fr 1fr; margin:1.3em 0 .25em; color:white}
   .squares span {text-align:center; padding:12px 0; background:var(--blue); border-right:1px solid var(--surface)}
-  .squares span:nth-child(2) {background:var(--plum)}
+  .squares span:nth-child(2) {background:var(--comparison, #8a365c)}
   .squares span:last-child {background:var(--teal)}
   #bench-reading,#bench-proof p {margin-top:13px}
   .bench-controls {margin:22px 0 0; padding-top:12px; border-top:1px solid var(--rule)}
@@ -558,7 +558,7 @@ svg .projection {stroke: var(--ink); stroke-width: 2; stroke-dasharray: 4 3}
   .work-table>.small {font-size:.89rem; border-top:1px solid var(--rule); margin-top:24px; padding-top:14px}
   #bench-action:focus-visible {outline-offset:7px}
   .work-table :is(button[aria-pressed=true],button.primary:enabled) {border-color:var(--blue); background:var(--blue); color:white}
-  .work-table :is(button[aria-pressed=true],button.primary:enabled):hover {background:#183963}
+  .work-table :is(button[aria-pressed=true],button.primary:enabled):hover {background:#55369e}
 }
 @media screen and (max-width:1019px) {
   .bench-key,.bench-columns {grid-template-columns:1fr; gap:20px}
@@ -607,8 +607,8 @@ svg .projection {stroke: var(--ink); stroke-width: 2; stroke-dasharray: 4 3}
   .seed-experiment,.tilt-calc {border-top:1px solid var(--rule); margin:26px 0 14px; padding:22px 0 0}
   .seed-data {display:grid; grid-template-columns:1fr 1fr; gap:6%; align-items:center; padding-block:18px}
   .seed-data :is(th,td) {padding:.33em .6em}
-  .seed-data tr.first-pair {background:var(--slate); color:#184e70}
-  .seed-data tr.second-pair {background:var(--lilac); color:#71426e}
+  .seed-data tr.first-pair {background:var(--slate); color:#55369e}
+  .seed-data tr.second-pair {background:var(--lilac); color:#8a365c}
   .seed-experiment button {min-width:40px}
   .seed-data #seed-formula {margin:0 0 14px}
   .tilt-calc #tilt-square {margin-bottom:13px}
@@ -671,7 +671,7 @@ svg .projection {stroke: var(--ink); stroke-width: 2; stroke-dasharray: 4 3}
 .idea-pair p { margin:.67em 0 0; max-width:70ch; line-height:1.54 }
 .idea-pair figure { margin:0; min-width:0; break-inside:avoid }
 .idea-pair figure svg { display:block; width:100%; max-width:560px; height:auto; margin:0 auto }
-.idea-pair figure svg text { fill:#192b36; font:600 21px Arial,sans-serif; text-anchor:middle }
+.idea-pair figure svg text { fill:#231f36; font:600 21px Arial,sans-serif; text-anchor:middle }
 .idea-pair figcaption { margin:.7em auto 0; padding:0; color:var(--mute); font:normal .92rem/1.45 var(--sans); max-width:56ch }
 @media (max-width:1000px) {
   .idea-pair { grid-template-columns:1fr; gap:1.5rem }
@@ -693,5 +693,17 @@ svg .projection {stroke: var(--ink); stroke-width: 2; stroke-dasharray: 4 3}
 
 /* Paper and Indigo — opening figure, including its interactive states. */
 @media screen {
-  .lab-opening .first-instrument { --teal:#4f398c; --muted:var(--mute); --surface:var(--instrument) }
+  .lab-opening .first-instrument { --teal:#64377e; --muted:var(--mute); --surface:var(--instrument) }
+}
+
+/* Inline figures and SVG attributes set by the live controls. */
+@media screen {
+  svg [stroke="#126965" i] { stroke:#50559e }
+  svg [fill="#192b36" i] { fill:#231f36 }
+  svg [fill="#244d88" i] { fill:#55369e }
+  svg [stroke="#244d88" i] { stroke:#55369e }
+  svg [fill="#71426e" i] { fill:#8a365c }
+  svg [stroke="#71426e" i] { stroke:#8a365c }
+  svg [stroke="#c7d0d2" i] { stroke:#c6bcdc }
+  svg [fill="#f8f6ef" i] { fill:#fbfaf8 }
 }

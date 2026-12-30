@@ -58,7 +58,7 @@
     text("picked","Chosen common tail "+price(b.value)+". "+(b.err>1e-12?"Charge above minimum at this level "+price(b.err)+".":"Within the interval here."));
     text("charges","Street "+price(a.J)+" · extra "+price(a.D));
     let total=a.J+a.D;
-    text("summary","Grid price "+price(total)+" in score units. Blue gives the separate charge and red gives the excess. All decimals are rounded.");
+    text("summary","Grid price "+price(total)+" in score units. Indigo gives the separate charge and plum gives the excess. All decimals are rounded.");
     get("localbar").style.width=(total?100*a.J/total:0)+"%";get("extra").style.width=(total?100*a.D/total:0)+"%";
     text("wherecost",zone===0?"Extra charge occurs for t between "+price(r>s?a.p:1-a.q)+" and "+price(r>s?a.q:1-a.p)+".":"The chosen rule works at every threshold without extra cost.");
   }

@@ -509,7 +509,7 @@ def test_static_route(browser,state):
         assert not page.locator("html.ready").count()
         assert page.locator(".live:visible").count()==0 and page.locator(".hand:visible").count()==8
         assert page.locator(".first-hand svg").is_visible()
-        assert page.locator(".challenge .paper-only").evaluate("e=>getComputedStyle(e).color")=="rgb(25, 43, 54)"
+        assert page.locator(".challenge .paper-only").evaluate("e=>getComputedStyle(e).color")=="rgb(35, 31, 54)"
         for name,mark in [("question","one quarter stays empty"), ("cut","9/16"),("window","14911/65536"),
                           ("ruler","0, 0, 1, 2"), ("ceiling","1/2 − 0"),("patches","21"),
                           ("menu","729"), ("points","001")]:
@@ -573,7 +573,9 @@ def test_reader_lab_header_and_index(browser, active):
                       document.documentElement.scrollWidth<=innerWidth, Math.abs(mast.left-main.left)<1,
                       Math.abs(center(kicker)-center(first))<=1,
                       innerWidth>1110 ? Math.abs(heading.top-panel.top)<=1 : panel.top>=heading.bottom,
-                      theme.backgroundColor==="rgb(248, 247, 252)", theme.borderTopWidth==="4px",
+                      getComputedStyle(document.body).color==="rgb(35, 31, 54)",
+                      getComputedStyle(document.body).backgroundColor==="rgb(251, 250, 248)",
+                      theme.backgroundColor==="rgb(246, 244, 252)", theme.borderTopWidth==="4px",
                       theme.borderTopColor==="rgb(85, 54, 158)"];
             }""")
             assert result[0] <= .6 and result[1:3]==[1,1] and all(result[3:]), (width,height,active,result)

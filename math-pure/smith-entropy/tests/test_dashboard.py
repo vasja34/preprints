@@ -292,13 +292,13 @@ def test_touch_print_and_colour(page, browser):
     page.click("#signed")
     def colour(selector,prop="color"):
         return page.locator(selector).first.evaluate("(e,prop)=>getComputedStyle(e)[prop]",prop)
-    assert colour("#choice .first")=="rgb(36, 77, 136)"
-    assert colour("#choice .second")=="rgb(113, 66, 110)"
-    assert colour("#choice .both")=="rgb(18, 105, 101)"
+    assert colour("#choice .first")=="rgb(85, 54, 158)"
+    assert colour("#choice .second")=="rgb(138, 54, 92)"
+    assert colour("#choice .both")=="rgb(80, 85, 158)"
     assert colour("#omitted","strokeDasharray")!="none"
-    assert colour("#seen","fill")=="rgb(36, 77, 136)"
-    assert colour(".first-instrument","backgroundColor")=="rgb(248, 247, 252)"
-    assert colour(".first-instrument svg [data-candidate='12'] rect:last-of-type","fill")=="rgb(136, 55, 76)"
+    assert colour("#seen","fill")=="rgb(85, 54, 158)"
+    assert colour(".first-instrument","backgroundColor")=="rgb(246, 244, 252)"
+    assert colour(".first-instrument svg [data-candidate='12'] rect:last-of-type","fill")=="rgb(138, 54, 92)"
     assert colour(".states .first .killed","borderBottomStyle")=="solid"
     assert colour(".states .second .killed","borderBottomStyle")=="double"
     assert (ROOT/'visualizations/divisors.svg').read_text().strip() in (ROOT/'dashboard.html').read_text()
@@ -396,7 +396,9 @@ def test_reader_lab_header_and_index(browser, active):
                       document.documentElement.scrollWidth<=innerWidth, Math.abs(mast.left-main.left)<1,
                       Math.abs(center(kicker)-center(first))<=1,
                       innerWidth>1110 ? Math.abs(heading.top-panel.top)<=1 : panel.top>=heading.bottom,
-                      theme.backgroundColor==="rgb(248, 247, 252)", theme.borderTopWidth==="4px",
+                      getComputedStyle(document.body).color==="rgb(35, 31, 54)",
+                      getComputedStyle(document.body).backgroundColor==="rgb(251, 250, 248)",
+                      theme.backgroundColor==="rgb(246, 244, 252)", theme.borderTopWidth==="4px",
                       theme.borderTopColor==="rgb(85, 54, 158)"];
             }""")
             assert result[0] <= .6 and result[1:3]==[1,1] and all(result[3:]), (width,height,active,result)
