@@ -43,15 +43,28 @@ class Page(HTMLParser):
 
 
 def check_article_links(pdf, prefix):
-    expected = {REPO + '/tree/main/' + prefix.rstrip('/'): 'GitHub project',
-                BASE + prefix: 'Article page'}
+    expected = [('GitHub', REPO + '/tree/main/' + prefix.rstrip('/')),
+                ('Website', BASE + prefix)]
     with pymupdf.open(pdf) as doc:
         page = doc[-1]
         links = page.get_links()
-        for uri, caption in expected.items():
-            matches = [link['from'] for link in links if link.get('uri') == uri]
-            boxes = page.search_for(caption)
-            assert any(rect.intersects(box) for rect in matches for box in boxes), (pdf, uri)
+        words = page.get_text('words')
+        rows = []
+        for label, url in expected:
+            targets = [link['from'] for link in links if link.get('uri') == url]
+            # Require an exact, single-line address with a matching clickable area.
+            boxes = [pymupdf.Rect(w[:4]) for w in words if w[4] == url]
+            matches = [box for box in boxes if any(
+                (box.tl + box.br) / 2 in target and target.width >= box.width - 2
+                for target in targets)]
+            assert matches, (pdf, url)
+            address = matches[-1]
+            assert any(w[4] == label and w[2] < address.x0 and abs(w[3] - address.y1) < 4
+                       for w in words), (pdf, label)
+            rows.append(address)
+        github, site = rows
+        assert abs(github.x0 - site.x0) < 1 and site.y0 >= github.y0 + 8, pdf
+        assert max(github.x1, site.x1) <= page.rect.x1, pdf
 
 
 def check(target, live=False):

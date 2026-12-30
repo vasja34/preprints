@@ -44,7 +44,14 @@ On desktop, normal catalogue clicks open articles, PDFs and dashboards in one na
 
 ## Links after References
 
-End both PDFs with a left-aligned **Online resources** line below the bibliography. Link **GitHub project** to `https://github.com/vasja34/preprints/tree/main/<area>/<slug>` and **Article page** to `https://vasja34.github.io/preprints/<area>/<slug>/`. Use the exact case of the directory, including `math-SO`. Generate both URLs before publication. The Pages check verifies that the labels on the last page are clickable and target this article.
+Finish both PDFs with two left-aligned rows below References. Print each full URL as a clickable link. Align the two addresses in the second column.
+
+| Label | Visible URL and destination |
+| --- | --- |
+| **GitHub** | `https://github.com/vasja34/preprints/tree/main/<area>/<slug>` |
+| **Website** | `https://vasja34.github.io/preprints/<area>/<slug>/` |
+
+Use the exact case of the directory, including `math-SO`. Generate both URLs before publication. The Pages check verifies the printed URLs, their order and their clickable destinations on the last page.
 
 ## Linking a Zenodo release
 
