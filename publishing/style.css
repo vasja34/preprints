@@ -6,9 +6,10 @@ main,nav,footer{width:min(1100px,89%);margin:auto}
 a{color:inherit;text-decoration:none}
 a:hover,summary:hover{color:var(--violet);text-decoration:underline;text-underline-offset:.17em}
 :focus-visible{outline:3px solid var(--violet);outline-offset:4px}
-header{border-bottom:1px solid var(--rule)}
+html{--nav-height:84px;scroll-padding-top:calc(var(--nav-height) + 12px)}
+header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--rule)}
 nav,footer,.brand,.tools,#filters,label,.hero,aside a{display:flex;align-items:center}
-nav,footer{gap:30px;height:84px;font-size:14px;font-weight:500}
+nav,footer{gap:30px;height:var(--nav-height);font-size:14px;font-weight:500}
 .brand{margin-right:auto;gap:12px;font:600 21px var(--serif);letter-spacing:-.55px}
 .hero,.tools,aside a,footer{justify-content:space-between}
 .hero{padding:34px 0 42px;min-height:365px}
@@ -71,7 +72,8 @@ li{grid-template-columns:1fr;gap:8px}li .actions{grid-column:1}time{grid-column:
 .columns{display:block}aside{margin-bottom:28px}
 }
 @media(max-width:600px){
-nav,footer{height:68px;font-size:12px;gap:14px}.brand{font-size:17px;gap:5px}.brand img{width:26px}
+html{--nav-height:68px}
+nav,footer{font-size:12px;gap:14px}.brand{font-size:17px;gap:5px}.brand img{width:26px}
 .hero{display:block;padding:36px 0 20px}.hero h1{font-size:14vw;margin-top:12px}.hero img{display:block;width:73%;margin:5px auto 0}
 .label{font-size:11px}h2{font-size:28px}.title{font-size:21px}
 select{width:32%;padding:0 5px}label{padding:0 8px;gap:4px}input,select{font-size:13px}
