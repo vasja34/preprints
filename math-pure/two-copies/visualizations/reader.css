@@ -64,3 +64,11 @@ a{color:inherit}
 .levels i{display:block;flex:1;background:#236363;border-radius:3px 3px 0 0}
 .presets button[aria-pressed="true"]{color:white;background:#164c69}
 @media(max-width:400px){#match table{font-size:0.76rem}#match th,#match td{padding:6px 4px}}
+
+/* Paper and Indigo — opening figure, including its interactive states. */
+@media screen {
+  .lab-opening .first-instrument [fill="#fcfbf7" i] { fill:var(--instrument) }
+  .lab-opening .first-instrument [fill="#173249" i] { fill:var(--ink) }
+  .lab-opening .first-instrument [fill="#9a3631" i] { fill:var(--plum) }
+  .lab-opening .first-instrument [stroke="#b6c8d1" i] { stroke:#a79bc7 }
+}

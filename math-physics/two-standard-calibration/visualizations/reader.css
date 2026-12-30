@@ -46,3 +46,11 @@ th{text-align:right}
 tr[aria-current=true]{background:#d6ece9}
 @media(max-width:520px){.box{padding:12px}.beam,.order{margin-bottom:6px}input[type=range]{max-width:125px}}
 @media print{.rail,.fallback,.live{display:none!important}body{color:black}.box{break-inside:avoid;padding:0;border:0}svg{max-height:170px}details{display:none}.first-instrument{color:black}.first-instrument path,.first-instrument circle{stroke:#244d88}}
+
+/* Paper and Indigo — opening figure, including its interactive states. */
+@media screen {
+  .lab-opening .first-instrument [fill="#97dbff" i] { fill:var(--edge) }
+  .lab-opening .first-instrument [fill="#f6bd77" i] { fill:var(--plum) }
+  .lab-opening .first-instrument [stroke="#96b2bf" i] { stroke:var(--mute) }
+  .lab-opening .first-instrument [stroke="#91cfef" i] { stroke:var(--edge) }
+}

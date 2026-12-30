@@ -7,7 +7,7 @@
 
 [Search the archive](https://vasja34.github.io/preprints/) · [Download Zenodo links and DOIs (CSV)](https://vasja34.github.io/preprints/zenodo.csv) · [Publishing guide](publishing/README.md)
 
-**44 preprints** · [Pure mathematics (38)](#pure-mathematics) · [Mathematical physics (5)](#mathematical-physics) · [Splitting and Observation (1)](#splitting-and-observation) · [Selected results](#selected-results) · [Reproducibility](#research-materials-and-reproducibility)
+**45 preprints** · [Pure mathematics (38)](#pure-mathematics) · [Mathematical physics (5)](#mathematical-physics) · [Splitting and Observation (2)](#splitting-and-observation) · [Selected results](#selected-results) · [Reproducibility](#research-materials-and-reproducibility)
 
 ## Research overview
 
@@ -19,9 +19,9 @@ The programme combines mathematical constructions, proofs, explicit counterexamp
 
 ## Preprint catalogue
 
-Select a title for the abstract, keywords and downloadable BibTeX. Each article page offers **Main Paper** for the research PDF and **Illustrated Companion** for a worked introduction. **Zenodo** opens the archived version. **Project** contains the examples, code and verification instructions. **Lean** lists the formal declarations.
+Select a title for the abstract, keywords and downloadable BibTeX. Each article page offers **Main Paper** for the research PDF and **Illustrated Companion** for a worked introduction. Where available, **Zenodo** opens the archived version. **Project** contains the examples, code and verification instructions. **Lean** lists the formal declarations.
 
-The [online archive](https://vasja34.github.io/preprints/#archive) includes 44 interactive dashboards. To try an experiment, select the **Interactive Dashboard** button in the catalogue or on the article page. Try [Best Coupling](https://vasja34.github.io/preprints/math-pure/common-factors/dashboard.html) to see how moving a threshold changes the result.
+The [online archive](https://vasja34.github.io/preprints/#archive) includes 45 interactive dashboards, one for each preprint. To try an experiment, select the **Interactive Dashboard** button in the catalogue or on the article page. Try [Best Coupling](https://vasja34.github.io/preprints/math-pure/common-factors/dashboard.html) to see how moving a threshold changes the result.
 
 On desktop, selecting a paper, companion or dashboard from the archive reuses one reader tab and keeps your search and scroll position. Use Ctrl+Click or Cmd+Click to compare papers in separate tabs.
 
@@ -106,9 +106,12 @@ Can a single probability determine an entire copula? Under the constraints in [C
 
 The series distinguishes equality proved by a sequence of allowed replacements from agreement under the available observations. The first paper starts with three reversible rules for combining and splitting pieces. It constructs arithmetic and a discrete line, then characterizes which pairs of detector settings distinguish the two distributive products with a unit.
 
+The second paper asks when a shared observation can hide a difference. In the [opening experiment](https://vasja34.github.io/preprints/math-SO/rules-of-observation/dashboard.html#question), a lamp stays dark for either of two hidden cards. Which card should you add to tell them apart?
+
 | Preprint | PDFs | Reproducibility | Archive |
 |---|---|---|---|
 | [Mathematics of Splitting and Observation — Foundations](https://vasja34.github.io/preprints/math-SO/splitting-and-observation/) | [Paper](math-SO/splitting-and-observation/splitting-and-observation.pdf) · [Companion](math-SO/splitting-and-observation/splitting-and-observation-companion.pdf) | [Project](math-SO/splitting-and-observation/) · [Lean](math-SO/splitting-and-observation/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25772448) |
+| [Splitting and Observation: The Rules of Splitting, Observation and Counting](https://vasja34.github.io/preprints/math-SO/rules-of-observation/) | [Paper](math-SO/rules-of-observation/rules-of-observation.pdf) · [Companion](math-SO/rules-of-observation/rules-of-observation-companion.pdf) | [Project](math-SO/rules-of-observation/) · [Lean](math-SO/rules-of-observation/src/lean/results.csv) | — |
 
 ## Selected results
 
@@ -233,7 +236,7 @@ Quick mode does not certify the Lean proofs. Formal verification concerns the el
 |---|---|
 | [Pure mathematics](math-pure/) | 38 preprints |
 | [Mathematical physics](math-physics/) | 5 preprints |
-| [Splitting and Observation](math-SO/) | 1 preprint |
+| [Splitting and Observation](math-SO/) | 2 preprints |
 | [Mathematical biology](math-biology/) | Reserved for future work |
 | [Mathematical chemistry](math-chemistry/) | Reserved for future work |
 
@@ -243,7 +246,7 @@ The [Pages workflow](.github/workflows/pages.yml) rebuilds the [website](publish
 
 These manuscripts are research preprints. The individual papers document their assumptions, proof scope, computational evidence, prior literature and unresolved questions. Historical priority and originality remain subject to independent assessment.
 
-Vadim Moldavsky is the corresponding researcher. The manuscripts acknowledge AI assistance from Codex GPT-6.3 Astra Max. To cite a specific version, open its article page and select **Cite this preprint · BibTeX**. The entry includes the DOI for that version on Zenodo.
+Vadim Moldavsky is the corresponding researcher. The manuscripts acknowledge AI assistance from Codex GPT-6.3 Astra Max. To cite a specific version, open its article page and select **Cite this preprint · BibTeX**. For the 44 papers linked to Zenodo, the entry includes the DOI for the archived version.
 
 Independent verification, mathematical corrections, counterexamples and scientific discussion are welcome.
 

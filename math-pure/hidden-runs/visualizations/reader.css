@@ -67,3 +67,11 @@ a{color:inherit}
 .date-chart svg{max-width:100%;display:block;width:100%;background:#fbfaf6;border-radius:9px}
 .note.account strong{font-variant-numeric:tabular-nums}
 @media(max-width:540px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Paper and Indigo — opening figure, including its interactive states. */
+@media screen {
+  .lab-opening .first-instrument [fill="#fbfaf6" i] { fill:var(--instrument) }
+  .lab-opening .first-instrument [fill="#172e40" i] { fill:var(--ink) }
+  .lab-opening .first-instrument :is([fill="#f0efea" i], [fill="#e6e6df" i]) { fill:var(--lab-soft) }
+  .lab-opening .first-instrument [fill="#677384" i] { fill:var(--mute) }
+}

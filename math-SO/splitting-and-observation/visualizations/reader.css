@@ -205,3 +205,13 @@ button[aria-pressed=true] {background:#184e70;color:white;border-color:#184e70}
  svg,figure,p {break-inside:avoid}
  footer {padding:10pt 0}
 }
+
+/* Paper and Indigo — opening figure, including its interactive states. */
+@media screen {
+  .lab-opening .first-instrument .desk { background:white; border-color:var(--rule) }
+  .lab-opening .first-instrument .a { color:var(--edge); background:var(--lab-soft) }
+  .lab-opening .first-instrument .b { color:var(--plum); background:var(--lab-rose) }
+  .lab-opening .first-instrument .c { color:var(--ink); background:#efeff7 }
+  .lab-opening .first-instrument .desk .held::after { background:var(--plum) }
+  .lab-opening .first-instrument .line button { color:var(--edge) }
+}

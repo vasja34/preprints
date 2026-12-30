@@ -54,3 +54,12 @@ button:hover {background:#355b72; color:white}
  #clue {min-height:0}
  h1,h2,.kicker {break-after:avoid}
 }
+
+/* Paper and Indigo — opening figure, including its interactive states. */
+@media screen {
+  .lab-opening .first-instrument [fill="#97dbff" i] { fill:var(--edge) }
+  .lab-opening .first-instrument [fill="#f3b6e0" i] { fill:var(--plum) }
+  .lab-opening .first-instrument [fill="#fff" i] { fill:var(--ink) }
+  .lab-opening .first-instrument [stroke="#97dbff" i] { stroke:var(--edge) }
+  .lab-opening .first-instrument [stroke="#f3b6e0" i] { stroke:var(--plum) }
+}

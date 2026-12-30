@@ -195,10 +195,21 @@ footer.frame p {max-width:none}
 
 /* Keep the section numbers and Labels button apart on a short phone. */
 @media screen and (max-width:760px) and (max-height:596px) {
- body nav.rail:not(.expanded) a {
-   min-height:clamp(28px,calc((100dvh - var(--mast-height) - 121px) / 9),44px);
+ body nav.rail:not(.expanded) a:not(:first-of-type) {
+   min-height:clamp(28px,calc((100dvh - var(--mast-height) - 169px) / 8),44px);
    padding-block:1px
  }
  body nav.rail:not(.expanded) .reset {min-height:30px; padding-block:2px}
- body nav.rail:not(.expanded) .labels {min-height:30px}
+}
+
+/* Paper and Indigo — opening figure, including its interactive states. */
+@media screen {
+  .lab-opening .first-instrument [fill="#244d88" i] { fill:var(--edge) }
+  .lab-opening .first-instrument [fill="#71426e" i] { fill:var(--plum) }
+  .lab-opening .first-instrument [stroke="#a5bdc6" i] { stroke:#a79bc7 }
+  .lab-opening .first-instrument [stroke="#97dbff" i] { stroke:var(--edge) }
+  .lab-opening .first-instrument [stroke="#f3b6e0" i] { stroke:var(--plum) }
+  .lab-opening .first-instrument .eyebrow span { color:var(--mute) }
+  .lab-opening .first-instrument :is(.one,#gap-note[data-kind="yes"]) { color:var(--edge) }
+  .lab-opening .first-instrument :is(.two,#gap-note[data-kind="retry"]) { color:var(--plum) }
 }

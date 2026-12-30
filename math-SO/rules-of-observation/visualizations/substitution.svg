@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 206" role="img" aria-labelledby="same-title same-desc">
+ <title id="same-title">One lamp, two different continuations</title>
+ <desc id="same-desc">Both A and B start with the neutral lamp off. Add B on both rows. AB becomes C, turning the lamp on. BB stays BB with the lamp off.</desc>
+ <rect width="510" height="206" rx="6" fill="#fbfaf6"/>
+ <path d="M17 43H493 M17 118H493" stroke="#cdc9c2"/>
+ <g font-family="system-ui,sans-serif" text-anchor="middle" font-size="17" fill="#202737">
+  <text x="84" y="30">Start</text><text x="195" y="30">Add</text><text x="307" y="30">Join</text><text x="441" y="30">Reduce</text>
+  <g stroke="#244d88" fill="#e8f0fb" stroke-width="2">
+   <rect x="25" y="60" width="33" height="40" rx="3"/><rect x="269" y="60" width="33" height="40" rx="3"/>
+  </g>
+  <g stroke="#71426e" fill="#f7edf3" stroke-width="2" stroke-dasharray="5 2">
+   <rect x="25" y="136" width="33" height="40" rx="3"/><rect x="179" y="60" width="33" height="40" rx="3"/>
+   <rect x="179" y="136" width="33" height="40" rx="3"/><rect x="310" y="60" width="33" height="40" rx="3"/>
+   <rect x="269" y="136" width="33" height="40" rx="3"/><rect x="310" y="136" width="33" height="40" rx="3"/>
+  </g>
+  <g font-weight="700" font-size="22">
+   <g fill="#244d88"><text x="42" y="88">A</text><text x="286" y="88">A</text></g>
+   <g fill="#71426e"><text x="42" y="164">B</text><text x="196" y="88">B</text><text x="196" y="164">B</text>
+    <text x="327" y="88">B</text><text x="286" y="164">B</text><text x="327" y="164">B</text><text x="409" y="164">BB</text>
+   </g>
+   <text x="409" y="88">C</text>
+  </g>
+  <g fill="none" stroke="#202737" stroke-width="1.8">
+   <path d="M149 80h18m-9-9v18m-9 67h18m-9-9v18M226 80h30l-7-7m7 7-7 7m-23 69h30l-7-7m7 7-7 7M354 80h28l-7-7m7 7-7 7m-21 69h28l-7-7m7 7-7 7"/>
+   <circle cx="82" cy="80" r="6"/><circle cx="82" cy="156" r="6"/><circle cx="445" cy="156" r="6"/>
+  </g>
+  <text x="111" y="86">off</text><text x="111" y="162">off</text><text x="474" y="162">off</text>
+  <circle cx="445" cy="80" r="7" fill="#196e70"/><text x="474" y="86" font-weight="700" fill="#196e70">on</text>
+ </g>
+</svg>

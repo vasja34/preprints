@@ -54,3 +54,15 @@ th {background:#eef4fa; color:#202737; font-weight:700}
   .first-instrument,.panel {break-inside:avoid; padding:8px}
   body {font:11pt/1.35 Georgia,serif}
 }
+
+/* Paper and Indigo — opening figure, including its interactive states. */
+@media screen {
+  .lab-opening .first-instrument :is([fill="#dbe9ff" i], [fill="#10203a" i]) { fill:var(--ink) }
+  .lab-opening .first-instrument [fill="#97dbff" i] { fill:var(--lab-soft) }
+  .lab-opening .first-instrument [fill="#2e5688" i] { fill:var(--edge) }
+  .lab-opening .first-instrument [fill="#842f42" i] { fill:var(--plum) }
+  .lab-opening .first-instrument :is([fill="#2b1e38" i], [fill="#f3b6e0" i]) { fill:var(--lab-rose) }
+  .lab-opening .first-instrument [stroke="#f3b6e0" i] { stroke:var(--plum) }
+  .lab-opening .first-instrument text[fill="#97dbff"] { fill:var(--edge) }
+  .lab-opening .first-instrument text[fill="#f3b6e0"] { fill:var(--plum) }
+}

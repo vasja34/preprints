@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Can You Trust the Same Mark? · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="rules-of-observation-companion.pdf">Companion <span>PDF</span></a>
+   <a href="rules-of-observation.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Same mark"><span aria-hidden="true">01</span><b>Same mark</b></a>
+ <a href="#counts" title="Counting"><span aria-hidden="true">02</span><b>Counting</b></a>
+ <a href="#records" title="One pair"><span aria-hidden="true">03</span><b>One pair</b></a>
+ <a href="#handles" title="Six handles"><span aria-hidden="true">04</span><b>Six handles</b></a>
+ <a href="#bags" title="Sealed bags"><span aria-hidden="true">05</span><b>Sealed bags</b></a>
+ <a href="#budget" title="Two bounds"><span aria-hidden="true">06</span><b>Two bounds</b></a>
+ <a href="#answers" title="A whole level"><span aria-hidden="true">07</span><b>A whole level</b></a>
+ <a href="#extra" title="One more place"><span aria-hidden="true">08</span><b>One more place</b></a>
+ <a href="#reading" title="Read &amp; check"><span aria-hidden="true">09</span><b>Read &amp; check</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Splitting and Observation · Paper II</p>
+   <h1 id="title">Can you trust the same mark?</h1>
+   <p class="standfirst">A friend hides one card, A or B. The lamp stays dark for both. You may ask your friend to add the same card in either case and look at the lamp again. Can one look tell you which card was hidden?</p>
+   <p class="guide-note">The lamp lights exactly when the whole hand can become a single C. Exchange neighbours freely. Trade A for AC, B for BC or C for AB in either direction. <strong>Predict what happens if you add B.</strong> Start again with the hidden card alone. Try adding C.</p>
+   <div class="paths-in"><a href="#counts">Count by joining</a><a href="#bags">Build a question</a><a href="rules-of-observation-companion.pdf#page=1">Start on paper</a></div>
+  </div>
+  <div class="first-instrument">
+   <div class="live" data-group="lamp">
+    <h2>One lamp, two trials</h2>
+    <div class="controls">
+     <label>First hand<input id="hand1" value="A" spellcheck="false"></label>
+     <label>Second hand<input id="hand2" value="B" spellcheck="false"></label>
+     <label>Add to both<input id="adjoin" value="B" spellcheck="false"></label>
+    </div>
+    <label class="single">When does it light?
+     <select id="lamp"><option value="neutral">Only at C</option><option value="parity">Even A+B total</option><option value="all">Always</option></select>
+    </label>
+    <p class="tiny">Write 1–12 letters A, B or C in each hand. The addition may be empty. For the even lamp count A and B together.</p>
+    <div id="lamps" aria-live="polite"></div>
+    <div class="actions"><button id="reveal" aria-pressed="false">Show the second look</button><button data-set="idle">Add C</button><button data-set="mixed">Try AB and C</button></div>
+    <div class="tools"></div>
+   </div>
+   <div class="fallback">
+    <h2>Give both hands a B</h2>
+    <p>A → AB → C. The lamp lights.<br>B → BB. The lamp stays dark.</p>
+    <p>If you add C instead, AC and BC go back to A and B. Both stay dark. All nine stops on this page include a path you can work on paper.</p>
+   </div>
+  </div>
+ </div>
+ <details class="solution">
+  <summary>Hand check · The first two readings were both “off”</summary>
+  <div class="split">
+   <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 206" role="img" aria-labelledby="same-title same-desc">
+ <title id="same-title">One lamp, two different continuations</title>
+ <desc id="same-desc">Both A and B start with the neutral lamp off. Add B on both rows. AB becomes C, turning the lamp on. BB stays BB with the lamp off.</desc>
+ <rect width="510" height="206" rx="6" fill="#fbfaf6"/>
+ <path d="M17 43H493 M17 118H493" stroke="#cdc9c2"/>
+ <g font-family="system-ui,sans-serif" text-anchor="middle" font-size="17" fill="#202737">
+  <text x="84" y="30">Start</text><text x="195" y="30">Add</text><text x="307" y="30">Join</text><text x="441" y="30">Reduce</text>
+  <g stroke="#244d88" fill="#e8f0fb" stroke-width="2">
+   <rect x="25" y="60" width="33" height="40" rx="3"/><rect x="269" y="60" width="33" height="40" rx="3"/>
+  </g>
+  <g stroke="#71426e" fill="#f7edf3" stroke-width="2" stroke-dasharray="5 2">
+   <rect x="25" y="136" width="33" height="40" rx="3"/><rect x="179" y="60" width="33" height="40" rx="3"/>
+   <rect x="179" y="136" width="33" height="40" rx="3"/><rect x="310" y="60" width="33" height="40" rx="3"/>
+   <rect x="269" y="136" width="33" height="40" rx="3"/><rect x="310" y="136" width="33" height="40" rx="3"/>
+  </g>
+  <g font-weight="700" font-size="22">
+   <g fill="#244d88"><text x="42" y="88">A</text><text x="286" y="88">A</text></g>
+   <g fill="#71426e"><text x="42" y="164">B</text><text x="196" y="88">B</text><text x="196" y="164">B</text>
+    <text x="327" y="88">B</text><text x="286" y="164">B</text><text x="327" y="164">B</text><text x="409" y="164">BB</text>
+   </g>
+   <text x="409" y="88">C</text>
+  </g>
+  <g fill="none" stroke="#202737" stroke-width="1.8">
+   <path d="M149 80h18m-9-9v18m-9 67h18m-9-9v18M226 80h30l-7-7m7 7-7 7m-23 69h30l-7-7m7 7-7 7M354 80h28l-7-7m7 7-7 7m-21 69h28l-7-7m7 7-7 7"/>
+   <circle cx="82" cy="80" r="6"/><circle cx="82" cy="156" r="6"/><circle cx="445" cy="156" r="6"/>
+  </g>
+  <text x="111" y="86">off</text><text x="111" y="162">off</text><text x="474" y="162">off</text>
+  <circle cx="445" cy="80" r="7" fill="#196e70"/><text x="474" y="86" font-weight="700" fill="#196e70">on</text>
+ </g>
+</svg>
+    <figcaption>Fixed trial with the neutral lamp. A solid blue card carries A. B has a dashed purple outline. The dot and the word give the same answer.</figcaption>
+   </figure>
+   <div>
+    <p>Pair an A with a B. It gives C. Beside an A or a B, C can be put away. Two C cards can also become one. Expand one C to AB, drop the spare C next to A and put AB back together.</p>
+    <p>That leaves C in the first trial and BB in the second. The number of A cards minus the number of B cards stays unchanged in every trade. It is 0 for C and −2 for BB. No longer chain of trades can turn BB into C.</p>
+    <p>One difference rules out a replacement. One tie tells us what this particular lamp said. A different lamp lights exactly when the total number of A and B cards is even. It stays tied on A and B after <em>every</em> common addition.</p>
+   </div>
+  </div>
+ </details>
+ <p class="paper-route"><a href="rules-of-observation.pdf#page=3">Rules for replacing a piece</a> · <a href="rules-of-observation.pdf#page=13">Why making this lamp takes more than splitting on the original sheet</a></p>
+</section>
+
+<section id="counts" tabindex="-1" aria-labelledby="countTitle">
+ <p class="kicker">02 · A new sheet with just one kind of piece</p>
+ <h2 id="countTitle">What survives when you repeat an instruction?</h2>
+ <p class="lead">Write a row of spots. Each says “put a copy here”. Put two rows side by side, then try filling each spot of the first with the entire second row. Which operation leaves more pieces?</p>
+ <div class="split">
+  <div class="live panel" data-group="count">
+   <div class="controls">
+    <label>First row<input type="number" min="1" max="8" id="n1" value="2"></label>
+    <label>Second row<input type="number" min="1" max="8" id="n2" value="3"></label>
+   </div>
+   <label class="single">Allowed trade<select id="copies"><option value="pure">No trade</option><option value="one">a ↔ aa</option><option value="two">a ↔ aaa</option></select></label>
+   <div class="actions"><button data-set="count1">Make a double</button><button data-set="count2">Make a triple</button></div>
+   <div class="tools"></div>
+  </div>
+  <div class="live" aria-live="polite" id="countsOut"></div>
+ </div>
+ <p><strong>By hand.</strong> Two dots beside three give five. Two groups of three give six. These are rules for joining and substituting instructions. The numbers count what you wrote. They assign no value to a single piece in advance.</p>
+ <p>Now allow a ↔ aaa. Any three copies can shrink to one, so five leave one and six leave two. Every move changes the length by two. If a ↔ aa is the only trade instead, both rows shrink to one. An empty row is outside this game.</p>
+ <p class="paper-route"><a href="rules-of-observation.pdf#page=5">Counting by substitution</a> · <a href="rules-of-observation.pdf#page=30">The general test for a finite table with one expansion per type</a></p>
+ <h3>Can you tell two products apart?</h3>
+ <p>Return to the original three trades. Let <i>P</i>[<i>X</i>] mean that each A of <i>P</i> becomes <i>X</i>, each B becomes the reverse of <i>X</i>, and each C stays C. Reversing exchanges A and B. Choose a word D and use the product X · Y = D[X[Y]].</p>
+ <p>Can X · X equal a row of <i>h</i> copies of that same X? Rule out X equal to C, which would always work. First predict the answer for D = AA and one copy. What if D = BB and you ask for two copies?</p>
+ <div class="split">
+  <div class="live panel" data-group="witness">
+   <div class="controls">
+    <label>Word D · 1 to 12 letters<input id="coefficient" value="AA" spellcheck="false"></label>
+    <label>Copies h · 1 to 12<input type="number" min="1" max="12" id="copiesOfX" value="1"></label>
+   </div>
+   <div class="actions"><button data-set="once">A at one</button><button data-set="twice">AA at one</button><button data-set="reversePair">BB at two</button><button data-set="cancelled">AB at two</button></div>
+   <div class="tools"></div>
+  </div>
+  <div class="live" aria-live="polite" id="witnessOut"></div>
+ </div>
+ <p><strong>Work backwards.</strong> Cancel one nonneutral X from the equation. The remaining test asks whether D[X] gives exactly <i>h</i> copies of A. Reduce D first. Each surviving letter contributes a whole copy of the reduced X, all facing the same way. So AA cannot give length one. With BB and length two, B works. Each B in D reverses the same X = B, giving AA in total. The two sides of the original equation both give BB.</p>
+ <p>Every positive multiple of the surviving length works. AB reduces to C and never works. If you just compare equations true for <em>every</em> input, using only joining, reversal, the product and C, all nonneutral choices of D agree. Asking for a witness changes what you can learn. Naming A also changes it, since A · A gives D.</p>
+ <p class="paper-route"><a href="rules-of-observation.pdf#page=9">The same identities</a> · <a href="rules-of-observation.pdf#page=10">First successful repetition</a> · <a href="rules-of-observation.pdf#page=10">The reversed witness</a></p>
+</section>
+<section id="records" tabindex="-1" aria-labelledby="recordsTitle">
+ <p class="kicker">03 · Back to the original three trades</p>
+ <h2 id="recordsTitle">What did the same lamp say?</h2>
+ <div class="split">
+  <div>
+   <p class="lead">A report gives you some readings from a single lamp. Must the other readings agree? Try to fill in the blanks two different ways.</p>
+   <p>Keep a box for each different remainder. Give A, B, C and BB a bit each. A four-bit row such as <code>0010</code> lights only C. For any unlisted remainder use 0. This makes a full lamp that respects every trade.</p>
+   <p>Suppose A and B agree. AC and BC then agree. AB and BB may agree (<code>0000</code>) or differ (<code>0010</code>). Insisting that AB and C differ leaves no possible row.</p>
+  </div>
+  <div class="panel live" data-group="ground">
+   <p class="tiny">A tie means the lamp gives A and B the same reading. With the two extra readings, C lights up and BB stays dark.</p>
+   <label class="single">Reported readings
+    <select id="given"><option value="tie">A and B tied</option><option value="pin">Tie, C on, BB off</option><option value="free">No restriction</option><option value="clash">AB and C differ</option></select>
+   </label>
+   <label class="single">Question to decide
+    <select id="query"><option value="other">AB, BB agree?</option><option value="same">AC, BC agree?</option><option value="impossible">AB, C differ?</option></select>
+   </label>
+   <div id="model" aria-live="polite"></div>
+   <div class="tools"></div>
+  </div>
+ </div>
+ <h3>Can one pair pass every column?</h3>
+ <p>Write the marks around a ring. Number the slots from 0. Start at any slot marked 0. Read the marks one, two or four places clockwise, always from the same start. Compare two distinct starts, keeping the same pair all the way across the row. On a ring of zeros and ones a pair succeeds only if it gives opposite marks at every selected offset.</p>
+ <div class="panel live" data-group="wheel">
+  <div class="actions"><button data-set="binary">Two marks · three offsets</button><button data-set="ternary">Three marks · two offsets</button></div>
+  <div class="controls">
+   <label>Left ring<input id="wheel1" value="00001001111011" spellcheck="false"></label>
+   <label>Right ring<input id="wheel2" value="00100001101111" spellcheck="false"></label>
+  </div>
+  <fieldset><legend>Offsets from the starting slot</legend>
+   <label><input type="checkbox" id="off1" checked>+1</label>
+   <label><input type="checkbox" id="off2" checked>+2</label>
+   <label><input type="checkbox" id="off4" checked>+4</label>
+  </fieldset>
+  <p class="hint">Use 2–20 digits with at least one 0. For 0 and 1 require unequal marks in every selected column. If either ring uses 2, use it in both. Then ask for {0, 1} at +1 and {1, 2} at +2. Only these two offsets are available in that trial.</p>
+  <div id="rings" aria-live="polite"></div>
+  <div class="tools"></div>
+ </div>
+ <p><strong>Check the three-column puzzle.</strong> On 00001001111011 the starts 0 and 11 give 001 and 110. They disagree three times. On 00100001101111 every row has an odd number of ones. Its complement would have an even number. Each ring has 12 successful pairs per column and six per two columns. All three columns together give three pairs on the first ring and none on the second.</p>
+ <p class="paper-route"><a href="rules-of-observation.pdf#page=7">Total witnesses</a> · <a href="rules-of-observation.pdf#page=11">Two circular displays</a> · <a href="src/data/turns.csv">Turn table</a></p>
+</section>
+
+<section id="handles" tabindex="-1" aria-labelledby="handlesTitle">
+ <p class="kicker">04 · Asking for a position</p>
+ <h2 id="handlesTitle">How much does a second choice buy?</h2>
+ <p class="lead">A device hides three rows, each with two different ends. You can point at an end without seeing its name. A reply such as <code>110</code> says that this end occurs in the left and middle rows and misses the right.</p>
+ <p>The spacing matters. Choose three different integer centres <i>u</i>, <i>v</i>, <i>w</i> and one nonzero integer step <i>d</i>. The ends, in plus then minus order, are L = (<i>u</i> + <i>d</i>, <i>u</i> − <i>d</i>), M = (<i>v</i> + 2<i>d</i>, <i>v</i> − 2<i>d</i>) and R = (<i>w</i> + <i>d</i>, <i>w</i> − <i>d</i>). C names 0. Adding A steps up by one and adding B steps down by one. The centres and step stay hidden from the observer.</p>
+ <p>Can every possible lamp be guaranteed to disagree across an even number of rows? For each name, light that name alone. An odd reply disproves the claim. If every name occurs twice, the claim holds. Try choosing two positions in advance, then choose the second after seeing the first reply.</p>
+ <div class="live panel" data-group="handle">
+  <div class="actions"><button data-set="triangle">One triangle</button><button data-set="broken">Move one end pair</button><button data-set="otherTriangle">Reverse outer rows</button></div>
+  <details>
+   <summary>Set up a fresh hidden device</summary>
+   <p>As the designer, set the four hidden numbers from −12 through 12. The middle row moves twice as far as the outer rows.</p>
+   <div class="controls">
+    <label>Step d<input id="step" type="number" min="-12" max="12" value="1"></label>
+    <label>Left u<input id="centre1" type="number" min="-12" max="12" value="1"></label>
+    <label>Middle v<input id="centre2" type="number" min="-12" max="12" value="0"></label>
+    <label>Right w<input id="centre3" type="number" min="-12" max="12" value="-1"></label>
+   </div>
+  </details>
+  <fieldset class="picks"><legend>Choose handles in advance</legend>
+   <label><input type="checkbox" id="pick0">L+</label>
+   <label><input type="checkbox" id="pick1">L−</label>
+   <label><input type="checkbox" id="pick2" checked>M+</label>
+   <label><input type="checkbox" id="pick3">M−</label>
+   <label><input type="checkbox" id="pick4" checked>R+</label>
+   <label><input type="checkbox" id="pick5">R−</label>
+  </fieldset>
+  <div class="actions"><button data-set="minimum">Three fixed</button><button data-set="outside">Four outer</button><button data-set="twofixed">Two fixed</button></div>
+  <div id="fixed" aria-live="polite"></div>
+  <button id="feedback">Ask M+ first</button>
+  <div id="adaptive" aria-live="polite"></div>
+  <details><summary>Open the device and try written names alone</summary><div id="device"></div></details>
+  <div class="tools"></div>
+ </div>
+ <p><strong>Try it by hand.</strong> Set (u, v, w) = (1, 0, −1) and d = 1. Put the ends (2, 0), (2, −2), (0, −2) in the three rows. Point to M+. Its reply 110 misses the right row. Ask R+. It gives 101, completing a triangle. Exchange the outer rows. This strategy asks for L+ instead. R− would also work. The special spacing makes the test decisive. If we let R end at −3 instead of −2, these two replies would stay the same. But −3 would occur only once. This altered device falls outside the rules.</p>
+ <p>When the positions are fixed in advance, take all four outer handles or at least two outer handles and one middle handle. With only written names, test C, A, B, AA, BB and so on. Stop at an odd reply or after both ends of every row have been found. Every particular search ends. There is no common finite bound over unbounded devices.</p>
+ <p class="paper-route"><a href="rules-of-observation.pdf#page=11">Device and assumptions</a> · <a href="rules-of-observation.pdf#page=12">Proof of the request counts</a> · <a href="src/data/probe.csv">Device replies</a> · <a href="src/data/menus.csv">Fixed requests</a></p>
+</section>
+<section id="bags" tabindex="-1" aria-labelledby="bagsTitle">
+ <p class="kicker">05 · New rules, new role for C</p>
+ <h2 id="bagsTitle">Could you build the lamp itself?</h2>
+ <p class="lead">Take away the lamp. Your friend will only answer a question you build. Start with “always yes”. Turn an answer around, combine answers, add fixed cards, or ask whether the bag splits into two nonempty piles that pass their respective tests.</p>
+ <p>Under the old rules every bag X can split into X and C. A split asking for two constant answers is again constant. Repeating these operations gives no information. For the rest of this page <strong>retire all three trades</strong>.</p>
+ <div class="rulebook">
+  <h3>Seal either bag I or bag II</h3>
+  <p>Each contains <i>c</i> markers C. Keep every marker. With at least <i>m</i> markers together, insert or remove a listed packet as often as you like. Rearrange freely. Each side letter must occur in a packet. “Home” means that the side can be cleared. You know both alternatives before the choice. You see only one final yes or no.</p>
+  <p>Set aside two places to ask if a pile is indivisible. This negates “can you split into two nonempty piles?” Ask for two indivisible piles. You need four places and two rounds. With packet AB and a trigger of two markers, does this tell CC from CCAA? Try the same question on four markers.</p>
+ </div>
+ <div class="live panel" data-group="bag">
+  <p class="strap">One setup for 05–07 · 05 and 06 allow all additions</p>
+  <div class="actions"><button data-set="sealed">CC or CCAA</button><button data-set="more">Add two markers</button><button data-set="moreFix">Four finished piles</button><button data-set="equivalent">Also allow BB</button></div>
+  <div class="controls">
+   <label>Packet menu<select id="menu"><option>AB</option><option>AB,BB</option><option>AB,A</option><option>A,BBB</option><option>AAB</option></select></label>
+   <label>Side I<input id="first" value="" placeholder="empty" spellcheck="false"></label>
+   <label>Side II<input id="second" value="AA" spellcheck="false"></label>
+  </div>
+  <p class="hint">Use 0–12 letters A or B per side. Separate packets are listed with a comma. Use integer bounds with 2 ≤ m ≤ 12, m ≤ c ≤ 24, 1 ≤ k ≤ 48 and 0 ≤ t ≤ 7.</p>
+  <div class="controls limits"><label>Trigger m<input id="m" type="number" min="2" max="12" value="2"></label>
+    <label>Markers c<input id="c" type="number" min="2" max="24" value="2"></label>
+    <label>Width k<input id="k" type="number" min="1" max="48" value="4"></label>
+    <label>Depth t<input id="t" type="number" min="0" max="7" value="2"></label></div>
+  <div id="return" aria-live="polite"></div>
+  <div class="actions"><button data-set="firstFork">Make the addition matter</button><button data-set="longWord">Try AAB</button><a href="#budget">Inspect the budget ↓</a></div>
+  <div class="tools"></div>
+ </div>
+ <p><strong>Hand check.</strong> After removing pairs AB, CC has no excess and CCAA has two unmatched A cards. Only CC fits two indivisible piles. Adding two C cards to both makes both answers no. Adding BB to the packet menu instead would let CCAA take BB and give up AB twice. Then the two objects are equal.</p>
+ <h3>Why should both piles cost anything?</h3>
+ <p>In this fixed example the trigger is two and the only packet is AB. Suppose a question accepts the top division of bag I and must reject every division of II. Put both A cards on one side, leaving the other unchanged. Which child of the question must now do the work?</p>
+ <div class="live actions" data-group="hold"><button data-set="left">Add AA on the left</button><button data-set="right">Add AA on the right</button><button data-set="both">Compare both</button></div>
+ <figure class="hold">
+  <div class="piles">
+   <span>Bag</span><span>Left pile</span><span>Right pile</span><span>Requirement</span>
+   <b>I</b><span data-row="a">CC</span><span data-row="b">CC</span><strong>Both pass</strong>
+   <b data-trial="left">II</b><span data-trial="left">CC<em>AA</em></span><span data-trial="left" class="fixed">CC</span><strong data-trial="left">Left must fail</strong>
+   <b data-trial="right">II</b><span data-trial="right" class="fixed">CC</span><span data-trial="right">CC<em>AA</em></span><strong data-trial="right">Right must fail</strong>
+  </div>
+  <figcaption id="holdText" aria-live="polite">The double line marks the unchanged pile. Each child has to separate CC from CCAA.</figcaption>
+ </figure>
+ <p>A single division illustrates the trick. To rule out every cheaper question the proof repeats it on any successful division. Keep one part exactly, complete the other using reversible packets, then exchange roles. Follow a differing ingredient through Boolean operations. Fixed additions can increase the markers. The demands that remain have to account for all the original markers in a single tree.</p>
+ <p class="paper-route"><a href="rules-of-observation-companion.pdf#page=3">Try to save the eighth place</a> · <a href="rules-of-observation.pdf#page=17">Proof for arbitrary divisions</a> · <a href="src/data/bags.csv">Bag trials</a></p>
+</section>
+
+<section id="budget" tabindex="-1" aria-labelledby="budgetTitle">
+ <p class="kicker">06 · Construct the question before opening the bag</p>
+ <h2 id="budgetTitle">Can the same plan fit both bounds?</h2>
+ <p class="lead">A block of size <i>i</i> asks for at least <i>i</i> parts and rules out <i>i</i> + 1. Make each block smaller than the trigger. Then the block tests for a spelling of exactly that length. Put the blocks together to test for home.</p>
+ <div class="split">
+  <div><h3>Places · width</h3><p>Size three needs four places. At a split, add the two widths. At a Boolean choice, take the larger. Fixed additions are free. Each extra block costs one extra place.</p></div>
+  <div><h3>Rounds · depth</h3><p>A split adds one round to the slower child. Each block needs a whole binary subtree. Round its places up to a power of two to get its slots. Size four needs five places and eight slots. Four rounds offer 16 slots.</p></div>
+ </div>
+ <div class="live panel" data-group="bag">
+  <p class="strap">Shared setup · Try the conflict before raising either bound</p>
+  <div class="actions"><button data-set="conflict">Twelve markers</button><button data-set="firstFork">Two markers</button><button data-set="large">Find a late fork</button><button data-set="different">Two different costs</button></div>
+  <div class="controls limits"><label>Trigger m<input id="mBudget" data-sync="m" type="number" min="2" max="12" value="2"></label>
+    <label>Markers c<input id="cBudget" data-sync="c" type="number" min="2" max="24" value="2"></label>
+    <label>Width k<input id="kBudget" data-sync="k" type="number" min="1" max="48" value="4"></label>
+    <label>Depth t<input id="tBudget" data-sync="t" type="number" min="0" max="7" value="2"></label></div>
+  <div id="ordinary" aria-live="polite"></div>
+  <div class="actions"><button id="oneWidth">One more place</button><button id="oneDepth">One more round</button><a href="#bags">Change the bags ↑</a></div>
+  <div class="tools"></div>
+ </div>
+ <h3>Which fork should we store?</h3>
+ <p>Give the left child <i>b</i> markers and <i>j</i> places. Give the right child everything else. Both have one fewer round. Try smaller marker counts first, then smaller widths. A zero allocation cannot work. The first successful fork can use a different list from the one that saves the most slots.</p>
+ <p>Try a trigger of four, six markers, nine places and four rounds. The first tree 1 + (2 + 3) uses 2 + 4 + 4 slots. The list 3 + 3 uses only 4 + 4. Draw the two divisions. Which one would still fit in three rounds?</p>
+ <div class="panel live" data-group="bag">
+  <div class="controls">
+   <label>Left markers b<input id="leftTotal" type="number" min="0" value="1"></label>
+   <label>Left places j<input id="leftWidth" type="number" min="0" value="1"></label>
+  </div>
+  <div class="actions"><button id="miss">Try one place</button><button id="chosen">Use the first success</button></div>
+  <div id="fork" aria-live="polite"></div>
+  <div class="tools"></div>
+ </div>
+ <p><strong>By hand.</strong> At trigger 2 with sides A and AA, add B to both. The first goes home. For two markers with four places and two rounds, split 1 + 1. One place on the left fails. Two places on each side work. With three places in total there is no successful fork.</p>
+ <p>Set the trigger at five and take twelve markers. Fifteen places force three blocks of four. They need 8 + 8 + 8 slots, too many for four rounds. A sixteenth place permits four blocks of three, using 4 + 4 + 4 + 4 slots. A fifth round instead keeps the original three blocks. The proof in the paper rules out even questions built in other ways.</p>
+ <p class="paper-route"><a href="rules-of-observation-companion.pdf#page=4">Twelve markers by hand</a> · <a href="rules-of-observation.pdf#page=16">Construction Algorithm</a> · <a href="rules-of-observation.pdf#page=14">Joint price</a> · <a href="src/data/plans.csv">Plan table</a></p>
+</section>
+<section id="answers" tabindex="-1" aria-labelledby="answersTitle">
+ <p class="kicker">07 · One question for every bag on a level</p>
+ <h2 id="answersTitle">Can you tell whether A is ahead?</h2>
+ <p class="lead">Keep the four bounds from the last experiment. Now take <strong>AB as the only packet</strong>, with all additions allowed. Choose one question before seeing any input at this marker level. The unknown side can be arbitrarily long.</p>
+ <p>Cancel AB pairs and call the number of A cards minus the number of B cards the excess. Compare finding one particular excess with recognizing all positive excesses. Predict which needs the larger budget.</p>
+ <div class="live panel" data-group="bag">
+  <p class="strap">Budget presets · only the four numbers change · packet AB throughout</p>
+  <div class="actions"><button data-set="point">One point</button><button data-set="almost">Seven places</button><button data-set="ray">Positive ray</button><button data-set="costly">A tighter case</button></div>
+  <div class="controls limits"><label>Trigger m<input id="mLevel" data-sync="m" type="number" min="2" max="12" value="2"></label>
+    <label>Markers c<input id="cLevel" data-sync="c" type="number" min="2" max="24" value="2"></label>
+    <label>Width k<input id="kLevel" data-sync="k" type="number" min="1" max="48" value="4"></label>
+    <label>Depth t<input id="tLevel" data-sync="t" type="number" min="0" max="7" value="2"></label></div>
+  <div id="direction" aria-live="polite"></div>
+  <div class="tools"></div>
+ </div>
+ <div class="live panel" data-group="pattern">
+  <div class="controls">
+   <label>Task on the whole level<select id="pattern"><option value="ray">Strictly positive</option><option value="point">One exact value</option><option value="parity">Even excess</option></select></label>
+   <label id="parameterLabel"><span>Parameter</span><input id="parameter" type="number" min="-12" max="12" value="2"></label>
+  </div>
+  <div aria-live="polite" id="sample"></div>
+  <div class="tools"></div>
+ </div>
+ <p><strong>Require two markers and put exactly two in the bag.</strong> A test for home costs four places and two rounds. To recognize a direction, set aside a branch for a pile below the trigger that has no B. Identify a lone B by adding CCA and testing for home on a single card. Forbid either that card alone or a split with it on one side. This branch takes five places and eight slots. It holds one marker and arbitrarily many A cards. The last marker needs two places and two more slots.</p>
+ <p>Seven places and ten slots give a depth of four. The resulting question asks for nonnegative excess. First adding B turns that question into strict positivity. The proof of necessity makes the two charges unavoidable. Every finite question eventually gives one fixed answer far to the right and one far to the left. Even and odd keep alternating.</p>
+ <p class="paper-route"><a href="rules-of-observation-companion.pdf#page=5">A surplus in one pile</a> · <a href="rules-of-observation.pdf#page=24">Three possible classes of answers</a> · <a href="rules-of-observation.pdf#page=25">Constructing a prescribed pattern</a></p>
+</section>
+
+<section id="extra" tabindex="-1" aria-labelledby="extraTitle">
+ <p class="kicker">08 · Separate setup with restricted additions</p>
+ <h2 id="extraTitle">What can one extra place reveal?</h2>
+ <p class="lead">Use exactly enough markers to activate the packets. Can you still separate A and AA when you may add only A on the side? A pile may contain B even when the question cannot ask for a B to be added.</p>
+ <p>At width <i>m</i> + 2, try to bring one side home. At width <i>m</i> + 3, try to leave at most one side letter. In either test use the same permitted addition on the two alternatives. Marker additions remain free. Take enough rounds to fit the larger width.</p>
+ <div class="panel live" data-group="extra">
+  <div class="actions"><button data-set="noB">Cannot add B</button><button data-set="returnB">One side returns</button><button data-set="three">Three states</button><button data-set="mirror">Reflection</button></div>
+  <div class="controls">
+   <label>Trigger = level<input id="trigger" type="number" min="2" max="12" value="2"></label>
+   <label>Menu<select id="restricted"><option>AB</option><option>A,BBB</option></select></label>
+   <label>Side additions<select id="allowed"><option value="">None</option><option selected>A</option><option>B</option><option value="AB">Both</option></select></label>
+  </div>
+  <div class="controls">
+   <label>First side<input id="short1" value="A" placeholder="empty" spellcheck="false"></label>
+   <label>Second side<input id="short2" value="AA" placeholder="empty" spellcheck="false"></label>
+  </div>
+  <p class="hint">Each side takes 0–12 letters A or B. The addition may be empty and can be longer than twelve.</p>
+  <div id="extraOut" aria-live="polite"></div>
+  <div class="tools"></div>
+ </div>
+ <p><strong>By hand.</strong> With AB and only A allowed, the two positive excesses 1 and 2 can only increase. Neither can reach zero. With two markers and five places, ask for two piles of lengths at most 1 and 2. Only the first bag fits. With neither A nor B allowed, try A against B. Swapping the letters preserves every rule and still ties them.</p>
+ <p>For packets A and BBB, one A disappears and the count of B is taken modulo three. With five markers and no side additions, B and BB tie at width seven. At width eight, two length limits of three leave room for B but never for BB. This is a new observable set even when the only permitted side addition is empty.</p>
+ <p class="paper-route"><a href="rules-of-observation.pdf#page=20">First width</a> · <a href="rules-of-observation.pdf#page=23">Next width</a> · <a href="rules-of-observation.pdf#page=24">Three-state calculation</a></p>
+</section>
+
+<footer id="reading" tabindex="-1" aria-labelledby="readTitle">
+ <p class="kicker">09 · Read and check</p>
+ <h2 id="readTitle">Where does the argument end?</h2>
+ <p class="lead">The first game supplies an invariant lamp. The later games construct a question for two named alternatives, then for a whole level. The rules for making a question determine what it can see.</p>
+ <div class="split">
+  <div>
+   <h3>Follow the proofs</h3>
+   <p><a href="rules-of-observation.pdf">Splitting and Observation: The Rules of Splitting, Observation and Counting</a></p>
+   <p><a href="rules-of-observation-companion.pdf">Can Two Pieces Hide a Difference?</a></p>
+   <p>Compare the <a href="rules-of-observation.pdf#page=15">derivation</a>, <a href="rules-of-observation.pdf#page=17">lower bound</a> and <a href="rules-of-observation.pdf#page=29">remaining questions</a>. A finite menu need not have just one packet. The direction calculation uses that extra hypothesis.</p>
+  </div>
+  <div>
+   <h3>Repeat the calculations</h3>
+   <p>All numbers here are exact. The input limits belong to this calculator. A refused input says nothing about mathematical impossibility. The hand trials are fixed examples. The controls work offline in a modern browser with scripts enabled.</p>
+   <p><a href="README.md">Reproduction guide</a> · <a href="rules-of-observation.pdf#page=28">Finite checks</a> · <a href="rules-of-observation.pdf#page=29">Lean scope</a> · <a href="src/lean/results.csv">Proof index</a> · <a href="tests/README.md">Test design</a></p>
+  </div>
+ </div>
+ <p class="credit">Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · Splitting and Observation · Paper II</p>
+ <p class="tiny">Correspondence with Vadim Moldavsky · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a>. Codex provided AI assistance.</p>
+</footer>
+</main>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

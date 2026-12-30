@@ -80,3 +80,11 @@ svg.figure:empty {display:none}
  tr, .legend, svg.figure {break-inside:avoid}
  caption,thead,.kicker {break-after:avoid}
 }
+
+/* Paper and Indigo — opening figure, including its interactive states. */
+@media screen {
+  .lab-opening .first-instrument :is([fill="#8fecd7" i], [fill="#97dbff" i]) { fill:var(--edge) }
+  .lab-opening .first-instrument [fill="#ffc5ad" i] { fill:var(--plum) }
+  .lab-opening .first-instrument [stroke="#9abdc7" i] { stroke:#a79bc7 }
+  .lab-opening .first-instrument :is([stroke="#ffc5ad" i], [stroke="#f3b6e0" i]) { stroke:var(--plum) }
+}

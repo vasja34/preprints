@@ -127,3 +127,13 @@ footer p{font-size:.86rem;padding:12px 0 24px;max-width:none}
   td,th{padding:4px}
   footer{border-top:1px solid var(--rule)}
 }
+
+/* Paper and Indigo — opening figure, including its interactive states. */
+@media screen {
+  .lab-opening .first-instrument [fill="#112f40" i] { fill:var(--instrument) }
+  .lab-opening .first-instrument [fill="#fcfaf4" i] { fill:var(--ink) }
+  .lab-opening .first-instrument [fill="#97dbff" i] { fill:var(--edge) }
+  .lab-opening .first-instrument [fill="#f3b6e0" i] { fill:var(--plum) }
+  .lab-opening .first-instrument [stroke="#97dbff" i] { stroke:var(--edge) }
+  .lab-opening .first-instrument text[fill="#112f40"] { fill:white }
+}

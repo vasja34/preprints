@@ -65,3 +65,12 @@ a{color:inherit}
 #hold .live.presets{display:flex;align-items:center;gap:6px}
 .account p{overflow-wrap:anywhere}
 #scan .account p{margin:.75em auto}
+
+/* Paper and Indigo — opening figure, including its interactive states. */
+@media screen {
+  .lab-opening .first-instrument [fill="#fcfbf7" i] { fill:var(--instrument) }
+  .lab-opening .first-instrument [fill="#102c44" i] { fill:var(--ink) }
+  .lab-opening .first-instrument [fill="#d9ede5" i] { fill:var(--lab-soft) }
+  .lab-opening .first-instrument [stroke="#b8c9d4" i] { stroke:#a79bc7 }
+  .lab-opening .first-instrument [stroke="#357b6c" i] { stroke:var(--edge) }
+}

@@ -517,3 +517,11 @@ html.ready .only-static { display:none }
   .idea-pair figure svg { max-width:11cm; print-color-adjust:exact }
   .idea-pair figcaption { font-size:9pt; color:inherit }
 }
+
+/* Paper and Indigo — opening figure, including its interactive states. */
+@media screen {
+  .lab-opening .first-instrument :is(.book-head span:last-child,.book-label small,#book-reason) { color:var(--mute) }
+  .lab-opening .first-instrument .book-a { color:var(--edge) }
+  .lab-opening .first-instrument .book-b { color:var(--plum) }
+  .lab-opening .first-instrument .book-row { border-color:var(--rule) }
+}

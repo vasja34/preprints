@@ -173,3 +173,8 @@ footer {font-size:.86rem;color:var(--mute);padding:12px 0 40px}
  a {color:var(--blue)}
  footer {padding:0}
 }
+
+/* Paper and Indigo — opening figure, including its interactive states. */
+@media screen {
+  .lab-opening .first-instrument { --initial:var(--edge); --product:var(--plum) }
+}

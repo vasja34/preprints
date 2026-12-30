@@ -111,3 +111,17 @@ summary{cursor:pointer;font-weight:600;color:#174674}
 #mergeStep h3{margin:0 0 7px;font-size:1.05rem}
 @media(max-width:490px){#reference .stepgrid table th:first-child{width:53%}.command{font-size:.86rem}}
 @media print{details{display:none}}
+
+/* Paper and Indigo — opening figure, including its interactive states. */
+@media screen {
+  .lab-opening .first-instrument [fill="#112f40" i] { fill:var(--instrument) }
+  .lab-opening .first-instrument [fill="#fbf5e5" i] { fill:var(--ink) }
+  .lab-opening .first-instrument :is([fill="#a9e5db" i], [fill="#10313f" i]) { fill:var(--edge) }
+  .lab-opening .first-instrument [fill="#a9f6dc" i] { fill:#fff }
+  .lab-opening .first-instrument [fill="#84456f" i] { fill:var(--plum) }
+  .lab-opening .first-instrument [stroke="#8de6ce" i] { stroke:var(--edge) }
+  .lab-opening .first-instrument [stroke="#eccddd" i] { stroke:var(--plum) }
+  .lab-opening .first-instrument [stroke="#688a96" i] { stroke:#a79bc7 }
+  .lab-opening .first-instrument #lamps span.pass { background:var(--edge); color:white; border-color:var(--edge) }
+  .lab-opening .first-instrument #lamps span.fail { background:var(--plum); border-color:var(--plum) }
+}

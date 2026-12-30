@@ -65,3 +65,14 @@ a{color:inherit}
 .account p{overflow-wrap:anywhere}
 #vote table{font-size:.94rem}
 @media screen and (max-width:480px){#vote table{font-size:.83rem}}
+
+/* Paper and Indigo — opening figure, including its interactive states. */
+@media screen {
+  .lab-opening .first-instrument [fill="#fcfbf7" i] { fill:var(--instrument) }
+  .lab-opening .first-instrument [fill="#edf3f4" i] { fill:var(--lab-soft) }
+  .lab-opening .first-instrument [fill="#15547d" i] { fill:var(--edge) }
+  .lab-opening .first-instrument [fill="#933012" i] { fill:var(--plum) }
+  .lab-opening .first-instrument [stroke="#216790" i] { stroke:var(--edge) }
+  .lab-opening .first-instrument [stroke="#a53d23" i] { stroke:var(--plum) }
+  .lab-opening .first-instrument :is([stroke="#cbc7be" i], [stroke="#839bad" i]) { stroke:#a79bc7 }
+}

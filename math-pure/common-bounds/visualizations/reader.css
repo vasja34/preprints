@@ -119,3 +119,17 @@ td {overflow-wrap:anywhere}
   .tables td,.tables th {padding:4px}
   #carry .graphic,#contacts .graphic {align-self:center}
 }
+
+/* Paper and Indigo — opening figure, including its interactive states. */
+@media screen {
+  .lab-opening .first-instrument [fill="#193e50" i] { fill:var(--lab-soft) }
+  .lab-opening .first-instrument [fill="#155d60" i] { fill:var(--lab-rose) }
+  .lab-opening .first-instrument [fill="#f8f4ea" i] { fill:var(--ink) }
+  .lab-opening .first-instrument [fill="#a2ead5" i] { fill:var(--edge) }
+  .lab-opening .first-instrument [fill="#ffcd75" i] { fill:var(--plum) }
+  .lab-opening .first-instrument [fill="#112f40" i] { fill:var(--instrument) }
+  .lab-opening .first-instrument :is([stroke="#89acb7" i], [stroke="#254a59" i], [stroke="#447081" i], [stroke="#86aab1" i], [stroke="#a2c7c9" i], [stroke="#428586" i]) { stroke:#a79bc7 }
+  .lab-opening .first-instrument [stroke="#f8f4ea" i] { stroke:var(--ink) }
+  .lab-opening .first-instrument [stroke="#a2ead5" i] { stroke:var(--edge) }
+  .lab-opening .first-instrument [stroke="#ffcd75" i] { stroke:var(--plum) }
+}

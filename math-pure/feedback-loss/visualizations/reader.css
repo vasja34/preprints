@@ -70,3 +70,12 @@ a{color:inherit}
 table td,table th{font-variant-numeric:tabular-nums}
 @media(max-width:760px){.cards-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.cards-grid span{min-height:34px;font-size:.82rem}}
 @media print{.cards-grid,#follow-plot{display:none!important}}
+
+/* Paper and Indigo — opening figure, including its interactive states. */
+@media screen {
+  .lab-opening .first-instrument [fill="#faf9f0" i] { fill:var(--instrument) }
+  .lab-opening .first-instrument [fill="#16314a" i] { fill:var(--ink) }
+  .lab-opening .first-instrument [fill="#195884" i] { fill:var(--edge) }
+  .lab-opening .first-instrument [fill="#0f7568" i] { fill:var(--plum) }
+  .lab-opening .first-instrument [stroke="#325575" i] { stroke:var(--mute) }
+}

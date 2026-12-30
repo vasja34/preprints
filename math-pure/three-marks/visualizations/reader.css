@@ -60,3 +60,14 @@ a{color:inherit}
 .first-instrument p:last-child{text-align:center;color:#eef6fd;font-size:.95rem;margin-bottom:0}
 @media print{.first-instrument p:last-child{color:#162232}.live.account,.live.adjust{display:none!important}}
 .layers span{display:inline-block;padding:.1em .3em;margin:2px;border:1px solid #244d88;font-size:.91rem;background:#e4f0f0;color:#172e41}.layers .delayed{border-style:dashed;background:#f5ecf4;color:#55314c}.layers div{margin-bottom:6px}
+
+/* Paper and Indigo — opening figure, including its interactive states. */
+@media screen {
+  .lab-opening .first-instrument [fill="#15374b" i] { fill:var(--instrument) }
+  .lab-opening .first-instrument [fill="#fff" i] { fill:var(--ink) }
+  .lab-opening .first-instrument [fill="#b3f0e4" i] { fill:var(--edge) }
+  .lab-opening .first-instrument [fill="#f9bfd1" i] { fill:var(--plum) }
+  .lab-opening .first-instrument [stroke="#b3f0e4" i] { stroke:var(--edge) }
+  .lab-opening .first-instrument [stroke="#f9bfd1" i] { stroke:var(--plum) }
+  .lab-opening .first-instrument [stroke="#c2e1e7" i] { stroke:#a79bc7 }
+}

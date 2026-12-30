@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1Zq+mEbAp2h2drHUFZrHzAKWrfZhlS3LpxPO6j1IbH8=' 'sha256-tyys2Zjdy53gGlulIZJmFfkssaESYjYlr79NqPwOY/Q='; style-src 'sha256-/pvfgvnyjjTPqQJQDuUP7Nhwm/iC1pzxFr/8rEM1XB0='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1Zq+mEbAp2h2drHUFZrHzAKWrfZhlS3LpxPO6j1IbH8=' 'sha256-tyys2Zjdy53gGlulIZJmFfkssaESYjYlr79NqPwOY/Q='; style-src 'sha256-m9A6p4EaJd7UwJgCOpgoNUzEYh2IE2qSZ5jfpWAj3bA='; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
 <title>How Many Windows Can a Finite Model Match? · Reader Lab</title>
 <style>*{box-sizing:border-box}
@@ -69,6 +69,17 @@ a{color:inherit}
 .first-instrument p:last-child{text-align:center;color:#eef6fd;font-size:.95rem;margin-bottom:0}
 @media print{.first-instrument p:last-child{color:#162232}.live.account,.live.adjust{display:none!important}}
 .layers span{display:inline-block;padding:.1em .3em;margin:2px;border:1px solid #244d88;font-size:.91rem;background:#e4f0f0;color:#172e41}.layers .delayed{border-style:dashed;background:#f5ecf4;color:#55314c}.layers div{margin-bottom:6px}
+
+/* Paper and Indigo — opening figure, including its interactive states. */
+@media screen {
+  .lab-opening .first-instrument [fill="#15374b" i] { fill:var(--instrument) }
+  .lab-opening .first-instrument [fill="#fff" i] { fill:var(--ink) }
+  .lab-opening .first-instrument [fill="#b3f0e4" i] { fill:var(--edge) }
+  .lab-opening .first-instrument [fill="#f9bfd1" i] { fill:var(--plum) }
+  .lab-opening .first-instrument [stroke="#b3f0e4" i] { stroke:var(--edge) }
+  .lab-opening .first-instrument [stroke="#f9bfd1" i] { stroke:var(--plum) }
+  .lab-opening .first-instrument [stroke="#c2e1e7" i] { stroke:#a79bc7 }
+}
 /* The masthead and the right-hand index share a baseline. Keep a readable
    index in the space reserved for it, even at high magnification. */
 @media screen {
@@ -76,7 +87,6 @@ a{color:inherit}
     --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
     --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
     --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
-    --instrument:#112f40; --edge:#56b39d;
     --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
     --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
     --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
@@ -117,14 +127,13 @@ a{color:inherit}
   .rail .labels,body.catalogue .rail button { display:none }
   .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
   [id] { scroll-margin-top:18px }
-  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:center; padding:8px 0 12px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:start; padding:0 0 12px }
   .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
   .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
   .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
   .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
   .paths-in a { padding:5px 0 }
   .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
-  .lab-opening .first-instrument { background:var(--instrument); color:#fcfaf4; border-top:4px solid var(--edge) }
   .skip:focus { z-index:6 }
 }
 @media screen and (max-width:1140px) {
@@ -198,6 +207,79 @@ a{color:inherit}
   .rail { max-height:calc(100dvh - 10px) }
   .rail a { min-height:34px; padding-block:4px }
   .rail button { min-height:31px }
+}
+/* Paper and Indigo. Only the opening instrument changes palette. */
+@media screen {
+  :root { --opening-gap:16px; --opening-line:46px }
+  .rail a:first-of-type { min-height:var(--opening-line); padding-block:2px }
+  main > section[id]:has(> .lab-opening) { margin-top:0; padding-top:var(--opening-gap) !important }
+  main .lab-opening { padding-top:0; margin-top:0; align-items:start }
+  .lab-opening .opening-copy { padding-block:0; margin-block:0 }
+  .lab-opening .opening-copy > .kicker {
+    margin:0 0 4px; min-height:var(--opening-line); align-content:center; font:700 .77rem/20px var(--sans);
+    letter-spacing:.085em; text-transform:uppercase; max-width:none
+  }
+  .lab-opening .opening-copy > h1 { margin-top:0; text-box:trim-start cap alphabetic }
+  .lab-opening .first-instrument {
+    --instrument:#f8f7fc; --edge:#55369e; --ink:#221e35; --mute:#58526a;
+    --blue:#55369e; --plum:#88374c; --rule:#c8c0de;
+    --lab-soft:#e9e4f5; --lab-rose:#f6e7e9;
+    background:var(--instrument); color:var(--ink); border-top:4px solid var(--edge);
+    color-scheme:light; box-shadow:inset 0 0 0 1px #e2dfee; min-width:0
+  }
+  .lab-opening .first-instrument :is(.caption,.cap,.strap,.eyebrow,output,strong) { color:var(--edge) }
+  .lab-opening .first-instrument :is(label,.cap small,.cap span:last-child,.hint,.tiny) { color:var(--mute) }
+  .lab-opening .first-instrument :is(p,#answer,.strap) { color:var(--ink); border-color:var(--rule) }
+  .lab-opening .first-instrument :is(.warning,.error) { color:var(--plum) }
+  .lab-opening .first-instrument input { accent-color:var(--edge) }
+  .lab-opening .first-instrument :is(button,select,option) {
+    background:#fff; color:#38216d; border-color:#b7add4
+  }
+  .lab-opening .first-instrument button:enabled:hover { background:#ebe6f8; color:#38216d; border-color:var(--edge) }
+  .lab-opening .first-instrument button[aria-pressed=true],
+  .lab-opening .first-instrument button:enabled:active { background:var(--edge); color:#fff; border-color:var(--edge) }
+  .lab-opening .first-instrument :focus-visible { outline:2px solid var(--edge); outline-offset:2px }
+  .lab-opening .first-instrument ::selection { background:#ded3fa; color:var(--ink) }
+}
+@media screen and (min-width:1111px) {
+  /* The single full-width eyebrow precedes two top-aligned columns.
+     Extra height from a tall figure stays below the copy. */
+
+  main .lab-opening { row-gap:0; grid-template-rows:repeat(9,max-content) 1fr }
+  .lab-opening .opening-copy { display:contents }
+  .lab-opening .opening-copy > * { grid-column:1 }
+  .lab-opening .opening-copy > .kicker { grid-column:1/-1; grid-row:1 }
+  .lab-opening .opening-copy > h1 { grid-row:2 }
+  .lab-opening .first-instrument { grid-column:2; grid-row:2/11; align-self:start; margin-block:0 }
+  @supports not (text-box:trim-start cap alphabetic) {
+    .lab-opening .opening-copy > h1 { margin-top:-.18em }
+  }
+}
+
+@media screen and (max-width:760px) {
+  :root { --opening-gap:7px; --opening-line:44px }
+  body:has(.rail .labels:not([hidden])) { --opening-gap:49px }
+}
+@media screen and (max-width:490px) {
+  .lab-opening .opening-copy > .kicker { font-size:.7rem; line-height:14px; letter-spacing:.045em }
+}
+@media screen and (max-width:315px) {
+  :root { --opening-line:56px }
+}
+/* Pages adds an Article link. Keep the masthead height stable offline too. */
+@media screen and (min-width:611px) and (max-width:1050px) {
+  .mast:has(nav a:nth-child(4)) nav { gap:8px; font-size:.81rem }
+  .mast:has(nav a:nth-child(4)) nav span { display:none }
+}
+@media screen and (min-width:611px) and (max-width:675px) {
+  .mast:has(nav a:nth-child(4)) .brand svg { display:none }
+  .mast:has(nav a:nth-child(4)) { min-height:76px }
+}
+@media screen and (max-width:380px) {
+  :root:has(.mast nav a:nth-child(4)) { --mast-height:126px }
+  .mast:has(nav a:nth-child(4)) { min-height:126px }
+  .mast nav:has(a:nth-child(4)) { display:grid; grid-template-columns:1fr 1fr; gap:0 8px }
+  .mast nav:has(a:nth-child(4)) a:nth-child(even) { text-align:right }
 }
 @media (forced-colors:active) {
   .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }

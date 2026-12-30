@@ -297,8 +297,8 @@ def test_touch_print_and_colour(page, browser):
     assert colour("#choice .both")=="rgb(18, 105, 101)"
     assert colour("#omitted","strokeDasharray")!="none"
     assert colour("#seen","fill")=="rgb(36, 77, 136)"
-    assert colour(".first-instrument","backgroundColor")=="rgb(17, 47, 64)"
-    assert colour(".first-instrument svg [data-candidate='12'] rect:last-of-type","fill")=="rgb(243, 182, 224)"
+    assert colour(".first-instrument","backgroundColor")=="rgb(248, 247, 252)"
+    assert colour(".first-instrument svg [data-candidate='12'] rect:last-of-type","fill")=="rgb(136, 55, 76)"
     assert colour(".states .first .killed","borderBottomStyle")=="solid"
     assert colour(".states .second .killed","borderBottomStyle")=="double"
     assert (ROOT/'visualizations/divisors.svg').read_text().strip() in (ROOT/'dashboard.html').read_text()
@@ -370,7 +370,7 @@ def test_static_cases(browser, mode):
 @pytest.mark.parametrize("active", [True, False])
 def test_reader_lab_header_and_index(browser, active):
     """Exercise the actual masthead and index, including wrapping and no scripts."""
-    sizes = [(1505,882),(1366,768),(1141,768),(1024,768),(900,390),(820,900),(790,880),
+    sizes = [(1505,882),(1366,768),(1212,880),(1141,768),(1111,820),(1110,820),(1024,768),(900,390),(820,900),(790,880),
              (768,1024),(761,720),(760,720),(667,375),(611,740),(610,810),(580,720),
              (541,730),(490,740),(421,830),(420,830),(390,844),(360,795),(320,680),(280,640)]
     with browser.new_context(offline=True,java_script_enabled=active) as ctx:
@@ -387,9 +387,17 @@ def test_reader_lab_header_and_index(browser, active):
               const box = s=>document.querySelector(s).getBoundingClientRect();
               const main=box("main"), rail=box(".rail"), title=box(".rail-title"), mast=box("header .mast");
               const line = s=>parseFloat(getComputedStyle(document.querySelector(s)).borderBottomWidth);
+              const kicker=box(".opening-copy > .kicker"), first=box(".rail a");
+              const heading=box(".opening-copy > h1"), panel=box(".lab-opening .first-instrument");
+              const theme=getComputedStyle(document.querySelector(".lab-opening .first-instrument"));
+              const center=r=>r.top+r.height/2;
               return [Math.abs(mast.bottom-title.bottom),line("header .mast"),line(".rail-title"),
                       main.right<=rail.left, rail.right<=innerWidth+0.5, rail.bottom<=innerHeight+0.5,
-                      document.documentElement.scrollWidth<=innerWidth, Math.abs(mast.left-main.left)<1];
+                      document.documentElement.scrollWidth<=innerWidth, Math.abs(mast.left-main.left)<1,
+                      Math.abs(center(kicker)-center(first))<=1,
+                      innerWidth>1110 ? Math.abs(heading.top-panel.top)<=1 : panel.top>=heading.bottom,
+                      theme.backgroundColor==="rgb(248, 247, 252)", theme.borderTopWidth==="4px",
+                      theme.borderTopColor==="rgb(85, 54, 158)"];
             }""")
             assert result[0] <= .6 and result[1:3]==[1,1] and all(result[3:]), (width,height,active,result)
             assert view.locator(".rail .labels").is_visible()==(width<=760 and active)

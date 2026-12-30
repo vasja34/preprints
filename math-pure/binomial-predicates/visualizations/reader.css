@@ -56,3 +56,16 @@ tr.cliff {background:#fbe9ed}
   .first-instrument {color:black}
   .first-instrument path,.first-instrument circle {stroke:#244d88}
 }
+
+/* Paper and Indigo — opening figure, including its interactive states. */
+@media screen {
+  .lab-opening .first-instrument [fill="#17384d" i] { fill:var(--lab-soft) }
+  .lab-opening .first-instrument [fill="#5e2130" i] { fill:var(--lab-rose) }
+  .lab-opening .first-instrument [fill="#97dbff" i] { fill:var(--edge) }
+  .lab-opening .first-instrument [fill="#ff9ea8" i] { fill:var(--plum) }
+  .lab-opening .first-instrument [fill="#f6bd77" i] { fill:#885015 }
+  .lab-opening .first-instrument [stroke="#96b2bf" i] { stroke:#a79bc7 }
+  .lab-opening .first-instrument [stroke="#f2a6b6" i] { stroke:var(--plum) }
+  .lab-opening .first-instrument [stroke="#97dbff" i] { stroke:var(--edge) }
+  .lab-opening .first-instrument [stroke="#f6bd77" i] { stroke:#885015 }
+}

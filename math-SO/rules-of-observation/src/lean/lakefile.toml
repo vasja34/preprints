@@ -1,0 +1,6 @@
+name = "observations"
+defaultTargets = ["Observations.All"]
+
+[[lean_lib]]
+name = "Observations"
+leanOptions = {autoImplicit = false, relaxedAutoImplicit = false}

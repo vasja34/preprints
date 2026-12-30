@@ -89,3 +89,15 @@ a{color:inherit}
 #band{margin:23px 0 18px}
 #schedule .stepgrid table{margin:0}
 #schedule .stepgrid table th,#schedule .stepgrid table td{font-variant-numeric:tabular-nums;font-size:.925em}
+
+/* Paper and Indigo — opening figure, including its interactive states. */
+@media screen {
+  .lab-opening .first-instrument [fill="#112f40" i] { fill:var(--instrument) }
+  .lab-opening .first-instrument [fill="#fbf5e5" i] { fill:var(--ink) }
+  .lab-opening .first-instrument :is([fill="#a9e5db" i], [fill="#a9d5fc" i]) { fill:var(--edge) }
+  .lab-opening .first-instrument [fill="#0d2e42" i] { fill:#fff }
+  .lab-opening .first-instrument [fill="#1c4256" i] { fill:var(--lab-soft) }
+  .lab-opening .first-instrument [fill="#d3e0e5" i] { fill:var(--mute) }
+  .lab-opening .first-instrument :is([stroke="#b5d8f9" i], [stroke="#8cabb9" i], [stroke="#668898" i]) { stroke:#a79bc7 }
+  .lab-opening .first-instrument [stroke="#a9d5fc" i] { stroke:var(--edge) }
+}

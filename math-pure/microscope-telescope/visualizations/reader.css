@@ -132,3 +132,15 @@ thead { background:#f2eee6; color:#243d50 }
 
 .last { margin-top:1.45rem }
 li { margin-bottom:.42em }
+
+/* Paper and Indigo — opening figure, including its interactive states. */
+@media screen {
+  .lab-opening .first-instrument [fill="#fff" i] { fill:var(--ink) }
+  .lab-opening .first-instrument [fill="#90eed4" i] { fill:var(--edge) }
+  .lab-opening .first-instrument [fill="#112f40" i] { fill:var(--plum) }
+  .lab-opening .first-instrument [stroke="#537384" i] { stroke:#a79bc7 }
+  .lab-opening .first-instrument [stroke="#90eed4" i] { stroke:var(--edge) }
+  .lab-opening .first-instrument [stroke="#f6c582" i] { stroke:#885015 }
+  .lab-opening .first-instrument [stroke="#f3acbb" i] { stroke:var(--plum) }
+  .lab-opening .first-instrument circle[fill="#fff"] { fill:var(--instrument) }
+}

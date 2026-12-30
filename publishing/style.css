@@ -10,7 +10,7 @@ html{--nav-height:84px;scroll-padding-top:calc(var(--nav-height) + 12px)}
 header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--rule)}
 nav,footer,.brand,.tools,#filters,label,.hero,aside a{display:flex;align-items:center}
 nav,footer{gap:30px;height:var(--nav-height);font-size:14px;font-weight:500}
-.brand{margin-right:auto;gap:12px;font:600 21px var(--serif);letter-spacing:-.55px}
+.brand{margin-right:auto;gap:12px;font:600 34px/1 var(--serif);letter-spacing:-.55px;white-space:nowrap}
 .hero,.tools,aside a,footer{justify-content:space-between}
 .hero{padding:34px 0 42px;min-height:365px}
 .hero img{width:46%;max-height:330px}
@@ -73,7 +73,7 @@ li{grid-template-columns:1fr;gap:8px}li .actions{grid-column:1}time{grid-column:
 }
 @media(max-width:600px){
 html{--nav-height:68px}
-nav,footer{font-size:12px;gap:14px}.brand{font-size:17px;gap:5px}.brand img{width:26px}
+nav,footer{font-size:12px;gap:14px}.brand{font-size:clamp(16px,8vw - 8px,26px);gap:5px}.brand img{width:1em;height:1em}
 .hero{display:block;padding:36px 0 20px}.hero h1{font-size:14vw;margin-top:12px}.hero img{display:block;width:73%;margin:5px auto 0}
 .label{font-size:11px}h2{font-size:28px}.title{font-size:21px}
 select{width:32%;padding:0 5px}label{padding:0 8px;gap:4px}input,select{font-size:13px}
@@ -86,7 +86,6 @@ p .zenodo{font:15px Arial,sans-serif;white-space:normal}
 li>div{min-width:0;overflow-wrap:anywhere}
 @media(max-width:365px){
 nav{gap:9px;font-size:11px;white-space:nowrap}
-.brand{font-size:15px}
 #filters{flex-direction:column}
 label,select{width:100%;flex:auto}
 }

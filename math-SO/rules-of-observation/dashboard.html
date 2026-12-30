@@ -1,0 +1,1597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gL540HqcB0TX9fiKBP1HMdMSGeLo6LYqZxtXJ+FojkI=' 'sha256-22NnEGF3b/dl2XkWWB5NzpammIbyQPcsjlZHyKzqjeI='; style-src 'sha256-uaRUD9/eRZZAJxf/PCbRdtNpNq1ZDnUAxeXvRPeSFZ0='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Can You Trust the Same Mark? · Reader Lab</title>
+<style>*{box-sizing:border-box}
+:root{
+ --paper:#fbfaf6;--white:#fffefb;--ink:#192b36;--mute:#4d5b65;--rule:#d6d3cd;--blue:#184e70;
+ --serif:Georgia,"Liberation Serif",serif;--sans:system-ui,sans-serif;
+ --A:#244d88;--B:#71426e;--ok:#196e70;--no:#842f42;--highlight:#943d2b;
+}
+[hidden],html:not(.ready) .live,html.ready .fallback {display:none!important}
+html{scroll-padding-block-end:12px}
+body{margin:0;font:16px/1.55 var(--sans)}
+main,section,footer,div,figure,fieldset,label,input,select,button{min-inline-size:0}
+p{margin:.72em 0;max-width:77ch}
+a,button,input,select,summary{-webkit-tap-highlight-color:transparent}
+button,input,select{background:var(--white);border:1px solid #8394a0;color:var(--ink);border-radius:4px;font:inherit}
+button,select,summary{cursor:pointer}
+button{padding:8px 14px;line-height:1.3;font-size:.93rem;font-weight:550;min-height:42px}
+button:hover:not(:disabled){background:#edf4f7;border-color:#244d88;color:#143962}
+button:disabled{color:#616974;cursor:default;background:#e9ebec;border-color:#d5d7d9}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c36321;outline-offset:3px}
+section:focus,footer:focus{outline:none}
+.skip{position:absolute;left:10px;top:-10rem;background:var(--white);padding:.7rem 1rem}
+.skip:focus{top:14px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance;color:inherit}
+h1{font-size:3rem;line-height:1.05}
+h2{font-size:clamp(2.05rem,4vw,3.27rem);line-height:1.08;letter-spacing:-.031em;max-width:30ch;margin:.23em 0 .45em}
+h3,.first-instrument h2{font-size:clamp(1.48rem,2.8vw,1.95rem);line-height:1.18;letter-spacing:-.02em;margin:1em 0 .35em}
+figure{margin:1.35rem 0}
+figcaption,.tiny,.hint{font:normal .9rem/1.5 var(--sans);color:var(--mute);max-width:78ch;margin:.7em 0}
+svg{display:block;max-width:100%;height:auto}
+p,li,td,th,code,a,button,summary{overflow-wrap:anywhere}
+code,.formula{font-family:"DejaVu Sans Mono",ui-monospace,monospace;font-size:.93em;letter-spacing:.01em}
+section,footer{padding:clamp(2.8rem,6vw,5.2rem) 0 0}
+section:first-child{padding-top:clamp(1.8rem,2.7vw,3.4rem)}
+footer{padding-bottom:4.5rem}
+.lead{font:normal clamp(1.24rem,1.75vw,1.51rem)/1.38 var(--serif);max-width:60ch}
+.kicker,.strap,.credit,.caption{color:var(--highlight);text-transform:uppercase;font-size:.75rem;font-weight:670;letter-spacing:.13em;margin:0 0 .8rem}
+.credit{border-top:1px solid var(--rule);padding-top:1rem;margin-top:2rem;font-size:.7rem;max-width:none}
+.paper-route{max-width:none;margin-top:1.2rem}
+.paper-route a{display:inline-block;margin:.2em 0}
+.first-instrument,.panel,.rulebook,.result{padding:clamp(1.1rem,2.35vw,2.05rem)}
+.first-instrument,.panel{border-radius:3px}
+.panel,.rulebook,.result{margin:1.5rem 0;background:var(--white);border:1px solid var(--rule);box-shadow:0 2px 4px #20273704}
+.rulebook,.result{border:none;border-left:4px solid var(--ok);background:#ebf3f0}
+.rulebook h3,.panel h3:first-child,.first-instrument h2,.panel>p:first-child,.split>div>p:first-child{margin-top:0}
+.first-instrument .tiny,.first-instrument .hint,.first-instrument .caption,.first-instrument .tools{color:#d4e4ec}
+.first-instrument .caption{font-size:.71rem}
+.first-instrument label,.first-instrument .tools button:not(:disabled){color:#f5fafc}
+.first-instrument .tools button:not(:disabled):hover{color:#142e40}
+.first-instrument .tools button:disabled{color:#a5bcc8}
+.first-instrument .tools{border-color:#49707e}
+.first-instrument .actions button:first-child{background:#aee9d6;color:#102e35;border-color:#aee9d6}
+.first-instrument .actions button:first-child:hover{background:#dcfff0}
+.first-instrument .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.first-instrument .hand{border-top:1px solid #52747e;padding:14px 0 0;margin-top:8px}
+.hand p{margin:.4rem 0;line-height:1.35}
+.first-instrument .lamp{display:inline-block;white-space:nowrap;font-size:.94rem;font-weight:650;color:#f2f2ec}
+.first-instrument .lamp.on{color:#aee9d6}
+.first-instrument .difference{font:normal 1.3rem/1.27 var(--serif);margin:.85rem 0 .35rem}
+.cards{display:inline-flex;flex-flow:row wrap;gap:3px;vertical-align:middle;max-width:100%}
+.card{display:inline-grid;place-items:center;min-width:28px;height:35px;background:#fffefb;color:#202737;border:1.5px solid #202737;border-radius:3px;font:bold 1.06rem/1 var(--sans)}
+.card.a{background:#e8f0fb;color:var(--A);border-color:var(--A)}
+.card.b{background:#f7edf3;color:var(--B);border:1.5px dashed var(--B)}
+.solution{margin:1.4rem 0;background:#f0eee8;padding:0 clamp(14px,2vw,1.7rem);border-radius:3px}
+summary{font-weight:610;color:var(--blue);padding:.72rem 0;text-decoration:underline;text-underline-offset:.2em}
+.solution .split{align-items:center;padding-bottom:1rem}
+.solution figure{margin:.35rem 0}
+.solution figure svg{width:100%}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.32rem,4vw,3.5rem);align-items:start;margin:1.15rem 0}
+.split .panel,.split h3:first-child{margin-top:0}
+.split .panel{margin-bottom:0}
+label,legend{display:block;color:var(--ink);font-size:.88rem;font-weight:600}
+input,select{display:block;width:100%;font-size:1rem;font-weight:450;padding:9px 11px;min-height:44px;margin-top:.3rem}
+input:not([type=number]):not([type=checkbox]){font-family:ui-monospace,"DejaVu Sans Mono",monospace}
+input[type=checkbox]{accent-color:var(--A);display:inline-block;min-height:0;margin:0 .28rem 0 0;width:1.1em;height:1.1em;vertical-align:middle}
+fieldset{padding:0;border:0;margin:1rem 0}
+fieldset label{display:inline-flex;align-items:center;gap:3px;min-height:42px;padding:5px 13px;border:1px solid #c3cbd0;border-radius:4px;cursor:pointer;margin:5px 2px 0 0;font-size:1rem}
+fieldset label:has(input:checked){background:#e8f0fb;color:var(--A);border-color:var(--A)}
+.single,.controls,.actions,.tools{margin:.85rem 0}
+.controls,.actions,.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.controls label{flex:1 1 7.2rem}
+.first-instrument .controls label{flex:1 1 5.3rem}
+.controls:not(.limits) label:has(select){flex-basis:12rem}
+.actions,.tools{align-items:center}
+.actions a{font-size:.93rem;padding:6px 4px}
+.tools{border-top:1px solid var(--rule);padding:11px 0 0;margin:1.12rem 0 0;gap:5px}
+.tools button{font-size:.85rem;background:none;border:0;min-height:32px;padding:6px 8px;font-weight:470}
+.tools button:not(:disabled){color:var(--blue);text-decoration:underline;text-underline-offset:.22em}
+.tools button:disabled{opacity:.85}
+.tools button:last-child{margin-inline-start:auto}
+.status{font:normal 1.42rem/1.28 var(--serif);color:var(--ok);margin:.84rem 0 .46rem}
+.status.no{color:var(--no)}
+.error{background:#fbe9ed;color:#732136;padding:13px 16px;border-left:4px solid #842f42}
+strong.yes{color:var(--ok)}
+strong.no{color:var(--no)}
+ul,ol{padding-left:1.35rem}
+li+li{margin-top:.42rem}
+table{border-collapse:collapse;font-size:.93rem;font-variant-numeric:tabular-nums;width:100%;margin:1rem 0}
+th,td{text-align:left;vertical-align:top;padding:.45em .52em;border-bottom:1px solid var(--rule)}
+th{font-weight:640;background:#f1f2ef}
+caption{text-align:left;font-weight:610;padding-bottom:.5rem}
+th[scope=row]{background:transparent}
+table.tight{table-layout:fixed}
+table.tight td,table.tight th{text-align:center;padding-inline:4px}
+.hits{background:#e4f2ed}
+.dotline{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:.6rem 0 1rem}
+.dots{display:inline-flex;gap:3px;flex-wrap:wrap;padding:5px 7px;background:#e8f0fb;border-bottom:2px solid var(--A);border-radius:2px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--A)}
+.dots.alt{background:#f7edf3;border-bottom:2px dashed var(--B)}
+.dots.alt i{background:var(--B)}
+.hold{max-width:780px}
+.piles{display:grid;grid-template-columns:auto 1fr 1fr 1.7fr;gap:6px;background:var(--white);padding:18px 15px;border:1px solid var(--rule);align-items:baseline}
+.piles>*{text-align:center}
+.piles>span{font-size:.92rem}
+.piles>span:nth-child(n+5){font:normal 1.12rem/1.65 ui-monospace,monospace;letter-spacing:.08em}
+.piles em{color:var(--A);font-style:normal;font-weight:700}
+.piles b{color:var(--B)}
+.piles b:first-of-type{color:var(--A)}
+.piles strong{color:var(--no);font-weight:570}
+.piles strong:first-of-type{color:var(--ok)}
+.piles .fixed,.piles .match{border-bottom:4px double var(--ok)}
+.ledger{margin:1rem 0}
+.ledger svg{width:100%;max-width:780px}
+.ledger figcaption{margin-top:.25rem}
+.sample{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0}
+.sample span{display:grid;place-items:center;padding:.28em .5em;font-size:.89rem;min-width:39px;border:1px solid #adb7bb;color:var(--ink);background:var(--white)}
+.sample span em{font-style:normal;font-size:.86rem}
+.sample .lit{border-color:var(--ok);background:#dfefeb;color:#135456}
+@media screen and (max-width:970px){
+ .split{grid-template-columns:1fr;gap:1rem}
+ .solution figure{max-width:560px}
+ .panel{padding:1.15rem}
+ .first-instrument .controls label{flex-basis:6rem}
+}
+@media screen and (max-width:640px){
+ body .first-instrument,.panel,.rulebook{padding:1rem}
+ h2{font-size:clamp(1.75rem,8vw,2.35rem)}
+ .actions,.controls{gap:8px}
+ .first-instrument .controls label,.limits label{flex:1 1 39%}
+ .actions button{font-size:.88rem;padding:8px 10px}
+ .controls:not(.limits) label:has(select){flex-basis:100%}
+ .first-instrument .pair{gap:9px}
+ .card{min-width:25px;height:32px;font-size:1rem}
+ table{font-size:.86rem}
+ th,td{padding:.42em .28em}
+ .paper-route a{display:inline;line-height:1.85}
+ .piles{padding:10px 6px;font-size:.8rem;gap:6px 2px;grid-template-columns:auto 1fr 1fr 1.4fr}
+ .piles>span{font-size:.74rem}
+ .piles>span:nth-child(n+5){font-size:.94rem;letter-spacing:0}
+ .piles>*{overflow-wrap:anywhere}
+ .tools button{padding:7px 5px;font-size:.8rem}
+ .tools button:last-child{margin-inline-start:0}
+}
+@media print{
+ @page{size:A4;margin:16mm}
+ :root{color-scheme:light}
+ body{color:#171f27;background:white;font:11pt/1.36 var(--serif)}
+ .mast .brand{font:normal 14pt var(--serif);display:flex;align-items:center;gap:6pt}
+ .mast .brand span{font-style:italic}
+ .mast nav,.rail,.skip,.paths-in,.live,.tools,.piles,.actions,.guide-note+.paths-in{display:none!important}
+ html.ready .fallback,.fallback{display:block!important}
+ .piles{display:grid!important}
+ .piles>[hidden]{display:block!important}
+ .piles .match{border:0}
+ .hold figcaption{display:none}
+ .hold::after{content:"The double line marks the unchanged pile."}
+ .solution:not([open])>*,details>summary,.solution,.split{display:block!important}
+ details::details-content{content-visibility:visible!important}
+ .solution summary{list-style:none}
+ .solution summary::-webkit-details-marker{display:none}
+ section,footer{padding-top:0;break-before:page}
+ section:first-child{break-before:auto}
+ h1{font-size:28pt}
+ h2{font-size:24pt}
+ h3,.first-instrument h2{font-size:15pt}
+ h1,h2,h3,summary,.kicker{break-after:avoid;margin:.43em 0}
+ .lead,.standfirst{font-size:13pt;line-height:1.34}
+ .first-instrument,.panel,.solution,.rulebook,.result{background:white;border:0;box-shadow:none;padding:0}
+ .solution,.split,p,figure,figcaption{margin:.65em 0;max-width:none}
+ .solution figure{width:105mm}
+ .solution figure svg{width:100mm}
+ figcaption,.tiny,.hint,.paper-route,.credit{font-size:9pt}
+ a{color:#184e70}
+ figure,.hold,.paper-route{break-inside:avoid}
+ p{widows:3;orphans:3}
+}
+@media screen and (max-width:780px) {
+ .ledger .limit-text,.ledger .bar-text{font-size:30px}
+ .ledger .bar-text.narrow{display:none}
+ table:not(.tight) th{word-break:normal;overflow-wrap:normal}
+ table:not(.tight) th[scope=row]{overflow-wrap:anywhere}
+}
+@media screen and (max-width:390px) {
+ table:not(.tight) thead th{overflow-wrap:anywhere}
+ #model table{font-size:.81rem}
+ #model th,#model td{padding-inline:3px;overflow-wrap:normal;word-break:normal}
+ #model :is(th,td)+:is(th,td){text-align:center;border-left:1px solid var(--rule)}
+}
+.piles .fixed{background:#eef7f2}
+@media screen{
+ .piles .match{background:#eef7f2}
+}
+.actions button[aria-pressed=true]{background:var(--blue);color:white}
+
+/* Paper and Indigo — opening figure, including its interactive states. */
+@media screen {
+  .lab-opening .first-instrument :is(.tools,.tools button:not(:disabled),.lamp) { color:var(--mute); border-color:var(--rule) }
+  .lab-opening .first-instrument .tools button:disabled { color:#706884 }
+  .lab-opening .first-instrument .lamp.on { color:var(--edge) }
+  .lab-opening .first-instrument .actions button:first-child { color:white; background:var(--edge); border-color:var(--edge) }
+  .lab-opening .first-instrument .actions button:first-child:hover { background:#38216d }
+  .lab-opening .first-instrument .hand { border-color:var(--rule) }
+}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf6; --white:#fffefb; --ink:#192b36; --mute:#4d5b65;
+    --blue:#184e70; --plum:#943d2b; --rule:#d6d3cd;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#e4eaf4; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:start; padding:0 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38404f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #8298ad; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #20273724; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+/* Paper and Indigo. Only the opening instrument changes palette. */
+@media screen {
+  :root { --opening-gap:16px; --opening-line:46px }
+  .rail a:first-of-type { min-height:var(--opening-line); padding-block:2px }
+  main > section[id]:has(> .lab-opening) { margin-top:0; padding-top:var(--opening-gap) !important }
+  main .lab-opening { padding-top:0; margin-top:0; align-items:start }
+  .lab-opening .opening-copy { padding-block:0; margin-block:0 }
+  .lab-opening .opening-copy > .kicker {
+    margin:0 0 4px; min-height:var(--opening-line); align-content:center; font:700 .77rem/20px var(--sans);
+    letter-spacing:.085em; text-transform:uppercase; max-width:none
+  }
+  .lab-opening .opening-copy > h1 { margin-top:0; text-box:trim-start cap alphabetic }
+  .lab-opening .first-instrument {
+    --instrument:#f8f7fc; --edge:#55369e; --ink:#221e35; --mute:#58526a;
+    --blue:#55369e; --plum:#88374c; --rule:#c8c0de;
+    --lab-soft:#e9e4f5; --lab-rose:#f6e7e9;
+    background:var(--instrument); color:var(--ink); border-top:4px solid var(--edge);
+    color-scheme:light; box-shadow:inset 0 0 0 1px #e2dfee; min-width:0
+  }
+  .lab-opening .first-instrument :is(.caption,.cap,.strap,.eyebrow,output,strong) { color:var(--edge) }
+  .lab-opening .first-instrument :is(label,.cap small,.cap span:last-child,.hint,.tiny) { color:var(--mute) }
+  .lab-opening .first-instrument :is(p,#answer,.strap) { color:var(--ink); border-color:var(--rule) }
+  .lab-opening .first-instrument :is(.warning,.error) { color:var(--plum) }
+  .lab-opening .first-instrument input { accent-color:var(--edge) }
+  .lab-opening .first-instrument :is(button,select,option) {
+    background:#fff; color:#38216d; border-color:#b7add4
+  }
+  .lab-opening .first-instrument button:enabled:hover { background:#ebe6f8; color:#38216d; border-color:var(--edge) }
+  .lab-opening .first-instrument button[aria-pressed=true],
+  .lab-opening .first-instrument button:enabled:active { background:var(--edge); color:#fff; border-color:var(--edge) }
+  .lab-opening .first-instrument :focus-visible { outline:2px solid var(--edge); outline-offset:2px }
+  .lab-opening .first-instrument ::selection { background:#ded3fa; color:var(--ink) }
+}
+@media screen and (min-width:1111px) {
+  /* The single full-width eyebrow precedes two top-aligned columns.
+     Extra height from a tall figure stays below the copy. */
+
+  main .lab-opening { row-gap:0; grid-template-rows:repeat(9,max-content) 1fr }
+  .lab-opening .opening-copy { display:contents }
+  .lab-opening .opening-copy > * { grid-column:1 }
+  .lab-opening .opening-copy > .kicker { grid-column:1/-1; grid-row:1 }
+  .lab-opening .opening-copy > h1 { grid-row:2 }
+  .lab-opening .first-instrument { grid-column:2; grid-row:2/11; align-self:start; margin-block:0 }
+  @supports not (text-box:trim-start cap alphabetic) {
+    .lab-opening .opening-copy > h1 { margin-top:-.18em }
+  }
+}
+
+@media screen and (max-width:760px) {
+  :root { --opening-gap:7px; --opening-line:44px }
+  body:has(.rail .labels:not([hidden])) { --opening-gap:49px }
+}
+@media screen and (max-width:490px) {
+  .lab-opening .opening-copy > .kicker { font-size:.7rem; line-height:14px; letter-spacing:.045em }
+}
+@media screen and (max-width:315px) {
+  :root { --opening-line:56px }
+}
+/* Pages adds an Article link. Keep the masthead height stable offline too. */
+@media screen and (min-width:611px) and (max-width:1050px) {
+  .mast:has(nav a:nth-child(4)) nav { gap:8px; font-size:.81rem }
+  .mast:has(nav a:nth-child(4)) nav span { display:none }
+}
+@media screen and (min-width:611px) and (max-width:675px) {
+  .mast:has(nav a:nth-child(4)) .brand svg { display:none }
+  .mast:has(nav a:nth-child(4)) { min-height:76px }
+}
+@media screen and (max-width:380px) {
+  :root:has(.mast nav a:nth-child(4)) { --mast-height:126px }
+  .mast:has(nav a:nth-child(4)) { min-height:126px }
+  .mast nav:has(a:nth-child(4)) { display:grid; grid-template-columns:1fr 1fr; gap:0 8px }
+  .mast nav:has(a:nth-child(4)) a:nth-child(even) { text-align:right }
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#244d88"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#71426e"/><path d="M20 3v34" stroke="#244d88"/></g><circle cx="34" cy="10" r="3.4" fill="#71426e"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="rules-of-observation-companion.pdf">Companion <span>PDF</span></a>
+   <a href="rules-of-observation.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Same mark"><span aria-hidden="true">01</span><b>Same mark</b></a>
+ <a href="#counts" title="Counting"><span aria-hidden="true">02</span><b>Counting</b></a>
+ <a href="#records" title="One pair"><span aria-hidden="true">03</span><b>One pair</b></a>
+ <a href="#handles" title="Six handles"><span aria-hidden="true">04</span><b>Six handles</b></a>
+ <a href="#bags" title="Sealed bags"><span aria-hidden="true">05</span><b>Sealed bags</b></a>
+ <a href="#budget" title="Two bounds"><span aria-hidden="true">06</span><b>Two bounds</b></a>
+ <a href="#answers" title="A whole level"><span aria-hidden="true">07</span><b>A whole level</b></a>
+ <a href="#extra" title="One more place"><span aria-hidden="true">08</span><b>One more place</b></a>
+ <a href="#reading" title="Read &amp; check"><span aria-hidden="true">09</span><b>Read &amp; check</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Splitting and Observation · Paper II</p>
+   <h1 id="title">Can you trust the same mark?</h1>
+   <p class="standfirst">A friend hides one card, A or B. The lamp stays dark for both. You may ask your friend to add the same card in either case and look at the lamp again. Can one look tell you which card was hidden?</p>
+   <p class="guide-note">The lamp lights exactly when the whole hand can become a single C. Exchange neighbours freely. Trade A for AC, B for BC or C for AB in either direction. <strong>Predict what happens if you add B.</strong> Start again with the hidden card alone. Try adding C.</p>
+   <div class="paths-in"><a href="#counts">Count by joining</a><a href="#bags">Build a question</a><a href="rules-of-observation-companion.pdf#page=1">Start on paper</a></div>
+  </div>
+  <div class="first-instrument">
+   <div class="live" data-group="lamp">
+    <h2>One lamp, two trials</h2>
+    <div class="controls">
+     <label>First hand<input id="hand1" value="A" spellcheck="false"></label>
+     <label>Second hand<input id="hand2" value="B" spellcheck="false"></label>
+     <label>Add to both<input id="adjoin" value="B" spellcheck="false"></label>
+    </div>
+    <label class="single">When does it light?
+     <select id="lamp"><option value="neutral">Only at C</option><option value="parity">Even A+B total</option><option value="all">Always</option></select>
+    </label>
+    <p class="tiny">Write 1–12 letters A, B or C in each hand. The addition may be empty. For the even lamp count A and B together.</p>
+    <div id="lamps" aria-live="polite"></div>
+    <div class="actions"><button id="reveal" aria-pressed="false">Show the second look</button><button data-set="idle">Add C</button><button data-set="mixed">Try AB and C</button></div>
+    <div class="tools"></div>
+   </div>
+   <div class="fallback">
+    <h2>Give both hands a B</h2>
+    <p>A → AB → C. The lamp lights.<br>B → BB. The lamp stays dark.</p>
+    <p>If you add C instead, AC and BC go back to A and B. Both stay dark. All nine stops on this page include a path you can work on paper.</p>
+   </div>
+  </div>
+ </div>
+ <details class="solution">
+  <summary>Hand check · The first two readings were both “off”</summary>
+  <div class="split">
+   <figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 206" role="img" aria-labelledby="same-title same-desc">
+ <title id="same-title">One lamp, two different continuations</title>
+ <desc id="same-desc">Both A and B start with the neutral lamp off. Add B on both rows. AB becomes C, turning the lamp on. BB stays BB with the lamp off.</desc>
+ <rect width="510" height="206" rx="6" fill="#fbfaf6"/>
+ <path d="M17 43H493 M17 118H493" stroke="#cdc9c2"/>
+ <g font-family="system-ui,sans-serif" text-anchor="middle" font-size="17" fill="#202737">
+  <text x="84" y="30">Start</text><text x="195" y="30">Add</text><text x="307" y="30">Join</text><text x="441" y="30">Reduce</text>
+  <g stroke="#244d88" fill="#e8f0fb" stroke-width="2">
+   <rect x="25" y="60" width="33" height="40" rx="3"/><rect x="269" y="60" width="33" height="40" rx="3"/>
+  </g>
+  <g stroke="#71426e" fill="#f7edf3" stroke-width="2" stroke-dasharray="5 2">
+   <rect x="25" y="136" width="33" height="40" rx="3"/><rect x="179" y="60" width="33" height="40" rx="3"/>
+   <rect x="179" y="136" width="33" height="40" rx="3"/><rect x="310" y="60" width="33" height="40" rx="3"/>
+   <rect x="269" y="136" width="33" height="40" rx="3"/><rect x="310" y="136" width="33" height="40" rx="3"/>
+  </g>
+  <g font-weight="700" font-size="22">
+   <g fill="#244d88"><text x="42" y="88">A</text><text x="286" y="88">A</text></g>
+   <g fill="#71426e"><text x="42" y="164">B</text><text x="196" y="88">B</text><text x="196" y="164">B</text>
+    <text x="327" y="88">B</text><text x="286" y="164">B</text><text x="327" y="164">B</text><text x="409" y="164">BB</text>
+   </g>
+   <text x="409" y="88">C</text>
+  </g>
+  <g fill="none" stroke="#202737" stroke-width="1.8">
+   <path d="M149 80h18m-9-9v18m-9 67h18m-9-9v18M226 80h30l-7-7m7 7-7 7m-23 69h30l-7-7m7 7-7 7M354 80h28l-7-7m7 7-7 7m-21 69h28l-7-7m7 7-7 7"/>
+   <circle cx="82" cy="80" r="6"/><circle cx="82" cy="156" r="6"/><circle cx="445" cy="156" r="6"/>
+  </g>
+  <text x="111" y="86">off</text><text x="111" y="162">off</text><text x="474" y="162">off</text>
+  <circle cx="445" cy="80" r="7" fill="#196e70"/><text x="474" y="86" font-weight="700" fill="#196e70">on</text>
+ </g>
+</svg>
+    <figcaption>Fixed trial with the neutral lamp. A solid blue card carries A. B has a dashed purple outline. The dot and the word give the same answer.</figcaption>
+   </figure>
+   <div>
+    <p>Pair an A with a B. It gives C. Beside an A or a B, C can be put away. Two C cards can also become one. Expand one C to AB, drop the spare C next to A and put AB back together.</p>
+    <p>That leaves C in the first trial and BB in the second. The number of A cards minus the number of B cards stays unchanged in every trade. It is 0 for C and −2 for BB. No longer chain of trades can turn BB into C.</p>
+    <p>One difference rules out a replacement. One tie tells us what this particular lamp said. A different lamp lights exactly when the total number of A and B cards is even. It stays tied on A and B after <em>every</em> common addition.</p>
+   </div>
+  </div>
+ </details>
+ <p class="paper-route"><a href="rules-of-observation.pdf#page=3">Rules for replacing a piece</a> · <a href="rules-of-observation.pdf#page=13">Why making this lamp takes more than splitting on the original sheet</a></p>
+</section>
+
+<section id="counts" tabindex="-1" aria-labelledby="countTitle">
+ <p class="kicker">02 · A new sheet with just one kind of piece</p>
+ <h2 id="countTitle">What survives when you repeat an instruction?</h2>
+ <p class="lead">Write a row of spots. Each says “put a copy here”. Put two rows side by side, then try filling each spot of the first with the entire second row. Which operation leaves more pieces?</p>
+ <div class="split">
+  <div class="live panel" data-group="count">
+   <div class="controls">
+    <label>First row<input type="number" min="1" max="8" id="n1" value="2"></label>
+    <label>Second row<input type="number" min="1" max="8" id="n2" value="3"></label>
+   </div>
+   <label class="single">Allowed trade<select id="copies"><option value="pure">No trade</option><option value="one">a ↔ aa</option><option value="two">a ↔ aaa</option></select></label>
+   <div class="actions"><button data-set="count1">Make a double</button><button data-set="count2">Make a triple</button></div>
+   <div class="tools"></div>
+  </div>
+  <div class="live" aria-live="polite" id="countsOut"></div>
+ </div>
+ <p><strong>By hand.</strong> Two dots beside three give five. Two groups of three give six. These are rules for joining and substituting instructions. The numbers count what you wrote. They assign no value to a single piece in advance.</p>
+ <p>Now allow a ↔ aaa. Any three copies can shrink to one, so five leave one and six leave two. Every move changes the length by two. If a ↔ aa is the only trade instead, both rows shrink to one. An empty row is outside this game.</p>
+ <p class="paper-route"><a href="rules-of-observation.pdf#page=5">Counting by substitution</a> · <a href="rules-of-observation.pdf#page=30">The general test for a finite table with one expansion per type</a></p>
+ <h3>Can you tell two products apart?</h3>
+ <p>Return to the original three trades. Let <i>P</i>[<i>X</i>] mean that each A of <i>P</i> becomes <i>X</i>, each B becomes the reverse of <i>X</i>, and each C stays C. Reversing exchanges A and B. Choose a word D and use the product X · Y = D[X[Y]].</p>
+ <p>Can X · X equal a row of <i>h</i> copies of that same X? Rule out X equal to C, which would always work. First predict the answer for D = AA and one copy. What if D = BB and you ask for two copies?</p>
+ <div class="split">
+  <div class="live panel" data-group="witness">
+   <div class="controls">
+    <label>Word D · 1 to 12 letters<input id="coefficient" value="AA" spellcheck="false"></label>
+    <label>Copies h · 1 to 12<input type="number" min="1" max="12" id="copiesOfX" value="1"></label>
+   </div>
+   <div class="actions"><button data-set="once">A at one</button><button data-set="twice">AA at one</button><button data-set="reversePair">BB at two</button><button data-set="cancelled">AB at two</button></div>
+   <div class="tools"></div>
+  </div>
+  <div class="live" aria-live="polite" id="witnessOut"></div>
+ </div>
+ <p><strong>Work backwards.</strong> Cancel one nonneutral X from the equation. The remaining test asks whether D[X] gives exactly <i>h</i> copies of A. Reduce D first. Each surviving letter contributes a whole copy of the reduced X, all facing the same way. So AA cannot give length one. With BB and length two, B works. Each B in D reverses the same X = B, giving AA in total. The two sides of the original equation both give BB.</p>
+ <p>Every positive multiple of the surviving length works. AB reduces to C and never works. If you just compare equations true for <em>every</em> input, using only joining, reversal, the product and C, all nonneutral choices of D agree. Asking for a witness changes what you can learn. Naming A also changes it, since A · A gives D.</p>
+ <p class="paper-route"><a href="rules-of-observation.pdf#page=9">The same identities</a> · <a href="rules-of-observation.pdf#page=10">First successful repetition</a> · <a href="rules-of-observation.pdf#page=10">The reversed witness</a></p>
+</section>
+<section id="records" tabindex="-1" aria-labelledby="recordsTitle">
+ <p class="kicker">03 · Back to the original three trades</p>
+ <h2 id="recordsTitle">What did the same lamp say?</h2>
+ <div class="split">
+  <div>
+   <p class="lead">A report gives you some readings from a single lamp. Must the other readings agree? Try to fill in the blanks two different ways.</p>
+   <p>Keep a box for each different remainder. Give A, B, C and BB a bit each. A four-bit row such as <code>0010</code> lights only C. For any unlisted remainder use 0. This makes a full lamp that respects every trade.</p>
+   <p>Suppose A and B agree. AC and BC then agree. AB and BB may agree (<code>0000</code>) or differ (<code>0010</code>). Insisting that AB and C differ leaves no possible row.</p>
+  </div>
+  <div class="panel live" data-group="ground">
+   <p class="tiny">A tie means the lamp gives A and B the same reading. With the two extra readings, C lights up and BB stays dark.</p>
+   <label class="single">Reported readings
+    <select id="given"><option value="tie">A and B tied</option><option value="pin">Tie, C on, BB off</option><option value="free">No restriction</option><option value="clash">AB and C differ</option></select>
+   </label>
+   <label class="single">Question to decide
+    <select id="query"><option value="other">AB, BB agree?</option><option value="same">AC, BC agree?</option><option value="impossible">AB, C differ?</option></select>
+   </label>
+   <div id="model" aria-live="polite"></div>
+   <div class="tools"></div>
+  </div>
+ </div>
+ <h3>Can one pair pass every column?</h3>
+ <p>Write the marks around a ring. Number the slots from 0. Start at any slot marked 0. Read the marks one, two or four places clockwise, always from the same start. Compare two distinct starts, keeping the same pair all the way across the row. On a ring of zeros and ones a pair succeeds only if it gives opposite marks at every selected offset.</p>
+ <div class="panel live" data-group="wheel">
+  <div class="actions"><button data-set="binary">Two marks · three offsets</button><button data-set="ternary">Three marks · two offsets</button></div>
+  <div class="controls">
+   <label>Left ring<input id="wheel1" value="00001001111011" spellcheck="false"></label>
+   <label>Right ring<input id="wheel2" value="00100001101111" spellcheck="false"></label>
+  </div>
+  <fieldset><legend>Offsets from the starting slot</legend>
+   <label><input type="checkbox" id="off1" checked>+1</label>
+   <label><input type="checkbox" id="off2" checked>+2</label>
+   <label><input type="checkbox" id="off4" checked>+4</label>
+  </fieldset>
+  <p class="hint">Use 2–20 digits with at least one 0. For 0 and 1 require unequal marks in every selected column. If either ring uses 2, use it in both. Then ask for {0, 1} at +1 and {1, 2} at +2. Only these two offsets are available in that trial.</p>
+  <div id="rings" aria-live="polite"></div>
+  <div class="tools"></div>
+ </div>
+ <p><strong>Check the three-column puzzle.</strong> On 00001001111011 the starts 0 and 11 give 001 and 110. They disagree three times. On 00100001101111 every row has an odd number of ones. Its complement would have an even number. Each ring has 12 successful pairs per column and six per two columns. All three columns together give three pairs on the first ring and none on the second.</p>
+ <p class="paper-route"><a href="rules-of-observation.pdf#page=7">Total witnesses</a> · <a href="rules-of-observation.pdf#page=11">Two circular displays</a> · <a href="src/data/turns.csv">Turn table</a></p>
+</section>
+
+<section id="handles" tabindex="-1" aria-labelledby="handlesTitle">
+ <p class="kicker">04 · Asking for a position</p>
+ <h2 id="handlesTitle">How much does a second choice buy?</h2>
+ <p class="lead">A device hides three rows, each with two different ends. You can point at an end without seeing its name. A reply such as <code>110</code> says that this end occurs in the left and middle rows and misses the right.</p>
+ <p>The spacing matters. Choose three different integer centres <i>u</i>, <i>v</i>, <i>w</i> and one nonzero integer step <i>d</i>. The ends, in plus then minus order, are L = (<i>u</i> + <i>d</i>, <i>u</i> − <i>d</i>), M = (<i>v</i> + 2<i>d</i>, <i>v</i> − 2<i>d</i>) and R = (<i>w</i> + <i>d</i>, <i>w</i> − <i>d</i>). C names 0. Adding A steps up by one and adding B steps down by one. The centres and step stay hidden from the observer.</p>
+ <p>Can every possible lamp be guaranteed to disagree across an even number of rows? For each name, light that name alone. An odd reply disproves the claim. If every name occurs twice, the claim holds. Try choosing two positions in advance, then choose the second after seeing the first reply.</p>
+ <div class="live panel" data-group="handle">
+  <div class="actions"><button data-set="triangle">One triangle</button><button data-set="broken">Move one end pair</button><button data-set="otherTriangle">Reverse outer rows</button></div>
+  <details>
+   <summary>Set up a fresh hidden device</summary>
+   <p>As the designer, set the four hidden numbers from −12 through 12. The middle row moves twice as far as the outer rows.</p>
+   <div class="controls">
+    <label>Step d<input id="step" type="number" min="-12" max="12" value="1"></label>
+    <label>Left u<input id="centre1" type="number" min="-12" max="12" value="1"></label>
+    <label>Middle v<input id="centre2" type="number" min="-12" max="12" value="0"></label>
+    <label>Right w<input id="centre3" type="number" min="-12" max="12" value="-1"></label>
+   </div>
+  </details>
+  <fieldset class="picks"><legend>Choose handles in advance</legend>
+   <label><input type="checkbox" id="pick0">L+</label>
+   <label><input type="checkbox" id="pick1">L−</label>
+   <label><input type="checkbox" id="pick2" checked>M+</label>
+   <label><input type="checkbox" id="pick3">M−</label>
+   <label><input type="checkbox" id="pick4" checked>R+</label>
+   <label><input type="checkbox" id="pick5">R−</label>
+  </fieldset>
+  <div class="actions"><button data-set="minimum">Three fixed</button><button data-set="outside">Four outer</button><button data-set="twofixed">Two fixed</button></div>
+  <div id="fixed" aria-live="polite"></div>
+  <button id="feedback">Ask M+ first</button>
+  <div id="adaptive" aria-live="polite"></div>
+  <details><summary>Open the device and try written names alone</summary><div id="device"></div></details>
+  <div class="tools"></div>
+ </div>
+ <p><strong>Try it by hand.</strong> Set (u, v, w) = (1, 0, −1) and d = 1. Put the ends (2, 0), (2, −2), (0, −2) in the three rows. Point to M+. Its reply 110 misses the right row. Ask R+. It gives 101, completing a triangle. Exchange the outer rows. This strategy asks for L+ instead. R− would also work. The special spacing makes the test decisive. If we let R end at −3 instead of −2, these two replies would stay the same. But −3 would occur only once. This altered device falls outside the rules.</p>
+ <p>When the positions are fixed in advance, take all four outer handles or at least two outer handles and one middle handle. With only written names, test C, A, B, AA, BB and so on. Stop at an odd reply or after both ends of every row have been found. Every particular search ends. There is no common finite bound over unbounded devices.</p>
+ <p class="paper-route"><a href="rules-of-observation.pdf#page=11">Device and assumptions</a> · <a href="rules-of-observation.pdf#page=12">Proof of the request counts</a> · <a href="src/data/probe.csv">Device replies</a> · <a href="src/data/menus.csv">Fixed requests</a></p>
+</section>
+<section id="bags" tabindex="-1" aria-labelledby="bagsTitle">
+ <p class="kicker">05 · New rules, new role for C</p>
+ <h2 id="bagsTitle">Could you build the lamp itself?</h2>
+ <p class="lead">Take away the lamp. Your friend will only answer a question you build. Start with “always yes”. Turn an answer around, combine answers, add fixed cards, or ask whether the bag splits into two nonempty piles that pass their respective tests.</p>
+ <p>Under the old rules every bag X can split into X and C. A split asking for two constant answers is again constant. Repeating these operations gives no information. For the rest of this page <strong>retire all three trades</strong>.</p>
+ <div class="rulebook">
+  <h3>Seal either bag I or bag II</h3>
+  <p>Each contains <i>c</i> markers C. Keep every marker. With at least <i>m</i> markers together, insert or remove a listed packet as often as you like. Rearrange freely. Each side letter must occur in a packet. “Home” means that the side can be cleared. You know both alternatives before the choice. You see only one final yes or no.</p>
+  <p>Set aside two places to ask if a pile is indivisible. This negates “can you split into two nonempty piles?” Ask for two indivisible piles. You need four places and two rounds. With packet AB and a trigger of two markers, does this tell CC from CCAA? Try the same question on four markers.</p>
+ </div>
+ <div class="live panel" data-group="bag">
+  <p class="strap">One setup for 05–07 · 05 and 06 allow all additions</p>
+  <div class="actions"><button data-set="sealed">CC or CCAA</button><button data-set="more">Add two markers</button><button data-set="moreFix">Four finished piles</button><button data-set="equivalent">Also allow BB</button></div>
+  <div class="controls">
+   <label>Packet menu<select id="menu"><option>AB</option><option>AB,BB</option><option>AB,A</option><option>A,BBB</option><option>AAB</option></select></label>
+   <label>Side I<input id="first" value="" placeholder="empty" spellcheck="false"></label>
+   <label>Side II<input id="second" value="AA" spellcheck="false"></label>
+  </div>
+  <p class="hint">Use 0–12 letters A or B per side. Separate packets are listed with a comma. Use integer bounds with 2 ≤ m ≤ 12, m ≤ c ≤ 24, 1 ≤ k ≤ 48 and 0 ≤ t ≤ 7.</p>
+  <div class="controls limits"><label>Trigger m<input id="m" type="number" min="2" max="12" value="2"></label>
+    <label>Markers c<input id="c" type="number" min="2" max="24" value="2"></label>
+    <label>Width k<input id="k" type="number" min="1" max="48" value="4"></label>
+    <label>Depth t<input id="t" type="number" min="0" max="7" value="2"></label></div>
+  <div id="return" aria-live="polite"></div>
+  <div class="actions"><button data-set="firstFork">Make the addition matter</button><button data-set="longWord">Try AAB</button><a href="#budget">Inspect the budget ↓</a></div>
+  <div class="tools"></div>
+ </div>
+ <p><strong>Hand check.</strong> After removing pairs AB, CC has no excess and CCAA has two unmatched A cards. Only CC fits two indivisible piles. Adding two C cards to both makes both answers no. Adding BB to the packet menu instead would let CCAA take BB and give up AB twice. Then the two objects are equal.</p>
+ <h3>Why should both piles cost anything?</h3>
+ <p>In this fixed example the trigger is two and the only packet is AB. Suppose a question accepts the top division of bag I and must reject every division of II. Put both A cards on one side, leaving the other unchanged. Which child of the question must now do the work?</p>
+ <div class="live actions" data-group="hold"><button data-set="left">Add AA on the left</button><button data-set="right">Add AA on the right</button><button data-set="both">Compare both</button></div>
+ <figure class="hold">
+  <div class="piles">
+   <span>Bag</span><span>Left pile</span><span>Right pile</span><span>Requirement</span>
+   <b>I</b><span data-row="a">CC</span><span data-row="b">CC</span><strong>Both pass</strong>
+   <b data-trial="left">II</b><span data-trial="left">CC<em>AA</em></span><span data-trial="left" class="fixed">CC</span><strong data-trial="left">Left must fail</strong>
+   <b data-trial="right">II</b><span data-trial="right" class="fixed">CC</span><span data-trial="right">CC<em>AA</em></span><strong data-trial="right">Right must fail</strong>
+  </div>
+  <figcaption id="holdText" aria-live="polite">The double line marks the unchanged pile. Each child has to separate CC from CCAA.</figcaption>
+ </figure>
+ <p>A single division illustrates the trick. To rule out every cheaper question the proof repeats it on any successful division. Keep one part exactly, complete the other using reversible packets, then exchange roles. Follow a differing ingredient through Boolean operations. Fixed additions can increase the markers. The demands that remain have to account for all the original markers in a single tree.</p>
+ <p class="paper-route"><a href="rules-of-observation-companion.pdf#page=3">Try to save the eighth place</a> · <a href="rules-of-observation.pdf#page=17">Proof for arbitrary divisions</a> · <a href="src/data/bags.csv">Bag trials</a></p>
+</section>
+
+<section id="budget" tabindex="-1" aria-labelledby="budgetTitle">
+ <p class="kicker">06 · Construct the question before opening the bag</p>
+ <h2 id="budgetTitle">Can the same plan fit both bounds?</h2>
+ <p class="lead">A block of size <i>i</i> asks for at least <i>i</i> parts and rules out <i>i</i> + 1. Make each block smaller than the trigger. Then the block tests for a spelling of exactly that length. Put the blocks together to test for home.</p>
+ <div class="split">
+  <div><h3>Places · width</h3><p>Size three needs four places. At a split, add the two widths. At a Boolean choice, take the larger. Fixed additions are free. Each extra block costs one extra place.</p></div>
+  <div><h3>Rounds · depth</h3><p>A split adds one round to the slower child. Each block needs a whole binary subtree. Round its places up to a power of two to get its slots. Size four needs five places and eight slots. Four rounds offer 16 slots.</p></div>
+ </div>
+ <div class="live panel" data-group="bag">
+  <p class="strap">Shared setup · Try the conflict before raising either bound</p>
+  <div class="actions"><button data-set="conflict">Twelve markers</button><button data-set="firstFork">Two markers</button><button data-set="large">Find a late fork</button><button data-set="different">Two different costs</button></div>
+  <div class="controls limits"><label>Trigger m<input id="mBudget" data-sync="m" type="number" min="2" max="12" value="2"></label>
+    <label>Markers c<input id="cBudget" data-sync="c" type="number" min="2" max="24" value="2"></label>
+    <label>Width k<input id="kBudget" data-sync="k" type="number" min="1" max="48" value="4"></label>
+    <label>Depth t<input id="tBudget" data-sync="t" type="number" min="0" max="7" value="2"></label></div>
+  <div id="ordinary" aria-live="polite"></div>
+  <div class="actions"><button id="oneWidth">One more place</button><button id="oneDepth">One more round</button><a href="#bags">Change the bags ↑</a></div>
+  <div class="tools"></div>
+ </div>
+ <h3>Which fork should we store?</h3>
+ <p>Give the left child <i>b</i> markers and <i>j</i> places. Give the right child everything else. Both have one fewer round. Try smaller marker counts first, then smaller widths. A zero allocation cannot work. The first successful fork can use a different list from the one that saves the most slots.</p>
+ <p>Try a trigger of four, six markers, nine places and four rounds. The first tree 1 + (2 + 3) uses 2 + 4 + 4 slots. The list 3 + 3 uses only 4 + 4. Draw the two divisions. Which one would still fit in three rounds?</p>
+ <div class="panel live" data-group="bag">
+  <div class="controls">
+   <label>Left markers b<input id="leftTotal" type="number" min="0" value="1"></label>
+   <label>Left places j<input id="leftWidth" type="number" min="0" value="1"></label>
+  </div>
+  <div class="actions"><button id="miss">Try one place</button><button id="chosen">Use the first success</button></div>
+  <div id="fork" aria-live="polite"></div>
+  <div class="tools"></div>
+ </div>
+ <p><strong>By hand.</strong> At trigger 2 with sides A and AA, add B to both. The first goes home. For two markers with four places and two rounds, split 1 + 1. One place on the left fails. Two places on each side work. With three places in total there is no successful fork.</p>
+ <p>Set the trigger at five and take twelve markers. Fifteen places force three blocks of four. They need 8 + 8 + 8 slots, too many for four rounds. A sixteenth place permits four blocks of three, using 4 + 4 + 4 + 4 slots. A fifth round instead keeps the original three blocks. The proof in the paper rules out even questions built in other ways.</p>
+ <p class="paper-route"><a href="rules-of-observation-companion.pdf#page=4">Twelve markers by hand</a> · <a href="rules-of-observation.pdf#page=16">Construction Algorithm</a> · <a href="rules-of-observation.pdf#page=14">Joint price</a> · <a href="src/data/plans.csv">Plan table</a></p>
+</section>
+<section id="answers" tabindex="-1" aria-labelledby="answersTitle">
+ <p class="kicker">07 · One question for every bag on a level</p>
+ <h2 id="answersTitle">Can you tell whether A is ahead?</h2>
+ <p class="lead">Keep the four bounds from the last experiment. Now take <strong>AB as the only packet</strong>, with all additions allowed. Choose one question before seeing any input at this marker level. The unknown side can be arbitrarily long.</p>
+ <p>Cancel AB pairs and call the number of A cards minus the number of B cards the excess. Compare finding one particular excess with recognizing all positive excesses. Predict which needs the larger budget.</p>
+ <div class="live panel" data-group="bag">
+  <p class="strap">Budget presets · only the four numbers change · packet AB throughout</p>
+  <div class="actions"><button data-set="point">One point</button><button data-set="almost">Seven places</button><button data-set="ray">Positive ray</button><button data-set="costly">A tighter case</button></div>
+  <div class="controls limits"><label>Trigger m<input id="mLevel" data-sync="m" type="number" min="2" max="12" value="2"></label>
+    <label>Markers c<input id="cLevel" data-sync="c" type="number" min="2" max="24" value="2"></label>
+    <label>Width k<input id="kLevel" data-sync="k" type="number" min="1" max="48" value="4"></label>
+    <label>Depth t<input id="tLevel" data-sync="t" type="number" min="0" max="7" value="2"></label></div>
+  <div id="direction" aria-live="polite"></div>
+  <div class="tools"></div>
+ </div>
+ <div class="live panel" data-group="pattern">
+  <div class="controls">
+   <label>Task on the whole level<select id="pattern"><option value="ray">Strictly positive</option><option value="point">One exact value</option><option value="parity">Even excess</option></select></label>
+   <label id="parameterLabel"><span>Parameter</span><input id="parameter" type="number" min="-12" max="12" value="2"></label>
+  </div>
+  <div aria-live="polite" id="sample"></div>
+  <div class="tools"></div>
+ </div>
+ <p><strong>Require two markers and put exactly two in the bag.</strong> A test for home costs four places and two rounds. To recognize a direction, set aside a branch for a pile below the trigger that has no B. Identify a lone B by adding CCA and testing for home on a single card. Forbid either that card alone or a split with it on one side. This branch takes five places and eight slots. It holds one marker and arbitrarily many A cards. The last marker needs two places and two more slots.</p>
+ <p>Seven places and ten slots give a depth of four. The resulting question asks for nonnegative excess. First adding B turns that question into strict positivity. The proof of necessity makes the two charges unavoidable. Every finite question eventually gives one fixed answer far to the right and one far to the left. Even and odd keep alternating.</p>
+ <p class="paper-route"><a href="rules-of-observation-companion.pdf#page=5">A surplus in one pile</a> · <a href="rules-of-observation.pdf#page=24">Three possible classes of answers</a> · <a href="rules-of-observation.pdf#page=25">Constructing a prescribed pattern</a></p>
+</section>
+
+<section id="extra" tabindex="-1" aria-labelledby="extraTitle">
+ <p class="kicker">08 · Separate setup with restricted additions</p>
+ <h2 id="extraTitle">What can one extra place reveal?</h2>
+ <p class="lead">Use exactly enough markers to activate the packets. Can you still separate A and AA when you may add only A on the side? A pile may contain B even when the question cannot ask for a B to be added.</p>
+ <p>At width <i>m</i> + 2, try to bring one side home. At width <i>m</i> + 3, try to leave at most one side letter. In either test use the same permitted addition on the two alternatives. Marker additions remain free. Take enough rounds to fit the larger width.</p>
+ <div class="panel live" data-group="extra">
+  <div class="actions"><button data-set="noB">Cannot add B</button><button data-set="returnB">One side returns</button><button data-set="three">Three states</button><button data-set="mirror">Reflection</button></div>
+  <div class="controls">
+   <label>Trigger = level<input id="trigger" type="number" min="2" max="12" value="2"></label>
+   <label>Menu<select id="restricted"><option>AB</option><option>A,BBB</option></select></label>
+   <label>Side additions<select id="allowed"><option value="">None</option><option selected>A</option><option>B</option><option value="AB">Both</option></select></label>
+  </div>
+  <div class="controls">
+   <label>First side<input id="short1" value="A" placeholder="empty" spellcheck="false"></label>
+   <label>Second side<input id="short2" value="AA" placeholder="empty" spellcheck="false"></label>
+  </div>
+  <p class="hint">Each side takes 0–12 letters A or B. The addition may be empty and can be longer than twelve.</p>
+  <div id="extraOut" aria-live="polite"></div>
+  <div class="tools"></div>
+ </div>
+ <p><strong>By hand.</strong> With AB and only A allowed, the two positive excesses 1 and 2 can only increase. Neither can reach zero. With two markers and five places, ask for two piles of lengths at most 1 and 2. Only the first bag fits. With neither A nor B allowed, try A against B. Swapping the letters preserves every rule and still ties them.</p>
+ <p>For packets A and BBB, one A disappears and the count of B is taken modulo three. With five markers and no side additions, B and BB tie at width seven. At width eight, two length limits of three leave room for B but never for BB. This is a new observable set even when the only permitted side addition is empty.</p>
+ <p class="paper-route"><a href="rules-of-observation.pdf#page=20">First width</a> · <a href="rules-of-observation.pdf#page=23">Next width</a> · <a href="rules-of-observation.pdf#page=24">Three-state calculation</a></p>
+</section>
+
+<footer id="reading" tabindex="-1" aria-labelledby="readTitle">
+ <p class="kicker">09 · Read and check</p>
+ <h2 id="readTitle">Where does the argument end?</h2>
+ <p class="lead">The first game supplies an invariant lamp. The later games construct a question for two named alternatives, then for a whole level. The rules for making a question determine what it can see.</p>
+ <div class="split">
+  <div>
+   <h3>Follow the proofs</h3>
+   <p><a href="rules-of-observation.pdf">Splitting and Observation: The Rules of Splitting, Observation and Counting</a></p>
+   <p><a href="rules-of-observation-companion.pdf">Can Two Pieces Hide a Difference?</a></p>
+   <p>Compare the <a href="rules-of-observation.pdf#page=15">derivation</a>, <a href="rules-of-observation.pdf#page=17">lower bound</a> and <a href="rules-of-observation.pdf#page=29">remaining questions</a>. A finite menu need not have just one packet. The direction calculation uses that extra hypothesis.</p>
+  </div>
+  <div>
+   <h3>Repeat the calculations</h3>
+   <p>All numbers here are exact. The input limits belong to this calculator. A refused input says nothing about mathematical impossibility. The hand trials are fixed examples. The controls work offline in a modern browser with scripts enabled.</p>
+   <p><a href="README.md">Reproduction guide</a> · <a href="rules-of-observation.pdf#page=28">Finite checks</a> · <a href="rules-of-observation.pdf#page=29">Lean scope</a> · <a href="src/lean/results.csv">Proof index</a> · <a href="tests/README.md">Test design</a></p>
+  </div>
+ </div>
+ <p class="credit">Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · Splitting and Observation · Paper II</p>
+ <p class="tiny">Correspondence with Vadim Moldavsky · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a>. Codex provided AI assistance.</p>
+</footer>
+</main>
+<script>"use strict";
+// All ranges on the page are small enough for exact integer arithmetic in Number.
+(() => {
+  const fail = (condition, message) => { if (!condition) throw RangeError(message); };
+  const invariant = (condition, message) => { if (!condition) throw Error(message); };
+  const bound = (n, a, b, label) => fail(Number.isInteger(n) && a <= n && n <= b,
+    label + " must be an integer from " + a + " through " + b + ".");
+  const words = (value, empty = true, extra = false) => {
+    const s = value.trim().toUpperCase();
+    fail(s.length <= 12 && (empty || s.length) && (extra ? /^[ABC]*$/ : /^[AB]*$/).test(s),
+      "Use " + (empty ? "zero" : "one") + " to twelve letters from " + (extra ? "A, B and C." : "A and B."));
+    return s;
+  };
+  const delta = s => [...s].reduce((n, a) => n + (a === "A" ? 1 : a === "B" ? -1 : 0), 0);
+  const name = n => n === 0 ? "C" : (n > 0 ? "A" : "B").repeat(Math.abs(n));
+  function reduce(s) {
+    let kept = "";
+    for (const a of s) {
+      if (a !== "C") kept = kept.endsWith(a) || !kept ? kept+a : kept.slice(0, -1);
+    }
+    return kept || "C";
+  }
+  function compare(x, y, z, light) {
+    x = words(x,false,true); y = words(y,false,true); z = words(z,true,true);
+    const on = s => light === "neutral" ? reduce(s) === "C" : light === "parity" ? delta(s)%2 === 0 : true;
+    const row = s => ({s, form:reduce(s), on:on(s)});
+    return {left:row(x), right:row(y), afterL:row(x+z), afterR:row(y+z), z};
+  }
+  function repeat(a,b,sheet) {
+    bound(a,1,8,"First length"); bound(b,1,8,"Second length");
+    const form = n => sheet === "pure" ? n : sheet === "one" ? 1 : 1+(n-1)%2;
+    return [a,b,a+b,a*b].map(n=>({n, kept:form(n)}));
+  }
+  // Try actual substitutions in both directions. The length lemma bounds the search.
+  function repetition(raw,h) {
+    const d=words(raw,false,true), form=reduce(d);
+    bound(h,1,12,"Repetitions");
+    const size=form==="C"?0:form.length;
+    const profile=Array.from({length:12},(_,i)=>size>0 && (i+1)%size===0);
+    const reverse=x=>[...x].map(a=>a==="A"?"B":a==="B"?"A":"C").join("");
+    const substitute=(p,x)=>{
+      const y=reverse(x);
+      return reduce([...p].map(a=>a==="A"?x:a==="B"?y:"C").join(""));
+    };
+    const tries=[];
+    if(size && h%size===0) {
+      for(const a of ["A","B"]) {
+        const x=a.repeat(h/size), square=substitute(x,x), code=substitute(d,x);
+        const left=substitute(d,square), right=reduce(x.repeat(h));
+        invariant((left===right)===(code==="A".repeat(h)), "The cancellation check failed.");
+        tries.push({x,code,left,right,ok:left===right});
+      }
+    }
+    const hits=tries.filter(r=>r.ok);
+    invariant(hits.length===+profile[h-1], "The run calculation and the witness search disagree.");
+    return {d,form,size,h,profile,tries,hit:hits[0]?.x || ""};
+  }
+  function ground(kind, query) {
+    const data=[];
+    for(let i=0; i<16; i++) {
+      const [a,b,c,t] = i.toString(2).padStart(4,"0").split("").map(Number);
+      const tag = input => ({A:a, B:b, C:c, BB:t})[reduce(input)];
+      const valid = kind==="free" || (kind==="tie" && a===b) ||
+        (kind==="pin" && a===b && c===1 && t===0) ||
+        (kind==="clash" && tag("AB")!==tag("C"));
+      if(valid) data.push({key:[a,b,c,t],yes:query==="same" ? tag("AC")===tag("BC") : query==="other" ?
+        tag("AB")===tag("BB") : tag("AB")!==tag("C")});
+    }
+    return data;
+  }
+  function wheel(text, offsets) {
+    const word=text.trim();
+    fail(/^[012]{2,20}$/.test(word) && word.includes("0"),"Use 2 to 20 marks from 0, 1 and 2, including a 0.");
+    fail(offsets.length>0,"Select at least one column.");
+    const short=word.includes("2");
+    const rows=[];
+    for(let i=0;i<word.length;i++) if(word[i]==="0") {
+      rows.push({i,marks:offsets.map(j=>+word[(i+j)%word.length])});
+    }
+    const hits=[], alone=offsets.map(()=>0);
+    for(const [i,a] of rows.entries()) for(const b of rows.slice(i+1)) {
+      const flags=a.marks.map((x,l)=>{
+        const y=b.marks[l];
+        const ok=short ? (x!==y && x+y===(offsets[l]===2 ? 3 : 1)) : x!==y;
+        if(ok) alone[l]++;
+        return ok;
+      });
+      if(flags.every(Boolean)) hits.push([a.i,b.i]);
+    }
+    return {word,rows,alone,hits};
+  }
+
+  const handles=["L+","L−","M+","M−","R+","R−"];
+  const lines=[["110","101","110","011","101","011"],["101","110","011","110","011","101"]];
+  function device(d,u,v,w) {
+    for (const a of [d,u,v,w]) bound(a,-12,12,"Signed position");
+    fail(d!==0 && new Set([u,v,w]).size===3,"Use a nonneutral coefficient and three different settings.");
+    const ends=[u+d,u-d,v+2*d,v-2*d,w+d,w-d];
+    const probe = p => [0,2,4].map(i => +(ends[i]===p || ends[i+1]===p)).join("");
+    const replies=ends.map(probe);
+    const first=replies[2], second=first==="110"?4:first==="011"?0:-1;
+    const law=replies.every(s => s.split("1").length%2===1);
+    const accept=second!==-1 && replies[second]==="101";
+    invariant(law===accept,"The incidence and feedback calculations disagree.");
+    return {ends,probe,replies,first,second,accept};
+  }
+  function selection(mask, replies) {
+    fail(/^[01]{6}$/.test(mask),"Choose from the six positions.");
+    const selected = handles.map((_,i)=>i).filter(i=>mask[i]==="1");
+    const o=selected.filter(i=>i!==2 && i!==3).length;
+    const b=selected.length-o;
+    const fits=lines.some(r=>selected.every(i=>r[i]===replies[i]));
+    return {selected,o,b,fits,ok:o===4 || (o>=2 && b>0)};
+  }
+  function rival(mask) {
+    // Find two realized devices with the same selected replies and opposite verdicts.
+    const seen=new Map();
+    for(const u of [1,-1,3,-3,5,-5]) for(const w of [1,-1,3,-3,5,-5]) {
+      if(u===w) continue;
+      const test=device(1,u,0,w);
+      const key=test.replies.filter((_,i)=>mask[i]==="1").join(" ");
+      const entry={u,w,key,law:test.accept};
+      if(seen.has(key) && seen.get(key).law!==entry.law) return [seen.get(key),entry];
+      seen.set(key,entry);
+    }
+    return null;
+  }
+  function scan(box) {
+    let n=0;
+    const totals=[0,0,0], log=[];
+    for(const i of [0,...Array.from({length:36},(_,i)=>[i+1,-i-1]).flat()]) {
+      const reply=box.probe(i);
+      n++;
+      if(reply!=="000") log.push({i,n,reply});
+      if(reply.split("1").length%2===0) return {log,n,accept:false};
+      for(let a=0;a<3;a++) totals[a]+=Number(reply[a]);
+      if(totals.every(x=>x===2)) return {log,n,accept:true};
+    }
+    throw Error("No stopping certificate within the input domain.");
+  }
+// A narrowest witness at each depth. Infinity means even unlimited width fails.
+  const memo = f => {
+    const cache = new Map();
+    return (...args) => {
+      const key=args.join("/");
+      if(!cache.has(key)) cache.set(key,f(...args));
+      return cache.get(key);
+    };
+  };
+  const slots = i => 1 << (32-Math.clz32(i));
+  const width = memo((m,a,t)=>{
+    if(!a || t<=0 || a+1>2**t) return Infinity;
+    if(a<m) return a+1;
+    let best=Infinity;
+    for(let b=1;b<=a/2;b++) best=Math.min(best,width(m,b,t-1)+width(m,a-b,t-1));
+    return best;
+  });
+  function branch(m,c,k,t,b,j) {
+    bound(b,0,c-1,"Left markers"); bound(j,0,k-1,"Left places");
+    const needL=width(m,b,t-1), needR=width(m,c-b,t-1);
+    return {b,j,needL,needR,left:needL<=j,right:needR<=k-j};
+  }
+  function tree(m,a,h,d) {
+    if(width(m,a,d)>h) return {code:"-", trace:[]};
+    if(a<m && a+1<=Math.min(h,2**d))
+      return {code:String(a),trace:[],width:a+1,depth:32-Math.clz32(a),sum:slots(a)};
+    // Increasing j cannot rescue a right child. Try the first possible j per b.
+    for(let b=1;b<a;b++) {
+      const j=width(m,b,d-1);
+      if(j+width(m,a-b,d-1)>h) continue;
+      const l=tree(m,b,j,d-1), r=tree(m,a-b,h-j,d-1);
+      return {code:"("+l.code+"+"+r.code+")",trace:[{a,h,d,b,j},...l.trace,...r.trace],
+        width:l.width+r.width,depth:1+Math.max(l.depth,r.depth),sum:l.sum+r.sum};
+    }
+    throw Error("The recovered tree was lost.");
+  }
+  // A second recurrence minimizes slots at an upper bound on the number of blocks.
+  const list = memo((m,a,n)=>{
+    if(a===0) return {parts:[],sum:0};
+    if(n<=0 || a>n*(m-1)) return null;
+    let best=null;
+    for(let i=1;i<=Math.min(a,m-1);i++) {
+      const tail=list(m,a-i,n-1);
+      if(tail && (!best || tail.sum+slots(i)<best.sum))
+        best={parts:[i,...tail.parts],sum:tail.sum+slots(i)};
+    }
+    return best;
+  });
+  function bill(m,a,k,t,w=0,p=0) {
+    const z=list(m,a,Math.min(a,k-w-a)), q=z ? z.sum+p : 0;
+    const parts=z ? z.parts : [];
+    return {a,w,p,parts,text:z ? parts.join("+") : "-",sum:q,used:z ? w+a+parts.length : 0,
+      ok:q>0 && q<=2**t,min:w+a+Math.ceil(a/(m-1))};
+  }
+  function plan(m,c,k,t) {
+    bound(m,2,12,"Threshold"); bound(c,m,24,"Markers"); bound(k,1,48,"Width"); bound(t,0,7,"Depth");
+    const f=bill(m,c,k,t), d=bill(m,c-m+1,k,t,m+3,2*slots(m+1)), root=tree(m,c,k,t);
+    invariant(f.ok===(root.code!=="-") && (!d.ok || f.ok),"The two constructions disagree.");
+    if(f.ok) invariant(root.width<=k && root.depth<=t && f.sum<=root.sum && root.sum<=2**root.depth,
+      "The recovered tree has an inconsistent price.");
+    const region=d.ok ? "intervals" : f.ok ? "points" : "constants";
+    return {m,c,k,t,f,d,root,region};
+  }
+  const menus={
+    "AB":{label:"excess of A over B",read:delta},
+    "AB,BB":{label:"side length modulo 2",read:s=>s.length%2},
+    "AB,A":{label:"one state",read:()=>0},
+    "A,BBB":{label:"number of B marks modulo 3",read:s=>(s.split("B").length-1)%3},
+    "AAB":{label:"A count minus twice the B count",read:s=>[...s].reduce((n,a)=>n+(a==="A"?1:-2),0)}
+  };
+  function sides(menu,u,v) {
+    fail(Object.hasOwn(menus,menu),"Select a listed packet menu.");
+    u=words(u); v=words(v);
+    const {label,read}=menus[menu], steps=[];
+    let w="";
+    for(const a of u) {
+      const packet=menu.split(",").find(p=>p.includes(a)), rest=packet.replace(a,"");
+      w+=rest;
+      steps.push({a,packet,rest,w});
+    }
+    const x=read(u), y=read(v), rx=read(u+w), ry=read(v+w);
+    invariant(rx===0 && (x===y)===(ry===0),"Return word failed.");
+    return {menu,label,u,v,w,x,y,rx,ry,steps};
+  }
+  function caps(m,menu,p,u,v) {
+    bound(m,2,12,"Threshold");
+    fail(["AB","A,BBB"].includes(menu) && ["","A","B","AB"].includes(p),"Use the menu and permissions shown.");
+    const z=sides(menu,u,v), {x,y}=z, shifts=new Set([0]);
+    // Any distinguishing condition has to accept at least one of the two states.
+    if(menu==="AB") {
+      for(const a of [x,y]) for(const b of [0,1,-1]) {
+        const h=b-a;
+        if(p.includes(h<0?"B":"A")) shifts.add(h);
+      }
+    } else if(p.includes("B")) { shifts.add(1); shifts.add(2); }
+    const read=menus[menu].read;
+    const tests=[...shifts].sort((a,b)=>Math.abs(a)-Math.abs(b)||a-b).map(h=>{
+      const w=menu==="AB" ? (h<0 ? "B" : "A").repeat(Math.abs(h)) : "B".repeat(h);
+      const a=read(z.u+w), b=read(z.v+w);
+      const home=[a===0,b===0], near=[Math.abs(a)<=1,Math.abs(b)<=1];
+      return {w,a,b,home,near};
+    });
+    const home=tests.find(r=>r.home[0]!==r.home[1]), near=tests.find(r=>r.near[0]!==r.near[1]);
+    const half=Math.floor((m+3)/2);
+    return {z,m,p,tests,home,near,half,other:m+3-half,t:Math.ceil(Math.log2(m+3))};
+  }
+  window.SODesk=Object.freeze({words,delta,name,reduce,compare,repeat,ground,wheel,handles,lines,
+    device,selection,rival,scan,slots,width,branch,plan,sides,caps,repetition});
+})();
+</script>
+<script>"use strict";
+(() => {
+  const $=id=>document.getElementById(id), all=q=>[...document.querySelectorAll(q)];
+  const S=window.SODesk;
+  if(!S || typeof S.caps!=="function" || typeof S.sides!=="function" || typeof S.plan!=="function") return;
+  const value=id=>$(id).value, num=id=>/^-?[0-9]+$/.test(value(id)) ? Number(value(id)) : NaN, checked=id=>$(id).checked;
+  const amount=(n,unit)=>n+" "+unit+(n===1?"":"s");
+  const put=(id,html)=>{$(id).innerHTML=html;};
+  const clear=(...ids)=>ids.forEach(id=>$(id).replaceChildren());
+  const truth=a=>a ? '<strong class="yes">yes</strong>' : '<strong class="no">no</strong>';
+  const status=(message,ok=true)=>'<p class="status'+(ok ? '' : ' no')+'">'+message+'</p>';
+  const note=msg=>'<p class="hint">'+msg+'</p>';
+  const word=s=>s ? '<code>'+s+'</code>' : '<em>empty</em>';
+  const code=s=>'<code>'+s+'</code>';
+  const showError=(id,e)=>{
+    if(!(e instanceof RangeError)) throw e;
+    const p=document.createElement("p");
+    p.className="error";
+    p.textContent=e.message;
+    $(id).replaceChildren(p);
+  };
+  const table=(cols,rows,caption="",tight=false)=>'<table'+(tight?' class="tight"':'')+'>'+
+    (caption?"<caption>"+caption+"</caption>":"")+"<thead><tr>"+
+    cols.map(t=>'<th scope="col">'+t+'</th>').join("")+"</tr></thead><tbody>"+
+    rows.map(row=>'<tr><th scope="row">'+row[0]+"</th>"+row.slice(1).map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+  const cards=s=>'<span class="cards">'+[...s].map(a=>'<span class="card '+a.toLowerCase()+'">'+a+'</span>').join("")+'</span>';
+  const st={lamp:{reveal:false},count:{},witness:{},ground:{},wheel:{},handle:{stage:0},hold:{side:"both"},bag:{},pattern:{},extra:{}};
+  function lamp(){
+    const open=st.lamp.reveal;
+    $("reveal").setAttribute("aria-pressed",String(open));
+    $("reveal").textContent=open ? "Cover the second look" : "Show the second look";
+    try {
+      const a=S.compare(value("hand1"),value("hand2"),value("adjoin"),value("lamp"));
+      const light=x=>x.on ? '<span class="lamp on">● on</span>' : '<span class="lamp">○ off</span>';
+      const detail=x=>cards(x.s)+(x.s!==x.form ? " → "+word(x.form) : "")+" "+light(x);
+      const hand=(name,x,y)=>'<div class="hand"><div class="caption">'+name+
+        '</div><p>'+detail(x)+'</p>'+(open ? '<p>After adding '+word(a.z)+'</p><p>'+detail(y)+'</p>' : '')+'</div>';
+      const tie=a.left.on===a.right.on, stays=a.afterL.on===a.afterR.on;
+      const before=tie ? "The first readings agree." : "The first look already separates the hands.";
+      const after=stays ? "The second readings agree." : "The second readings differ.";
+      let why="";
+      if(open) {
+        if(a.left.form===a.right.form) why="The two hands reduce to the same object. Every legal addition preserves that equality.";
+        else if(!stays) why="The lamp distinguishes the hands after this addition. No legal trade can identify them.";
+        else why="The remainders still differ. This reading alone cannot show that.";
+      }
+      put("lamps",'<div class="pair">'+hand("I",a.left,a.afterL)+hand("II",a.right,a.afterR)+'</div>'+
+        '<p class="difference">'+before+(open ? " "+after : "")+'</p>'+
+        '<p class="tiny">'+(open ? why : "Predict the second readings. The lamp setting stays fixed.")+'</p>');
+      $("reveal").disabled=false;
+    } catch(e){showError("lamps",e);$("reveal").disabled=true;}
+  }
+  function count(){
+    try{
+      const a=num("n1"),b=num("n2"),x=S.repeat(a,b,value("copies"));
+      const dots=(n,alt=false)=>'<span class="dots'+(alt?" alt":"")+'">'+"<i></i>".repeat(n)+'</span>';
+      const row=(label,drawing,answer)=>'<p><strong>'+label+'</strong></p><div class="dotline" aria-hidden="true">'+drawing+
+        '</div><p>'+answer.n+' written → '+answer.kept+' left.</p>';
+      put("countsOut",row("Join "+a+" and "+b,dots(a)+dots(b,true),x[2])+
+        row("Put "+b+" in each of "+amount(a,"place"),Array.from({length:a},(_,i)=>dots(b,i%2)).join(""),x[3])+
+        status(x[2].kept===x[3].kept?"Same object after the trades.":"Different objects.")+
+        note("Colour and gaps separate groups. Every dot represents the same kind of piece."));
+    }catch(e){showError("countsOut",e);}
+  }
+  function witness(){
+    try{
+      const r=S.repetition(value("coefficient"),num("copiesOfX"));
+      const label=s=>s.length<=4?word(s):code(s[0]+" × "+s.length);
+      const names=r.profile.flatMap((yes,i)=>yes?[i+1]:[]);
+      const reduced='<p>Reduced D · '+word(r.form)+'. Surviving length · '+r.size+'.</p>';
+      const named='<p>With A named, does A · A give A? '+truth(r.form==="A")+'. Its value is '+word(r.form)+'.</p>';
+      const answers='<p>Successes through 12 · '+(names.length?names.join(", "):"none")+'.</p>';
+      let data;
+      if(!r.size) data=status("No witness. The product always gives C.",false);
+      else if(!r.hit) data=status("No witness. "+r.h+" is not a multiple of "+r.size+".",false);
+      else data='<p>Divide '+r.h+' by '+r.size+'. Try a run of length '+r.hit.length+' in each direction.</p>'+
+        table(["X","D[X]","X · X","hX","Fits?"],r.tries.map(t=>
+          [label(t.x),label(t.code),label(t.left),label(t.right),truth(t.ok)]),"The same X on both sides",true)+
+        status("The unique reduced witness is "+r.hit+".")+
+        note("Here hX means h joined copies of X. For long runs, the letter followed by × and a count gives the entire run.");
+      put("witnessOut",reduced+data+answers+named);
+    }catch(e){showError("witnessOut",e);}
+  }
+  function ground(){
+    const list=S.ground(value("given"),value("query")), n=list.filter(r=>r.yes).length;
+    const sign=!list.length ? "No lamp fits the report." : !n ? "Forced no." : n===list.length ? "Forced yes." : "Both answers occur.";
+    const witness=bit=>{
+      const r=list.find(x=>x.yes===bit);
+      return [bit?"Yes":"No",bit?n:list.length-n,r?code(r.key.join("")):"—"];
+    };
+    put("model",status(sign,!!list.length)+table(["Answer","Rows","First witness"],[witness(true),witness(false)])+
+      note("Order of boxes A, B, C, BB. The report keeps "+list.length+" of the 16 rows.")+
+      (list.length?'<details><summary>See every surviving row</summary>'+
+        table(["Bits","Answer"],list.map(x=>[code(x.key.join("")),truth(x.yes)]))+"</details>":""));
+  }
+  function wheel(){
+    try{
+      const l=value("wheel1"),r=value("wheel2"), three=l.includes("2")||r.includes("2");
+      $("off4").disabled=three;
+      if(three) $("off4").checked=false;
+      if(l.includes("2")!==r.includes("2")) throw RangeError("For three marks, include a 2 on both rings.");
+      const offsets=[1,2,4].filter(i=>checked("off"+i));
+      function ring(tag,data){
+        const pairs=data.hits, numbers=pairs.map(([a,b])=>"("+a+", "+b+")");
+        const matched=new Set(pairs.flat());
+        const row=entry=>[matched.has(entry.i) ? entry.i+" •" : entry.i,...entry.marks];
+        return '<div>'+table(["Start",...offsets.map(x=>"+"+x)],data.rows.map(row),tag+" · "+data.word,true)+
+          '<p>Pairs per column · '+data.alone.join(", ")+'</p>'+
+          status('Together · '+pairs.length,pairs.length>0)+
+          '<p>'+(pairs.length ? numbers.join(" ") : "No pair passes every selected column.")+'</p></div>';
+      }
+      put("rings",'<div class="split">'+ring("Left",S.wheel(l,offsets))+ring("Right",S.wheel(r,offsets))+'</div>'+
+        note("A dot marks a starting slot used by at least one successful pair. Slots with the same row keep separate addresses."));
+    }catch(e){showError("rings",e);}
+  }
+  function handle(){
+    clear("adaptive","device");
+    try{
+      const box=S.device(...["step","centre1","centre2","centre3"].map(num));
+      const mask=S.handles.map((_,i)=>+checked("pick"+i)).join("");
+      const {selected,o,b,fits,ok}=S.selection(mask,box.replies);
+      const replies=selected.map(i=>S.handles[i]+" "+box.replies[i]).join(" · ")||"No requests";
+      const same=S.rival(mask);
+      const explanation=ok ? "These positions decide every legal device. The current replies "+
+        (fits?"match a triangle. The law holds.":"rule out both triangles. The law fails.") :
+        "This list cannot decide every device. "+(fits?"The replies fit at least one triangle.":"These particular replies already rule out both triangles.");
+      const rivals=same?'<details><summary>Check a pair this list misses</summary><p>Set d = 1 and v = 0. These are two actual devices for the selected positions. This counterexample may use a different hidden device from the current trial.</p>'+
+        table(["u","w","Replies","Law"],same.map(a=>[a.u,a.w,code(a.key||"—"),truth(a.law)]))+'</details>':"";
+      put("fixed",'<p>'+code(replies)+'</p>'+status(o+' outer · '+b+' middle',ok)+'<p>'+explanation+'</p>'+rivals+
+        '<details><summary>Compare with the two possible triangles</summary>'+
+        table(["Case","L+, L−","M+, M−","R+, R−"],S.lines.map((x,i)=>[i?"II":"I",...([0,2,4].map(j=>code(x[j]+" "+x[j+1])))]))+'</details>');
+      const stage=st.handle.stage, second=box.second;
+      const done=stage===2 || (stage===1 && second<0);
+      $("feedback").disabled=false;
+      $("feedback").textContent=done ? "Cover the replies" : !stage ? "Ask M+ first" : "Ask "+S.handles[second]+" next";
+      let feedback="";
+      if(stage){
+        feedback="<p>M+ → "+code(box.first)+". "+(second<0 ? "Neither triangle can produce this." :
+          "The "+(second===4?"right":"left")+" row is missing. Point at its plus handle and look for 101.")+"</p>";
+        if(stage===2 && second>=0) feedback+="<p>"+S.handles[second]+" → "+code(box.replies[second])+".</p>";
+        if(done) feedback+=status(box.accept ? "The law holds." : "The law fails.",box.accept);
+      }
+      put("adaptive",feedback);
+      const run=S.scan(box);
+      put("device",table(["Row","+","−"],[0,2,4].map(j=>[S.handles[j][0],box.ends[j],box.ends[j+1]]))+
+        table(["Request","Name","Bits"],run.log.map(e=>[e.n,word(S.name(e.i)),code(e.reply)]),"Nonzero replies in the name search")+
+        '<p>Stopped at request '+run.n+'. '+(run.accept ? "Each row has two hits." : "An odd reply settles it.")+'</p>');
+    }catch(e){showError("fixed",e);$("feedback").disabled=true;$("feedback").textContent="Ask M+ first";}
+  }
+  function hold(){
+    const side=st.hold.side;
+    for(const node of all("[data-trial]")) node.hidden=side!=="both" && side!==node.dataset.trial;
+    for(const node of all('[data-group="hold"] button')) node.setAttribute("aria-pressed",String(node.dataset.set===side));
+    for(const node of all("[data-row]")) node.classList.toggle("match",side==="both" || node.dataset.row===(side==="left"?"b":"a"));
+    $("holdText").textContent="The double line marks the unchanged pile. "+(side==="both"?
+      "Each child has to separate CC from CCAA.":"The "+side+" test has to reject CCAA while accepting CC.");
+  }
+function displayBags(s,p){
+    const same=s.x===s.y;
+    const result=same ? "The two bags are equal at this active level." : p.f.ok ?
+      (s.w ? "Yes. Add "+word(s.w)+" to both, then test for home." : "Yes. Test for home directly.") : "Different objects, no separating question at these bounds.";
+    const first=["I",word(s.u),s.x,word(s.u+s.w),s.rx];
+    const second=["II",word(s.v),s.y,word(s.v+s.w),s.ry];
+    const steps=s.steps.length ? table(["Card","Packet","Rest","So far"],
+      s.steps.map(e=>[word(e.a),word(e.packet),word(e.rest),word(e.w)]),"Return side I to home") : "<p>Side I is empty. No addition is needed.</p>";
+    const firstTest=p.c===2 && p.m===2;
+    put("return",'<p>Each bag holds '+p.c+' markers. The state is read by '+s.label+'. Home has value 0.</p>'+
+      steps+table(["Bag","Side","State","New side","New state"],[first,second])+
+      status(result,!same && p.f.ok)+
+      '<p>Two indivisible piles on the original bags? I · '+truth(firstTest&&s.x===0)+
+      ', II · '+truth(firstTest&&s.y===0)+'. '+(p.k<4||p.t<2?"This trial itself exceeds the chosen bounds.":"The trial fits the bounds.")+'</p>'+
+      note("The two state columns are private checks for the designer. The question receives no such numbers."));
+  }
+  const sumNames=x=>x.join(" + ");
+  function chart(b,p,kind) {
+    if(!b.sum) return "";
+    // Put the reservation first. The columns of this ledger measure occupied slots,
+    // not the order of leaves in the first recovered tree.
+    const weights=b.parts.map(S.slots), labels=b.parts.slice();
+    if(b.p){weights.unshift(b.p); labels.unshift("R");}
+    const limit=2**p.t, scale=704/Math.max(b.sum,limit), x=i=>16+scale*i;
+    let i=0,bars="";
+    const title=kind==="f"?"Home blocks":"Direction blocks";
+    const tone=b.sum>limit?"#842f42":"#196e70";
+    for(const [n,a] of weights.entries()){
+      const w=a*scale, label=labels[n], special=label==="R";
+      const dark=special?"#196e70":(label===3?"#71426e":"#244d88");
+      const pale=special?"#e1f0e8":(label===3?"#f7edf3":"#e8f0fb");
+      bars+='<g data-slots="'+a+'"><rect x="'+x(i)+'" y="43" width="'+w+'" height="50" fill="'+pale+'" stroke="'+dark+'" stroke-width="1.5"/>';
+      if(w>=19)bars+='<text class="bar-text'+(w<40?' narrow':'')+'" x="'+x(i+a/2)+'" y="76" fill="'+dark+'" font-size="19" font-weight="600" text-anchor="middle">'+label+'</text>';
+      for(let j=1;j<a;j++)bars+='<path d="M'+x(i+j)+' 86v7" stroke="'+dark+'"/>';
+      bars+='</g>'; i+=a;
+    }
+    const desc=title+' · '+sumNames(weights)+' = '+b.sum+' slots. Limit '+limit+'.';
+    const end=x(limit), position=end<275?"start":end>460?"end":"middle";
+    return '<figure class="ledger" data-kind="'+kind+'"><svg viewBox="0 0 736 107" role="img" aria-label="'+desc+'">'+
+      '<title>'+desc+'</title>'+bars+'<path data-limit="'+limit+'" d="M'+end+' 36v64" stroke="'+tone+'" stroke-width="3" stroke-dasharray="5 3"/>'+
+      '<text class="limit-text" x="'+end+'" y="30" fill="'+tone+'" text-anchor="'+position+'" font-size="19">'+limit+' slots available</text></svg>'+
+      '<figcaption>Each bar spans the slots of one block. '+(b.p?"R reserves the direction branch. ":"")+
+      'Block order · '+labels.join(", ")+'. Slot charges · '+sumNames(weights)+' = '+b.sum+'. The dashed line marks '+limit+'.</figcaption></figure>';
+  }
+  function ledger(p,b,kind){
+    if(!b.sum)return '<p>The least width is '+b.min+'. The budget allows '+amount(p.k,"place")+'. No list fits, even before checking depth.</p>';
+    const diff=b.sum-2**p.t;
+    const width=b.parts.map(a=>a+1);
+    if(b.w) width.unshift(b.w);
+    return '<p>'+(b.p?"After reserving "+b.w+" places, divide ":"Divide ")+amount(b.a,"marker")+' as '+code(sumNames(b.parts))+'. This list uses the fewest slots at the chosen width.</p><p>Places · '+sumNames(width)+' = '+b.used+
+      ' of '+p.k+'. Slots · '+b.sum+' of '+2**p.t+'. '+(diff>0?'<strong class="no">'+diff+' over.</strong>':'<strong class="yes">Both fit.</strong>')+
+      '</p>'+chart(b,p,kind);
+  }
+  function displayOrdinary(p,s){
+    const r=p.root.trace[0];
+    const text=s ? 'Packet menu '+code(s.menu)+' · sides '+word(s.u)+" and "+word(s.v)+'. '+(s.x===s.y ?
+        'The states coincide. The resource test below is for distinct alternatives.' : 'Return addition '+word(s.w)+'.') :
+        "The side input in 05 needs correction. Only the independent resource test is shown.";
+    const formula=p.f.ok ? '<p>First tree · '+code(p.root.code)+'. '+(r?'The first fork assigns '+amount(r.b,"marker")+' and '+amount(r.j,"place")+' to the left.':'')+
+      '</p><p>Tree cost · '+amount(p.root.width,"place")+', '+amount(p.root.depth,"round")+', '+amount(p.root.sum,"slot")+' in its blocks. '+
+      ((p.f.used!==p.root.width || p.f.sum!==p.root.sum)?'The chart above charges the minimum-slot list, which differs from this tree.':'')+
+      '</p>'+note("Each leaf i tests for exactly i cards. Each plus asks for one division satisfying both children.") : "";
+    const rootTest=!p.f.ok ? "No separating tree at these bounds." : "The budget works for distinct states.";
+    put("ordinary",note(text)+status(rootTest,p.f.ok)+ledger(p,p.f,"f")+formula+
+      (s && s.x!==s.y && p.f.ok ? '<p><strong>Ask once.</strong> '+(s.w?'Add '+word(s.w)+'. ':"")+'Run the tree. Yes identifies I, no identifies II.</p>' : ""));
+    $("chosen").disabled=!r;
+  }
+  function displayFork(p) {
+    const {m,c,k,t}=p;
+    $("leftTotal").max=c-1;
+    $("leftWidth").max=k-1;
+    try {
+      const {b,j,needL,needR,left,right}=S.branch(m,c,k,t,num("leftTotal"),num("leftWidth"));
+      if(!t){put("fork",status("Depth zero allows no fork.",false));return;}
+      const show=(a,h)=>!a?"Empty total":isFinite(h)?h:"No fit at this depth";
+      const picked=p.root.trace[0];
+      put("fork",table(["Child","Markers","Places","Needs","Fits"],[
+        ["Left",b,j,show(b,needL),truth(left)],["Right",c-b,k-j,show(c-b,needR),truth(right)]
+      ],amount(t-1,"round")+" per child · "+amount(c,"marker")+" and "+amount(k,"place"),true)+
+      status(left && right ? "This fork works." : "Reject this fork.",left&&right)+
+      note(picked ? "The first working assignment is b = "+picked.b+", j = "+picked.j+". The right child gets the remaining width." :
+      "No root assignment fits. A single leaf is already excluded by the trigger.")+
+      (p.root.trace.length?'<details><summary>Open the stored forks in tree order</summary>'+
+        table(["Total","Places","Rounds","Left markers","Left places"],p.root.trace.map(r=>[r.a,r.h,r.d,r.b,r.j]),"",true)+'</details>':""));
+    } catch(e){showError("fork",e);}
+  }
+  function displayDirection(p) {
+    const d=p.d;
+    const answer=p.d.ok ? "Finite unions of integer intervals, including rays." :
+      p.f.ok ? "Finite sets and their complements." : "Only constant answers.";
+    const home=p.f.sum ? p.f.used+" places and "+p.f.sum+" slots" : "no list at this width";
+    put("direction",status(answer)+
+      '<p>Point test · '+home+'. Feasible? '+truth(p.f.ok)+'.</p>'+
+      '<p>To detect a direction reserve '+d.w+' places and '+d.p+' slots. The special branch carries '+amount(p.m-1,"marker")+'. Fit the remaining '+amount(d.a,"marker")+
+      ' in ordinary blocks.</p>'+ledger(p,d,"d")+
+      '<p>Positive excess on this whole level? '+truth(d.ok)+'.</p>');
+  }
+  function setPatternLabel(){
+    const mode=value("pattern");
+    const input=$("parameter");
+    $("parameterLabel").hidden=mode==="ray";
+    $("parameterLabel").querySelector("span").textContent=mode==="point"?"Target excess":"Sample radius";
+    input.min=mode==="point"?-12:1;
+  }
+  function displaySample(p){
+    const mode=value("pattern"), a=num("parameter"), input=$("parameter");
+    if(mode!=="ray" && (!Number.isInteger(a)||a>12||a<Number(input.min))){
+      showError("sample",new RangeError("Use an integer from "+input.min+" through 12."));
+      return;
+    }
+    const radius=mode==="parity"?a:mode==="point"?Math.max(4,Math.abs(a)+1):4;
+    const accept=e=>mode==="point"?e===a:mode==="ray"?e>0:e%2===0;
+    const numbers=Array.from({length:2*radius+1},(_,i)=>i-radius);
+    const yes=numbers.filter(accept);
+    const possible=mode==="parity"?false:mode==="point"?p.f.ok:p.d.ok;
+    const sampleOK=p.f.ok || yes.length===0 || yes.length===numbers.length;
+    const cells=numbers.map(e=>'<span class="'+(accept(e)?"lit":"")+'">'+e+'<em>'+(accept(e)?"yes":"no")+'</em></span>').join("");
+    const add=e=>e===0?"nothing":word(S.name(-e));
+    const recipe=possible ? (mode==="point" ? 'Add '+add(a)+' and ask for home.':
+      'Add B and ask for nonnegative excess with the direction branch.') :
+      mode==="parity" ? "Both tails would have to keep changing. Every finite question settles on each tail." :
+      !p.f.ok ? "No two distinct states at this level can be separated." : "Any question at these bounds has the same answer on both distant tails.";
+    const fit=sampleOK && !possible ? '<p>On just this sample, take the union of the home tests with these additions · '+yes.map(add).join(", ")+
+      '. The union rejects all points outside the sample.</p>' : "";
+    put("sample",'<p>Requested answers on a finite window</p><div class="sample">'+cells+'</div>'+
+      '<p>Possible on the window? '+truth(sampleOK)+'. On every excess? '+truth(possible)+'.</p><p>'+recipe+'</p>'+fit);
+  }
+  function bags(){
+    setPatternLabel();
+    let s=null,p=null;
+    for(const id of ["chosen","miss","oneWidth","oneDepth"]) $(id).disabled=true;
+    try{
+      p=S.plan(...["m","c","k","t"].map(num));
+    }catch(e){
+      for(const id of ["ordinary","direction","fork","return","sample"]) showError(id,e);
+      return;
+    }
+    $("oneWidth").disabled=p.k>=48;
+    $("oneDepth").disabled=p.t>=7;
+    $("miss").disabled=p.k<=1;
+    try {s=S.sides(value("menu"),value("first"),value("second")); displayBags(s,p);}
+    catch(e){showError("return",e);}
+    displayOrdinary(p,s);
+    displayFork(p);
+    displayDirection(p);
+    displaySample(p);
+  }
+  function extra(){
+    try{
+      const a=S.caps(num("trigger"),value("restricted"),value("allowed"),value("short1"),value("short2"));
+      const {z,m,tests,home,near,half,other,t}=a;
+      const seen=(trial,mode)=>trial ? (trial.w ? 'Add '+word(trial.w)+' and ask for '+mode+'.' : 'Ask for '+mode+' directly.') : 'No permitted comparison separates them.';
+      const check=(v)=>v.map(x=>x?"yes":"no").join(" / ");
+      const explanation=z.menu==="AB" ?
+        "A successful addition must bring at least one side to −1, 0 or 1. For each side solve for these three shifts. Keep the permitted ones and the empty addition. A positive shift uses A and a negative one B." :
+        "An A has no effect. If B is allowed, shifts by 0, 1 and 2 cover every residue. Otherwise only shift 0 is possible. The nearby residues are 0 and 1.";
+      put("extraOut",'<p>Read by '+z.label+'. Starting states · '+z.x+' and '+z.y+'. Depth allowance · '+t+
+        ' rounds. Length limits · '+(half-1)+' and '+(other-1)+'. Their widths are '+half+' and '+other+'.</p>'+
+        (z.x===z.y?status("These sides are already equal.",false):"")+
+        table(["Addition","States I / II","Home I / II","At most one I / II"],tests.map(r=>[word(r.w),r.a+" / "+r.b,check(r.home),check(r.near)]),"Enough additions to decide both questions",true)+
+        status("Width "+(m+2)+" · "+seen(home,"home"),!!home)+
+        status("Width "+(m+3)+" · "+(home?seen(home,"home"):seen(near,"at most one side letter")),!!(home||near))+
+        note(explanation)+"<p>Why can we stop here? At the first width all answers combine translated home tests. At the second they combine the two columns above. If neither column ever splits this pair, combining the answers cannot help.</p>");
+    }catch(e){showError("extraOut",e);}
+  }
+const ordinary=(m,c,k,t,first="",second="A",menu="AB")=>({m,c,k,t,first,second,menu,leftTotal:1,leftWidth:1});
+  const box=(u,w)=>({step:1,centre1:u,centre2:0,centre3:w});
+  const choose=key=>Object.fromEntries([...key].map((v,i)=>["pick"+i,v==="1"]));
+  const rings=(a,b,c)=>({wheel1:a,wheel2:b,off1:true,off2:true,off4:c});
+  const limits=(trigger,restricted,allowed,short1,short2)=>({trigger,restricted,allowed,short1,short2});
+  const presets={
+    idle:{adjoin:"C"},mixed:{hand1:"AB",hand2:"C",adjoin:"B",lamp:"neutral"},
+    count1:{n1:2,n2:3,copies:"one"}, count2:{n1:2,n2:3,copies:"two"},
+    once:{coefficient:"A",copiesOfX:1},twice:{coefficient:"AA",copiesOfX:1},
+    reversePair:{coefficient:"BB",copiesOfX:2},cancelled:{coefficient:"AB",copiesOfX:2},
+    binary:rings("00001001111011","00100001101111",true), ternary:rings("00012021","00100212",false),
+    triangle:box(1,-1),broken:box(1,5),otherTriangle:box(-1,1),minimum:choose("101010"),
+    outside:choose("110011"),twofixed:choose("001010"),
+    sealed:ordinary(2,2,4,2,"","AA"),more:ordinary(2,4,4,2,"","AA"),
+    moreFix:ordinary(2,4,8,3,"","AA"),equivalent:ordinary(2,2,4,2,"","AA","AB,BB"),
+    firstFork:ordinary(2,2,4,2,"A","AA"),longWord:ordinary(2,2,4,2,"BAB","AA","AAB"),
+    conflict:ordinary(5,12,15,4),different:ordinary(4,6,9,4),large:ordinary(9,24,28,5),
+    point:{m:2,c:2,k:4,t:2},almost:{m:2,c:2,k:7,t:3},ray:{m:2,c:2,k:7,t:4},costly:{m:5,c:16,k:23,t:5},
+    noB:limits(2,"AB","A","A","AA"),returnB:limits(2,"AB","A","B","AA"),
+    three:limits(5,"A,BBB","","B","BB"),mirror:limits(2,"AB","","A","B")
+  };
+  const render={lamp,count,witness,ground,wheel,handle,hold,bag:bags,pattern:bags,extra};
+  const controls=all("input,select").filter(x=>!x.dataset.sync);
+  const group=node=>node.closest("[data-group]").dataset.group;
+  const read=x=>x.type==="checkbox"?x.checked:x.value;
+  function write(x,v){
+    if(x.type==="checkbox")x.checked=v;
+    else if(x.value!==String(v))x.value=v;
+  }
+  function loadValues(data){for(const [id,v] of Object.entries(data))write($(id),v);}
+  function mirror(source=null){
+    for(const x of all("[data-sync]")) if(x!==source)write(x,value(x.dataset.sync));
+  }
+  function capture(g){
+    return JSON.stringify([Object.fromEntries(controls.filter(x=>group(x)===g).map(x=>[x.id,read(x)])),st[g]]);
+  }
+  const stacks={};
+  function tools(g){
+    for(const node of all('[data-group="'+g+'"] .tools')) {
+      node.querySelector('[data-action="undo"]').disabled=!stacks[g].past.length;
+      node.querySelector('[data-action="redo"]').disabled=!stacks[g].future.length;
+    }
+  }
+  function update(g,source=null){
+    const h=stacks[g];
+    if(g==="bag")mirror(source);
+    render[g]();
+    const next=capture(g);
+    if(h.now!==next) {
+      h.past.push(h.now); h.future=[]; h.now=next;
+      if(h.past.length>100)h.past.shift();
+    }
+    tools(g);
+  }
+  function restore(g,which){
+    const h=stacks[g],prev=which==="undo",from=prev?h.past:h.future,to=prev?h.future:h.past;
+    if(!from.length)return;
+    to.push(h.now);
+    h.now=from.pop();
+    const [data,state]=JSON.parse(h.now);
+    loadValues(data);st[g]=state;
+    if(g==="bag")mirror();
+    render[g]();tools(g);
+  }
+  function reset(g){
+    const h=stacks[g],[data,state]=JSON.parse(h.initial);
+    loadValues(data); st[g]=state;
+    update(g);
+  }
+  function clearAttempt(g) {
+    if(g==="lamp")st.lamp.reveal=false;
+    if(g==="handle")st.handle.stage=0;
+    if(g==="bag"){write($("leftTotal"),1);write($("leftWidth"),num("k")===1?0:1);}
+  }
+  function input(e) {
+    const x=e.target;
+    if(!x.matches("input,select"))return;
+    const id=x.dataset.sync||x.id,g=group(x);
+    if(x.dataset.sync)write($(id),read(x));
+    if(!["leftTotal","leftWidth"].includes(id))clearAttempt(g);
+    if(id==="pattern" && value(id)==="parity" && !(num("parameter")>0))write($("parameter"),2);
+    update(g,x);
+  }
+  function click(e) {
+    const x=e.target.closest("button");
+    if(!x||x.disabled)return;
+    if(x.matches(".rail .reset")){
+      for(const g of Object.keys(st))reset(g);
+      return;
+    }
+    if(!x.closest("[data-group]"))return;
+    const g=group(x), action=x.dataset.action,key=x.dataset.set;
+    if(action){
+      if(action==="reset")reset(g); else restore(g,action);
+      return;
+    }
+    if(key) {
+      if(g==="hold")st.hold.side=key;
+      else {loadValues(presets[key]);clearAttempt(g);}
+    } else if(x.id==="reveal")st.lamp.reveal=!st.lamp.reveal;
+    else if(x.id==="feedback")st.handle.stage=x.textContent==="Cover the replies"?0:st.handle.stage+1;
+    else if(x.id==="oneWidth" || x.id==="oneDepth"){
+      const id=x.id==="oneWidth"?"k":"t";
+      write($(id),num(id)+1);clearAttempt("bag");
+    } else if(x.id==="chosen") {
+      const pick=S.plan(...["m","c","k","t"].map(num)).root.trace[0];
+      loadValues({leftTotal:pick.b,leftWidth:pick.j});
+    } else if(x.id==="miss")clearAttempt("bag");
+    update(g);
+  }
+  // Browsers can restore fields after the script ran when coming back from a PDF.
+  // Keep each document's own history entry local. Following a section link does not
+  // roll back the experiments or create a second history of calculations.
+  function saveVisit(){
+    try { history.replaceState({desk:stacks},""); }
+    catch { /* Some file viewers disable history state. Read native fields on return. */ }
+  }
+  function restoreVisit(){
+    const saved=history.state?.desk;
+    const old=performance.getEntriesByType("navigation")[0]?.type==="back_forward";
+    const valid=old && saved && Object.keys(st).every(g=>saved[g]?.initial===stacks[g].initial);
+    requestAnimationFrame(()=>{
+      if(valid){
+        for(const g of Object.keys(st)){
+          const [data,state]=JSON.parse(saved[g].now);
+          loadValues(data);
+          st[g]=state;
+          stacks[g]=saved[g];
+        }
+      }
+      for(const g of Object.keys(st))update(g);
+    });
+  }
+  // Keep the static reading path until every control and every calculation is usable.
+  try {
+    for(const node of all(".tools")) {
+      node.innerHTML='<button data-action="undo">↶ Undo</button><button data-action="redo">↷ Redo</button><button data-action="reset">'+
+        (group(node)==="bag"?"Reset bags and bounds":"Reset trial")+'</button>';
+    }
+    mirror();
+    for(const g of Object.keys(st)){
+      render[g]();
+      const start=capture(g);
+      stacks[g]={past:[],future:[],now:start,initial:start};
+      tools(g);
+    }
+    if(document.querySelector(".error"))throw Error("Invalid initial calculation.");
+    window.addEventListener("pagehide",saveVisit);
+    window.addEventListener("pageshow",restoreVisit);
+    document.addEventListener("click",e=>{
+      if(e.target.closest('a[href]:not([href^="#"])'))saveVisit();
+    },true);
+    document.addEventListener("input",input);
+    document.addEventListener("click",click);
+    document.documentElement.classList.add("ready");
+  }catch(e){
+    for(const x of all(".live")) x.hidden=true;
+    console.warn("The experiments could not start. The paper exercises are available.",e);
+  }
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

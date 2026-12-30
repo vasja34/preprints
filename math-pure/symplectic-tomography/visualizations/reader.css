@@ -690,3 +690,8 @@ svg .projection {stroke: var(--ink); stroke-width: 2; stroke-dasharray: 4 3}
   #plane .worksheet { margin:5pt 0 }
   #plane .links { margin-top:4pt }
 }
+
+/* Paper and Indigo — opening figure, including its interactive states. */
+@media screen {
+  .lab-opening .first-instrument { --teal:#4f398c; --muted:var(--mute); --surface:var(--instrument) }
+}

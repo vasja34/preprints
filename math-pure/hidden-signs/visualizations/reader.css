@@ -68,3 +68,15 @@ button.neg,button.neg:hover{background:#713759;color:white;border-color:#713759}
 .orbit{letter-spacing:.12em;font-variant-numeric:tabular-nums}
 .live.account p{overflow-wrap:anywhere}
 @media print{.cells,.signs{display:none}}
+
+/* Paper and Indigo — opening figure, including its interactive states. */
+@media screen {
+  .lab-opening .first-instrument [fill="#15374b" i] { fill:var(--instrument) }
+  .lab-opening .first-instrument [fill="#fff" i] { fill:var(--ink) }
+  .lab-opening .first-instrument [fill="#a9e5db" i] { fill:var(--edge) }
+  .lab-opening .first-instrument [fill="#ffd599" i] { fill:var(--plum) }
+  .lab-opening .first-instrument [fill="#f4f8fb" i] { fill:var(--lab-soft) }
+  .lab-opening .first-instrument [stroke="#a9e5db" i] { stroke:var(--edge) }
+  .lab-opening .first-instrument [stroke="#ffd599" i] { stroke:var(--plum) }
+  .lab-opening .first-instrument g[fill="#15374b"] { fill:var(--ink) }
+}
