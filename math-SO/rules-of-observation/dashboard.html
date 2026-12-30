@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gL540HqcB0TX9fiKBP1HMdMSGeLo6LYqZxtXJ+FojkI=' 'sha256-22NnEGF3b/dl2XkWWB5NzpammIbyQPcsjlZHyKzqjeI='; style-src 'sha256-J1wijXIk0UrtTu5HAkqUhgNQvs8fIgmS986WW/cAUCo='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gL540HqcB0TX9fiKBP1HMdMSGeLo6LYqZxtXJ+FojkI=' 'sha256-22NnEGF3b/dl2XkWWB5NzpammIbyQPcsjlZHyKzqjeI='; style-src 'sha256-GEkqioUzS8PGlT0hl810wzH4UAaSHC0en7byQmObQb4='; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
 <title>Can You Trust the Same Mark? · Reader Lab</title>
 <style>*{box-sizing:border-box}
@@ -77,7 +77,7 @@ summary{font-weight:610;color:var(--blue);padding:.72rem 0;text-decoration:under
 .split .panel,.split h3:first-child{margin-top:0}
 .split .panel{margin-bottom:0}
 label,legend{display:block;color:var(--ink);font-size:.88rem;font-weight:600}
-input,select{display:block;width:100%;font-size:1rem;font-weight:450;padding:9px 11px;min-height:44px;margin-top:.3rem}
+input,select{display:block;width:100%;font-size:1rem;font-weight:450;padding:8px 11px;min-height:44px;margin-top:.3rem}
 input:not([type=number]):not([type=checkbox]){font-family:ui-monospace,"DejaVu Sans Mono",monospace}
 input[type=checkbox]{accent-color:var(--A);display:inline-block;min-height:0;margin:0 .28rem 0 0;width:1.1em;height:1.1em;vertical-align:middle}
 fieldset{padding:0;border:0;margin:1rem 0}
@@ -445,6 +445,23 @@ table.tight td,table.tight th{text-align:center;padding-inline:4px}
 @media screen {
   ::selection{color:#231f36;background:#ded4f7}
   :focus-visible{outline-color:#55369e}
+  /* Align the controls in each wrapped row, leaving labels above the fields. */
+  main.frame :is(button, select, input:not([type]), input[type=text], input[type=number]) {
+    box-sizing:border-box;
+    min-height:44px;
+  }
+  main.frame select:not([multiple],[size]) {
+    height:44px;
+    padding-block:0;
+  }
+  :where(main .presets) {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  main .live:has(> label > :is(select, input)):has(> button) {
+    align-items:flex-end;
+  }
   input,select,button,progress{accent-color:#55369e}
   input[type=range]{accent-color:#55369e;cursor:pointer}
   input[type=range]::-webkit-slider-thumb{accent-color:#55369e}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-e6PuzBIvwDBUVvJQJbj0s+Qkf6mnYakvvlgzGJp7NT0=' 'sha256-M25eIQ9AtpxK8mFI0gppwiYC0C1TFAdzZlGF+un8xM8='; style-src 'sha256-56+GpTG+bY2LUNXj6pAle6RLzVZOHyOC1T5XOjewucU='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-e6PuzBIvwDBUVvJQJbj0s+Qkf6mnYakvvlgzGJp7NT0=' 'sha256-M25eIQ9AtpxK8mFI0gppwiYC0C1TFAdzZlGF+un8xM8='; style-src 'sha256-hj7OCmnjUzr/K5n7hCx9F5iSiqSk817FRKHygEm3hbA='; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
 <title>Universal Density Barriers for Small-Map Integer Factorization in an Absolute Shtuka · Reader Lab</title>
 <style>* {box-sizing:border-box}
@@ -290,6 +290,23 @@ tr.cliff {background:#f8e8ef}
 @media screen {
   ::selection{color:#231f36;background:#ded4f7}
   :focus-visible{outline-color:#55369e}
+  /* Align the controls in each wrapped row, leaving labels above the fields. */
+  main.frame :is(button, select, input:not([type]), input[type=text], input[type=number]) {
+    box-sizing:border-box;
+    min-height:44px;
+  }
+  main.frame select:not([multiple],[size]) {
+    height:44px;
+    padding-block:0;
+  }
+  :where(main .presets) {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  main .live:has(> label > :is(select, input)):has(> button) {
+    align-items:flex-end;
+  }
   input,select,button,progress{accent-color:#55369e}
   input[type=range]{accent-color:#55369e;cursor:pointer}
   input[type=range]::-webkit-slider-thumb{accent-color:#55369e}

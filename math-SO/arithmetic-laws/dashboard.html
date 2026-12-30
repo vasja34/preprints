@@ -1,0 +1,1880 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+LSmresBYyPmP55SglvhQ2RutkS9AlRPkFcss7F+yHU=' 'sha256-oEHoXLpe9UxYiwMlsYNwQD0g6KAGuUELZkkywfQKhdw='; style-src 'sha256-nA/RYntbhVyHN58Uy4dZaU5m1I2uVrVcSedMx9VLVeA='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Can One Piece Reach the Whole Grid? · Reader Lab</title>
+<style>* {box-sizing:border-box}
+[hidden],html:not(.ready) .live {display:none!important}
+body,h1,h2,h3,p,ol,figure {margin:0}
+body {font:16px/1.55 system-ui,sans-serif; overflow-wrap:anywhere; color:#231f36}
+.skip {position:absolute;left:12px;top:-99px;background:white}
+.skip:focus {top:8px}
+:focus-visible {outline:3px solid #55369e;outline-offset:3px}
+main section {padding:42px 0;border-bottom:1px solid var(--rule);min-width:0}
+section:focus {outline:none}
+h2,h3,.cap {font:normal clamp(1.84rem,3.25vw,2.7rem)/1.1 var(--serif);letter-spacing:-.025em;text-wrap:pretty}
+h2 {margin:6px 0 17px;max-width:35ch}
+h3,.cap {font-size:clamp(1.42rem,2.35vw,1.97rem);margin:12px 0 8px;line-height:1.18}
+p {max-width:74ch;margin:12px 0}
+ol {padding-left:1.35rem;max-width:76ch}
+li {margin:8px 0;padding-left:4px}
+li::marker,.kicker {color:var(--plum);font-weight:700}
+.kicker {font-size:.78rem;letter-spacing:.09em;text-transform:uppercase}
+.reading li {padding:8px 6px;border-bottom:1px solid var(--rule)}
+.first-instrument {padding:clamp(13px,1.65vw,26px)}
+.first-instrument .cap {margin:0 0 14px;font-size:clamp(1.5rem,2.3vw,2.1rem)}
+.first-instrument svg,figure svg {width:100%;display:block;height:auto;margin:12px auto}
+.first-instrument .undo {margin-top:10px}
+.first-instrument .choices {gap:6px}
+.first-instrument button {padding:6px 10px}
+.first-instrument:has([aria-pressed="true"]) .before-bet,
+.ready .first-instrument:not(:has([aria-pressed="true"])) .after-bet {display:none}
+.two,.split {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4%;align-items:start}
+.two {margin-top:21px;gap:8px 5%}
+.split {gap:8px 4%}
+.split>*,.two>* {min-width:0}
+.choices,.fields,.undo,.trade-strip,.cards,.keys,.small-strip {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fields {align-items:flex-end;gap:12px 16px;margin:15px 0}
+.fields label,.own label {display:flex;flex-direction:column;gap:3px;max-width:100%;font-size:.84rem;font-weight:570;color:var(--mute)}
+input,textarea,select,button {font:inherit;max-width:100%;min-height:44px;border-radius:4px;border:1px solid #81739f;color:var(--ink);background:white}
+input,textarea,select {display:block;padding:7px 8px;font:500 1rem/1.3 var(--sans);width:100%}
+input[type="number"] {width:6rem}
+input[type="text"] {width:11.5rem;font:1.15rem/1.3 var(--serif)}
+textarea {min-height:5.4rem;font:1.01rem/1.35 monospace;resize:vertical}
+input:disabled {background:#f6f4fc;color:#5b556e}
+button,select,summary {cursor:pointer}
+button {padding:6px 13px;min-width:40px;line-height:1.35;font-size:.92rem}
+.lab-opening .first-instrument button[aria-pressed=true]:enabled:hover {background:#55369e;color:white;border-color:#55369e}
+button:hover:enabled,summary:hover {color:var(--blue);background:#eee9fb}
+button[aria-pressed="true"],button.primary {color:white;background:var(--blue);border-color:var(--blue)}
+button:disabled {cursor:default;border-color:var(--rule);color:#5b556e}
+.choices+.choices,.small-strip {margin-top:12px}
+.undo {margin-top:22px;padding-top:12px;border-top:1px solid var(--rule)}
+.undo button {font-size:.82rem;min-height:40px}
+.undo button:last-of-type {margin-left:auto}
+.trade-strip {margin:18px 0;gap:8px 20px;letter-spacing:.04em}
+.trade-strip span {font:normal 1.25rem/1.2 var(--serif);border-bottom:2px solid var(--rule);padding:3px 0}
+.desk {padding:clamp(13px,2.1vw,28px);margin:21px 0;border:1px solid var(--rule);border-top:3px solid var(--blue);background:var(--white);min-width:0}
+.hint,.route,figcaption,.fine,footer {color:var(--mute);font-size:.9rem}
+.route {margin:19px 0 0;line-height:1.92}
+.hand {border-left:3px solid #8a365c;padding:2px 0 2px 16px;margin:18px 0 16px}
+.hand b,.plum-text {color:#8a365c}
+.readout {font-variant-numeric:tabular-nums}
+.lab-opening .first-instrument p#out-bet,.readout .result,.readout .warning,.readout .error {margin:18px 0 12px;padding:10px 14px;max-width:none;border-left:3px solid #6243ab;background:#f1eefb;color:#231f36}
+.readout .warning,.readout .error {background:#f8e8ef;border-color:#8a365c;color:#89314d}
+.readout .error {border-left-style:double;border-left-width:5px}
+.readout h3 {font-size:1.42rem}
+.readout p:last-child,.first-instrument p:last-child {margin-bottom:0}
+.scroll {max-width:100%;overflow:auto;margin:11px 0 14px;overscroll-behavior-x:contain}
+table {border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.4;font-variant-numeric:tabular-nums}
+caption {padding:7px 0 10px;text-align:left;color:var(--blue);font-weight:620}
+td,th {padding:8px;vertical-align:top;border-top:1px solid var(--rule);text-align:center}
+th {font-weight:580}
+thead th {border-top:1px solid var(--ink);color:var(--mute);background:#f6f4fc}
+th:first-child,td:first-child {text-align:left}
+.product {max-width:320px;margin:8px auto 16px;font-size:1.16rem}
+.product .slot,.debt,.hole {background:#f7e8f2;color:#8a365c;font-weight:650}
+.product tr>th:first-child {text-align:center}
+.product td {border-left:1px solid var(--rule)}
+.scroll :is(td,th) {white-space:nowrap}
+.shade,.yes {background:#eee9fb;color:#55369e;font-weight:620}
+.cells {display:flex;align-items:center;flex-wrap:wrap;gap:3px;margin:9px 0}
+.cells .tag {min-width:45px;font-size:.85rem}
+.cells span:not(.tag) {text-align:center;padding:3px 6px;min-width:2.14em;background:#f6f4fc;border:1px solid #d9d3e6;line-height:1.3}
+.cells span.yes {background:#eae5fa;color:#55369e;border:1px solid #55369e}
+.cells span.no {background:#f6f4fc;color:#5b556e;border-color:#605678}
+.cells .keys {flex:1}
+.cards {gap:5px}
+.cards i {display:inline-block;min-width:1.87em;text-align:center;padding:3px;font:1.23rem/1.2 var(--serif);border:1.3px dashed #55369e;color:#55369e;background:#eae5fa;border-radius:3px}
+.cards.plum i {color:#8a365c;border:1.3px solid #8a365c;background:#f7e8f2}
+.keys button {font-size:.9rem}
+details {margin:13px 0 8px;border-top:1px solid var(--rule)}
+summary {font-weight:580;color:var(--blue);padding:11px 0}
+summary:focus-visible {outline-offset:0}
+figure {max-width:540px;margin-inline:auto}
+footer.frame {padding:20px 0 44px}
+@media screen and (max-width:1110px) {
+  .first-instrument svg {max-width:490px}
+  .opening-copy {max-width:68ch}
+}
+@media screen and (max-width:905px) {
+  .two,.split {grid-template-columns:1fr;gap:4px}
+  .desk table {font-size:.89rem}
+  td,th {padding:6px 5px}
+  .desk {padding:14px}
+}
+@media screen and (max-width:540px) {
+  main section {padding:28px 0}
+  .desk,.first-instrument {padding:10px}
+  button,.first-instrument button {padding-inline:8px;font-size:.9rem}
+  .choices,.undo {gap:6px}
+  .undo button {font-size:.8rem}
+  .fields {gap:10px}
+  .fields label {flex:1 1 6rem}
+  .piles label {flex-basis:8rem}
+  .fields label:has(select) {flex-basis:9.25rem}
+  input[type="text"],input[type="number"] {width:100%}
+  .hand {padding-left:11px}
+  .two table {font-size:.82rem}
+  td,th {padding:6px 3px}
+}
+@media print {
+  :root {--ink:#202737;--blue:#55369e;--plum:#8a365c;--mute:#5b556e;--rule:#c6bcdc;--serif:Georgia,serif;--sans:system-ui,sans-serif}
+  header,.live,.skip,.paths-in,footer,.before-bet,.undo,.first-instrument #out-bet {display:none!important}
+  .ready .first-instrument .after-bet,.first-instrument .after-bet {display:block!important}
+  .first-instrument {break-inside:avoid;padding:0}
+  .first-instrument svg {max-width:340px}
+  body {font:11pt/1.34 Georgia,serif;color:#231f36}
+  main section {padding:12px 0;border-bottom:0;break-before:page}
+  main section:first-child {break-before:auto}
+  p,.two {margin:6px 0}
+  h1 {font-size:25pt}
+  h2 {font-size:22pt}
+  h3,.cap {font-size:16pt}
+  h1,h2,h3,summary,.kicker {break-after:avoid}
+  p,li {orphans:3;widows:3}
+  .two {display:block}
+  a {color:var(--blue);text-decoration:none}
+  .trade-strip,table,.hand {break-inside:avoid}
+  details::details-content {display:block!important;content-visibility:visible}
+  summary {padding:4px 0}
+}
+.paper-route {max-width:none;display:flex;flex-wrap:wrap;gap:5px 24px}
+.tall-pair {display:none}
+@media screen and (max-width:540px) {
+  .first-instrument .wide-pair {display:none}
+  .tall-pair {display:block}
+  .first-instrument .tall-pair svg {max-width:278px}
+}
+@media print {
+  .lab-opening {display:grid;grid-template-columns:1fr 45%;gap:12px;align-items:start}
+  .lab-opening .hint {font-size:10pt}
+  .lab-opening p {margin-top:4px}
+  .lab-opening .first-instrument .cap,.paper-route {display:none}
+  .lab-opening .first-instrument svg {margin-top:0}
+  .route,.fine {font-size:9.5pt;line-height:1.33}
+  #map,#move {font-size:10.5pt;line-height:1.24}
+  .reading li {padding:2px 0;margin:5px 0}
+  .two {margin-top:9px}
+  h3 {margin:9px 0 5px}
+  details {margin:7px 0 5px}
+  .hand {padding:0 0 0 12px}
+  .kicker {font-size:9pt}
+}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf8; --white:#fff; --ink:#231f36; --mute:#5b556e;
+    --blue:#55369e; --plum:#55369e; --violet:#55369e; --muted:#5b556e; --rule:#d9d3e6;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#eae5f8; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:start; padding:0 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38304f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #9685bc; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #231f3624; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+/* Paper and Indigo. Only the opening instrument changes palette. */
+@media screen {
+  :root { --opening-gap:16px; --opening-line:46px }
+  .rail a:first-of-type { min-height:var(--opening-line); padding-block:2px }
+  main > section[id]:has(> .lab-opening) { margin-top:0; padding-top:var(--opening-gap) !important }
+  main .lab-opening { padding-top:0; margin-top:0; align-items:start }
+  .lab-opening .opening-copy { padding-block:0; margin-block:0 }
+  .lab-opening .opening-copy > .kicker {
+    margin:0 0 4px; min-height:var(--opening-line); align-content:center; font:700 .77rem/20px var(--sans);
+    letter-spacing:.085em; text-transform:uppercase; max-width:none
+  }
+  .lab-opening .opening-copy > h1 { margin-top:0; text-box:trim-start cap alphabetic }
+  .lab-opening .first-instrument {
+    --instrument:#f6f4fc; --edge:#55369e; --ink:#231f36; --mute:#5b556e;
+    --blue:#55369e; --plum:#8a365c; --rule:#c6bcdc;
+    --lab-soft:#e5def8; --lab-rose:#f8e8ef;
+    background:var(--instrument); color:var(--ink); border-top:4px solid var(--edge);
+    color-scheme:light; box-shadow:inset 0 0 0 1px #ded8ec; min-width:0
+  }
+  .lab-opening .first-instrument :is(.caption,.cap,.strap,.eyebrow,output,strong) { color:var(--edge) }
+  .lab-opening .first-instrument :is(label,.cap small,.cap span:last-child,.hint,.tiny) { color:var(--mute) }
+  .lab-opening .first-instrument :is(p,#answer,.strap) { color:var(--ink); border-color:var(--rule) }
+  .lab-opening .first-instrument :is(.warning,.error) { color:var(--plum) }
+  .lab-opening .first-instrument input { accent-color:var(--edge) }
+  .lab-opening .first-instrument :is(button,select,option) {
+    background:#ffffff; color:#38304f; border-color:#c6bcdc
+  }
+  .lab-opening .first-instrument button:enabled:hover { background:#eae5f8; color:#38304f; border-color:var(--edge) }
+  .lab-opening .first-instrument button[aria-pressed=true],
+  .lab-opening .first-instrument button:enabled:active { background:var(--edge); color:#ffffff; border-color:var(--edge) }
+  .lab-opening .first-instrument :focus-visible { outline:2px solid var(--edge); outline-offset:2px }
+  .lab-opening .first-instrument ::selection { background:#d7ccf5; color:var(--ink) }
+}
+@media screen and (min-width:1111px) {
+  /* The single full-width eyebrow precedes two top-aligned columns.
+     Extra height from a tall figure stays below the copy. */
+
+  main .lab-opening { row-gap:0; grid-template-rows:repeat(9,max-content) 1fr }
+  .lab-opening .opening-copy { display:contents }
+  .lab-opening .opening-copy > * { grid-column:1 }
+  .lab-opening .opening-copy > .kicker { grid-column:1/-1; grid-row:1 }
+  .lab-opening .opening-copy > h1 { grid-row:2 }
+  .lab-opening .first-instrument { grid-column:2; grid-row:2/11; align-self:start; margin-block:0 }
+  @supports not (text-box:trim-start cap alphabetic) {
+    .lab-opening .opening-copy > h1 { margin-top:-.18em }
+  }
+}
+
+@media screen and (max-width:760px) {
+  :root { --opening-gap:7px; --opening-line:44px }
+  body:has(.rail .labels:not([hidden])) { --opening-gap:49px }
+}
+@media screen and (max-width:490px) {
+  .lab-opening .opening-copy > .kicker { font-size:.7rem; line-height:14px; letter-spacing:.045em }
+}
+@media screen and (max-width:315px) {
+  :root { --opening-line:56px }
+}
+/* Pages adds an Article link. Keep the masthead height stable offline too. */
+@media screen and (min-width:611px) and (max-width:1050px) {
+  .mast:has(nav a:nth-child(4)) nav { gap:8px; font-size:.81rem }
+  .mast:has(nav a:nth-child(4)) nav span { display:none }
+}
+@media screen and (min-width:611px) and (max-width:675px) {
+  .mast:has(nav a:nth-child(4)) .brand svg { display:none }
+  .mast:has(nav a:nth-child(4)) { min-height:76px }
+}
+@media screen and (max-width:380px) {
+  :root:has(.mast nav a:nth-child(4)) { --mast-height:126px }
+  .mast:has(nav a:nth-child(4)) { min-height:126px }
+  .mast nav:has(a:nth-child(4)) { display:grid; grid-template-columns:1fr 1fr; gap:0 8px }
+  .mast nav:has(a:nth-child(4)) a:nth-child(even) { text-align:right }
+}
+/* Paper and Indigo throughout the experiments and their live controls. */
+@media screen {
+  ::selection{color:#231f36;background:#ded4f7}
+  :focus-visible{outline-color:#55369e}
+  /* Align the controls in each wrapped row, leaving labels above the fields. */
+  main.frame :is(button, select, input:not([type]), input[type=text], input[type=number]) {
+    box-sizing:border-box;
+    min-height:44px;
+  }
+  main.frame select:not([multiple],[size]) {
+    height:44px;
+    padding-block:0;
+  }
+  :where(main .presets) {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  main .live:has(> label > :is(select, input)):has(> button) {
+    align-items:flex-end;
+  }
+  input,select,button,progress{accent-color:#55369e}
+  input[type=range]{accent-color:#55369e;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{accent-color:#55369e}
+  input[type=range]::-moz-range-thumb{background:#55369e;border:2px solid white;box-shadow:0 0 0 1px #55369e}
+  input[type=range]::-moz-range-progress{background:#55369e}
+  input[type=range]::-moz-range-track{background:#ded8ec}
+  .mast .brand span,.rail-title,.rail a span,.kicker,main output,.adjust label output,main label output,.sliderbox output{color:#55369e}
+  .rail a[aria-current]{background:#eee9fb;color:#452a8b;border-color:#55369e}
+  .rail a:hover{color:#452a8b;background:#f4f1fc}
+  .rail .reset,main button,main select,main input:is([type=text],[type=number],:not([type])){background-color:white;color:#43277d;border-color:#a596c9}
+  main select{border:1px solid #a596c9}
+  .rail button:enabled:hover,main button:enabled:hover{background:#eee8fc;color:#38216d;border-color:#55369e}
+  main button:is([aria-pressed=true],[aria-selected=true],.active,.selected),main button:is([aria-pressed=true],[aria-selected=true]):enabled:hover,main button:enabled:active{background:#55369e;color:white;border-color:#55369e}
+  main .note{background:#f1eefb;border-color:#6243ab;color:#231f36}
+  main .note strong,main .note b{color:#3d286d}
+  main .adjust label,main .sliderbox label{color:#302647}
+  main a, .mast nav a{color:#55369e}
+  main a:hover, .mast nav a:hover{color:#37196f}
+  main table :is(th,td){border-color:#d9d3e6}
+  main :is(.error,.warning,.warn){color:#8a365c}
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#55369e"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#8a365c"/><path d="M20 3v34" stroke="#55369e"/></g><circle cx="34" cy="10" r="3.4" fill="#8a365c"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="arithmetic-laws-companion.pdf">Companion <span>PDF</span></a>
+   <a href="arithmetic-laws.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Two boards"><span aria-hidden="true">01</span><b>Two boards</b></a>
+ <a href="#trays" title="Two trays"><span aria-hidden="true">02</span><b>Two trays</b></a>
+ <a href="#move" title="Make a move"><span aria-hidden="true">03</span><b>Make a move</b></a>
+ <a href="#box" title="The empty box"><span aria-hidden="true">04</span><b>The empty box</b></a>
+ <a href="#starts" title="Any start?"><span aria-hidden="true">05</span><b>Any start?</b></a>
+ <a href="#hidden" title="Hidden move"><span aria-hidden="true">06</span><b>Hidden move</b></a>
+ <a href="#price" title="Fewest questions"><span aria-hidden="true">07</span><b>Fewest questions</b></a>
+ <a href="#order" title="Read an order"><span aria-hidden="true">08</span><b>Read an order</b></a>
+ <a href="#level" title="Which level?"><span aria-hidden="true">09</span><b>Which level?</b></a>
+ <a href="#map" title="Find the argument"><span aria-hidden="true">10</span><b>Find the argument</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section tabindex="-1" id="question" aria-labelledby="title-question">
+<div class="lab-opening">
+ <div class="opening-copy">
+  <p class="kicker">01 · Two boards</p>
+  <h1 id="title-question">Can you reach the dot one step left?</h1>
+  <p class="standfirst">Start at O on squared paper. You have an arrow pointing one step up. A friend gives you a second arrow. On board B it goes three steps left. On board P it goes one step left.</p>
+  <p class="guide-note">Join as many copies of the two arrows as you like. You can reverse either arrow. You must use whole copies and stay on one board. On which board can you reach the missing dot?</p>
+  <div class="paths-in"><a href="#new-bet">Change the start</a><a href="#trays">Make the arrows from cards</a></div>
+ </div>
+ <div class="first-instrument" data-desk="bet" role="group" aria-label="Predict a reachable dot">
+  <p class="cap">One step left of O</p>
+  <div class="live choices">
+   <button data-pick="b">B only</button><button data-pick="p">P only</button><button data-pick="both">Both</button><button data-pick="neither">Neither</button>
+  </div>
+  <div class="before-bet live">
+   <svg viewBox="0 0 456 198" role="img" aria-label="The upward step from O. A ring marks the target. The two horizontal arrows are shown separately below.">
+    <path stroke="#c6bcdc" fill="none" d="M48 24H408M48 67H408M48 110H408M99 14V118M142 14V118M185 14V118M228 14V118M271 14V118M314 14V118M357 14V118"/>
+    <path d="M271 67V24l-6 10m6-10l6 10" stroke="#55369e" stroke-width="3" fill="none"/>
+    <circle cx="271" cy="67" r="4" fill="#55369e"/><circle cx="228" cy="67" r="10" fill="none" stroke="#231f36" stroke-width="2"/>
+    <g font-size="17" fill="#231f36"><text x="281" y="34">start</text><text x="282" y="87">O</text><text x="146" y="72">target</text></g>
+    <path d="M271 143H142l10-6m-10 6l10 6" fill="none" stroke="#55369e" stroke-width="3"/>
+    <path d="M271 177H228l10-6m-10 6l10 6" fill="none" stroke="#8a365c" stroke-width="3"/>
+    <circle cx="271" cy="143" r="5" fill="#55369e"/><rect x="266" y="172" width="10" height="10" fill="#8a365c"/>
+    <g font-size="17" font-weight="600"><text x="292" y="149" fill="#55369e">B · 3 left</text><text x="292" y="183" fill="#8a365c">P · 1 left</text></g>
+   </svg>
+  </div>
+  <div class="after-bet">
+   <div class="wide-pair"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 232" role="img" aria-labelledby="betLabel betDesc">
+<title id="betLabel">Reachable dots from one upward step</title>
+<desc id="betDesc">Left, indigo circles fill every third column. Right, plum squares fill every column. The target one left of O is ringed. The shaded tiles have areas three and one.</desc>
+<rect width="520" height="232" rx="4" fill="#f6f4fc"/>
+<g font-family="system-ui,sans-serif" font-size="16" text-anchor="middle">
+<g transform="translate(145 111)" fill="#55369e">
+<text x="-15" y="-84" font-weight="bold">Move B</text>
+<rect x="-90" y="-30" width="90" height="30" fill="#eae5fa"/>
+<path d="M-120 -60v120M-90 -60v120M-60 -60v120M-30 -60v120M0 -60v120M30 -60v120M60 -60v120M90 -60v120M-120 -60h210M-120 -30h210M-120 0h210M-120 30h210M-120 60h210" fill="none" stroke="#c6bcdc"/>
+<circle cx="-120" cy="-60" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-120" cy="-30" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-120" cy="0" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-120" cy="30" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-120" cy="60" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-90" cy="-60" r="4"/>
+<circle cx="-90" cy="-30" r="4"/>
+<circle cx="-90" cy="0" r="4"/>
+<circle cx="-90" cy="30" r="4"/>
+<circle cx="-90" cy="60" r="4"/>
+<circle cx="-60" cy="-60" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-60" cy="-30" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-60" cy="0" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-60" cy="30" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-60" cy="60" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-30" cy="-60" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-30" cy="-30" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-30" cy="0" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-30" cy="30" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-30" cy="60" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="0" cy="-60" r="4"/>
+<circle cx="0" cy="-30" r="4"/>
+<circle cx="0" cy="0" r="4"/>
+<circle cx="0" cy="30" r="4"/>
+<circle cx="0" cy="60" r="4"/>
+<circle cx="30" cy="-60" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="30" cy="-30" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="30" cy="0" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="30" cy="30" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="30" cy="60" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="60" cy="-60" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="60" cy="-30" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="60" cy="0" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="60" cy="30" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="60" cy="60" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="90" cy="-60" r="4"/>
+<circle cx="90" cy="-30" r="4"/>
+<circle cx="90" cy="0" r="4"/>
+<circle cx="90" cy="30" r="4"/>
+<circle cx="90" cy="60" r="4"/>
+<path d="M-90 0v-30H0" stroke="#55369e" stroke-dasharray="5 4" stroke-width="2" fill="none"/>
+<path d="M-5 -21L0 -30l5 9 M0 -30V0H-90l9 -5m-9 5l9 5" stroke="#55369e" fill="none" stroke-width="2.6"/>
+<circle cx="-30" cy="0" r="11" fill="none" stroke="#231f36" stroke-width="1.8"/>
+<g font-family="Georgia,serif" font-size="18" font-style="italic"><text x="14" y="-38">e</text><text x="15" y="21">O</text><text x="-102" y="21">Te</text></g>
+<text x="-15" y="96" font-weight="600">Every third column</text></g>
+<g transform="translate(405 111)" fill="#8a365c">
+<text x="-15" y="-84" font-weight="bold">Move P</text>
+<rect x="-30" y="-30" width="30" height="30" fill="#f7e8f2"/>
+<path d="M-120 -60v120M-90 -60v120M-60 -60v120M-30 -60v120M0 -60v120M30 -60v120M60 -60v120M90 -60v120M-120 -60h210M-120 -30h210M-120 0h210M-120 30h210M-120 60h210" fill="none" stroke="#c6bcdc"/>
+<rect x="-124" y="-64" width="8" height="8"/>
+<rect x="-124" y="-34" width="8" height="8"/>
+<rect x="-124" y="-4" width="8" height="8"/>
+<rect x="-124" y="26" width="8" height="8"/>
+<rect x="-124" y="56" width="8" height="8"/>
+<rect x="-94" y="-64" width="8" height="8"/>
+<rect x="-94" y="-34" width="8" height="8"/>
+<rect x="-94" y="-4" width="8" height="8"/>
+<rect x="-94" y="26" width="8" height="8"/>
+<rect x="-94" y="56" width="8" height="8"/>
+<rect x="-64" y="-64" width="8" height="8"/>
+<rect x="-64" y="-34" width="8" height="8"/>
+<rect x="-64" y="-4" width="8" height="8"/>
+<rect x="-64" y="26" width="8" height="8"/>
+<rect x="-64" y="56" width="8" height="8"/>
+<rect x="-34" y="-64" width="8" height="8"/>
+<rect x="-34" y="-34" width="8" height="8"/>
+<rect x="-34" y="-4" width="8" height="8"/>
+<rect x="-34" y="26" width="8" height="8"/>
+<rect x="-34" y="56" width="8" height="8"/>
+<rect x="-4" y="-64" width="8" height="8"/>
+<rect x="-4" y="-34" width="8" height="8"/>
+<rect x="-4" y="-4" width="8" height="8"/>
+<rect x="-4" y="26" width="8" height="8"/>
+<rect x="-4" y="56" width="8" height="8"/>
+<rect x="26" y="-64" width="8" height="8"/>
+<rect x="26" y="-34" width="8" height="8"/>
+<rect x="26" y="-4" width="8" height="8"/>
+<rect x="26" y="26" width="8" height="8"/>
+<rect x="26" y="56" width="8" height="8"/>
+<rect x="56" y="-64" width="8" height="8"/>
+<rect x="56" y="-34" width="8" height="8"/>
+<rect x="56" y="-4" width="8" height="8"/>
+<rect x="56" y="26" width="8" height="8"/>
+<rect x="56" y="56" width="8" height="8"/>
+<rect x="86" y="-64" width="8" height="8"/>
+<rect x="86" y="-34" width="8" height="8"/>
+<rect x="86" y="-4" width="8" height="8"/>
+<rect x="86" y="26" width="8" height="8"/>
+<rect x="86" y="56" width="8" height="8"/>
+<path d="M-30 0v-30H0" stroke="#8a365c" stroke-dasharray="5 4" stroke-width="2" fill="none"/>
+<path d="M-5 -21L0 -30l5 9 M0 -30V0H-30l9 -5m-9 5l9 5" stroke="#8a365c" fill="none" stroke-width="2.6"/>
+<circle cx="-30" cy="0" r="11" fill="none" stroke="#231f36" stroke-width="1.8"/>
+<g font-family="Georgia,serif" font-size="18" font-style="italic"><text x="14" y="-38">e</text><text x="15" y="21">O</text><text x="-42" y="21">Te</text></g>
+<text x="-15" y="96" font-weight="600">Every column</text></g>
+</g>
+</svg></div>
+   <div class="tall-pair"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 464" role="img" aria-labelledby="smallLabel smallDesc">
+<title id="smallLabel">Reachable dots from one upward step</title>
+<desc id="smallDesc">Above, indigo circles fill every third column. Below, plum squares fill every column. The target one left of O is ringed. The shaded tiles have areas three and one.</desc>
+<rect width="260" height="464" rx="4" fill="#f6f4fc"/>
+<g font-family="system-ui,sans-serif" font-size="16" text-anchor="middle">
+<g transform="translate(145 111)" fill="#55369e">
+<text x="-15" y="-84" font-weight="bold">Move B</text>
+<rect x="-90" y="-30" width="90" height="30" fill="#eae5fa"/>
+<path d="M-120 -60v120M-90 -60v120M-60 -60v120M-30 -60v120M0 -60v120M30 -60v120M60 -60v120M90 -60v120M-120 -60h210M-120 -30h210M-120 0h210M-120 30h210M-120 60h210" fill="none" stroke="#c6bcdc"/>
+<circle cx="-120" cy="-60" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-120" cy="-30" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-120" cy="0" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-120" cy="30" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-120" cy="60" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-90" cy="-60" r="4"/>
+<circle cx="-90" cy="-30" r="4"/>
+<circle cx="-90" cy="0" r="4"/>
+<circle cx="-90" cy="30" r="4"/>
+<circle cx="-90" cy="60" r="4"/>
+<circle cx="-60" cy="-60" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-60" cy="-30" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-60" cy="0" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-60" cy="30" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-60" cy="60" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-30" cy="-60" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-30" cy="-30" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-30" cy="0" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-30" cy="30" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="-30" cy="60" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="0" cy="-60" r="4"/>
+<circle cx="0" cy="-30" r="4"/>
+<circle cx="0" cy="0" r="4"/>
+<circle cx="0" cy="30" r="4"/>
+<circle cx="0" cy="60" r="4"/>
+<circle cx="30" cy="-60" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="30" cy="-30" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="30" cy="0" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="30" cy="30" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="30" cy="60" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="60" cy="-60" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="60" cy="-30" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="60" cy="0" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="60" cy="30" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="60" cy="60" r="3" fill="#fff" stroke="#786f8c" stroke-width="1.25"/>
+<circle cx="90" cy="-60" r="4"/>
+<circle cx="90" cy="-30" r="4"/>
+<circle cx="90" cy="0" r="4"/>
+<circle cx="90" cy="30" r="4"/>
+<circle cx="90" cy="60" r="4"/>
+<path d="M-90 0v-30H0" stroke="#55369e" stroke-dasharray="5 4" stroke-width="2" fill="none"/>
+<path d="M-5 -21L0 -30l5 9 M0 -30V0H-90l9 -5m-9 5l9 5" stroke="#55369e" fill="none" stroke-width="2.6"/>
+<circle cx="-30" cy="0" r="11" fill="none" stroke="#231f36" stroke-width="1.8"/>
+<g font-family="Georgia,serif" font-size="18" font-style="italic"><text x="14" y="-38">e</text><text x="15" y="21">O</text><text x="-102" y="21">Te</text></g>
+<text x="-15" y="96" font-weight="600">Every third column</text></g>
+<g transform="translate(145 343)" fill="#8a365c">
+<text x="-15" y="-84" font-weight="bold">Move P</text>
+<rect x="-30" y="-30" width="30" height="30" fill="#f7e8f2"/>
+<path d="M-120 -60v120M-90 -60v120M-60 -60v120M-30 -60v120M0 -60v120M30 -60v120M60 -60v120M90 -60v120M-120 -60h210M-120 -30h210M-120 0h210M-120 30h210M-120 60h210" fill="none" stroke="#c6bcdc"/>
+<rect x="-124" y="-64" width="8" height="8"/>
+<rect x="-124" y="-34" width="8" height="8"/>
+<rect x="-124" y="-4" width="8" height="8"/>
+<rect x="-124" y="26" width="8" height="8"/>
+<rect x="-124" y="56" width="8" height="8"/>
+<rect x="-94" y="-64" width="8" height="8"/>
+<rect x="-94" y="-34" width="8" height="8"/>
+<rect x="-94" y="-4" width="8" height="8"/>
+<rect x="-94" y="26" width="8" height="8"/>
+<rect x="-94" y="56" width="8" height="8"/>
+<rect x="-64" y="-64" width="8" height="8"/>
+<rect x="-64" y="-34" width="8" height="8"/>
+<rect x="-64" y="-4" width="8" height="8"/>
+<rect x="-64" y="26" width="8" height="8"/>
+<rect x="-64" y="56" width="8" height="8"/>
+<rect x="-34" y="-64" width="8" height="8"/>
+<rect x="-34" y="-34" width="8" height="8"/>
+<rect x="-34" y="-4" width="8" height="8"/>
+<rect x="-34" y="26" width="8" height="8"/>
+<rect x="-34" y="56" width="8" height="8"/>
+<rect x="-4" y="-64" width="8" height="8"/>
+<rect x="-4" y="-34" width="8" height="8"/>
+<rect x="-4" y="-4" width="8" height="8"/>
+<rect x="-4" y="26" width="8" height="8"/>
+<rect x="-4" y="56" width="8" height="8"/>
+<rect x="26" y="-64" width="8" height="8"/>
+<rect x="26" y="-34" width="8" height="8"/>
+<rect x="26" y="-4" width="8" height="8"/>
+<rect x="26" y="26" width="8" height="8"/>
+<rect x="26" y="56" width="8" height="8"/>
+<rect x="56" y="-64" width="8" height="8"/>
+<rect x="56" y="-34" width="8" height="8"/>
+<rect x="56" y="-4" width="8" height="8"/>
+<rect x="56" y="26" width="8" height="8"/>
+<rect x="56" y="56" width="8" height="8"/>
+<rect x="86" y="-64" width="8" height="8"/>
+<rect x="86" y="-34" width="8" height="8"/>
+<rect x="86" y="-4" width="8" height="8"/>
+<rect x="86" y="26" width="8" height="8"/>
+<rect x="86" y="56" width="8" height="8"/>
+<path d="M-30 0v-30H0" stroke="#8a365c" stroke-dasharray="5 4" stroke-width="2" fill="none"/>
+<path d="M-5 -21L0 -30l5 9 M0 -30V0H-30l9 -5m-9 5l9 5" stroke="#8a365c" fill="none" stroke-width="2.6"/>
+<circle cx="-30" cy="0" r="11" fill="none" stroke="#231f36" stroke-width="1.8"/>
+<g font-family="Georgia,serif" font-size="18" font-style="italic"><text x="14" y="-38">e</text><text x="15" y="21">O</text><text x="-42" y="21">Te</text></g>
+<text x="-15" y="96" font-weight="600">Every column</text></g>
+</g>
+</svg></div>
+   <p class="hint">The ring marks your target. Indigo circles and plum squares show reachable dots. The start is e. Its image is Te.</p>
+  </div>
+  <p id="out-bet" aria-live="polite">Only P. On B every horizontal trip is a multiple of three, even if you walk backwards. On P take the new arrow once.</p>
+  <div class="live undo"></div>
+ </div>
+</div>
+<p class="paper-route"><a href="arithmetic-laws.pdf">Arithmetic Laws Carried by the Same Splitting Rules</a> <a href="arithmetic-laws-companion.pdf">Can One Piece Reach the Whole Grid?</a></p>
+<div class="two">
+ <div>
+  <h3>Why the bet matters</h3>
+  <p>A move T turns each start into its second arrow. It respects joining and reversing. B turns a right step into three steps up. P turns it into nine. So B sends the upward step three left, then nine down. P sends it one left, then nine down. Check a right step too.</p>
+  <p>Knowing the double move leaves the bet open. In B a whole number of copies of the second arrow moves you a multiple of three columns. In P you can go one left, and from there reach every dot. The same five rules for opening cards allow both moves.</p>
+ </div>
+ <div>
+  <h3>From a walk to a product</h3>
+  <p>In P the dot (−1, 2) takes two starts and one moved start. Use that recipe on (1, 0) and you get two right plus nine up. That is their product. It works for every pair because every dot has just one recipe. The chosen start acts as one.</p>
+  <p>In B, from this start, even the dot (1, 0) has no recipe. A missing recipe for one move leaves open what other multiplications the cards allow. That is the question in <a href="#box">The empty box</a>.</p>
+ </div>
+</div>
+<h3 id="new-bet">Try your own start</h3>
+<p>A pair gives steps right and up. Negative means the reverse. Choose a level M and a jump h dividing M. Write p = M/h. One upward step turns h left and one right step turns hp² up. This makes the double move M² reversed copies. For B and P use M = 3.</p>
+<p><b>Predict first.</b> Does a diagonal start help B? On a fresh board try M = 6 and h = 2 with start (1, −1). Decide whether the target (3, 15) is reachable. Then raise the target by two.</p>
+<div class="desk live" id="desk-board" data-desk="board">
+  <div class="choices"><button data-set="blue">B · Indigo</button><button data-set="plum">P · Plum</button><button data-set="diagonal">B · Diagonal</button><button data-set="six">Level six</button><button data-change="ty:2">Raise by two</button></div>
+  <div class="fields"><label>Level M<input id="M" type="number" step="1" min="1" max="12" value="3"></label>
+   <label>Jump h<input id="h" type="number" step="1" min="1" max="12" value="3"></label>
+   <label>Start x<input id="sx" type="number" step="1" min="-12" max="12" value="0"></label>
+   <label>Start y<input id="sy" type="number" step="1" min="-12" max="12" value="1"></label>
+   <label>Target X<input id="tx" type="number" step="1" min="-60" max="60" value="-1"></label>
+   <label>Target Y<input id="ty" type="number" step="1" min="-60" max="60" value="0"></label></div>
+  <div class="readout" id="out-board" aria-live="polite" aria-atomic="true"></div>
+  <div class="undo"></div>
+ </div>
+<p class="hand"><b>On paper.</b> For the new bet the second arrow is (2, 18). Copies r and s would have to give r + 2s = 3 and −r + 18s = 15. Adding gives 20s = 18, impossible. Raise the target to (3, 17). Now r = s = 1 works.</p>
+<p>At start (x, y) the two arrows enclose a tile of area h((px)² + y²). Every nonzero start costs at least h, and one step up attains h. Only area one fills the grid. This family can run on our five cards exactly when 3 divides hp². The level of a sheet below measures the spacing of marked rows. It can differ from M.</p>
+<p class="route"><a href="arithmetic-laws.pdf#page=13">Why area counts</a> · <a href="arithmetic-laws-companion.pdf#page=2">Try a new start</a> · <a href="src/python/readings.py">Inspect the calculation</a> · <a href="#starts">Leave the family</a></p>
+</section>
+<section tabindex="-1" id="trays" aria-labelledby="title-trays">
+<p class="kicker">02 · Two trays</p>
+<h2 id="title-trays">Can you mark one step up?</h2>
+<p>Put these five trades on a card. Each letter opens into its printed pair. You can also fold a pair back. A pile has at least one letter. The order of the letters does not matter. A <b>class</b> consists of all the piles you can reach by trades.</p>
+<div class="trade-strip" aria-label="The five trades"><span>a ⇄ ao</span><span>b ⇄ bo</span><span>c ⇄ co</span><span>o ⇄ af</span><span>f ⇄ bc</span></div>
+<div class="two">
+ <div>
+  <h3>The grid is a record of trades</h3>
+  <p>Joining o changes no class. Even o can absorb an o by first opening into af. The triple abc folds to o. The two free directions are a step up e = c and a step right u = b − c. The minus records opposite trays. On these rules ab is the opposite of c, so no negative card is required.</p>
+  <p>Read each letter as (right, up) and add. The two coordinates agree exactly when two piles are connected by trades. This last fact uses the comparison proved in <em>Splitting and Observation: The Rules of Splitting, Observation and Counting</em>.</p>
+  <table><caption>Values in the grid</caption><thead><tr><th>Card</th><th>a</th><th>b</th><th>c</th><th>o</th><th>f</th></tr></thead><tbody><tr><th>Right</th><td>−1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><th>Up</th><td>−2</td><td>1</td><td>1</td><td>0</td><td>2</td></tr></tbody></table>
+ </div>
+ <div>
+  <h3>Two different checks</h3>
+  <p>Can a given pile Z be written as the difference of two trays X and Y whose difference stays fixed when all cards open? Call its dot <b>marked</b> when the answer is yes.</p>
+  <ol><li>Trade Z joined to Y into X.</li><li>Compare opened X plus closed Y with closed X plus opened Y. Count every actual letter. Trades are forbidden in this check.</li></ol>
+  <p>Begin with acc, c and b. Fold abc to o and absorb it in the remaining c. Then compare co + b with c + bo. Each side contains exactly bco. Predict what happens if you put an extra o in X alone.</p>
+ </div>
+</div>
+<div class="desk live" id="desk-trays" data-desk="trays">
+  <div class="choices"><button data-set="mark">One left</button><button data-set="extra">Add o to X</button><button data-set="up">One up</button><button data-set="zero">Neutral pile</button></div>
+   <p class="hint">Free input · Use 1 to 48 letters per pile from a, b, c, o, f. Spaces may separate cards.</p>
+   <div class="fields piles"><label>Pile Z<input id="z" type="text" spellcheck="false" autocomplete="off" value="acc"></label>
+   <label>Tray X<input id="left" type="text" spellcheck="false" autocomplete="off" value="c"></label>
+   <label>Tray Y<input id="right" type="text" spellcheck="false" autocomplete="off" value="b"></label></div>
+  <div class="readout" id="out-trays" aria-live="polite" aria-atomic="true"></div>
+  <div class="undo"></div>
+ </div>
+<p class="hand"><b>When one trial fails.</b> The extra o passes the trade check, but it opens into af. The second check now has abcof on the left and bcoo on the right. The earlier trays still mark acc.</p>
+<p>For a test of <em>all</em> trays, compare the change in the a counts. It forces the two o counts to agree. Comparing b forces equal f counts. Comparing o forces equal totals of a, b, c. Their heights −2, 1, 1 all agree modulo three. Thus any stationary difference has height divisible by three. Conversely U = b − c gives one right, V = 2c − a − b gives three up, and both differences stay fixed. You can add them, reverse them and pad both trays with the same card. This marks every dot on every third row. The spacing is the <b>level</b> m = 3.</p>
+<p class="route"><a href="arithmetic-laws.pdf#page=4">The two comparisons</a> · <a href="arithmetic-laws-companion.pdf#page=4">Work with cards</a> · <a href="src/python/from_sheet.py">Inspect the calculation</a></p>
+</section>
+<section tabindex="-1" id="move" aria-labelledby="title-move">
+<p class="kicker">03 · Make a move</p>
+<h2 id="title-move">How can a useless pile save the move?</h2>
+<p>A move replaces each name with a nonempty pile. It is <b>strict</b> if one list works on every input and opening before replacing always gives exactly the same cards as opening afterwards. On classes the action can then be written as a two by two matrix T. Its columns are the new right and up arrows.</p>
+<p>Try to make two uses of the same move give three reversed copies of any input, up to trades. Then ask for one reversed copy. Predict which demand fails before writing a replacement list.</p>
+<div class="two">
+ <div><h3>Find the first possible arrow</h3>
+ <p>Write the two rows of the move as (a,b) and (c,d). The image of one step right is (a,c). It must be marked, so m divides c. To prescribe trace t = a+d and determinant n = ad−bc, try f(x) = x² − tx + n. Substitution gives f(a) = −bc, a multiple of m. Conversely take the first root x to make the rows (x, −1), (f(x), t − x). For a square −D times the identity take t = 0 and n = D.</p></div>
+ <div><h3>Pay off all the negative counts</h3>
+ <p>Write a signed list first. For the five names in order a,b,c,o,f the neutral pile H = (2,1,1,2,1) opens to two copies of itself. Add k copies of H to each output. On opening first we use two corrections. On opening last the one correction doubles. Both the literal test and the classes survive.</p></div>
+</div>
+<div class="desk live" id="desk-move" data-desk="move">
+  <div class="choices"><button data-set="triple">Three reversed</button><button data-set="short">Try four piles</button><button data-set="one">One reversed</button><button data-set="other">Change to level five</button><button data-set="split">Zero level</button></div>
+  <p class="hint">Free input · Five names have fixed level three. The second sheet uses a chain of length m, from zero through eight. Try your own trace and determinant. Choose My sheet to edit the rules. The primer below explains the chain.</p>
+  <div class="fields"><label>Rules<select id="sheet"><option value="five">Five names</option><option value="ladder">Chain</option><option value="own">My sheet</option></select></label>
+   <label>Chain m<input id="lev" type="number" step="1" min="0" max="8" value="5"></label>
+   <label>Trace t<input id="trace" type="number" step="1" min="-12" max="12" value="0"></label>
+   <label>Determinant n<input id="norm" type="number" step="1" min="-50" max="50" value="3"></label>
+   <label>Correction<select id="correction"><option value="auto">First positive</option><option value="prior">One less</option><option value="custom">My k</option></select></label>
+   <label>My k<input id="spare" type="number" step="1" min="0" max="500" value="4"></label></div>
+  <div class="own" hidden>
+   <p class="hint">From one to twelve names. Each name is a single letter. Give all rules, a pile for the unit e and a pile for the second basis member w. Spaces may separate cards. Use up to 48 letters per pile. The marked direction is checked here. Try interchanging the two piles.</p>
+   <label>Child list<textarea id="rules" rows="2" spellcheck="false">a=ao,b=bo,c=co,o=af,f=bc</textarea></label>
+   <div class="fields piles"><label>Unit e<input id="unit" type="text" spellcheck="false" autocomplete="off" value="c"></label>
+   <label>Second w<input id="basis" type="text" spellcheck="false" autocomplete="off" value="acc"></label></div>
+  </div>
+  <div class="readout" id="out-move" aria-live="polite" aria-atomic="true"></div>
+  <div class="undo"></div>
+ </div>
+<p class="hand"><b>Check a column.</b> On the five letters f(0) = 3 works. Replace a by the signed tally (1, 3, −4, 0, 0). Four copies of H leave a zero in the c row. Five give (11, 8, 1, 10, 5). It opens to (21, 13, 6, 20, 10), exactly the a and o outputs joined. We ask for every entry positive in this construction. A zero by itself would still be allowed in a nonempty replacement pile.</p>
+<p>For one reversed copy f(x) = x² + 1 has remainders 1, 2, 2. This excludes every list on these five names. At level five the first root is 2. The quarter turn is then multiplication by w − 2e, where w is a step left.</p>
+<details><summary>How the chain and the signed list work</summary>
+<p>In the chain use A ⇄ AX, B ⇄ BX, C ⇄ CY, D ⇄ DY, X ⇄ AC, Y ⇄ BDₘ and Dⱼ ⇄ DDⱼ₋₁ for j = 1,…,m, with D₀ = D. Take e = D and w = AD. The stationary differences U = C − D and V = A − B + C − D give one right and m up. The proof of the level also excludes intermediate heights. At m = 0 only height zero is marked. Divisibility by zero means equality to zero.</p>
+<p>For rows (a,b), (c,d), send a letter at (x,y) to d copies of itself plus ((a−d)x + by)U + jxV, where j = c/m for positive m and j = 0 at zero. The extra terms stay fixed on opening and their coefficients respect trades. The resulting class is exactly T(x,y). The chain uses a neutral pile with 2ᵐ of each original letter and 2ʲ⁻¹ of Dⱼ.</p>
+<p>Choose <b>My sheet</b> to try a new binary example. For a larger sheet use <a href="src/python/from_sheet.py">the child-list procedure</a>. It checks the graph, eliminates the relations and tests the two basis piles and the mark before it builds a list.</p></details>
+<p class="route"><a href="arithmetic-laws.pdf#page=8">Construct the replacements</a> · <a href="arithmetic-laws-companion.pdf#page=5">Repair a tally</a> · <a href="src/python/sheets.py">Inspect the calculation</a> · <a href="arithmetic-laws.pdf#page=10">Proof for the chain</a></p>
+</section>
+<section tabindex="-1" id="box" aria-labelledby="title-box">
+<p class="kicker">04 · The empty box</p>
+<h2 id="title-box">How many products fit the same rules?</h2>
+<p>Fix the upward step e as the unit. Write w for one step left. The products ee, ew and we are already e, w and w. A <b>law</b> must let each fixed pile multiply all the others by a strict move, from either side. We may choose a replacement list separately for each multiplier. Can we put any pile we please into the last box?</p>
+<div class="two">
+ <div><table class="product"><caption>The multiplication table</caption><thead><tr><th>×</th><th>e</th><th>w</th></tr></thead><tbody><tr><th>e</th><td>e</td><td>w</td></tr><tr><th>w</th><td>w</td><td class="slot">?</td></tr></tbody></table></div>
+ <div><p>On five cards e = c and w = acc. On the seven below e = D and w = AD. Here X and Y have zero value, B undoes DD, and C − D is a step right. Both C − D and A − B are stationary. Their sum gives one step up. Every row is marked.</p></div>
+</div>
+<div class="trade-strip" aria-label="The seven trades"><span>A ⇄ AX</span><span>B ⇄ BX</span><span>C ⇄ CY</span><span>D ⇄ DY</span><span>X ⇄ AC</span><span>Y ⇄ BZ</span><span>Z ⇄ DD</span></div>
+<p><b>Predict first.</b> On the seven cards, put BD, D or X in the box. In which game can adding a dot to its image under multiplication by w erase a nonzero dot?</p>
+<div class="desk live" id="desk-box" data-desk="box">
+  <div class="choices"><button data-set="neg">Seven · BD</button><button data-set="pos">Seven · D</button><button data-set="nil">Seven · X</button><button data-set="badbox">Five · c</button><button data-set="goodbox">Five · ababab</button></div>
+  <p class="hint">Free piles · Keep the case of the letters. Enter up to 48 letters per pile. Spaces may separate cards. Try the same factors with different output piles.</p>
+  <div class="fields piles"><label>Rules<select id="names"><option value="7">Seven names</option><option value="5">Five names</option></select></label>
+   <label>Output Z<input id="boxpile" type="text" spellcheck="false" autocomplete="off" value="BD"></label>
+   <label>First factor<input id="factor" type="text" spellcheck="false" autocomplete="off" value="AD"></label>
+   <label>Second factor<input id="other" type="text" spellcheck="false" autocomplete="off" value="AD"></label></div>
+  <div class="readout" id="out-box" aria-live="polite" aria-atomic="true"></div>
+  <div class="undo"></div>
+ </div>
+<p class="hand"><b>On paper.</b> With w² = e the dot e − w is nonzero. Adding it to its image gives (e − w) + (w − e) = 0. With w² = −e the sum map has determinant 2. With w² = 0, subtracting the image undoes adding it. The three products remain distinct even after renaming all the classes. Over the rationals they give a field, a pair of copies of the rationals, and an algebra with a nonzero square-zero element.</p>
+<p><b>Why one entry settles it.</b> Since w is marked, multiplication by w must send it to another marked class z. Conversely write u = −w. Multiply x = (a,b) and y = (c,d) by expanding (au + be)(cu + de). This gives acz + (ad+bc)u + bd e. The height of the image of u is a times the height of z. A marked z therefore makes every multiplier strict by the preceding construction. The resulting law is associative, commutative and distributive. This classification uses two free coordinates, the chosen unit and a marked second basis member.</p>
+<p class="route"><a href="arithmetic-laws.pdf#page=5">All possible entries</a> · <a href="arithmetic-laws-companion.pdf#page=7">Three games</a> · <a href="src/python/sheets.py">Inspect the calculation</a> · <a href="arithmetic-laws.pdf#page=11">Compare the three laws</a></p>
+</section>
+<section tabindex="-1" id="starts" aria-labelledby="title-starts">
+<p class="kicker">05 · Any start?</p>
+<h2 id="title-starts">Could a different start win?</h2>
+<p>Someone hands you the <em>whole</em> matrix T with rows (a, b), (c, d). The sheet has marked heights divisible by m. Try e = (0, 1). If that fails, is the entire board lost? First compare B, P and V. Then try the example in which only changing the start saves you.</p>
+<div class="desk live" id="desk-starts" data-desk="starts">
+  <div class="choices"><button data-set="b">B · Indigo</button><button data-set="p">P · Plum</button><button data-set="v">V · Shifted</button><button data-set="swap">Change the start</button><button data-set="gcd">Coprime trap</button><button data-set="flat">Flat</button></div>
+  <p class="hint">Free input · Use level 0 to 24, entries between −60 and 60, start coordinates between −24 and 24. These limits keep the search small.</p>
+  <div class="fields"><label>Level m<input id="m" type="number" step="1" min="0" max="24" value="3"></label>
+   <label>Entry a<input id="a" type="number" step="1" min="-60" max="60" value="-9"></label>
+   <label>Entry b<input id="b" type="number" step="1" min="-60" max="60" value="-2"></label>
+   <label>Entry c<input id="c" type="number" step="1" min="-60" max="60" value="45"></label>
+   <label>Entry d<input id="d" type="number" step="1" min="-60" max="60" value="9"></label>
+   <label>Start x<input id="x" type="number" step="1" min="-24" max="24" value="0"></label>
+   <label>Start y<input id="y" type="number" step="1" min="-24" max="24" value="1"></label></div>
+  <div class="readout" id="out-starts" aria-live="polite" aria-atomic="true"></div>
+  <div class="undo"></div>
+ </div>
+<div class="two">
+ <div><h3>Why the search stops</h3>
+ <p>Keep T if m divides c. The signed tile area at (x,y) is Q = cx² + (d−a)xy − by². Area one in absolute value is decisive for a specified start. To search for the best, compute Δ = 4(ad−bc) − (a+d)². For Δ positive, set C to the smaller of |b| and |c|. An axis already gives C. Both Δx² ≤ 4|b|C and Δy² ≤ 4|c|C must hold to tie it or improve it. These bounds come from completing squares. Beyond that rectangle there is nothing to try.</p></div>
+ <div><h3>Where a shortcut breaks</h3>
+ <p>Use m = 3 and rows (1, −2), (3, −1). The coefficients 3, −2, 2 have no common divisor above one. Yet Δ = 20 and C = 2 give 20x² ≤ 16 and 20y² ≤ 24. Only (0, ±1) survive. Both give area two. A common divisor would have ruled out a win. Its absence proves too little.</p>
+ <p>At Δ ≤ 0 the selected start is still testable. The rectangle argument stops there. At positive Δ each winning v lets every dot have one recipe r v + s Tv. Run it on a second dot to multiply with unit v.</p></div>
+</div>
+<p class="route"><a href="arithmetic-laws.pdf#page=13">Transport and the bounds</a> · <a href="arithmetic-laws-companion.pdf#page=9">Design a board</a> · <a href="src/python/readings.py">Inspect the calculation</a> · <a href="arithmetic-laws.pdf#page=13">Independent descent</a></p>
+</section>
+<section tabindex="-1" id="hidden" aria-labelledby="title-hidden">
+<p class="kicker">06 · Hidden move</p>
+<h2 id="title-hidden">What can you learn from a single output?</h2>
+<p>Return to the five names, so m = 3. A friend fixes a strict move T whose square gives nine reversed copies. Its upward output lies at most H columns from the vertical axis. You cannot look at the arrows. Can the upward step e reach every dot with this move?</p>
+<div class="two">
+ <div><h3>The free reading</h3><p>You know the determinant of rI + sT for any labels r,s. This is the area change for r copies of an input plus s copies of its image. It is always r² + 9s² here. It even agrees for B, P and V, whose best tile areas are 3, 1 and 2. The readings at (0,1) and (1,1) give 9 and 10. From these recover n = 9 and t = 10 − 1 − 9 = 0.</p></div>
+ <div><h3>A paid question</h3><p>Take r upward steps away from the image of e. Can the rest be made from k copies of one marked dot? You get one yes or no. Try (r,k) = (0,2), then (3,2). Predict whether the second answer can change. Each question uses the same hidden move. Asking it again costs again.</p></div>
+</div>
+<div class="desk live" id="desk-hidden" data-desk="hidden">
+  <p class="hint">Guided deals A and B at H = 3, or deal a fresh secret at your chosen bound. Changing H starts a new deal. Only the public data and replies go into the deductions.</p>
+  <div class="choices"><button data-secret="A">Deal A</button><button data-secret="B">Deal B</button><button data-secret="new">Fresh secret</button></div>
+  <div class="fields"><label>Bound H<input id="cap" type="number" step="1" min="1" max="9" value="3"></label>
+   <label>Shift r<input id="shift" type="number" step="1" min="-90" max="90" value="0"></label>
+   <label>Scale k<input id="scale" type="number" step="1" min="1" max="18" value="2"></label></div>
+  <div class="choices"><button class="primary" data-ask="now">Ask once</button><button data-ask="shift">Ask (3, 2)</button><button data-ask="keys">Ask the prime list</button><button data-ask="all">Fill missing cells</button></div>
+  <div class="choices"><span>My prediction</span><button data-vote="wins">e wins</button><button data-vote="loses">e loses</button></div>
+  <div class="readout" id="out-hidden" aria-live="polite" aria-atomic="true"></div>
+  <div class="undo"></div>
+ </div>
+<p class="hand"><b>Face up, on paper.</b> For an output (b,d) the question passes just when k divides b and 3k divides d−r. With (−2,9), no marked half exists until we subtract three upward steps. Now (−2,6) is twice (−1,3). With (−1,0) there is no half at any shift. So a single shift separates moves that even agree on every unshifted divisibility test.</p>
+<div class="two">
+ <div><h3>Get an equivalent move</h3>
+ <p>For each k up to H ask all shifts from 0 through 3k−1. A row contains a yes exactly if k divides |b|. The last successful row gives β = |b|. Its unique yes gives ρ, the remainder of d modulo 3β. For the face-up example at H = 3 the three rows give 0, 3 and no shift. The matrix with rows (−3,2), (−9,3) makes exactly those replies. We learned the remainder 3. The original height could be 9.</p></div>
+ <div><h3>What stays hidden</h3>
+ <p>For general positive m and Δ, replace 3 by m and keep t,n. The four numbers t,n,β,ρ determine the action up to invertible strict changes of coordinates fixing e. Requiring an ordinary dot instead of a marked one changes the modulus to β. Without a bound H, no deterministic strategy that always stops can settle the bet, even with the base remainder d modulo m supplied.</p>
+ <p>The dealer is simulated locally. A fresh deal chooses among possible reply patterns. You are playing against the replies alone. This exercise uses the five-name sheet throughout.</p></div>
+</div>
+<p class="route"><a href="arithmetic-laws.pdf#page=15">Recover the action</a> · <a href="arithmetic-laws-companion.pdf#page=8">Play a round</a> · <a href="src/python/pricing.py">Inspect the calculation</a> · <a href="arithmetic-laws.pdf#page=16">No size bound</a></p>
+</section>
+<section tabindex="-1" id="price" aria-labelledby="title-price">
+<p class="kicker">07 · Fewest questions</p>
+<h2 id="title-price">Do you really need eighteen questions?</h2>
+<p>With m = 3 and H = 3 the full table has 3 + 6 + 9 cells. You only want to decide whether e generates. Try crossing out rows. At k = 2, for example, could both shifts 0 and 3 matter?</p>
+<p>Keep m, t, n and H public. Require positive m and H, 4n − t² &gt; 0 and at least one possible residue s, meaning m divides s² − ts + n. The observer must succeed on <em>every</em> strict T with these data and |b| ≤ H. The only charge is for the shifted yes-or-no questions. We seek the smallest possible worst bill, even among deterministic strategies that use earlier replies.</p>
+<div class="desk live" id="desk-price" data-desk="price">
+  <div class="choices"><button data-set="four">Four questions</button><button data-set="higher">Bound four</button><button data-set="ties">Tied lists</button><button data-set="skip">A free residue</button><button data-set="none">No primes</button><button data-set="absent">Empty promise</button></div>
+  <p class="hint">Free input · Positive m and H through 16. Compare the bills when the remainder s of d modulo m is supplied and when it is withheld. Select any listed question below to test the cost of omitting it.</p>
+  <div class="fields"><label>Level m<input id="pm" type="number" step="1" min="1" max="16" value="3"></label>
+   <label>Trace t<input id="pt" type="number" step="1" min="-16" max="16" value="0"></label>
+   <label>Determinant n<input id="pn" type="number" step="1" min="-10" max="100" value="9"></label>
+   <label>Bound H<input id="ph" type="number" step="1" min="1" max="16" value="3"></label></div>
+  <div class="readout" id="out-price" aria-live="polite" aria-atomic="true"></div>
+  <div class="undo"></div>
+ </div>
+<div class="two">
+ <div><h3>One rival for each question</h3>
+ <p>Write f(x) = x² − tx + n. Keep only residues s with m dividing f(s). Given s, list every prime p ≤ H and shift r = s + mj, 0 ≤ j &lt; p, with mp dividing f(r). Ask at (r,p). Any yes rules out e. If |b| exceeds one, a prime divisor supplies a yes. All no answers therefore suffice.</p>
+ <p>For m = 3, t = 0, n = 9, H = 3, only s = 0 occurs. For p = 2 check 9 and 18 for divisibility by 6. Only shift 3 works. For p = 3 all three shifts work. Skipping (6,3) lets the rows (−6,3), (−15,6) mimic a winner unless the same question is asked at a shift congruent to 6 modulo 9.</p></div>
+ <div><h3>When s is withheld</h3>
+ <p>Use only nonempty lists. Test their residues in decreasing order of list length, smaller residue first in a tie. Ask at scale one with that residue as shift. On yes, use its list. On no, pass to the next. At the last list skip the residue test. An input with an empty list answers no throughout the prime tests and wins.</p>
+ <p>Why pay for the early tests? Possible winners say no to every prime question. Until a scale-one yes, each distinct residue question can exclude only one of them. Delaying a long list can therefore cost more. With lengths 3,1,1,3 try the order 3,3,1,1. The four worst paths cost 4,5,4,4. No strategy can avoid the bill of five.</p></div>
+</div>
+<p class="hand"><b>What else can four answers tell us?</b> When s is given and H ≤ 3, a yes at a prime scale gives the entire size β. The shift gives ρ. With no yes the pair is (1,s). For our five letters the strings are 0000, 1000, 0100, 0010 and 0001. Try <b>Bound four</b> with m = 1, t = 0, n = 4. The pairs (2,0) and (4,0) both say yes to the only prime question.</p>
+<p class="route"><a href="arithmetic-laws.pdf#page=17">Recovery at a short bound</a> · <a href="arithmetic-laws.pdf#page=17">The exact lower bound</a> · <a href="arithmetic-laws-companion.pdf#page=8">Four indispensable replies</a> · <a href="src/python/pricing.py">Inspect the calculation</a> · <a href="src/data/decisions.csv">Independent decision trees</a></p>
+</section>
+<section tabindex="-1" id="order" aria-labelledby="title-order">
+<p class="kicker">08 · Read an order</p>
+<h2 id="title-order">What survives when all the labels are lost?</h2>
+<p>Choose a move T with Δ = 4n − t² positive. An <b>order</b> here is the collection of actions rI + sT under addition and composition. Its unit is I. This time (r,s) names an action. The norm N = r² + trs + ns² counts how many translates of its image fill the grid, for nonzero actions. Set N(0,0) = 0. A different count tested a <em>start</em> in the first experiment.</p>
+<p>Replace T by T minus a whole number of identities so its trace t is 0 or 1. This preserves Δ and the order. Let a helper give only the number of actions at each norm. Can you recover Δ? Guess which trace will leave more actions at the first non-scalar norm.</p>
+<div class="desk live" id="desk-order" data-desk="order">
+  <div class="choices"><button data-set="gauss">Squares</button><button data-set="eisen">Six units</button><button data-set="long">Too early</button><button data-operation="extend">Reach first excess</button></div>
+  <p class="hint">Free input · Set the helper’s normalized order and a cutoff. The reader computes from the counts alone. The square experiment below uses only totals at successive radii.</p>
+  <div class="fields"><label>Trace t<select id="ot"><option value="0">0</option><option value="1">1</option></select></label>
+   <label>Determinant n<input id="on" type="number" step="1" min="1" max="32" value="9"></label>
+   <label>Last norm<input id="oc" type="number" step="1" min="0" max="50" value="10"></label></div>
+  <div class="readout" id="out-order" aria-live="polite" aria-atomic="true"></div>
+  <div class="undo"></div>
+ </div>
+<p class="hand"><b>Strip off the scalar actions.</b> Remove one count at zero and two at every positive square. With t = 0, n = 9 the count at nine is four. The scalar pair (±3,0) leaves two. They give Δ = 4 × 9 = 36. With t = 1 and n = 9 the excess is four, so Δ = 35. For |s| ≥ 2, completing a square gives N ≥ Δ &gt; n. Only s = ±1 can make the first excess. A short run with no excess cannot rule out a later one.</p>
+<details><summary>Why total counts in squares also work</summary>
+<p>In the complex drawing send (r,s) to r + (t + i√Δ)s/2. Count points in the closed square of half-side R centred at zero and aligned with the unit. Only the total w is public. Every contributing row gives 2R or 2R + 1 points, and there are 2k + 1 rows, where Δk² ≤ 4R² &lt; Δ(k + 1)². There are fewer than 4R rows. Thus k is the whole part of (w − 2R)/(4R).</p>
+<p>At Δ = 36 the first two totals are 3 and 5. They give k = 0. The total at R = 4 is 27, giving k = 1. This still leaves 17 through 64 by the two inequalities. Double R until a single integer remains. Either counting experiment identifies the chosen order up to isomorphism. Neither determines the sheet.</p></details>
+<p class="route"><a href="arithmetic-laws.pdf#page=18">First excess</a> · <a href="arithmetic-laws-companion.pdf#page=10">A small dictionary</a> · <a href="src/python/readings.py">Inspect the calculation</a> · <a href="arithmetic-laws.pdf#page=26">Totals in squares</a></p>
+</section>
+<section tabindex="-1" id="level" aria-labelledby="title-level">
+<p class="kicker">09 · Which level?</p>
+<h2 id="title-level">Can you tell two sheets apart?</h2>
+<p>A stronger observer may ask, for any positive D, whether <em>some</em> strict action achieves 4 det T − (tr T)² = D. Call the set of yes answers the spectrum. Which separates levels one and two, a request for T² = −3I or the spectrum question at D = 3?</p>
+<div class="desk live" id="desk-level" data-desk="level">
+  <div class="choices"><button data-set="pair">One and two</button><button data-set="include">Nested levels</button><button data-set="late">Same beginning</button><button data-set="zeroLevel">Zero level</button></div>
+  <p class="hint">Free input · The strip shows the first answers through the selected D. The second test asks whether B admits everything A admits. Levels here are sheet spacings.</p>
+  <div class="fields"><label>Level A<input id="first" type="number" step="1" min="0" max="32" value="1"></label>
+   <label>Level B<input id="second" type="number" step="1" min="0" max="32" value="2"></label>
+   <label>Through D<input id="last" type="number" step="1" min="1" max="60" value="3"></label></div>
+  <div class="readout" id="out-level" aria-live="polite" aria-atomic="true"></div>
+  <div class="undo"></div>
+ </div>
+<p class="hand"><b>Test by hand.</b> Asking for a square −3I tests x² + 3 modulo m, possible at both levels. Asking for D = 3 tests y² + 3 modulo 4m. At m = 1 take y = 1. At m = 2 a square modulo eight can be only 0, 1 or 4. None gives a multiple of eight after adding three.</p>
+<p>The complete spectrum at A is contained in that at B exactly when B divides A. This compares every possible action. Any finite set of spectrum readings, even augmented with action sets modulo chosen integers, admits a larger level giving identical answers. A stronger question asks whether some two strict actions F and G satisfy (FG − GF)² = −D I. This holds exactly when m divides D. If m is promised positive, the first yes gives m. At zero this search never stops.</p>
+<p class="route"><a href="arithmetic-laws.pdf#page=26">Compare spectra</a> · <a href="arithmetic-laws-companion.pdf#page=9">Choose a spacing</a> · <a href="src/python/readings.py">Inspect the calculation</a> · <a href="arithmetic-laws.pdf#page=27">Commutator test</a></p>
+</section>
+<section tabindex="-1" id="map" aria-labelledby="title-map">
+<p class="kicker">10 · Find the argument</p>
+<h2 id="title-map">What did the cards decide?</h2>
+<p>The input consists of splitting rules. Joining piles gives addition on their classes. A strict move must also respect one round of splitting before any trades. We chose a free integral basis of two classes, the proposed unit and a marked second member. Once these choices are made, the stationary differences tell us precisely which multiplications exist on the plane.</p>
+<ol class="reading">
+ <li><a href="#trays">What is a marked class?</a> A comparison by trades and a literal comparison do different jobs. See <a href="arithmetic-laws.pdf#page=3">the definition</a>.</li>
+ <li><a href="#move">How do I construct a move?</a> Find the free coordinates, return to signed tallies and add the same neutral pile to every column. See <a href="arithmetic-laws.pdf#page=7">the six steps</a>.</li>
+ <li><a href="#box">Why is this a law?</a> One entry makes every partial product strict. The unit and expansion settle all triples. See <a href="arithmetic-laws.pdf#page=9">the sufficiency proof</a>.</li>
+ <li><a href="#box">How much can change?</a> There is one law for each marked class. Even up to isomorphism the three seven-card examples differ. See <a href="arithmetic-laws.pdf#page=11">the three outputs</a>.</li>
+ <li><a href="#starts">What can area readings miss?</a> The same determinants can hide different least tiles. See <a href="arithmetic-laws.pdf#page=13">the three actions</a>.</li>
+ <li><a href="#hidden">Which questions recover a move?</a> With trace and determinant supplied, the shifted questions recover it up to a marked change fixing the unit. Here <a href="#price">four questions</a> both settle the bet and identify the class. The full table has eighteen cells. See <a href="arithmetic-laws.pdf#page=16">the two price theorems</a>.</li>
+ <li><a href="#order">What can we measure next?</a> Count elements at each norm or ask which orders a sheet supports. See <a href="arithmetic-laws.pdf#page=25">the recovery arguments</a>.</li>
+</ol>
+<h3>Where the hypotheses enter</h3>
+<p><b>Number of names.</b> In a mutually reachable binary sheet, r independent free directions need at least 2r + 1 names. Five attain equality for r = 2. Their tree has root o, then a and f, then b and c under f. Each leaf opens to itself and the root. In a first discovery of two new children at most one new independent direction is available because their sum is already known.</p>
+<p><b>Changing the number of children.</b> With h + 1 children, pile length modulo h survives trades and vanishes on stationary differences. Thus for our plane with mark generated by one right and m up, h must divide m. This also suffices to realize the pair, even with distinct siblings. In the general construction the returning names share all their extra children. Their differences stay fixed, while the chains impose the relations. See <a href="arithmetic-laws.pdf#page=5">the exact criterion</a> and <a href="src/python/arity.py">the elimination check</a>.</p>
+<p><b>Failure outside the chosen basis.</b> On the square sheet the mark comprises both coordinates even. Every integral matrix preserves this mark. Yet the projection onto the first coordinate has unequal diagonal entries modulo two, so fails the literal lift test. Here no basis member is marked. <a href="arithmetic-laws.pdf#page=12">The parity argument</a> exhibits the extra constraint.</p>
+<p><b>Open questions.</b> For general H, what is the least cost of recovering the full class or of deciding whether <em>some</em> start wins? See <a href="arithmetic-laws.pdf#page=22">the open pricing questions</a>.</p>
+<h3>Check the calculations</h3>
+<p>The calculations use integers. Shading and arrow lengths are visual guides. A box limit belongs to this reader only. All numerical conclusions have exact text beside the display. Use the numbered index or Tab and Enter. On small screens choose Labels, then Escape to close. Each experiment has Undo, Redo and Reset. The circular arrow in the index resets all experiments. On paper follow the worked inputs.</p>
+<p><a href="README.md">Run the checks</a> · <a href="src/lean/results.csv">Proof index</a> · <a href="src/README.md">Sources</a> · <a href="tests/README.md">Tests</a> · <a href="#question">Return to the bet</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>"use strict";
+// All coordinates in the experiments are integers. The diagonalization and lift
+// work with BigInt, including elimination on a reader's own sheet. The other
+// instruments use bounded integers. Square tests and floors are certified by
+// comparing integers. No decision is taken from a drawing.
+const Arithmetic = (() => {
+  const seq = n => Array.from({length:n}, (_, i) => i);
+  const mod = (n,k) => ((n%k)+k)%k;
+  const divides = (m,x) => m ? x%m === 0 : x===0;
+  const abs = n => n<0 ? -n:n;
+  function root(n) {
+    let r=0, high=n+1;
+    while(high-r>1) {
+      const trial = Math.floor((r+high)/2);
+      if(trial*trial<=n) r=trial;
+      else high=trial;
+    }
+    return r;
+  }
+  class InputError extends Error {}
+  function require(test, reason) {
+    if (!test) throw new InputError(reason);
+  }
+  const assert = (test,reason) => { if (!test) throw Error(reason); };
+  const equal = (a,b) => Array.isArray(a) ? a.length===b.length && a.every((x,i)=>equal(x,b[i])) : a===b;
+  const add = (x,y) => x.map((a,i)=>a+y[i]);
+  const sub = (x,y) => x.map((a,i)=>a-y[i]);
+  const times = (k,x) => x.map(a=>k*a);
+  const columns = a => a[0].map((_,j)=>a.map(r=>r[j]));
+  const dot = (x,y) => x.map((v,i)=>v*y[i]).reduce((a,b)=>a+b);
+  const apply = (a,x) => a.map(r=>dot(r,x));
+  const mul = (a,b) => columns(b).map(c=>apply(a,c));
+  const product = (a,b) => columns(mul(a,b));
+  const det = ([a,b],[c,d]) => a*d-b*c;
+  const turn = ([a,b,c,d],[x,y]) => [a*x+b*y,c*x+d*y];
+  const five = {names:"abcof", edges:["ao","bo","co","af","bc"], rows:[[-1,1,0,0,1],[-2,1,1,0,2]], m:3};
+  const seven = {names:"ABCDXYZ", edges:["AX","BX","CY","DY","AC","BZ","DD"], rows:[[-1,0,1,0,0,0,0],[-1,-2,1,1,0,0,2]], m:1};
+  function pile(names, text) {
+    const s=text.replace(/\s/g,"");
+    require(s.length<=48, "Use at most 48 letters per pile. Spaces do not count.");
+    require(s.length>0 && [...s].every(ch=>names.includes(ch)),
+      "Use a nonempty pile on "+names+". Keep the case and omit punctuation.");
+    return [...names].map(ch=>[...s].filter(c=>c===ch).length);
+  }
+  function trays(z, left, right) {
+    const {names,edges,rows}=five;
+    const [Z,X,Y]=[z,left,right].map(s=>pile(names,s));
+    const P=columns(edges.map(pair=>pile(names,pair)));
+    const trade=[add(Z,Y),X].map(v=>apply(rows,v));
+    const literal=[add(apply(P,X),Y),add(X,apply(P,Y))];
+    const input=apply(rows,Z);
+    const passes=[equal(...trade),equal(...literal)];
+    const marked=divides(3,input[1]);
+    assert(!passes.every(Boolean)||marked, "False witness");
+    return {Z,X,Y,input,trade,literal,passes,marked};
+  }
+  function law(sheet,z,x,y) {
+    const {names,m,rows}=sheet;
+    const [Z,X,Y]=[z,x,y].map(s=>apply(rows,pile(names,s)));
+    const [u,v]=Z,[a,b]=X,[c,d]=Y;
+    if(!divides(m,v)) return {Z,X,Y,valid:false};
+    const T=[a*u+b,a,a*v,b];
+    const value=turn(T,Y);
+    const expanded=add(times(a*c,Z),[a*d+b*c,b*d]);
+    assert(equal(expanded,value)&&equal(value,turn([c*u+d,c,c*v,d],X)),"Product disagreement");
+    return {Z,X,Y,valid:true,T,value,W:[-u,-1,-v,0],determinant:1-u-v};
+  }
+
+  // Track both changes of basis. Positive remainders trigger smaller pivots.
+  const I = n => seq(n).map(i=>seq(n).map(j=>BigInt(i===j)));
+  const exchange = (a,j,k) => { [a[j],a[k]]=[a[k],a[j]]; };
+  function eliminate(A) {
+    const D=A.map(r=>r.slice()), h=A.length, w=A[0].length;
+    const L=I(h), R=I(w), pivots=[];
+    function rows(i,j) { for(const M of [D,L]) exchange(M,i,j); }
+    function cols(i,j) { for(const M of [D,R]) for(const r of M) exchange(r,i,j); }
+    for (let i=0;i<Math.min(h,w);i++) {
+      const j=D.findIndex((r,k)=>k>=i && r.slice(i).some(Boolean));
+      if(j<0) break;
+      rows(i,j);
+      cols(i,D[i].findIndex((x,k)=>k>=i && x!==0n));
+      sweep: for (;;) {
+        if(D[i][i]<0n) for (const M of [D,L]) M[i]=times(-1n,M[i]);
+        const p=D[i][i], quo=n=>(n-mod(n,p))/p;
+        for(let j=i+1;j<h;j++) {
+          const q=quo(D[j][i]);
+          for(const M of [D,L]) M[j]=sub(M[j],times(q,M[i]));
+          if(D[j][i]) {rows(i,j); continue sweep;}
+        }
+        for(let j=i+1;j<w;j++) {
+          const q=quo(D[i][j]);
+          for(const M of [D,R]) for (const r of M) r[j]-=q*r[i];
+          if(D[i][j]) {cols(i,j); continue sweep;}
+        }
+        pivots.push(p);
+        break;
+      }
+    }
+    const rank=pivots.length;
+    assert(equal(product(product(L,A),R),D) &&
+      D.every((r,i)=>r.every((x,j)=>x===(i===j && i<rank ? pivots[i]:0n))),"Diagonalization failed");
+    function solve(x) {
+      const y=apply(L,x);
+      if (y.slice(rank).some(Boolean) || pivots.some((p,i)=>y[i]%p)) return null;
+      return apply(R,seq(w).map(i=>i<rank ? y[i]/pivots[i]:0n));
+    }
+    return {L,pivots,basis:columns(R).slice(rank),solve};
+  }
+  function graph({sheet,lev,rules,unit,basis}) {
+    if(sheet==="ladder") {
+      const letters="EFGHIJKL".slice(0,lev), chain="D"+letters;
+      return ["ABCDXY"+letters, ["AX","BX","CY","DY","AC","B"+chain.at(-1),
+        ...seq(lev).map(i=>"D"+chain[i])],"D","AD"];
+    }
+    if(sheet==="five") return [five.names,five.edges,"c","acc"];
+    const items=rules.replace(/\s/g,"").split(",");
+    require(items.length<=12 && items.every(s=>/^[a-zA-Z]=[a-zA-Z]{2}$/.test(s)),
+      "Use 1 to 12 rules like a=ao,b=bo with exactly two children.");
+    const names=items.map(s=>s[0]).join("");
+    require(new Set(names).size===names.length,"Give just one rule per name.");
+    const edges=items.map(s=>s.slice(2));
+    require(edges.every(s=>[...s].every(c=>names.includes(c))),"Each child needs its own rule.");
+    return [names,edges,unit,basis];
+  }
+  const gcd = (a,b) => b ? gcd(b,a%b) : abs(a);
+  function prepare(options) {
+    const [names,edges,e,w]=graph(options), n=names.length;
+    const bag=text=>pile(names,text).map(BigInt);
+    const P=columns(edges.map(bag)), id=I(n), B=id.map((r,i)=>sub(r,P[i]));
+    const q0=columns([times(-1n,bag(w)),bag(e)]);
+    const data={names,edges,P,B};
+    for(const M of [P,columns(P)]) {
+      const seen=new Set([0]);
+      for(const i of seen) M[i].forEach((v,j)=>{ if(v) seen.add(j); });
+      if(seen.size<n) return {...data,failure:"Every name must be reachable from every other name. A graph search stopped early."};
+    }
+    const reduction=eliminate(B);
+    data.pivots=reduction.pivots;
+    data.kernel=reduction.basis;
+    if(data.kernel.length!==2||data.pivots.some(x=>x!==1n))
+      return {...data,failure:"The group must be free of rank two. Look for two free positions and only unit pivots."};
+    const rows=reduction.L.slice(-2), A=product(rows,q0);
+    const [[a,b],[c,d]]=A, sign=a*d-b*c;
+    data.sign=sign;
+    if(abs(sign)!==1n) return {...data,failure:"The piles −w, e must give a basis. Their determinant must be 1 or −1."};
+    const q=product([times(sign,[d,-b]),times(sign,[-c,a])],rows);
+    const image=mul(q,columns(data.kernel));
+    data.image=image;
+    data.q=q;
+    const step=eliminate(columns(image)).solve([1n,0n]);
+    if(!step) return {...data,failure:"The direction w is outside the mark. This pair cannot be used in the construction."};
+    const K=columns(data.kernel), U=apply(K,step);
+    const heights=image.map(v=>v[1]), level=gcd(...heights);
+    const V0=apply(K,eliminate([heights]).solve([level]));
+    const V=level ? sub(V0,times(dot(q[0],V0),U)):U.map(()=>0n);
+    const doubling=eliminate(P.map((r,i)=>sub(r,times(2n,id[i])))).basis[0].map(abs);
+    const H=doubling.map(x=>x/doubling.reduce(gcd));
+    assert(equal(product(q,q0),I(2)) && equal(product(q,P),q) &&
+      equal(apply(P,U),U)&&equal(apply(P,V),V)&&equal(apply(q,U),[1n,0n])&&
+      equal(apply(q,V),[0n,level])&&equal(apply(q,H),[0n,0n])&&
+      H.every(x=>x>0n)&&equal(apply(P,H),times(2n,H)),"Faulty stationary data");
+    return {...data,U,V,H,level};
+  }
+  // Compute AP and PA from the two child occurrences in each column.
+  function openingProducts(A,names,edges) {
+    const blank=()=>seq(names.length).map(()=>Array(names.length).fill(0n));
+    const left=blank(), right=blank();
+    for(const [i,pair] of edges.entries()) for(const child of pair) {
+      const k=names.indexOf(child);
+      for(let j=0;j<names.length;j++) {
+        left[j][i]+=A[j][k];
+        right[k][j]+=A[i][j];
+      }
+    }
+    return [left,right];
+  }
+  function manufacture(options) {
+    const data=prepare(options);
+    if(data.failure) return data;
+    const {names,edges,q,U,V,H,level:m}=data;
+    if(m>2500n) return {...data,limit:"The browser stops scans above 2500 residues. Use the child-list procedure to continue."};
+    const t=BigInt(options.trace), n=BigInt(options.norm), f=x=>x*x-t*x+n;
+    let x=null;
+    if(m) {
+      data.tried=[];
+      for(let j=0n;j<m;j++) {
+        const v=mod(f(j),m);
+        data.tried.push(v);
+        if(!v) {x=j;break;}
+      }
+    } else {
+      const rad=t*t-4n*n;
+      data.rad=rad;
+      if (rad>=0n) {
+        const j=BigInt(root(Number(rad)));
+        if(j*j===rad&&(t-j)%2n===0n) x=(t-j)/2n;
+      }
+    }
+    if(x===null) return {...data,impossible:true};
+    const a=x, b=-1n, c=f(x), d=t-x, T=[[a,b],[c,d]], j=m?c/m:0n;
+    const D=columns([add(times(a-d,U),times(j,V)),times(b,U)]);
+    const raw=product(D,q).map((r,i)=>r.map((z,h)=>i===h ? z+d:z));
+    const min = xs=>xs.reduce((a,b)=>a<b?a:b);
+    const offsets=raw.map((row,i)=>{
+      const h=H[i], z=min(row);
+      return z>0n ? 0n:1n+(-z)/h;
+    });
+    const first=offsets.reduce((a,b)=>a>b?a:b);
+    const k=options.correction==="custom" ? BigInt(options.spare)
+      : options.correction==="prior"&&first ? first-1n:first;
+    const M=raw.map((row,i)=>row.map(value=>value+k*H[i]));
+    const [left,right]=openingProducts(M,names,edges), classes=mul(q,M);
+    const [X,Y]=openingProducts(raw,names,edges);
+    assert(equal(X,Y)&&equal(left,right)&&equal(product(q,raw),product(T,q))&&
+      equal(product(q,M),product(T,q)), "Column identity failed");
+    const least=min(M.flat()), spot=M.findIndex(r=>r.includes(least));
+    assert((least>0n)===(k>=first),"Minimum correction mismatch");
+    return {...data,x,T,cell:[t-2n*x,-c],D,raw,offsets,first,k,M,least,spot,
+      column:M[spot].indexOf(least),left:columns(left),right:columns(right),classes};
+  }
+
+  // Work with the two arrows as columns, allowing a zero starting vector.
+  function board({M,h,sx,sy,tx,ty}) {
+    require(M%h===0,"The jump must divide M. For M = "+M+" choose "+seq(M).map(i=>i+1).filter(i=>M%i===0).join(", ")+".");
+    const p=M/h, v=[sx,sy], w=[-h*sy,h*p*p*sx], goal=[tx,ty];
+    const area=det(v,w), r=det(goal,w), s=det(v,goal);
+    const reaches=(u,z)=>area>0 ? !(det([u,z],w)%area||det(v,[u,z])%area) : u===0 && z===0;
+    assert(area===h*((p*sx)**2+sy*sy),"Area inconsistency");
+    return {M,h,p,v,w,goal,area,r,s,reaches,success:reaches(tx,ty)};
+  }
+  function minimum([a,b,c,d]) {
+    const delta=4*(a*d-b*c)-(a+d)**2;
+    if(delta<=0) return null;
+    const C=Math.min(abs(b),abs(c));
+    const side=z=>root(Math.floor(4*abs(z)*C/delta));
+    const X=side(b), Y=side(c), costs=[];
+    let best=Infinity, ties=[];
+    for(let x=-X;x<=X;x++) for(let y=-Y;y<=Y;y++) if(x||y) {
+      const cost=abs(c*x*x+(d-a)*x*y-b*y*y);
+      if(costs.length<12) costs.push([x,y,cost]);
+      if(cost<best) { best=cost; ties=[]; }
+      if(cost===best) ties.push([x,y]);
+    }
+    let A=abs(c), B=Math.sign(c)*(d-a), F=abs(b);
+    const log=[];
+    for (;;) {
+      const k=Math.floor((B+A)/(2*A));
+      const u=B-2*k*A, v=F-k*B+k*k*A;
+      log.push([A,B,F,k,u,v]);
+      if(v>=A) break;
+      [A,B,F]=[v,u,A];
+    }
+    assert(A===best,"Descent disagrees with rectangle");
+    return {delta,C,X,Y,best,ties,costs,log};
+  }
+  function species(m,t,n,H) {
+    const f=x=>x*x-t*x+n;
+    const rows=[];
+    for(let b=1;b<=H;b++) for(let d=0;d<m*b;d++)
+      if(f(d)%(m*b)===0) rows.push([t-d,b,-f(d)/b,d]);
+    return rows;
+  }
+  function price(m,t,n,H) {
+    require(4*n>t*t,"The price theorem requires 4n − t² positive. This input falls outside it.");
+    const f=x=>x*x-t*x+n;
+    const bases=seq(m).filter(s=>f(s)%m===0);
+    const primes=seq(H+1).filter(p=>p>=2&&seq(root(p)+1).every(q=>q<2||p%q!==0));
+    const groups=bases.map(s=>{
+      const keys=[];
+      for(const p of primes) for(let j=0;j<p;j++) {
+        const r=s+m*j;
+        if(f(r)%(m*p)===0) keys.push([p,r]);
+      }
+      return {s,keys,c:keys.length};
+    });
+    const live=groups.filter(g=>g.c).sort((u,v)=>v.c-u.c||u.s-v.s);
+    let cost=0;
+    for(const [i,g] of live.entries()) {
+      g.rank=live.filter(h=>h.c>=g.c).length;
+      g.toll=Math.min(i+1,live.length-1);
+      g.total=g.c+g.toll;
+      cost=Math.max(cost,g.total);
+    }
+    return {bases,groups,live,cost,f};
+  }
+
+  // The dealer supplies the experiment's only access to the concealed move.
+  // The deduction takes public data and replies. It receives no dealer handle.
+  function dealer(bound,choice) {
+    const hidden=choice==="A" ? [-9,-2,45,9] : choice==="B" ? [0,-1,9,0] :
+      species(3,0,9,bound)[choice];
+    assert(hidden && abs(hidden[1])<=bound,"Invalid deal");
+    return (r,k)=>hidden[1]%k===0 && (hidden[3]-r)%(3*k)===0;
+  }
+  function deduction(bound,replies) {
+    const consistent=species(3,0,9,bound).filter(([,b,,d])=>replies.every(
+      ([r,k,yes])=>yes===(b%k===0&&(d-r)%(3*k)===0)));
+    const answer=new Map();
+    for(const [r,k,yes] of replies) answer.set(k+"/"+mod(r,3*k),yes);
+    const cells=seq(bound).map(i=>seq(3*(i+1)).map(j=>answer.get((i+1)+"/"+j)));
+    const full=cells.every(row=>row.every(v=>v!==undefined));
+    let matrix=null;
+    if(full) {
+      const j=cells.findLastIndex(row=>row.includes(true));
+      if(j>=0) {
+        const beta=j+1, rho=cells[j].indexOf(true);
+        matrix=[-rho,beta,-(rho*rho+9)/beta,rho];
+      }
+    }
+    assert(consistent.length && (!full || (consistent.length===1&&equal(matrix,consistent[0]))),
+      "The replies have no consistent reconstruction");
+    const status=new Set(consistent.map(z=>z[1]===1?"wins":"loses"));
+    return {consistent,cells,full,matrix,answer:status.size===1?[...status][0]:"unknown"};
+  }
+function counts(t,n,limit) {
+    const delta=4*n-t*t, shells=seq(limit+1).map(()=>[]);
+    const mx=root(Math.floor(4*limit/delta));
+    for(let s=-mx;s<=mx;s++) {
+      // 4N = (2r+ts)^2 + delta*s^2.
+      const bound=root(4*limit-delta*s*s);
+      for(let r=Math.ceil((-bound-t*s)/2);r<=Math.floor((bound-t*s)/2);r++) {
+        shells[r*r+t*r*s+n*s*s].push([r,s]);
+      }
+    }
+    return shells;
+  }
+  function readCounts(hist) {
+    const excess=hist.map((value,i)=>value-(i===0?1:root(i)**2===i?2:0));
+    const first=excess.findIndex(v=>v>0);
+    return {excess,first,delta:first<0?null:4*first-Number(excess[first]===4)};
+  }
+  function windows(total) {
+    const rows=[];
+    for(let R=1;;R*=2) {
+      const w=total(R), k=Math.floor((w-2*R)/(4*R));
+      const low=Math.max(3,Math.floor(4*R*R/(k+1)**2)+1), high=k?Math.floor(4*R*R/(k*k)):null;
+      assert(high===null||high>=low, "No compatible discriminant");
+      rows.push([R,w,k,low,high]);
+      if(low===high) return rows;
+    }
+  }
+  function countAt(t,n,R) {
+    const k=root(Math.floor(4*R*R/(4*n-t*t)));
+    let w=0;
+    for(let y=-k;y<=k;y++) w+=2*R+Number(t*y%2===0);
+    return w;
+  }
+  function spectral(m,D) {
+    for(let y=0;y<2*m;y++) if((y*y+D)%(4*m)===0) return y;
+    return null;
+  }
+  function separate(a,b) {
+    if(divides(b,a)) return null;
+    const bound=b ? 4*a*b/gcd(a,b):4*a;
+    for(let D=1;D<=bound;D++) if(spectral(a,D)!==null&&spectral(b,D)===null) return D;
+    throw Error("Spectrum separator missing");
+  }
+  return {seq,mod,divides,abs,root,InputError,require,assert,equal,add,sub,times,
+    columns,dot,apply,det,turn,five,seven,trays,law,manufacture,board,minimum,
+    price,species,dealer,deduction,counts,readCounts,windows,countAt,spectral,separate};
+})();
+</script>
+<script>"use strict";
+(() => {
+  const byId=id=>document.getElementById(id);
+  const each=(s,e=document)=>[...e.querySelectorAll(s)];
+  const A=Arithmetic, {seq,abs,columns,det,turn,assert,require}=A;
+  const num=x=>String(x).replace(/^-/, "−");
+  const pair=z=>"("+z.map(num).join(", ")+")";
+  const list=z=>z.map(num).join(", ");
+  const matrix=z=>pair(z.slice(0,2))+" and "+pair(z.slice(2));
+  const plus=x=>x<0?" − "+abs(x):" + "+x;
+  const sq=x=>x<0?"("+num(x)+")²":num(x)+"²";
+  const para=(body,kind="")=>`<p class="${kind}">${body}</p>`;
+  const result=(body,ok=true)=>para(body,ok?"result":"warning");
+  const fine=s=>para(s,"fine");
+  const split=(one,two)=>`<div class="split"><div>${one}</div><div>${two}</div></div>`;
+  const sub=(name,html)=>`<details><summary>${name}</summary>${html}</details>`;
+  const table=(caption,header,rows)=>`<div class="scroll" role="region" aria-label="${caption}" tabindex="0"><table><caption>${caption}</caption><thead><tr>`+
+    header.map(h=>`<th scope="col">${h}</th>`).join("")+"</tr></thead><tbody>"+
+    rows.map(row=>"<tr>"+row.map((v,i)=>{
+      const [s,z]=Array.isArray(v)?v:[v,""];
+      const t=i?"td":"th";
+      return `<${t} class="${z}"${i?"":' scope="row"'}>${typeof s==="string"?s:num(s)}</${t}>`;
+    }).join("")+"</tr>").join("")+"</tbody></table></div>";
+  const head=body=>"<h3>"+body+"</h3>";
+  const svg=(w,h,title,content)=>`<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${title}">${content}</svg></figure>`;
+  const color={b:"#55369e",p:"#8a365c",ink:"#231f36",rule:"#d9d3e6"};
+  const line=(x,y,a,b,stroke,width=1,dash="")=>
+    `<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="${stroke}" stroke-width="${width}" stroke-dasharray="${dash||'none'}"/>`;
+  function point(x,y,ink,kind,size=3) {
+    if(kind==="ring") return `<circle cx="${x}" cy="${y}" r="${size}" stroke="${ink}" stroke-width="1.7" fill="none"/>`;
+    if(kind==="square") return `<rect x="${x-size}" y="${y-size}" width="${size*2}" height="${size*2}" fill="${ink}"/>`;
+    return `<circle cx="${x}" cy="${y}" r="${size}" fill="${ink}"/>`;
+  }
+  function dotGrid(d) {
+    const {v,w,goal,reaches}=d, corner=A.add(v,w);
+    const extent=Math.max(3,...[...v,...w,...goal,...corner].map(abs));
+    const gap=Math.ceil(extent/7), R=Math.ceil(extent/gap), dx=134/(R*gap);
+    const cx=171,cy=149, xy=([x,y])=>[cx+x*dx,cy-y*dx], ps=v=>xy(v).join(",");
+    const plum=d.h===1, ink=plum?color.p:color.b;
+    let g=`<polygon points="${cx},${cy} ${ps(v)} ${ps(corner)} ${ps(w)}" fill="${plum?'#f7e8f2':'#eae5fa'}" stroke="${ink}" stroke-dasharray="4 4"/>`;
+    for(let i=-R;i<=R;i++) {
+      const a=i*gap, [x,y]=xy([a,a]);
+      const stroke=i ? color.rule:"#605678";
+      g+=line(x,cy-134,x,cy+134,stroke)+line(cx-134,y,cx+134,y,stroke);
+    }
+    for(let i=-R;i<=R;i++) for(let j=-R;j<=R;j++) {
+      const u=i*gap,z=j*gap;
+      const hit=reaches(u,z);
+      g+=point(...xy([u,z]),hit?ink:"#786f8c",hit?(plum?"square":"circle"):"ring",hit?3.1:2.3);
+    }
+    for(const [z,dash] of [[v,""],[w,"6 3"]]) {
+      const [x,y]=xy(z), angle=Math.atan2(y-cy,x-cx), length=Math.min(8,Math.hypot(x-cx,y-cy)*.5);
+      g+=line(cx,cy,x,y,ink,2.7,dash);
+      for(const sign of [-1,1]) g+=line(x,y,x-length*Math.cos(angle+sign*.55),y-length*Math.sin(angle+sign*.55),ink,2.7);
+    }
+    g+=point(...xy(goal),color.ink,"ring",8.7);
+    const text=`Start ${pair(v)}, image ${pair(w)}, target ${pair(goal)}. Area ${d.area}.`;
+    return svg(342,298,text,g)+fine(`Grid step ${gap}${gap===1?".":". Only sampled dots are shown."} Solid start, dashed image, ringed target. Filled ${plum?"squares":"circles"} are reachable. The origin is at the centre. Close or coincident tips may overlap.`);
+  }
+  function board(q) {
+    const d=A.board(q), {M,h,p,v,w,goal,area,r,s,success}=d;
+    const first=para(`p = ${M}/${h} = ${p}. Right turns ${h*p*p} up. Starting at ${pair(v)} gives ${pair(w)}. Applying the move again gives ${pair(A.times(-M*M,v))}.`);
+    const test=area ? para(`Tile area ${h} × (${sq(p*v[0])} + ${sq(v[1])}) = <b>${area}</b>. To get ${pair(goal)} use ${num(r)}/${area} of the start and ${num(s)}/${area} of its image.`)+
+      result(success ? `<b>Reachable.</b> The whole copies are r = ${num(r/area)}, s = ${num(s/area)}.${area===1?" Every dot has a recipe.":" Some other dots are missing."}` :
+        `<b>Out of reach.</b> ${r%area!==0?"The first":"The second"} fraction is not a whole number.`,success)
+      : result(`<b>Zero start.</b> Both arrows vanish. Only the origin is reachable. This target ${success?"is":"is not"} the origin.`,success);
+    const last=fine(`Least area among nonzero starts on this board is ${h}. ${h*p*p%3===0?"Available":"Unavailable"} on the five names because ${h*p*p} ${h*p*p%3===0?"is":"is not"} divisible by three.`);
+    return split(dotGrid(d),first+test+last)+sub("Where do the fractions come from?",
+      para("Write the target as r times the start plus s times the image. Cross-multiply the two coordinate equations to cancel s, then r. For an arrow (x,y), followed by (a,b), the signed area is xb − ya. Each numerator replaces one of the tile arrows by the target. The common denominator is the original signed area. This division needs a nonzero tile."));
+  }
+  function cards(v,plum) {
+    const kinds=[...A.five.names].flatMap((ch,i)=>Array(v[i]).fill(ch));
+    return `<div class="cards${plum?' plum':''}" aria-label="${kinds.join(' ')}">`+
+      kinds.map(x=>"<i>"+x+"</i>").join("")+"</div>";
+  }
+  function trays(q) {
+    const r=A.trays(q.z,q.left,q.right), [a,b]=r.passes;
+    return split(head("1 · Trade allowed")+para(`Z + Y gives ${pair(r.trade[0])}. X gives ${pair(r.trade[1])}.`)+
+        result(a?"Same class.":"Different classes.",a),
+      head("2 · Count before trading")+fine("Open X, then add Y · solid")+cards(r.literal[0],true)+
+        fine("Open Y, then add X · dashed")+cards(r.literal[1],false)+
+        result(b?"Same letters with the same counts.":"The card counts disagree.",b))+
+      result(`Z is ${pair(r.input)}. <b>${a&&b?"Both trays witness the mark.":r.marked?"Marked, but these trays fail.":"No trays can work."}</b> Height ${num(r.input[1])} ${r.marked?"is":"is not"} divisible by three.`,a&&b);
+  }
+function rawView(r) {
+    const names=[...r.names];
+    let out=para("Child list in column order · "+names.map((a,i)=>a+" ⇄ "+r.edges[i]).join(", ")+".");
+    if (r.pivots) out+=para(`Diagonalize the relations I − P. Nonzero pivots ${list(r.pivots)||"none"}. Free positions ${r.kernel.length}.${r.sign!==undefined?" Determinant of the proposed basis "+num(r.sign)+".":""}`);
+    if(r.image) out+=para("A basis of stationary tallies maps to "+r.image.map(pair).join(" and ")+". The mark is generated by those columns.");
+    if(r.U) out+=para("The greatest common divisor of the heights is "+r.level+". Read the two stationary tallies U and V across the rows. H doubles on opening and has value zero.")+
+      table("Coordinates derived from the rules",["Input",...names],[
+        ["Right",...r.q[0]],["Up",...r.q[1]],["U",...r.U],["V",...r.V],["H",...r.H]]);
+    if(r.kernel) out+=sub("Inspect I − P and the stationary tallies",
+      table("Relation matrix",["Input",...names],r.B.map((row,i)=>[names[i],...row]))+
+      (r.kernel.length?table("Kernel basis",["Name",...names],r.kernel.map((v,i)=>["Column "+(i+1),...v])):"")+
+      para("Record all row and column operations as reversible changes. Each nonzero remainder in the current row or column replaces the pivot by a smaller positive number. The free columns after the changes lift back to a basis of the original kernel. The corresponding free rows of the left change give quotient coordinates. Express them in the proposed basis −w, e."));
+    return out;
+  }
+  function move(q) {
+    const r=A.manufacture(q), setup=rawView(r);
+    if(r.failure) return result("<b>Outside the hypotheses.</b> "+r.failure,false)+setup;
+    if(r.limit) return result("<b>Calculator limit.</b> "+r.limit,false)+setup;
+    const {level:m,x,T,cell,D,raw,offsets,first,k,M,least,spot,column,classes,left,right}=r;
+    const tryInfo=m===0n ? `At zero level test for an integer root. The ordinary discriminant t² − 4n is ${num(r.rad)}. We need a nonnegative square with root of the same parity as t.` :
+      `At level ${m}, test x² − (${num(q.trace)})x${plus(q.norm)}. Remainders from x = 0 in order · ${list(r.tried)}.`;
+    let out=para(tryInfo);
+    if(r.impossible) return out+result("<b>No possible move.</b> Every admissible matrix would give a root. No correction could make one.",false)+setup;
+    const names=[...r.names];
+    out+=result(`<b>First root x = ${num(x)}.</b> Use rows ${T.map(pair).join(" and ")}. The matching box is w² = ${pair(cell)}. This move multiplies by ${pair([-1n,T[1][1]])} in right, up coordinates.`);
+    const h=`<b>First everywhere positive k = ${first}.</b> Tried k = ${k}. Least entry ${num(least)} at output ${names[spot]}, input ${names[column]}.`;
+    const valid=least>0n;
+    out+=result(h+" "+(valid?"Every output uses every letter.":least<0n?"A debt remains. No pile has a negative count.":"A zero is left. This misses our stronger positivity goal.")+
+      (q.correction==="prior"&&first===0n?" The starting list already works.":""),
+      valid);
+    out+=sub("How the level and the correction pile were found",setup);
+    out+=para(`Subtract d times the identity. Lift the two remaining columns to stationary tallies ${columns(D).map(pair).join(" and ")}. Multiply by the coordinate rows and restore d times the identity.`);
+    const show=(label,R)=>table(label,["Out / in",...names],R.map((row,i)=>[names[i],...row.map(x=>[x,x<0n?"debt":x===0n?"hole":""])]));
+    out+=show("Signed replacement list",raw)+
+      para("For each output letter calculate the first k that clears its entire row. In order these are "+list(offsets)+". Take the largest. H = "+pair(r.H)+".")+
+      show("Tried list after "+k+(k==1?" copy":" copies")+" of H per input",M);
+    const i=0;
+    out+=para(`On ${names[i]}, opening the tried column gives ${pair(right[i])}. Adding the two columns for ${r.edges[i]} gives ${pair(left[i])}. The class of the tried column is ${pair(classes[i])}.`)+
+      sub("Compare every column",table("Opening and replacing in both orders",["In","Replace then open","Open then replace","Class"],names.map((v,j)=>[v,pair(right[j]),pair(left[j]),pair(classes[j])]))+
+      para("The reader checks both orders and both coordinate rows for every input. The comparison still makes sense for signed tallies."))+
+      fine(`All ${names.length} columns satisfy the literal commutation and the class equations. ${least<0n?"These are signed equations only.":valid?"The tried list is an executable strict substitution.":"Check separately that each column is nonempty."}`);
+    return out;
+  }
+  function box(q) {
+    const m=q.names==="7"?A.seven:A.five;
+    const d=A.law(m,q.boxpile,q.factor,q.other);
+    const intro=para(`Read Z as ${pair(d.Z)}, the first factor as ${pair(d.X)}, the second as ${pair(d.Y)}. The level is ${m.m}.`);
+    if(!d.valid) return intro+result("No law. The output height fails the mark test. Multiplication by w would carry a marked class outside the mark.",false);
+    const [a,b]=d.X,[c,h]=d.Y;
+    let out=intro+result(`<b>One law with this entry.</b> The product is ${pair(d.value)}.`);
+    out+=split(table("Fixed basis",["×","e","w"],[["e","e","w"],["w","w",[pair(d.Z),"shade"]]]),
+      para(`Expand the product using u = −w. The coefficients of Z, u and e are ${num(a*c)}, ${num(a*h+b*c)} and ${num(b*h)}. A negative coefficient takes the opposite. The first factor acts by rows ${matrix(d.T)}.`));
+    out+=para(`Multiplying by w uses rows ${matrix(d.W)}. Adding the original input to this image gives a map of determinant ${num(d.determinant)}.`);
+    if(d.determinant===0) out+=result("A nonzero dot is erased. Try (1, "+num(1-d.Z[0])+").",false);
+    else if(abs(d.determinant)===1) out+=result("Every output comes from exactly one dot.");
+    else out+=result(`No nonzero dot is erased. The image has index ${abs(d.determinant)}.`);
+    return out;
+  }
+  function starts(q) {
+    const {a,b,c,d,x,y,m}=q, T=[a,b,c,d], v=[x,y], w=turn(T,v);
+    if(!A.divides(m,c)) return result(`<b>Rejected.</b> The image of (1, 0) has height ${num(c)}, outside the mark at level ${m}. No strict list can do this.`,false);
+    const t=a+d,n=a*d-b*c, delta=4*n-t*t, Q=det(v,w);
+    let out=para(`Strict. Trace ${num(t)}, determinant ${num(n)}, Δ = ${num(delta)}. Start ${pair(v)} gives ${pair(w)}. Signed area ${num(x*w[1])} − (${num(y*w[0])}) = ${num(Q)}.`)+
+      result(`<b>${abs(Q)===1?"This start wins.":"This start fails."}</b> ${!Q?"The two arrows are dependent.":"Index "+abs(Q)+"."} The named unit e ${abs(b)===1?"wins":"fails"} since |b| = ${abs(b)}.`,abs(Q)===1);
+    if(delta<=0) return out+result("The all-starts search requires positive Δ. The test of the selected start remains valid.",false);
+    const {C,X,Y,best,ties,costs,log}=A.minimum(T);
+    const total=(2*X+1)*(2*Y+1)-1;
+    out+=para(`Axis bound C = ${C}. Test x² ≤ ${4*abs(b)*C}/${delta} and y² ≤ ${4*abs(c)*C}/${delta}. Keep |x| ≤ ${X}, |y| ≤ ${Y}. This leaves ${total} nonzero starts.`);
+    out+=result(`<b>Least index ${best}.</b> ${best===1?"A winning start exists.":"No start wins."} All ties · ${ties.map(pair).join(", ")}.`,best===1);
+    out+=sub("Check by two different calculations",split(
+      table(total>12?"First twelve visits":"Every visit",["x","y","|Q|"],costs.map(([x,y,z])=>[x,y,[z,z===best?"shade":""]])),
+      table("Reduction of the positive form",["A","B","C","k","B′","C′"],log))+
+      para("If c is negative, reverse the sign of Q. For Ax² + Bxy + Cy² take k = floor((B + A)/(2A)). Replacing x by x − ky gives B′ = B − 2kA and C′ = C − kB + k²A. When C′ is smaller than A, exchange the axes and repeat. Otherwise A is the least value, here "+best+"."));
+    return out;
+  }
+function strip(label,values,start=0) {
+    return `<div class="cells"><span class="tag">${label}</span>`+values.map((v,i)=>
+      `<span class="${v===undefined?"":v?"yes":"no"}">${i+start}${v===undefined?"?":v?"✓":"×"}</span>`).join("")+"</div>";
+  }
+  function hidden(q,s) {
+    const H=q.cap, current=s.replies;
+    const {consistent,cells,full,matrix:rep,answer}=A.deduction(H,current);
+    let out=para(`${typeof s.choice==="string"?"Deal "+s.choice:"Fresh deal"}. H = ${H}. Public determinant data (t, n) = (0, 9). <b>Bill ${current.length}.</b> ${consistent.length} possible answer ${consistent.length===1?"pattern":"patterns"} left.`);
+    if(current.length) {
+      const [r,k,yes]=current.at(-1);
+      out+=para(`Last reply at shift ${num(r)}, scale ${k} · <b>${yes?"yes":"no"}</b>. The normalized shift is ${A.mod(r,3*k)}.`);
+    }
+    const decision=answer==="unknown" ? "Both outcomes are still possible." : `The public replies force a decision. <b>e ${answer}.</b>`;
+    out+=result((s.vote?`You chose “e ${s.vote}”. `:"")+decision,answer!=="loses");
+    out+=fine("The number in a cell is a shift. ✓ means yes, × means no and ? means unasked. Repeated questions count again but occupy the same cell.")+
+      cells.map((row,i)=>strip("k = "+(i+1),row)).join("");
+    if(full) {
+      const [,beta,,rho]=rep;
+      out+=para(`Last successful scale β = ${beta}. The yes is at ρ = ${rho}. Choose the positive horizontal step β. Its forced lower left entry is −(${rho}² + 9)/${beta} = ${num(rep[2])}.`)+
+        result(`<b>Recovered representative</b> · rows ${matrix(rep)}. Index at e is ${beta}. Least index among all starts is ${A.minimum(rep).best}. No actual hidden height is disclosed.`);
+    }
+    if(!full && consistent.length===1) {
+      const found=consistent[0];
+      out+=result(`<b>One class left.</b> The replies already determine β = ${found[1]}, ρ = ${found[3]}. Equivalent rows ${matrix(found)}. You may stop or complete the table for comparison.`);
+    }
+    out+=sub("Inspect the deduction from replies alone",
+      para("For each possible horizontal size b from 1 to H, try all residues d from 0 to 3b − 1. Keep those with 3b dividing d² + 9. Remove any pattern that disagrees with a reply. This calculation counts possible answer patterns, with sign and height changes already factored out.")+
+      table("Surviving patterns",["Size β","Remainder ρ","e wins"],consistent.map(([,b,,d])=>[b,d,b===1?"yes":"no"])));
+    if(current.length) out+=sub("Read the question log",table("Charged replies",["No.","Shift r","Scale k","Reply"],current.map(([r,k,v],i)=>[i+1,r,k,v?"yes":"no"])));
+    return out;
+  }
+  function price(q,s) {
+    const {pm:m,pt:t,pn:n,ph:H}=q;
+    const D=4*n-t*t, {bases,groups,live,cost,f}=A.price(m,t,n,H);
+    const prefix=para(`Δ = ${D}. Remainders of f(s) = s² − (${num(t)})s${plus(n)} in order from s = 0 to ${m-1} · ${list(seq(m).map(i=>A.mod(f(i),m)))}.`);
+    if(!groups.length) return prefix+result("<b>Empty promise.</b> No residue can occur. The price theorem starts with at least one possible move.",false);
+    const keys=groups.flatMap(g=>g.keys);
+    let out=prefix+para(`Possible residues · ${list(bases)}. Each nonempty prime list is active. ${live.length===1?"One list is active.":live.length+" lists are active."}`);
+    out+=result(`<b>Withheld residue · ${cost} ${cost===1?"question":"questions"} in the worst case.</b> A full reconstruction table uses ${m*H*(H+1)/2} Boolean cells.`)+
+      table("Known-residue prices",["s","Price","List in (scale, shift) order"],groups.map(g=>[g.s,g.c,g.keys.map(pair).join(" ")||"empty"]));
+    if(live.length) {
+      out+=table("Withheld · try the active lists in this order",["s","List size","Residue tests","Worst bill"],live.map(g=>[g.s,g.c,g.toll,[g.total,g.total===cost?"shade":""]]))+
+        para(`Charge each list its position, capped at ${live.length-1}, for the residue tests. The largest sum is ${cost}. At one active list no residue test is needed.`);
+      const [p,r]=keys.find(key=>key.join("_")===s.omit)||keys[0], residue=r%m;
+      out+=head("Omit one prime question")+
+        '<div class="keys">'+keys.map(([k,z])=>`<button data-omit="${k}_${z}" aria-pressed="${p===k&&r===z}">p ${k} · r ${z}</button>`).join("")+"</div>"+
+        para(`f(${r}) = ${f(r)} is divisible by ${m*p}. At s = ${residue}, take the winner with rows ${matrix([t-residue,1,-f(residue),residue])}. Its rival has rows ${matrix([t-r,p,-f(r)/p,r])}. At scales above one this rival can say yes only at scale ${p} and shifts congruent to ${r} modulo ${m*p}.`)+
+        result(`Without that question the rival with index ${p} can give every reply of the winner. The two matrices have the same trace, determinant and residue.`,false);
+    } else out+=para("All lists are empty. Every possible input wins at e, so accept without asking.");
+    const rows=[], seen=new Map();
+    let tie=null;
+    for(const [,b,,d] of A.species(m,t,n,H)) {
+      const g=groups.find(v=>v.s===d%m);
+      const bits=g.keys.map(([k,z])=>b%k===0 && (d-z)%(m*k)===0 ? "1":"0").join("");
+      const key=g.s+"/"+bits, mark=pair([b,d]);
+      if(seen.has(key) && !tie) tie=[seen.get(key),mark,g.s];
+      else seen.set(key,mark);
+      rows.push([g.s,b,d,bits||"empty",b===1?"yes":"no"]);
+    }
+    assert(H>3 || !tie,"Prime replies lost a class at a short bound");
+    out+=head("Do these replies also identify the move?")+
+      para("Suppose s is given. Read one bit per entry of its list, in the order printed above. A 1 means yes. Compare the strings only within a single residue.")+
+      (tie ? result(`<b>Two classes agree.</b> At s = ${tie[2]}, the pairs ${tie[0]} and ${tie[1]} give the same string. The prime list alone cannot tell them apart.`,false):
+        result("<b>All classes separated.</b> For each given s, its list identifies the move up to a marked change fixing e."))+
+      sub("Check every possible pair",table("Replies to each known-residue list",["s","Size β","Remainder ρ","Bits","e wins"],rows));
+    return out;
+  }
+
+  function histogram(hist,excess) {
+    const peak=Math.max(...hist), w=452, dx=(w-32)/hist.length;
+    let body="";
+    for(let j=0;j<hist.length;j++) {
+      const x=16+j*dx, h=118*hist[j]/peak, top=118*excess[j]/peak;
+      body+=`<rect x="${x}" y="${130-h}" width="${.74*dx}" height="${h}" fill="${color.b}"/>`;
+      if(top) body+=`<rect x="${x}" y="${130-h}" width="${.74*dx}" height="${top}" fill="${color.p}" stroke="#fff" stroke-width="1.5"/>`;
+      if(j%Math.ceil(hist.length/11)===0)
+        body+=`<text x="${x+.37*dx}" y="152" font-size="14" text-anchor="middle" fill="${color.ink}">${j}</text>`;
+    }
+    return svg(w,160,"Norm counts. The upper portion with a white edge counts non-scalar actions.",body+line(12,130,w-9,130,color.ink))+
+      fine("Horizontal · norm. Height · number of actions, tallest "+peak+". Indigo base for scalars, plum cap with a white edge for the excess.");
+  }
+  function order(q) {
+    const t=Number(q.ot), n=q.on, cutoff=q.oc;
+    const sample=A.counts(t,n,cutoff), hist=sample.map(c=>c.length);
+    const {first,delta,excess}=A.readCounts(hist);
+    const windows=A.windows(R=>A.countAt(t,n,R)), last=windows.at(-1);
+    if(delta!==null) assert(delta===last[3],"Square and shell readings differ");
+    const report=delta===null?result("No positive excess in this window. Extend the count before drawing a conclusion.",false):
+      result(`First excess at ${first}. From ${hist[first]} remove ${hist[first]-excess[first]}, leaving ${excess[first]}. <b>Δ = ${delta}.</b>`)+
+      para("Open the helper’s count for this norm. Its pairs are "+sample[first].map(pair).join(", ")+".");
+    return split(histogram(hist,excess),report)+
+      sub("Read every count",table("Norm shells",["Norm","All","Scalars","Excess"],hist.map((v,i)=>[i,v,v-excess[i],[excess[i],i===first?"shade":""]])))+
+      head("Use total counts instead")+
+      table("Double the radius until one candidate remains",["R","Total w","Recovered k","Integers this round"],windows.map(([r,w,k,lo,hi])=>[r,w,k,hi===null?lo+" and up":lo===hi?String(lo):lo+" to "+hi]))+
+      para(`At R = ${last[0]} the total alone isolates Δ = ${last[3]}. This second reading has its own stopping rule, independent of the norm cutoff.`);
+  }
+  function level(q) {
+    const {first:a,second:b,last:D}=q;
+    const sep=A.separate(a,b);
+    let out=fine("Each cell tests the spectrum at the indicated D. ✓ means possible and × means impossible.");
+    for(const [name,m] of [["A",a],["B",b]]) {
+      const y=A.spectral(m,D);
+      const square=seq(m).find(x=>(x*x+D)%m===0);
+      out+=strip(name+" · "+m,seq(D).map(i=>A.spectral(m,i+1)!==null),1)+
+        para(name+" at "+D+". "+(y!==null?`Spectrum yes. ${y}² + ${D} = ${y*y+D} is divisible by ${4*m}. `:
+          (m?`Spectrum no after checking y from 0 through ${2*m-1}. `:"At zero level a positive D cannot give y² + D = 0. "))+
+          (square===undefined?`No square −${D}I. `:`Square −${D}I is possible at x = ${square}. `)+
+          (A.divides(m,D)?"A commutator also has that square.":"No commutator has that square."));
+    }
+    return out+result(sep===null ? `Everything at A occurs at B. ${b} divides ${a}, including the zero convention.` :
+      `<b>Inclusion fails.</b> D = ${sep} is the first yes at A and no at B. ${sep>D?"It lies beyond the displayed strip.":""}`,sep===null)+
+      fine("For positive m, (y + 2m)² and y² agree modulo 4m. Checking one period suffices. The full inclusion test uses divisibility even when the strip ends too soon.");
+  }
+const presets={
+    blue:{M:3,h:3,sx:0,sy:1,tx:-1,ty:0},
+    plum:{M:3,h:1,sx:0,sy:1,tx:-1,ty:0},
+    diagonal:{M:3,h:3,sx:1,sy:1,tx:-1,ty:0},
+    six:{M:6,h:2,sx:1,sy:-1,tx:3,ty:15},
+    mark:{z:"acc",left:"c",right:"b"}, extra:{z:"acc",left:"co",right:"b"},
+    up:{z:"c",left:"cb",right:"b"}, zero:{z:"o",left:"a",right:"a"},
+    triple:{sheet:"five",trace:0,norm:3,correction:"auto"},
+    short:{sheet:"five",trace:0,norm:3,correction:"custom",spare:4},
+    one:{sheet:"five",trace:0,norm:1,correction:"auto"},
+    other:{sheet:"ladder",lev:5,trace:0,norm:1,correction:"auto"},
+    split:{sheet:"ladder",lev:0,trace:1,norm:0,correction:"auto"},
+    neg:{names:"7",boxpile:"BD",factor:"AD",other:"AD"},
+    pos:{names:"7",boxpile:"D",factor:"AD",other:"AD"},
+    nil:{names:"7",boxpile:"X",factor:"AD",other:"AD"},
+    badbox:{names:"5",boxpile:"c",factor:"acc",other:"acc"},
+    goodbox:{names:"5",boxpile:"ababab",factor:"acc",other:"acc"},
+    b:{m:3,a:0,b:-3,c:3,d:0,x:0,y:1},p:{m:3,a:0,b:-1,c:9,d:0,x:0,y:1},
+    v:{m:3,a:-9,b:-2,c:45,d:9,x:0,y:1},
+    swap:{m:1,a:0,b:-2,c:1,d:1,x:1,y:0},
+    gcd:{m:3,a:1,b:-2,c:3,d:-1,x:0,y:1},
+    flat:{m:1,a:0,b:-1,c:0,d:0,x:0,y:1},
+    four:{pm:3,pt:0,pn:9,ph:3},higher:{pm:1,pt:0,pn:4,ph:4},ties:{pm:8,pt:0,pn:15,ph:3},
+    skip:{pm:4,pt:0,pn:4,ph:3},none:{pm:3,pt:0,pn:9,ph:1},
+    absent:{pm:3,pt:0,pn:1,ph:3},
+    gauss:{ot:"0",on:1,oc:6},eisen:{ot:"1",on:1,oc:6},long:{ot:"1",on:21,oc:12},
+    pair:{first:1,second:2,last:3},include:{first:6,second:2,last:14},
+    late:{first:1,second:2,last:2},zeroLevel:{first:0,second:5,last:20}
+  };
+  const panels=Object.fromEntries(each("[data-desk]").map(e=>[e.dataset.desk,e]));
+  const views={board,trays,move,box,starts,hidden,price,order,level};
+  const books={},groups=Object.keys(panels);
+  const fields=g=>each("input,select,textarea",panels[g]);
+  const values=g=>Object.fromEntries(fields(g).map(x=>[x.id,x.value]));
+  function setFields(g,data) {
+    for(const x of fields(g)) if(Object.hasOwn(data,x.id)) x.value=data[x.id];
+  }
+  function read(g) {
+    const out=values(g);
+    for(const x of fields(g)) {
+      if(x.type!=="number"||x.disabled) continue;
+      const a=x.valueAsNumber;
+      const label=x.labels[0].firstChild.textContent.trim();
+      require(Number.isSafeInteger(a)&&a>=Number(x.min)&&a<=Number(x.max),
+        label+" needs a whole number from "+num(x.min)+" to "+num(x.max)+". This is a calculator limit.");
+      out[x.id]=a;
+    }
+    return out;
+  }
+  function prepareControls(g) {
+    if(g==="move") {
+      byId("lev").disabled=byId("sheet").value!=="ladder";
+      byId("spare").disabled=byId("correction").value!=="custom";
+      panels.move.querySelector(".own").hidden=byId("sheet").value!=="own";
+    }
+  }
+  function prediction(pick) {
+    if(!pick) return "Choose a board to see which columns your arrows can reach.";
+    return (pick==="p"?"Correct. ":"Try the horizontal step again. ")+
+      "Only P reaches the ring. On B every horizontal trip is a multiple of three, even when you walk backwards. On P take the new arrow once.";
+  }
+  function paint(g) {
+    const book=books[g], s=book.state, panel=panels[g], output=byId("out-"+g);
+    prepareControls(g);
+    if(g==="bet") {
+      for(const button of each("[data-pick]",panel))
+        button.setAttribute("aria-pressed",String(button.dataset.pick===s.pick));
+      output.textContent=prediction(s.pick);
+    } else {
+      const active=each("details",output).filter(x=>x.open).map(x=>x.querySelector("summary").textContent);
+      try {
+        const v=read(g);
+        output.innerHTML=views[g](v,s);
+        for(const details of each("details",output)) details.open=active.includes(details.querySelector("summary").textContent);
+        for(const button of each("[data-set]",panel)) {
+          const entries=Object.entries(presets[button.dataset.set]);
+          button.setAttribute("aria-pressed",String(entries.every(([k,x])=>x===v[k])));
+        }
+      } catch(err) {
+        if(!(err instanceof A.InputError)) throw err;
+        output.replaceChildren();
+        const p=document.createElement("p");p.className="error";p.textContent=err.message;
+        output.append(p);
+        for(const button of each("[data-set]",panel)) button.setAttribute("aria-pressed","false");
+      }
+    }
+    if(g==="hidden") {
+      for(const x of each("[data-secret]",panel))
+        x.setAttribute("aria-pressed",String(x.dataset.secret===s.choice));
+      for(const x of each("[data-vote]",panel))
+        x.setAttribute("aria-pressed",String(x.dataset.vote===s.vote));
+      for(const x of each("[data-ask],[data-vote]",panel)) x.disabled=!!output.querySelector(".error");
+    }
+    for(const x of each("[data-history]",panel)) {
+      x.disabled=x.dataset.history==="undo"?!book.past.length:x.dataset.history==="redo"?!book.future.length:false;
+    }
+  }
+  function snapshot(g) {return JSON.stringify([values(g),books[g].state]);}
+  function restore(g,value) {
+    const [inputs,state]=JSON.parse(value);
+    setFields(g,inputs);
+    books[g].state=state;
+  }
+  function save(g) {
+    const book=books[g], next=snapshot(g);
+    if(book.current!==next) {
+      book.past.push(book.current);
+      if(book.past.length>50) book.past.shift();
+      book.current=next;
+      book.future=[];
+    }
+    paint(g);
+  }
+  function historyStep(g,action) {
+    const book=books[g];
+    if(action==="reset") {restore(g,book.initial);save(g);return;}
+    const [from,to]=action==="undo"?[book.past,book.future]:[book.future,book.past];
+    if(!from.length) return;
+    to.push(book.current);
+    book.current=from.pop();
+    restore(g,book.current);
+    paint(g);
+  }
+  function deal(key) {
+    if(key!=="new") setFields("hidden",{cap:3,shift:0,scale:2});
+    const h=byId("cap").valueAsNumber;
+    let choice=key;
+    if(key==="new") {
+      choice=Number.isInteger(h)&&h>0&&h<=9 ? Math.floor(Math.random()*A.species(3,0,9,h).length):null;
+    }
+    books.hidden.state={choice,replies:[],vote:null};
+  }
+  function ask(mode) {
+    const {cap:H,shift,scale}=read("hidden"), state=books.hidden.state;
+    const answer=A.dealer(H,state.choice);
+    const pay=(r,k)=>state.replies.push([r,k,answer(r,k)]);
+    if(mode==="now") pay(shift,scale);
+    else if(mode==="shift") {
+      setFields("hidden",{shift:3,scale:2});
+      pay(3,2);
+    } else if(mode==="keys") {
+      for (const [p,r] of A.price(3,0,9,H).groups[0].keys) pay(r,p);
+    } else {
+      const rows=A.deduction(H,state.replies).cells;
+      for(const [i,row] of rows.entries()) for(const [r,v] of row.entries())
+        if(v===undefined) pay(r,i+1);
+    }
+  }
+  function input(e) {
+    const x=e.target;
+    if(!x.matches("input,select,textarea")) return;
+    const g=x.closest("[data-desk]").dataset.desk;
+    if(x.id==="cap") deal("new");
+    if(x.id==="names") setFields("box",x.value==="7"?presets.neg:presets.goodbox);
+    if(g==="price") books.price.state.omit=null;
+    save(g);
+  }
+  function click(e) {
+    const btn=e.target.closest("button");
+    if(!btn||btn.disabled) return;
+    if(btn.matches(".rail .reset")) {
+      for(const g of groups) historyStep(g,"reset");
+      return;
+    }
+    const panel=btn.closest("[data-desk]");
+    if(!panel) return;
+    const g=panel.dataset.desk, x=btn.dataset, s=books[g].state;
+    if(x.history) { historyStep(g,x.history); return; }
+    if(x.pick) s.pick=x.pick;
+    if(x.set) {
+      setFields(g,presets[x.set]);
+      if(g==="price") s.omit=null;
+    }
+    if(x.change) {
+      const [id,by]=x.change.split(":");
+      const item=byId(id);
+      if(Number.isFinite(item.valueAsNumber)) item.value=String(item.valueAsNumber+Number(by));
+    }
+    if(x.operation==="extend") byId("oc").value=byId("on").value;
+    if(x.secret) deal(x.secret);
+    if(x.ask) ask(x.ask);
+    if(x.vote) s.vote=x.vote;
+    if(x.omit) s.omit=x.omit;
+    save(g);
+    if(x.omit) panel.querySelector(`button[data-omit="${x.omit}"]`)?.focus({preventScroll:true});
+  }
+  // Section links use the browser's history. Undo/Redo stays with its own
+  // experiment. Save a single snapshot on departure for file viewers which
+  // rebuild the document, then restore controls and calculations together.
+  function leave() {
+    try {history.replaceState({books},"");} catch { /* The browser may forbid file history writes. */ }
+  }
+  function arrive(event) {
+    const back=event.persisted||performance.getEntriesByType("navigation")[0]?.type==="back_forward";
+    const restored=history.state?.books;
+    if(back&&restored&&groups.every(g=>restored[g]?.initial===books[g].initial))
+      Object.assign(books,restored);
+    requestAnimationFrame(sync);
+  }
+  function sync() {
+    for(const g of groups) {
+      restore(g,books[g].current);
+      paint(g);
+    }
+  }
+  const fallback=byId("out-bet").textContent;
+  try {
+    for(const g of groups) {
+      const panel=panels[g];
+      const state=g==="hidden"?{choice:"A",replies:[],vote:null}:{};
+      books[g]={past:[],future:[],state};
+      const tools=panel.querySelector(".undo");
+      tools.innerHTML='<button data-history="undo">↶ Undo</button><button data-history="redo">↷ Redo</button><button data-history="reset">Reset</button>';
+      books[g].current=books[g].initial=snapshot(g);
+      paint(g);
+    }
+    assert(!document.querySelector(".error"),"A starting calculation is invalid");
+    document.addEventListener("input",input);
+    document.addEventListener("click",click);
+    addEventListener("pagehide",leave);
+    addEventListener("pageshow",arrive);
+    addEventListener("popstate",()=>requestAnimationFrame(sync));
+    document.documentElement.classList.add("ready");
+  } catch(error) {
+    byId("out-bet").textContent=fallback;
+    console.error("Using the worked examples.",error);
+  }
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

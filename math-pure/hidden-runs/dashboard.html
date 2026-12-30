@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2QpfwydMADy0dio+nRxJ4fueKTzRap2qYQfZf2Z5Erg=' 'sha256-8QJiyX7M7Lk6bgvC//H6BvC32kVUuNUK9IiEId+G54k='; style-src 'sha256-zrQ2B1S2VD8tw32OCPtKyM+pS6i7PR1TOZjxQQg2KTc='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2QpfwydMADy0dio+nRxJ4fueKTzRap2qYQfZf2Z5Erg=' 'sha256-8QJiyX7M7Lk6bgvC//H6BvC32kVUuNUK9IiEId+G54k='; style-src 'sha256-TyOGOrXYoG9Lq7f65LHo/Auu1g83/Fd5BU6lDpkwb4w='; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
 <title>Can Three Dates Reveal What Every Pair Misses? · Reader Lab</title>
 <style>*{box-sizing:border-box}
@@ -312,6 +312,23 @@ a{color:inherit}
 @media screen {
   ::selection{color:#231f36;background:#ded4f7}
   :focus-visible{outline-color:#55369e}
+  /* Align the controls in each wrapped row, leaving labels above the fields. */
+  main.frame :is(button, select, input:not([type]), input[type=text], input[type=number]) {
+    box-sizing:border-box;
+    min-height:44px;
+  }
+  main.frame select:not([multiple],[size]) {
+    height:44px;
+    padding-block:0;
+  }
+  :where(main .presets) {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  main .live:has(> label > :is(select, input)):has(> button) {
+    align-items:flex-end;
+  }
   input,select,button,progress{accent-color:#55369e}
   input[type=range]{accent-color:#55369e;cursor:pointer}
   input[type=range]::-webkit-slider-thumb{accent-color:#55369e}

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Can One Piece Reach the Whole Grid? · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#55369e"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#8a365c"/><path d="M20 3v34" stroke="#55369e"/></g><circle cx="34" cy="10" r="3.4" fill="#8a365c"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="arithmetic-laws-companion.pdf">Companion <span>PDF</span></a>
+   <a href="arithmetic-laws.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Two boards"><span aria-hidden="true">01</span><b>Two boards</b></a>
+ <a href="#trays" title="Two trays"><span aria-hidden="true">02</span><b>Two trays</b></a>
+ <a href="#move" title="Make a move"><span aria-hidden="true">03</span><b>Make a move</b></a>
+ <a href="#box" title="The empty box"><span aria-hidden="true">04</span><b>The empty box</b></a>
+ <a href="#starts" title="Any start?"><span aria-hidden="true">05</span><b>Any start?</b></a>
+ <a href="#hidden" title="Hidden move"><span aria-hidden="true">06</span><b>Hidden move</b></a>
+ <a href="#price" title="Fewest questions"><span aria-hidden="true">07</span><b>Fewest questions</b></a>
+ <a href="#order" title="Read an order"><span aria-hidden="true">08</span><b>Read an order</b></a>
+ <a href="#level" title="Which level?"><span aria-hidden="true">09</span><b>Which level?</b></a>
+ <a href="#map" title="Find the argument"><span aria-hidden="true">10</span><b>Find the argument</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section tabindex="-1" id="question" aria-labelledby="title-question">
+<div class="lab-opening">
+ <div class="opening-copy">
+  <p class="kicker">01 · Two boards</p>
+  <h1 id="title-question">Can you reach the dot one step left?</h1>
+  <p class="standfirst">Start at O on squared paper. You have an arrow pointing one step up. A friend gives you a second arrow. On board B it goes three steps left. On board P it goes one step left.</p>
+  <p class="guide-note">Join as many copies of the two arrows as you like. You can reverse either arrow. You must use whole copies and stay on one board. On which board can you reach the missing dot?</p>
+  <div class="paths-in"><a href="#new-bet">Change the start</a><a href="#trays">Make the arrows from cards</a></div>
+ </div>
+ <div class="first-instrument" data-desk="bet" role="group" aria-label="Predict a reachable dot">
+  <p class="cap">One step left of O</p>
+  <div class="live choices">
+   <button data-pick="b">B only</button><button data-pick="p">P only</button><button data-pick="both">Both</button><button data-pick="neither">Neither</button>
+  </div>
+  <div class="before-bet live">
+   <svg viewBox="0 0 456 198" role="img" aria-label="The upward step from O. A ring marks the target. The two horizontal arrows are shown separately below.">
+    <path stroke="#c6bcdc" fill="none" d="M48 24H408M48 67H408M48 110H408M99 14V118M142 14V118M185 14V118M228 14V118M271 14V118M314 14V118M357 14V118"/>
+    <path d="M271 67V24l-6 10m6-10l6 10" stroke="#55369e" stroke-width="3" fill="none"/>
+    <circle cx="271" cy="67" r="4" fill="#55369e"/><circle cx="228" cy="67" r="10" fill="none" stroke="#231f36" stroke-width="2"/>
+    <g font-size="17" fill="#231f36"><text x="281" y="34">start</text><text x="282" y="87">O</text><text x="146" y="72">target</text></g>
+    <path d="M271 143H142l10-6m-10 6l10 6" fill="none" stroke="#55369e" stroke-width="3"/>
+    <path d="M271 177H228l10-6m-10 6l10 6" fill="none" stroke="#8a365c" stroke-width="3"/>
+    <circle cx="271" cy="143" r="5" fill="#55369e"/><rect x="266" y="172" width="10" height="10" fill="#8a365c"/>
+    <g font-size="17" font-weight="600"><text x="292" y="149" fill="#55369e">B · 3 left</text><text x="292" y="183" fill="#8a365c">P · 1 left</text></g>
+   </svg>
+  </div>
+  <div class="after-bet">
+   <div class="wide-pair">BOARD_PAIR</div>
+   <div class="tall-pair">BOARD_STACK</div>
+   <p class="hint">The ring marks your target. Indigo circles and plum squares show reachable dots. The start is e. Its image is Te.</p>
+  </div>
+  <p id="out-bet" aria-live="polite">Only P. On B every horizontal trip is a multiple of three, even if you walk backwards. On P take the new arrow once.</p>
+  <div class="live undo"></div>
+ </div>
+</div>
+<p class="paper-route"><a href="arithmetic-laws.pdf">Arithmetic Laws Carried by the Same Splitting Rules</a> <a href="arithmetic-laws-companion.pdf">Can One Piece Reach the Whole Grid?</a></p>
+<div class="two">
+ <div>
+  <h3>Why the bet matters</h3>
+  <p>A move T turns each start into its second arrow. It respects joining and reversing. B turns a right step into three steps up. P turns it into nine. So B sends the upward step three left, then nine down. P sends it one left, then nine down. Check a right step too.</p>
+  <p>Knowing the double move leaves the bet open. In B a whole number of copies of the second arrow moves you a multiple of three columns. In P you can go one left, and from there reach every dot. The same five rules for opening cards allow both moves.</p>
+ </div>
+ <div>
+  <h3>From a walk to a product</h3>
+  <p>In P the dot (−1, 2) takes two starts and one moved start. Use that recipe on (1, 0) and you get two right plus nine up. That is their product. It works for every pair because every dot has just one recipe. The chosen start acts as one.</p>
+  <p>In B, from this start, even the dot (1, 0) has no recipe. A missing recipe for one move leaves open what other multiplications the cards allow. That is the question in <a href="#box">The empty box</a>.</p>
+ </div>
+</div>
+<h3 id="new-bet">Try your own start</h3>
+<p>A pair gives steps right and up. Negative means the reverse. Choose a level M and a jump h dividing M. Write p = M/h. One upward step turns h left and one right step turns hp² up. This makes the double move M² reversed copies. For B and P use M = 3.</p>
+<p><b>Predict first.</b> Does a diagonal start help B? On a fresh board try M = 6 and h = 2 with start (1, −1). Decide whether the target (3, 15) is reachable. Then raise the target by two.</p>
+<div class="desk live" id="desk-board" data-desk="board">
+  <div class="choices"><button data-set="blue">B · Indigo</button><button data-set="plum">P · Plum</button><button data-set="diagonal">B · Diagonal</button><button data-set="six">Level six</button><button data-change="ty:2">Raise by two</button></div>
+  <div class="fields"><label>Level M<input id="M" type="number" step="1" min="1" max="12" value="3"></label>
+   <label>Jump h<input id="h" type="number" step="1" min="1" max="12" value="3"></label>
+   <label>Start x<input id="sx" type="number" step="1" min="-12" max="12" value="0"></label>
+   <label>Start y<input id="sy" type="number" step="1" min="-12" max="12" value="1"></label>
+   <label>Target X<input id="tx" type="number" step="1" min="-60" max="60" value="-1"></label>
+   <label>Target Y<input id="ty" type="number" step="1" min="-60" max="60" value="0"></label></div>
+  <div class="readout" id="out-board" aria-live="polite" aria-atomic="true"></div>
+  <div class="undo"></div>
+ </div>
+<p class="hand"><b>On paper.</b> For the new bet the second arrow is (2, 18). Copies r and s would have to give r + 2s = 3 and −r + 18s = 15. Adding gives 20s = 18, impossible. Raise the target to (3, 17). Now r = s = 1 works.</p>
+<p>At start (x, y) the two arrows enclose a tile of area h((px)² + y²). Every nonzero start costs at least h, and one step up attains h. Only area one fills the grid. This family can run on our five cards exactly when 3 divides hp². The level of a sheet below measures the spacing of marked rows. It can differ from M.</p>
+<p class="route"><a href="arithmetic-laws.pdf#page=13">Why area counts</a> · <a href="arithmetic-laws-companion.pdf#page=2">Try a new start</a> · <a href="src/python/readings.py">Inspect the calculation</a> · <a href="#starts">Leave the family</a></p>
+</section>
+<section tabindex="-1" id="trays" aria-labelledby="title-trays">
+<p class="kicker">02 · Two trays</p>
+<h2 id="title-trays">Can you mark one step up?</h2>
+<p>Put these five trades on a card. Each letter opens into its printed pair. You can also fold a pair back. A pile has at least one letter. The order of the letters does not matter. A <b>class</b> consists of all the piles you can reach by trades.</p>
+<div class="trade-strip" aria-label="The five trades"><span>a ⇄ ao</span><span>b ⇄ bo</span><span>c ⇄ co</span><span>o ⇄ af</span><span>f ⇄ bc</span></div>
+<div class="two">
+ <div>
+  <h3>The grid is a record of trades</h3>
+  <p>Joining o changes no class. Even o can absorb an o by first opening into af. The triple abc folds to o. The two free directions are a step up e = c and a step right u = b − c. The minus records opposite trays. On these rules ab is the opposite of c, so no negative card is required.</p>
+  <p>Read each letter as (right, up) and add. The two coordinates agree exactly when two piles are connected by trades. This last fact uses the comparison proved in <em>Splitting and Observation: The Rules of Splitting, Observation and Counting</em>.</p>
+  <table><caption>Values in the grid</caption><thead><tr><th>Card</th><th>a</th><th>b</th><th>c</th><th>o</th><th>f</th></tr></thead><tbody><tr><th>Right</th><td>−1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><th>Up</th><td>−2</td><td>1</td><td>1</td><td>0</td><td>2</td></tr></tbody></table>
+ </div>
+ <div>
+  <h3>Two different checks</h3>
+  <p>Can a given pile Z be written as the difference of two trays X and Y whose difference stays fixed when all cards open? Call its dot <b>marked</b> when the answer is yes.</p>
+  <ol><li>Trade Z joined to Y into X.</li><li>Compare opened X plus closed Y with closed X plus opened Y. Count every actual letter. Trades are forbidden in this check.</li></ol>
+  <p>Begin with acc, c and b. Fold abc to o and absorb it in the remaining c. Then compare co + b with c + bo. Each side contains exactly bco. Predict what happens if you put an extra o in X alone.</p>
+ </div>
+</div>
+<div class="desk live" id="desk-trays" data-desk="trays">
+  <div class="choices"><button data-set="mark">One left</button><button data-set="extra">Add o to X</button><button data-set="up">One up</button><button data-set="zero">Neutral pile</button></div>
+   <p class="hint">Free input · Use 1 to 48 letters per pile from a, b, c, o, f. Spaces may separate cards.</p>
+   <div class="fields piles"><label>Pile Z<input id="z" type="text" spellcheck="false" autocomplete="off" value="acc"></label>
+   <label>Tray X<input id="left" type="text" spellcheck="false" autocomplete="off" value="c"></label>
+   <label>Tray Y<input id="right" type="text" spellcheck="false" autocomplete="off" value="b"></label></div>
+  <div class="readout" id="out-trays" aria-live="polite" aria-atomic="true"></div>
+  <div class="undo"></div>
+ </div>
+<p class="hand"><b>When one trial fails.</b> The extra o passes the trade check, but it opens into af. The second check now has abcof on the left and bcoo on the right. The earlier trays still mark acc.</p>
+<p>For a test of <em>all</em> trays, compare the change in the a counts. It forces the two o counts to agree. Comparing b forces equal f counts. Comparing o forces equal totals of a, b, c. Their heights −2, 1, 1 all agree modulo three. Thus any stationary difference has height divisible by three. Conversely U = b − c gives one right, V = 2c − a − b gives three up, and both differences stay fixed. You can add them, reverse them and pad both trays with the same card. This marks every dot on every third row. The spacing is the <b>level</b> m = 3.</p>
+<p class="route"><a href="arithmetic-laws.pdf#page=4">The two comparisons</a> · <a href="arithmetic-laws-companion.pdf#page=4">Work with cards</a> · <a href="src/python/from_sheet.py">Inspect the calculation</a></p>
+</section>
+<section tabindex="-1" id="move" aria-labelledby="title-move">
+<p class="kicker">03 · Make a move</p>
+<h2 id="title-move">How can a useless pile save the move?</h2>
+<p>A move replaces each name with a nonempty pile. It is <b>strict</b> if one list works on every input and opening before replacing always gives exactly the same cards as opening afterwards. On classes the action can then be written as a two by two matrix T. Its columns are the new right and up arrows.</p>
+<p>Try to make two uses of the same move give three reversed copies of any input, up to trades. Then ask for one reversed copy. Predict which demand fails before writing a replacement list.</p>
+<div class="two">
+ <div><h3>Find the first possible arrow</h3>
+ <p>Write the two rows of the move as (a,b) and (c,d). The image of one step right is (a,c). It must be marked, so m divides c. To prescribe trace t = a+d and determinant n = ad−bc, try f(x) = x² − tx + n. Substitution gives f(a) = −bc, a multiple of m. Conversely take the first root x to make the rows (x, −1), (f(x), t − x). For a square −D times the identity take t = 0 and n = D.</p></div>
+ <div><h3>Pay off all the negative counts</h3>
+ <p>Write a signed list first. For the five names in order a,b,c,o,f the neutral pile H = (2,1,1,2,1) opens to two copies of itself. Add k copies of H to each output. On opening first we use two corrections. On opening last the one correction doubles. Both the literal test and the classes survive.</p></div>
+</div>
+<div class="desk live" id="desk-move" data-desk="move">
+  <div class="choices"><button data-set="triple">Three reversed</button><button data-set="short">Try four piles</button><button data-set="one">One reversed</button><button data-set="other">Change to level five</button><button data-set="split">Zero level</button></div>
+  <p class="hint">Free input · Five names have fixed level three. The second sheet uses a chain of length m, from zero through eight. Try your own trace and determinant. Choose My sheet to edit the rules. The primer below explains the chain.</p>
+  <div class="fields"><label>Rules<select id="sheet"><option value="five">Five names</option><option value="ladder">Chain</option><option value="own">My sheet</option></select></label>
+   <label>Chain m<input id="lev" type="number" step="1" min="0" max="8" value="5"></label>
+   <label>Trace t<input id="trace" type="number" step="1" min="-12" max="12" value="0"></label>
+   <label>Determinant n<input id="norm" type="number" step="1" min="-50" max="50" value="3"></label>
+   <label>Correction<select id="correction"><option value="auto">First positive</option><option value="prior">One less</option><option value="custom">My k</option></select></label>
+   <label>My k<input id="spare" type="number" step="1" min="0" max="500" value="4"></label></div>
+  <div class="own" hidden>
+   <p class="hint">From one to twelve names. Each name is a single letter. Give all rules, a pile for the unit e and a pile for the second basis member w. Spaces may separate cards. Use up to 48 letters per pile. The marked direction is checked here. Try interchanging the two piles.</p>
+   <label>Child list<textarea id="rules" rows="2" spellcheck="false">a=ao,b=bo,c=co,o=af,f=bc</textarea></label>
+   <div class="fields piles"><label>Unit e<input id="unit" type="text" spellcheck="false" autocomplete="off" value="c"></label>
+   <label>Second w<input id="basis" type="text" spellcheck="false" autocomplete="off" value="acc"></label></div>
+  </div>
+  <div class="readout" id="out-move" aria-live="polite" aria-atomic="true"></div>
+  <div class="undo"></div>
+ </div>
+<p class="hand"><b>Check a column.</b> On the five letters f(0) = 3 works. Replace a by the signed tally (1, 3, −4, 0, 0). Four copies of H leave a zero in the c row. Five give (11, 8, 1, 10, 5). It opens to (21, 13, 6, 20, 10), exactly the a and o outputs joined. We ask for every entry positive in this construction. A zero by itself would still be allowed in a nonempty replacement pile.</p>
+<p>For one reversed copy f(x) = x² + 1 has remainders 1, 2, 2. This excludes every list on these five names. At level five the first root is 2. The quarter turn is then multiplication by w − 2e, where w is a step left.</p>
+<details><summary>How the chain and the signed list work</summary>
+<p>In the chain use A ⇄ AX, B ⇄ BX, C ⇄ CY, D ⇄ DY, X ⇄ AC, Y ⇄ BDₘ and Dⱼ ⇄ DDⱼ₋₁ for j = 1,…,m, with D₀ = D. Take e = D and w = AD. The stationary differences U = C − D and V = A − B + C − D give one right and m up. The proof of the level also excludes intermediate heights. At m = 0 only height zero is marked. Divisibility by zero means equality to zero.</p>
+<p>For rows (a,b), (c,d), send a letter at (x,y) to d copies of itself plus ((a−d)x + by)U + jxV, where j = c/m for positive m and j = 0 at zero. The extra terms stay fixed on opening and their coefficients respect trades. The resulting class is exactly T(x,y). The chain uses a neutral pile with 2ᵐ of each original letter and 2ʲ⁻¹ of Dⱼ.</p>
+<p>Choose <b>My sheet</b> to try a new binary example. For a larger sheet use <a href="src/python/from_sheet.py">the child-list procedure</a>. It checks the graph, eliminates the relations and tests the two basis piles and the mark before it builds a list.</p></details>
+<p class="route"><a href="arithmetic-laws.pdf#page=8">Construct the replacements</a> · <a href="arithmetic-laws-companion.pdf#page=5">Repair a tally</a> · <a href="src/python/sheets.py">Inspect the calculation</a> · <a href="arithmetic-laws.pdf#page=10">Proof for the chain</a></p>
+</section>
+<section tabindex="-1" id="box" aria-labelledby="title-box">
+<p class="kicker">04 · The empty box</p>
+<h2 id="title-box">How many products fit the same rules?</h2>
+<p>Fix the upward step e as the unit. Write w for one step left. The products ee, ew and we are already e, w and w. A <b>law</b> must let each fixed pile multiply all the others by a strict move, from either side. We may choose a replacement list separately for each multiplier. Can we put any pile we please into the last box?</p>
+<div class="two">
+ <div><table class="product"><caption>The multiplication table</caption><thead><tr><th>×</th><th>e</th><th>w</th></tr></thead><tbody><tr><th>e</th><td>e</td><td>w</td></tr><tr><th>w</th><td>w</td><td class="slot">?</td></tr></tbody></table></div>
+ <div><p>On five cards e = c and w = acc. On the seven below e = D and w = AD. Here X and Y have zero value, B undoes DD, and C − D is a step right. Both C − D and A − B are stationary. Their sum gives one step up. Every row is marked.</p></div>
+</div>
+<div class="trade-strip" aria-label="The seven trades"><span>A ⇄ AX</span><span>B ⇄ BX</span><span>C ⇄ CY</span><span>D ⇄ DY</span><span>X ⇄ AC</span><span>Y ⇄ BZ</span><span>Z ⇄ DD</span></div>
+<p><b>Predict first.</b> On the seven cards, put BD, D or X in the box. In which game can adding a dot to its image under multiplication by w erase a nonzero dot?</p>
+<div class="desk live" id="desk-box" data-desk="box">
+  <div class="choices"><button data-set="neg">Seven · BD</button><button data-set="pos">Seven · D</button><button data-set="nil">Seven · X</button><button data-set="badbox">Five · c</button><button data-set="goodbox">Five · ababab</button></div>
+  <p class="hint">Free piles · Keep the case of the letters. Enter up to 48 letters per pile. Spaces may separate cards. Try the same factors with different output piles.</p>
+  <div class="fields piles"><label>Rules<select id="names"><option value="7">Seven names</option><option value="5">Five names</option></select></label>
+   <label>Output Z<input id="boxpile" type="text" spellcheck="false" autocomplete="off" value="BD"></label>
+   <label>First factor<input id="factor" type="text" spellcheck="false" autocomplete="off" value="AD"></label>
+   <label>Second factor<input id="other" type="text" spellcheck="false" autocomplete="off" value="AD"></label></div>
+  <div class="readout" id="out-box" aria-live="polite" aria-atomic="true"></div>
+  <div class="undo"></div>
+ </div>
+<p class="hand"><b>On paper.</b> With w² = e the dot e − w is nonzero. Adding it to its image gives (e − w) + (w − e) = 0. With w² = −e the sum map has determinant 2. With w² = 0, subtracting the image undoes adding it. The three products remain distinct even after renaming all the classes. Over the rationals they give a field, a pair of copies of the rationals, and an algebra with a nonzero square-zero element.</p>
+<p><b>Why one entry settles it.</b> Since w is marked, multiplication by w must send it to another marked class z. Conversely write u = −w. Multiply x = (a,b) and y = (c,d) by expanding (au + be)(cu + de). This gives acz + (ad+bc)u + bd e. The height of the image of u is a times the height of z. A marked z therefore makes every multiplier strict by the preceding construction. The resulting law is associative, commutative and distributive. This classification uses two free coordinates, the chosen unit and a marked second basis member.</p>
+<p class="route"><a href="arithmetic-laws.pdf#page=5">All possible entries</a> · <a href="arithmetic-laws-companion.pdf#page=7">Three games</a> · <a href="src/python/sheets.py">Inspect the calculation</a> · <a href="arithmetic-laws.pdf#page=11">Compare the three laws</a></p>
+</section>
+<section tabindex="-1" id="starts" aria-labelledby="title-starts">
+<p class="kicker">05 · Any start?</p>
+<h2 id="title-starts">Could a different start win?</h2>
+<p>Someone hands you the <em>whole</em> matrix T with rows (a, b), (c, d). The sheet has marked heights divisible by m. Try e = (0, 1). If that fails, is the entire board lost? First compare B, P and V. Then try the example in which only changing the start saves you.</p>
+<div class="desk live" id="desk-starts" data-desk="starts">
+  <div class="choices"><button data-set="b">B · Indigo</button><button data-set="p">P · Plum</button><button data-set="v">V · Shifted</button><button data-set="swap">Change the start</button><button data-set="gcd">Coprime trap</button><button data-set="flat">Flat</button></div>
+  <p class="hint">Free input · Use level 0 to 24, entries between −60 and 60, start coordinates between −24 and 24. These limits keep the search small.</p>
+  <div class="fields"><label>Level m<input id="m" type="number" step="1" min="0" max="24" value="3"></label>
+   <label>Entry a<input id="a" type="number" step="1" min="-60" max="60" value="-9"></label>
+   <label>Entry b<input id="b" type="number" step="1" min="-60" max="60" value="-2"></label>
+   <label>Entry c<input id="c" type="number" step="1" min="-60" max="60" value="45"></label>
+   <label>Entry d<input id="d" type="number" step="1" min="-60" max="60" value="9"></label>
+   <label>Start x<input id="x" type="number" step="1" min="-24" max="24" value="0"></label>
+   <label>Start y<input id="y" type="number" step="1" min="-24" max="24" value="1"></label></div>
+  <div class="readout" id="out-starts" aria-live="polite" aria-atomic="true"></div>
+  <div class="undo"></div>
+ </div>
+<div class="two">
+ <div><h3>Why the search stops</h3>
+ <p>Keep T if m divides c. The signed tile area at (x,y) is Q = cx² + (d−a)xy − by². Area one in absolute value is decisive for a specified start. To search for the best, compute Δ = 4(ad−bc) − (a+d)². For Δ positive, set C to the smaller of |b| and |c|. An axis already gives C. Both Δx² ≤ 4|b|C and Δy² ≤ 4|c|C must hold to tie it or improve it. These bounds come from completing squares. Beyond that rectangle there is nothing to try.</p></div>
+ <div><h3>Where a shortcut breaks</h3>
+ <p>Use m = 3 and rows (1, −2), (3, −1). The coefficients 3, −2, 2 have no common divisor above one. Yet Δ = 20 and C = 2 give 20x² ≤ 16 and 20y² ≤ 24. Only (0, ±1) survive. Both give area two. A common divisor would have ruled out a win. Its absence proves too little.</p>
+ <p>At Δ ≤ 0 the selected start is still testable. The rectangle argument stops there. At positive Δ each winning v lets every dot have one recipe r v + s Tv. Run it on a second dot to multiply with unit v.</p></div>
+</div>
+<p class="route"><a href="arithmetic-laws.pdf#page=13">Transport and the bounds</a> · <a href="arithmetic-laws-companion.pdf#page=9">Design a board</a> · <a href="src/python/readings.py">Inspect the calculation</a> · <a href="arithmetic-laws.pdf#page=13">Independent descent</a></p>
+</section>
+<section tabindex="-1" id="hidden" aria-labelledby="title-hidden">
+<p class="kicker">06 · Hidden move</p>
+<h2 id="title-hidden">What can you learn from a single output?</h2>
+<p>Return to the five names, so m = 3. A friend fixes a strict move T whose square gives nine reversed copies. Its upward output lies at most H columns from the vertical axis. You cannot look at the arrows. Can the upward step e reach every dot with this move?</p>
+<div class="two">
+ <div><h3>The free reading</h3><p>You know the determinant of rI + sT for any labels r,s. This is the area change for r copies of an input plus s copies of its image. It is always r² + 9s² here. It even agrees for B, P and V, whose best tile areas are 3, 1 and 2. The readings at (0,1) and (1,1) give 9 and 10. From these recover n = 9 and t = 10 − 1 − 9 = 0.</p></div>
+ <div><h3>A paid question</h3><p>Take r upward steps away from the image of e. Can the rest be made from k copies of one marked dot? You get one yes or no. Try (r,k) = (0,2), then (3,2). Predict whether the second answer can change. Each question uses the same hidden move. Asking it again costs again.</p></div>
+</div>
+<div class="desk live" id="desk-hidden" data-desk="hidden">
+  <p class="hint">Guided deals A and B at H = 3, or deal a fresh secret at your chosen bound. Changing H starts a new deal. Only the public data and replies go into the deductions.</p>
+  <div class="choices"><button data-secret="A">Deal A</button><button data-secret="B">Deal B</button><button data-secret="new">Fresh secret</button></div>
+  <div class="fields"><label>Bound H<input id="cap" type="number" step="1" min="1" max="9" value="3"></label>
+   <label>Shift r<input id="shift" type="number" step="1" min="-90" max="90" value="0"></label>
+   <label>Scale k<input id="scale" type="number" step="1" min="1" max="18" value="2"></label></div>
+  <div class="choices"><button class="primary" data-ask="now">Ask once</button><button data-ask="shift">Ask (3, 2)</button><button data-ask="keys">Ask the prime list</button><button data-ask="all">Fill missing cells</button></div>
+  <div class="choices"><span>My prediction</span><button data-vote="wins">e wins</button><button data-vote="loses">e loses</button></div>
+  <div class="readout" id="out-hidden" aria-live="polite" aria-atomic="true"></div>
+  <div class="undo"></div>
+ </div>
+<p class="hand"><b>Face up, on paper.</b> For an output (b,d) the question passes just when k divides b and 3k divides d−r. With (−2,9), no marked half exists until we subtract three upward steps. Now (−2,6) is twice (−1,3). With (−1,0) there is no half at any shift. So a single shift separates moves that even agree on every unshifted divisibility test.</p>
+<div class="two">
+ <div><h3>Get an equivalent move</h3>
+ <p>For each k up to H ask all shifts from 0 through 3k−1. A row contains a yes exactly if k divides |b|. The last successful row gives β = |b|. Its unique yes gives ρ, the remainder of d modulo 3β. For the face-up example at H = 3 the three rows give 0, 3 and no shift. The matrix with rows (−3,2), (−9,3) makes exactly those replies. We learned the remainder 3. The original height could be 9.</p></div>
+ <div><h3>What stays hidden</h3>
+ <p>For general positive m and Δ, replace 3 by m and keep t,n. The four numbers t,n,β,ρ determine the action up to invertible strict changes of coordinates fixing e. Requiring an ordinary dot instead of a marked one changes the modulus to β. Without a bound H, no deterministic strategy that always stops can settle the bet, even with the base remainder d modulo m supplied.</p>
+ <p>The dealer is simulated locally. A fresh deal chooses among possible reply patterns. You are playing against the replies alone. This exercise uses the five-name sheet throughout.</p></div>
+</div>
+<p class="route"><a href="arithmetic-laws.pdf#page=15">Recover the action</a> · <a href="arithmetic-laws-companion.pdf#page=8">Play a round</a> · <a href="src/python/pricing.py">Inspect the calculation</a> · <a href="arithmetic-laws.pdf#page=16">No size bound</a></p>
+</section>
+<section tabindex="-1" id="price" aria-labelledby="title-price">
+<p class="kicker">07 · Fewest questions</p>
+<h2 id="title-price">Do you really need eighteen questions?</h2>
+<p>With m = 3 and H = 3 the full table has 3 + 6 + 9 cells. You only want to decide whether e generates. Try crossing out rows. At k = 2, for example, could both shifts 0 and 3 matter?</p>
+<p>Keep m, t, n and H public. Require positive m and H, 4n − t² &gt; 0 and at least one possible residue s, meaning m divides s² − ts + n. The observer must succeed on <em>every</em> strict T with these data and |b| ≤ H. The only charge is for the shifted yes-or-no questions. We seek the smallest possible worst bill, even among deterministic strategies that use earlier replies.</p>
+<div class="desk live" id="desk-price" data-desk="price">
+  <div class="choices"><button data-set="four">Four questions</button><button data-set="higher">Bound four</button><button data-set="ties">Tied lists</button><button data-set="skip">A free residue</button><button data-set="none">No primes</button><button data-set="absent">Empty promise</button></div>
+  <p class="hint">Free input · Positive m and H through 16. Compare the bills when the remainder s of d modulo m is supplied and when it is withheld. Select any listed question below to test the cost of omitting it.</p>
+  <div class="fields"><label>Level m<input id="pm" type="number" step="1" min="1" max="16" value="3"></label>
+   <label>Trace t<input id="pt" type="number" step="1" min="-16" max="16" value="0"></label>
+   <label>Determinant n<input id="pn" type="number" step="1" min="-10" max="100" value="9"></label>
+   <label>Bound H<input id="ph" type="number" step="1" min="1" max="16" value="3"></label></div>
+  <div class="readout" id="out-price" aria-live="polite" aria-atomic="true"></div>
+  <div class="undo"></div>
+ </div>
+<div class="two">
+ <div><h3>One rival for each question</h3>
+ <p>Write f(x) = x² − tx + n. Keep only residues s with m dividing f(s). Given s, list every prime p ≤ H and shift r = s + mj, 0 ≤ j &lt; p, with mp dividing f(r). Ask at (r,p). Any yes rules out e. If |b| exceeds one, a prime divisor supplies a yes. All no answers therefore suffice.</p>
+ <p>For m = 3, t = 0, n = 9, H = 3, only s = 0 occurs. For p = 2 check 9 and 18 for divisibility by 6. Only shift 3 works. For p = 3 all three shifts work. Skipping (6,3) lets the rows (−6,3), (−15,6) mimic a winner unless the same question is asked at a shift congruent to 6 modulo 9.</p></div>
+ <div><h3>When s is withheld</h3>
+ <p>Use only nonempty lists. Test their residues in decreasing order of list length, smaller residue first in a tie. Ask at scale one with that residue as shift. On yes, use its list. On no, pass to the next. At the last list skip the residue test. An input with an empty list answers no throughout the prime tests and wins.</p>
+ <p>Why pay for the early tests? Possible winners say no to every prime question. Until a scale-one yes, each distinct residue question can exclude only one of them. Delaying a long list can therefore cost more. With lengths 3,1,1,3 try the order 3,3,1,1. The four worst paths cost 4,5,4,4. No strategy can avoid the bill of five.</p></div>
+</div>
+<p class="hand"><b>What else can four answers tell us?</b> When s is given and H ≤ 3, a yes at a prime scale gives the entire size β. The shift gives ρ. With no yes the pair is (1,s). For our five letters the strings are 0000, 1000, 0100, 0010 and 0001. Try <b>Bound four</b> with m = 1, t = 0, n = 4. The pairs (2,0) and (4,0) both say yes to the only prime question.</p>
+<p class="route"><a href="arithmetic-laws.pdf#page=17">Recovery at a short bound</a> · <a href="arithmetic-laws.pdf#page=17">The exact lower bound</a> · <a href="arithmetic-laws-companion.pdf#page=8">Four indispensable replies</a> · <a href="src/python/pricing.py">Inspect the calculation</a> · <a href="src/data/decisions.csv">Independent decision trees</a></p>
+</section>
+<section tabindex="-1" id="order" aria-labelledby="title-order">
+<p class="kicker">08 · Read an order</p>
+<h2 id="title-order">What survives when all the labels are lost?</h2>
+<p>Choose a move T with Δ = 4n − t² positive. An <b>order</b> here is the collection of actions rI + sT under addition and composition. Its unit is I. This time (r,s) names an action. The norm N = r² + trs + ns² counts how many translates of its image fill the grid, for nonzero actions. Set N(0,0) = 0. A different count tested a <em>start</em> in the first experiment.</p>
+<p>Replace T by T minus a whole number of identities so its trace t is 0 or 1. This preserves Δ and the order. Let a helper give only the number of actions at each norm. Can you recover Δ? Guess which trace will leave more actions at the first non-scalar norm.</p>
+<div class="desk live" id="desk-order" data-desk="order">
+  <div class="choices"><button data-set="gauss">Squares</button><button data-set="eisen">Six units</button><button data-set="long">Too early</button><button data-operation="extend">Reach first excess</button></div>
+  <p class="hint">Free input · Set the helper’s normalized order and a cutoff. The reader computes from the counts alone. The square experiment below uses only totals at successive radii.</p>
+  <div class="fields"><label>Trace t<select id="ot"><option value="0">0</option><option value="1">1</option></select></label>
+   <label>Determinant n<input id="on" type="number" step="1" min="1" max="32" value="9"></label>
+   <label>Last norm<input id="oc" type="number" step="1" min="0" max="50" value="10"></label></div>
+  <div class="readout" id="out-order" aria-live="polite" aria-atomic="true"></div>
+  <div class="undo"></div>
+ </div>
+<p class="hand"><b>Strip off the scalar actions.</b> Remove one count at zero and two at every positive square. With t = 0, n = 9 the count at nine is four. The scalar pair (±3,0) leaves two. They give Δ = 4 × 9 = 36. With t = 1 and n = 9 the excess is four, so Δ = 35. For |s| ≥ 2, completing a square gives N ≥ Δ &gt; n. Only s = ±1 can make the first excess. A short run with no excess cannot rule out a later one.</p>
+<details><summary>Why total counts in squares also work</summary>
+<p>In the complex drawing send (r,s) to r + (t + i√Δ)s/2. Count points in the closed square of half-side R centred at zero and aligned with the unit. Only the total w is public. Every contributing row gives 2R or 2R + 1 points, and there are 2k + 1 rows, where Δk² ≤ 4R² &lt; Δ(k + 1)². There are fewer than 4R rows. Thus k is the whole part of (w − 2R)/(4R).</p>
+<p>At Δ = 36 the first two totals are 3 and 5. They give k = 0. The total at R = 4 is 27, giving k = 1. This still leaves 17 through 64 by the two inequalities. Double R until a single integer remains. Either counting experiment identifies the chosen order up to isomorphism. Neither determines the sheet.</p></details>
+<p class="route"><a href="arithmetic-laws.pdf#page=18">First excess</a> · <a href="arithmetic-laws-companion.pdf#page=10">A small dictionary</a> · <a href="src/python/readings.py">Inspect the calculation</a> · <a href="arithmetic-laws.pdf#page=26">Totals in squares</a></p>
+</section>
+<section tabindex="-1" id="level" aria-labelledby="title-level">
+<p class="kicker">09 · Which level?</p>
+<h2 id="title-level">Can you tell two sheets apart?</h2>
+<p>A stronger observer may ask, for any positive D, whether <em>some</em> strict action achieves 4 det T − (tr T)² = D. Call the set of yes answers the spectrum. Which separates levels one and two, a request for T² = −3I or the spectrum question at D = 3?</p>
+<div class="desk live" id="desk-level" data-desk="level">
+  <div class="choices"><button data-set="pair">One and two</button><button data-set="include">Nested levels</button><button data-set="late">Same beginning</button><button data-set="zeroLevel">Zero level</button></div>
+  <p class="hint">Free input · The strip shows the first answers through the selected D. The second test asks whether B admits everything A admits. Levels here are sheet spacings.</p>
+  <div class="fields"><label>Level A<input id="first" type="number" step="1" min="0" max="32" value="1"></label>
+   <label>Level B<input id="second" type="number" step="1" min="0" max="32" value="2"></label>
+   <label>Through D<input id="last" type="number" step="1" min="1" max="60" value="3"></label></div>
+  <div class="readout" id="out-level" aria-live="polite" aria-atomic="true"></div>
+  <div class="undo"></div>
+ </div>
+<p class="hand"><b>Test by hand.</b> Asking for a square −3I tests x² + 3 modulo m, possible at both levels. Asking for D = 3 tests y² + 3 modulo 4m. At m = 1 take y = 1. At m = 2 a square modulo eight can be only 0, 1 or 4. None gives a multiple of eight after adding three.</p>
+<p>The complete spectrum at A is contained in that at B exactly when B divides A. This compares every possible action. Any finite set of spectrum readings, even augmented with action sets modulo chosen integers, admits a larger level giving identical answers. A stronger question asks whether some two strict actions F and G satisfy (FG − GF)² = −D I. This holds exactly when m divides D. If m is promised positive, the first yes gives m. At zero this search never stops.</p>
+<p class="route"><a href="arithmetic-laws.pdf#page=26">Compare spectra</a> · <a href="arithmetic-laws-companion.pdf#page=9">Choose a spacing</a> · <a href="src/python/readings.py">Inspect the calculation</a> · <a href="arithmetic-laws.pdf#page=27">Commutator test</a></p>
+</section>
+<section tabindex="-1" id="map" aria-labelledby="title-map">
+<p class="kicker">10 · Find the argument</p>
+<h2 id="title-map">What did the cards decide?</h2>
+<p>The input consists of splitting rules. Joining piles gives addition on their classes. A strict move must also respect one round of splitting before any trades. We chose a free integral basis of two classes, the proposed unit and a marked second member. Once these choices are made, the stationary differences tell us precisely which multiplications exist on the plane.</p>
+<ol class="reading">
+ <li><a href="#trays">What is a marked class?</a> A comparison by trades and a literal comparison do different jobs. See <a href="arithmetic-laws.pdf#page=3">the definition</a>.</li>
+ <li><a href="#move">How do I construct a move?</a> Find the free coordinates, return to signed tallies and add the same neutral pile to every column. See <a href="arithmetic-laws.pdf#page=7">the six steps</a>.</li>
+ <li><a href="#box">Why is this a law?</a> One entry makes every partial product strict. The unit and expansion settle all triples. See <a href="arithmetic-laws.pdf#page=9">the sufficiency proof</a>.</li>
+ <li><a href="#box">How much can change?</a> There is one law for each marked class. Even up to isomorphism the three seven-card examples differ. See <a href="arithmetic-laws.pdf#page=11">the three outputs</a>.</li>
+ <li><a href="#starts">What can area readings miss?</a> The same determinants can hide different least tiles. See <a href="arithmetic-laws.pdf#page=13">the three actions</a>.</li>
+ <li><a href="#hidden">Which questions recover a move?</a> With trace and determinant supplied, the shifted questions recover it up to a marked change fixing the unit. Here <a href="#price">four questions</a> both settle the bet and identify the class. The full table has eighteen cells. See <a href="arithmetic-laws.pdf#page=16">the two price theorems</a>.</li>
+ <li><a href="#order">What can we measure next?</a> Count elements at each norm or ask which orders a sheet supports. See <a href="arithmetic-laws.pdf#page=25">the recovery arguments</a>.</li>
+</ol>
+<h3>Where the hypotheses enter</h3>
+<p><b>Number of names.</b> In a mutually reachable binary sheet, r independent free directions need at least 2r + 1 names. Five attain equality for r = 2. Their tree has root o, then a and f, then b and c under f. Each leaf opens to itself and the root. In a first discovery of two new children at most one new independent direction is available because their sum is already known.</p>
+<p><b>Changing the number of children.</b> With h + 1 children, pile length modulo h survives trades and vanishes on stationary differences. Thus for our plane with mark generated by one right and m up, h must divide m. This also suffices to realize the pair, even with distinct siblings. In the general construction the returning names share all their extra children. Their differences stay fixed, while the chains impose the relations. See <a href="arithmetic-laws.pdf#page=5">the exact criterion</a> and <a href="src/python/arity.py">the elimination check</a>.</p>
+<p><b>Failure outside the chosen basis.</b> On the square sheet the mark comprises both coordinates even. Every integral matrix preserves this mark. Yet the projection onto the first coordinate has unequal diagonal entries modulo two, so fails the literal lift test. Here no basis member is marked. <a href="arithmetic-laws.pdf#page=12">The parity argument</a> exhibits the extra constraint.</p>
+<p><b>Open questions.</b> For general H, what is the least cost of recovering the full class or of deciding whether <em>some</em> start wins? See <a href="arithmetic-laws.pdf#page=22">the open pricing questions</a>.</p>
+<h3>Check the calculations</h3>
+<p>The calculations use integers. Shading and arrow lengths are visual guides. A box limit belongs to this reader only. All numerical conclusions have exact text beside the display. Use the numbered index or Tab and Enter. On small screens choose Labels, then Escape to close. Each experiment has Undo, Redo and Reset. The circular arrow in the index resets all experiments. On paper follow the worked inputs.</p>
+<p><a href="README.md">Run the checks</a> · <a href="src/lean/results.csv">Proof index</a> · <a href="src/README.md">Sources</a> · <a href="tests/README.md">Tests</a> · <a href="#question">Return to the bet</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

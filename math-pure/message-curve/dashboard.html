@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jE5gROzOZg5Gnam/ny+4Q6nl11WwT7jbrVlod7XMm8k=' 'sha256-CCgRLDcTevDvdRgSPmVD+g78tfquUAD4PEsp8PAB29U='; style-src 'sha256-pWAotRVXZNrOCq0aD/wOnMKDwhlVL1DPehmHO0OhnGw='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jE5gROzOZg5Gnam/ny+4Q6nl11WwT7jbrVlod7XMm8k=' 'sha256-CCgRLDcTevDvdRgSPmVD+g78tfquUAD4PEsp8PAB29U='; style-src 'sha256-Abe8FoHciVhEOK773dBwbEMWX/deaNrDE2lq4URHSq0='; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
 <title>Can Two Extra Questions Reveal the Value of a Message? · Reader Lab</title>
 <style>*{box-sizing:border-box}
@@ -303,6 +303,23 @@ a{color:inherit}
 @media screen {
   ::selection{color:#231f36;background:#ded4f7}
   :focus-visible{outline-color:#55369e}
+  /* Align the controls in each wrapped row, leaving labels above the fields. */
+  main.frame :is(button, select, input:not([type]), input[type=text], input[type=number]) {
+    box-sizing:border-box;
+    min-height:44px;
+  }
+  main.frame select:not([multiple],[size]) {
+    height:44px;
+    padding-block:0;
+  }
+  :where(main .presets) {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  main .live:has(> label > :is(select, input)):has(> button) {
+    align-items:flex-end;
+  }
   input,select,button,progress{accent-color:#55369e}
   input[type=range]{accent-color:#55369e;cursor:pointer}
   input[type=range]::-webkit-slider-thumb{accent-color:#55369e}

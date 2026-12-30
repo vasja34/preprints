@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ctE9gcESBnSU9XKNDrraVRnH9SP5w5HgS9Far9MFqvI=' 'sha256-0YlTN1G7oKcncXQKie4YV1QTUjClhklZDdyfPQjAGPQ='; style-src 'sha256-YUrHEerDEh06VZ72W6MdCDtD9azPspEcTx8h+olt6Ls='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ctE9gcESBnSU9XKNDrraVRnH9SP5w5HgS9Far9MFqvI=' 'sha256-0YlTN1G7oKcncXQKie4YV1QTUjClhklZDdyfPQjAGPQ='; style-src 'sha256-UaimbAvLm802RtnmPH8UguD3A1ANmRK5lST1FLsFkGE='; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
 <title>Can One Reading Control Tests You Have Yet to Choose? · Reader Lab</title>
 <style>*{box-sizing:border-box}
@@ -302,6 +302,23 @@ a{color:inherit}
 @media screen {
   ::selection{color:#231f36;background:#ded4f7}
   :focus-visible{outline-color:#55369e}
+  /* Align the controls in each wrapped row, leaving labels above the fields. */
+  main.frame :is(button, select, input:not([type]), input[type=text], input[type=number]) {
+    box-sizing:border-box;
+    min-height:44px;
+  }
+  main.frame select:not([multiple],[size]) {
+    height:44px;
+    padding-block:0;
+  }
+  :where(main .presets) {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  main .live:has(> label > :is(select, input)):has(> button) {
+    align-items:flex-end;
+  }
   input,select,button,progress{accent-color:#55369e}
   input[type=range]{accent-color:#55369e;cursor:pointer}
   input[type=range]::-webkit-slider-thumb{accent-color:#55369e}
@@ -394,7 +411,9 @@ a{color:inherit}
   <input type="range" min="0" max="44" value="30" id="rotation">
   <div id="bar" aria-label="Counts in order, neither, B only, A only, both"><span></span><span></span><span></span><span></span></div>
   <p>Neither · B only · A only · Both</p>
-  <button type="button" id="zero">Separate inputs</button><button type="button" id="thirty">30 degrees</button>
+  <div class="presets">
+   <button type="button" id="zero">Separate inputs</button><button type="button" id="thirty">30 degrees</button>
+  </div>
  </div>
  <div class="note live account" aria-live="polite"><p id="overlap"></p><p id="sum"></p><p id="twice"></p><p id="ledger"></p></div>
  </div>

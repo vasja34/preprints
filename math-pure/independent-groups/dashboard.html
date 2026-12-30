@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MTLArYPlQziOxAnLItyhvLzv1HQcNZOIHd5fNAynSrU=' 'sha256-l+1ay31MnpDAB9hfM7eLD4yLjTYlbhQfknfHBNB8AiI='; style-src 'sha256-fmpxZumbk0WDcjQAr6+QEdh9AAexfctsMt/+CCPqRVc='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MTLArYPlQziOxAnLItyhvLzv1HQcNZOIHd5fNAynSrU=' 'sha256-l+1ay31MnpDAB9hfM7eLD4yLjTYlbhQfknfHBNB8AiI='; style-src 'sha256-SE4fxvReJjBRmqF4dOun6pQPrwNeZ+m/Zl2mZNxweOg='; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
 <title>Can Many Small Tests Beat One Shared Reference? · Reader Lab</title>
 <style>*{box-sizing:border-box}
@@ -68,7 +68,7 @@ a{color:inherit}
 .presets{margin:16px 0}
 .first-instrument p:last-child{text-align:center;color:#eae5f8;font-size:.95rem;margin-bottom:0}
 @media print{.first-instrument p:last-child{color:#231f36}.live.account,.live.adjust{display:none!important}}
-.sample8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem}.sample8 button{border:1px solid #55369e;background:white;color:#231f36;border-radius:.18rem;line-height:1.65;cursor:pointer;font:inherit;font-variant-numeric:tabular-nums}.sample8 button[aria-pressed=true]{background:#231f36;color:white;border:2px solid #231f36}.sample8 button:hover{outline:2px solid #4d529d}.sample8 b{font-size:.82rem;display:block}.sample8 button:disabled{opacity:.95;cursor:default}.account p{font-variant-numeric:tabular-nums}
+.sample8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem}.sample8 button{border:1px solid #55369e;background:white;color:#231f36;border-radius:.18rem;line-height:1.65;cursor:pointer;font:inherit;font-variant-numeric:tabular-nums}.sample8 button[aria-pressed=true]{background:#231f36;color:white;border-color:#231f36}.sample8 button:hover{outline:2px solid #4d529d}.sample8 b{font-size:.82rem;display:block}.sample8 button:disabled{opacity:.95;cursor:default}.account p{font-variant-numeric:tabular-nums}
 
 /* Paper and Indigo — opening figure, including its interactive states. */
 @media screen {
@@ -297,6 +297,23 @@ a{color:inherit}
 @media screen {
   ::selection{color:#231f36;background:#ded4f7}
   :focus-visible{outline-color:#55369e}
+  /* Align the controls in each wrapped row, leaving labels above the fields. */
+  main.frame :is(button, select, input:not([type]), input[type=text], input[type=number]) {
+    box-sizing:border-box;
+    min-height:44px;
+  }
+  main.frame select:not([multiple],[size]) {
+    height:44px;
+    padding-block:0;
+  }
+  :where(main .presets) {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  main .live:has(> label > :is(select, input)):has(> button) {
+    align-items:flex-end;
+  }
   input,select,button,progress{accent-color:#55369e}
   input[type=range]{accent-color:#55369e;cursor:pointer}
   input[type=range]::-webkit-slider-thumb{accent-color:#55369e}

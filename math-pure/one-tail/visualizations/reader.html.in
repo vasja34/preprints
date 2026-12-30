@@ -74,7 +74,9 @@
   <input type="range" min="0" max="44" value="30" id="rotation">
   <div id="bar" aria-label="Counts in order, neither, B only, A only, both"><span></span><span></span><span></span><span></span></div>
   <p>Neither · B only · A only · Both</p>
-  <button type="button" id="zero">Separate inputs</button><button type="button" id="thirty">30 degrees</button>
+  <div class="presets">
+   <button type="button" id="zero">Separate inputs</button><button type="button" id="thirty">30 degrees</button>
+  </div>
  </div>
  <div class="note live account" aria-live="polite"><p id="overlap"></p><p id="sum"></p><p id="twice"></p><p id="ledger"></p></div>
  </div>

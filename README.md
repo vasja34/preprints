@@ -7,7 +7,7 @@
 
 [Search the archive](https://vasja34.github.io/preprints/) · [Download Zenodo links and DOIs (CSV)](https://vasja34.github.io/preprints/zenodo.csv) · [Publishing guide](publishing/README.md)
 
-**45 preprints** · [Pure mathematics (38)](#pure-mathematics) · [Mathematical physics (5)](#mathematical-physics) · [Splitting and Observation (2)](#splitting-and-observation) · [Selected results](#selected-results) · [Reproducibility](#research-materials-and-reproducibility)
+**46 preprints** · [Pure mathematics (38)](#pure-mathematics) · [Mathematical physics (5)](#mathematical-physics) · [Splitting and Observation (3)](#splitting-and-observation) · [Selected results](#selected-results) · [Reproducibility](#research-materials-and-reproducibility)
 
 ## Research overview
 
@@ -25,7 +25,7 @@ Select a title for the abstract, keywords and downloadable BibTeX. Each article 
 
 Both PDFs end with two full, clickable URLs after **References**. **GitHub** opens the project folder. **Website** opens the article page.
 
-The [online archive](https://vasja34.github.io/preprints/#archive) includes 45 interactive dashboards, one for each preprint. To try an experiment, select the **Interactive Dashboard** button in the catalogue or on the article page. Try [Best Coupling](https://vasja34.github.io/preprints/math-pure/common-factors/dashboard.html) to see how moving a threshold changes the result.
+The [online archive](https://vasja34.github.io/preprints/#archive) includes 46 interactive dashboards, one for each preprint. To try an experiment, select the **Interactive Dashboard** button in the catalogue or on the article page. Try [Best Coupling](https://vasja34.github.io/preprints/math-pure/common-factors/dashboard.html) to see how moving a threshold changes the result.
 
 On desktop, selecting a paper, companion or dashboard from the archive reuses one reader tab and keeps your search and scroll position. Use Ctrl+Click or Cmd+Click to compare papers in separate tabs.
 
@@ -116,6 +116,7 @@ The second paper asks when a shared observation can hide a difference. In the [o
 |---|---|---|---|---|
 | [Mathematics of Splitting and Observation — Foundations](https://vasja34.github.io/preprints/math-SO/splitting-and-observation/) | [math.RA](https://vasja34.github.io/preprints/?subject=math.RA#archive "Rings and Algebras")<br>[MSC 20M14](math-SO/splitting-and-observation/#subject-classification) | [Paper](math-SO/splitting-and-observation/splitting-and-observation.pdf) · [Companion](math-SO/splitting-and-observation/splitting-and-observation-companion.pdf) | [Project](math-SO/splitting-and-observation/) · [Lean](math-SO/splitting-and-observation/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25772448) |
 | [Splitting and Observation: The Rules of Splitting, Observation and Counting](https://vasja34.github.io/preprints/math-SO/rules-of-observation/) | [math.RA](https://vasja34.github.io/preprints/?subject=math.RA#archive "Rings and Algebras")<br>[MSC 20M14](math-SO/rules-of-observation/#subject-classification) | [Paper](math-SO/rules-of-observation/rules-of-observation.pdf) · [Companion](math-SO/rules-of-observation/rules-of-observation-companion.pdf) | [Project](math-SO/rules-of-observation/) · [Lean](math-SO/rules-of-observation/src/lean/results.csv) | — |
+| [Arithmetic Laws Carried by the Same Splitting Rules](https://vasja34.github.io/preprints/math-SO/arithmetic-laws/) | [math.RA](https://vasja34.github.io/preprints/?subject=math.RA#archive "Rings and Algebras")<br>[MSC 16S50](math-SO/arithmetic-laws/#subject-classification) | [Paper](math-SO/arithmetic-laws/arithmetic-laws.pdf) · [Companion](math-SO/arithmetic-laws/arithmetic-laws-companion.pdf) | [Project](math-SO/arithmetic-laws/) · [Lean](math-SO/arithmetic-laws/src/lean/results.csv) | — |
 
 ## Selected results
 
@@ -240,7 +241,7 @@ Quick mode does not certify the Lean proofs. Formal verification concerns the el
 |---|---|
 | [Pure mathematics](math-pure/) | 38 preprints |
 | [Mathematical physics](math-physics/) | 5 preprints |
-| [Splitting and Observation](math-SO/) | 2 preprints |
+| [Splitting and Observation](math-SO/) | 3 preprints |
 | [Mathematical biology](math-biology/) | Reserved for future work |
 | [Mathematical chemistry](math-chemistry/) | Reserved for future work |
 

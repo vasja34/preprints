@@ -47,6 +47,7 @@ code { font-size:.93em }
 .fields { align-items:flex-end; gap:.8rem }
 .fields label { flex:1 1 5.4em; min-width:0; font:600 .86rem/1.35 var(--sans); color:var(--mute) }
 .fields label.stretch { flex:4 1 16em }
+.fields label.stretch:has(textarea) { flex-basis:100% }
 .fields input,.fields select,.fields textarea { margin-top:6px; width:100%; min-width:0 }
 input,select,textarea,button { font:550 1rem/1.25 var(--sans); border:1px solid #7b65af; border-radius:4px; color:var(--ink); background:#ffffff; min-height:44px; max-width:100%; padding:7px 10px }
 button,select { cursor:pointer }

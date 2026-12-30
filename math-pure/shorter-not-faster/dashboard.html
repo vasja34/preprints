@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CbTnVfPtliyHbu8Ck4hEbEZRn25w+6y/vvgNFzrGN38=' 'sha256-WexRMHRWYW/Pqv4VUbqqFnaSBRE9Z+Hsgbm2bRIyKpE='; style-src 'sha256-bGj+ckid3kVeziw22PEDarGIfzV3qwELsZiikNwnoPQ='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CbTnVfPtliyHbu8Ck4hEbEZRn25w+6y/vvgNFzrGN38=' 'sha256-WexRMHRWYW/Pqv4VUbqqFnaSBRE9Z+Hsgbm2bRIyKpE='; style-src 'sha256-KZgLQKr0LhujtTIrwOb1g4hUqB8P7tQhZ+XbpFAuf40='; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
 <title>Does a Shorter Search Always Run Faster? Negative Controls, Paired Audits, and Reproducible Benchmarks of Integer Factorization in an Absolute Shtuka · Reader Lab</title>
 <style>* {box-sizing:border-box}
@@ -289,6 +289,23 @@ th {background:#f6f4fc; color:#231f36; font-weight:700}
 @media screen {
   ::selection{color:#231f36;background:#ded4f7}
   :focus-visible{outline-color:#55369e}
+  /* Align the controls in each wrapped row, leaving labels above the fields. */
+  main.frame :is(button, select, input:not([type]), input[type=text], input[type=number]) {
+    box-sizing:border-box;
+    min-height:44px;
+  }
+  main.frame select:not([multiple],[size]) {
+    height:44px;
+    padding-block:0;
+  }
+  :where(main .presets) {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  main .live:has(> label > :is(select, input)):has(> button) {
+    align-items:flex-end;
+  }
   input,select,button,progress{accent-color:#55369e}
   input[type=range]{accent-color:#55369e;cursor:pointer}
   input[type=range]::-webkit-slider-thumb{accent-color:#55369e}

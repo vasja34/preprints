@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ov22oLToqm4ePaWT1YGvpJNFloQKLwiuKtqxg7d/mK8=' 'sha256-pIjvFl8n3o8c7ojpIy5/Zm/AbSTBRY8dyvEEjwrHjq8='; style-src 'sha256-icZ5G9yyyPt++NFCgQqvb72nau3ubarJe6D1Q5rhRrM='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ov22oLToqm4ePaWT1YGvpJNFloQKLwiuKtqxg7d/mK8=' 'sha256-pIjvFl8n3o8c7ojpIy5/Zm/AbSTBRY8dyvEEjwrHjq8='; style-src 'sha256-3e4RF1oq1yrmPv3+l8S6d97oE2xwHYVgpV+nrKQiIPQ='; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
 <title>The Clock That Catches a Coin Flip · Reader Lab</title>
 <style>* {box-sizing:border-box}
@@ -381,6 +381,23 @@ footer {font-size:.89rem;padding:32px 0 56px}
 @media screen {
   ::selection{color:#231f36;background:#ded4f7}
   :focus-visible{outline-color:#55369e}
+  /* Align the controls in each wrapped row, leaving labels above the fields. */
+  main.frame :is(button, select, input:not([type]), input[type=text], input[type=number]) {
+    box-sizing:border-box;
+    min-height:44px;
+  }
+  main.frame select:not([multiple],[size]) {
+    height:44px;
+    padding-block:0;
+  }
+  :where(main .presets) {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  main .live:has(> label > :is(select, input)):has(> button) {
+    align-items:flex-end;
+  }
   input,select,button,progress{accent-color:#55369e}
   input[type=range]{accent-color:#55369e;cursor:pointer}
   input[type=range]::-webkit-slider-thumb{accent-color:#55369e}

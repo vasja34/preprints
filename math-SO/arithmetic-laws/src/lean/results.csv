@@ -1,0 +1,961 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Definition 3.4,4,One replacement working for every nonempty input,SplitArithmetic.Strict,definition,src/lean/SplitArithmetic/Actions.lean,10,SplitArithmetic
+Equation 5.3,6,Lifting a permitted matrix to a signed commuting list,SplitArithmetic.correction,definition,src/lean/SplitArithmetic/Actions.lean,14,SplitArithmetic
+Equation 5.3,6,Lifting a permitted matrix to a signed commuting list,SplitArithmetic.correction_at,theorem,src/lean/SplitArithmetic/Actions.lean,19,SplitArithmetic
+Equation 5.3,6,Lifting a permitted matrix to a signed commuting list,SplitArithmetic.marked_map,theorem,src/lean/SplitArithmetic/Actions.lean,25,SplitArithmetic
+Equation 5.3,6,Lifting a permitted matrix to a signed commuting list,SplitArithmetic.commuting_map,theorem,src/lean/SplitArithmetic/Actions.lean,33,SplitArithmetic
+Theorem 7.2,8,"Necessity on classes, strict sufficiency and the matrix test",SplitArithmetic.Strict.additive,theorem,src/lean/SplitArithmetic/Actions.lean,45,SplitArithmetic
+Theorem 7.2,8,"Necessity on classes, strict sufficiency and the matrix test",SplitArithmetic.extends_signed,theorem,src/lean/SplitArithmetic/Actions.lean,53,SplitArithmetic
+Theorem 7.2,8,"Necessity on classes, strict sufficiency and the matrix test",SplitArithmetic.preserves_mark,theorem,src/lean/SplitArithmetic/Actions.lean,63,SplitArithmetic
+Theorem 7.2,8,"Necessity on classes, strict sufficiency and the matrix test",SplitArithmetic.strict_lift,theorem,src/lean/SplitArithmetic/Actions.lean,69,SplitArithmetic
+Theorem 7.2,8,"Necessity on classes, strict sufficiency and the matrix test",SplitArithmetic.action_test,theorem,src/lean/SplitArithmetic/Actions.lean,80,SplitArithmetic
+Theorem 7.2,8,"Necessity on classes, strict sufficiency and the matrix test",SplitArithmetic.full_supply,theorem,src/lean/SplitArithmetic/Actions.lean,90,SplitArithmetic
+Equation 4.1,5,"Finite generation, arity, distinctness and both necessary conditions",SplitArithmetic.Build.RankSlots,definition,src/lean/SplitArithmetic/Arity.lean,12,SplitArithmetic
+Equation 4.1,5,"Finite generation, arity, distinctness and both necessary conditions",SplitArithmetic.Build.Generates,definition,src/lean/SplitArithmetic/Arity.lean,14,SplitArithmetic
+Equation 4.1,5,"Finite generation, arity, distinctness and both necessary conditions",SplitArithmetic.Build.Length,definition,src/lean/SplitArithmetic/Arity.lean,17,SplitArithmetic
+Equation 4.1,5,"Finite generation, arity, distinctness and both necessary conditions",SplitArithmetic.Build.Presents,definition,src/lean/SplitArithmetic/Arity.lean,20,SplitArithmetic
+Equation 4.1,5,"Finite generation, arity, distinctness and both necessary conditions",SplitArithmetic.Build.Realizes,definition,src/lean/SplitArithmetic/Arity.lean,23,SplitArithmetic
+Equation 4.1,5,"Finite generation, arity, distinctness and both necessary conditions",SplitArithmetic.Build.Arity,inductive,src/lean/SplitArithmetic/Arity.lean,26,SplitArithmetic
+Equation 4.1,5,"Finite generation, arity, distinctness and both necessary conditions",SplitArithmetic.Build.Distinct,definition,src/lean/SplitArithmetic/Arity.lean,31,SplitArithmetic
+Equation 4.1,5,"Finite generation, arity, distinctness and both necessary conditions",SplitArithmetic.Build.descend,theorem,src/lean/SplitArithmetic/Arity.lean,34,SplitArithmetic
+Equation 4.1,5,"Finite generation, arity, distinctness and both necessary conditions",SplitArithmetic.Build.rank_count,theorem,src/lean/SplitArithmetic/Arity.lean,42,SplitArithmetic
+Equation 4.1,5,"Finite generation, arity, distinctness and both necessary conditions",SplitArithmetic.Build.rank_balance,theorem,src/lean/SplitArithmetic/Arity.lean,47,SplitArithmetic
+Equation 4.1,5,"Finite generation, arity, distinctness and both necessary conditions",SplitArithmetic.Build.basis_budget,theorem,src/lean/SplitArithmetic/Arity.lean,54,SplitArithmetic
+Equation 4.1,5,"Finite generation, arity, distinctness and both necessary conditions",SplitArithmetic.Build.length_change,theorem,src/lean/SplitArithmetic/Arity.lean,70,SplitArithmetic
+Equation 4.1,5,"Finite generation, arity, distinctness and both necessary conditions",SplitArithmetic.Build.lengthMap,definition,src/lean/SplitArithmetic/Arity.lean,80,SplitArithmetic
+Equation 4.1,5,"Finite generation, arity, distinctness and both necessary conditions",SplitArithmetic.Build.length_at,theorem,src/lean/SplitArithmetic/Arity.lean,82,SplitArithmetic
+Equation 4.1,5,"Finite generation, arity, distinctness and both necessary conditions",SplitArithmetic.Build.required,theorem,src/lean/SplitArithmetic/Arity.lean,86,SplitArithmetic
+Appendix B,23,"Extension of readings, exact kernel and surjectivity",SplitArithmetic.Build.Plan.compare,theorem,src/lean/SplitArithmetic/Assemble.lean,9,SplitArithmetic.All
+Appendix B,23,"Extension of readings, exact kernel and surjectivity",SplitArithmetic.Build.Plan.extend,theorem,src/lean/SplitArithmetic/Assemble.lean,22,SplitArithmetic.All
+Appendix B,23,"Extension of readings, exact kernel and surjectivity",SplitArithmetic.Build.Plan.reading_onto,theorem,src/lean/SplitArithmetic/Assemble.lean,47,SplitArithmetic.All
+Appendix B,23,"Extension of readings, exact kernel and surjectivity",SplitArithmetic.Build.Plan.converts,theorem,src/lean/SplitArithmetic/Assemble.lean,54,SplitArithmetic.All
+Appendix B,23,"Extension of readings, exact kernel and surjectivity",SplitArithmetic.Build.Plan.quotient_reading,theorem,src/lean/SplitArithmetic/Assemble.lean,71,SplitArithmetic.All
+Appendix B,23,"Extension of readings, exact kernel and surjectivity",SplitArithmetic.Build.Plan.realizes_group,theorem,src/lean/SplitArithmetic/Assemble.lean,74,SplitArithmetic.All
+Proposition 10.4,13,Three permitted actions with the same determinant data,SplitArithmetic.Five.blue,definition,src/lean/SplitArithmetic/Blindness.lean,9,SplitArithmetic
+Proposition 10.4,13,Three permitted actions with the same determinant data,SplitArithmetic.Five.plum,definition,src/lean/SplitArithmetic/Blindness.lean,10,SplitArithmetic
+Proposition 10.4,13,Three permitted actions with the same determinant data,SplitArithmetic.Five.third,definition,src/lean/SplitArithmetic/Blindness.lean,11,SplitArithmetic
+Proposition 10.4,13,Three permitted actions with the same determinant data,SplitArithmetic.Five.shift,definition,src/lean/SplitArithmetic/Blindness.lean,12,SplitArithmetic
+Proposition 10.4,13,Three permitted actions with the same determinant data,SplitArithmetic.Five.undo,definition,src/lean/SplitArithmetic/Blindness.lean,13,SplitArithmetic
+Proposition 10.4,13,Three permitted actions with the same determinant data,SplitArithmetic.Five.all_strict,theorem,src/lean/SplitArithmetic/Blindness.lean,15,SplitArithmetic
+Proposition 10.4,13,Three permitted actions with the same determinant data,SplitArithmetic.Five.three_readings,theorem,src/lean/SplitArithmetic/Blindness.lean,21,SplitArithmetic
+Proposition 10.4,13,Three permitted actions with the same determinant data,SplitArithmetic.Five.double_move,theorem,src/lean/SplitArithmetic/Blindness.lean,31,SplitArithmetic
+Proposition 10.4,13,Three permitted actions with the same determinant data,SplitArithmetic.Five.two_grids,theorem,src/lean/SplitArithmetic/Blindness.lean,35,SplitArithmetic
+Proposition 10.4,13,Three permitted actions with the same determinant data,SplitArithmetic.Five.area_third,theorem,src/lean/SplitArithmetic/Blindness.lean,41,SplitArithmetic
+Proposition 10.4,13,Three permitted actions with the same determinant data,SplitArithmetic.Five.blue_min,theorem,src/lean/SplitArithmetic/Blindness.lean,46,SplitArithmetic
+Proposition 10.4,13,Three permitted actions with the same determinant data,SplitArithmetic.Five.third_min,theorem,src/lean/SplitArithmetic/Blindness.lean,56,SplitArithmetic
+Proposition 10.4,13,Three permitted actions with the same determinant data,SplitArithmetic.Five.incompatible,theorem,src/lean/SplitArithmetic/Blindness.lean,67,SplitArithmetic
+Equation 11.2,14,What unshifted and ordinary divisibility can miss,SplitArithmetic.Five.triple,theorem,src/lean/SplitArithmetic/Blindness.lean,84,SplitArithmetic
+Equation 11.2,14,What unshifted and ordinary divisibility can miss,SplitArithmetic.Five.output_tie,theorem,src/lean/SplitArithmetic/Blindness.lean,93,SplitArithmetic
+Equation 11.2,14,What unshifted and ordinary divisibility can miss,SplitArithmetic.Five.mark_tie,theorem,src/lean/SplitArithmetic/Blindness.lean,103,SplitArithmetic
+Equation 11.2,14,What unshifted and ordinary divisibility can miss,SplitArithmetic.Five.joint_reading,theorem,src/lean/SplitArithmetic/Blindness.lean,113,SplitArithmetic
+Equation 11.2,14,What unshifted and ordinary divisibility can miss,SplitArithmetic.mark_needed,theorem,src/lean/SplitArithmetic/Blindness.lean,120,SplitArithmetic
+Theorem 9.1,11,Extension over even jumps,SplitArithmetic.Flag.paste,theorem,src/lean/SplitArithmetic/Blocks.lean,10,SplitArithmetic.All
+Theorem 9.1,11,Extension over even jumps,SplitArithmetic.Flag.add_block,theorem,src/lean/SplitArithmetic/Blocks.lean,27,SplitArithmetic.All
+Theorem 9.1,11,Extension over even jumps,SplitArithmetic.Flag.extend_block,theorem,src/lean/SplitArithmetic/Blocks.lean,45,SplitArithmetic.All
+Equation B.1,24,Installing differences and choosing positions,SplitArithmetic.Build.Scheme,definition,src/lean/SplitArithmetic/Blueprint.lean,10,SplitArithmetic.All
+Equation B.1,24,Installing differences and choosing positions,SplitArithmetic.Build.dest,definition,src/lean/SplitArithmetic/Blueprint.lean,12,SplitArithmetic.All
+Equation B.1,24,Installing differences and choosing positions,SplitArithmetic.Build.shift,definition,src/lean/SplitArithmetic/Blueprint.lean,17,SplitArithmetic.All
+Equation B.1,24,Installing differences and choosing positions,SplitArithmetic.Build.installs,definition,src/lean/SplitArithmetic/Blueprint.lean,23,SplitArithmetic.All
+Equation B.1,24,Installing differences and choosing positions,SplitArithmetic.Build.design,theorem,src/lean/SplitArithmetic/Blueprint.lean,27,SplitArithmetic.All
+Equation B.1,24,Installing differences and choosing positions,SplitArithmetic.Build.positions,theorem,src/lean/SplitArithmetic/Blueprint.lean,45,SplitArithmetic.All
+Theorem 9.1,11,The first nonzero layer and the scalar centralizer,SplitArithmetic.Flag.first,theorem,src/lean/SplitArithmetic/Bottom.lean,9,SplitArithmetic.All
+Theorem 9.1,11,The first nonzero layer and the scalar centralizer,SplitArithmetic.Flag.separate,theorem,src/lean/SplitArithmetic/Bottom.lean,21,SplitArithmetic.All
+Theorem 9.1,11,The first nonzero layer and the scalar centralizer,SplitArithmetic.Flag.pair,theorem,src/lean/SplitArithmetic/Bottom.lean,26,SplitArithmetic.All
+Theorem 9.1,11,The first nonzero layer and the scalar centralizer,SplitArithmetic.Flag.scalar_only,theorem,src/lean/SplitArithmetic/Bottom.lean,40,SplitArithmetic.All
+Theorem 12.4,17,Branch costs and the last list,SplitArithmetic.Cost.fork,definition,src/lean/SplitArithmetic/Branches.lean,6,SplitArithmetic
+Theorem 12.4,17,Branch costs and the last list,SplitArithmetic.Cost.fork_eq,theorem,src/lean/SplitArithmetic/Branches.lean,11,SplitArithmetic
+Theorem 12.4,17,Branch costs and the last list,SplitArithmetic.Cost.inside,theorem,src/lean/SplitArithmetic/Branches.lean,18,SplitArithmetic
+Theorem 12.4,17,Branch costs and the last list,SplitArithmetic.Cost.solves,definition,src/lean/SplitArithmetic/Branches.lean,24,SplitArithmetic
+Theorem 12.4,17,Branch costs and the last list,SplitArithmetic.Cost.charge,theorem,src/lean/SplitArithmetic/Branches.lean,29,SplitArithmetic
+Theorem 12.4,17,Branch costs and the last list,SplitArithmetic.Cost.then_solve,theorem,src/lean/SplitArithmetic/Branches.lean,38,SplitArithmetic
+Theorem 12.4,17,Branch costs and the last list,SplitArithmetic.Cost.root_answer,theorem,src/lean/SplitArithmetic/Branches.lean,44,SplitArithmetic
+Theorem 12.4,17,Branch costs and the last list,SplitArithmetic.Cost.inactive,theorem,src/lean/SplitArithmetic/Branches.lean,58,SplitArithmetic
+Theorem 12.4,17,Branch costs and the last list,SplitArithmetic.Cost.skip,theorem,src/lean/SplitArithmetic/Branches.lean,63,SplitArithmetic
+Theorem 12.4,17,Branch costs and the last list,SplitArithmetic.Cost.ask_own,theorem,src/lean/SplitArithmetic/Branches.lean,77,SplitArithmetic
+Lemma A.2,23,Telescoping the discovery cost and the last lost opportunity,SplitArithmetic.Discovery.spent,definition,src/lean/SplitArithmetic/Budget.lean,10,SplitArithmetic.All
+Lemma A.2,23,Telescoping the discovery cost and the last lost opportunity,SplitArithmetic.Discovery.rises,theorem,src/lean/SplitArithmetic/Budget.lean,13,SplitArithmetic.All
+Lemma A.2,23,Telescoping the discovery cost and the last lost opportunity,SplitArithmetic.Discovery.next_seen,theorem,src/lean/SplitArithmetic/Budget.lean,22,SplitArithmetic.All
+Lemma A.2,23,Telescoping the discovery cost and the last lost opportunity,SplitArithmetic.Discovery.monotone,theorem,src/lean/SplitArithmetic/Budget.lean,25,SplitArithmetic.All
+Lemma A.2,23,Telescoping the discovery cost and the last lost opportunity,SplitArithmetic.Discovery.budget,theorem,src/lean/SplitArithmetic/Budget.lean,34,SplitArithmetic.All
+Lemma A.2,23,Telescoping the discovery cost and the last lost opportunity,SplitArithmetic.Discovery.last_gain,theorem,src/lean/SplitArithmetic/Budget.lean,43,SplitArithmetic.All
+Lemma A.2,23,Telescoping the discovery cost and the last lost opportunity,SplitArithmetic.Discovery.last_light,theorem,src/lean/SplitArithmetic/Budget.lean,55,SplitArithmetic.All
+Lemma A.2,23,Telescoping the discovery cost and the last lost opportunity,SplitArithmetic.Discovery.slack,theorem,src/lean/SplitArithmetic/Budget.lean,76,SplitArithmetic.All
+Lemma 7.1,8,The common column corrects signs without changing the action,SplitArithmetic.pad,definition,src/lean/SplitArithmetic/Buffers.lean,11,SplitArithmetic
+Lemma 7.1,8,The common column corrects signs without changing the action,SplitArithmetic.pad_action,theorem,src/lean/SplitArithmetic/Buffers.lean,13,SplitArithmetic
+Lemma 7.1,8,The common column corrects signs without changing the action,SplitArithmetic.preserve_bags,theorem,src/lean/SplitArithmetic/Buffers.lean,18,SplitArithmetic
+Lemma 7.1,8,The common column corrects signs without changing the action,SplitArithmetic.high_enough,theorem,src/lean/SplitArithmetic/Buffers.lean,27,SplitArithmetic
+Lemma 7.1,8,The common column corrects signs without changing the action,SplitArithmetic.positive_legal,theorem,src/lean/SplitArithmetic/Buffers.lean,42,SplitArithmetic
+Lemma 7.1,8,The common column corrects signs without changing the action,SplitArithmetic.check_on_bags,theorem,src/lean/SplitArithmetic/Buffers.lean,48,SplitArithmetic
+Lemma 7.1,8,The common column corrects signs without changing the action,SplitArithmetic.commutes_at_once,theorem,src/lean/SplitArithmetic/Buffers.lean,59,SplitArithmetic
+Lemma 7.1,8,The common column corrects signs without changing the action,SplitArithmetic.pad_commutes,theorem,src/lean/SplitArithmetic/Buffers.lean,63,SplitArithmetic
+Lemma 7.1,8,The common column corrects signs without changing the action,SplitArithmetic.neutral_pad,theorem,src/lean/SplitArithmetic/Buffers.lean,70,SplitArithmetic
+Lemma 7.1,8,The common column corrects signs without changing the action,SplitArithmetic.repair,theorem,src/lean/SplitArithmetic/Buffers.lean,78,SplitArithmetic
+Equation 5.2,6,Recovering and checking the stationary image by a row,SplitArithmetic.boundsImage,definition,src/lean/SplitArithmetic/Certificates.lean,12,SplitArithmetic
+Equation 5.2,6,Recovering and checking the stationary image by a row,SplitArithmetic.split_relations,theorem,src/lean/SplitArithmetic/Certificates.lean,15,SplitArithmetic
+Equation 5.2,6,Recovering and checking the stationary image by a row,SplitArithmetic.recover_columns,theorem,src/lean/SplitArithmetic/Certificates.lean,29,SplitArithmetic
+Equation 5.2,6,Recovering and checking the stationary image by a row,SplitArithmetic.all_columns,theorem,src/lean/SplitArithmetic/Certificates.lean,47,SplitArithmetic
+Equation 5.2,6,Recovering and checking the stationary image by a row,SplitArithmetic.certify,theorem,src/lean/SplitArithmetic/Certificates.lean,61,SplitArithmetic
+Equation B.2,24,"Names, chains, children, branch separation and multiplicities",SplitArithmetic.Build.Plan,inductive,src/lean/SplitArithmetic/Chains.lean,9,SplitArithmetic.All
+Equation B.2,24,"Names, chains, children, branch separation and multiplicities",SplitArithmetic.Build.Plan.Names,definition,src/lean/SplitArithmetic/Chains.lean,21,SplitArithmetic.All
+Equation B.2,24,"Names, chains, children, branch separation and multiplicities",SplitArithmetic.Build.Plan.letter,definition,src/lean/SplitArithmetic/Chains.lean,23,SplitArithmetic.All
+Equation B.2,24,"Names, chains, children, branch separation and multiplicities",SplitArithmetic.Build.Plan.back,definition,src/lean/SplitArithmetic/Chains.lean,24,SplitArithmetic.All
+Equation B.2,24,"Names, chains, children, branch separation and multiplicities",SplitArithmetic.Build.Plan.node,definition,src/lean/SplitArithmetic/Chains.lean,25,SplitArithmetic.All
+Equation B.2,24,"Names, chains, children, branch separation and multiplicities",SplitArithmetic.Build.Plan.path,definition,src/lean/SplitArithmetic/Chains.lean,27,SplitArithmetic.All
+Equation B.2,24,"Names, chains, children, branch separation and multiplicities",SplitArithmetic.Build.Plan.path_stop,theorem,src/lean/SplitArithmetic/Chains.lean,30,SplitArithmetic.All
+Equation B.2,24,"Names, chains, children, branch separation and multiplicities",SplitArithmetic.Build.Plan.inject,theorem,src/lean/SplitArithmetic/Chains.lean,33,SplitArithmetic.All
+Equation B.2,24,"Names, chains, children, branch separation and multiplicities",SplitArithmetic.Build.Plan.path_away,theorem,src/lean/SplitArithmetic/Chains.lean,35,SplitArithmetic.All
+Equation B.2,24,"Names, chains, children, branch separation and multiplicities",SplitArithmetic.Build.Plan.branch,definition,src/lean/SplitArithmetic/Chains.lean,41,SplitArithmetic.All
+Equation B.2,24,"Names, chains, children, branch separation and multiplicities",SplitArithmetic.Build.Plan.children,definition,src/lean/SplitArithmetic/Chains.lean,44,SplitArithmetic.All
+Equation B.2,24,"Names, chains, children, branch separation and multiplicities",SplitArithmetic.Build.Plan.matrix,definition,src/lean/SplitArithmetic/Chains.lean,49,SplitArithmetic.All
+Equation B.2,24,"Names, chains, children, branch separation and multiplicities",SplitArithmetic.Build.Plan.column,theorem,src/lean/SplitArithmetic/Chains.lean,51,SplitArithmetic.All
+Equation B.2,24,"Names, chains, children, branch separation and multiplicities",SplitArithmetic.Build.Plan.column_at,theorem,src/lean/SplitArithmetic/Chains.lean,53,SplitArithmetic.All
+Equation B.2,24,"Names, chains, children, branch separation and multiplicities",SplitArithmetic.Build.Plan.branch_sep,theorem,src/lean/SplitArithmetic/Chains.lean,58,SplitArithmetic.All
+Equation B.2,24,"Names, chains, children, branch separation and multiplicities",SplitArithmetic.Build.Plan.letter_sep,theorem,src/lean/SplitArithmetic/Chains.lean,64,SplitArithmetic.All
+Equation B.2,24,"Names, chains, children, branch separation and multiplicities",SplitArithmetic.Build.Plan.back_sep,theorem,src/lean/SplitArithmetic/Chains.lean,74,SplitArithmetic.All
+Equation B.2,24,"Names, chains, children, branch separation and multiplicities",SplitArithmetic.Build.Plan.count,theorem,src/lean/SplitArithmetic/Chains.lean,83,SplitArithmetic.All
+Theorem 11.2,15,Inverse strict changes fixing the unit,SplitArithmetic.Change,inductive,src/lean/SplitArithmetic/Changes.lean,7,SplitArithmetic
+Theorem 11.2,15,Inverse strict changes fixing the unit,SplitArithmetic.conjugate,definition,src/lean/SplitArithmetic/Changes.lean,14,SplitArithmetic
+Theorem 11.2,15,Inverse strict changes fixing the unit,SplitArithmetic.shear,definition,src/lean/SplitArithmetic/Changes.lean,17,SplitArithmetic
+Theorem 11.2,15,Inverse strict changes fixing the unit,SplitArithmetic.comp_three,theorem,src/lean/SplitArithmetic/Changes.lean,21,SplitArithmetic
+Theorem 11.2,15,Inverse strict changes fixing the unit,SplitArithmetic.comp_one,theorem,src/lean/SplitArithmetic/Changes.lean,25,SplitArithmetic
+Theorem 11.2,15,Inverse strict changes fixing the unit,SplitArithmetic.action_inverse,theorem,src/lean/SplitArithmetic/Changes.lean,28,SplitArithmetic
+Theorem 11.2,15,Inverse strict changes fixing the unit,SplitArithmetic.Change.reverse,theorem,src/lean/SplitArithmetic/Changes.lean,32,SplitArithmetic
+Theorem 11.2,15,Inverse strict changes fixing the unit,SplitArithmetic.Change.unimodular,theorem,src/lean/SplitArithmetic/Changes.lean,36,SplitArithmetic
+Theorem 11.2,15,Inverse strict changes fixing the unit,SplitArithmetic.matrix_shear,theorem,src/lean/SplitArithmetic/Changes.lean,41,SplitArithmetic
+Theorem 11.2,15,Inverse strict changes fixing the unit,SplitArithmetic.sym_intertwine,theorem,src/lean/SplitArithmetic/Changes.lean,48,SplitArithmetic
+Theorem 11.2,15,Inverse strict changes fixing the unit,SplitArithmetic.related_readings,theorem,src/lean/SplitArithmetic/Changes.lean,55,SplitArithmetic
+Theorem 11.2,15,Inverse strict changes fixing the unit,SplitArithmetic.shifted_through,theorem,src/lean/SplitArithmetic/Changes.lean,68,SplitArithmetic
+Theorem 11.2,15,Inverse strict changes fixing the unit,SplitArithmetic.invariant,theorem,src/lean/SplitArithmetic/Changes.lean,75,SplitArithmetic
+Theorem 11.2,15,Inverse strict changes fixing the unit,SplitArithmetic.fee_agrees,theorem,src/lean/SplitArithmetic/Changes.lean,80,SplitArithmetic
+Equation 4.2,5,Choice of signed coordinates,SplitArithmetic.Plane,definition,src/lean/SplitArithmetic/Charts.lean,8,SplitArithmetic
+Equation 4.2,5,Choice of signed coordinates,SplitArithmetic.up,definition,src/lean/SplitArithmetic/Charts.lean,9,SplitArithmetic
+Equation 4.2,5,Choice of signed coordinates,SplitArithmetic.right,definition,src/lean/SplitArithmetic/Charts.lean,10,SplitArithmetic
+Equation 4.2,5,Choice of signed coordinates,SplitArithmetic.west,definition,src/lean/SplitArithmetic/Charts.lean,11,SplitArithmetic
+Equation 4.2,5,Choice of signed coordinates,SplitArithmetic.Label,definition,src/lean/SplitArithmetic/Charts.lean,14,SplitArithmetic
+Equation 3.1,3,Surjectivity and full kernel,SplitArithmetic.Chart,inductive,src/lean/SplitArithmetic/Charts.lean,16,SplitArithmetic
+Definition 3.2,3,Stationary image and level,SplitArithmetic.mark,definition,src/lean/SplitArithmetic/Charts.lean,20,SplitArithmetic
+Definition 3.2,3,Stationary image and level,SplitArithmetic.level,definition,src/lean/SplitArithmetic/Charts.lean,23,SplitArithmetic
+Definition 3.2,3,Stationary image and level,SplitArithmetic.Frame,inductive,src/lean/SplitArithmetic/Charts.lean,25,SplitArithmetic
+Definition 3.2,3,Stationary image and level,SplitArithmetic.Chart.respects,theorem,src/lean/SplitArithmetic/Charts.lean,31,SplitArithmetic
+Definition 3.2,3,Stationary image and level,SplitArithmetic.extend_vector,theorem,src/lean/SplitArithmetic/Charts.lean,36,SplitArithmetic
+Lemma 3.3,4,Nonempty representatives and the two-pile test,SplitArithmetic.neutral_column,theorem,src/lean/SplitArithmetic/Charts.lean,50,SplitArithmetic
+Lemma 3.3,4,Nonempty representatives and the two-pile test,SplitArithmetic.trays,definition,src/lean/SplitArithmetic/Charts.lean,57,SplitArithmetic
+Lemma 3.3,4,Nonempty representatives and the two-pile test,SplitArithmetic.Chart.trades,theorem,src/lean/SplitArithmetic/Charts.lean,60,SplitArithmetic
+Lemma 3.3,4,Nonempty representatives and the two-pile test,SplitArithmetic.Chart.represent,theorem,src/lean/SplitArithmetic/Charts.lean,64,SplitArithmetic
+Lemma 3.3,4,Nonempty representatives and the two-pile test,SplitArithmetic.tray_test,theorem,src/lean/SplitArithmetic/Charts.lean,73,SplitArithmetic
+Section 6,7,Maps on columns and the quotient map,SplitArithmetic.weights,definition,src/lean/SplitArithmetic/Columns.lean,12,SplitArithmetic
+Section 6,7,Maps on columns and the quotient map,SplitArithmetic.axes,definition,src/lean/SplitArithmetic/Columns.lean,17,SplitArithmetic
+Section 6,7,Maps on columns and the quotient map,SplitArithmetic.relations,definition,src/lean/SplitArithmetic/Columns.lean,22,SplitArithmetic
+Section 6,7,Maps on columns and the quotient map,SplitArithmetic.relations_at,theorem,src/lean/SplitArithmetic/Columns.lean,24,SplitArithmetic
+Section 6,7,Maps on columns and the quotient map,SplitArithmetic.project,definition,src/lean/SplitArithmetic/Columns.lean,26,SplitArithmetic
+Section 6,7,Maps on columns and the quotient map,SplitArithmetic.rel_zero,theorem,src/lean/SplitArithmetic/Columns.lean,28,SplitArithmetic
+Section 6,7,Maps on columns and the quotient map,SplitArithmetic.q_project,theorem,src/lean/SplitArithmetic/Columns.lean,31,SplitArithmetic
+Section 6,7,Maps on columns and the quotient map,SplitArithmetic.weights_single,theorem,src/lean/SplitArithmetic/Columns.lean,37,SplitArithmetic
+Section 6,7,Maps on columns and the quotient map,SplitArithmetic.linear_columns,theorem,src/lean/SplitArithmetic/Columns.lean,41,SplitArithmetic
+Section 6,7,Maps on columns and the quotient map,SplitArithmetic.chart_by_columns,theorem,src/lean/SplitArithmetic/Columns.lean,55,SplitArithmetic
+Section 6,7,Maps on columns and the quotient map,SplitArithmetic.relations_test,theorem,src/lean/SplitArithmetic/Columns.lean,78,SplitArithmetic
+Example 9.3,12,"The square list, chart and rotation",SplitArithmetic.Compass.rule,definition,src/lean/SplitArithmetic/Compass.lean,9,SplitArithmetic.All
+Example 9.3,12,"The square list, chart and rotation",SplitArithmetic.Compass.value,definition,src/lean/SplitArithmetic/Compass.lean,10,SplitArithmetic.All
+Example 9.3,12,"The square list, chart and rotation",SplitArithmetic.Compass.turn,definition,src/lean/SplitArithmetic/Compass.lean,11,SplitArithmetic.All
+Example 9.3,12,"The square list, chart and rotation",SplitArithmetic.Compass.J,definition,src/lean/SplitArithmetic/Compass.lean,12,SplitArithmetic.All
+Example 9.3,12,"The square list, chart and rotation",SplitArithmetic.Compass.sheet,theorem,src/lean/SplitArithmetic/Compass.lean,14,SplitArithmetic.All
+Example 9.3,12,"The square list, chart and rotation",SplitArithmetic.Compass.chart,theorem,src/lean/SplitArithmetic/Compass.lean,37,SplitArithmetic.All
+Example 9.3,12,"The square list, chart and rotation",SplitArithmetic.Compass.rotation,theorem,src/lean/SplitArithmetic/Compass.lean,57,SplitArithmetic.All
+Equation 5.6,7,"Two orientations of the witness, starting map and entry of the law",SplitArithmetic.chosen,definition,src/lean/SplitArithmetic/Construct.lean,8,SplitArithmetic
+Equation 5.6,7,"Two orientations of the witness, starting map and entry of the law",SplitArithmetic.recorded,definition,src/lean/SplitArithmetic/Construct.lean,9,SplitArithmetic
+Equation 5.6,7,"Two orientations of the witness, starting map and entry of the law",SplitArithmetic.seed,definition,src/lean/SplitArithmetic/Construct.lean,10,SplitArithmetic
+Equation 5.6,7,"Two orientations of the witness, starting map and entry of the law",SplitArithmetic.reachAll,definition,src/lean/SplitArithmetic/Construct.lean,11,SplitArithmetic
+Theorem 7.3,9,"Realization, coverage and necessity for given invariants",SplitArithmetic.chosen_request,theorem,src/lean/SplitArithmetic/Construct.lean,13,SplitArithmetic
+Theorem 7.3,9,"Realization, coverage and necessity for given invariants",SplitArithmetic.chosen_reaches,theorem,src/lean/SplitArithmetic/Construct.lean,16,SplitArithmetic
+Theorem 7.3,9,"Realization, coverage and necessity for given invariants",SplitArithmetic.chosen_product,theorem,src/lean/SplitArithmetic/Construct.lean,26,SplitArithmetic
+Theorem 7.3,9,"Realization, coverage and necessity for given invariants",SplitArithmetic.recorded_request,theorem,src/lean/SplitArithmetic/Construct.lean,33,SplitArithmetic
+Theorem 7.3,9,"Realization, coverage and necessity for given invariants",SplitArithmetic.two_targets,theorem,src/lean/SplitArithmetic/Construct.lean,40,SplitArithmetic
+Theorem 7.3,9,"Realization, coverage and necessity for given invariants",SplitArithmetic.choose_whole,theorem,src/lean/SplitArithmetic/Construct.lean,49,SplitArithmetic
+Corollary 7.4,9,Exclusion at level zero for the positive parameter,SplitArithmetic.zero_obstruction,theorem,src/lean/SplitArithmetic/Construct.lean,59,SplitArithmetic
+Theorem 7.3,9,Finite scan of residue representatives,SplitArithmetic.residue,theorem,src/lean/SplitArithmetic/Construct.lean,65,SplitArithmetic
+Theorem 7.3,9,Finite scan of residue representatives,SplitArithmetic.scan,theorem,src/lean/SplitArithmetic/Construct.lean,71,SplitArithmetic
+Corollary 7.4,9,Prescribing a negative scalar square,SplitArithmetic.square_test,theorem,src/lean/SplitArithmetic/Construct.lean,83,SplitArithmetic
+Theorem 7.3,9,The selected action comes from a law on the original sheet,SplitArithmetic.order_on_sheet,theorem,src/lean/SplitArithmetic/Construct.lean,90,SplitArithmetic
+Definition 4.4,5,"Binary functions, strict partial actions and the unit",SplitArithmetic.ProductLaw,definition,src/lean/SplitArithmetic/Corner.lean,6,SplitArithmetic
+Definition 4.4,5,"Binary functions, strict partial actions and the unit",SplitArithmetic.cell,definition,src/lean/SplitArithmetic/Corner.lean,8,SplitArithmetic
+Definition 4.4,5,"Binary functions, strict partial actions and the unit",SplitArithmetic.byClass,definition,src/lean/SplitArithmetic/Corner.lean,11,SplitArithmetic
+Definition 4.4,5,"Binary functions, strict partial actions and the unit",SplitArithmetic.Distributes,inductive,src/lean/SplitArithmetic/Corner.lean,13,SplitArithmetic
+Definition 4.4,5,"Binary functions, strict partial actions and the unit",SplitArithmetic.Law,inductive,src/lean/SplitArithmetic/Corner.lean,17,SplitArithmetic
+Equation 5.4,6,"Evaluation, symmetry, associativity and multiplication matrix",SplitArithmetic.corner_value,theorem,src/lean/SplitArithmetic/Corner.lean,24,SplitArithmetic
+Equation 5.4,6,"Evaluation, symmetry, associativity and multiplication matrix",SplitArithmetic.corner_identity,theorem,src/lean/SplitArithmetic/Corner.lean,27,SplitArithmetic
+Equation 5.4,6,"Evaluation, symmetry, associativity and multiplication matrix",SplitArithmetic.corner_exchange,theorem,src/lean/SplitArithmetic/Corner.lean,30,SplitArithmetic
+Equation 5.4,6,"Evaluation, symmetry, associativity and multiplication matrix",SplitArithmetic.corner_associative,theorem,src/lean/SplitArithmetic/Corner.lean,33,SplitArithmetic
+Equation 5.4,6,"Evaluation, symmetry, associativity and multiplication matrix",SplitArithmetic.corner_multiplier,theorem,src/lean/SplitArithmetic/Corner.lean,37,SplitArithmetic
+Theorem 4.5,5,"The free entry, exclusion, realization and uniqueness for piles",SplitArithmetic.from_west,theorem,src/lean/SplitArithmetic/Corner.lean,41,SplitArithmetic
+Theorem 4.5,5,"The free entry, exclusion, realization and uniqueness for piles",SplitArithmetic.dictated,theorem,src/lean/SplitArithmetic/Corner.lean,49,SplitArithmetic
+Theorem 4.5,5,"The free entry, exclusion, realization and uniqueness for piles",SplitArithmetic.distribution,theorem,src/lean/SplitArithmetic/Corner.lean,61,SplitArithmetic
+Theorem 4.5,5,"The free entry, exclusion, realization and uniqueness for piles",SplitArithmetic.admissible_cell,theorem,src/lean/SplitArithmetic/Corner.lean,65,SplitArithmetic
+Theorem 4.5,5,"The free entry, exclusion, realization and uniqueness for piles",SplitArithmetic.law_description,theorem,src/lean/SplitArithmetic/Corner.lean,75,SplitArithmetic
+Theorem 4.5,5,"The free entry, exclusion, realization and uniqueness for piles",SplitArithmetic.last_cell,theorem,src/lean/SplitArithmetic/Corner.lean,85,SplitArithmetic
+Theorem 4.5,5,"The free entry, exclusion, realization and uniqueness for piles",SplitArithmetic.answer_on_bags,theorem,src/lean/SplitArithmetic/Corner.lean,96,SplitArithmetic
+Theorem 4.5,5,"The free entry, exclusion, realization and uniqueness for piles",SplitArithmetic.forced_laws,theorem,src/lean/SplitArithmetic/Corner.lean,101,SplitArithmetic
+Theorem 7.2,8,Free groups with cyclic quotient by the stationary image,SplitArithmetic.Build.respects_split,theorem,src/lean/SplitArithmetic/Cyclic.lean,10,SplitArithmetic
+Theorem 7.2,8,Free groups with cyclic quotient by the stationary image,SplitArithmetic.Build.OneClass,definition,src/lean/SplitArithmetic/Cyclic.lean,14,SplitArithmetic
+Theorem 7.2,8,Free groups with cyclic quotient by the stationary image,SplitArithmetic.Build.Preserves,definition,src/lean/SplitArithmetic/Cyclic.lean,15,SplitArithmetic
+Theorem 7.2,8,Free groups with cyclic quotient by the stationary image,SplitArithmetic.Build.take_scalar,theorem,src/lean/SplitArithmetic/Cyclic.lean,17,SplitArithmetic
+Theorem 7.2,8,Free groups with cyclic quotient by the stationary image,SplitArithmetic.Build.stationary_lift,theorem,src/lean/SplitArithmetic/Cyclic.lean,28,SplitArithmetic
+Theorem 7.2,8,Free groups with cyclic quotient by the stationary image,SplitArithmetic.Build.forced,theorem,src/lean/SplitArithmetic/Cyclic.lean,46,SplitArithmetic
+Theorem 7.2,8,Free groups with cyclic quotient by the stationary image,SplitArithmetic.Build.Performed,definition,src/lean/SplitArithmetic/Cyclic.lean,58,SplitArithmetic
+Theorem 7.2,8,Free groups with cyclic quotient by the stationary image,SplitArithmetic.Build.exact_columns,theorem,src/lean/SplitArithmetic/Cyclic.lean,61,SplitArithmetic
+Theorem 7.2,8,Free groups with cyclic quotient by the stationary image,SplitArithmetic.Build.cyclic_image,theorem,src/lean/SplitArithmetic/Cyclic.lean,72,SplitArithmetic
+Theorem 7.2,8,"All functions on classes, including the derivation of additivity",SplitArithmetic.Build.OnPiles,definition,src/lean/SplitArithmetic/Cyclic.lean,94,SplitArithmetic
+Theorem 7.2,8,"All functions on classes, including the derivation of additivity",SplitArithmetic.Build.additive_on_classes,theorem,src/lean/SplitArithmetic/Cyclic.lean,98,SplitArithmetic
+Theorem 7.2,8,"All functions on classes, including the derivation of additivity",SplitArithmetic.Build.cyclic_functions,theorem,src/lean/SplitArithmetic/Cyclic.lean,106,SplitArithmetic
+Theorem 12.1,16,A nonadaptive list attains the lower bound,SplitArithmetic.Cost.fixed,definition,src/lean/SplitArithmetic/Decision.lean,7,SplitArithmetic
+Theorem 12.1,16,A nonadaptive list attains the lower bound,SplitArithmetic.Cost.fixed_run,theorem,src/lean/SplitArithmetic/Decision.lean,12,SplitArithmetic
+Theorem 12.1,16,A nonadaptive list attains the lower bound,SplitArithmetic.Cost.question,definition,src/lean/SplitArithmetic/Decision.lean,31,SplitArithmetic
+Theorem 12.1,16,A nonadaptive list attains the lower bound,SplitArithmetic.Cost.questions,definition,src/lean/SplitArithmetic/Decision.lean,32,SplitArithmetic
+Theorem 12.1,16,A nonadaptive list attains the lower bound,SplitArithmetic.Cost.price_questions,theorem,src/lean/SplitArithmetic/Decision.lean,34,SplitArithmetic
+Theorem 12.1,16,A nonadaptive list attains the lower bound,SplitArithmetic.Cost.list_decides,theorem,src/lean/SplitArithmetic/Decision.lean,45,SplitArithmetic
+Theorem 12.1,16,A nonadaptive list attains the lower bound,SplitArithmetic.Cost.cost_upper,theorem,src/lean/SplitArithmetic/Decision.lean,60,SplitArithmetic
+Theorem 12.1,16,A nonadaptive list attains the lower bound,SplitArithmetic.Cost.optimum,theorem,src/lean/SplitArithmetic/Decision.lean,70,SplitArithmetic
+Corollary 11.3,15,Finite reconstruction from the last successful row,SplitArithmetic.asked,definition,src/lean/SplitArithmetic/Decoder.lean,7,SplitArithmetic
+Corollary 11.3,15,Finite reconstruction from the last successful row,SplitArithmetic.lastRow,definition,src/lean/SplitArithmetic/Decoder.lean,9,SplitArithmetic
+Corollary 11.3,15,Finite reconstruction from the last successful row,SplitArithmetic.rebuild,definition,src/lean/SplitArithmetic/Decoder.lean,12,SplitArithmetic
+Corollary 11.3,15,Finite reconstruction from the last successful row,SplitArithmetic.budget,definition,src/lean/SplitArithmetic/Decoder.lean,15,SplitArithmetic
+Corollary 11.3,15,Finite reconstruction from the last successful row,SplitArithmetic.charge,theorem,src/lean/SplitArithmetic/Decoder.lean,17,SplitArithmetic
+Corollary 11.3,15,Finite reconstruction from the last successful row,SplitArithmetic.tag_limit,theorem,src/lean/SplitArithmetic/Decoder.lean,29,SplitArithmetic
+Corollary 11.3,15,Finite reconstruction from the last successful row,SplitArithmetic.tag_seen,theorem,src/lean/SplitArithmetic/Decoder.lean,33,SplitArithmetic
+Corollary 11.3,15,Finite reconstruction from the last successful row,SplitArithmetic.top_answer,theorem,src/lean/SplitArithmetic/Decoder.lean,39,SplitArithmetic
+Corollary 11.3,15,Finite reconstruction from the last successful row,SplitArithmetic.normalized,theorem,src/lean/SplitArithmetic/Decoder.lean,56,SplitArithmetic
+Corollary 11.3,15,Finite reconstruction from the last successful row,SplitArithmetic.returned,definition,src/lean/SplitArithmetic/Decoder.lean,88,SplitArithmetic
+Corollary 11.3,15,Finite reconstruction from the last successful row,SplitArithmetic.finite_recovery,theorem,src/lean/SplitArithmetic/Decoder.lean,91,SplitArithmetic
+Appendix C,25,Clearing denominators of a commuting lift,SplitArithmetic.Flag.Space,definition,src/lean/SplitArithmetic/Denominators.lean,9,SplitArithmetic.All
+Appendix C,25,Clearing denominators of a commuting lift,SplitArithmetic.Flag.rational,definition,src/lean/SplitArithmetic/Denominators.lean,11,SplitArithmetic.All
+Appendix C,25,Clearing denominators of a commuting lift,SplitArithmetic.Flag.rationalB,definition,src/lean/SplitArithmetic/Denominators.lean,12,SplitArithmetic.All
+Appendix C,25,Clearing denominators of a commuting lift,SplitArithmetic.Flag.rational_mul,theorem,src/lean/SplitArithmetic/Denominators.lean,14,SplitArithmetic.All
+Appendix C,25,Clearing denominators of a commuting lift,SplitArithmetic.Flag.rational_one,theorem,src/lean/SplitArithmetic/Denominators.lean,18,SplitArithmetic.All
+Appendix C,25,Clearing denominators of a commuting lift,SplitArithmetic.Flag.rational_add,theorem,src/lean/SplitArithmetic/Denominators.lean,24,SplitArithmetic.All
+Appendix C,25,Clearing denominators of a commuting lift,SplitArithmetic.Flag.rational_neg,theorem,src/lean/SplitArithmetic/Denominators.lean,29,SplitArithmetic.All
+Appendix C,25,Clearing denominators of a commuting lift,SplitArithmetic.Flag.rational_faithful,theorem,src/lean/SplitArithmetic/Denominators.lean,33,SplitArithmetic.All
+Appendix C,25,Clearing denominators of a commuting lift,SplitArithmetic.Flag.rationals_commute,theorem,src/lean/SplitArithmetic/Denominators.lean,38,SplitArithmetic.All
+Appendix C,25,Clearing denominators of a commuting lift,SplitArithmetic.Flag.clear_vector,theorem,src/lean/SplitArithmetic/Denominators.lean,45,SplitArithmetic.All
+Appendix C,25,Clearing denominators of a commuting lift,SplitArithmetic.Flag.clear_denominators,theorem,src/lean/SplitArithmetic/Denominators.lean,55,SplitArithmetic.All
+Lemma A.1,22,Adjustable weights and the loss of dimension,SplitArithmetic.Discovery.balanced,definition,src/lean/SplitArithmetic/Discovery.lean,10,SplitArithmetic.All
+Lemma A.1,22,Adjustable weights and the loss of dimension,SplitArithmetic.Discovery.silent,definition,src/lean/SplitArithmetic/Discovery.lean,13,SplitArithmetic.All
+Lemma A.1,22,Adjustable weights and the loss of dimension,SplitArithmetic.Discovery.gain,definition,src/lean/SplitArithmetic/Discovery.lean,25,SplitArithmetic.All
+Lemma A.1,22,Adjustable weights and the loss of dimension,SplitArithmetic.Discovery.blank,definition,src/lean/SplitArithmetic/Discovery.lean,28,SplitArithmetic.All
+Lemma A.1,22,Adjustable weights and the loss of dimension,SplitArithmetic.Discovery.reaches,definition,src/lean/SplitArithmetic/Discovery.lean,31,SplitArithmetic.All
+Lemma A.1,22,Adjustable weights and the loss of dimension,SplitArithmetic.Discovery.forward,theorem,src/lean/SplitArithmetic/Discovery.lean,36,SplitArithmetic.All
+Lemma A.1,22,Adjustable weights and the loss of dimension,SplitArithmetic.Discovery.addTwo,definition,src/lean/SplitArithmetic/Discovery.lean,49,SplitArithmetic.All
+Lemma A.1,22,Adjustable weights and the loss of dimension,SplitArithmetic.Discovery.step,definition,src/lean/SplitArithmetic/Discovery.lean,51,SplitArithmetic.All
+Lemma A.1,22,Adjustable weights and the loss of dimension,SplitArithmetic.Discovery.grows,theorem,src/lean/SplitArithmetic/Discovery.lean,54,SplitArithmetic.All
+Lemma A.1,22,Adjustable weights and the loss of dimension,SplitArithmetic.Discovery.tune,theorem,src/lean/SplitArithmetic/Discovery.lean,61,SplitArithmetic.All
+Lemma A.1,22,Adjustable weights and the loss of dimension,SplitArithmetic.Discovery.fresh,theorem,src/lean/SplitArithmetic/Discovery.lean,72,SplitArithmetic.All
+Lemma A.1,22,Adjustable weights and the loss of dimension,SplitArithmetic.Discovery.fixed_children,theorem,src/lean/SplitArithmetic/Discovery.lean,81,SplitArithmetic.All
+Lemma A.1,22,Adjustable weights and the loss of dimension,SplitArithmetic.Discovery.free,definition,src/lean/SplitArithmetic/Discovery.lean,100,SplitArithmetic.All
+Lemma A.1,22,Adjustable weights and the loss of dimension,SplitArithmetic.Discovery.discover,theorem,src/lean/SplitArithmetic/Discovery.lean,102,SplitArithmetic.All
+Lemma A.1,22,Adjustable weights and the loss of dimension,SplitArithmetic.Discovery.done,theorem,src/lean/SplitArithmetic/Discovery.lean,112,SplitArithmetic.All
+Lemma A.1,22,Adjustable weights and the loss of dimension,SplitArithmetic.Discovery.one_condition,theorem,src/lean/SplitArithmetic/Discovery.lean,118,SplitArithmetic.All
+Lemma A.1,22,Adjustable weights and the loss of dimension,SplitArithmetic.Discovery.at_most_one,theorem,src/lean/SplitArithmetic/Discovery.lean,131,SplitArithmetic.All
+Lemma A.1,22,Adjustable weights and the loss of dimension,SplitArithmetic.Discovery.two_new,theorem,src/lean/SplitArithmetic/Discovery.lean,143,SplitArithmetic.All
+Equation 7.2,9,Divisibility by four times the level with the required parity,SplitArithmetic.occurs,definition,src/lean/SplitArithmetic/Discriminants.lean,8,SplitArithmetic
+Equation 7.2,9,Divisibility by four times the level with the required parity,SplitArithmetic.squareCell,definition,src/lean/SplitArithmetic/Discriminants.lean,9,SplitArithmetic
+Equation 7.2,9,Divisibility by four times the level with the required parity,SplitArithmetic.cell_discriminant,theorem,src/lean/SplitArithmetic/Discriminants.lean,11,SplitArithmetic
+Equation 7.2,9,Divisibility by four times the level with the required parity,SplitArithmetic.parity_square,theorem,src/lean/SplitArithmetic/Discriminants.lean,16,SplitArithmetic
+Equation 7.2,9,Divisibility by four times the level with the required parity,SplitArithmetic.as_root,theorem,src/lean/SplitArithmetic/Discriminants.lean,20,SplitArithmetic
+Equation 7.2,9,Divisibility by four times the level with the required parity,SplitArithmetic.discriminant_test,theorem,src/lean/SplitArithmetic/Discriminants.lean,36,SplitArithmetic
+Equation 7.2,9,Divisibility by four times the level with the required parity,SplitArithmetic.discriminant_at_trace,theorem,src/lean/SplitArithmetic/Discriminants.lean,47,SplitArithmetic
+Corollary 7.4,9,Realization by the second basis element and exclusion at level zero,SplitArithmetic.zero_empty,theorem,src/lean/SplitArithmetic/Discriminants.lean,51,SplitArithmetic
+Corollary 7.4,9,Realization by the second basis element and exclusion at level zero,SplitArithmetic.supplies_discriminant,theorem,src/lean/SplitArithmetic/Discriminants.lean,57,SplitArithmetic
+Appendix B,23,Elimination of intermediate names by summing the suffix,SplitArithmetic.Build.Plan.Reading,definition,src/lean/SplitArithmetic/Eliminate.lean,10,SplitArithmetic.All
+Appendix B,23,Elimination of intermediate names by summing the suffix,SplitArithmetic.Build.Plan.readQ,definition,src/lean/SplitArithmetic/Eliminate.lean,12,SplitArithmetic.All
+Appendix B,23,Elimination of intermediate names by summing the suffix,SplitArithmetic.Build.Plan.readR,definition,src/lean/SplitArithmetic/Eliminate.lean,13,SplitArithmetic.All
+Appendix B,23,Elimination of intermediate names by summing the suffix,SplitArithmetic.Build.Plan.obeys,definition,src/lean/SplitArithmetic/Eliminate.lean,15,SplitArithmetic.All
+Appendix B,23,Elimination of intermediate names by summing the suffix,SplitArithmetic.Build.Plan.total,definition,src/lean/SplitArithmetic/Eliminate.lean,18,SplitArithmetic.All
+Appendix B,23,Elimination of intermediate names by summing the suffix,SplitArithmetic.Build.Plan.suffix,definition,src/lean/SplitArithmetic/Eliminate.lean,20,SplitArithmetic.All
+Appendix B,23,Elimination of intermediate names by summing the suffix,SplitArithmetic.Build.Plan.closed_form,definition,src/lean/SplitArithmetic/Eliminate.lean,23,SplitArithmetic.All
+Appendix B,23,Elimination of intermediate names by summing the suffix,SplitArithmetic.Build.Plan.block_insert,theorem,src/lean/SplitArithmetic/Eliminate.lean,30,SplitArithmetic.All
+Appendix B,23,Elimination of intermediate names by summing the suffix,SplitArithmetic.Build.Plan.read_block,theorem,src/lean/SplitArithmetic/Eliminate.lean,33,SplitArithmetic.All
+Appendix B,23,Elimination of intermediate names by summing the suffix,SplitArithmetic.Build.Plan.branch_values,theorem,src/lean/SplitArithmetic/Eliminate.lean,38,SplitArithmetic.All
+Appendix B,23,Elimination of intermediate names by summing the suffix,SplitArithmetic.Build.Plan.step_value,theorem,src/lean/SplitArithmetic/Eliminate.lean,42,SplitArithmetic.All
+Appendix B,23,Elimination of intermediate names by summing the suffix,SplitArithmetic.Build.Plan.suffix_step,theorem,src/lean/SplitArithmetic/Eliminate.lean,48,SplitArithmetic.All
+Appendix B,23,Elimination of intermediate names by summing the suffix,SplitArithmetic.Build.Plan.suffix_rule,theorem,src/lean/SplitArithmetic/Eliminate.lean,53,SplitArithmetic.All
+Appendix B,23,Elimination of intermediate names by summing the suffix,SplitArithmetic.Build.Plan.head_value,theorem,src/lean/SplitArithmetic/Eliminate.lean,65,SplitArithmetic.All
+Appendix B,23,Elimination of intermediate names by summing the suffix,SplitArithmetic.Build.Plan.eliminate,theorem,src/lean/SplitArithmetic/Eliminate.lean,74,SplitArithmetic.All
+Appendix B,23,Elimination of intermediate names by summing the suffix,SplitArithmetic.Build.Plan.assemble,theorem,src/lean/SplitArithmetic/Eliminate.lean,89,SplitArithmetic.All
+Section 13,18,The two explicit maps to the complex numbers,SplitArithmetic.image,definition,src/lean/SplitArithmetic/Embedding.lean,10,SplitArithmetic.All
+Section 13,18,The two explicit maps to the complex numbers,SplitArithmetic.faithful,theorem,src/lean/SplitArithmetic/Embedding.lean,13,SplitArithmetic.All
+Section 13,18,The two explicit maps to the complex numbers,SplitArithmetic.complex_chart,theorem,src/lean/SplitArithmetic/Embedding.lean,22,SplitArithmetic.All
+Section 13,18,The two explicit maps to the complex numbers,SplitArithmetic.choices,theorem,src/lean/SplitArithmetic/Embedding.lean,39,SplitArithmetic.All
+Theorem 11.2,15,Complete strict conjugacy test,SplitArithmetic.conjugate_form,theorem,src/lean/SplitArithmetic/Equivalence.lean,7,SplitArithmetic
+Theorem 11.2,15,Complete strict conjugacy test,SplitArithmetic.positive_orientation,theorem,src/lean/SplitArithmetic/Equivalence.lean,11,SplitArithmetic
+Theorem 11.2,15,Complete strict conjugacy test,SplitArithmetic.tag_change,theorem,src/lean/SplitArithmetic/Equivalence.lean,17,SplitArithmetic
+Theorem 11.2,15,Complete strict conjugacy test,SplitArithmetic.tag_sufficient,theorem,src/lean/SplitArithmetic/Equivalence.lean,27,SplitArithmetic
+Theorem 11.2,15,Complete strict conjugacy test,SplitArithmetic.shift_classification,theorem,src/lean/SplitArithmetic/Equivalence.lean,40,SplitArithmetic
+Theorem 11.2,15,Complete strict conjugacy test,SplitArithmetic.compressed_classification,theorem,src/lean/SplitArithmetic/Equivalence.lean,44,SplitArithmetic
+Theorem 11.2,15,Complete strict conjugacy test,SplitArithmetic.conjugate_allowed,theorem,src/lean/SplitArithmetic/Equivalence.lean,49,SplitArithmetic
+Theorem 11.2,15,Complete strict conjugacy test,SplitArithmetic.ordinary_classification,theorem,src/lean/SplitArithmetic/Equivalence.lean,54,SplitArithmetic
+Theorem 11.2,15,Complete strict conjugacy test,SplitArithmetic.strict_classification,theorem,src/lean/SplitArithmetic/Equivalence.lean,66,SplitArithmetic
+Theorem D.3,27,Exclusion at a square of the query,SplitArithmetic.square_factor,theorem,src/lean/SplitArithmetic/Exclusion.lean,7,SplitArithmetic.All
+Theorem D.3,27,Exclusion at a square of the query,SplitArithmetic.excludes_square,theorem,src/lean/SplitArithmetic/Exclusion.lean,18,SplitArithmetic.All
+Proposition 8.1,10,Exactness and realization of the prescribed level,SplitArithmetic.Ladder.readName,definition,src/lean/SplitArithmetic/Family.lean,10,SplitArithmetic
+Proposition 8.1,10,Exactness and realization of the prescribed level,SplitArithmetic.Ladder.beam_value,theorem,src/lean/SplitArithmetic/Family.lean,12,SplitArithmetic
+Proposition 8.1,10,Exactness and realization of the prescribed level,SplitArithmetic.Ladder.chart,theorem,src/lean/SplitArithmetic/Family.lean,23,SplitArithmetic
+Proposition 8.1,10,Exactness and realization of the prescribed level,SplitArithmetic.Ladder.frame,theorem,src/lean/SplitArithmetic/Family.lean,52,SplitArithmetic
+Proposition 8.1,10,Exactness and realization of the prescribed level,SplitArithmetic.Ladder.realize,theorem,src/lean/SplitArithmetic/Family.lean,66,SplitArithmetic
+Theorem D.3,27,One larger level preserves all finite answers,SplitArithmetic.simulates,definition,src/lean/SplitArithmetic/FiniteAnswers.lean,8,SplitArithmetic.All
+Theorem D.3,27,One larger level preserves all finite answers,SplitArithmetic.answers,definition,src/lean/SplitArithmetic/FiniteAnswers.lean,12,SplitArithmetic.All
+Theorem D.3,27,One larger level preserves all finite answers,SplitArithmetic.decrease,theorem,src/lean/SplitArithmetic/FiniteAnswers.lean,16,SplitArithmetic.All
+Theorem D.3,27,One larger level preserves all finite answers,SplitArithmetic.adjust,theorem,src/lean/SplitArithmetic/FiniteAnswers.lean,19,SplitArithmetic.All
+Theorem D.3,27,One larger level preserves all finite answers,SplitArithmetic.prime_match,theorem,src/lean/SplitArithmetic/FiniteAnswers.lean,25,SplitArithmetic.All
+Theorem D.3,27,One larger level preserves all finite answers,SplitArithmetic.zero_match,theorem,src/lean/SplitArithmetic/FiniteAnswers.lean,34,SplitArithmetic.All
+Theorem D.3,27,One larger level preserves all finite answers,SplitArithmetic.finite_answers,theorem,src/lean/SplitArithmetic/FiniteAnswers.lean,41,SplitArithmetic.All
+Theorem D.3,27,One larger level preserves all finite answers,SplitArithmetic.finite_list,theorem,src/lean/SplitArithmetic/FiniteAnswers.lean,55,SplitArithmetic.All
+Equation 1.1,2,Opening rules and named coordinates,SplitArithmetic.Five.rules,definition,src/lean/SplitArithmetic/Five.lean,9,SplitArithmetic
+Equation 1.1,2,Opening rules and named coordinates,SplitArithmetic.Five.labels,definition,src/lean/SplitArithmetic/Five.lean,10,SplitArithmetic
+Equation 1.1,2,Opening rules and named coordinates,SplitArithmetic.Five.price,definition,src/lean/SplitArithmetic/Five.lean,11,SplitArithmetic
+Equation 1.1,2,Opening rules and named coordinates,SplitArithmetic.Five.child,definition,src/lean/SplitArithmetic/Five.lean,12,SplitArithmetic
+Equation 1.1,2,Opening rules and named coordinates,SplitArithmetic.Five.q,definition,src/lean/SplitArithmetic/Five.lean,13,SplitArithmetic
+Equation 1.1,2,Opening rules and named coordinates,SplitArithmetic.Five.reach,theorem,src/lean/SplitArithmetic/Five.lean,15,SplitArithmetic
+Equation 3.3,4,"Exact chart, second class and level three",SplitArithmetic.Five.coordinates,theorem,src/lean/SplitArithmetic/Five.lean,39,SplitArithmetic
+Equation 3.3,4,"Exact chart, second class and level three",SplitArithmetic.Five.frame,theorem,src/lean/SplitArithmetic/Five.lean,56,SplitArithmetic
+Equation 3.3,4,"Exact chart, second class and level three",SplitArithmetic.Five.cornerBag,definition,src/lean/SplitArithmetic/Five.lean,64,SplitArithmetic
+Equation 3.3,4,"Exact chart, second class and level three",SplitArithmetic.Five.marked_class,theorem,src/lean/SplitArithmetic/Five.lean,66,SplitArithmetic
+Theorem 4.5,5,Test for a law on five names,SplitArithmetic.Five.five_laws,theorem,src/lean/SplitArithmetic/Five.lean,74,SplitArithmetic
+Theorem 4.1,5,Sharpness at rank two on five names,SplitArithmetic.Chart.presents,theorem,src/lean/SplitArithmetic/Four.lean,9,SplitArithmetic.All
+Theorem 4.1,5,Sharpness at rank two on five names,SplitArithmetic.plane_rank,theorem,src/lean/SplitArithmetic/Four.lean,15,SplitArithmetic.All
+Theorem 4.1,5,Sharpness at rank two on five names,SplitArithmetic.opening_minimum,theorem,src/lean/SplitArithmetic/Four.lean,19,SplitArithmetic.All
+Example 4.3,5,Binary list with free rank one and full mark,SplitArithmetic.Four.rule,definition,src/lean/SplitArithmetic/Four.lean,30,SplitArithmetic.All
+Example 4.3,5,Binary list with free rank one and full mark,SplitArithmetic.Four.label,definition,src/lean/SplitArithmetic/Four.lean,31,SplitArithmetic.All
+Example 4.3,5,Binary list with free rank one and full mark,SplitArithmetic.Four.P,definition,src/lean/SplitArithmetic/Four.lean,32,SplitArithmetic.All
+Example 4.3,5,Binary list with free rank one and full mark,SplitArithmetic.Four.q,definition,src/lean/SplitArithmetic/Four.lean,33,SplitArithmetic.All
+Example 4.3,5,Binary list with free rank one and full mark,SplitArithmetic.Four.sheet,theorem,src/lean/SplitArithmetic/Four.lean,35,SplitArithmetic.All
+Example 4.3,5,Binary list with free rank one and full mark,SplitArithmetic.Four.distinct,theorem,src/lean/SplitArithmetic/Four.lean,52,SplitArithmetic.All
+Example 4.3,5,Binary list with free rank one and full mark,SplitArithmetic.Four.chart,theorem,src/lean/SplitArithmetic/Four.lean,56,SplitArithmetic.All
+Example 4.3,5,Binary list with free rank one and full mark,SplitArithmetic.Four.full_mark,theorem,src/lean/SplitArithmetic/Four.lean,84,SplitArithmetic.All
+Equation 13.1,18,"Norm formula, positivity and index",SplitArithmetic.valueAt,definition,src/lean/SplitArithmetic/Generators.lean,7,SplitArithmetic.All
+Equation 13.1,18,"Norm formula, positivity and index",SplitArithmetic.reduced,definition,src/lean/SplitArithmetic/Generators.lean,8,SplitArithmetic.All
+Equation 13.1,18,"Norm formula, positivity and index",SplitArithmetic.clear_norm,theorem,src/lean/SplitArithmetic/Generators.lean,10,SplitArithmetic.All
+Equation 13.1,18,"Norm formula, positivity and index",SplitArithmetic.norm_positive,theorem,src/lean/SplitArithmetic/Generators.lean,15,SplitArithmetic.All
+Equation 13.1,18,"Norm formula, positivity and index",SplitArithmetic.norm_index,theorem,src/lean/SplitArithmetic/Generators.lean,23,SplitArithmetic.All
+Proposition 13.1,18,Changes of generator and normalization in the same order,SplitArithmetic.shift_mix,theorem,src/lean/SplitArithmetic/Generators.lean,29,SplitArithmetic.All
+Proposition 13.1,18,Changes of generator and normalization in the same order,SplitArithmetic.generator_test,theorem,src/lean/SplitArithmetic/Generators.lean,33,SplitArithmetic.All
+Proposition 13.1,18,Changes of generator and normalization in the same order,SplitArithmetic.delta_mix,theorem,src/lean/SplitArithmetic/Generators.lean,57,SplitArithmetic.All
+Proposition 13.1,18,Changes of generator and normalization in the same order,SplitArithmetic.normal_generator,theorem,src/lean/SplitArithmetic/Generators.lean,61,SplitArithmetic.All
+Section 13,18,What the order does not determine,SplitArithmetic.same_order_many_levels,theorem,src/lean/SplitArithmetic/Generators.lean,76,SplitArithmetic.All
+Example 9.5,12,Classification of the selected ring and the changed generator,SplitArithmetic.Hexagon.rotation_test,theorem,src/lean/SplitArithmetic/HexOrder.lean,7,SplitArithmetic.All
+Example 9.5,12,Classification of the selected ring and the changed generator,SplitArithmetic.Hexagon.hex_order,theorem,src/lean/SplitArithmetic/HexOrder.lean,19,SplitArithmetic.All
+Example 9.5,12,Classification of the selected ring and the changed generator,SplitArithmetic.Hexagon.D,definition,src/lean/SplitArithmetic/HexOrder.lean,22,SplitArithmetic.All
+Example 9.5,12,Classification of the selected ring and the changed generator,SplitArithmetic.Hexagon.eisenstein,theorem,src/lean/SplitArithmetic/HexOrder.lean,24,SplitArithmetic.All
+Example 9.5,12,Classification of the selected ring and the changed generator,SplitArithmetic.Hexagon.no_quarter,theorem,src/lean/SplitArithmetic/HexOrder.lean,34,SplitArithmetic.All
+Example 9.5,12,Classification of the selected ring and the changed generator,SplitArithmetic.Hexagon.all_strict,theorem,src/lean/SplitArithmetic/HexOrder.lean,45,SplitArithmetic.All
+Example 9.5,12,"Cyclic list, chart and rotation",SplitArithmetic.Hexagon.rule,definition,src/lean/SplitArithmetic/Hexagon.lean,7,SplitArithmetic.All
+Example 9.5,12,"Cyclic list, chart and rotation",SplitArithmetic.Hexagon.value,definition,src/lean/SplitArithmetic/Hexagon.lean,8,SplitArithmetic.All
+Example 9.5,12,"Cyclic list, chart and rotation",SplitArithmetic.Hexagon.turn,definition,src/lean/SplitArithmetic/Hexagon.lean,9,SplitArithmetic.All
+Example 9.5,12,"Cyclic list, chart and rotation",SplitArithmetic.Hexagon.S,definition,src/lean/SplitArithmetic/Hexagon.lean,10,SplitArithmetic.All
+Example 9.5,12,"Cyclic list, chart and rotation",SplitArithmetic.Hexagon.sheet,theorem,src/lean/SplitArithmetic/Hexagon.lean,12,SplitArithmetic.All
+Example 9.5,12,"Cyclic list, chart and rotation",SplitArithmetic.Hexagon.chart,theorem,src/lean/SplitArithmetic/Hexagon.lean,34,SplitArithmetic.All
+Example 9.5,12,"Cyclic list, chart and rotation",SplitArithmetic.Hexagon.rotation,theorem,src/lean/SplitArithmetic/Hexagon.lean,54,SplitArithmetic.All
+Theorem 13.2,18,Counts on even and odd rows and the first excess,SplitArithmetic.row_gap,theorem,src/lean/SplitArithmetic/Histogram.lean,8,SplitArithmetic.All
+Theorem 13.2,18,Counts on even and odd rows and the first excess,SplitArithmetic.even_points,theorem,src/lean/SplitArithmetic/Histogram.lean,14,SplitArithmetic.All
+Theorem 13.2,18,Counts on even and odd rows and the first excess,SplitArithmetic.odd_points,theorem,src/lean/SplitArithmetic/Histogram.lean,25,SplitArithmetic.All
+Theorem 13.2,18,Counts on even and odd rows and the first excess,SplitArithmetic.first_excess,theorem,src/lean/SplitArithmetic/Histogram.lean,35,SplitArithmetic.All
+Theorem 13.2,18,Counts on even and odd rows and the first excess,SplitArithmetic.readShell,definition,src/lean/SplitArithmetic/Histogram.lean,49,SplitArithmetic.All
+Theorem 13.2,18,Counts on even and odd rows and the first excess,SplitArithmetic.shell_stop,theorem,src/lean/SplitArithmetic/Histogram.lean,52,SplitArithmetic.All
+Theorem 13.2,18,Counts on even and odd rows and the first excess,SplitArithmetic.budgets_fail,theorem,src/lean/SplitArithmetic/Histogram.lean,69,SplitArithmetic.All
+Definition 10.1,12,"Endomorphisms, operator index and evaluation at one class",SplitArithmetic.linear,definition,src/lean/SplitArithmetic/Index.lean,9,SplitArithmetic
+Definition 10.1,12,"Endomorphisms, operator index and evaluation at one class",SplitArithmetic.evaluate,definition,src/lean/SplitArithmetic/Index.lean,14,SplitArithmetic
+Definition 10.1,12,"Endomorphisms, operator index and evaluation at one class",SplitArithmetic.form,definition,src/lean/SplitArithmetic/Index.lean,17,SplitArithmetic
+Definition 10.1,12,"Endomorphisms, operator index and evaluation at one class",SplitArithmetic.indexOf,definition,src/lean/SplitArithmetic/Index.lean,19,SplitArithmetic
+Definition 10.1,12,"Endomorphisms, operator index and evaluation at one class",SplitArithmetic.linear_det,theorem,src/lean/SplitArithmetic/Index.lean,21,SplitArithmetic
+Definition 10.1,12,"Endomorphisms, operator index and evaluation at one class",SplitArithmetic.is_basis,theorem,src/lean/SplitArithmetic/Index.lean,25,SplitArithmetic
+Definition 10.1,12,"Endomorphisms, operator index and evaluation at one class",SplitArithmetic.injective_act,theorem,src/lean/SplitArithmetic/Index.lean,30,SplitArithmetic
+Definition 10.1,12,"Endomorphisms, operator index and evaluation at one class",SplitArithmetic.image_index,theorem,src/lean/SplitArithmetic/Index.lean,40,SplitArithmetic
+Theorem 10.2,13,"Evaluation determinant, bijectivity and image index",SplitArithmetic.eval_apply,theorem,src/lean/SplitArithmetic/Index.lean,45,SplitArithmetic
+Theorem 10.2,13,"Evaluation determinant, bijectivity and image index",SplitArithmetic.eval_det,theorem,src/lean/SplitArithmetic/Index.lean,50,SplitArithmetic
+Theorem 10.2,13,"Evaluation determinant, bijectivity and image index",SplitArithmetic.eval_test,theorem,src/lean/SplitArithmetic/Index.lean,52,SplitArithmetic
+Theorem 10.2,13,"Evaluation determinant, bijectivity and image index",SplitArithmetic.at_unit,theorem,src/lean/SplitArithmetic/Index.lean,56,SplitArithmetic
+Theorem 10.2,13,"Evaluation determinant, bijectivity and image index",SplitArithmetic.evaluation_index,theorem,src/lean/SplitArithmetic/Index.lean,60,SplitArithmetic
+Appendix B,23,"Generators, letters with common residue and a relation basis",SplitArithmetic.Build.unpack,theorem,src/lean/SplitArithmetic/Labels.lean,9,SplitArithmetic.All
+Appendix B,23,"Generators, letters with common residue and a relation basis",SplitArithmetic.Build.by_labels,theorem,src/lean/SplitArithmetic/Labels.lean,13,SplitArithmetic.All
+Appendix B,23,"Generators, letters with common residue and a relation basis",SplitArithmetic.Build.through,theorem,src/lean/SplitArithmetic/Labels.lean,19,SplitArithmetic.All
+Appendix B,23,"Generators, letters with common residue and a relation basis",SplitArithmetic.Build.relations_list,theorem,src/lean/SplitArithmetic/Labels.lean,29,SplitArithmetic.All
+Appendix B,23,"Generators, letters with common residue and a relation basis",SplitArithmetic.Build.Letters,definition,src/lean/SplitArithmetic/Labels.lean,46,SplitArithmetic.All
+Appendix B,23,"Generators, letters with common residue and a relation basis",SplitArithmetic.Build.Reserve,definition,src/lean/SplitArithmetic/Labels.lean,47,SplitArithmetic.All
+Appendix B,23,"Generators, letters with common residue and a relation basis",SplitArithmetic.Build.labels,theorem,src/lean/SplitArithmetic/Labels.lean,49,SplitArithmetic.All
+Equation 8.3,10,Child list for any natural level and two certificate rows,SplitArithmetic.Ladder.Name,definition,src/lean/SplitArithmetic/Ladder.lean,8,SplitArithmetic
+Equation 8.3,10,Child list for any natural level and two certificate rows,SplitArithmetic.Ladder.first,definition,src/lean/SplitArithmetic/Ladder.lean,12,SplitArithmetic
+Equation 8.3,10,Child list for any natural level and two certificate rows,SplitArithmetic.Ladder.beam,definition,src/lean/SplitArithmetic/Ladder.lean,13,SplitArithmetic
+Equation 8.3,10,Child list for any natural level and two certificate rows,SplitArithmetic.Ladder.base,definition,src/lean/SplitArithmetic/Ladder.lean,14,SplitArithmetic
+Equation 8.3,10,Child list for any natural level and two certificate rows,SplitArithmetic.Ladder.tip,definition,src/lean/SplitArithmetic/Ladder.lean,15,SplitArithmetic
+Equation 8.3,10,Child list for any natural level and two certificate rows,SplitArithmetic.Ladder.rule,definition,src/lean/SplitArithmetic/Ladder.lean,17,SplitArithmetic
+Equation 8.3,10,Child list for any natural level and two certificate rows,SplitArithmetic.Ladder.value,definition,src/lean/SplitArithmetic/Ladder.lean,23,SplitArithmetic
+Equation 8.3,10,Child list for any natural level and two certificate rows,SplitArithmetic.Ladder.delay,definition,src/lean/SplitArithmetic/Ladder.lean,27,SplitArithmetic
+Equation 8.3,10,Child list for any natural level and two certificate rows,SplitArithmetic.Ladder.price,definition,src/lean/SplitArithmetic/Ladder.lean,31,SplitArithmetic
+Equation 8.3,10,Child list for any natural level and two certificate rows,SplitArithmetic.Ladder.child,definition,src/lean/SplitArithmetic/Ladder.lean,35,SplitArithmetic
+Equation 8.3,10,Child list for any natural level and two certificate rows,SplitArithmetic.Ladder.q,definition,src/lean/SplitArithmetic/Ladder.lean,36,SplitArithmetic
+Equation 8.3,10,Child list for any natural level and two certificate rows,SplitArithmetic.Ladder.down,theorem,src/lean/SplitArithmetic/Ladder.lean,38,SplitArithmetic
+Equation 8.3,10,Child list for any natural level and two certificate rows,SplitArithmetic.Ladder.sheet,theorem,src/lean/SplitArithmetic/Ladder.lean,53,SplitArithmetic
+Equation 8.3,10,Child list for any natural level and two certificate rows,SplitArithmetic.Ladder.rules_hold,theorem,src/lean/SplitArithmetic/Ladder.lean,82,SplitArithmetic
+Equation 8.3,10,Child list for any natural level and two certificate rows,SplitArithmetic.Ladder.row_test,theorem,src/lean/SplitArithmetic/Ladder.lean,89,SplitArithmetic
+Equation 9.1,11,The filtration on the rational quotient,SplitArithmetic.Flag.QuotientData,inductive,src/lean/SplitArithmetic/Layers.lean,12,SplitArithmetic.All
+Equation 9.1,11,The filtration on the rational quotient,SplitArithmetic.Flag.layer,definition,src/lean/SplitArithmetic/Layers.lean,16,SplitArithmetic.All
+Equation 9.1,11,The filtration on the rational quotient,SplitArithmetic.Flag.respects,definition,src/lean/SplitArithmetic/Layers.lean,18,SplitArithmetic.All
+Equation 9.1,11,The filtration on the rational quotient,SplitArithmetic.Flag.killed,theorem,src/lean/SplitArithmetic/Layers.lean,21,SplitArithmetic.All
+Equation 9.1,11,The filtration on the rational quotient,SplitArithmetic.Flag.zero,theorem,src/lean/SplitArithmetic/Layers.lean,25,SplitArithmetic.All
+Equation 9.1,11,The filtration on the rational quotient,SplitArithmetic.Flag.grows,theorem,src/lean/SplitArithmetic/Layers.lean,29,SplitArithmetic.All
+Equation 9.1,11,The filtration on the rational quotient,SplitArithmetic.Flag.induced,theorem,src/lean/SplitArithmetic/Layers.lean,36,SplitArithmetic.All
+Equation 9.1,11,The filtration on the rational quotient,SplitArithmetic.Flag.fills,theorem,src/lean/SplitArithmetic/Layers.lean,46,SplitArithmetic.All
+Equation 6.1,8,Exact row formula for the least nonnegative offset,SplitArithmetic.rowFloor,definition,src/lean/SplitArithmetic/Least.lean,10,SplitArithmetic
+Equation 6.1,8,Exact row formula for the least nonnegative offset,SplitArithmetic.copies,definition,src/lean/SplitArithmetic/Least.lean,12,SplitArithmetic
+Equation 6.1,8,Exact row formula for the least nonnegative offset,SplitArithmetic.exact_copies,theorem,src/lean/SplitArithmetic/Least.lean,15,SplitArithmetic
+Equation 6.1,8,Exact row formula for the least nonnegative offset,SplitArithmetic.least_copies,theorem,src/lean/SplitArithmetic/Least.lean,34,SplitArithmetic
+Equation 8.1,10,The signed list and minimum of five copies,SplitArithmetic.Five.signed,definition,src/lean/SplitArithmetic/Least.lean,40,SplitArithmetic
+Equation 8.1,10,The signed list and minimum of five copies,SplitArithmetic.Five.doublePile,definition,src/lean/SplitArithmetic/Least.lean,42,SplitArithmetic
+Equation 8.1,10,The signed list and minimum of five copies,SplitArithmetic.Five.copies_five,theorem,src/lean/SplitArithmetic/Least.lean,44,SplitArithmetic
+Theorem 4.1,5,Equality forces the prescribed openings including at the leaves,SplitArithmetic.Discovery.stay_settled,theorem,src/lean/SplitArithmetic/Leaves.lean,9,SplitArithmetic.All
+Theorem 4.1,5,Equality forces the prescribed openings including at the leaves,SplitArithmetic.Discovery.complete_tree,theorem,src/lean/SplitArithmetic/Leaves.lean,39,SplitArithmetic.All
+Theorem 4.1,5,Equality forces the prescribed openings including at the leaves,SplitArithmetic.Discovery.equality_tree,theorem,src/lean/SplitArithmetic/Leaves.lean,60,SplitArithmetic.All
+Equation 5.1,6,Existence and uniqueness of the level with the horizontal class marked,SplitArithmetic.combine_mark,theorem,src/lean/SplitArithmetic/Levels.lean,10,SplitArithmetic
+Equation 5.1,6,Existence and uniqueness of the level with the horizontal class marked,SplitArithmetic.scale_mark,theorem,src/lean/SplitArithmetic/Levels.lean,16,SplitArithmetic
+Equation 5.1,6,Existence and uniqueness of the level with the horizontal class marked,SplitArithmetic.vertical,definition,src/lean/SplitArithmetic/Levels.lean,21,SplitArithmetic
+Equation 5.1,6,Existence and uniqueness of the level with the horizontal class marked,SplitArithmetic.vertical_test,theorem,src/lean/SplitArithmetic/Levels.lean,33,SplitArithmetic
+Equation 5.1,6,Existence and uniqueness of the level with the horizontal class marked,SplitArithmetic.integer_axis,theorem,src/lean/SplitArithmetic/Levels.lean,43,SplitArithmetic
+Equation 5.1,6,Existence and uniqueness of the level with the horizontal class marked,SplitArithmetic.level_unique,theorem,src/lean/SplitArithmetic/Levels.lean,54,SplitArithmetic
+Equation 5.1,6,Existence and uniqueness of the level with the horizontal class marked,SplitArithmetic.origin,theorem,src/lean/SplitArithmetic/Levels.lean,59,SplitArithmetic
+Lemma C.1,25,Successive corrections of a flag-preserving map,SplitArithmetic.Flag.patch,theorem,src/lean/SplitArithmetic/Lift.lean,10,SplitArithmetic.All
+Lemma C.1,25,Successive corrections of a flag-preserving map,SplitArithmetic.Flag.partial_lift,theorem,src/lean/SplitArithmetic/Lift.lean,51,SplitArithmetic.All
+Lemma C.1,25,Successive corrections of a flag-preserving map,SplitArithmetic.Flag.lifting,theorem,src/lean/SplitArithmetic/Lift.lean,69,SplitArithmetic.All
+Corollary 7.5,9,"Roots of minus one, coprime combination, reduction and lifting",SplitArithmetic.root,definition,src/lean/SplitArithmetic/Local.lean,8,SplitArithmetic
+Corollary 7.5,9,"Roots of minus one, coprime combination, reduction and lifting",SplitArithmetic.roots_down,theorem,src/lean/SplitArithmetic/Local.lean,10,SplitArithmetic
+Corollary 7.5,9,"Roots of minus one, coprime combination, reduction and lifting",SplitArithmetic.polynomial_shift,theorem,src/lean/SplitArithmetic/Local.lean,14,SplitArithmetic
+Corollary 7.5,9,"Roots of minus one, coprime combination, reduction and lifting",SplitArithmetic.join_roots,theorem,src/lean/SplitArithmetic/Local.lean,19,SplitArithmetic
+Corollary 7.5,9,"Roots of minus one, coprime combination, reduction and lifting",SplitArithmetic.mod_four,theorem,src/lean/SplitArithmetic/Local.lean,31,SplitArithmetic
+Corollary 7.5,9,"Roots of minus one, coprime combination, reduction and lifting",SplitArithmetic.fails_four,theorem,src/lean/SplitArithmetic/Local.lean,39,SplitArithmetic
+Corollary 7.5,9,"Roots of minus one, coprime combination, reduction and lifting",SplitArithmetic.root_field,theorem,src/lean/SplitArithmetic/Local.lean,45,SplitArithmetic
+Corollary 7.5,9,"Roots of minus one, coprime combination, reduction and lifting",SplitArithmetic.odd_step,theorem,src/lean/SplitArithmetic/Local.lean,57,SplitArithmetic
+Corollary 7.5,9,"Roots of minus one, coprime combination, reduction and lifting",SplitArithmetic.prime_tower,theorem,src/lean/SplitArithmetic/Local.lean,68,SplitArithmetic
+Theorem 4.2,5,Nonempty comparison and stationary trays for the larger arities,SplitArithmetic.Build.two_spares,theorem,src/lean/SplitArithmetic/Many.lean,10,SplitArithmetic
+Theorem 4.2,5,Nonempty comparison and stationary trays for the larger arities,SplitArithmetic.Build.reversible,theorem,src/lean/SplitArithmetic/Many.lean,30,SplitArithmetic
+Theorem 4.2,5,Nonempty comparison and stationary trays for the larger arities,SplitArithmetic.Build.all_bags,theorem,src/lean/SplitArithmetic/Many.lean,37,SplitArithmetic
+Theorem 4.2,5,Nonempty comparison and stationary trays for the larger arities,SplitArithmetic.Build.stationary_bags,theorem,src/lean/SplitArithmetic/Many.lean,48,SplitArithmetic
+Theorem 4.1,5,Converse and exact characterization for the weights,SplitArithmetic.Discovery.tree_equality,theorem,src/lean/SplitArithmetic/Minimum.lean,8,SplitArithmetic.All
+Theorem 4.1,5,Converse and exact characterization for the weights,SplitArithmetic.Discovery.sharp,theorem,src/lean/SplitArithmetic/Minimum.lean,35,SplitArithmetic.All
+Theorem 11.5,16,No stopping decision at fixed consistent public data,SplitArithmetic.Cost.decides,definition,src/lean/SplitArithmetic/NoCap.lean,7,SplitArithmetic
+Theorem 11.5,16,No stopping decision at fixed consistent public data,SplitArithmetic.Cost.avoid,definition,src/lean/SplitArithmetic/NoCap.lean,12,SplitArithmetic
+Theorem 11.5,16,No stopping decision at fixed consistent public data,SplitArithmetic.Cost.far,definition,src/lean/SplitArithmetic/NoCap.lean,15,SplitArithmetic
+Theorem 11.5,16,No stopping decision at fixed consistent public data,SplitArithmetic.Cost.enough,theorem,src/lean/SplitArithmetic/NoCap.lean,18,SplitArithmetic
+Theorem 11.5,16,No stopping decision at fixed consistent public data,SplitArithmetic.Cost.distant,theorem,src/lean/SplitArithmetic/NoCap.lean,27,SplitArithmetic
+Theorem 11.5,16,No stopping decision at fixed consistent public data,SplitArithmetic.Cost.outside,theorem,src/lean/SplitArithmetic/NoCap.lean,43,SplitArithmetic
+Theorem 11.5,16,No stopping decision at fixed consistent public data,SplitArithmetic.Cost.common_multiple,theorem,src/lean/SplitArithmetic/NoCap.lean,63,SplitArithmetic
+Theorem 11.5,16,No stopping decision at fixed consistent public data,SplitArithmetic.Cost.no_cap,theorem,src/lean/SplitArithmetic/NoCap.lean,76,SplitArithmetic
+Proposition 13.1,18,"Multiplication of coefficient pairs, conjugation and polarization",SplitArithmetic.times,definition,src/lean/SplitArithmetic/Norm.lean,7,SplitArithmetic.All
+Proposition 13.1,18,"Multiplication of coefficient pairs, conjugation and polarization",SplitArithmetic.bar,definition,src/lean/SplitArithmetic/Norm.lean,9,SplitArithmetic.All
+Proposition 13.1,18,"Multiplication of coefficient pairs, conjugation and polarization",SplitArithmetic.rep,definition,src/lean/SplitArithmetic/Norm.lean,10,SplitArithmetic.All
+Proposition 13.1,18,"Multiplication of coefficient pairs, conjugation and polarization",SplitArithmetic.represents,theorem,src/lean/SplitArithmetic/Norm.lean,12,SplitArithmetic.All
+Proposition 13.1,18,"Multiplication of coefficient pairs, conjugation and polarization",SplitArithmetic.norm_product,theorem,src/lean/SplitArithmetic/Norm.lean,24,SplitArithmetic.All
+Proposition 13.1,18,"Multiplication of coefficient pairs, conjugation and polarization",SplitArithmetic.pairing,theorem,src/lean/SplitArithmetic/Norm.lean,34,SplitArithmetic.All
+Proposition 13.1,18,"Multiplication of coefficient pairs, conjugation and polarization",SplitArithmetic.polarize,theorem,src/lean/SplitArithmetic/Norm.lean,40,SplitArithmetic.All
+Proposition 13.1,18,"Multiplication of coefficient pairs, conjugation and polarization",SplitArithmetic.read_window,theorem,src/lean/SplitArithmetic/Norm.lean,45,SplitArithmetic.All
+Theorem 11.5,16,Deterministic stopping without a bound,SplitArithmetic.hidden,definition,src/lean/SplitArithmetic/Obstruction.lean,7,SplitArithmetic
+Theorem 11.5,16,Deterministic stopping without a bound,SplitArithmetic.hidden_data,theorem,src/lean/SplitArithmetic/Obstruction.lean,9,SplitArithmetic
+Theorem 11.5,16,Deterministic stopping without a bound,SplitArithmetic.hidden_sign,theorem,src/lean/SplitArithmetic/Obstruction.lean,14,SplitArithmetic
+Theorem 11.5,16,Deterministic stopping without a bound,SplitArithmetic.hidden_unit,theorem,src/lean/SplitArithmetic/Obstruction.lean,18,SplitArithmetic
+Theorem 11.5,16,Deterministic stopping without a bound,SplitArithmetic.hidden_reply,theorem,src/lean/SplitArithmetic/Obstruction.lean,24,SplitArithmetic
+Theorem 11.5,16,Deterministic stopping without a bound,SplitArithmetic.Ask,inductive,src/lean/SplitArithmetic/Obstruction.lean,37,SplitArithmetic
+Theorem 11.5,16,Deterministic stopping without a bound,SplitArithmetic.modulus,definition,src/lean/SplitArithmetic/Obstruction.lean,41,SplitArithmetic
+Theorem 11.5,16,Deterministic stopping without a bound,SplitArithmetic.reply,definition,src/lean/SplitArithmetic/Obstruction.lean,45,SplitArithmetic
+Theorem 11.5,16,Deterministic stopping without a bound,SplitArithmetic.stable_reply,theorem,src/lean/SplitArithmetic/Obstruction.lean,51,SplitArithmetic
+Theorem 11.5,16,Deterministic stopping without a bound,SplitArithmetic.Program,definition,src/lean/SplitArithmetic/Obstruction.lean,64,SplitArithmetic
+Theorem 11.5,16,Deterministic stopping without a bound,SplitArithmetic.Stops,inductive,src/lean/SplitArithmetic/Obstruction.lean,66,SplitArithmetic
+Theorem 11.5,16,Deterministic stopping without a bound,SplitArithmetic.replay,theorem,src/lean/SplitArithmetic/Obstruction.lean,71,SplitArithmetic
+Theorem 11.5,16,Deterministic stopping without a bound,SplitArithmetic.Decides,definition,src/lean/SplitArithmetic/Obstruction.lean,86,SplitArithmetic
+Theorem 11.5,16,Deterministic stopping without a bound,SplitArithmetic.no_decider,theorem,src/lean/SplitArithmetic/Obstruction.lean,90,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.Op,inductive,src/lean/SplitArithmetic/Operators.lean,7,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.act,definition,src/lean/SplitArithmetic/Operators.lean,14,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.compose,definition,src/lean/SplitArithmetic/Operators.lean,16,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.mix,definition,src/lean/SplitArithmetic/Operators.lean,19,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.scalar,definition,src/lean/SplitArithmetic/Operators.lean,20,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.trace,definition,src/lean/SplitArithmetic/Operators.lean,21,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.det,definition,src/lean/SplitArithmetic/Operators.lean,22,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.delta,definition,src/lean/SplitArithmetic/Operators.lean,23,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.permitted,definition,src/lean/SplitArithmetic/Operators.lean,24,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.wedge,definition,src/lean/SplitArithmetic/Operators.lean,25,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.op_ext,theorem,src/lean/SplitArithmetic/Operators.lean,27,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.act_up,theorem,src/lean/SplitArithmetic/Operators.lean,32,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.act_right,theorem,src/lean/SplitArithmetic/Operators.lean,34,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.act_west,theorem,src/lean/SplitArithmetic/Operators.lean,36,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.act_add,theorem,src/lean/SplitArithmetic/Operators.lean,38,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.act_scale,theorem,src/lean/SplitArithmetic/Operators.lean,41,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.act_compose,theorem,src/lean/SplitArithmetic/Operators.lean,44,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.act_scalar,theorem,src/lean/SplitArithmetic/Operators.lean,48,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.act_mix,theorem,src/lean/SplitArithmetic/Operators.lean,51,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.distinguish,theorem,src/lean/SplitArithmetic/Operators.lean,55,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.act_surfaces,theorem,src/lean/SplitArithmetic/Operators.lean,62,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.det_compose,theorem,src/lean/SplitArithmetic/Operators.lean,67,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.trace_exchange,theorem,src/lean/SplitArithmetic/Operators.lean,71,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.det_identity,theorem,src/lean/SplitArithmetic/Operators.lean,75,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.act_on_line,theorem,src/lean/SplitArithmetic/Operators.lean,80,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.mix_closed,theorem,src/lean/SplitArithmetic/Operators.lean,90,SplitArithmetic
+Equation 7.1,8,"Integral matrices, permitted actions and their algebra",SplitArithmetic.compose_closed,theorem,src/lean/SplitArithmetic/Operators.lean,93,SplitArithmetic
+Theorem 7.2,8,Matrix of an additive map,SplitArithmetic.from_images,theorem,src/lean/SplitArithmetic/Operators.lean,96,SplitArithmetic
+Theorem 7.2,8,Matrix of an additive map,SplitArithmetic.additive_matrix,theorem,src/lean/SplitArithmetic/Operators.lean,103,SplitArithmetic
+Definition 10.1,12,The embedded order generated by a chosen action,SplitArithmetic.Generated,inductive,src/lean/SplitArithmetic/Order.lean,7,SplitArithmetic
+Definition 10.1,12,The embedded order generated by a chosen action,SplitArithmetic.normal_form,theorem,src/lean/SplitArithmetic/Order.lean,15,SplitArithmetic
+Definition 10.1,12,The embedded order generated by a chosen action,SplitArithmetic.commute_order,theorem,src/lean/SplitArithmetic/Order.lean,34,SplitArithmetic
+Definition 10.1,12,The embedded order generated by a chosen action,SplitArithmetic.generated_permitted,theorem,src/lean/SplitArithmetic/Order.lean,41,SplitArithmetic
+Definition 10.1,12,The embedded order generated by a chosen action,SplitArithmetic.generating_class,theorem,src/lean/SplitArithmetic/Order.lean,46,SplitArithmetic
+Theorem 10.2,13,Transport of multiplication and strict partial maps,SplitArithmetic.Transport,definition,src/lean/SplitArithmetic/Order.lean,69,SplitArithmetic
+Theorem 10.2,13,Transport of multiplication and strict partial maps,SplitArithmetic.transport,theorem,src/lean/SplitArithmetic/Order.lean,72,SplitArithmetic
+Theorem 10.2,13,Transport of multiplication and strict partial maps,SplitArithmetic.transport_laws,theorem,src/lean/SplitArithmetic/Order.lean,83,SplitArithmetic
+Theorem 10.2,13,Transport of multiplication and strict partial maps,SplitArithmetic.strict_transport,theorem,src/lean/SplitArithmetic/Order.lean,99,SplitArithmetic
+Definition 10.1,12,The individual test uses no sign hypothesis,SplitArithmetic.each_start,theorem,src/lean/SplitArithmetic/Oriented.lean,7,SplitArithmetic
+Proposition 10.3,13,Handling both signs of the leading coefficient for positive parameter,SplitArithmetic.Reduction.orient,definition,src/lean/SplitArithmetic/Oriented.lean,34,SplitArithmetic
+Proposition 10.3,13,Handling both signs of the leading coefficient for positive parameter,SplitArithmetic.Reduction.same_delta,theorem,src/lean/SplitArithmetic/Oriented.lean,37,SplitArithmetic
+Proposition 10.3,13,Handling both signs of the leading coefficient for positive parameter,SplitArithmetic.Reduction.leading,theorem,src/lean/SplitArithmetic/Oriented.lean,44,SplitArithmetic
+Proposition 10.3,13,Handling both signs of the leading coefficient for positive parameter,SplitArithmetic.Reduction.same_fee,theorem,src/lean/SplitArithmetic/Oriented.lean,51,SplitArithmetic
+Proposition 10.3,13,Handling both signs of the leading coefficient for positive parameter,SplitArithmetic.Reduction.both_signs,theorem,src/lean/SplitArithmetic/Oriented.lean,67,SplitArithmetic
+Lemma B.1,24,Padding to common length with every letter present,SplitArithmetic.Build.Covers,definition,src/lean/SplitArithmetic/Padding.lean,9,SplitArithmetic.All
+Lemma B.1,24,Padding to common length with every letter present,SplitArithmetic.Build.covers_nonempty,theorem,src/lean/SplitArithmetic/Padding.lean,12,SplitArithmetic.All
+Lemma B.1,24,Padding to common length with every letter present,SplitArithmetic.Build.common_word,theorem,src/lean/SplitArithmetic/Padding.lean,18,SplitArithmetic.All
+Lemma B.1,24,Padding to common length with every letter present,SplitArithmetic.Build.covering,theorem,src/lean/SplitArithmetic/Padding.lean,35,SplitArithmetic.All
+Lemma B.1,24,Padding to common length with every letter present,SplitArithmetic.Build.length_block,theorem,src/lean/SplitArithmetic/Padding.lean,42,SplitArithmetic.All
+Lemma B.1,24,Padding to common length with every letter present,SplitArithmetic.Build.pad,theorem,src/lean/SplitArithmetic/Padding.lean,48,SplitArithmetic.All
+Theorem 9.1,11,Parity of dimensions and construction on a complement,SplitArithmetic.Flag.squaresOn,definition,src/lean/SplitArithmetic/Pairing.lean,10,SplitArithmetic.All
+Theorem 9.1,11,Parity of dimensions and construction on a complement,SplitArithmetic.Flag.negative,definition,src/lean/SplitArithmetic/Pairing.lean,13,SplitArithmetic.All
+Theorem 9.1,11,Parity of dimensions and construction on a complement,SplitArithmetic.Flag.even_space,theorem,src/lean/SplitArithmetic/Pairing.lean,16,SplitArithmetic.All
+Theorem 9.1,11,Parity of dimensions and construction on a complement,SplitArithmetic.Flag.even_part,theorem,src/lean/SplitArithmetic/Pairing.lean,24,SplitArithmetic.All
+Theorem 9.1,11,Parity of dimensions and construction on a complement,SplitArithmetic.Flag.two_copies,theorem,src/lean/SplitArithmetic/Pairing.lean,29,SplitArithmetic.All
+Theorem 9.1,11,Parity of dimensions and construction on a complement,SplitArithmetic.Flag.complement,theorem,src/lean/SplitArithmetic/Pairing.lean,43,SplitArithmetic.All
+Theorem 9.1,11,The criterion for a scaled negative scalar square,SplitArithmetic.Flag.evenJumps,definition,src/lean/SplitArithmetic/Parity.lean,9,SplitArithmetic.All
+Theorem 9.1,11,The criterion for a scaled negative scalar square,SplitArithmetic.Flag.necessary,theorem,src/lean/SplitArithmetic/Parity.lean,12,SplitArithmetic.All
+Theorem 9.1,11,The criterion for a scaled negative scalar square,SplitArithmetic.Flag.along_flag,theorem,src/lean/SplitArithmetic/Parity.lean,23,SplitArithmetic.All
+Theorem 9.1,11,The criterion for a scaled negative scalar square,SplitArithmetic.Flag.negative_criterion,theorem,src/lean/SplitArithmetic/Parity.lean,42,SplitArithmetic.All
+Theorem 7.3,9,Prescribed trace and determinant and the quadratic identity,SplitArithmetic.poly,definition,src/lean/SplitArithmetic/Polynomial.lean,6,SplitArithmetic
+Theorem 7.3,9,Prescribed trace and determinant and the quadratic identity,SplitArithmetic.request,definition,src/lean/SplitArithmetic/Polynomial.lean,8,SplitArithmetic
+Theorem 7.3,9,Prescribed trace and determinant and the quadratic identity,SplitArithmetic.cayley,theorem,src/lean/SplitArithmetic/Polynomial.lean,10,SplitArithmetic
+Theorem 7.3,9,Prescribed trace and determinant and the quadratic identity,SplitArithmetic.polynomial,theorem,src/lean/SplitArithmetic/Polynomial.lean,13,SplitArithmetic
+Theorem 7.3,9,Prescribed trace and determinant and the quadratic identity,SplitArithmetic.square_identity,theorem,src/lean/SplitArithmetic/Polynomial.lean,17,SplitArithmetic
+Theorem 7.3,9,Prescribed trace and determinant and the quadratic identity,SplitArithmetic.spread,theorem,src/lean/SplitArithmetic/Polynomial.lean,22,SplitArithmetic
+Corollary 7.4,9,Positive discriminant parameter and negative scalar square,SplitArithmetic.negative_product,theorem,src/lean/SplitArithmetic/Polynomial.lean,26,SplitArithmetic
+Corollary 7.4,9,Positive discriminant parameter and negative scalar square,SplitArithmetic.nonzero_corners,theorem,src/lean/SplitArithmetic/Polynomial.lean,30,SplitArithmetic
+Corollary 7.4,9,Positive discriminant parameter and negative scalar square,SplitArithmetic.positive_residual,theorem,src/lean/SplitArithmetic/Polynomial.lean,33,SplitArithmetic
+Corollary 7.4,9,Positive discriminant parameter and negative scalar square,SplitArithmetic.negative_square_iff,theorem,src/lean/SplitArithmetic/Polynomial.lean,37,SplitArithmetic
+Corollary 7.4,9,Positive discriminant parameter and negative scalar square,SplitArithmetic.trace_norm_unique,theorem,src/lean/SplitArithmetic/Polynomial.lean,55,SplitArithmetic
+Definition 10.1,12,Independence of the two coefficients,SplitArithmetic.combination,theorem,src/lean/SplitArithmetic/Polynomial.lean,65,SplitArithmetic
+Definition 10.1,12,Independence of the two coefficients,SplitArithmetic.sum_mix,theorem,src/lean/SplitArithmetic/Polynomial.lean,70,SplitArithmetic
+Definition 10.1,12,Independence of the two coefficients,SplitArithmetic.coefficients,theorem,src/lean/SplitArithmetic/Polynomial.lean,75,SplitArithmetic
+Equation 12.1,16,"Public data, promise and list of prime tests",SplitArithmetic.Cost.Data,inductive,src/lean/SplitArithmetic/PrimeList.lean,8,SplitArithmetic
+Equation 12.1,16,"Public data, promise and list of prime tests",SplitArithmetic.Cost.admits,definition,src/lean/SplitArithmetic/PrimeList.lean,19,SplitArithmetic
+Equation 12.1,16,"Public data, promise and list of prime tests",SplitArithmetic.Cost.promise,definition,src/lean/SplitArithmetic/PrimeList.lean,22,SplitArithmetic
+Equation 12.1,16,"Public data, promise and list of prime tests",SplitArithmetic.Cost.Key,definition,src/lean/SplitArithmetic/PrimeList.lean,24,SplitArithmetic
+Equation 12.1,16,"Public data, promise and list of prime tests",SplitArithmetic.Cost.pool,definition,src/lean/SplitArithmetic/PrimeList.lean,26,SplitArithmetic
+Equation 12.1,16,"Public data, promise and list of prime tests",SplitArithmetic.Cost.listed,theorem,src/lean/SplitArithmetic/PrimeList.lean,32,SplitArithmetic
+Equation 12.1,16,"Public data, promise and list of prime tests",SplitArithmetic.Cost.nodiv,theorem,src/lean/SplitArithmetic/PrimeList.lean,41,SplitArithmetic
+Equation 12.1,16,"Public data, promise and list of prime tests",SplitArithmetic.Cost.at_d,theorem,src/lean/SplitArithmetic/PrimeList.lean,45,SplitArithmetic
+Equation 12.1,16,"Public data, promise and list of prime tests",SplitArithmetic.Cost.declines,definition,src/lean/SplitArithmetic/PrimeList.lean,50,SplitArithmetic
+Equation 12.1,16,"Public data, promise and list of prime tests",SplitArithmetic.Cost.find_prime,theorem,src/lean/SplitArithmetic/PrimeList.lean,52,SplitArithmetic
+Equation 12.1,16,"Public data, promise and list of prime tests",SplitArithmetic.Cost.prime_decision,theorem,src/lean/SplitArithmetic/PrimeList.lean,75,SplitArithmetic
+Theorem D.3,27,A fresh prime preserving the prescribed positive answers,SplitArithmetic.residue_one,theorem,src/lean/SplitArithmetic/Primes.lean,8,SplitArithmetic.All
+Theorem D.3,27,A fresh prime preserving the prescribed positive answers,SplitArithmetic.new_prime,theorem,src/lean/SplitArithmetic/Primes.lean,26,SplitArithmetic.All
+Theorem D.3,27,A fresh prime preserving the prescribed positive answers,SplitArithmetic.join_occurs,theorem,src/lean/SplitArithmetic/Primes.lean,34,SplitArithmetic.All
+Theorem D.3,27,A fresh prime preserving the prescribed positive answers,SplitArithmetic.select_prime,theorem,src/lean/SplitArithmetic/Primes.lean,40,SplitArithmetic.All
+Equation 12.2,17,Nesting of the initial tests,SplitArithmetic.Cost.hit,definition,src/lean/SplitArithmetic/Priority.lean,8,SplitArithmetic
+Equation 12.2,17,Nesting of the initial tests,SplitArithmetic.Cost.prior,definition,src/lean/SplitArithmetic/Priority.lean,12,SplitArithmetic
+Equation 12.2,17,Nesting of the initial tests,SplitArithmetic.Cost.hit_key,theorem,src/lean/SplitArithmetic/Priority.lean,21,SplitArithmetic
+Equation 12.2,17,Nesting of the initial tests,SplitArithmetic.Cost.first_tests,theorem,src/lean/SplitArithmetic/Priority.lean,30,SplitArithmetic
+Equation 12.2,17,Nesting of the initial tests,SplitArithmetic.Cost.missed,theorem,src/lean/SplitArithmetic/Priority.lean,50,SplitArithmetic
+Equation 12.2,17,Nesting of the initial tests,SplitArithmetic.Cost.both_miss,theorem,src/lean/SplitArithmetic/Priority.lean,64,SplitArithmetic
+Equation 12.2,17,Nesting of the initial tests,SplitArithmetic.Cost.nested,theorem,src/lean/SplitArithmetic/Priority.lean,85,SplitArithmetic
+Theorem D.3,27,Stability tests on subgroups containing a congruence subgroup,SplitArithmetic.stable,definition,src/lean/SplitArithmetic/Probes.lean,7,SplitArithmetic.All
+Theorem D.3,27,Stability tests on subgroups containing a congruence subgroup,SplitArithmetic.stable_pull,theorem,src/lean/SplitArithmetic/Probes.lean,10,SplitArithmetic.All
+Theorem D.3,27,Stability tests on subgroups containing a congruence subgroup,SplitArithmetic.stable_match,theorem,src/lean/SplitArithmetic/Probes.lean,22,SplitArithmetic.All
+Proposition D.4,27,Exact commutator squares and the level,SplitArithmetic.bracket,definition,src/lean/SplitArithmetic/Probes.lean,27,SplitArithmetic.All
+Proposition D.4,27,Exact commutator squares and the level,SplitArithmetic.bracket_trace,theorem,src/lean/SplitArithmetic/Probes.lean,32,SplitArithmetic.All
+Proposition D.4,27,Exact commutator squares and the level,SplitArithmetic.bracket_det,theorem,src/lean/SplitArithmetic/Probes.lean,36,SplitArithmetic.All
+Proposition D.4,27,Exact commutator squares and the level,SplitArithmetic.bracket_question,theorem,src/lean/SplitArithmetic/Probes.lean,47,SplitArithmetic.All
+Corollary 7.5,9,Prime criterion and small tests,SplitArithmetic.admissibleLevel,definition,src/lean/SplitArithmetic/Quarter.lean,6,SplitArithmetic
+Corollary 7.5,9,Prime criterion and small tests,SplitArithmetic.admissible_down,theorem,src/lean/SplitArithmetic/Quarter.lean,9,SplitArithmetic
+Corollary 7.5,9,Prime criterion and small tests,SplitArithmetic.necessary,theorem,src/lean/SplitArithmetic/Quarter.lean,13,SplitArithmetic
+Corollary 7.5,9,Prime criterion and small tests,SplitArithmetic.sufficient,theorem,src/lean/SplitArithmetic/Quarter.lean,21,SplitArithmetic
+Corollary 7.5,9,Prime criterion and small tests,SplitArithmetic.quarter_turn,theorem,src/lean/SplitArithmetic/Quarter.lean,43,SplitArithmetic
+Corollary 7.5,9,Prime criterion and small tests,SplitArithmetic.negation_fails,theorem,src/lean/SplitArithmetic/Quarter.lean,48,SplitArithmetic
+Corollary 7.5,9,Prime criterion and small tests,SplitArithmetic.first_controls,theorem,src/lean/SplitArithmetic/Quarter.lean,53,SplitArithmetic
+Equation 8.2,10,The chosen root at level five,SplitArithmetic.five_change,theorem,src/lean/SplitArithmetic/Quarter.lean,71,SplitArithmetic
+Theorem 4.1,5,Bound with and without a forced zero,SplitArithmetic.Discovery.no_blank,theorem,src/lean/SplitArithmetic/Rank.lean,8,SplitArithmetic.All
+Theorem 4.1,5,Bound with and without a forced zero,SplitArithmetic.Discovery.zero_start,theorem,src/lean/SplitArithmetic/Rank.lean,28,SplitArithmetic.All
+Theorem 4.1,5,Bound with and without a forced zero,SplitArithmetic.Discovery.rank_cost,theorem,src/lean/SplitArithmetic/Rank.lean,37,SplitArithmetic.All
+Theorem 4.1,5,Bound with and without a forced zero,SplitArithmetic.Discovery.needs_root,theorem,src/lean/SplitArithmetic/Rank.lean,45,SplitArithmetic.All
+Appendix C,25,Literal actions on the rational quotient,SplitArithmetic.Flag.includeZ,definition,src/lean/SplitArithmetic/RationalActions.lean,8,SplitArithmetic.All
+Appendix C,25,Literal actions on the rational quotient,SplitArithmetic.Flag.view,definition,src/lean/SplitArithmetic/RationalActions.lean,13,SplitArithmetic.All
+Appendix C,25,Literal actions on the rational quotient,SplitArithmetic.Flag.literal,definition,src/lean/SplitArithmetic/RationalActions.lean,17,SplitArithmetic.All
+Appendix C,25,Literal actions on the rational quotient,SplitArithmetic.Flag.integer_column,theorem,src/lean/SplitArithmetic/RationalActions.lean,23,SplitArithmetic.All
+Appendix C,25,Literal actions on the rational quotient,SplitArithmetic.Flag.respects_split,theorem,src/lean/SplitArithmetic/RationalActions.lean,29,SplitArithmetic.All
+Appendix C,25,Literal actions on the rational quotient,SplitArithmetic.Flag.rational_action,theorem,src/lean/SplitArithmetic/RationalActions.lean,37,SplitArithmetic.All
+Appendix C,25,Literal actions on the rational quotient,SplitArithmetic.Flag.signed_action,theorem,src/lean/SplitArithmetic/RationalActions.lean,50,SplitArithmetic.All
+Appendix C,25,Literal actions on the rational quotient,SplitArithmetic.Flag.quotient_order,theorem,src/lean/SplitArithmetic/RationalActions.lean,57,SplitArithmetic.All
+Theorem 9.1,11,Positive integral multiple and the full rational criterion,SplitArithmetic.Flag.literal_preserves,theorem,src/lean/SplitArithmetic/RationalTest.lean,10,SplitArithmetic.All
+Theorem 9.1,11,Positive integral multiple and the full rational criterion,SplitArithmetic.Flag.unscale,theorem,src/lean/SplitArithmetic/RationalTest.lean,14,SplitArithmetic.All
+Theorem 9.1,11,Positive integral multiple and the full rational criterion,SplitArithmetic.Flag.rational_test,theorem,src/lean/SplitArithmetic/RationalTest.lean,23,SplitArithmetic.All
+Theorem 9.1,11,Positive integral multiple and the full rational criterion,SplitArithmetic.Flag.square_test,theorem,src/lean/SplitArithmetic/RationalTest.lean,37,SplitArithmetic.All
+Equation B.2,24,Reachability in both directions and legality of the splits,SplitArithmetic.Build.Plan.closed,definition,src/lean/SplitArithmetic/Reach.lean,10,SplitArithmetic.All
+Equation B.2,24,Reachability in both directions and legality of the splits,SplitArithmetic.Build.Plan.follow,theorem,src/lean/SplitArithmetic/Reach.lean,13,SplitArithmetic.All
+Equation B.2,24,Reachability in both directions and legality of the splits,SplitArithmetic.Build.Plan.walk,theorem,src/lean/SplitArithmetic/Reach.lean,22,SplitArithmetic.All
+Equation B.2,24,Reachability in both directions and legality of the splits,SplitArithmetic.Build.Plan.head,theorem,src/lean/SplitArithmetic/Reach.lean,28,SplitArithmetic.All
+Equation B.2,24,Reachability in both directions and legality of the splits,SplitArithmetic.Build.Plan.strand,theorem,src/lean/SplitArithmetic/Reach.lean,35,SplitArithmetic.All
+Equation B.2,24,Reachability in both directions and legality of the splits,SplitArithmetic.Build.Plan.start,theorem,src/lean/SplitArithmetic/Reach.lean,38,SplitArithmetic.All
+Equation B.2,24,Reachability in both directions and legality of the splits,SplitArithmetic.Build.Plan.all_letters,theorem,src/lean/SplitArithmetic/Reach.lean,41,SplitArithmetic.All
+Equation B.2,24,Reachability in both directions and legality of the splits,SplitArithmetic.Build.Plan.connected,theorem,src/lean/SplitArithmetic/Reach.lean,53,SplitArithmetic.All
+Equation B.2,24,Reachability in both directions and legality of the splits,SplitArithmetic.Build.Plan.legal,theorem,src/lean/SplitArithmetic/Reach.lean,79,SplitArithmetic.All
+Lemma 11.1,15,Determinants and two kinds of divisibility,SplitArithmetic.readings,definition,src/lean/SplitArithmetic/Readings.lean,7,SplitArithmetic
+Lemma 11.1,15,Determinants and two kinds of divisibility,SplitArithmetic.shifted,definition,src/lean/SplitArithmetic/Readings.lean,9,SplitArithmetic
+Lemma 11.1,15,Determinants and two kinds of divisibility,SplitArithmetic.ordinary,definition,src/lean/SplitArithmetic/Readings.lean,12,SplitArithmetic
+Lemma 11.1,15,Determinants and two kinds of divisibility,SplitArithmetic.sameReplies,definition,src/lean/SplitArithmetic/Readings.lean,14,SplitArithmetic
+Lemma 11.1,15,Determinants and two kinds of divisibility,SplitArithmetic.ordinary_case,theorem,src/lean/SplitArithmetic/Readings.lean,17,SplitArithmetic
+Lemma 11.1,15,Determinants and two kinds of divisibility,SplitArithmetic.shift_arithmetic,theorem,src/lean/SplitArithmetic/Readings.lean,20,SplitArithmetic
+Lemma 11.1,15,Determinants and two kinds of divisibility,SplitArithmetic.read_invariants,theorem,src/lean/SplitArithmetic/Readings.lean,36,SplitArithmetic
+Lemma 11.1,15,Determinants and two kinds of divisibility,SplitArithmetic.same_readings,theorem,src/lean/SplitArithmetic/Readings.lean,41,SplitArithmetic
+Equation 11.4,15,The two extra invariants of shifted answers,SplitArithmetic.sameTag,definition,src/lean/SplitArithmetic/Readings.lean,52,SplitArithmetic
+Equation 11.4,15,The two extra invariants of shifted answers,SplitArithmetic.any_shift,theorem,src/lean/SplitArithmetic/Readings.lean,54,SplitArithmetic
+Equation 11.4,15,The two extra invariants of shifted answers,SplitArithmetic.tag_of_replies,theorem,src/lean/SplitArithmetic/Readings.lean,60,SplitArithmetic
+Equation 11.4,15,The two extra invariants of shifted answers,SplitArithmetic.shifted_class,theorem,src/lean/SplitArithmetic/Readings.lean,76,SplitArithmetic
+Theorem 4.2,5,Necessary and sufficient criterion including distinct children,SplitArithmetic.Build.possible,definition,src/lean/SplitArithmetic/Realization.lean,10,SplitArithmetic.All
+Theorem 4.2,5,Necessary and sufficient criterion including distinct children,SplitArithmetic.Build.build,theorem,src/lean/SplitArithmetic/Realization.lean,14,SplitArithmetic.All
+Theorem 4.2,5,Necessary and sufficient criterion including distinct children,SplitArithmetic.Build.prescribed_pair,theorem,src/lean/SplitArithmetic/Realization.lean,32,SplitArithmetic.All
+Example 4.3,5,Binary versus ternary realization of the same pair,SplitArithmetic.Build.binary,theorem,src/lean/SplitArithmetic/Realization.lean,41,SplitArithmetic.All
+Example 4.3,5,Binary versus ternary realization of the same pair,SplitArithmetic.Build.ternary,theorem,src/lean/SplitArithmetic/Realization.lean,47,SplitArithmetic.All
+Example 4.3,5,Binary versus ternary realization of the same pair,SplitArithmetic.Build.arity_control,theorem,src/lean/SplitArithmetic/Realization.lean,53,SplitArithmetic.All
+Equation 5.7,7,The positive index and the two completed squares,SplitArithmetic.fee,definition,src/lean/SplitArithmetic/Rectangle.lean,10,SplitArithmetic
+Equation 5.7,7,The positive index and the two completed squares,SplitArithmetic.area_formula,theorem,src/lean/SplitArithmetic/Rectangle.lean,12,SplitArithmetic
+Equation 5.7,7,The positive index and the two completed squares,SplitArithmetic.along_first,theorem,src/lean/SplitArithmetic/Rectangle.lean,17,SplitArithmetic
+Equation 5.7,7,The positive index and the two completed squares,SplitArithmetic.along_second,theorem,src/lean/SplitArithmetic/Rectangle.lean,22,SplitArithmetic
+Equation 5.7,7,The positive index and the two completed squares,SplitArithmetic.fee_bounds,theorem,src/lean/SplitArithmetic/Rectangle.lean,27,SplitArithmetic
+Equation 5.7,7,The positive index and the two completed squares,SplitArithmetic.definite,theorem,src/lean/SplitArithmetic/Rectangle.lean,40,SplitArithmetic
+Equation 5.7,7,The positive index and the two completed squares,SplitArithmetic.fee_index,theorem,src/lean/SplitArithmetic/Rectangle.lean,50,SplitArithmetic
+Theorem 10.2,13,An exhaustive rectangle for unit tests and minimum search,SplitArithmetic.side,definition,src/lean/SplitArithmetic/Rectangle.lean,56,SplitArithmetic
+Theorem 10.2,13,An exhaustive rectangle for unit tests and minimum search,SplitArithmetic.on_side,theorem,src/lean/SplitArithmetic/Rectangle.lean,59,SplitArithmetic
+Theorem 10.2,13,An exhaustive rectangle for unit tests and minimum search,SplitArithmetic.candidates,definition,src/lean/SplitArithmetic/Rectangle.lean,65,SplitArithmetic
+Theorem 10.2,13,An exhaustive rectangle for unit tests and minimum search,SplitArithmetic.exhaustive,theorem,src/lean/SplitArithmetic/Rectangle.lean,68,SplitArithmetic
+Theorem 10.2,13,An exhaustive rectangle for unit tests and minimum search,SplitArithmetic.exact_search,theorem,src/lean/SplitArithmetic/Rectangle.lean,73,SplitArithmetic
+Theorem 10.2,13,An exhaustive rectangle for unit tests and minimum search,SplitArithmetic.startBound,definition,src/lean/SplitArithmetic/Rectangle.lean,83,SplitArithmetic
+Theorem 10.2,13,An exhaustive rectangle for unit tests and minimum search,SplitArithmetic.first_try,theorem,src/lean/SplitArithmetic/Rectangle.lean,85,SplitArithmetic
+Theorem 10.2,13,An exhaustive rectangle for unit tests and minimum search,SplitArithmetic.best_start,theorem,src/lean/SplitArithmetic/Rectangle.lean,90,SplitArithmetic
+Proposition 10.3,13,"Centering, exchange, descent and correctness of the minimum",SplitArithmetic.Reduction.Triple,inductive,src/lean/SplitArithmetic/Reduction.lean,7,SplitArithmetic
+Proposition 10.3,13,"Centering, exchange, descent and correctness of the minimum",SplitArithmetic.Reduction.val,definition,src/lean/SplitArithmetic/Reduction.lean,12,SplitArithmetic
+Proposition 10.3,13,"Centering, exchange, descent and correctness of the minimum",SplitArithmetic.Reduction.shift,definition,src/lean/SplitArithmetic/Reduction.lean,13,SplitArithmetic
+Proposition 10.3,13,"Centering, exchange, descent and correctness of the minimum",SplitArithmetic.Reduction.center,definition,src/lean/SplitArithmetic/Reduction.lean,14,SplitArithmetic
+Proposition 10.3,13,"Centering, exchange, descent and correctness of the minimum",SplitArithmetic.Reduction.swap,definition,src/lean/SplitArithmetic/Reduction.lean,16,SplitArithmetic
+Proposition 10.3,13,"Centering, exchange, descent and correctness of the minimum",SplitArithmetic.Reduction.positive,definition,src/lean/SplitArithmetic/Reduction.lean,18,SplitArithmetic
+Proposition 10.3,13,"Centering, exchange, descent and correctness of the minimum",SplitArithmetic.Reduction.least,definition,src/lean/SplitArithmetic/Reduction.lean,20,SplitArithmetic
+Proposition 10.3,13,"Centering, exchange, descent and correctness of the minimum",SplitArithmetic.Reduction.descend,definition,src/lean/SplitArithmetic/Reduction.lean,24,SplitArithmetic
+Proposition 10.3,13,"Centering, exchange, descent and correctness of the minimum",SplitArithmetic.Reduction.shear,theorem,src/lean/SplitArithmetic/Reduction.lean,28,SplitArithmetic
+Proposition 10.3,13,"Centering, exchange, descent and correctness of the minimum",SplitArithmetic.Reduction.exchange,theorem,src/lean/SplitArithmetic/Reduction.lean,33,SplitArithmetic
+Proposition 10.3,13,"Centering, exchange, descent and correctness of the minimum",SplitArithmetic.Reduction.small,theorem,src/lean/SplitArithmetic/Reduction.lean,37,SplitArithmetic
+Proposition 10.3,13,"Centering, exchange, descent and correctness of the minimum",SplitArithmetic.Reduction.short,theorem,src/lean/SplitArithmetic/Reduction.lean,48,SplitArithmetic
+Proposition 10.3,13,"Centering, exchange, descent and correctness of the minimum",SplitArithmetic.Reduction.move,theorem,src/lean/SplitArithmetic/Reduction.lean,65,SplitArithmetic
+Proposition 10.3,13,"Centering, exchange, descent and correctness of the minimum",SplitArithmetic.Reduction.uncenter,theorem,src/lean/SplitArithmetic/Reduction.lean,70,SplitArithmetic
+Proposition 10.3,13,"Centering, exchange, descent and correctness of the minimum",SplitArithmetic.Reduction.unswap,theorem,src/lean/SplitArithmetic/Reduction.lean,79,SplitArithmetic
+Proposition 10.3,13,"Centering, exchange, descent and correctness of the minimum",SplitArithmetic.Reduction.minimum,theorem,src/lean/SplitArithmetic/Reduction.lean,84,SplitArithmetic
+Proposition 10.3,13,"Centering, exchange, descent and correctness of the minimum",SplitArithmetic.Reduction.dataOf,definition,src/lean/SplitArithmetic/Reduction.lean,105,SplitArithmetic
+Proposition 10.3,13,"Centering, exchange, descent and correctness of the minimum",SplitArithmetic.Reduction.as_area,theorem,src/lean/SplitArithmetic/Reduction.lean,107,SplitArithmetic
+Proposition 10.3,13,"Centering, exchange, descent and correctness of the minimum",SplitArithmetic.Reduction.pos_area,theorem,src/lean/SplitArithmetic/Reduction.lean,110,SplitArithmetic
+Proposition 10.3,13,"Centering, exchange, descent and correctness of the minimum",SplitArithmetic.Reduction.reduction_minimum,theorem,src/lean/SplitArithmetic/Reduction.lean,118,SplitArithmetic
+Theorem 12.4,17,Active roots and union of the promises,SplitArithmetic.Cost.roots,definition,src/lean/SplitArithmetic/Residues.lean,8,SplitArithmetic
+Theorem 12.4,17,Active roots and union of the promises,SplitArithmetic.Cost.Index,definition,src/lean/SplitArithmetic/Residues.lean,9,SplitArithmetic
+Theorem 12.4,17,Active roots and union of the promises,SplitArithmetic.Cost.is_root,theorem,src/lean/SplitArithmetic/Residues.lean,13,SplitArithmetic
+Theorem 12.4,17,Active roots and union of the promises,SplitArithmetic.Cost.atRoot,definition,src/lean/SplitArithmetic/Residues.lean,17,SplitArithmetic
+Theorem 12.4,17,Active roots and union of the promises,SplitArithmetic.Cost.normalized,theorem,src/lean/SplitArithmetic/Residues.lean,20,SplitArithmetic
+Theorem 12.4,17,Active roots and union of the promises,SplitArithmetic.Cost.broad,definition,src/lean/SplitArithmetic/Residues.lean,23,SplitArithmetic
+Theorem 12.4,17,Active roots and union of the promises,SplitArithmetic.Cost.union_promise,theorem,src/lean/SplitArithmetic/Residues.lean,26,SplitArithmetic
+Theorem 12.4,17,Active roots and union of the promises,SplitArithmetic.Cost.toll,definition,src/lean/SplitArithmetic/Residues.lean,43,SplitArithmetic
+Theorem 12.4,17,Active roots and union of the promises,SplitArithmetic.Cost.active,definition,src/lean/SplitArithmetic/Residues.lean,45,SplitArithmetic
+Theorem 12.4,17,Active roots and union of the promises,SplitArithmetic.Cost.heavy,definition,src/lean/SplitArithmetic/Residues.lean,47,SplitArithmetic
+Theorem 12.4,17,Active roots and union of the promises,SplitArithmetic.Cost.budget,definition,src/lean/SplitArithmetic/Residues.lean,49,SplitArithmetic
+Theorem 12.4,17,Active roots and union of the promises,SplitArithmetic.Cost.covers,definition,src/lean/SplitArithmetic/Residues.lean,52,SplitArithmetic
+Theorem 12.4,17,Active roots and union of the promises,SplitArithmetic.Cost.belongs,theorem,src/lean/SplitArithmetic/Residues.lean,55,SplitArithmetic
+Theorem 12.4,17,Active roots and union of the promises,SplitArithmetic.Cost.principal,theorem,src/lean/SplitArithmetic/Residues.lean,57,SplitArithmetic
+Theorem 12.4,17,Active roots and union of the promises,SplitArithmetic.Cost.color,definition,src/lean/SplitArithmetic/Residues.lean,60,SplitArithmetic
+Theorem 12.4,17,Active roots and union of the promises,SplitArithmetic.Cost.hue,theorem,src/lean/SplitArithmetic/Residues.lean,62,SplitArithmetic
+Theorem 12.4,17,Active roots and union of the promises,SplitArithmetic.Cost.public_root,theorem,src/lean/SplitArithmetic/Residues.lean,69,SplitArithmetic
+Theorem 12.4,17,Active roots and union of the promises,SplitArithmetic.Cost.for_all,theorem,src/lean/SplitArithmetic/Residues.lean,73,SplitArithmetic
+Theorem 4.1,5,Rooted trees with return at each leaf,SplitArithmetic.Discovery.Tree,inductive,src/lean/SplitArithmetic/Return.lean,11,SplitArithmetic.All
+Theorem 4.1,5,Rooted trees with return at each leaf,SplitArithmetic.Discovery.returns,definition,src/lean/SplitArithmetic/Return.lean,17,SplitArithmetic.All
+Theorem 4.1,5,Rooted trees with return at each leaf,SplitArithmetic.Discovery.returnTree,definition,src/lean/SplitArithmetic/Return.lean,20,SplitArithmetic.All
+Theorem 4.1,5,Rooted trees with return at each leaf,SplitArithmetic.Discovery.apart,definition,src/lean/SplitArithmetic/Return.lean,23,SplitArithmetic.All
+Theorem 4.1,5,Rooted trees with return at each leaf,SplitArithmetic.Discovery.settled,definition,src/lean/SplitArithmetic/Return.lean,26,SplitArithmetic.All
+Theorem 4.1,5,Rooted trees with return at each leaf,SplitArithmetic.Discovery.Tree.origin,theorem,src/lean/SplitArithmetic/Return.lean,29,SplitArithmetic.All
+Theorem 4.1,5,Rooted trees with return at each leaf,SplitArithmetic.Discovery.Tree.cardinality,theorem,src/lean/SplitArithmetic/Return.lean,34,SplitArithmetic.All
+Theorem 4.1,5,Rooted trees with return at each leaf,SplitArithmetic.Discovery.Tree.used,theorem,src/lean/SplitArithmetic/Return.lean,42,SplitArithmetic.All
+Theorem 4.1,5,Rooted trees with return at each leaf,SplitArithmetic.Discovery.pair_values,theorem,src/lean/SplitArithmetic/Return.lean,52,SplitArithmetic.All
+Theorem 4.1,5,Rooted trees with return at each leaf,SplitArithmetic.Discovery.stay_apart,theorem,src/lean/SplitArithmetic/Return.lean,57,SplitArithmetic.All
+Theorem 4.1,5,Rooted trees with return at each leaf,SplitArithmetic.Discovery.loop,theorem,src/lean/SplitArithmetic/Return.lean,75,SplitArithmetic.All
+Theorem 4.1,5,Rooted trees with return at each leaf,SplitArithmetic.Discovery.new_rule,theorem,src/lean/SplitArithmetic/Return.lean,83,SplitArithmetic.All
+Theorem 12.1,16,One rival per indispensable test,SplitArithmetic.Cost.candidate,definition,src/lean/SplitArithmetic/Rivals.lean,7,SplitArithmetic
+Theorem 12.1,16,One rival per indispensable test,SplitArithmetic.Cost.base,definition,src/lean/SplitArithmetic/Rivals.lean,10,SplitArithmetic
+Theorem 12.1,16,One rival per indispensable test,SplitArithmetic.Cost.candidate_valid,theorem,src/lean/SplitArithmetic/Rivals.lean,14,SplitArithmetic
+Theorem 12.1,16,One rival per indispensable test,SplitArithmetic.Cost.starting,theorem,src/lean/SplitArithmetic/Rivals.lean,27,SplitArithmetic
+Theorem 12.1,16,One rival per indispensable test,SplitArithmetic.Cost.alternative,theorem,src/lean/SplitArithmetic/Rivals.lean,31,SplitArithmetic
+Theorem 12.1,16,One rival per indispensable test,SplitArithmetic.Cost.one,theorem,src/lean/SplitArithmetic/Rivals.lean,41,SplitArithmetic
+Theorem 12.1,16,One rival per indispensable test,SplitArithmetic.Cost.silent,theorem,src/lean/SplitArithmetic/Rivals.lean,46,SplitArithmetic
+Theorem 12.1,16,One rival per indispensable test,SplitArithmetic.Cost.common,theorem,src/lean/SplitArithmetic/Rivals.lean,52,SplitArithmetic
+Theorem 12.1,16,One rival per indispensable test,SplitArithmetic.Cost.key,definition,src/lean/SplitArithmetic/Rivals.lean,55,SplitArithmetic
+Theorem 12.1,16,One rival per indispensable test,SplitArithmetic.Cost.unique_reply,theorem,src/lean/SplitArithmetic/Rivals.lean,59,SplitArithmetic
+Lemma B.1,24,Expressing zero-sum differences by nonnegative rows,SplitArithmetic.Build.Row,definition,src/lean/SplitArithmetic/Rows.lean,9,SplitArithmetic.All
+Lemma B.1,24,Expressing zero-sum differences by nonnegative rows,SplitArithmetic.Build.Rows,definition,src/lean/SplitArithmetic/Rows.lean,10,SplitArithmetic.All
+Lemma B.1,24,Expressing zero-sum differences by nonnegative rows,SplitArithmetic.Build.block,definition,src/lean/SplitArithmetic/Rows.lean,12,SplitArithmetic.All
+Lemma B.1,24,Expressing zero-sum differences by nonnegative rows,SplitArithmetic.Build.pile,definition,src/lean/SplitArithmetic/Rows.lean,14,SplitArithmetic.All
+Lemma B.1,24,Expressing zero-sum differences by nonnegative rows,SplitArithmetic.Build.pile_append,theorem,src/lean/SplitArithmetic/Rows.lean,16,SplitArithmetic.All
+Lemma B.1,24,Expressing zero-sum differences by nonnegative rows,SplitArithmetic.Build.pile_cons,theorem,src/lean/SplitArithmetic/Rows.lean,19,SplitArithmetic.All
+Lemma B.1,24,Expressing zero-sum differences by nonnegative rows,SplitArithmetic.Build.differences,definition,src/lean/SplitArithmetic/Rows.lean,22,SplitArithmetic.All
+Lemma B.1,24,Expressing zero-sum differences by nonnegative rows,SplitArithmetic.Build.one_row,theorem,src/lean/SplitArithmetic/Rows.lean,32,SplitArithmetic.All
+Lemma B.1,24,Expressing zero-sum differences by nonnegative rows,SplitArithmetic.Build.avoid_two,theorem,src/lean/SplitArithmetic/Rows.lean,37,SplitArithmetic.All
+Lemma B.1,24,Expressing zero-sum differences by nonnegative rows,SplitArithmetic.Build.exchange,theorem,src/lean/SplitArithmetic/Rows.lean,48,SplitArithmetic.All
+Lemma B.1,24,Expressing zero-sum differences by nonnegative rows,SplitArithmetic.Build.difference_criterion,theorem,src/lean/SplitArithmetic/Rows.lean,55,SplitArithmetic.All
+Definition 3.1,3,Finite binary rules and the child matrix,SplitArithmetic.fork,definition,src/lean/SplitArithmetic/Rules.lean,10,SplitArithmetic
+Definition 3.1,3,Finite binary rules and the child matrix,SplitArithmetic.fork_pair,theorem,src/lean/SplitArithmetic/Rules.lean,13,SplitArithmetic
+Definition 3.1,3,Finite binary rules and the child matrix,SplitArithmetic.ClosedUnder,definition,src/lean/SplitArithmetic/Rules.lean,16,SplitArithmetic
+Definition 3.1,3,Finite binary rules and the child matrix,SplitArithmetic.closure,theorem,src/lean/SplitArithmetic/Rules.lean,18,SplitArithmetic
+Definition 3.1,3,Finite binary rules and the child matrix,SplitArithmetic.fork_step,theorem,src/lean/SplitArithmetic/Rules.lean,33,SplitArithmetic
+Definition 3.1,3,Finite binary rules and the child matrix,SplitArithmetic.fork_relation,theorem,src/lean/SplitArithmetic/Rules.lean,38,SplitArithmetic
+Definition 3.1,3,Finite binary rules and the child matrix,SplitArithmetic.fork_respects,theorem,src/lean/SplitArithmetic/Rules.lean,43,SplitArithmetic
+Definition 3.1,3,Finite binary rules and the child matrix,SplitArithmetic.potential,theorem,src/lean/SplitArithmetic/Rules.lean,48,SplitArithmetic
+Definition 3.1,3,Finite binary rules and the child matrix,SplitArithmetic.twins,theorem,src/lean/SplitArithmetic/Rules.lean,56,SplitArithmetic
+Theorem 12.1,16,Answer histories and adaptive lower bound,SplitArithmetic.Cost.price,definition,src/lean/SplitArithmetic/Runs.lean,8,SplitArithmetic
+Theorem 12.1,16,Answer histories and adaptive lower bound,SplitArithmetic.Cost.paid,definition,src/lean/SplitArithmetic/Runs.lean,12,SplitArithmetic
+Theorem 12.1,16,Answer histories and adaptive lower bound,SplitArithmetic.Cost.Run,inductive,src/lean/SplitArithmetic/Runs.lean,14,SplitArithmetic
+Theorem 12.1,16,Answer histories and adaptive lower bound,SplitArithmetic.Cost.Correct,definition,src/lean/SplitArithmetic/Runs.lean,19,SplitArithmetic
+Theorem 12.1,16,Answer histories and adaptive lower bound,SplitArithmetic.Cost.charged,definition,src/lean/SplitArithmetic/Runs.lean,24,SplitArithmetic
+Theorem 12.1,16,Answer histories and adaptive lower bound,SplitArithmetic.Cost.unique,theorem,src/lean/SplitArithmetic/Runs.lean,29,SplitArithmetic
+Theorem 12.1,16,Answer histories and adaptive lower bound,SplitArithmetic.Cost.imitate,theorem,src/lean/SplitArithmetic/Runs.lean,44,SplitArithmetic
+Theorem 12.1,16,Answer histories and adaptive lower bound,SplitArithmetic.Cost.tested,definition,src/lean/SplitArithmetic/Runs.lean,53,SplitArithmetic
+Theorem 12.1,16,Answer histories and adaptive lower bound,SplitArithmetic.Cost.test_cost,theorem,src/lean/SplitArithmetic/Runs.lean,55,SplitArithmetic
+Theorem 12.1,16,Answer histories and adaptive lower bound,SplitArithmetic.Cost.must_test,theorem,src/lean/SplitArithmetic/Runs.lean,71,SplitArithmetic
+Theorem 12.1,16,Answer histories and adaptive lower bound,SplitArithmetic.Cost.cost_lower,theorem,src/lean/SplitArithmetic/Runs.lean,85,SplitArithmetic
+Section 9,11,Scaled negative squares at zero and positive levels,SplitArithmetic.scaled,definition,src/lean/SplitArithmetic/Scaling.lean,7,SplitArithmetic
+Section 9,11,Scaled negative squares at zero and positive levels,SplitArithmetic.rationalCombination,definition,src/lean/SplitArithmetic/Scaling.lean,10,SplitArithmetic
+Section 9,11,Scaled negative squares at zero and positive levels,SplitArithmetic.rational_test,theorem,src/lean/SplitArithmetic/Scaling.lean,13,SplitArithmetic
+Section 9,11,Scaled negative squares at zero and positive levels,SplitArithmetic.rational_supply,theorem,src/lean/SplitArithmetic/Scaling.lean,25,SplitArithmetic
+Section 9,11,Scaled negative squares at zero and positive levels,SplitArithmetic.line_at_zero,theorem,src/lean/SplitArithmetic/Scaling.lean,29,SplitArithmetic
+Proposition 9.2,11,A shear fixing the chosen unit and moving the quadratic algebra,SplitArithmetic.shear_moves,theorem,src/lean/SplitArithmetic/Scaling.lean,35,SplitArithmetic
+Proposition 9.2,11,A shear fixing the chosen unit and moving the quadratic algebra,SplitArithmetic.noncanonical,theorem,src/lean/SplitArithmetic/Scaling.lean,56,SplitArithmetic
+Theorem D.2,26,Removal of a common square and a separating witness,SplitArithmetic.strip_square,theorem,src/lean/SplitArithmetic/Separation.lean,7,SplitArithmetic.All
+Theorem D.2,26,Removal of a common square and a separating witness,SplitArithmetic.missing_power,theorem,src/lean/SplitArithmetic/Separation.lean,26,SplitArithmetic.All
+Table 1,11,Three products on the same inputs and their action matrices,SplitArithmetic.Seven.P,definition,src/lean/SplitArithmetic/Seven.lean,8,SplitArithmetic
+Table 1,11,Three products on the same inputs and their action matrices,SplitArithmetic.Seven.Q,definition,src/lean/SplitArithmetic/Seven.lean,9,SplitArithmetic
+Table 1,11,Three products on the same inputs and their action matrices,SplitArithmetic.Seven.a,definition,src/lean/SplitArithmetic/Seven.lean,11,SplitArithmetic
+Table 1,11,Three products on the same inputs and their action matrices,SplitArithmetic.Seven.b,definition,src/lean/SplitArithmetic/Seven.lean,12,SplitArithmetic
+Table 1,11,Three products on the same inputs and their action matrices,SplitArithmetic.Seven.d,definition,src/lean/SplitArithmetic/Seven.lean,13,SplitArithmetic
+Table 1,11,Three products on the same inputs and their action matrices,SplitArithmetic.Seven.neutral,definition,src/lean/SplitArithmetic/Seven.lean,14,SplitArithmetic
+Table 1,11,Three products on the same inputs and their action matrices,SplitArithmetic.Seven.names,theorem,src/lean/SplitArithmetic/Seven.lean,16,SplitArithmetic
+Table 1,11,Three products on the same inputs and their action matrices,SplitArithmetic.Seven.three_laws,theorem,src/lean/SplitArithmetic/Seven.lean,21,SplitArithmetic
+Table 1,11,Three products on the same inputs and their action matrices,SplitArithmetic.Seven.outcomes,theorem,src/lean/SplitArithmetic/Seven.lean,25,SplitArithmetic
+Table 1,11,Three products on the same inputs and their action matrices,SplitArithmetic.Seven.multipliers,theorem,src/lean/SplitArithmetic/Seven.lean,32,SplitArithmetic
+Table 1,11,Three products on the same inputs and their action matrices,SplitArithmetic.Seven.plus_readings,theorem,src/lean/SplitArithmetic/Seven.lean,36,SplitArithmetic
+Table 1,11,Three products on the same inputs and their action matrices,SplitArithmetic.Seven.inverse_test,theorem,src/lean/SplitArithmetic/Seven.lean,40,SplitArithmetic
+Table 1,11,Two comparison questions and the failure of a single bit,SplitArithmetic.Seven.two_questions,theorem,src/lean/SplitArithmetic/Seven.lean,47,SplitArithmetic
+Table 1,11,Two comparison questions and the failure of a single bit,SplitArithmetic.Seven.need_two,theorem,src/lean/SplitArithmetic/Seven.lean,52,SplitArithmetic
+Table 1,11,"Distinguishing the three rings by products, parity and nilpotence",SplitArithmetic.Seven.pair,definition,src/lean/SplitArithmetic/Seven.lean,56,SplitArithmetic
+Table 1,11,"Distinguishing the three rings by products, parity and nilpotence",SplitArithmetic.Seven.split_compare,theorem,src/lean/SplitArithmetic/Seven.lean,58,SplitArithmetic
+Table 1,11,"Distinguishing the three rings by products, parity and nilpotence",SplitArithmetic.Seven.parity_image,theorem,src/lean/SplitArithmetic/Seven.lean,63,SplitArithmetic
+Table 1,11,"Distinguishing the three rings by products, parity and nilpotence",SplitArithmetic.Seven.pair_faithful,theorem,src/lean/SplitArithmetic/Seven.lean,71,SplitArithmetic
+Table 1,11,"Distinguishing the three rings by products, parity and nilpotence",SplitArithmetic.Seven.split_reduced,theorem,src/lean/SplitArithmetic/Seven.lean,76,SplitArithmetic
+Table 1,11,"Distinguishing the three rings by products, parity and nilpotence",SplitArithmetic.Seven.split_factors,theorem,src/lean/SplitArithmetic/Seven.lean,85,SplitArithmetic
+Table 1,11,"Distinguishing the three rings by products, parity and nilpotence",SplitArithmetic.Seven.dual_nil,theorem,src/lean/SplitArithmetic/Seven.lean,88,SplitArithmetic
+Table 1,11,"Distinguishing the three rings by products, parity and nilpotence",SplitArithmetic.Seven.gaussian_product,theorem,src/lean/SplitArithmetic/Seven.lean,90,SplitArithmetic
+Table 1,11,"Distinguishing the three rings by products, parity and nilpotence",SplitArithmetic.Seven.sum_zero,theorem,src/lean/SplitArithmetic/Seven.lean,96,SplitArithmetic
+Table 1,11,"Distinguishing the three rings by products, parity and nilpotence",SplitArithmetic.Seven.gaussian_domain,theorem,src/lean/SplitArithmetic/Seven.lean,99,SplitArithmetic
+Theorem 9.1,11,Invertible shears moving a quadratic field,SplitArithmetic.Flag.unit_pair,theorem,src/lean/SplitArithmetic/Shears.lean,11,SplitArithmetic.All
+Theorem 9.1,11,Invertible shears moving a quadratic field,SplitArithmetic.Flag.moves,theorem,src/lean/SplitArithmetic/Shears.lean,30,SplitArithmetic.All
+Theorem 9.1,11,Invertible shears moving a quadratic field,SplitArithmetic.Flag.noninvariant,theorem,src/lean/SplitArithmetic/Shears.lean,41,SplitArithmetic.All
+Definition 3.1,3,"Names, multiplicities, child counts and reachability",SplitArithmetic.Col,definition,src/lean/SplitArithmetic/Sheets.lean,9,SplitArithmetic
+Definition 3.1,3,"Names, multiplicities, child counts and reachability",SplitArithmetic.ArrayZ,definition,src/lean/SplitArithmetic/Sheets.lean,10,SplitArithmetic
+Definition 3.1,3,"Names, multiplicities, child counts and reachability",SplitArithmetic.piece,definition,src/lean/SplitArithmetic/Sheets.lean,14,SplitArithmetic
+Definition 3.1,3,"Names, multiplicities, child counts and reachability",SplitArithmetic.Bag,definition,src/lean/SplitArithmetic/Sheets.lean,16,SplitArithmetic
+Definition 3.1,3,"Names, multiplicities, child counts and reachability",SplitArithmetic.Binary,definition,src/lean/SplitArithmetic/Sheets.lean,18,SplitArithmetic
+Definition 3.1,3,"Names, multiplicities, child counts and reachability",SplitArithmetic.Joined,definition,src/lean/SplitArithmetic/Sheets.lean,20,SplitArithmetic
+Definition 3.1,3,"Names, multiplicities, child counts and reachability",SplitArithmetic.Sheet,inductive,src/lean/SplitArithmetic/Sheets.lean,23,SplitArithmetic
+Definition 3.1,3,"Names, multiplicities, child counts and reachability",SplitArithmetic.Legal,definition,src/lean/SplitArithmetic/Sheets.lean,27,SplitArithmetic
+Definition 3.1,3,"Names, multiplicities, child counts and reachability",SplitArithmetic.size,definition,src/lean/SplitArithmetic/Sheets.lean,28,SplitArithmetic
+Definition 3.1,3,"Names, multiplicities, child counts and reachability",SplitArithmetic.piece_at,theorem,src/lean/SplitArithmetic/Sheets.lean,32,SplitArithmetic
+Definition 3.1,3,"Names, multiplicities, child counts and reachability",SplitArithmetic.piece_bag,theorem,src/lean/SplitArithmetic/Sheets.lean,35,SplitArithmetic
+Definition 3.1,3,"Names, multiplicities, child counts and reachability",SplitArithmetic.locate,theorem,src/lean/SplitArithmetic/Sheets.lean,44,SplitArithmetic
+Definition 3.1,3,"Names, multiplicities, child counts and reachability",SplitArithmetic.bag_more,theorem,src/lean/SplitArithmetic/Sheets.lean,48,SplitArithmetic
+Definition 3.1,3,"Names, multiplicities, child counts and reachability",SplitArithmetic.split_legal,theorem,src/lean/SplitArithmetic/Sheets.lean,55,SplitArithmetic
+Definition 3.1,3,"Names, multiplicities, child counts and reachability",SplitArithmetic.split_entry,theorem,src/lean/SplitArithmetic/Sheets.lean,61,SplitArithmetic
+Definition 3.1,3,"Names, multiplicities, child counts and reachability",SplitArithmetic.split_size,theorem,src/lean/SplitArithmetic/Sheets.lean,65,SplitArithmetic
+Definition 3.1,3,"Names, multiplicities, child counts and reachability",SplitArithmetic.size_split,theorem,src/lean/SplitArithmetic/Sheets.lean,71,SplitArithmetic
+Definition 3.1,3,"Names, multiplicities, child counts and reachability",SplitArithmetic.split_kernel,theorem,src/lean/SplitArithmetic/Sheets.lean,76,SplitArithmetic
+Lemma 7.1,8,A positive column doubling under the split,SplitArithmetic.abs_kernel,theorem,src/lean/SplitArithmetic/Sheets.lean,90,SplitArithmetic
+Lemma 7.1,8,A positive column doubling under the split,SplitArithmetic.positive_column,theorem,src/lean/SplitArithmetic/Sheets.lean,106,SplitArithmetic
+Theorem 13.2,18,Finite shells and removal of the two scalar points,SplitArithmetic.shell,definition,src/lean/SplitArithmetic/Shell.lean,7,SplitArithmetic.All
+Theorem 13.2,18,Finite shells and removal of the two scalar points,SplitArithmetic.axis,definition,src/lean/SplitArithmetic/Shell.lean,8,SplitArithmetic.All
+Theorem 13.2,18,Finite shells and removal of the two scalar points,SplitArithmetic.offAxis,definition,src/lean/SplitArithmetic/Shell.lean,9,SplitArithmetic.All
+Theorem 13.2,18,Finite shells and removal of the two scalar points,SplitArithmetic.reduced_positive,theorem,src/lean/SplitArithmetic/Shell.lean,13,SplitArithmetic.All
+Theorem 13.2,18,Finite shells and removal of the two scalar points,SplitArithmetic.locate_shell,theorem,src/lean/SplitArithmetic/Shell.lean,16,SplitArithmetic.All
+Theorem 13.2,18,Finite shells and removal of the two scalar points,SplitArithmetic.shell_finite,theorem,src/lean/SplitArithmetic/Shell.lean,27,SplitArithmetic.All
+Theorem 13.2,18,Finite shells and removal of the two scalar points,SplitArithmetic.separate_axis,theorem,src/lean/SplitArithmetic/Shell.lean,30,SplitArithmetic.All
+Theorem 13.2,18,Finite shells and removal of the two scalar points,SplitArithmetic.subtract_axis,theorem,src/lean/SplitArithmetic/Shell.lean,35,SplitArithmetic.All
+Theorem 13.2,18,Finite shells and removal of the two scalar points,SplitArithmetic.axis_zero,theorem,src/lean/SplitArithmetic/Shell.lean,42,SplitArithmetic.All
+Theorem 13.2,18,Finite shells and removal of the two scalar points,SplitArithmetic.axis_pair,theorem,src/lean/SplitArithmetic/Shell.lean,48,SplitArithmetic.All
+Theorem 13.2,18,Finite shells and removal of the two scalar points,SplitArithmetic.axis_none,theorem,src/lean/SplitArithmetic/Shell.lean,57,SplitArithmetic.All
+Theorem 13.2,18,Finite shells and removal of the two scalar points,SplitArithmetic.first_row,theorem,src/lean/SplitArithmetic/Shell.lean,61,SplitArithmetic.All
+Corollary 12.2,17,Identification by the known-residue list at a short bound,SplitArithmetic.Cost.tag,definition,src/lean/SplitArithmetic/Short.lean,7,SplitArithmetic
+Corollary 12.2,17,Identification by the known-residue list at a short bound,SplitArithmetic.Cost.same_pair,theorem,src/lean/SplitArithmetic/Short.lean,11,SplitArithmetic
+Corollary 12.2,17,Identification by the known-residue list at a short bound,SplitArithmetic.Cost.unit_pair,theorem,src/lean/SplitArithmetic/Short.lean,34,SplitArithmetic
+Corollary 12.2,17,Identification by the known-residue list at a short bound,SplitArithmetic.Cost.yes_pair,theorem,src/lean/SplitArithmetic/Short.lean,43,SplitArithmetic
+Corollary 12.2,17,Identification by the known-residue list at a short bound,SplitArithmetic.Cost.short_classification,theorem,src/lean/SplitArithmetic/Short.lean,61,SplitArithmetic
+Corollary 12.2,17,The entire transcript and an explicit decoder,SplitArithmetic.Cost.transcript,definition,src/lean/SplitArithmetic/Short.lean,77,SplitArithmetic
+Corollary 12.2,17,The entire transcript and an explicit decoder,SplitArithmetic.Cost.read_pair,definition,src/lean/SplitArithmetic/Short.lean,80,SplitArithmetic
+Corollary 12.2,17,The entire transcript and an explicit decoder,SplitArithmetic.Cost.read_keys,theorem,src/lean/SplitArithmetic/Short.lean,85,SplitArithmetic
+Corollary 12.2,17,Reconstruction at every terminal history and matching lower bound,SplitArithmetic.Cost.recovers,definition,src/lean/SplitArithmetic/Short.lean,121,SplitArithmetic
+Corollary 12.2,17,Reconstruction at every terminal history and matching lower bound,SplitArithmetic.Cost.short_upper,theorem,src/lean/SplitArithmetic/Short.lean,125,SplitArithmetic
+Corollary 12.2,17,Reconstruction at every terminal history and matching lower bound,SplitArithmetic.Cost.recovery_lower,theorem,src/lean/SplitArithmetic/Short.lean,136,SplitArithmetic
+Corollary 12.2,17,Reconstruction at every terminal history and matching lower bound,SplitArithmetic.Cost.short_price,theorem,src/lean/SplitArithmetic/Short.lean,159,SplitArithmetic
+Example 12.3,17,"The exact four questions, the eighteen-cell comparison and both optimal costs",SplitArithmetic.Cost.example_three,definition,src/lean/SplitArithmetic/Short.lean,165,SplitArithmetic
+Example 12.3,17,"The exact four questions, the eighteen-cell comparison and both optimal costs",SplitArithmetic.Cost.four_questions,theorem,src/lean/SplitArithmetic/Short.lean,167,SplitArithmetic
+Corollary 12.2,17,Failure of the prime list at the very next bound,SplitArithmetic.Cost.example_four,definition,src/lean/SplitArithmetic/Short.lean,178,SplitArithmetic
+Corollary 12.2,17,Failure of the prime list at the very next bound,SplitArithmetic.Cost.next_bound,theorem,src/lean/SplitArithmetic/Short.lean,180,SplitArithmetic
+Section 9,11,Permutations of names and the ring of selected turns,SplitArithmetic.follows,definition,src/lean/SplitArithmetic/Shuffles.lean,10,SplitArithmetic.All
+Section 9,11,Permutations of names and the ring of selected turns,SplitArithmetic.shuffle,definition,src/lean/SplitArithmetic/Shuffles.lean,13,SplitArithmetic.All
+Section 9,11,Permutations of names and the ring of selected turns,SplitArithmetic.turns,definition,src/lean/SplitArithmetic/Shuffles.lean,16,SplitArithmetic.All
+Section 9,11,Permutations of names and the ring of selected turns,SplitArithmetic.FromTurns,inductive,src/lean/SplitArithmetic/Shuffles.lean,19,SplitArithmetic.All
+Section 9,11,Permutations of names and the ring of selected turns,SplitArithmetic.turn_order,theorem,src/lean/SplitArithmetic/Shuffles.lean,27,SplitArithmetic.All
+Section 9,11,Permutations of names and the ring of selected turns,SplitArithmetic.relabel,theorem,src/lean/SplitArithmetic/Shuffles.lean,45,SplitArithmetic.All
+Section 9,11,Permutations of names and the ring of selected turns,SplitArithmetic.raw_shuffle,theorem,src/lean/SplitArithmetic/Shuffles.lean,73,SplitArithmetic.All
+Section 9,11,Permutations of names and the ring of selected turns,SplitArithmetic.strict_combinations,theorem,src/lean/SplitArithmetic/Shuffles.lean,80,SplitArithmetic.All
+Lemma A.2,23,Positive maximum argument with no zero name,SplitArithmetic.Discovery.sunny,definition,src/lean/SplitArithmetic/Signs.lean,8,SplitArithmetic.All
+Lemma A.2,23,Positive maximum argument with no zero name,SplitArithmetic.Discovery.peaks,definition,src/lean/SplitArithmetic/Signs.lean,11,SplitArithmetic.All
+Lemma A.2,23,Positive maximum argument with no zero name,SplitArithmetic.Discovery.daylight,theorem,src/lean/SplitArithmetic/Signs.lean,14,SplitArithmetic.All
+Lemma A.2,23,Positive maximum argument with no zero name,SplitArithmetic.Discovery.lone,theorem,src/lean/SplitArithmetic/Signs.lean,19,SplitArithmetic.All
+Lemma A.2,23,Positive maximum argument with no zero name,SplitArithmetic.Discovery.peak_gain,theorem,src/lean/SplitArithmetic/Signs.lean,34,SplitArithmetic.All
+Lemma A.2,23,Positive maximum argument with no zero name,SplitArithmetic.Discovery.sunny_gain,theorem,src/lean/SplitArithmetic/Signs.lean,64,SplitArithmetic.All
+Lemma A.2,23,Positive maximum argument with no zero name,SplitArithmetic.Discovery.peak_one,theorem,src/lean/SplitArithmetic/Signs.lean,76,SplitArithmetic.All
+Lemma A.2,23,Positive maximum argument with no zero name,SplitArithmetic.Discovery.dark,theorem,src/lean/SplitArithmetic/Signs.lean,101,SplitArithmetic.All
+Theorem D.2,26,The divisibility order and a bounded separating test,SplitArithmetic.missing,theorem,src/lean/SplitArithmetic/Spectrum.lean,6,SplitArithmetic.All
+Theorem D.2,26,The divisibility order and a bounded separating test,SplitArithmetic.distinguishes,theorem,src/lean/SplitArithmetic/Spectrum.lean,19,SplitArithmetic.All
+Theorem D.2,26,The divisibility order and a bounded separating test,SplitArithmetic.spectrum_inclusion,theorem,src/lean/SplitArithmetic/Spectrum.lean,35,SplitArithmetic.All
+Theorem D.2,26,The divisibility order and a bounded separating test,SplitArithmetic.same_even_squares,theorem,src/lean/SplitArithmetic/Spectrum.lean,47,SplitArithmetic.All
+Theorem D.2,26,The divisibility order and a bounded separating test,SplitArithmetic.difference_at_three,theorem,src/lean/SplitArithmetic/Spectrum.lean,52,SplitArithmetic.All
+Proposition 9.4,12,A parity restriction invisible from the mark and its sufficiency,SplitArithmetic.Compass.jump,definition,src/lean/SplitArithmetic/SquareActions.lean,9,SplitArithmetic.All
+Proposition 9.4,12,A parity restriction invisible from the mark and its sufficiency,SplitArithmetic.Compass.first_jump,theorem,src/lean/SplitArithmetic/SquareActions.lean,11,SplitArithmetic.All
+Proposition 9.4,12,A parity restriction invisible from the mark and its sufficiency,SplitArithmetic.Compass.crossed,theorem,src/lean/SplitArithmetic/SquareActions.lean,14,SplitArithmetic.All
+Proposition 9.4,12,A parity restriction invisible from the mark and its sufficiency,SplitArithmetic.Compass.cross_values,theorem,src/lean/SplitArithmetic/SquareActions.lean,20,SplitArithmetic.All
+Proposition 9.4,12,A parity restriction invisible from the mark and its sufficiency,SplitArithmetic.Compass.pattern,definition,src/lean/SplitArithmetic/SquareActions.lean,30,SplitArithmetic.All
+Proposition 9.4,12,A parity restriction invisible from the mark and its sufficiency,SplitArithmetic.Compass.constraint,theorem,src/lean/SplitArithmetic/SquareActions.lean,32,SplitArithmetic.All
+Proposition 9.4,12,A parity restriction invisible from the mark and its sufficiency,SplitArithmetic.Compass.actions,theorem,src/lean/SplitArithmetic/SquareActions.lean,49,SplitArithmetic.All
+Proposition 9.4,12,A parity restriction invisible from the mark and its sufficiency,SplitArithmetic.Compass.all_d,theorem,src/lean/SplitArithmetic/SquareActions.lean,56,SplitArithmetic.All
+Proposition 9.4,12,A parity restriction invisible from the mark and its sufficiency,SplitArithmetic.Compass.even_trace,theorem,src/lean/SplitArithmetic/SquareActions.lean,65,SplitArithmetic.All
+Proposition 9.4,12,The mark and lifts of even matrices,SplitArithmetic.Compass.P,definition,src/lean/SplitArithmetic/SquareMark.lean,8,SplitArithmetic.All
+Proposition 9.4,12,The mark and lifts of even matrices,SplitArithmetic.Compass.q,definition,src/lean/SplitArithmetic/SquareMark.lean,9,SplitArithmetic.All
+Proposition 9.4,12,The mark and lifts of even matrices,SplitArithmetic.Compass.children,theorem,src/lean/SplitArithmetic/SquareMark.lean,11,SplitArithmetic.All
+Proposition 9.4,12,The mark and lifts of even matrices,SplitArithmetic.Compass.labels,theorem,src/lean/SplitArithmetic/SquareMark.lean,17,SplitArithmetic.All
+Proposition 9.4,12,The mark and lifts of even matrices,SplitArithmetic.Compass.lx,definition,src/lean/SplitArithmetic/SquareMark.lean,22,SplitArithmetic.All
+Proposition 9.4,12,The mark and lifts of even matrices,SplitArithmetic.Compass.ly,definition,src/lean/SplitArithmetic/SquareMark.lean,23,SplitArithmetic.All
+Proposition 9.4,12,The mark and lifts of even matrices,SplitArithmetic.Compass.exact_mark,theorem,src/lean/SplitArithmetic/SquareMark.lean,25,SplitArithmetic.All
+Proposition 9.4,12,The mark and lifts of even matrices,SplitArithmetic.Compass.strict_add,theorem,src/lean/SplitArithmetic/SquareMark.lean,44,SplitArithmetic.All
+Proposition 9.4,12,The mark and lifts of even matrices,SplitArithmetic.Compass.even_actions,theorem,src/lean/SplitArithmetic/SquareMark.lean,55,SplitArithmetic.All
+Example 9.3,12,Classification of the selected ring,SplitArithmetic.columns,definition,src/lean/SplitArithmetic/SquareOrder.lean,6,SplitArithmetic.All
+Example 9.3,12,Classification of the selected ring,SplitArithmetic.named_columns,theorem,src/lean/SplitArithmetic/SquareOrder.lean,8,SplitArithmetic.All
+Example 9.3,12,Classification of the selected ring,SplitArithmetic.Compass.only_two,theorem,src/lean/SplitArithmetic/SquareOrder.lean,33,SplitArithmetic.All
+Example 9.3,12,Classification of the selected ring,SplitArithmetic.Compass.square_order,theorem,src/lean/SplitArithmetic/SquareOrder.lean,41,SplitArithmetic.All
+Example 9.3,12,Classification of the selected ring,SplitArithmetic.Compass.gaussian,theorem,src/lean/SplitArithmetic/SquareOrder.lean,49,SplitArithmetic.All
+Example 9.3,12,Classification of the selected ring,SplitArithmetic.Compass.all_strict,theorem,src/lean/SplitArithmetic/SquareOrder.lean,54,SplitArithmetic.All
+Equation D.1,26,Window on the coefficient lattice and count by rows,SplitArithmetic.band,definition,src/lean/SplitArithmetic/Squares.lean,8,SplitArithmetic.All
+Equation D.1,26,Window on the coefficient lattice and count by rows,SplitArithmetic.interval,definition,src/lean/SplitArithmetic/Squares.lean,9,SplitArithmetic.All
+Equation D.1,26,Window on the coefficient lattice and count by rows,SplitArithmetic.drawRow,definition,src/lean/SplitArithmetic/Squares.lean,10,SplitArithmetic.All
+Equation D.1,26,Window on the coefficient lattice and count by rows,SplitArithmetic.window,definition,src/lean/SplitArithmetic/Squares.lean,11,SplitArithmetic.All
+Equation D.1,26,Window on the coefficient lattice and count by rows,SplitArithmetic.squareCount,definition,src/lean/SplitArithmetic/Squares.lean,12,SplitArithmetic.All
+Equation D.1,26,Window on the coefficient lattice and count by rows,SplitArithmetic.top_exists,theorem,src/lean/SplitArithmetic/Squares.lean,16,SplitArithmetic.All
+Equation D.1,26,Window on the coefficient lattice and count by rows,SplitArithmetic.horizontal,theorem,src/lean/SplitArithmetic/Squares.lean,26,SplitArithmetic.All
+Equation D.1,26,Window on the coefficient lattice and count by rows,SplitArithmetic.drawn,theorem,src/lean/SplitArithmetic/Squares.lean,30,SplitArithmetic.All
+Equation D.1,26,Window on the coefficient lattice and count by rows,SplitArithmetic.row_interval,theorem,src/lean/SplitArithmetic/Squares.lean,41,SplitArithmetic.All
+Equation D.1,26,Window on the coefficient lattice and count by rows,SplitArithmetic.row_size,theorem,src/lean/SplitArithmetic/Squares.lean,53,SplitArithmetic.All
+Equation D.1,26,Window on the coefficient lattice and count by rows,SplitArithmetic.distinct_rows,theorem,src/lean/SplitArithmetic/Squares.lean,58,SplitArithmetic.All
+Equation D.1,26,Window on the coefficient lattice and count by rows,SplitArithmetic.count_rows,theorem,src/lean/SplitArithmetic/Squares.lean,66,SplitArithmetic.All
+Appendix B,23,Independent stationary differences and exact image,SplitArithmetic.Build.retract,theorem,src/lean/SplitArithmetic/Stationary.lean,11,SplitArithmetic.All
+Appendix B,23,Independent stationary differences and exact image,SplitArithmetic.Build.Plan.diffs,definition,src/lean/SplitArithmetic/Stationary.lean,32,SplitArithmetic.All
+Appendix B,23,Independent stationary differences and exact image,SplitArithmetic.Build.Plan.coords,definition,src/lean/SplitArithmetic/Stationary.lean,35,SplitArithmetic.All
+Appendix B,23,Independent stationary differences and exact image,SplitArithmetic.Build.Plan.reads_diffs,theorem,src/lean/SplitArithmetic/Stationary.lean,39,SplitArithmetic.All
+Appendix B,23,Independent stationary differences and exact image,SplitArithmetic.Build.Plan.identical,theorem,src/lean/SplitArithmetic/Stationary.lean,49,SplitArithmetic.All
+Appendix B,23,Independent stationary differences and exact image,SplitArithmetic.Build.Plan.stationary,theorem,src/lean/SplitArithmetic/Stationary.lean,57,SplitArithmetic.All
+Appendix B,23,Independent stationary differences and exact image,SplitArithmetic.Build.Plan.stationary_basis,theorem,src/lean/SplitArithmetic/Stationary.lean,63,SplitArithmetic.All
+Appendix B,23,Independent stationary differences and exact image,SplitArithmetic.Build.Plan.realizes_mark,theorem,src/lean/SplitArithmetic/Stationary.lean,68,SplitArithmetic.All
+Theorem D.3,27,Exact answers to both queries together and adaptive replay,SplitArithmetic.Survey.reducedSet,definition,src/lean/SplitArithmetic/Survey.lean,8,SplitArithmetic.All
+Theorem D.3,27,Exact answers to both queries together and adaptive replay,SplitArithmetic.Survey.transport_set,theorem,src/lean/SplitArithmetic/Survey.lean,11,SplitArithmetic.All
+Theorem D.3,27,Exact answers to both queries together and adaptive replay,SplitArithmetic.Survey.Report,definition,src/lean/SplitArithmetic/Survey.lean,20,SplitArithmetic.All
+Theorem D.3,27,Exact answers to both queries together and adaptive replay,SplitArithmetic.Survey.observe,definition,src/lean/SplitArithmetic/Survey.lean,21,SplitArithmetic.All
+Theorem D.3,27,Exact answers to both queries together and adaptive replay,SplitArithmetic.Survey.joint,theorem,src/lean/SplitArithmetic/Survey.lean,23,SplitArithmetic.All
+Theorem D.3,27,Exact answers to both queries together and adaptive replay,SplitArithmetic.Survey.Observer,definition,src/lean/SplitArithmetic/Survey.lean,32,SplitArithmetic.All
+Theorem D.3,27,Exact answers to both queries together and adaptive replay,SplitArithmetic.Survey.Ended,inductive,src/lean/SplitArithmetic/Survey.lean,34,SplitArithmetic.All
+Theorem D.3,27,Exact answers to both queries together and adaptive replay,SplitArithmetic.Survey.history,theorem,src/lean/SplitArithmetic/Survey.lean,39,SplitArithmetic.All
+Theorem D.3,27,Exact answers to both queries together and adaptive replay,SplitArithmetic.Survey.larger,theorem,src/lean/SplitArithmetic/Survey.lean,50,SplitArithmetic.All
+Equation C.1,25,A commuting sum with a prescribed contribution,SplitArithmetic.Flag.ladder,definition,src/lean/SplitArithmetic/Telescope.lean,10,SplitArithmetic.All
+Equation C.1,25,A commuting sum with a prescribed contribution,SplitArithmetic.Flag.telescope,theorem,src/lean/SplitArithmetic/Telescope.lean,14,SplitArithmetic.All
+Equation C.1,25,A commuting sum with a prescribed contribution,SplitArithmetic.Flag.ladder_action,theorem,src/lean/SplitArithmetic/Telescope.lean,25,SplitArithmetic.All
+Equation C.1,25,A commuting sum with a prescribed contribution,SplitArithmetic.Flag.factor,theorem,src/lean/SplitArithmetic/Telescope.lean,32,SplitArithmetic.All
+Equation C.1,25,A commuting sum with a prescribed contribution,SplitArithmetic.Flag.section_at,theorem,src/lean/SplitArithmetic/Telescope.lean,44,SplitArithmetic.All
+Appendix B,23,Final values and relations surviving elimination,SplitArithmetic.Build.offset,definition,src/lean/SplitArithmetic/Terminal.lean,11,SplitArithmetic.All
+Appendix B,23,Final values and relations surviving elimination,SplitArithmetic.Build.terminal,theorem,src/lean/SplitArithmetic/Terminal.lean,16,SplitArithmetic.All
+Appendix B,23,Final values and relations surviving elimination,SplitArithmetic.Build.remember,theorem,src/lean/SplitArithmetic/Terminal.lean,26,SplitArithmetic.All
+Appendix B,23,Final values and relations surviving elimination,SplitArithmetic.Build.identify,theorem,src/lean/SplitArithmetic/Terminal.lean,46,SplitArithmetic.All
+Theorem D.2,26,Available positive discriminant parameters and local obstructions,SplitArithmetic.spectrum,definition,src/lean/SplitArithmetic/Tests.lean,8,SplitArithmetic.All
+Theorem D.2,26,Available positive discriminant parameters and local obstructions,SplitArithmetic.trace_zero,theorem,src/lean/SplitArithmetic/Tests.lean,10,SplitArithmetic.All
+Theorem D.2,26,Available positive discriminant parameters and local obstructions,SplitArithmetic.inherited,theorem,src/lean/SplitArithmetic/Tests.lean,16,SplitArithmetic.All
+Theorem D.2,26,Available positive discriminant parameters and local obstructions,SplitArithmetic.odd_missing,theorem,src/lean/SplitArithmetic/Tests.lean,20,SplitArithmetic.All
+Theorem D.2,26,Available positive discriminant parameters and local obstructions,SplitArithmetic.two_missing,theorem,src/lean/SplitArithmetic/Tests.lean,40,SplitArithmetic.All
+Theorem D.2,26,Available positive discriminant parameters and local obstructions,SplitArithmetic.first_missing,theorem,src/lean/SplitArithmetic/Tests.lean,53,SplitArithmetic.All
+Theorem D.2,26,Available positive discriminant parameters and local obstructions,SplitArithmetic.second_missing,theorem,src/lean/SplitArithmetic/Tests.lean,67,SplitArithmetic.All
+Figure 2,14,Keeping every labelled determinant while changing the occupied grid,SplitArithmetic.jump,definition,src/lean/SplitArithmetic/Tiles.lean,7,SplitArithmetic
+Figure 2,14,Keeping every labelled determinant while changing the occupied grid,SplitArithmetic.jump_allowed,theorem,src/lean/SplitArithmetic/Tiles.lean,9,SplitArithmetic
+Figure 2,14,Keeping every labelled determinant while changing the occupied grid,SplitArithmetic.jump_data,theorem,src/lean/SplitArithmetic/Tiles.lean,14,SplitArithmetic
+Figure 2,14,Keeping every labelled determinant while changing the occupied grid,SplitArithmetic.jump_norm,theorem,src/lean/SplitArithmetic/Tiles.lean,20,SplitArithmetic
+Figure 2,14,Keeping every labelled determinant while changing the occupied grid,SplitArithmetic.jump_tile,theorem,src/lean/SplitArithmetic/Tiles.lean,24,SplitArithmetic
+Figure 2,14,Keeping every labelled determinant while changing the occupied grid,SplitArithmetic.tile_min,theorem,src/lean/SplitArithmetic/Tiles.lean,28,SplitArithmetic
+Figure 2,14,Keeping every labelled determinant while changing the occupied grid,SplitArithmetic.jump_test,theorem,src/lean/SplitArithmetic/Tiles.lean,42,SplitArithmetic
+Figure 2,14,Keeping every labelled determinant while changing the occupied grid,SplitArithmetic.covers_grid,theorem,src/lean/SplitArithmetic/Tiles.lean,52,SplitArithmetic
+Figure 2,14,Keeping every labelled determinant while changing the occupied grid,SplitArithmetic.grid_member,theorem,src/lean/SplitArithmetic/Tiles.lean,63,SplitArithmetic
+Equation 9.1,11,"Rational quotient, torsion and equality of ranks",SplitArithmetic.Flag.canonical,theorem,src/lean/SplitArithmetic/Torsion.lean,13,SplitArithmetic.All
+Equation 9.1,11,"Rational quotient, torsion and equality of ranks",SplitArithmetic.Flag.integral,theorem,src/lean/SplitArithmetic/Torsion.lean,18,SplitArithmetic.All
+Equation 9.1,11,"Rational quotient, torsion and equality of ranks",SplitArithmetic.Flag.clear,theorem,src/lean/SplitArithmetic/Torsion.lean,22,SplitArithmetic.All
+Equation 9.1,11,"Rational quotient, torsion and equality of ranks",SplitArithmetic.Flag.column_relation,theorem,src/lean/SplitArithmetic/Torsion.lean,28,SplitArithmetic.All
+Equation 9.1,11,"Rational quotient, torsion and equality of ranks",SplitArithmetic.Flag.kernel_torsion,theorem,src/lean/SplitArithmetic/Torsion.lean,33,SplitArithmetic.All
+Equation 9.1,11,"Rational quotient, torsion and equality of ranks",SplitArithmetic.Flag.localized,theorem,src/lean/SplitArithmetic/Torsion.lean,56,SplitArithmetic.All
+Equation 9.1,11,"Rational quotient, torsion and equality of ranks",SplitArithmetic.Flag.same_rank,theorem,src/lean/SplitArithmetic/Torsion.lean,83,SplitArithmetic.All
+Equation 3.1,3,Local nonempty comparison from issue 02,SplitArithmetic.Trade,inductive,src/lean/SplitArithmetic/Trades.lean,10,SplitArithmetic
+Equation 3.1,3,Local nonempty comparison from issue 02,SplitArithmetic.peel,theorem,src/lean/SplitArithmetic/Trades.lean,19,SplitArithmetic
+Equation 3.1,3,Local nonempty comparison from issue 02,SplitArithmetic.Growing,inductive,src/lean/SplitArithmetic/Trades.lean,30,SplitArithmetic
+Equation 3.1,3,Local nonempty comparison from issue 02,SplitArithmetic.Sheet.grows,theorem,src/lean/SplitArithmetic/Trades.lean,35,SplitArithmetic
+Equation 3.1,3,Local nonempty comparison from issue 02,SplitArithmetic.path,theorem,src/lean/SplitArithmetic/Trades.lean,40,SplitArithmetic
+Equation 3.1,3,Local nonempty comparison from issue 02,SplitArithmetic.two_paths,theorem,src/lean/SplitArithmetic/Trades.lean,51,SplitArithmetic
+Equation 3.1,3,Local nonempty comparison from issue 02,SplitArithmetic.piles,theorem,src/lean/SplitArithmetic/Trades.lean,64,SplitArithmetic
+Equation 3.1,3,Local nonempty comparison from issue 02,SplitArithmetic.cover,theorem,src/lean/SplitArithmetic/Trades.lean,77,SplitArithmetic
+Equation 3.1,3,Local nonempty comparison from issue 02,SplitArithmetic.absorb,theorem,src/lean/SplitArithmetic/Trades.lean,86,SplitArithmetic
+Equation 3.1,3,Local nonempty comparison from issue 02,SplitArithmetic.cancel_trades,theorem,src/lean/SplitArithmetic/Trades.lean,101,SplitArithmetic
+Equation 3.1,3,Local nonempty comparison from issue 02,SplitArithmetic.simultaneous,theorem,src/lean/SplitArithmetic/Trades.lean,109,SplitArithmetic
+Equation 3.1,3,Local nonempty comparison from issue 02,SplitArithmetic.boundary,definition,src/lean/SplitArithmetic/Trades.lean,120,SplitArithmetic
+Equation 3.1,3,Local nonempty comparison from issue 02,SplitArithmetic.boundaries,theorem,src/lean/SplitArithmetic/Trades.lean,122,SplitArithmetic
+Equation 3.1,3,Local nonempty comparison from issue 02,SplitArithmetic.parts,theorem,src/lean/SplitArithmetic/Trades.lean,147,SplitArithmetic
+Equation 3.1,3,Local nonempty comparison from issue 02,SplitArithmetic.compare_growing,theorem,src/lean/SplitArithmetic/Trades.lean,169,SplitArithmetic
+Equation 3.1,3,Local nonempty comparison from issue 02,SplitArithmetic.comparison,theorem,src/lean/SplitArithmetic/Trades.lean,185,SplitArithmetic
+Theorem 12.4,17,Two paths to the lower bound,SplitArithmetic.Cost.other_test,theorem,src/lean/SplitArithmetic/Unseen.lean,10,SplitArithmetic
+Theorem 12.4,17,Two paths to the lower bound,SplitArithmetic.Cost.no_success,theorem,src/lean/SplitArithmetic/Unseen.lean,25,SplitArithmetic
+Theorem 12.4,17,Two paths to the lower bound,SplitArithmetic.Cost.early_payment,theorem,src/lean/SplitArithmetic/Unseen.lean,42,SplitArithmetic
+Theorem 12.4,17,Two paths to the lower bound,SplitArithmetic.Cost.hidden_lower,theorem,src/lean/SplitArithmetic/Unseen.lean,58,SplitArithmetic
+Lemma A.1,22,Rational weight dimension equals the free rank,SplitArithmetic.Discovery.relationQ,definition,src/lean/SplitArithmetic/WeightRank.lean,10,SplitArithmetic.All
+Lemma A.1,22,Rational weight dimension equals the free rank,SplitArithmetic.Discovery.relation_matrix,theorem,src/lean/SplitArithmetic/WeightRank.lean,13,SplitArithmetic.All
+Lemma A.1,22,Rational weight dimension equals the free rank,SplitArithmetic.Discovery.as_weights,theorem,src/lean/SplitArithmetic/WeightRank.lean,20,SplitArithmetic.All
+Lemma A.1,22,Rational weight dimension equals the free rank,SplitArithmetic.Discovery.weight_rank,theorem,src/lean/SplitArithmetic/WeightRank.lean,35,SplitArithmetic.All
+Theorem 4.1,5,Transfer of sharpness to a presented group,SplitArithmetic.Discovery.minimum,theorem,src/lean/SplitArithmetic/WeightRank.lean,46,SplitArithmetic.All
+Proposition D.1,26,Inferring the row bound and recovering the discriminant from totals,SplitArithmetic.decodeRows,definition,src/lean/SplitArithmetic/Windows.lean,8,SplitArithmetic.All
+Proposition D.1,26,Inferring the row bound and recovering the discriminant from totals,SplitArithmetic.fits,definition,src/lean/SplitArithmetic/Windows.lean,11,SplitArithmetic.All
+Proposition D.1,26,Inferring the row bound and recovering the discriminant from totals,SplitArithmetic.decode_odd,theorem,src/lean/SplitArithmetic/Windows.lean,16,SplitArithmetic.All
+Proposition D.1,26,Inferring the row bound and recovering the discriminant from totals,SplitArithmetic.row_unique,theorem,src/lean/SplitArithmetic/Windows.lean,36,SplitArithmetic.All
+Proposition D.1,26,Inferring the row bound and recovering the discriminant from totals,SplitArithmetic.narrow,theorem,src/lean/SplitArithmetic/Windows.lean,44,SplitArithmetic.All
+Proposition D.1,26,Inferring the row bound and recovering the discriminant from totals,SplitArithmetic.top_large,theorem,src/lean/SplitArithmetic/Windows.lean,52,SplitArithmetic.All
+Proposition D.1,26,Inferring the row bound and recovering the discriminant from totals,SplitArithmetic.square_inverse,theorem,src/lean/SplitArithmetic/Windows.lean,61,SplitArithmetic.All
+Proposition D.1,26,Inferring the row bound and recovering the discriminant from totals,SplitArithmetic.finite_candidates,theorem,src/lean/SplitArithmetic/Windows.lean,78,SplitArithmetic.All
+Proposition D.1,26,Inferring the row bound and recovering the discriminant from totals,SplitArithmetic.central_row,theorem,src/lean/SplitArithmetic/Windows.lean,84,SplitArithmetic.All
+Theorem 12.4,17,Descending priority and optimality,SplitArithmetic.Cost.more,theorem,src/lean/SplitArithmetic/Withheld.lean,11,SplitArithmetic
+Theorem 12.4,17,Descending priority and optimality,SplitArithmetic.Cost.residual,theorem,src/lean/SplitArithmetic/Withheld.lean,15,SplitArithmetic
+Theorem 12.4,17,Descending priority and optimality,SplitArithmetic.Cost.plan,theorem,src/lean/SplitArithmetic/Withheld.lean,32,SplitArithmetic
+Theorem 12.4,17,Descending priority and optimality,SplitArithmetic.Cost.hidden_optimum,theorem,src/lean/SplitArithmetic/Withheld.lean,69,SplitArithmetic
+Equation 8.1,10,Commutation and action of the printed positive list,SplitArithmetic.check_labels,theorem,src/lean/SplitArithmetic/Witness.lean,9,SplitArithmetic
+Equation 8.1,10,Commutation and action of the printed positive list,SplitArithmetic.Five.move,definition,src/lean/SplitArithmetic/Witness.lean,29,SplitArithmetic
+Equation 8.1,10,Commutation and action of the printed positive list,SplitArithmetic.Five.table,definition,src/lean/SplitArithmetic/Witness.lean,30,SplitArithmetic
+Equation 8.1,10,Commutation and action of the printed positive list,SplitArithmetic.Five.checked_move,theorem,src/lean/SplitArithmetic/Witness.lean,33,SplitArithmetic
