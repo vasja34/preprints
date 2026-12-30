@@ -71,12 +71,14 @@ Read `formal-verification.txt` beside `stages.tsv` in the printed run directory.
 ## Citation and corrections
 
 **GitHub** <https://github.com/vasja34/preprints/tree/main/math-SO/growth-and-matching>\
-**Website** <https://vasja34.github.io/preprints/math-SO/growth-and-matching/>
+**Website** <https://vasja34.github.io/preprints/math-SO/growth-and-matching/>\
+**DOI** <https://doi.org/10.5281/zenodo.25804784>
 
 Vadim Moldavsky and Codex GPT-6.3 Astra Max, fifth article in *Splitting and Observation*, 30 December 2026. Correspondence and corrections to [Vadim Moldavsky](mailto:vajsa34@gmail.com). Codex provided AI assistance in drafting, mathematical checks, programming and illustrations.
 
 ```bibtex
 @misc{MoldavskyMatching2026,
+  doi = {10.5281/zenodo.25804784},
   author = {Moldavsky, Vadim and {Codex GPT-6.3 Astra Max}},
   title = {{Splitting and Observation: The Same Scales, Lengths and Budgets Can Reveal or Hide a Growth Law}},
   year = {2026},

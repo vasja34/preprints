@@ -114,12 +114,14 @@ The first command skips proof compilation and replay. The second runs all stages
 ## Citation and corrections
 
 **GitHub** <https://github.com/vasja34/preprints/tree/main/math-biology/observed-together>\
-**Website** <https://vasja34.github.io/preprints/math-biology/observed-together/>
+**Website** <https://vasja34.github.io/preprints/math-biology/observed-together/>\
+**DOI** <https://doi.org/10.5281/zenodo.25804796>
 
 Moldavsky, Vadim, with Codex GPT-6.3 Astra Max. *What Must Be Observed Together? A Foundation for Splitting and Observation in Biology*. Research preprint, 2026. Codex provided AI assistance.
 
 ```bibtex
 @misc{moldavsky2026observed,
+  doi = {10.5281/zenodo.25804796},
   author = {Moldavsky, Vadim and {Codex GPT-6.3 Astra Max}},
   orcid = {https://orcid.org/0009-0003-6223-4785},
   title = {What Must Be Observed Together? A Foundation for Splitting and Observation in Biology},

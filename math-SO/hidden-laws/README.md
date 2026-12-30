@@ -56,12 +56,14 @@ The [proof index](src/lean/results.csv) and [scope notes](src/lean/README.md) di
 ## Citation and corrections
 
 **GitHub** <https://github.com/vasja34/preprints/tree/main/math-SO/hidden-laws>\
-**Website** <https://vasja34.github.io/preprints/math-SO/hidden-laws/>
+**Website** <https://vasja34.github.io/preprints/math-SO/hidden-laws/>\
+**DOI** <https://doi.org/10.5281/zenodo.25804788>
 
 Send corrections to [Vadim Moldavsky](mailto:vajsa34@gmail.com). Codex provided AI assistance in writing, mathematics, programming and illustrations.
 
 ```bibtex
 @misc{MoldavskyHiddenLaws2026,
+  doi = {10.5281/zenodo.25804788},
   author = {Moldavsky, Vadim and {Codex GPT-6.3 Astra Max}},
   title = {{Splitting and Observation: A Quarter Turn Can Hide from Every Single-Input Test}},
   year = {2026},
