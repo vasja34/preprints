@@ -93,12 +93,14 @@ Quick mode tests calculations, browser behaviour and source integrity, and marks
 ## Citation and corrections
 
 **GitHub** <https://github.com/vasja34/preprints/tree/main/math-SO/two-witnesses>\
-**Website** <https://vasja34.github.io/preprints/math-SO/two-witnesses/>
+**Website** <https://vasja34.github.io/preprints/math-SO/two-witnesses/>\
+**DOI** <https://doi.org/10.5281/zenodo.25810588>
 
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *Splitting and Observation: Two Witnesses Together Can Rule Out Both Rivals*. Research preprint, 2026. Codex provided AI assistance. Corrections to [Vadim Moldavsky](mailto:vajsa34@gmail.com), [ORCID 0009-0003-6223-4785](https://orcid.org/0009-0003-6223-4785).
 
 ```bibtex
 @misc{MoldavskyTwoWitnesses2026,
+  doi = {10.5281/zenodo.25810588},
   author = {Moldavsky, Vadim and {Codex GPT-6.3 Astra Max}},
   orcid = {https://orcid.org/0009-0003-6223-4785},
   title = {{Splitting and Observation: Two Witnesses Together Can Rule Out Both Rivals}},
