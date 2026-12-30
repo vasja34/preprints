@@ -18,6 +18,8 @@ Why call C zero? Pick any card in any nonempty hand. Whether that card is A, B o
 
 This first paper lays the foundations for the Splitting and Observation series. The series asks how much mathematics we can build by specifying how things split and how we observe them. We start without numerical values, points or a line. We supply finite hands, joining, rearrangement and the rules for replacing a part. Change even one permission and the answer can change.
 
+**Can two settings reveal a line?** [See the result in pictures](dashboard.html#first-reading) or [open the companion with a one-page guide](visualizations/companion-with-guide.pdf). The new opening leaf is numbered i. Printed page numbers in the [original companion](splitting-and-observation-companion.pdf) stay the same.
+
 ## Make a number before writing a numeral
 
 Imagine a machine that gives back C whatever you hand it. Make the next machine by putting the original input beside the old answer. Keep the input fixed at BB. Predict the next two answers.
@@ -76,12 +78,14 @@ The command prints the path of a fresh report. Proofs, tests on finite inputs an
 ## Citation and corrections
 
 **GitHub** <https://github.com/vasja34/preprints/tree/main/math-SO/splitting-and-observation>\
-**Website** <https://vasja34.github.io/preprints/math-SO/splitting-and-observation/>
+**Website** <https://vasja34.github.io/preprints/math-SO/splitting-and-observation/>\
+**DOI** <https://doi.org/10.5281/zenodo.25772448>
 
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *Mathematics of Splitting and Observation — Foundations*. Research preprint, 2026. Accompanied by *A Card That Does Nothing*. Codex provided AI assistance. The ORCID belongs to Vadim Moldavsky, the corresponding author. Please send corrections to [vajsa34@gmail.com](mailto:vajsa34@gmail.com).
 
 ```bibtex
 @misc{moldavsky2026splitting,
+  doi = {10.5281/zenodo.25772448},
   author = {Moldavsky, Vadim and {Codex GPT-6.3 Astra Max}},
   title = {Mathematics of Splitting and Observation — Foundations},
   year = {2026},

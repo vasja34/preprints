@@ -42,7 +42,7 @@
    <p>You may rearrange the cards. You may also make any of these three trades, in either direction.</p>
    <div class="rules" aria-label="Allowed trades"><span>A ↔ AC</span><span>B ↔ BC</span><span>C ↔ AB</span></div>
    <p class="guide-note">Predict the first move. Every trade that makes the row shorter needs an A or a B. Where can you get one?</p>
-   <div class="paths-in"><a href="#scan">Try your own row</a><a href="#count">Build a number</a><a href="#partners">Find neighbours</a></div>
+   <div class="paths-in"><a href="#scan">Try your own row</a><a href="#count">Build a number</a><a href="#partners">Find neighbours</a><a class="sg-entry" href="#first-reading">The result in pictures</a></div>
   </div>
   <div class="first-instrument">
    <div class="live">
@@ -96,6 +96,22 @@
  </div>
  <p class="insight"><strong>One experiment to come.</strong> I hide which multiplication table a box uses. A light tells you whether the result is zero. It stays dark on A and B. Put B beside the answer before testing and AB lights while BB stays dark. Choosing which additions you may try will let us draw a line.</p>
  <p class="refs"><a href="splitting-and-observation.pdf#page=4">The missing trade</a><a href="splitting-and-observation-companion.pdf#page=1">Play with paper</a><a href="#boxes">Open the box experiment</a></p>
+<article class="so-guide" id="first-reading" tabindex="-1" aria-labelledby="first-title">
+ <div class="sg-meta"><span>Splitting and Observation &nbsp; / &nbsp; I</span><span>Foundations</span></div>
+ <h2 id="first-title">Can two settings reveal a line?</h2>
+ <p class="sg-lead">Trade AB for C. Beside any card, an extra C changes nothing. So A takes you one step, B takes you back and C keeps you still. Joining piles gives a walk. Can an experiment tell which stops are neighbours without being told their order?</p>
+ <p>Two boxes multiply the same two hands. Their answers are opposites. Add the same extra hand, called a <b>setting</b>, to each answer and use one fixed lamp. It must give the same reply to hands related by trades. At each setting compare the replies for <b>every input pair</b>.</p>
+ <h3>If the boxes agree at your settings, must they agree everywhere?</h3>
+ <figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The selected stops C, AA and AAAAA are two and three steps apart. All other stops are hollow." viewBox="0 0 600 127"><path d="M30 78 L570 78" fill="none" stroke="#231f36" stroke-width="2"/><circle cx="48" cy="78" r="5" fill="white" stroke="#55369e" stroke-width="2"/><text x="48" y="110" font-size="16" font-weight="500" fill="#231f36" text-anchor="middle">BB</text><circle cx="120" cy="78" r="5" fill="white" stroke="#55369e" stroke-width="2"/><text x="120" y="110" font-size="16" font-weight="500" fill="#231f36" text-anchor="middle">B</text><circle cx="192" cy="78" r="9" fill="#55369e" stroke="#55369e" stroke-width="2"/><text x="192" y="110" font-size="16" font-weight="650" fill="#55369e" text-anchor="middle">C</text><circle cx="264" cy="78" r="5" fill="white" stroke="#55369e" stroke-width="2"/><text x="264" y="110" font-size="16" font-weight="500" fill="#231f36" text-anchor="middle">A</text><circle cx="336" cy="78" r="9" fill="#55369e" stroke="#55369e" stroke-width="2"/><text x="336" y="110" font-size="16" font-weight="650" fill="#55369e" text-anchor="middle">AA</text><circle cx="408" cy="78" r="5" fill="white" stroke="#55369e" stroke-width="2"/><text x="408" y="110" font-size="16" font-weight="500" fill="#231f36" text-anchor="middle">AAA</text><circle cx="480" cy="78" r="5" fill="white" stroke="#55369e" stroke-width="2"/><text x="480" y="110" font-size="16" font-weight="500" fill="#231f36" text-anchor="middle">AAAA</text><circle cx="552" cy="78" r="9" fill="#55369e" stroke="#55369e" stroke-width="2"/><text x="552" y="110" font-size="16" font-weight="650" fill="#55369e" text-anchor="middle">AAAAA</text><path d="M192 62 L192 43" fill="none" stroke="#8a365c" stroke-width="2"/><path d="M192 43 L336 43" fill="none" stroke="#8a365c" stroke-width="2"/><path d="M336 43 L336 62" fill="none" stroke="#8a365c" stroke-width="2"/><text x="264.0" y="31" font-size="17" font-weight="650" fill="#8a365c" text-anchor="middle">2 steps</text><path d="M336 62 L336 43" fill="none" stroke="#8a365c" stroke-width="2"/><path d="M336 43 L552 43" fill="none" stroke="#8a365c" stroke-width="2"/><path d="M552 43 L552 62" fill="none" stroke="#8a365c" stroke-width="2"/><text x="444.0" y="31" font-size="17" font-weight="650" fill="#8a365c" text-anchor="middle">3 steps</text></svg>
+ <figcaption>Try the three solid stops. Each gap is too long on its own. Walk three steps forward and two back. Together the gaps make one step.</figcaption></figure>
+ <table aria-label="Which settings should we try?"><thead><tr><th scope="col">Settings</th><th scope="col">Available jumps</th><th scope="col">Enough for every lamp?</th></tr></thead><tbody><tr><th scope="row">C and A</th><td>One step</td><td>Yes</td></tr><tr><th scope="row">C and AA</th><td>Even steps only</td><td>No</td></tr><tr><th scope="row">C, AA and AAAAA</th><td>3 − 2 = 1</td><td>Yes, though every pair fails</td></tr></tbody></table>
+ <p>Take the bad pair C and AA. Light up at C and at every fourth step in either direction. Opposites agree at C. Adding two steps to both still gives matching lights. Now add just A to the opposite answers A and B. You get AA and C. Only C lights.</p>
+ <h3>What changes once we know this?</h3>
+ <p>The trades already give the familiar integer line. The extra result recovers its edges from observation alone. Two settings suffice exactly when they are neighbours. For larger families the gaps must combine to make one step. This tells us where to test, even before we know the lamp.</p>
+ <p class="sg-limit">A particular lamp can miss everything. Two isolated trials cannot replace two complete rows of trials.</p>
+ <div class="sg-links"><a href="#partners">Build a light →</a><a href="visualizations/companion-with-guide.pdf">Companion with this guide (PDF)</a></div>
+ <div class="sg-foot"><a href="splitting-and-observation-companion.pdf#page=6">Companion · p. 6</a><a href="splitting-and-observation.pdf#page=13">Theorems 7.7 and 7.8 · p. 13</a></div>
+</article>
 </section>
 <section id="scan" tabindex="-1" aria-labelledby="scan-title">
  <p class="kicker">02 · Legal moves</p>
@@ -200,6 +216,7 @@
   </div>
   <div class="readout" id="pair-out" role="status"></div>
  </div>
+ <p class="help"><b>Why can a lone B light up?</b> Try U = BBA, V = AAA, and an extra setting BB. The starting point U reduces to B. Undo it by adding A. The two finished rows B and BBB now give C and BB. This lamp accepts zero or whole blocks of eight letters in either direction, so the answers are on and off.</p>
  <div class="wide live" id="pair-detail" role="status"></div>
  <p class="fallback">For C and AA the difference is AA. Light on C or complete groups of four after reduction. At both settings the boxes always agree. At the omitted setting A, inputs A,A give AA and C. Only the second lights. For C and A the difference is a single A, so agreement in the two complete rows would force agreement everywhere.</p>
  <div class="twocol">

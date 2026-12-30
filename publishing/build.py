@@ -21,6 +21,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 BASE = 'https://vasja34.github.io/preprints/'
 REPO = 'https://github.com/vasja34/preprints'
+GUIDED_COMPANION = 'visualizations/companion-with-guide.pdf'
 LINKED_PDFS = json.loads((HERE / 'linked-pdfs.json').read_text())
 AREAS = {'math-SO': 'Splitting and Observation', 'math-pure': 'Pure mathematics',
          'math-physics': 'Mathematical physics', 'math-applied': 'Applied mathematics',
@@ -181,13 +182,21 @@ def publish_resources(p, dest):
     companion = folder / (p['name'] + '-companion.pdf')
     if companion.is_file():
         shutil.copyfile(companion, dest / companion.name)
+    if (folder / GUIDED_COMPANION).is_file():
+        guide = dest / GUIDED_COMPANION
+        guide.parent.mkdir(exist_ok=True)
+        shutil.copyfile(folder / GUIDED_COMPANION, guide)
     if has_lab(folder):
         # Keep the lab's inline scripts, styles and CSP hashes intact.
         html = (folder / 'dashboard.html').read_text()
         nav = '<nav aria-label="Reading">'
         html = html.replace(nav, nav + '<a href="./">← Article</a>', 1)
-        html = re.sub(r'(<a\s+[^>]*?href=")(?=README\.md|src/|tests/|visualizations/)',
-                      rf'\1{REPO}/blob/main/{p["path"]}/', html)
+        def source_link(match):
+            if match[2] == GUIDED_COMPANION:
+                return match[0]
+            return f'{match[1]}{REPO}/blob/main/{p["path"]}/{match[2]}'
+        html = re.sub(r'(<a\s+[^>]*?href=")((?:README\.md|src/|tests/|visualizations/)[^"#?]*)',
+                      source_link, html)
         # Authorize only the extra navigation script under the lab's existing CSP.
         html = html.replace("script-src ", f"script-src 'sha256-{NAV_HASH}' ", 1)
         html = html.replace('</body>', f'<script>{NAVIGATION}</script></body>', 1)
@@ -201,6 +210,8 @@ def buttons(p, catalogue=False):
     companion = p['name'] + '-companion.pdf'
     if (p['folder'] / companion).is_file():
         items.append(('companion', companion, 'Companion Paper PDF', 'Illustrated Companion', 'PDF ↗'))
+    if (p['folder'] / GUIDED_COMPANION).is_file():
+        items.append(('guide', GUIDED_COMPANION, 'Companion + Guide PDF', 'Companion + Guide', 'PDF ↗'))
     if has_lab(p['folder']):
         items.append(('lab', 'dashboard.html', 'Interactive Dashboard', 'Interactive Dashboard', '↗'))
     links = []

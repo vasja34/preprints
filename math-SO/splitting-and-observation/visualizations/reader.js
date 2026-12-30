@@ -269,10 +269,12 @@
     const settings = [["U",u],["V",v]];
     if (!good) settings.push(["UA",a]);
     if (side) settings.push(["T",side]);
+    // The lamp checks the remainder relative to U, not the finished row by itself.
+    const traceCell=t=>card(t.tested)+" → "+card(scan(t.tested+mirror(u)))+" "+light(t.bit);
     const samples = settings.map(([name,z])=>{
       const l=trial("A","A","A",z,q), t=trial("B","A","A",z,q);
       return [name+" = "+z,
-        card(l.tested)+" "+light(l.bit),card(t.tested)+" "+light(t.bit)];
+        traceCell(l),traceCell(t)];
     });
     const method = k==="C" ? "The only possible output is C." :
       "Look for C or whole blocks of "+k+" in either direction. Try C first. Then take the first letter of the reduced row, its first two letters and so on. Try each piece both as written and with its types swapped. Stop at the first match.";
@@ -280,7 +282,7 @@
       result(v+" · "+mirror(u)+" → "+d)+result((good ? "Link" : "No link")+" · "+scan(u)+" and "+scan(v))+
       paragraph(judgement+why)+along(u,v));
     show("pair-detail",'<div class="twocol"><div>'+label("One fixed light · A,A in both boxes")+
-      table("The cells show the tested form and its answer.",["Setting","Box A","Box B"],samples)+
+      table("Read each cell as finished row → remainder after undoing U, then the light.",["Setting","Box A","Box B"],samples)+
       paragraph(good ? "Here the doubled-block light is blind everywhere. The pair criterion covers every allowed light." :
       "At the omitted setting UA the boxes differ. The same light misses every input at U and V.")+
       '</div><div>'+label("Inside the light")+

@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jIkgQg8PzL/Y+aI84RWtVKTT8khZcGX5Hym6rZTQ/aI=' 'sha256-fb+9+h4F2tB4QOUqbRMOxqENeBxZ6Z+8CAhq6xhPtHo='; style-src 'sha256-02sp6YT0EwaY7KaJ93CIDCYKdMgjUd2TIjjCQd12FIw='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Eleven Choices, Two Places and One Budget · Reader Lab</title>
+<style>* {box-sizing:border-box}
+[hidden], html:not(.ready) .live {display:none!important}
+body,h1,h2,p {margin:0}
+body {font:16px/1.55 system-ui,sans-serif; overflow-wrap:anywhere}
+.skip {position:absolute; left:12px; top:-99px; background:white}
+.skip:focus {top:8px}
+:focus-visible {outline:3px solid #55369e; outline-offset:3px}
+section {padding:32px 0; border-bottom:1px solid var(--rule)}
+h2,.cap {font:normal 2rem/1.18 var(--serif)}
+p {max-width:72ch; margin:12px 0}
+.kicker {font-size:.78rem; color:var(--plum); font-weight:700; letter-spacing:.08em; text-transform:uppercase}
+.first-instrument {padding:clamp(14px,2vw,32px)}
+.first-instrument svg {width:100%; display:block}
+.first-instrument :focus-visible {outline-color:#55369e}
+.live {display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+button,input {min-height:44px; max-width:100%; font:inherit; cursor:pointer}
+input {accent-color:#55369e}
+button {background:transparent; color:inherit; border:1px solid #a596c9; padding:6px 12px; border-radius:3px}
+button:hover {background:#ebe6f8}
+#answer {font-variant-numeric:tabular-nums}
+@media print {
+  :root {--ink:#202737; --blue:#55369e; --plum:#8a365c; --serif:Georgia,serif}
+  header,.live,.skip,.paths-in {display:none!important}
+  .first-instrument {break-inside:avoid; padding:0}
+  .first-instrument svg {max-width:280px}
+  body {font:11pt/1.35 Georgia,serif}
+}
+.instrument,.sums>div {background:#f6f4fc;padding:clamp(12px,2.4vw,24px);margin:.9em 0;border-top:3px solid #55369e}
+.sums,.duo {display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.sums>div+div {border-color:#8a365c;background:#f7e8f2}
+.sums b {font:600 1.17rem var(--serif)}
+.sums p,.instrument p,#answer {font-variant-numeric:tabular-nums}
+#board{width:100%;display:block;max-height:290px}
+#notice{font-weight:600;color:#55369e}
+#test{background:#55369e;color:white}
+#slots{width:4.5em}
+input,select {min-height:44px;vertical-align:middle;font:inherit;max-width:100%}
+input[type=number],input[type=text],input#bins,select {background:#fff;border:1px solid #756293;color:#231f36;border-radius:4px;padding:4px 8px}
+.small {font-size:.9em;color:#5b556e}
+section h2{margin-bottom:.5em}
+@media(max-width:740px){.duo,.sums {grid-template-columns:minmax(0,1fr);gap:0}}
+@media print{.instrument,.sums,.duo{break-inside:avoid}.live{display:none!important}.instrument{padding:8px}#board{max-height:155px}}
+
+/* A first reading. Same example and diagram as the illustrated companion insert. */
+#first-reading {
+  font:normal 1.06rem/1.58 system-ui,sans-serif; color:#231f36; margin:2.4rem auto 0;
+  padding:clamp(16px,3vw,35px); max-width:49rem; background:#fff;
+  border:1px solid #d9d3e6; border-top:4px solid #55369e; scroll-margin-top:1.1rem;
+  box-sizing:border-box; text-align:left; overflow-wrap:break-word;
+}
+#first-reading * {box-sizing:border-box}
+#first-reading .sg-meta,#first-reading .sg-foot,#first-reading .sg-links {
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.35em 1em;
+  font-size:.83em; font-weight:600; color:#55369e
+}
+#first-reading .sg-meta {text-transform:uppercase; letter-spacing:.055em; font-size:.72em}
+#first-reading h2 {margin:.42em 0 .38em; font:normal clamp(1.76rem,3vw,2.5rem)/1.09 Georgia,serif; color:#231f36; max-width:none; letter-spacing:-.018em}
+#first-reading h3 {margin:.95em 0 .3em; font:600 1.07em/1.32 system-ui,sans-serif; color:#55369e; max-width:none}
+#first-reading p {max-width:none; margin:.5em 0 .7em; font:inherit; color:inherit}
+#first-reading p.sg-lead {font:normal 1.25em/1.36 Georgia,serif}
+#first-reading figure {width:auto; max-width:none; margin:.6em 0; padding:.25em .6em .55em; background:#f6f4fc; color:#231f36; border:0}
+#first-reading svg {display:block; height:auto; width:100%; max-width:595px; margin:0 auto; font-family:system-ui,sans-serif}
+#first-reading figcaption {font:normal .9em/1.4 system-ui,sans-serif; color:#403753; max-width:none; margin:.15em .3em; padding:0}
+#first-reading table {width:100%; min-width:0; margin:.9em 0; font:inherit; font-size:.94em; border-collapse:collapse; table-layout:fixed; color:#231f36}
+#first-reading th,#first-reading td {padding:.45em .55em; border:0; border-bottom:1px solid #ded8ec; background:transparent; text-align:left; white-space:normal; font:inherit; vertical-align:top; color:#231f36}
+#first-reading thead th {border-bottom:2px solid #55369e; color:#55369e; font-weight:650}
+#first-reading tbody th {font-weight:600}
+#first-reading p.sg-limit {border-left:3px solid #8a365c; padding-left:.85em; font-size:.94em}
+#first-reading .sg-links {margin-top:1.1em; font-size:.96em}
+#first-reading .sg-foot {margin-top:1em; border-top:1px solid #d9d3e6; padding-top:.6em; font-size:.8em; color:#504963}
+#first-reading .sg-links a {text-decoration:underline; text-underline-offset:.2em}
+.paths-in .sg-entry {font-weight:650}
+#first-reading .sg-foot a {text-decoration-line:underline;text-underline-offset:.2em}
+@media screen and (max-width:620px) {
+  #first-reading svg text {font-size:21px}
+  #first-reading .sg-meta {font-size:.79rem}
+  #first-reading table {table-layout:auto}
+  #first-reading th {min-width:4em}
+}
+@media screen and (max-width:600px) {
+  #first-reading {margin-inline:0; padding:13px; font-size:1rem}
+  #first-reading th,#first-reading td {padding:.5em .18em; overflow-wrap:anywhere; font-size:.92em}
+  #first-reading figure {margin-inline:-8px; padding-inline:3px}
+  #first-reading figcaption {margin-inline:6px}
+  #first-reading svg text {font-weight:600}
+}
+@media print {
+  #first-reading {break-before:page; break-inside:avoid; border:0; border-top:3px solid #55369e; padding:11pt 0 0; margin:0; font-size:10pt; line-height:1.32; max-width:none}
+  #first-reading h2 {font-size:21pt}
+  #first-reading .sg-links {display:none}
+  #first-reading svg {max-height:99pt}
+  #first-reading .sg-meta {font-size:8pt}
+  #first-reading table {page-break-before:auto; break-inside:avoid}
+}
+/* The chapter fits the same column and right-hand index as the six open labs. */
+#birth-title {font-size:clamp(2.2rem,4.4vw,3.55rem);margin:.18em 0 .25em;scroll-margin-top:1rem}
+#birth .journey {border-bottom:1px solid #d9d3e6}
+#birth .birth-tabs {align-items:stretch;gap:6px;margin:23px 0 0}
+#birth .birth-tabs button {flex:1 1 72px;font:600 1.04rem/1.3 var(--serif);padding:8px 10px;white-space:nowrap;border-radius:4px 4px 0 0}
+#birth .birth-tabs button:last-child {flex-basis:123px}
+#birth button[aria-pressed=true],#birth #nextScene,#birth #advance,#birth #pairUp,#birth #grow {background:#55369e;color:white;border-color:#55369e}
+#birth button:disabled {opacity:.55;cursor:default}
+#birth button:not(:disabled):hover {box-shadow:inset 0 -3px #a591d3}
+#birth article {border-top:3px solid #55369e;padding:22px 0}
+#birth h3 {font:normal clamp(1.55rem,2.6vw,2.1rem)/1.18 var(--serif);margin:0;max-width:42ch}
+#birth article>p {margin:.7em 0 1.1em}
+#birth .experiment {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center}
+#birth .experiment>div {min-width:0}
+#birth figure {padding:14px 14px 16px;margin:0;background:#f6f4fc;border:1px solid #e2daf2}
+#birth .drawing {font:normal 1.65rem/1.36 var(--serif);text-align:center;padding:10px 0;color:#55369e}
+#birth svg {width:100%;max-height:289px;display:block;font:normal 16px var(--sans,system-ui);font-variant-numeric:tabular-nums}
+#birth svg text {font-variant-numeric:tabular-nums}
+#birth figcaption {padding:4px 7px;font-size:.88rem;color:#534a65}
+#birth .readout {font:normal 1.43rem/1.25 var(--serif);color:#55369e;margin:13px 0 9px;font-variant-numeric:tabular-nums}
+#birth input[type=checkbox] {width:1.16em;min-height:1.16em;height:1.16em;margin:0 .3em 2px 0}
+#birth label {display:inline-flex;align-items:center;gap:4px;min-height:42px;cursor:pointer}
+#birth input[type=range] {flex:1 1 130px;min-width:90px}
+#birth .birth-foot {gap:10px;justify-content:space-between;margin:15px 0}
+#birth .reverse {background:#f6f4fc;border-left:3px solid #55369e;padding:12px 19px;margin-top:18px;font-variant-numeric:tabular-nums}
+#birth .reverse p {margin:.35em 0;max-width:85ch}
+#birth .experiment p:last-child {margin-bottom:0}
+#birth summary {cursor:pointer;color:#55369e;padding:9px 0}
+#birth .digits {font:normal .88rem/1.45 ui-monospace,monospace;overflow-wrap:anywhere}
+#birth .equiv {font:normal clamp(1.16rem,2vw,1.45rem)/1.42 var(--serif)}
+#birth a {text-decoration-line:underline;text-underline-offset:.18em}
+.paths-in .start-birth {font-weight:bold}
+@media screen {
+  html.ready #birth article:not(.chosen) {display:none}
+}
+@media (max-width:860px){
+  #birth .experiment {grid-template-columns:minmax(0,1fr);gap:15px}
+  #birth .birth-tabs {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  #birth .birth-tabs button {padding:5px 2px;white-space:normal}
+  #birth .birth-tabs button:last-child {grid-column:span 2}
+  #birth .birth-foot button {font-size:.9rem;padding:6px;flex:auto}
+  #birth figure {padding:4px 4px 11px}
+  #birth .reverse {padding:9px 12px}
+}
+@media print {
+  #birth article {break-inside:avoid;display:block;padding:11pt 0}
+  #birth figure,#birth .reverse {background:white}
+  #birth .experiment {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14pt}
+  #birth .drawing {padding:0}
+  #birth svg {max-height:165pt}
+  #birth .birth-foot,#birth .birth-tabs {display:none}
+  #birth p {margin:.45em 0}
+}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf8; --white:#fff; --ink:#231f36; --mute:#5b556e;
+    --blue:#55369e; --plum:#55369e; --violet:#55369e; --muted:#5b556e; --rule:#d9d3e6;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#eae5f8; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:start; padding:0 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38304f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #9685bc; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #231f3624; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+/* Paper and Indigo. Only the opening instrument changes palette. */
+@media screen {
+  :root { --opening-gap:16px; --opening-line:46px }
+  .rail a:first-of-type { min-height:var(--opening-line); padding-block:2px }
+  main > section[id]:has(> .lab-opening) { margin-top:0; padding-top:var(--opening-gap) !important }
+  main .lab-opening { padding-top:0; margin-top:0; align-items:start }
+  .lab-opening .opening-copy { padding-block:0; margin-block:0 }
+  .lab-opening .opening-copy > .kicker {
+    margin:0 0 4px; min-height:var(--opening-line); align-content:center; font:700 .77rem/20px var(--sans);
+    letter-spacing:.085em; text-transform:uppercase; max-width:none
+  }
+  .lab-opening .opening-copy > h1 { margin-top:0; text-box:trim-start cap alphabetic }
+  .lab-opening .first-instrument {
+    --instrument:#f6f4fc; --edge:#55369e; --ink:#231f36; --mute:#5b556e;
+    --blue:#55369e; --plum:#8a365c; --rule:#c6bcdc;
+    --lab-soft:#e5def8; --lab-rose:#f8e8ef;
+    background:var(--instrument); color:var(--ink); border-top:4px solid var(--edge);
+    color-scheme:light; box-shadow:inset 0 0 0 1px #ded8ec; min-width:0
+  }
+  .lab-opening .first-instrument :is(.caption,.cap,.strap,.eyebrow,output,strong) { color:var(--edge) }
+  .lab-opening .first-instrument :is(label,.cap small,.cap span:last-child,.hint,.tiny) { color:var(--mute) }
+  .lab-opening .first-instrument :is(p,#answer,.strap) { color:var(--ink); border-color:var(--rule) }
+  .lab-opening .first-instrument :is(.warning,.error) { color:var(--plum) }
+  .lab-opening .first-instrument input { accent-color:var(--edge) }
+  .lab-opening .first-instrument :is(button,select,option) {
+    background:#ffffff; color:#38304f; border-color:#c6bcdc
+  }
+  .lab-opening .first-instrument button:enabled:hover { background:#eae5f8; color:#38304f; border-color:var(--edge) }
+  .lab-opening .first-instrument button[aria-pressed=true],
+  .lab-opening .first-instrument button:enabled:active { background:var(--edge); color:#ffffff; border-color:var(--edge) }
+  .lab-opening .first-instrument :focus-visible { outline:2px solid var(--edge); outline-offset:2px }
+  .lab-opening .first-instrument ::selection { background:#d7ccf5; color:var(--ink) }
+}
+@media screen and (min-width:1111px) {
+  /* The single full-width eyebrow precedes two top-aligned columns.
+     Extra height from a tall figure stays below the copy. */
+
+  main .lab-opening { row-gap:0; grid-template-rows:repeat(9,max-content) 1fr }
+  .lab-opening .opening-copy { display:contents }
+  .lab-opening .opening-copy > * { grid-column:1 }
+  .lab-opening .opening-copy > .kicker { grid-column:1/-1; grid-row:1 }
+  .lab-opening .opening-copy > h1 { grid-row:2 }
+  .lab-opening .first-instrument { grid-column:2; grid-row:2/11; align-self:start; margin-block:0 }
+  @supports not (text-box:trim-start cap alphabetic) {
+    .lab-opening .opening-copy > h1 { margin-top:-.18em }
+  }
+}
+
+@media screen and (max-width:760px) {
+  :root { --opening-gap:7px; --opening-line:44px }
+  body:has(.rail .labels:not([hidden])) { --opening-gap:49px }
+}
+@media screen and (max-width:490px) {
+  .lab-opening .opening-copy > .kicker { font-size:.7rem; line-height:14px; letter-spacing:.045em }
+}
+@media screen and (max-width:315px) {
+  :root { --opening-line:56px }
+}
+/* Pages adds an Article link. Keep the masthead height stable offline too. */
+@media screen and (min-width:611px) and (max-width:1050px) {
+  .mast:has(nav a:nth-child(4)) nav { gap:8px; font-size:.81rem }
+  .mast:has(nav a:nth-child(4)) nav span { display:none }
+}
+@media screen and (min-width:611px) and (max-width:675px) {
+  .mast:has(nav a:nth-child(4)) .brand svg { display:none }
+  .mast:has(nav a:nth-child(4)) { min-height:76px }
+}
+@media screen and (max-width:380px) {
+  :root:has(.mast nav a:nth-child(4)) { --mast-height:126px }
+  .mast:has(nav a:nth-child(4)) { min-height:126px }
+  .mast nav:has(a:nth-child(4)) { display:grid; grid-template-columns:1fr 1fr; gap:0 8px }
+  .mast nav:has(a:nth-child(4)) a:nth-child(even) { text-align:right }
+}
+/* Paper and Indigo throughout the experiments and their live controls. */
+@media screen {
+  ::selection{color:#231f36;background:#ded4f7}
+  :focus-visible{outline-color:#55369e}
+  /* Align the controls in each wrapped row, leaving labels above the fields. */
+  main.frame :is(button, select, input:not([type]), input[type=text], input[type=number]) {
+    box-sizing:border-box;
+    min-height:44px;
+  }
+  main.frame select:not([multiple],[size]) {
+    height:44px;
+    padding-block:0;
+  }
+  :where(main .presets) {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  main .live:has(> label > :is(select, input)):has(> button) {
+    align-items:flex-end;
+  }
+  input,select,button,progress{accent-color:#55369e}
+  input[type=range]{accent-color:#55369e;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{accent-color:#55369e}
+  input[type=range]::-moz-range-thumb{background:#55369e;border:2px solid white;box-shadow:0 0 0 1px #55369e}
+  input[type=range]::-moz-range-progress{background:#55369e}
+  input[type=range]::-moz-range-track{background:#ded8ec}
+  .mast .brand span,.rail-title,.rail a span,.kicker,main output,.adjust label output,main label output,.sliderbox output{color:#55369e}
+  .rail a[aria-current]{background:#eee9fb;color:#452a8b;border-color:#55369e}
+  .rail a:hover{color:#452a8b;background:#f4f1fc}
+  .rail .reset,main button,main select,main input:is([type=text],[type=number],:not([type])){background-color:white;color:#43277d;border-color:#a596c9}
+  main select{border:1px solid #a596c9}
+  .rail button:enabled:hover,main button:enabled:hover{background:#eee8fc;color:#38216d;border-color:#55369e}
+  main button:is([aria-pressed=true],[aria-selected=true],.active,.selected),main button:is([aria-pressed=true],[aria-selected=true]):enabled:hover,main button:enabled:active{background:#55369e;color:white;border-color:#55369e}
+  main .note{background:#f1eefb;border-color:#6243ab;color:#231f36}
+  main .note strong,main .note b{color:#3d286d}
+  main .adjust label,main .sliderbox label{color:#302647}
+  main a, .mast nav a{color:#55369e}
+  main a:hover, .mast nav a:hover{color:#37196f}
+  main table :is(th,td){border-color:#d9d3e6}
+  main :is(.error,.warning,.warn){color:#8a365c}
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+
+/* Splitting and Observation keeps the mark beside the full series name. */
+.mast .brand b { font-weight:inherit }
+.mast .brand svg { flex:none }
+@media screen and (max-width:1000px) {
+  .mast .brand { font-size:1.22rem; gap:8px }
+  .mast nav { gap:12px }
+}
+@media screen and (max-width:830px) {
+  .mast .brand { font-size:1.1rem; gap:7px }
+  .mast .brand span { padding-left:8px }
+}
+@media screen and (max-width:610px) {
+  .mast nav { gap:4px }
+}
+@media screen and (max-width:425px) {
+  :root { --mast-height:106px }
+  .mast { min-height:106px }
+  .mast .brand { font-size:clamp(.96rem,5.5vw,1.175rem) }
+}
+/* On Pages, the fourth link takes a second row on narrow phones. */
+@media screen and (max-width:380px) {
+  :root:has(.mast nav a:nth-child(4)) { --mast-height:136px }
+  .mast:has(nav a:nth-child(4)) { min-height:136px }
+}
+@media screen and (min-width:611px) {
+  .mast { min-height:76px }
+}
+/* Stack the subtitle where the index leaves too little room for one line. */
+@media screen and (max-width:425px),
+       screen and (min-width:611px) and (max-width:700px),
+       screen and (min-width:761px) and (max-width:830px) {
+  .mast .brand {
+    display:grid; grid-template-columns:auto 1fr; gap:1px 7px; line-height:1.1
+  }
+  .mast .brand svg, .mast:has(nav a:nth-child(4)) .brand svg {
+    display:block; grid-row:1 / 3; width:32px; height:32px
+  }
+  .mast .brand span { padding:0; border:0; font-size:.92rem; letter-spacing:normal }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg xmlns="http://www.w3.org/2000/svg" width="39" height="39" viewBox="0 0 40 40" aria-hidden="true" fill="none"><path d="M33.6 9.8a17 17 0 1 0 0 20.4M3 20h4c9 0 10-10.2 21-10.2h5.6M7 20c9 0 10 10.2 21 10.2h5.6" stroke="#55369e" stroke-width="2.25" stroke-linecap="round"/><circle cx="24" cy="20" r="4.25" fill="#55369e"/><g fill="#8a365c"><circle cx="33.6" cy="9.8" r="3.35"/><circle cx="33.6" cy="30.2" r="3.35"/></g></svg><b>Splitting and Observation</b> <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="emergence-of-constants-companion.pdf">Companion <span>PDF</span></a>
+   <a href="emergence-of-constants.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Two trays"><span aria-hidden="true">01</span><b>Two trays</b></a>
+ <a href="#birth" title="The Birth of Constants"><span aria-hidden="true">02</span><b>The Birth of Constants</b></a>
+ <a href="#recover" title="Hidden corners"><span aria-hidden="true">03</span><b>Hidden corners</b></a>
+ <a href="#scale" title="Two scales"><span aria-hidden="true">04</span><b>Two scales</b></a>
+ <a href="#turn" title="Signs and turns"><span aria-hidden="true">05</span><b>Signs and turns</b></a>
+ <a href="#names" title="Growing names"><span aria-hidden="true">06</span><b>Growing names</b></a>
+ <a href="#worlds" title="Hidden depth"><span aria-hidden="true">07</span><b>Hidden depth</b></a>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">01 · One purse</p>
+   <h1 id="title">Would you swap trays?</h1>
+   <p class="standfirst">Eleven different tickets in each tray. Pick one, put it back and pick again. You have four credits for both picks. Which tray gives more ways to play?</p>
+   <p class="guide-note">Each box is one ticket. The number is its price. Spend one credit first. Count the boxes along each line. How many choices remain if you spend two instead?</p>
+   <div class="paths-in"><a class="start-birth" href="#birth">The Birth of Constants →</a><a href="#recover">Make a tray</a><a href="#scale">Compare limits</a><a class="sg-entry" href="#first-reading">The result in pictures</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Compare remaining choices">
+   <p class="cap">What can you still afford?</p>
+   <div class="live"><label for="paid">First price</label><input type="range" min="0" max="4" value="1" id="paid"><output id="paidout" for="paid">1</output><button type="button" id="reset">Reset</button></div>
+   <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 396 155" aria-label="Ticket prices in two trays. After paying one, nine in the first and five in the second remain affordable."><text x="9" y="20" font-size="14" font-family="sans-serif" fill="#55369e">Tray 1</text><rect id="price0-0" x="9" y="29" width="29" height="33" rx="5" stroke="#55369e" fill="#55369e"/><text id="digit0-0" x="23.5" y="52" font-size="18" font-family="sans-serif" text-anchor="middle" fill="white">0</text><rect id="price0-1" x="44" y="29" width="29" height="33" rx="5" stroke="#55369e" fill="#55369e"/><text id="digit0-1" x="58.5" y="52" font-size="18" font-family="sans-serif" text-anchor="middle" fill="white">1</text><rect id="price0-2" x="79" y="29" width="29" height="33" rx="5" stroke="#55369e" fill="#55369e"/><text id="digit0-2" x="93.5" y="52" font-size="18" font-family="sans-serif" text-anchor="middle" fill="white">1</text><rect id="price0-3" x="114" y="29" width="29" height="33" rx="5" stroke="#55369e" fill="#55369e"/><text id="digit0-3" x="128.5" y="52" font-size="18" font-family="sans-serif" text-anchor="middle" fill="white">2</text><rect id="price0-4" x="149" y="29" width="29" height="33" rx="5" stroke="#55369e" fill="#55369e"/><text id="digit0-4" x="163.5" y="52" font-size="18" font-family="sans-serif" text-anchor="middle" fill="white">2</text><rect id="price0-5" x="184" y="29" width="29" height="33" rx="5" stroke="#55369e" fill="#55369e"/><text id="digit0-5" x="198.5" y="52" font-size="18" font-family="sans-serif" text-anchor="middle" fill="white">3</text><rect id="price0-6" x="219" y="29" width="29" height="33" rx="5" stroke="#55369e" fill="#55369e"/><text id="digit0-6" x="233.5" y="52" font-size="18" font-family="sans-serif" text-anchor="middle" fill="white">3</text><rect id="price0-7" x="254" y="29" width="29" height="33" rx="5" stroke="#55369e" fill="#55369e"/><text id="digit0-7" x="268.5" y="52" font-size="18" font-family="sans-serif" text-anchor="middle" fill="white">3</text><rect id="price0-8" x="289" y="29" width="29" height="33" rx="5" stroke="#55369e" fill="#55369e"/><text id="digit0-8" x="303.5" y="52" font-size="18" font-family="sans-serif" text-anchor="middle" fill="white">3</text><rect id="price0-9" x="324" y="29" width="29" height="33" rx="5" stroke="#55369e" fill="white"/><text id="digit0-9" x="338.5" y="52" font-size="18" font-family="sans-serif" text-anchor="middle" fill="#55369e">4</text><rect id="price0-10" x="359" y="29" width="29" height="33" rx="5" stroke="#55369e" fill="white"/><text id="digit0-10" x="373.5" y="52" font-size="18" font-family="sans-serif" text-anchor="middle" fill="#55369e">4</text><path id="line0" d="M9 68h309" stroke="#55369e" stroke-width="3" stroke-dasharray="none"/><text x="9" y="96" font-size="14" font-family="sans-serif" fill="#8a365c">Tray 2</text><rect id="price1-0" x="9" y="105" width="29" height="33" rx="0" stroke="#8a365c" fill="#8a365c"/><text id="digit1-0" x="23.5" y="128" font-size="18" font-family="sans-serif" text-anchor="middle" fill="white">0</text><rect id="price1-1" x="44" y="105" width="29" height="33" rx="0" stroke="#8a365c" fill="#8a365c"/><text id="digit1-1" x="58.5" y="128" font-size="18" font-family="sans-serif" text-anchor="middle" fill="white">1</text><rect id="price1-2" x="79" y="105" width="29" height="33" rx="0" stroke="#8a365c" fill="#8a365c"/><text id="digit1-2" x="93.5" y="128" font-size="18" font-family="sans-serif" text-anchor="middle" fill="white">1</text><rect id="price1-3" x="114" y="105" width="29" height="33" rx="0" stroke="#8a365c" fill="#8a365c"/><text id="digit1-3" x="128.5" y="128" font-size="18" font-family="sans-serif" text-anchor="middle" fill="white">3</text><rect id="price1-4" x="149" y="105" width="29" height="33" rx="0" stroke="#8a365c" fill="#8a365c"/><text id="digit1-4" x="163.5" y="128" font-size="18" font-family="sans-serif" text-anchor="middle" fill="white">3</text><rect id="price1-5" x="184" y="105" width="29" height="33" rx="0" stroke="#8a365c" fill="white"/><text id="digit1-5" x="198.5" y="128" font-size="18" font-family="sans-serif" text-anchor="middle" fill="#8a365c">4</text><rect id="price1-6" x="219" y="105" width="29" height="33" rx="0" stroke="#8a365c" fill="white"/><text id="digit1-6" x="233.5" y="128" font-size="18" font-family="sans-serif" text-anchor="middle" fill="#8a365c">4</text><rect id="price1-7" x="254" y="105" width="29" height="33" rx="0" stroke="#8a365c" fill="white"/><text id="digit1-7" x="268.5" y="128" font-size="18" font-family="sans-serif" text-anchor="middle" fill="#8a365c">4</text><rect id="price1-8" x="289" y="105" width="29" height="33" rx="0" stroke="#8a365c" fill="white"/><text id="digit1-8" x="303.5" y="128" font-size="18" font-family="sans-serif" text-anchor="middle" fill="#8a365c">4</text><rect id="price1-9" x="324" y="105" width="29" height="33" rx="0" stroke="#8a365c" fill="white"/><text id="digit1-9" x="338.5" y="128" font-size="18" font-family="sans-serif" text-anchor="middle" fill="#8a365c">4</text><rect id="price1-10" x="359" y="105" width="29" height="33" rx="0" stroke="#8a365c" fill="white"/><text id="digit1-10" x="373.5" y="128" font-size="18" font-family="sans-serif" text-anchor="middle" fill="#8a365c">4</text><path id="line1" d="M9 144h169" stroke="#8a365c" stroke-width="3" stroke-dasharray="6 4"/></svg>
+   <p id="answer" aria-live="polite">3 credits left. Tray 1 has 9 options and tray 2 has 5. There are two first tickets at this price in each tray. Contributions are 18 and 10.</p>
+  </div>
+ </div>
+ <div class="sums"><div><b>53 slips · Tray 1</b><p>11 + 18 + 10 + 12 + 2</p></div><div><b>33 slips · Tray 2</b><p>11 + 10 + 0 + 6 + 6</p></div></div>
+ <p>Each sum groups ordered pairs by first price, from zero to four. After paying one, you can choose between two first tickets, so the second terms are 2 × 9 and 2 × 5. Tray 2 has no ticket costing two, even though you can ask what a remaining balance of two would buy. With four credits for each draw separately, both totals become 121. A single total can hide the whole difference.</p>
+ <a href="emergence-of-constants-companion.pdf#page=4">Play on paper</a> · <a href="emergence-of-constants.pdf#page=10">Check the arithmetic</a>
+<article class="so-guide" id="first-reading" tabindex="-1" aria-labelledby="first-title">
+ <div class="sg-meta"><span>Splitting and Observation &nbsp; / &nbsp; IV</span><span>The emergence of constants</span></div>
+ <h2 id="first-title">What can one shopper see?</h2>
+ <p class="sg-lead">Put a ticket at each integer point (x, y) of the square from −R to R on both axes. Its price is x² + y². A purse of R² credits buys any one of A affordable tickets, including the free centre. Now let k shoppers share that purse.</p>
+ <p>Take R = 16. With 16 people, a share of the 256 credits buys four steps. With 256 people it buys one. Everyone can draw on the whole purse. Equal shares just give a scale for comparison.</p>
+ <h3>The two circles show what an equal share would buy.</h3>
+ <figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A radius-four disk crosses nine rows. A radius-one disk crosses only three at the same spacing." viewBox="0 0 600 158"><path d="M66 14 L228 14" fill="none" stroke="#b0a5cc" stroke-width="1"/><circle cx="82" cy="14" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="95" cy="14" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="108" cy="14" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="121" cy="14" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="134" cy="14" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="147" cy="14" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="160" cy="14" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="173" cy="14" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="186" cy="14" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="199" cy="14" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="212" cy="14" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><path d="M66 27 L228 27" fill="none" stroke="#b0a5cc" stroke-width="1"/><circle cx="82" cy="27" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="95" cy="27" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="108" cy="27" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="121" cy="27" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="134" cy="27" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="147" cy="27" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="160" cy="27" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="173" cy="27" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="186" cy="27" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="199" cy="27" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="212" cy="27" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><path d="M66 40 L228 40" fill="none" stroke="#b0a5cc" stroke-width="1"/><circle cx="82" cy="40" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="95" cy="40" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="108" cy="40" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="121" cy="40" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="134" cy="40" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="147" cy="40" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="160" cy="40" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="173" cy="40" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="186" cy="40" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="199" cy="40" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="212" cy="40" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><path d="M66 53 L228 53" fill="none" stroke="#b0a5cc" stroke-width="1"/><circle cx="82" cy="53" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="95" cy="53" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="108" cy="53" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="121" cy="53" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="134" cy="53" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="147" cy="53" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="160" cy="53" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="173" cy="53" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="186" cy="53" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="199" cy="53" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="212" cy="53" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><path d="M66 66 L228 66" fill="none" stroke="#b0a5cc" stroke-width="1"/><circle cx="82" cy="66" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="95" cy="66" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="108" cy="66" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="121" cy="66" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="134" cy="66" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="147" cy="66" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="160" cy="66" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="173" cy="66" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="186" cy="66" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="199" cy="66" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="212" cy="66" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><path d="M66 79 L228 79" fill="none" stroke="#b0a5cc" stroke-width="1"/><circle cx="82" cy="79" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="95" cy="79" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="108" cy="79" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="121" cy="79" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="134" cy="79" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="147" cy="79" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="160" cy="79" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="173" cy="79" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="186" cy="79" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="199" cy="79" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="212" cy="79" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><path d="M66 92 L228 92" fill="none" stroke="#b0a5cc" stroke-width="1"/><circle cx="82" cy="92" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="95" cy="92" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="108" cy="92" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="121" cy="92" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="134" cy="92" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="147" cy="92" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="160" cy="92" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="173" cy="92" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="186" cy="92" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="199" cy="92" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="212" cy="92" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><path d="M66 105 L228 105" fill="none" stroke="#b0a5cc" stroke-width="1"/><circle cx="82" cy="105" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="95" cy="105" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="108" cy="105" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="121" cy="105" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="134" cy="105" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="147" cy="105" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="160" cy="105" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="173" cy="105" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="186" cy="105" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="199" cy="105" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="212" cy="105" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><path d="M66 118 L228 118" fill="none" stroke="#b0a5cc" stroke-width="1"/><circle cx="82" cy="118" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="95" cy="118" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="108" cy="118" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="121" cy="118" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="134" cy="118" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="147" cy="118" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="160" cy="118" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="173" cy="118" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="186" cy="118" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="199" cy="118" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="212" cy="118" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="147" cy="66" r="52" fill="none" stroke="#8a365c" stroke-width="2"/><path d="M147 66 L199 66" fill="none" stroke="#8a365c" stroke-width="3"/><text x="147" y="145" font-size="17" font-weight="650" fill="#231f36" text-anchor="middle">16 shoppers · radius 4</text><path d="M372 14 L534 14" fill="none" stroke="#b0a5cc" stroke-width="1"/><circle cx="388" cy="14" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="401" cy="14" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="414" cy="14" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="427" cy="14" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="440" cy="14" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="453" cy="14" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="466" cy="14" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="479" cy="14" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="492" cy="14" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="505" cy="14" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="518" cy="14" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><path d="M372 27 L534 27" fill="none" stroke="#b0a5cc" stroke-width="1"/><circle cx="388" cy="27" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="401" cy="27" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="414" cy="27" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="427" cy="27" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="440" cy="27" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="453" cy="27" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="466" cy="27" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="479" cy="27" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="492" cy="27" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="505" cy="27" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="518" cy="27" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><path d="M372 40 L534 40" fill="none" stroke="#b0a5cc" stroke-width="1"/><circle cx="388" cy="40" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="401" cy="40" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="414" cy="40" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="427" cy="40" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="440" cy="40" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="453" cy="40" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="466" cy="40" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="479" cy="40" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="492" cy="40" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="505" cy="40" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="518" cy="40" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><path d="M372 53 L534 53" fill="none" stroke="#b0a5cc" stroke-width="1"/><circle cx="388" cy="53" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="401" cy="53" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="414" cy="53" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="427" cy="53" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="440" cy="53" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="453" cy="53" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="466" cy="53" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="479" cy="53" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="492" cy="53" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="505" cy="53" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="518" cy="53" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><path d="M372 66 L534 66" fill="none" stroke="#b0a5cc" stroke-width="1"/><circle cx="388" cy="66" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="401" cy="66" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="414" cy="66" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="427" cy="66" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="440" cy="66" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="453" cy="66" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="466" cy="66" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="479" cy="66" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="492" cy="66" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="505" cy="66" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="518" cy="66" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><path d="M372 79 L534 79" fill="none" stroke="#b0a5cc" stroke-width="1"/><circle cx="388" cy="79" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="401" cy="79" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="414" cy="79" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="427" cy="79" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="440" cy="79" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="453" cy="79" r="2.7" fill="#55369e" stroke="none" stroke-width="2"/><circle cx="466" cy="79" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="479" cy="79" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="492" cy="79" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="505" cy="79" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="518" cy="79" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><path d="M372 92 L534 92" fill="none" stroke="#b0a5cc" stroke-width="1"/><circle cx="388" cy="92" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="401" cy="92" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="414" cy="92" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="427" cy="92" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="440" cy="92" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="453" cy="92" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="466" cy="92" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="479" cy="92" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="492" cy="92" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="505" cy="92" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="518" cy="92" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><path d="M372 105 L534 105" fill="none" stroke="#b0a5cc" stroke-width="1"/><circle cx="388" cy="105" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="401" cy="105" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="414" cy="105" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="427" cy="105" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="440" cy="105" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="453" cy="105" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="466" cy="105" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="479" cy="105" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="492" cy="105" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="505" cy="105" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="518" cy="105" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><path d="M372 118 L534 118" fill="none" stroke="#b0a5cc" stroke-width="1"/><circle cx="388" cy="118" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="401" cy="118" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="414" cy="118" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="427" cy="118" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="440" cy="118" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="453" cy="118" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="466" cy="118" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="479" cy="118" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="492" cy="118" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="505" cy="118" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="518" cy="118" r="1.5" fill="#9c91af" stroke="none" stroke-width="2"/><circle cx="453" cy="66" r="13" fill="none" stroke="#8a365c" stroke-width="2"/><path d="M453 66 L466 66" fill="none" stroke="#8a365c" stroke-width="3"/><text x="453" y="145" font-size="17" font-weight="650" fill="#231f36" text-anchor="middle">256 shoppers · radius 1</text><path d="M300 12 L300 120" fill="none" stroke="#b0a5cc" stroke-width="2"/></svg>
+ <figcaption>Count the rows touched by each circle. The first touches nine and the second just three. The grid spacing is one in both pictures.</figcaption></figure>
+ <table aria-label="Why can two constants appear without a third?"><thead><tr><th scope="col">As radius R grows</th><th scope="col">Typical radius</th><th scope="col">Limits recovered</th></tr></thead><tbody><tr><th scope="row">R shoppers</th><td>√R, growing</td><td>√2, π and e</td></tr><tr><th scope="row">R² shoppers</th><td>Always 1</td><td>√2 and π only</td></tr></tbody></table>
+ <p>Round the distance from centre to corner down to a whole step and divide by R. Multiply the fraction of affordable grid points by four. These readings tend to √2 and π. For e, each shopper picks one of the A tickets. Repeats are allowed. Of the Aᵏ ordered lists, take the fraction that fits the shared purse. Multiply its kth root by k.</p>
+ <h3>What changes once we know this?</h3>
+ <p>Try R = 1 and k = 2. Five tickets fit separately. Only nine pairs fit together, since at least one ticket must be free. Use 9/25. Even for changing boards the paper gives a test using A alone once R and k are known. As k grows, all three limits hold exactly when A²/(kR²) grows without bound.</p>
+ <p class="sg-limit">The test covers the imaginary quadratic price rules of the paper. It needs no row spacing or target value. One large score alone cannot certify a limit.</p>
+ <div class="sg-links"><a href="#birth">The Birth of Constants →</a><a href="visualizations/companion-with-guide.pdf">Companion with this guide (PDF)</a></div>
+ <div class="sg-foot"><a href="emergence-of-constants-companion.pdf#page=9">Companion · p. 9</a><a href="emergence-of-constants.pdf#page=6">Theorem 8.1 · p. 6</a><a href="emergence-of-constants.pdf#page=7">Theorem 9.1 · p. 7</a></div>
+</article>
+</section>
+<section id="birth" tabindex="-1" aria-labelledby="birth-title">
+ <p class="kicker">02 · Guided experiment</p>
+ <h2 id="birth-title">The Birth of Constants</h2>
+ <p>What can two chips tell us about a number? Follow seven experiments. At each stop change one rule and watch what survives.</p>
+ <div class="live birth-tabs" role="group" aria-label="Explore a constant">
+  <button data-scene="0" aria-controls="chips">0, +1, −1</button><button data-scene="1" aria-controls="wheel">i</button><button data-scene="2" aria-controls="leaves">φ</button><button data-scene="3" aria-controls="square">√2 and π</button><button data-scene="4" aria-controls="market">e</button><button data-scene="5" aria-controls="law">e/2</button><button data-scene="6" aria-controls="twins">Two worlds</button>
+ </div>
+ <div class="journey">
+  <article id="chips">
+   <h3>Can two pieces count as zero?</h3>
+   <p>One round chip and one square chip may trade for a neutral piece. Does the number of pieces stay the same? Does the balance?</p>
+   <div class="experiment">
+    <figure><div id="chipArt" class="drawing"><svg viewBox="0 0 380 245" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="1 round and one square. 2 pieces · balance 0"><text x="190" y="30" font-size="15" text-anchor="middle" fill="#231f36">Pieces on the table</text><circle cx="156" cy="74" r="24" fill="#55369e" stroke="#55369e"></circle><text x="156" y="80" font-size="18" text-anchor="middle" fill="white">+1</text><rect x="201" y="51" width="46" height="46" fill="#8a365c" stroke="none" rx="3"></rect><text x="224" y="80" font-size="18" text-anchor="middle" fill="white">−1</text><path d="M31 119L349 119" fill="none" stroke="#d9d3e6" stroke-width="1" stroke-dasharray=""></path><text x="190" y="151" font-size="15" text-anchor="middle" fill="#231f36">Balance before the exchange</text><text x="190" y="202" font-size="23" text-anchor="middle" fill="#55369e">+1   −1   =   0</text></svg></div><figcaption>Circles and squares carry opposite signs. A matched pair has the same balance as the neutral piece.</figcaption></figure>
+    <div><div class="live"><button id="pairUp">Match pairs</button><button id="extra">Add two circles</button><label><input type="checkbox" id="flip"> Count squares as positive</label></div>
+    <p class="readout" id="chipTotal">2 pieces · balance 0</p>
+    <p id="chipMath">One +1 and one −1 leave zero. Both pieces are still present.</p>
+    <p>Try three circles and one square. Reversing the mark takes +2 to −2. A matched pair still gives zero.</p></div>
+   </div>
+  </article>
+  <article id="wheel">
+   <h3>Where will two turns take you?</h3>
+   <p>Start at +1. <span id="turnRule">Swap the two coordinates and reverse the new first sign. (x, y) → (−y, x).</span> Predict the second and fourth stops before trying the turn.</p>
+   <div class="experiment">
+    <figure><div id="turnArt" class="drawing"><svg viewBox="0 0 380 245" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="Step 2 of 4 · −1. +1 then i then −1"><path d="M58 120L322 120" fill="none" stroke="#d9d3e6" stroke-width="1" stroke-dasharray=""></path><path d="M190 28L190 216" fill="none" stroke="#d9d3e6" stroke-width="1" stroke-dasharray=""></path><circle cx="190" cy="120" r="80" fill="none" stroke="#d9d3e6"></circle><path d="M270 120A80 80 0 0 0 190 40" stroke="#55369e" stroke-width="3" fill="none"></path><path d="M-6 -5 L6 0 L-6 5Z" fill="#55369e" transform="translate(246.5685424949238 63.4314575050762) rotate(-135)"></path><path d="M190 40A80 80 0 0 0 110 120" stroke="#55369e" stroke-width="3" fill="none"></path><path d="M-6 -5 L6 0 L-6 5Z" fill="#55369e" transform="translate(133.4314575050762 63.431457505076196) rotate(-225)"></path><circle cx="270" cy="120" r="6" fill="white" stroke="#55369e"></circle><text x="299.6" y="126" font-size="19" text-anchor="middle" fill="#231f36">+1</text><circle cx="190" cy="40" r="6" fill="white" stroke="#55369e"></circle><text x="190" y="20.39999999999999" font-size="19" text-anchor="middle" fill="#231f36">i</text><circle cx="110" cy="120" r="10" fill="#8a365c" stroke="#8a365c"></circle><text x="80.39999999999999" y="126" font-size="19" text-anchor="middle" fill="#231f36">−1</text><circle cx="190" cy="200" r="6" fill="white" stroke="#55369e"></circle><text x="190" y="231.60000000000002" font-size="19" text-anchor="middle" fill="#231f36">−i</text><text x="190" y="109" font-size="21" text-anchor="middle" fill="#8a365c">−1</text><text x="190" y="151" font-size="14" text-anchor="middle" fill="#231f36">step 2</text></svg></div><figcaption>Start on the right. The dot marks the current position. The line records the turns you have made.</figcaption></figure>
+    <div><div class="live"><button id="advance">Turn once</button><button id="rewind">Back one turn</button><label for="turnWay">Orientation</label><select id="turnWay"><option value="1">Counterclockwise</option><option value="-1">Clockwise</option></select></div>
+    <p id="quarterRead" class="readout">Two turns give −1</p><p id="turnTrack">+1 → i → −1 → −i → +1</p>
+    <p>Both directions take the chip to its opposite in two moves. On a sheet admitting this action, choose one direction and call it i. Then i² = −1 and i⁴ = 1. The price stays one at all four stops.</p></div>
+   </div>
+  </article>
+  <article id="leaves">
+   <h3>How many leaves fit in a name?</h3>
+   <p>Start with A and B, one leaf each. Write a new name for two earlier names. Open both children, even if one has appeared elsewhere. Can three paid steps give six leaves?</p>
+   <div class="experiment">
+    <figure><div id="treeArt" class="drawing"><svg viewBox="0 0 380 245" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="3 paid steps, 5 terminal leaves."><path d="M85.6 88L50.8 154" fill="none" stroke="#55369e" stroke-width="1.6" stroke-dasharray=""></path><path d="M85.6 88L120.4 154" fill="none" stroke="#8a365c" stroke-width="1.6" stroke-dasharray="5 3"></path><path d="M190 22L85.6 88" fill="none" stroke="#55369e" stroke-width="1.6" stroke-dasharray=""></path><path d="M259.6 88L190 154" fill="none" stroke="#55369e" stroke-width="1.6" stroke-dasharray=""></path><path d="M294.4 154L259.6 220" fill="none" stroke="#55369e" stroke-width="1.6" stroke-dasharray=""></path><path d="M294.4 154L329.2 220" fill="none" stroke="#8a365c" stroke-width="1.6" stroke-dasharray="5 3"></path><path d="M259.6 88L294.4 154" fill="none" stroke="#8a365c" stroke-width="1.6" stroke-dasharray="5 3"></path><path d="M190 22L259.6 88" fill="none" stroke="#8a365c" stroke-width="1.6" stroke-dasharray="5 3"></path><circle cx="190" cy="22" r="13" fill="white" stroke="#55369e"></circle><text x="190" y="26.68" font-size="14.3" text-anchor="middle" fill="#55369e">E</text><circle cx="85.6" cy="88" r="13" fill="white" stroke="#55369e"></circle><text x="85.6" y="92.68" font-size="14.3" text-anchor="middle" fill="#55369e">C</text><circle cx="50.8" cy="154" r="13" fill="#55369e" stroke="#55369e"></circle><text x="50.8" y="158.68" font-size="14.3" text-anchor="middle" fill="white">A</text><circle cx="120.4" cy="154" r="13" fill="#55369e" stroke="#55369e"></circle><text x="120.4" y="158.68" font-size="14.3" text-anchor="middle" fill="white">B</text><circle cx="259.6" cy="88" r="13" fill="white" stroke="#55369e"></circle><text x="259.6" y="92.68" font-size="14.3" text-anchor="middle" fill="#55369e">D</text><circle cx="190" cy="154" r="13" fill="#55369e" stroke="#55369e"></circle><text x="190" y="158.68" font-size="14.3" text-anchor="middle" fill="white">B</text><circle cx="294.4" cy="154" r="13" fill="white" stroke="#55369e"></circle><text x="294.4" y="158.68" font-size="14.3" text-anchor="middle" fill="#55369e">C</text><circle cx="259.6" cy="220" r="13" fill="#55369e" stroke="#55369e"></circle><text x="259.6" y="224.68" font-size="14.3" text-anchor="middle" fill="white">A</text><circle cx="329.2" cy="220" r="13" fill="#55369e" stroke="#55369e"></circle><text x="329.2" y="224.68" font-size="14.3" text-anchor="middle" fill="white">B</text></svg></div><figcaption id="treeLegend">Each fork opens both branches. Count the solid dots at the ends, including repeated names.</figcaption></figure>
+    <div><div class="live"><label for="generation">Paid steps</label><input type="range" id="generation" min="1" max="20" value="3"><button id="grow">Grow once</button><label><input type="checkbox" id="repeatChild"> Allow identical children</label></div>
+    <p id="leafRead" class="readout">3 steps · 5 leaves</p><p id="ratioRead">The last two sizes are 3 and 5. Their ratio is 5/3.</p>
+    <p>With different names the fastest sizes go 1, 1, 2, 3, 5, 8, 13, … and the ratios approach φ. Using one child twice permits doubling.</p></div>
+   </div>
+   <div class="reverse"><div class="live"><label for="targetLeaves">Work backwards to</label><select id="targetLeaves"><option>12</option><option>20</option><option value="1000000">1,000,000</option></select><span>leaves</span></div>
+    <p id="inverseRead">At least twelve leaves cost five steps with different children. The estimate is log to base φ of twelve. A million leaves take 29 steps, or 20 with repeated children.</p></div>
+  </article>
+  <article id="square">
+   <h3>Can one board give two constants?</h3>
+   <p>A ticket (x, y) costs x² + y². Let W count all integer points from −R to R on both axes and A count those that fit R² credits. What is the largest whole distance D whose square the most expensive corner can pay for?</p>
+   <div class="experiment">
+    <figure><div id="gridArt" class="drawing"><svg viewBox="0 0 380 245" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="R = 3 · 29 of 49 tickets fit. Corner price 18. Whole-step distance 4."><rect x="82" y="20" width="198" height="198" fill="#f3effa" stroke="#d9d3e6" rx="0"></rect><rect x="76" y="14" width="12" height="12" fill="white" stroke="#8a365c" rx="0"></rect><rect x="109" y="14" width="12" height="12" fill="white" stroke="#8a365c" rx="0"></rect><rect x="142" y="14" width="12" height="12" fill="white" stroke="#8a365c" rx="0"></rect><circle cx="181" cy="20" r="6" fill="#55369e" stroke="#55369e"></circle><rect x="208" y="14" width="12" height="12" fill="white" stroke="#8a365c" rx="0"></rect><rect x="241" y="14" width="12" height="12" fill="white" stroke="#8a365c" rx="0"></rect><rect x="274" y="14" width="12" height="12" fill="white" stroke="#8a365c" rx="0"></rect><text x="315" y="25" font-size="13" text-anchor="middle" fill="#231f36">1</text><rect x="76" y="47" width="12" height="12" fill="white" stroke="#8a365c" rx="0"></rect><circle cx="115" cy="53" r="6" fill="#55369e" stroke="#55369e"></circle><circle cx="148" cy="53" r="6" fill="#55369e" stroke="#55369e"></circle><circle cx="181" cy="53" r="6" fill="#55369e" stroke="#55369e"></circle><circle cx="214" cy="53" r="6" fill="#55369e" stroke="#55369e"></circle><circle cx="247" cy="53" r="6" fill="#55369e" stroke="#55369e"></circle><rect x="274" y="47" width="12" height="12" fill="white" stroke="#8a365c" rx="0"></rect><text x="315" y="58" font-size="13" text-anchor="middle" fill="#231f36">5</text><rect x="76" y="80" width="12" height="12" fill="white" stroke="#8a365c" rx="0"></rect><circle cx="115" cy="86" r="6" fill="#55369e" stroke="#55369e"></circle><circle cx="148" cy="86" r="6" fill="#55369e" stroke="#55369e"></circle><circle cx="181" cy="86" r="6" fill="#55369e" stroke="#55369e"></circle><circle cx="214" cy="86" r="6" fill="#55369e" stroke="#55369e"></circle><circle cx="247" cy="86" r="6" fill="#55369e" stroke="#55369e"></circle><rect x="274" y="80" width="12" height="12" fill="white" stroke="#8a365c" rx="0"></rect><text x="315" y="91" font-size="13" text-anchor="middle" fill="#231f36">5</text><circle cx="82" cy="119" r="6" fill="#55369e" stroke="#55369e"></circle><circle cx="115" cy="119" r="6" fill="#55369e" stroke="#55369e"></circle><circle cx="148" cy="119" r="6" fill="#55369e" stroke="#55369e"></circle><circle cx="181" cy="119" r="6" fill="#55369e" stroke="#55369e"></circle><circle cx="214" cy="119" r="6" fill="#55369e" stroke="#55369e"></circle><circle cx="247" cy="119" r="6" fill="#55369e" stroke="#55369e"></circle><circle cx="280" cy="119" r="6" fill="#55369e" stroke="#55369e"></circle><text x="315" y="124" font-size="13" text-anchor="middle" fill="#231f36">7</text><rect x="76" y="146" width="12" height="12" fill="white" stroke="#8a365c" rx="0"></rect><circle cx="115" cy="152" r="6" fill="#55369e" stroke="#55369e"></circle><circle cx="148" cy="152" r="6" fill="#55369e" stroke="#55369e"></circle><circle cx="181" cy="152" r="6" fill="#55369e" stroke="#55369e"></circle><circle cx="214" cy="152" r="6" fill="#55369e" stroke="#55369e"></circle><circle cx="247" cy="152" r="6" fill="#55369e" stroke="#55369e"></circle><rect x="274" y="146" width="12" height="12" fill="white" stroke="#8a365c" rx="0"></rect><text x="315" y="157" font-size="13" text-anchor="middle" fill="#231f36">5</text><rect x="76" y="179" width="12" height="12" fill="white" stroke="#8a365c" rx="0"></rect><circle cx="115" cy="185" r="6" fill="#55369e" stroke="#55369e"></circle><circle cx="148" cy="185" r="6" fill="#55369e" stroke="#55369e"></circle><circle cx="181" cy="185" r="6" fill="#55369e" stroke="#55369e"></circle><circle cx="214" cy="185" r="6" fill="#55369e" stroke="#55369e"></circle><circle cx="247" cy="185" r="6" fill="#55369e" stroke="#55369e"></circle><rect x="274" y="179" width="12" height="12" fill="white" stroke="#8a365c" rx="0"></rect><text x="315" y="190" font-size="13" text-anchor="middle" fill="#231f36">5</text><rect x="76" y="212" width="12" height="12" fill="white" stroke="#8a365c" rx="0"></rect><rect x="109" y="212" width="12" height="12" fill="white" stroke="#8a365c" rx="0"></rect><rect x="142" y="212" width="12" height="12" fill="white" stroke="#8a365c" rx="0"></rect><circle cx="181" cy="218" r="6" fill="#55369e" stroke="#55369e"></circle><rect x="208" y="212" width="12" height="12" fill="white" stroke="#8a365c" rx="0"></rect><rect x="241" y="212" width="12" height="12" fill="white" stroke="#8a365c" rx="0"></rect><rect x="274" y="212" width="12" height="12" fill="white" stroke="#8a365c" rx="0"></rect><text x="315" y="223" font-size="13" text-anchor="middle" fill="#231f36">1</text><circle cx="181" cy="119" r="99" fill="none" stroke="#55369e"></circle><path d="M181 119L280 119" fill="none" stroke="#231f36" stroke-width="2" stroke-dasharray=""></path><path d="M181 119L280 20" fill="none" stroke="#8a365c" stroke-width="2.6" stroke-dasharray=""></path><circle cx="181" cy="119" r="4" fill="white" stroke="#231f36"></circle><circle cx="280" cy="20" r="4" fill="#8a365c" stroke="#8a365c"></circle><path d="M181 231L280 231" fill="none" stroke="#231f36" stroke-width="1" stroke-dasharray=""></path><path d="M181 226L181 236" fill="none" stroke="#231f36" stroke-width="1" stroke-dasharray=""></path><path d="M280 226L280 236" fill="none" stroke="#231f36" stroke-width="1" stroke-dasharray=""></path><rect x="218" y="222" width="26" height="19" fill="#f6f4fc" stroke="none" rx="0"></rect><text x="231" y="237" font-size="15" text-anchor="middle" fill="#231f36">R</text></svg></div><figcaption id="gridLegend">Dots fit the purse. Open squares cost too much. Follow the diagonal to the corner.</figcaption></figure>
+    <div><div class="live"><label for="radius">Radius R</label><input id="radius" type="range" min="1" max="1000" value="3"><button data-radius="3">3</button><button data-radius="10">10</button><button data-radius="16">16</button><button data-radius="100">100</button><button data-radius="1000">1,000</button></div>
+    <p class="readout" id="gridRead">R = 3 · 29 of 49 tickets fit</p><p id="areaRead">4A/W = 116/49 ≈ 2.36735</p><p id="diagRead">Corner price 18. The largest square it covers is 4², so D/R = 4/3.</p>
+    <p>Increase R. The affordable fraction approaches π/4. The corner reading approaches √2. A single step may move either estimate further away.</p></div>
+   </div>
+   <div class="reverse"><strong>Can we predict the limits from a count?</strong><p>Next we will give k shoppers one purse and look for e. Compare two ways of increasing the group size as this board grows.</p><p id="shareScale">At R = 3 an equal share reaches √3 steps for three shoppers but only one step for nine.</p><p id="countTest">At R = 100, the count test A²/(kR²) gives 987.03 for k = R and 9.87 for k = R².</p>
+    <p>Try the same comparison at 10, 100 and 1,000. In the first schedule the count test grows without bound. In the second it levels off. Both recover √2 and π. Only the first also recovers e.</p></div>
+  </article>
+  <article id="market">
+   <h3>What happens when everyone shares one purse?</h3>
+   <p>Each of k shoppers can choose any one of the A tickets on the round part of the board. Here R = k. Repeats are allowed. Give the group k² credits for the whole list. How many of the A<sup>k</sup> lists can they afford?</p>
+   <div class="experiment">
+    <figure><div id="marketArt" class="drawing"><svg viewBox="0 0 380 245" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="2 shoppers · 4 credits in all · A = 13. Shared allowance."><text x="89" y="17" font-size="12" text-anchor="middle" fill="#231f36">0</text><text x="73" y="35" font-size="12" text-anchor="middle" fill="#231f36">0</text><rect x="82" y="23" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="82" y="39" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="82" y="55" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="82" y="71" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="82" y="87" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="82" y="103" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="82" y="119" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="82" y="135" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="82" y="151" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="82" y="167" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="82" y="183" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="82" y="199" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="82" y="215" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><text x="105" y="17" font-size="12" text-anchor="middle" fill="#231f36">1</text><text x="73" y="51" font-size="12" text-anchor="middle" fill="#231f36">1</text><rect x="98" y="23" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="98" y="39" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="98" y="55" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="98" y="71" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="98" y="87" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="98" y="103" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="98" y="119" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="98" y="135" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="98" y="151" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="98" y="167" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="98" y="183" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="98" y="199" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="98" y="215" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><text x="121" y="17" font-size="12" text-anchor="middle" fill="#231f36">1</text><text x="73" y="67" font-size="12" text-anchor="middle" fill="#231f36">1</text><rect x="114" y="23" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="114" y="39" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="114" y="55" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="114" y="71" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="114" y="87" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="114" y="103" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="114" y="119" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="114" y="135" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="114" y="151" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="114" y="167" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="114" y="183" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="114" y="199" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="114" y="215" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><text x="137" y="17" font-size="12" text-anchor="middle" fill="#231f36">1</text><text x="73" y="83" font-size="12" text-anchor="middle" fill="#231f36">1</text><rect x="130" y="23" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="130" y="39" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="130" y="55" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="130" y="71" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="130" y="87" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="130" y="103" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="130" y="119" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="130" y="135" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="130" y="151" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="130" y="167" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="130" y="183" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="130" y="199" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="130" y="215" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><text x="153" y="17" font-size="12" text-anchor="middle" fill="#231f36">1</text><text x="73" y="99" font-size="12" text-anchor="middle" fill="#231f36">1</text><rect x="146" y="23" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="146" y="39" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="146" y="55" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="146" y="71" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="146" y="87" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="146" y="103" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="146" y="119" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="146" y="135" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="146" y="151" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="146" y="167" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="146" y="183" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="146" y="199" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="146" y="215" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><text x="169" y="17" font-size="12" text-anchor="middle" fill="#231f36">2</text><text x="73" y="115" font-size="12" text-anchor="middle" fill="#231f36">2</text><rect x="162" y="23" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="162" y="39" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="162" y="55" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="162" y="71" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="162" y="87" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="162" y="103" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="162" y="119" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="162" y="135" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="162" y="151" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="162" y="167" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="162" y="183" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="162" y="199" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="162" y="215" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><text x="185" y="17" font-size="12" text-anchor="middle" fill="#231f36">2</text><text x="73" y="131" font-size="12" text-anchor="middle" fill="#231f36">2</text><rect x="178" y="23" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="178" y="39" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="178" y="55" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="178" y="71" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="178" y="87" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="178" y="103" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="178" y="119" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="178" y="135" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="178" y="151" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="178" y="167" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="178" y="183" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="178" y="199" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="178" y="215" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><text x="201" y="17" font-size="12" text-anchor="middle" fill="#231f36">2</text><text x="73" y="147" font-size="12" text-anchor="middle" fill="#231f36">2</text><rect x="194" y="23" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="194" y="39" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="194" y="55" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="194" y="71" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="194" y="87" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="194" y="103" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="194" y="119" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="194" y="135" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="194" y="151" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="194" y="167" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="194" y="183" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="194" y="199" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="194" y="215" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><text x="217" y="17" font-size="12" text-anchor="middle" fill="#231f36">2</text><text x="73" y="163" font-size="12" text-anchor="middle" fill="#231f36">2</text><rect x="210" y="23" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="210" y="39" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="210" y="55" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="210" y="71" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="210" y="87" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="210" y="103" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="210" y="119" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="210" y="135" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="210" y="151" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="210" y="167" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="210" y="183" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="210" y="199" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="210" y="215" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><text x="233" y="17" font-size="12" text-anchor="middle" fill="#231f36">4</text><text x="73" y="179" font-size="12" text-anchor="middle" fill="#231f36">4</text><rect x="226" y="23" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="226" y="39" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="226" y="55" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="226" y="71" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="226" y="87" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="226" y="103" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="226" y="119" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="226" y="135" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="226" y="151" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="226" y="167" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="226" y="183" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="226" y="199" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="226" y="215" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><text x="249" y="17" font-size="12" text-anchor="middle" fill="#231f36">4</text><text x="73" y="195" font-size="12" text-anchor="middle" fill="#231f36">4</text><rect x="242" y="23" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="242" y="39" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="242" y="55" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="242" y="71" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="242" y="87" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="242" y="103" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="242" y="119" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="242" y="135" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="242" y="151" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="242" y="167" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="242" y="183" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="242" y="199" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="242" y="215" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><text x="265" y="17" font-size="12" text-anchor="middle" fill="#231f36">4</text><text x="73" y="211" font-size="12" text-anchor="middle" fill="#231f36">4</text><rect x="258" y="23" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="258" y="39" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="258" y="55" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="258" y="71" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="258" y="87" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="258" y="103" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="258" y="119" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="258" y="135" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="258" y="151" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="258" y="167" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="258" y="183" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="258" y="199" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="258" y="215" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><text x="281" y="17" font-size="12" text-anchor="middle" fill="#231f36">4</text><text x="73" y="227" font-size="12" text-anchor="middle" fill="#231f36">4</text><rect x="274" y="23" width="14" height="14" fill="#55369e" stroke="none" rx="1"></rect><rect x="274" y="39" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="274" y="55" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="274" y="71" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="274" y="87" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="274" y="103" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="274" y="119" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="274" y="135" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="274" y="151" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="274" y="167" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="274" y="183" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="274" y="199" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect><rect x="274" y="215" width="14" height="14" fill="#e5dff1" stroke="none" rx="1"></rect></svg></div><figcaption id="marketKey">Each square records a pair. Dark squares fit the group purse.</figcaption></figure>
+    <div><div class="live"><label for="people">Shoppers</label><select id="people"></select><label><input id="individual" type="checkbox"> A separate purse each</label></div>
+    <p id="shopRead" class="readout">2 shoppers · 4 credits · A = 13</p><p id="shareRead">89 of 169 pairs fit. E = 2 × √(89/169) lies in [1.451381, 1.451382).</p>
+    <details><summary>Inspect the exact counts</summary><p class="digits" id="shopExact">B = 89. All lists = 169.</p></details>
+    <p>Call the number of affordable lists B. Take the kth root of the affordable fraction B/A<sup>k</sup>, then multiply by k. Call this reading E. With one shared purse this approaches e. Separate purses let every list through, so the reading is k.</p></div>
+   </div>
+  </article>
+  <article id="law">
+   <h3>Can changing one sign halve a limit?</h3>
+   <p>Keep one shared purse of k² credits. A pair (x, y) now costs either x² + y² or |x² − y²|. Predict which shop admits more lists. Then check which admits a larger <em>fraction</em>.</p>
+   <div class="experiment">
+    <figure><div id="lawArt" class="drawing"><svg viewBox="0 0 380 245" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="x² + y² at 2 shoppers. [1.451381, 1.451382)"><path d="M24 21L24 218" fill="none" stroke="#d9d3e6" stroke-width="1" stroke-dasharray=""></path><path d="M24 218L330 218" fill="none" stroke="#d9d3e6" stroke-width="1" stroke-dasharray=""></path><path d="M25 45.04494446793166L335 45.04494446793166" fill="none" stroke="#231f36" stroke-width="1" stroke-dasharray="4 3"></path><text x="341" y="49.04494446793166" font-size="13" text-anchor="start" fill="#231f36">e</text><path d="M25 175.52247223396583L335 175.52247223396583" fill="none" stroke="#231f36" stroke-width="1" stroke-dasharray="4 3"></path><text x="341" y="179.52247223396583" font-size="13" text-anchor="start" fill="#231f36">e/2</text><polyline fill="none" stroke="#55369e" stroke-width="2.6" points="27,210 44.64705882352941,166.66742399999998 62.294117647058826,145.808064 79.94117647058823,121.67558400000001 97.58823529411765,123.59097600000001 115.23529411764706,110.87174400000002 132.88235294117646,98.55475200000001 150.52941176470588,96.14860800000001 168.1764705882353,95.167296 185.8235294117647,94.87920000000001 203.47058823529412,81.78672 221.11764705882354,77.636256 238.76470588235293,68.59641599999998 256.4117647058823,65.10249600000003 274.05882352941177,59.20684799999998 291.70588235294116,56.67350399999998 309.3529411764706,53.27807999999999 327,51.57753599999998"></polyline><circle cx="27" cy="210" r="3.4" fill="#55369e" stroke="#55369e"></circle><circle cx="44.64705882352941" cy="166.66742399999998" r="9" fill="white" stroke="#55369e"></circle><circle cx="44.64705882352941" cy="166.66742399999998" r="3.4" fill="#55369e" stroke="#55369e"></circle><circle cx="62.294117647058826" cy="145.808064" r="3.4" fill="#55369e" stroke="#55369e"></circle><circle cx="79.94117647058823" cy="121.67558400000001" r="3.4" fill="#55369e" stroke="#55369e"></circle><circle cx="97.58823529411765" cy="123.59097600000001" r="3.4" fill="#55369e" stroke="#55369e"></circle><circle cx="115.23529411764706" cy="110.87174400000002" r="3.4" fill="#55369e" stroke="#55369e"></circle><circle cx="132.88235294117646" cy="98.55475200000001" r="3.4" fill="#55369e" stroke="#55369e"></circle><circle cx="150.52941176470588" cy="96.14860800000001" r="3.4" fill="#55369e" stroke="#55369e"></circle><circle cx="168.1764705882353" cy="95.167296" r="3.4" fill="#55369e" stroke="#55369e"></circle><circle cx="185.8235294117647" cy="94.87920000000001" r="3.4" fill="#55369e" stroke="#55369e"></circle><circle cx="203.47058823529412" cy="81.78672" r="3.4" fill="#55369e" stroke="#55369e"></circle><circle cx="221.11764705882354" cy="77.636256" r="3.4" fill="#55369e" stroke="#55369e"></circle><circle cx="238.76470588235293" cy="68.59641599999998" r="3.4" fill="#55369e" stroke="#55369e"></circle><circle cx="256.4117647058823" cy="65.10249600000003" r="3.4" fill="#55369e" stroke="#55369e"></circle><circle cx="274.05882352941177" cy="59.20684799999998" r="3.4" fill="#55369e" stroke="#55369e"></circle><circle cx="291.70588235294116" cy="56.67350399999998" r="3.4" fill="#55369e" stroke="#55369e"></circle><circle cx="309.3529411764706" cy="53.27807999999999" r="3.4" fill="#55369e" stroke="#55369e"></circle><circle cx="327" cy="51.57753599999998" r="3.4" fill="#55369e" stroke="#55369e"></circle><polyline fill="none" stroke="#8a365c" stroke-width="1.1" points="27,210 44.64705882352941,185.94192 62.294117647058826,200.775936 79.94117647058823,194.71967999999998 97.58823529411765,191.095488 115.23529411764706,187.806624 132.88235294117646,186.92496 150.52941176470588,184.916832 168.1764705882353,183.751488 185.8235294117647,181.885728 203.47058823529412,180.098208 221.11764705882354,177.333504 238.76470588235293,174.13507199999998 256.4117647058823,172.16976 274.05882352941177,170.56636799999998 291.70588235294116,169.526112 309.3529411764706,168.58281599999998 327,168.14419199999998"></polyline><rect x="23.5" y="206.5" width="7" height="7" fill="#8a365c" stroke="none" rx="0"></rect><rect x="41.14705882352941" y="182.44192" width="7" height="7" fill="#8a365c" stroke="none" rx="0"></rect><rect x="58.794117647058826" y="197.275936" width="7" height="7" fill="#8a365c" stroke="none" rx="0"></rect><rect x="76.44117647058823" y="191.21967999999998" width="7" height="7" fill="#8a365c" stroke="none" rx="0"></rect><rect x="94.08823529411765" y="187.595488" width="7" height="7" fill="#8a365c" stroke="none" rx="0"></rect><rect x="111.73529411764706" y="184.306624" width="7" height="7" fill="#8a365c" stroke="none" rx="0"></rect><rect x="129.38235294117646" y="183.42496" width="7" height="7" fill="#8a365c" stroke="none" rx="0"></rect><rect x="147.02941176470588" y="181.416832" width="7" height="7" fill="#8a365c" stroke="none" rx="0"></rect><rect x="164.6764705882353" y="180.251488" width="7" height="7" fill="#8a365c" stroke="none" rx="0"></rect><rect x="182.3235294117647" y="178.385728" width="7" height="7" fill="#8a365c" stroke="none" rx="0"></rect><rect x="199.97058823529412" y="176.598208" width="7" height="7" fill="#8a365c" stroke="none" rx="0"></rect><rect x="217.61764705882354" y="173.833504" width="7" height="7" fill="#8a365c" stroke="none" rx="0"></rect><rect x="235.26470588235293" y="170.63507199999998" width="7" height="7" fill="#8a365c" stroke="none" rx="0"></rect><rect x="252.91176470588232" y="168.66976" width="7" height="7" fill="#8a365c" stroke="none" rx="0"></rect><rect x="270.55882352941177" y="167.06636799999998" width="7" height="7" fill="#8a365c" stroke="none" rx="0"></rect><rect x="288.20588235294116" y="166.026112" width="7" height="7" fill="#8a365c" stroke="none" rx="0"></rect><rect x="305.8529411764706" y="165.08281599999998" width="7" height="7" fill="#8a365c" stroke="none" rx="0"></rect><rect x="323.5" y="164.64419199999998" width="7" height="7" fill="#8a365c" stroke="none" rx="0"></rect><text x="27" y="237" font-size="12" text-anchor="middle" fill="#231f36">1</text><text x="79.94117647058823" y="237" font-size="12" text-anchor="middle" fill="#231f36">4</text><text x="150.52941176470588" y="237" font-size="12" text-anchor="middle" fill="#231f36">8</text><text x="221.11764705882354" y="237" font-size="12" text-anchor="middle" fill="#231f36">16</text><text x="274.05882352941177" y="237" font-size="12" text-anchor="middle" fill="#231f36">48</text><text x="327" y="237" font-size="12" text-anchor="middle" fill="#231f36">128</text><text x="25" y="14" font-size="12" text-anchor="start" fill="#231f36">Normalized reading</text></svg></div><figcaption>Circles trace the sum of squares. Squares trace the absolute difference. The dashed levels mark the two limits. The horizontal steps are selected group sizes.</figcaption></figure>
+    <div><div class="live"><label for="lawPeople">Shoppers</label><select id="lawPeople"></select><label><input id="splitLaw" type="checkbox"> Change w² from −1 to +1</label></div>
+    <p id="lawRead" class="readout">x² + y² · E ≈ 1.45138</p><p id="lawCompare">For |x² − y²| the reading is 1.250605… at k = 2.</p>
+    <details><summary>Inspect the exact counts</summary><p class="digits" id="lawExact">89 of 169 lists versus 113 of 289.</p></details>
+    <p>Under the second rule keep the origin and discard every other zero-price ticket. Keeping all pairs with x = ±y would give infinitely many free choices.</p></div>
+   </div>
+   <details><summary>What if a third shopper joins but the purse stays at four credits?</summary>
+    <p>Hold the purse fixed here. With two shoppers the second shop wins by 113 lists to 89. Now sort three choices by how many cost more than one. In each shop five tickets cost at most one, giving 5³ = 125 lists right away.</p>
+    <p>In the first shop one price-two ticket adds 3 × 4 × 25 = 300 lists, two add 3 × 4² = 48 and a price-four ticket adds 12. In the second, one price-three ticket leaves nine ways to spend at most one on the other two. This adds 3 × 8 × 9 = 216 lists. A price-four ticket adds 12 again. Now the first shop wins by 485 lists to 353.</p></details>
+   <div class="reverse"><strong>Why half?</strong> The second shop has an extra logarithmic factor in the number of choices. Comparing a typical share k with the group purse k² gives log k / log(k²) = ½ for k &gt; 1. The limits are e and e/2. The second reading at 128 is further from its limit than at 16. <a href="emergence-of-constants.pdf#page=12">Read the proof</a>.</div>
+  </article>
+  <article id="twins">
+   <h3>Can two worlds agree about the board but disagree about the purse?</h3>
+   <p>Two systems give identical sets of answers to each separate question. For each world the row spacing is the least positive n for which one action T satisfies T² = −n²I on both generators. Take the two spacings as given, 3 and r³. Which one exceeds a single shopper’s typical radius R/√k?</p>
+   <div class="experiment">
+    <figure><div id="worldArt" class="drawing"><svg viewBox="0 0 380 245" role="img" xmlns="http://www.w3.org/2000/svg" aria-label="r = 9 · k = 6,561 · R = 6,561. Typical radius 81 with spacings 3 and 729."><path d="M30 190L350 190" fill="none" stroke="#d9d3e6" stroke-width="1" stroke-dasharray=""></path><path d="M30 120L350 120" fill="none" stroke="#231f36" stroke-width="1" stroke-dasharray="4 4"></path><text x="18" y="124" font-size="12" text-anchor="middle" fill="#231f36">1</text><rect x="84" y="187.40740740740742" width="54" height="2.5925925925925926" fill="#55369e" stroke="none" rx="0"></rect><text x="111" y="175.40740740740742" font-size="17" text-anchor="middle" fill="#55369e">1/27</text><text x="111" y="212" font-size="15" text-anchor="middle" fill="#231f36">First world</text><text x="111" y="233" font-size="12" text-anchor="middle" fill="#231f36">h = 3</text><rect x="238" y="42" width="54" height="148" fill="#8a365c" stroke="none" rx="0"></rect><text x="265" y="30" font-size="17" text-anchor="middle" fill="#8a365c">9</text><text x="265" y="212" font-size="15" text-anchor="middle" fill="#231f36">Second world</text><text x="265" y="233" font-size="12" text-anchor="middle" fill="#231f36">h = 729</text><text x="265" y="65" font-size="19" text-anchor="middle" fill="white">↑</text></svg></div><figcaption>Each vertical bar measures a row spacing in units of one typical radius. The dashed line marks one. Tall bars stop at the top of the frame.</figcaption></figure>
+    <div><div class="live"><label for="worldStep">Stage</label><input type="range" min="1" max="6" id="worldStep" value="2"><label><input id="widen" type="checkbox"> Raise R from r⁴ to r⁶</label></div>
+    <p class="readout" id="worldRead">r = 9 · k = 6,561 · R = 6,561</p><p id="worldScale">Row spacings are 3 and 729. At the original radius the second exceeds the typical radius by a factor of nine.</p>
+    <p>As r grows both worlds recover √2 and π. At R = r⁴ the first recovers e while the second reading grows without bound. At R = r⁶ both recover e.</p></div>
+   </div>
+   <div class="reverse"><strong>Three tests to take away</strong>
+    <p class="equiv">(D/R, 4A/W) → (√2, π) ⇔ Δ/R² → 0.</p>
+    <p class="equiv">kB<sup>1/k</sup>/A → e ⇔ kΔ/R² → 0.</p>
+    <p class="equiv">All three limits together ⇔ A²/(kR²) → ∞.</p>
+    <p>Here Δ is four times the squared row spacing. These are sequence tests on the imaginary quadratic boards of the paper. For the list tests k must grow without bound. <a href="emergence-of-constants-companion.pdf#page=9">See the three tests together</a>.</p></div>
+  </article>
+ </div>
+ <div class="live birth-foot"><button id="previousScene">← Previous</button><button id="startOver">Reset chapter</button><button id="nextScene">Next →</button></div>
+ <p class="small">The shop experiments use exact precomputed counts for 18 group sizes. Intervals have width 0.000001. The other controls calculate on this page. <a href="emergence-of-constants-companion.pdf#page=1">Follow the illustrated route</a>.</p>
+</section>
+
+<section id="recover" tabindex="-1">
+ <p class="kicker">03 · A table without coordinates</p>
+ <h2>Where are the missing corners?</h2>
+ <p>A list records how many tickets cost zero, one, two and so on through R². No names. One tray has 1, 2, 2, 4, 2. Cross out one at zero and two at each positive square. The first leftover appears at two.</p>
+ <p>Two leftovers at price u mean aligned rows. Place the origin at the center of a square running from −R to R on both axes, edges included. Row y has height y√u. A move of x whole steps along it gives price x² + uy². At R = 2 the last row above the center is y = 1. Predict its rightmost price. D is the largest whole number whose square fits within the highest price anywhere in the square.</p>
+ <div class="instrument">
+ <div class="live"><label for="bins">Counts by price</label><input id="bins" size="28" value="1,2,2,4,2" maxlength="160"><label for="slots">Draws</label><input type="number" min="1" max="8" id="slots" value="2"><button id="test">Check list</button></div>
+ <div class="live"><button id="other">Tray 2</button><button id="offset">Offset rows</button><button id="unseen">Only the axis</button><button id="bad">Break a bin</button><button id="clear">Reset</button></div>
+ <p class="small">Free input · R = 1 to 5, 1 to 8 draws. Enter R² + 1 whole counts, each at most 999. Larger inputs lie outside this display.</p>
+ <p id="notice" role="status">First excess 2 at price 2. Trace 0. Discriminant −8.</p>
+ <div id="decoded"><div class="duo"><div>
+ <svg id="board" viewBox="0 0 320 214" role="img" aria-label="Three rows of five costs. Dashed corner squares cost six."><rect x="25" y="30" width="38" height="38" fill="white" stroke="#8a365c" stroke-dasharray="4 3"/><text x="44" y="55" text-anchor="middle">6</text><circle cx="102" cy="49" r="19" fill="#eee9fb" stroke="#55369e"/><text x="102" y="55" text-anchor="middle">3</text><circle cx="160" cy="49" r="19" fill="#eee9fb" stroke="#55369e"/><text x="160" y="55" text-anchor="middle">2</text><circle cx="218" cy="49" r="19" fill="#eee9fb" stroke="#55369e"/><text x="218" y="55" text-anchor="middle">3</text><rect x="257" y="30" width="38" height="38" fill="white" stroke="#8a365c" stroke-dasharray="4 3"/><text x="276" y="55" text-anchor="middle">6</text><circle cx="44" cy="107" r="19" fill="#eee9fb" stroke="#55369e"/><text x="44" y="113" text-anchor="middle">4</text><circle cx="102" cy="107" r="19" fill="#eee9fb" stroke="#55369e"/><text x="102" y="113" text-anchor="middle">1</text><circle cx="160" cy="107" r="19" fill="#eee9fb" stroke="#55369e"/><text x="160" y="113" text-anchor="middle">0</text><circle cx="218" cy="107" r="19" fill="#eee9fb" stroke="#55369e"/><text x="218" y="113" text-anchor="middle">1</text><circle cx="276" cy="107" r="19" fill="#eee9fb" stroke="#55369e"/><text x="276" y="113" text-anchor="middle">4</text><rect x="25" y="146" width="38" height="38" fill="white" stroke="#8a365c" stroke-dasharray="4 3"/><text x="44" y="171" text-anchor="middle">6</text><circle cx="102" cy="165" r="19" fill="#eee9fb" stroke="#55369e"/><text x="102" y="171" text-anchor="middle">3</text><circle cx="160" cy="165" r="19" fill="#eee9fb" stroke="#55369e"/><text x="160" y="171" text-anchor="middle">2</text><circle cx="218" cy="165" r="19" fill="#eee9fb" stroke="#55369e"/><text x="218" y="171" text-anchor="middle">3</text><rect x="257" y="146" width="38" height="38" fill="white" stroke="#8a365c" stroke-dasharray="4 3"/><text x="276" y="171" text-anchor="middle">6</text></svg>
+ <p class="small">One mark per position, with price inside. Circles fit. Dashed squares are above budget. Row heights are schematic.</p></div>
+ <div><p id="result">A = 11, W = 15, D = 2. The largest window price is 6. B = 53 ordered slips.</p><p id="step">First-price contributions in increasing price order are 11 + 18 + 10 + 12 + 2.</p><p id="ratios">D/R = 2/2 and 4A/W = 44/15.</p></div></div></div>
+ </div>
+ <p>The first two extra tickets sit directly above and below the origin. Four at the first extra price mean two ties, one on either side of each offset row. If there are no extras, the square itself is confined to the axis. The calculation tests compatibility with a quadratic order. It cannot certify that an operation is available on a hidden sheet.</p>
+ <p>Try 1,2,0,0,4. The new price is four. Two draws give 7 + 6 + 4 = 17. Then change the middle zero to a two. The earlier excess would require four tickets at price three. This list fails.</p>
+ <a href="emergence-of-constants.pdf#page=5">Construction Algorithm</a> · <a href="emergence-of-constants.pdf#page=6">Why the endpoint matters</a>
+</section>
+<section id="scale" tabindex="-1">
+ <p class="kicker">04 · Two scales</p>
+ <h2>Can a closer guess lose?</h2>
+ <p>Use the price x² + y². At k = 512 draws, the reading k times the kth root of the affordable fraction is about 2.70663 at radius 22 and 2.69818 at 107. The first is closer to e. The second follows the schedule that converges to e.</p>
+ <div class="instrument"><div class="live"><label for="power">Exponent j in k = 2ʲ</label><input id="power" type="range" min="2" max="20" value="9"><button id="base">Reset</button></div>
+ <p id="amount">j = 9 · k = 512</p>
+ <div class="sums"><div><b>Integer part of √k</b><p id="slow">R = 22 · 4k/R² = 2048/484</p></div><div><b>Integer part of k to the power 3/4</b><p id="fast">R = 107 · 4k/R² = 2048/11449</p></div></div>
+ <p class="small">The fractions are exact scale tests for the square order. The two decimal readings above stay fixed at the worked example.</p></div>
+ <p>The whole disk has radius R. A typical share of the purse has radius R/√k. On the first schedule this distance stays near one step. On the second it grows. Both schedules give the diagonal limit √2 and the area limit π. Only the second makes 4k/R² tend to zero. A finite reading alone cannot decide convergence.</p>
+ <a href="emergence-of-constants.pdf#page=8">See the strict gap at the critical scale</a>
+</section>
+<section id="turn" tabindex="-1">
+ <p class="kicker">05 · Signs and turns</p><h2>Which way is i?</h2>
+ <p>Choose a direction for +1. Its opposite is −1. Joining them leaves 0. On two signed positions, exchange the entries and negate the new first entry. Doing this twice takes both entries to their opposites.</p>
+ <div class="instrument"><div class="live"><label for="sense">First turn</label><select id="sense"><option value="1">Counterclockwise</option><option value="-1">Clockwise</option></select><button id="straight">Reset</button></div>
+ <p id="motion">(2, 1) → (−1, 2) → (−2, −1). Every price is 5.</p></div>
+ <p>Reversing the first turn and repeating that same turn still gives the opposite. In a law admitting this turn, choosing a sign of i specifies which turn to use. A price list cannot tell them apart.</p>
+ <a href="emergence-of-constants.pdf#page=3">Trace the operations</a>
+</section>
+<section id="names" tabindex="-1">
+ <p class="kicker">06 · Growing names</p><h2>How much does a repeated name save?</h2>
+ <p>Start with two distinct names worth one leaf each. A fresh name opens to two earlier ones. To reach twelve leaves, predict the number of new names if the two children must be different.</p>
+ <div class="instrument"><div class="live"><label for="goal">Target M</label><input id="goal" type="range" min="2" max="100" value="12"><button id="seeds">Reset</button></div>
+ <p id="fib">Target 12. Distinct names give 2, 3, 5, 8, 13 in 5 steps.</p>
+ <p id="double">Repetition gives 2, 4, 8, 16 in 4 steps.</p></div>
+ <p>Keeping the two biggest distinct names attains the next bound. Their ratio approaches φ, so log to base φ estimates the price of reaching the target. To find the exact cost stop at the first sufficiently large entry. The rules here use earlier names only.</p>
+ <a href="emergence-of-constants.pdf#page=3">See the sharp bound</a>
+</section>
+<section id="worlds" tabindex="-1">
+ <p class="kicker">07 · Hidden depth</p><h2>What if the answering rule changes?</h2>
+ <p>Two worlds give the same possible outputs for every input asked separately. Ask for one action whose square is −n² times identity. Within the family in the paper the least positive n is 3 to the power of the hidden depth. This requires access to the action itself.</p>
+ <div class="instrument"><div class="live"><label for="stage">Stage t</label><input id="stage" type="range" min="1" max="6" value="2"><label for="repair"><input id="repair" type="checkbox"> Enlarge radius</label><button id="restart">Reset</button></div>
+ <p id="schedule">t = 2, r = 9. Draws = 6561, radius = 6561.</p>
+ <p id="depth">Shallow n = 3. Deep n = 729. Deep scale test kΔ/R² = 324.</p></div>
+ <p>Here r = 3ᵗ, k = r⁴. At radius r⁴ the deep test is 4r², which grows. At radius r⁶ it is 4/r², which tends to zero. The diagonal and area ratios recover their limits on both schedules. The deep list reading diverges on the first and converges to e on the second.</p>
+ <a href="emergence-of-constants.pdf#page=9">Read the construction</a> · <a href="emergence-of-constants-companion.pdf#page=5">Try a new case</a> · <a href="src/lean/results.csv">Proof index</a>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>const prices = [[0,1,1,2,2,3,3,3,3,4,4],[0,1,1,3,3,4,4,4,4,4,4]];
+const birthCounts = [[1,[5,"5",1000000],[5,"5",1000000]],[2,[13,"89",1451381],[17,"113",1250605]],[3,[29,"4197",1668666],[53,"7261",1096084]],[4,[49,"306049",1920046],[105,"857249",1159170]],[5,[81,"27634481",1900094],[181,"152712165",1196922]],[6,[113,"3146718929",2032586],[281,"36750434353",1231181]],[7,[149,"435555727453",2160888],[413,"11241159842533",1240365]],[8,[197,"70491253578465",2185952],[569,"4194510304807297",1261283]],[9,[253,"13028767115904989",2196174],[757,"1855374846290693909",1273422]],[10,[317,"2711384675228143481",2199175],[969,"952232206210677835233",1292857]],[12,[441,"159871288214694935858273",2335555],[1497,"367805390836277423392424289",1311477]],[16,[797,"1510465102394224245370627052833601",2378789],[2945,"188172764836072233038364568987145813633",1340276]],[24,[1793,"2500602725135439169533362075371551646725583231104941441",2472954],[7537,"1723019005302576390893885691333336304248203356776614480101759361",1373593]],[32,[3209,"66832835044068366909511852641162903221716543305995473585563623233360990033665",2509349],[14537,"448187217596414578940908808445257003670204301394342746400664685308351670099385995380852481",1394065]],[48,[7213,"14892225793666037571957584607107477372348665592190712967126914042535031115748147531191825908044290508576312333804251015020481",2570762],[36473,"28112966830440910753759487690079182934800601964262238175186855869708517922793057883537558265298645731829923201742229837502257587091583560102860801",1410767]],[64,[12853,"810214471183784363219509977400206526996297151894232264097977412513696545299720105295693487812938724537505970549756352427248594242240538884194782939152177850225916760302250753",2597151],[69481,"1152735729814512526879172393662723136186593387639784967563193983547705228377036799900441530591026107641021071179379943793067793193547766428730181769597607346745623344214508086883323193003672493249378656257",1421603]],[96,[28917,"212987354043273499869978995358546662839317838402093269237655476752720111758605347929813864270404093785826251578352546291406548059480893023826304839313980544796153294588774561088586721055937516125718496473961384945311303754155701688333929794501117388851258570572623028772960626305",2632520],[171193,"1176368804257663986357625030237998869511920292124954541319031056351527974581588248377796687569723586585730131057964659826845087929479396097241389887977250715244647226311162440864941450716695880126202102699060967348932241170683698014094525476192393716921178882934424359158361268995923697897576544852274664250774950404999231698433",1431429]],[128,[51433,"3136686987913385861627756539828493905559640748444996339612425631442197517004533540995604721382181403150390109088274139451328506563541563943301539107529808307673804759325540502686624007315103077121410407044781725055108525166604530875701817192236567563476699291714334102160983642837579246716899051704159089943599277162357134754541874468799688997040652998299217045519198752795212387348184065",2650234],[323105,"387987672884044691300477697663763441752344413386449328520967542798050994874002414115999179386700776679879821694215946689192339757258169032617247228217997449962180789828998933556199924201342243922425461485695437220992004154666919461183385763354233211342993912443314340822594071832332255929620717930986903054297149452751940690325978569812411159524000588145040229636799278184532964703904914604052272915265797500506904147316942125810835561336568772740887296001",1435998]]];
+</script>
+<script>"use strict";
+// All drawings are computed from the same state as the accessible numeric readings.
+function birthChapter(by, put) {
+  const purple="#55369e", berry="#8a365c", ink="#231f36", soft="#d9d3e6";
+  const fmt=n=>n.toLocaleString("en-US"), sign=n=>n>0?"+"+n:String(n).replace("-","−");
+  const tag=(x,y,label,size=15,fill=ink,align="middle")=>
+    `<text x="${x}" y="${y}" font-size="${size}" text-anchor="${align}" fill="${fill}">${label}</text>`;
+  const line=(a,b,x,y,c=soft,w=1,dash="")=>
+    `<path d="M${a} ${b}L${x} ${y}" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="${dash}"/>`;
+  const dot=(x,y,r,c,s=c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${s}"/>`;
+  const rect=(x,y,w,h,fill,stroke="none",r=0)=>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" rx="${r}"/>`;
+  function draw(id,alt,content){
+    by(id).innerHTML=`<svg viewBox="0 0 380 245" role="img" xmlns="http://www.w3.org/2000/svg">${content}</svg>`;
+    by(id).firstChild.setAttribute("aria-label",alt);
+  }
+  const scenes=[...document.querySelectorAll(".journey article")];
+  const tabs=[...document.querySelectorAll("[data-scene]")];
+  const init={scene:0,matched:false,extraPair:false,flip:false,turns:0,
+    generation:3,repeatChild:false,targetLeaves:12,radius:3,people:2,individual:false,splitLaw:false};
+  let s=init;
+  function chips(){
+    const val=s.flip?-1:1, n=s.extraPair?3:1, balance=sign((n-1)*val);
+    const chip=(x,y,v)=> (v?dot(x,y,24,purple):rect(x-23,y-23,46,46,berry,"none",3))+
+      tag(x,y+6,sign(v?val:-val),18,"white");
+    let marks=tag(190,30,"Pieces on the table",15);
+    for(let j=0;j<=n;j++) marks+=chip(190+(j-n/2)*68,74,j<n);
+    marks+=line(31,119,349,119)+tag(190,151,s.matched?"After the exchange":"Balance before the exchange",15);
+    if(s.matched){
+      marks+=rect(n===3?216:138,169,104,48,"#f5f4fc",ink,18)+tag(n===3?268:190,198,"0  neutral",15);
+      if(n===3) marks+=chip(86,193,true)+chip(154,193,true);
+    }else marks+=tag(190,202,Array(n).fill(sign(val)).concat(sign(-val)).join("   ")+"   =   "+balance,23,purple);
+    const count=n+1-Number(s.matched);
+    const result=`${count} piece${count===1?"":"s"} · balance ${balance}`;
+    draw("chipArt",n+" round and one square. "+result,marks);
+    put("chipTotal",result);
+    put("chipMath",s.matched?"The traded pair is now one neutral piece. The balance stayed the same.":
+      n===1?"One +1 and one −1 leave zero. Both pieces are still present.":"After one pair cancels, two circles determine the sign.");
+    put("pairUp",s.matched?"Reopen the pair":"Match pairs");
+    put("extra",s.extraPair?"Remove two circles":"Add two circles");
+  }
+  function turns(){
+    const pts=[[270,120],[190,40],[110,120],[190,200]], labels=["+1","i","−1","−i"];
+    let content=line(58,120,322,120)+line(190,28,190,216)+dot(190,120,80,"none",soft);
+    const route=["+1"];
+    for(let j=0;j<s.turns;j++){
+      const from=pts[(4+s.sense*j)%4], i=(4+s.sense*(j+1))%4, end=pts[i];
+      route.push(labels[i]);
+      content+=`<path d="M${from.join(" ")}A80 80 0 0 ${s.sense===1?0:1} ${end.join(" ")}" stroke="${purple}" stroke-width="3" fill="none"/>`;
+      const a=-s.sense*(j+.5)*Math.PI/2;
+      content+=`<path d="M-6 -5 L6 0 L-6 5Z" fill="${purple}" transform="translate(${190+80*Math.cos(a)} ${120+80*Math.sin(a)}) rotate(${a*180/Math.PI-90*s.sense})"/>`;
+    }
+    const at=(4+s.sense*s.turns)%4;
+    pts.forEach(([x,y],i)=>{
+      content+=dot(x,y,i===at?10:6,i===at?berry:"white",i===at?berry:purple);
+      content+=tag(190+(x-190)*1.37,126+(y-120)*1.32,labels[i],19,ink);
+    });
+    const msg=`Step ${s.turns} of 4 · ${labels[at]}`;
+    content+=tag(190,109,labels[at],21,berry)+tag(190,151,"step "+s.turns,14);
+    draw("turnArt",msg+". "+route.join(" then "),content);
+    put("quarterRead",msg);
+    put("turnRule",s.sense===1?"Swap the two coordinates and reverse the new first sign. (x, y) → (−y, x).":"Swap the two coordinates and reverse the new second sign. (x, y) → (y, −x).");
+    put("turnTrack",route.join(" → ")+(s.turns===2?"   ·   The opposite.":s.turns===4?"   ·   Back at the start.":""));
+    put("advance",s.turns===4?"Start over":"Turn once");
+    by("rewind").disabled=!s.turns;
+  }
+  function trees(){
+    const j=s.generation, size=[1,1], repeat=s.repeatChild;
+    while(size.length<=j+1 || size.at(-1)<s.targetLeaves)
+      size.push(size.at(-1)+(repeat?size.at(-1):size.at(-2)));
+    const leaves=size[j+1], previous=size[j], q=leaves/previous;
+    let image="";
+    if(leaves<=34){
+      // Allocate one horizontal slot per actual leaf, including duplicate names.
+      const nodes=[], edges=[];
+      function open(t,lo,level){
+        const x=16+348*(lo+size[t]/2)/leaves,y=22+198*level/j;
+        nodes.push([x,y,t]);
+        if(t>1){
+          const left=t-(repeat?1:2);
+          for(const [child,start,dashed] of [[left,lo,false],[t-1,lo+size[left],true]]){
+            const [cx,cy]=open(child,start,level+1);
+            edges.push(line(x,y,cx,cy,dashed?berry:purple,1.6,dashed?"5 3":""));
+          }
+        }
+        return [x,y];
+      }
+      open(j+1,0,0);
+      image=edges.join("");
+      const r=leaves<=10?13:leaves<=17?8:4;
+      for(const [x,y,t] of nodes){
+        image+=dot(x,y,r,t<2?purple:"white",purple);
+        if(r>=8) image+=tag(x,y+r*.36,String.fromCharCode(65+t),r*1.1,t<2?"white":purple);
+      }
+      put("treeLegend","Each fork opens both branches. Each solid dot is one leaf. Count repeated names every time.");
+    }else{
+      const last=size.slice(j-4,j+2);
+      last.forEach((v,i)=>{
+        const h=151*v/leaves,x=36+i*61;
+        image+=rect(x-18,201-h,36,h,i===5?berry:purple)+tag(x,193-h,fmt(v),11)+tag(x,224,j-5+i,13);
+      });
+      put("treeLegend","The tree no longer fits here. Bar height gives the leaf count at each of the last six steps. Read step numbers below.");
+    }
+    draw("treeArt",j+" paid steps, "+leaves+" terminal leaves.",image);
+    put("leafRead",j+(j===1?" step":" steps")+" · "+fmt(leaves)+" leaves");
+    put("ratioRead",fmt(leaves)+" / "+fmt(previous)+" ≈ "+q.toFixed(6)+(repeat?" · exact doubling":" · compare with φ ≈ 1.618034"));
+    const target=s.targetLeaves, idx=size.findIndex(v=>v>=target);
+    const base=repeat?2:(1+Math.sqrt(5))/2;
+    put("inverseRead",`${repeat?"log₂":"logφ"}(${fmt(target)}) ≈ ${(Math.log(target)/Math.log(base)).toFixed(3)}. Exact cost: ${idx-1} steps. The last size below the target is ${fmt(size[idx-1])}. The next is ${fmt(size[idx])}.`);
+    by("grow").disabled=j===20;
+  }
+  function grid(){
+    const r=s.radius, w=(2*r+1)**2, cost=2*r*r, d=Math.floor(Math.sqrt(cost));
+    const step=198/(2*r), cx=181,cy=119, dots=r<=18, spans=[];
+    let a=0, picture=rect(cx-99,cy-99,198,198,"#f3effa",soft);
+    for(let y=-r;y<=r;y++){
+      const end=Math.floor(Math.sqrt(r*r-y*y)), row=2*end+1, y0=cy+y*step;
+      a+=row;
+      if(dots){
+        const rr=Math.min(6,step*.24);
+        for(let x=-r;x<=r;x++){
+          const x0=cx+x*step;
+          picture+=Math.abs(x)<=end?dot(x0,y0,rr,purple):
+            rect(x0-rr,y0-rr,rr*2,rr*2,"white",berry);
+        }
+        if(r<=6) picture+=tag(315,y0+5,row,13);
+      }else spans.push(`M${cx-step*end} ${y0}h${step*2*end}`);
+    }
+    if(!dots) picture+=`<path d="${spans.join("")}" stroke="#c8b8ec" stroke-width="${step*1.04}"/>`;
+    picture+=dot(cx,cy,99,"none",purple)+line(cx,cy,cx+99,cy,ink,2)+line(cx,cy,cx+99,cy-99,berry,2.6)+
+      dot(cx,cy,4,"white",ink)+dot(cx+99,cy-99,4,berry)+line(cx,231,cx+99,231,ink)+line(cx,226,cx,236,ink)+line(cx+99,226,cx+99,236,ink)+rect(218,222,26,19,"#f6f4fc")+tag(231,237,"R",15,ink);
+    const result=`R = ${fmt(r)} · ${fmt(a)} of ${fmt(w)} tickets fit`;
+    draw("gridArt",result+". Corner price "+cost+". Whole-step distance "+d+".",picture);
+    put("gridRead",result);
+    put("gridLegend",dots?"Dots fit the purse. Open squares cost too much. The diagonal ends at a corner.":
+      "At this resolution each stroke joins the affordable tickets on one row. The count still uses every individual ticket.");
+    put("areaRead",`4A/W = ${fmt(4*a)} / ${fmt(w)} ≈ ${(4*a/w).toFixed(5)}`);
+    put("diagRead",`Corner price ${fmt(cost)}. D = ${fmt(d)}, so D/R = ${d}/${r} ≈ ${(d/r).toFixed(5)}`);
+    const reach=Math.sqrt(r), rows=2*Math.floor(reach)+1;
+    put("shareScale",`At R = ${fmt(r)}, divide the purse equally. With ${fmt(r)} shopper${r===1?"":"s"} a share reaches ${reach.toFixed(2)} steps (${rows} rows). With ${fmt(r*r)} it reaches one step (3 rows). In the list test the purse stays shared.`);
+    put("countTest",`A²/(kR²) at R = ${fmt(r)} gives ${(a*a/r**3).toFixed(2)} for k = R and ${(a*a/r**4).toFixed(2)} for k = R².`);
+  }
+  const interval=q=>`[${(q/1e6).toFixed(6)}, ${((q+1)/1e6).toFixed(6)})`;
+  function curve(changed,focus){
+    const xx=i=>27+300*i/(birthCounts.length-1), yy=e=>210-(e-1)*96;
+    let chart=line(24,21,24,218)+line(24,218,330,218);
+    for(const e of changed?[Math.E,Math.E/2]:[Math.E]){
+      chart+=line(25,yy(e),335,yy(e),ink,1,"4 3")+tag(341,yy(e)+4,e===Math.E?"e":"e/2",13,ink,"start");
+    }
+    for(const id of changed?[1,2]:[1]){
+      const c=id===1?purple:berry;
+      const series=birthCounts.map((row,i)=>[xx(i),yy(row[id][2]/1e6)]);
+      chart+=`<polyline fill="none" stroke="${c}" stroke-width="${id===focus?2.6:1.1}" points="${series.map(pair=>pair.join(",")).join(" ")}"/>`;
+      for(const [i,[x,y]] of series.entries()){
+        if(birthCounts[i][0]===s.people && id===focus) chart+=dot(x,y,9,"white",c);
+        chart+=id===1?dot(x,y,3.4,c):rect(x-3.5,y-3.5,7,7,c);
+      }
+    }
+    birthCounts.forEach(([k],i)=>{ if([1,4,8,16,48,128].includes(k))chart+=tag(xx(i),237,k,12); });
+    return chart+tag(25,14,"Normalized reading",12,ink,"start");
+  }
+  function shops(){
+    const [k,plus,minus]=birthCounts.find(row=>row[0]===s.people);
+    const [a,b,q]=plus, full=BigInt(a)**BigInt(k), shared=!s.individual;
+    const shopRead=`${k} shopper${k>1?"s":""} · ${k*k} credits ${shared?"in all":"each"} · A = ${fmt(a)}`;
+    let art="";
+    if(k===2){
+      const tickets=[0,1,1,1,1,2,2,2,2,4,4,4,4];
+      tickets.forEach((v,i)=>{
+        art+=tag(89+i*16,17,v,12)+tag(73,35+i*16,v,12);
+        tickets.forEach((w,j)=>{art+=rect(82+i*16,23+j*16,14,14,(!shared||v+w<=4)?purple:"#e5dff1","none",1);});
+      });
+      put("marketKey","One row and one column per ticket, labelled by price. Every dark cell is an admitted ordered pair.");
+    }else if(shared){
+      art=curve(false,1);
+      put("marketKey","The ring follows the selected group size. The dashed level marks e. Horizontal positions show selected sizes in order.");
+    }else{
+      art=rect(33,101,314,39,purple,"none",5)+tag(190,82,"All lists fit",18)+tag(190,126,"100%",19,"white")+tag(190,182,"E = k = "+k,18);
+      put("marketKey","Each shopper has a full purse. Every list fits, so the affordable fraction is one.");
+    }
+    draw("marketArt",shopRead+". "+(shared?"Shared allowance.":"Every list fits."),art);
+    put("shopRead",shopRead);
+    put("shopExact",`B = ${shared?b:full}. All lists = ${full}.`);
+    by("shareRead").innerHTML=shared?((k===2?"89 of 169 pairs fit. ":"")+"E = k × (B/A<sup>k</sup>)<sup>1/k</sup> lies in "+interval(q)+"."):"Every list fits. The fraction is 1 and the reading is "+k+".";
+    const chosen=s.splitLaw?minus:plus, other=s.splitLaw?plus:minus;
+    const rule=s.splitLaw?"|x² − y²|":"x² + y²";
+    draw("lawArt",rule+" at "+k+" shoppers. "+interval(chosen[2]),curve(true,s.splitLaw?2:1));
+    put("lawRead",rule+" · "+k+(k===1?" shopper · ":" shoppers · ")+fmt(chosen[0])+" tickets");
+    put("lawCompare",`Selected E lies in ${interval(chosen[2])}. Switch the sign to get ${interval(other[2])}.`);
+    put("lawExact",`Selected B = ${chosen[1]} of ${BigInt(chosen[0])**BigInt(k)}. Other B = ${other[1]} of ${BigInt(other[0])**BigInt(k)}.`);
+  }
+  function worlds(){
+    const r=3n**BigInt(s.stage), k=r**4n, R=s.repair?r**6n:k, share=R/(r*r);
+    const result=`r = ${fmt(r)} · k = ${fmt(k)} · R = ${fmt(R)}`;
+    let obs=line(30,190,350,190)+line(30,120,350,120,ink,1,"4 4")+tag(18,124,"1",12);
+    for(const [x,h,color,name] of [[111,3n,purple,"First world"],[265,r**3n,berry,"Second world"]]){
+      const height=Math.min(148,70*Number(h)/Number(share));
+      const label=h>=share?fmt(h/share):"1/"+fmt(share/h);
+      obs+=rect(x-27,190-height,54,height,color)+tag(x,178-height,label,17,color)+tag(x,212,name,15)+tag(x,233,"h = "+fmt(h),12);
+      if(height===148)obs+=tag(x,65,"↑",19,"white");
+    }
+    draw("worldArt",result+". Typical radius "+share+" with spacings 3 and "+r**3n+".",obs);
+    put("worldRead",result);
+    put("worldScale",`A typical radius is ${fmt(share)}. Row spacings are 3 and ${fmt(r**3n)}. The second spacing is ${s.repair?"1/"+fmt(r):fmt(r)} times this radius.`);
+  }
+  const mirrors={turnWay:"sense",lawPeople:"people",worldStep:"stage",widen:"repair"};
+  const figures=[chips,turns,trees,grid,shops,worlds];
+  function render(state){
+    s=state;
+    for(const [id,key] of Object.entries(mirrors)){
+      if(by(id).type==="checkbox")by(id).checked=s[key];else by(id).value=s[key];
+    }
+    scenes.forEach((node,i)=>{
+      node.classList.toggle("chosen",s.scene===i);
+      tabs[i].setAttribute("aria-pressed",String(s.scene===i));
+    });
+    by("previousScene").disabled=s.scene===0;
+    put("nextScene",s.scene===scenes.length-1?"Back to first stop ↻":"Next →");
+    for(const fn of figures) fn();
+  }
+  function bind(change,preview){
+    function go(i,values={}){
+      change({...values,scene:i});
+      if(by("birth-title").getBoundingClientRect().top<0)
+        by("birth-title").scrollIntoView({block:"start"});
+      tabs[i].focus({preventScroll:true});
+    }
+    tabs.forEach((t,i)=>t.onclick=()=>go(i));
+    by("nextScene").onclick=()=>go((s.scene+1)%scenes.length);
+    by("previousScene").onclick=()=>go(Math.max(0,s.scene-1));
+    by("startOver").onclick=()=>go(0,{...init,sense:1,stage:2,repair:false});
+    by("pairUp").onclick=()=>change({matched:!s.matched});
+    by("extra").onclick=()=>change({extraPair:!s.extraPair});
+    by("advance").onclick=()=>change({turns:(s.turns+1)%5});
+    by("rewind").onclick=()=>change({turns:Math.max(0,s.turns-1)});
+    by("grow").onclick=()=>change({generation:Math.min(20,s.generation+1)});
+    document.querySelectorAll("[data-radius]").forEach(b=>b.onclick=()=>change({radius:Number(b.dataset.radius)}));
+    for(const id of ["lawPeople","people"]){
+      for(const [k] of birthCounts)by(id).add(new Option(k,k));
+    }
+    for(const el of by("birth").querySelectorAll("input,select")){
+      const id=mirrors[el.id]||el.id;
+      const read=()=>({[id]:el.type==="checkbox"?el.checked:Number(el.value)});
+      if(el.type==="range")el.oninput=()=>preview(read());
+      el.onchange=()=>change(read());
+    }
+  }
+  return {init,bind,render};
+}
+
+"use strict";
+(() => {
+  const by=id=>document.getElementById(id), put=(id,s)=>by(id).textContent=s;
+  if (typeof prices==="undefined" || typeof BigInt!=="function") return;
+  const birth=birthChapter(by, put);
+  const defaults={...birth.init,paid:1,bins:"1,2,2,4,2",slots:2,power:9,sense:1,goal:12,stage:2,repair:false};
+  let state={...defaults,...history.state?.readings};
+  function board(h,k,r) {
+    if(h[0]!==1) throw Error("One zero ticket is required.");
+    let t=0,u=r*r+1;
+    for(let i=1;i<h.length;i++){
+      const e=h[i]-(Number.isInteger(Math.sqrt(i))?2:0);
+      if(e===0) continue;
+      if(e!==2 && e!==4) throw Error("Invalid first excess at price "+i+".");
+      t=e===4?1:0;u=i;break;
+    }
+    const d=4*u-t*t, m=Math.floor(Math.sqrt(4*r*r/d)), cells=[], check=h.map(()=>0);
+    let top=0;
+    for(let y=-m;y<=m;y++)for(let l=-2*r;l<=2*r;l++){
+      if((l-t*y)%2)continue;
+      const n=(l*l+d*y*y)/4;
+      if(n<h.length) check[n]++;
+      top=Math.max(top,n);cells.push([l/2,y,n]);
+    }
+    const wrong=h.findIndex((x,i)=>x!==check[i]);
+    if(wrong>=0) throw Error("Inconsistent bin "+wrong+". Expected "+check[wrong]+".");
+    const a=h.reduce((v,n)=>v+n,0);
+    let b=h.map(()=>1n), terms=[];
+    for(let j=0;j<k;j++){
+      terms=h.map((n,i)=>BigInt(n)*b[r*r-i]);
+      b=b.map((_,s)=>h.slice(0,s+1).reduce((x,n,i)=>x+BigInt(n)*b[s-i],0n));
+    }
+    const gap=Math.min(300/(2*r+1),200/(2*m+1)),rad=.39*gap;
+    by("board").innerHTML=cells.map(([x,y,n])=>{
+      const cx=160+x*gap,cy=107-y*gap;
+      return (n<h.length?'<circle cx="'+cx+'" cy="'+cy+'" r="'+rad+'" fill="#eee9fb" stroke="#55369e"/>':
+        '<rect x="'+(cx-rad)+'" y="'+(cy-rad)+'" width="'+2*rad+'" height="'+2*rad+'" fill="white" stroke="#8a365c" stroke-dasharray="3 2"/>')+
+        '<text x="'+cx+'" y="'+(cy+rad*.3)+'" font-size="'+Math.min(17,rad*.96)+'" text-anchor="middle">'+n+'</text>';
+    }).join("");
+    by("board").setAttribute("aria-label",cells.length+" positions, "+a+" affordable, maximum price "+top+". Prices by row from top: "+cells.map(c=>c[2]).join(", "));
+    put("notice",u>r*r?"No excess. Only the axis is visible. Discriminant unresolved.":"First excess "+(2+2*t)+" at price "+u+". Trace "+t+". Discriminant −"+d+".");
+    put("result","A = "+a+", W = "+cells.length+", D = "+Math.floor(Math.sqrt(top))+". The largest window price is "+top+". B = "+b.at(-1)+" ordered slips.");
+    put("step","Contributions by first price from 0 through "+r*r+" are "+terms.join(" + ")+".");
+    put("ratios","D/R = "+Math.floor(Math.sqrt(top))+"/"+r+" and 4A/W = "+4*a+"/"+cells.length+".");
+  }
+  function show(){
+    for(const [key,v] of Object.entries(state)){
+      if(!by(key))continue;
+      if(by(key).type==="checkbox") by(key).checked=v;
+      else by(key).value=v;
+    }
+    birth.render(state);
+    const {paid,bins,slots,power,sense,goal,stage,repair}=state, left=4-paid;
+    put("paidout",paid);
+    const counts=prices.map((row,j)=>{
+      const co=j?"#8a365c":"#55369e", n=row.filter(v=>v<=left).length;
+      row.forEach((p,i)=>{
+        by("price"+j+"-"+i).setAttribute("fill",p<=left?co:"white");
+        by("digit"+j+"-"+i).setAttribute("fill",p<=left?"white":co);
+      });
+      by("line"+j).setAttribute("d","M9 "+(68+76*j)+"h"+(n*35-6));
+      return [n,row.filter(v=>v===paid).length*n];
+    });
+    const message=left+" credits left. Tray 1 has "+counts[0][0]+" options and tray 2 has "+counts[1][0]+". Contributions are "+counts[0][1]+" and "+counts[1][1]+".";
+    by("line0").ownerSVGElement.setAttribute("aria-label",message);
+    put("answer",message);
+    try {
+      if(!/^\s*\d{1,3}(\s*,\s*\d{1,3})*\s*$/.test(bins)) throw Error("Enter comma-separated counts from 0 to 999.");
+      const h=bins.split(",").map(Number),r=Math.sqrt(h.length-1);
+      if(!Number.isInteger(r)||r<1||r>5||!Number.isInteger(slots)||slots<1||slots>8) throw Error("This display needs 2, 5, 10, 17 or 26 bins and 1 to 8 draws.");
+      board(h,slots,r);by("decoded").hidden=false;
+    }catch(error){
+      put("notice",error.message);by("decoded").hidden=true;
+    }
+    const k=2**power;
+    put("amount","j = "+power+" · k = "+k);
+    for(const [id,R] of [["slow",Math.floor(Math.sqrt(k))],["fast",Math.floor(k**.75)]])
+      put(id,"R = "+R+" · 4k/R² = "+4*k+"/"+R**2);
+    put("motion","(2, 1) → "+(sense===1?"(−1, 2)":"(1, −2)")+" → (−2, −1). Every price is 5.");
+    let x=1,y=1;const f=[],p=[];
+    while(y<goal){[x,y]=[y,x+y];f.push(y);}
+    for(let i=1;i<goal;i*=2)p.push(2*i);
+    put("fib","Target "+goal+". Distinct names give "+f.join(", ")+" in "+f.length+" step"+(f.length===1?".":"s."));
+    put("double","Repetition gives "+p.join(", ")+" in "+p.length+" step"+(p.length===1?".":"s."));
+    const r=3n**BigInt(stage);
+    put("schedule","t = "+stage+", r = "+r+". Draws = "+r**4n+", radius = "+r**(repair?6n:4n)+".");
+    put("depth","Shallow n = 3. Deep n = "+r**3n+". Deep scale test kΔ/R² = "+(repair?"4/"+r**2n:4n*r**2n)+".");
+  }
+  const save=()=>history.pushState({readings:state},"",location.href);
+  function change(values){state={...state,...values};show();save();}
+  for(const key of ["paid","power","sense","goal","stage","repair"]){
+    const read=()=>key==="repair"?by(key).checked:Number(by(key).value);
+    by(key).oninput=()=>{state[key]=read();show();};
+    by(key).onchange=()=>change({[key]:read()});
+  }
+  function submit(){change({bins:by("bins").value,slots:by("slots").value===""?"":Number(by("slots").value)});}
+  for(const key of ["slots","bins"]){
+    by(key).onkeydown=e=>{if(e.key==="Enter")submit();};
+    by(key).oninput=()=>{
+      put("notice","Edited. Press Check list or Enter to calculate.");
+      by("decoded").hidden=true;
+      state.bins=by("bins").value;state.slots=by("slots").value===""?"":Number(by("slots").value);
+    };
+  }
+  by("test").onclick=submit;
+  for(const [id,values] of Object.entries({reset:{paid:1},base:{power:9},straight:{sense:1},seeds:{goal:12},
+    restart:{stage:2,repair:false},clear:{bins:defaults.bins,slots:2},other:{bins:"1,2,0,2,6",slots:2},
+    unseen:{bins:"1,2,0,0,2",slots:2},offset:{bins:"1,6",slots:2},bad:{bins:"1,2,2,2,2",slots:2}}))
+    by(id).onclick=()=>change(values);
+  birth.bind(change,values=>{state={...state,...values};show();});
+  if (!history.state?.readings) history.replaceState({readings:state},"",location.href);
+  addEventListener("popstate",e=>{
+    if(!e.state?.readings) history.replaceState({readings:state},"",location.href);
+    else state={...defaults,...e.state.readings};
+    show();
+  });
+  show();
+  document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

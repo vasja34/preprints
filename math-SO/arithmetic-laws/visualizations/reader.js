@@ -107,6 +107,9 @@ function rawView(r) {
     if(r.impossible) return out+result("<b>No possible move.</b> Every admissible matrix would give a root. No correction could make one.",false)+setup;
     const names=[...r.names];
     out+=result(`<b>First root x = ${num(x)}.</b> Use rows ${T.map(pair).join(" and ")}. The matching box is w² = ${pair(cell)}. This move multiplies by ${pair([-1n,T[1][1]])} in right, up coordinates.`);
+    if(q.sheet==="five" && q.trace===2 && q.norm===4) {
+      out+=para("<b>Why keep one original card?</b> Multiplication by e + w takes e to (−1, 1). Its height is one, so this output cannot come from stationary differences alone. Leave one copy of each input in place and add its w replacement. Opening before or after the unchanged copy gives the same letters.");
+    }
     const h=`<b>First everywhere positive k = ${first}.</b> Tried k = ${k}. Least entry ${num(least)} at output ${names[spot]}, input ${names[column]}.`;
     const valid=least>0n;
     out+=result(h+" "+(valid?"Every output uses every letter.":least<0n?"A debt remains. No pile has a negative count.":"A zero is left. This misses our stronger positivity goal.")+
@@ -277,6 +280,7 @@ const presets={
     six:{M:6,h:2,sx:1,sy:-1,tx:3,ty:15},
     mark:{z:"acc",left:"c",right:"b"}, extra:{z:"acc",left:"co",right:"b"},
     up:{z:"c",left:"cb",right:"b"}, zero:{z:"o",left:"a",right:"a"},
+    plusUnit:{sheet:"five",trace:2,norm:4,correction:"auto"},
     triple:{sheet:"five",trace:0,norm:3,correction:"auto"},
     short:{sheet:"five",trace:0,norm:3,correction:"custom",spare:4},
     one:{sheet:"five",trace:0,norm:1,correction:"auto"},

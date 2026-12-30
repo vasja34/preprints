@@ -12,6 +12,8 @@ Try B first. Against A it makes AB, which gives C. Against B it makes BB. To che
 
 One pair of matching readings can hide two different objects. A single later disagreement exposes the difference. In the [first experiment](dashboard.html#question), change what the lamp reads. Try counting A and B cards together and lighting the lamp for an even total. Adding B now gives two lights. Can any common addition separate the two hands with this lamp?
 
+**Can the same plan fit both budgets?** [See the result in pictures](dashboard.html#first-reading) or [open the companion with a one-page guide](visualizations/companion-with-guide.pdf). The new opening leaf is numbered i. Printed page numbers in the [original companion](rules-of-observation-companion.pdf) stay the same.
+
 ## Can you make the lamp?
 
 The original game supplied one. Take it away. Start with a question that always gets a yes. Allow yourself to reverse or combine answers, add fixed pieces, or ask for two nonempty piles passing tests of their own. Every original assembly X can split into X and C. Two always-yes questions therefore give another always-yes question, and a split demanding the impossible always fails. Repeating the construction leaves every answer constant.

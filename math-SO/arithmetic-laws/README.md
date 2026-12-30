@@ -16,6 +16,8 @@ Why does this matter for **multiplication**? On P you reach the dot (−1, 2) by
 
 [Try both boards offline](dashboard.html#question) · [Read the illustrated companion](arithmetic-laws-companion.pdf) · [Research paper][paper]
 
+**Can a walk become multiplication?** [See the result in pictures](dashboard.html#first-reading) or [open the companion with a one-page guide](visualizations/companion-with-guide.pdf). The new opening leaf is numbered i. Printed page numbers in the [original companion](arithmetic-laws-companion.pdf) stay the same.
+
 ## Where do the dots come from?
 
 Begin with cards and five reversible trades. Joining piles is the first operation. The grid is a way to record what survives the trades.

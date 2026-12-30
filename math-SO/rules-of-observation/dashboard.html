@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gL540HqcB0TX9fiKBP1HMdMSGeLo6LYqZxtXJ+FojkI=' 'sha256-22NnEGF3b/dl2XkWWB5NzpammIbyQPcsjlZHyKzqjeI='; style-src 'sha256-yl+bEXdLybD9PkFJGwfri6xzkiBPoRb0u9Sim/OmaA4='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gL540HqcB0TX9fiKBP1HMdMSGeLo6LYqZxtXJ+FojkI=' 'sha256-22NnEGF3b/dl2XkWWB5NzpammIbyQPcsjlZHyKzqjeI='; style-src 'sha256-s3FHInjUygbCWG/ztYGqY2xjWPU6s8UgJhMZ44Bqhi8='; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
 <title>Can You Trust the Same Mark? · Reader Lab</title>
 <style>*{box-sizing:border-box}
@@ -239,6 +239,58 @@ table.tight td,table.tight th{text-align:center;padding-inline:4px}
   svg [fill="#f7edf3" i] { fill:#f7e8f2 }
   svg [stroke="#f7edf3" i] { stroke:#f7e8f2 }
   svg [fill="#fbfaf6" i] { fill:#fbfaf8 }
+}
+
+/* A first reading. Same example and diagram as the illustrated companion insert. */
+#first-reading {
+  font:normal 1.06rem/1.58 system-ui,sans-serif; color:#231f36; margin:2.4rem auto 0;
+  padding:clamp(16px,3vw,35px); max-width:49rem; background:#fff;
+  border:1px solid #d9d3e6; border-top:4px solid #55369e; scroll-margin-top:1.1rem;
+  box-sizing:border-box; text-align:left; overflow-wrap:break-word;
+}
+#first-reading * {box-sizing:border-box}
+#first-reading .sg-meta,#first-reading .sg-foot,#first-reading .sg-links {
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.35em 1em;
+  font-size:.83em; font-weight:600; color:#55369e
+}
+#first-reading .sg-meta {text-transform:uppercase; letter-spacing:.055em; font-size:.72em}
+#first-reading h2 {margin:.42em 0 .38em; font:normal clamp(1.76rem,3vw,2.5rem)/1.09 Georgia,serif; color:#231f36; max-width:none; letter-spacing:-.018em}
+#first-reading h3 {margin:.95em 0 .3em; font:600 1.07em/1.32 system-ui,sans-serif; color:#55369e; max-width:none}
+#first-reading p {max-width:none; margin:.5em 0 .7em; font:inherit; color:inherit}
+#first-reading p.sg-lead {font:normal 1.25em/1.36 Georgia,serif}
+#first-reading figure {width:auto; max-width:none; margin:.6em 0; padding:.25em .6em .55em; background:#f6f4fc; color:#231f36; border:0}
+#first-reading svg {display:block; height:auto; width:100%; max-width:595px; margin:0 auto; font-family:system-ui,sans-serif}
+#first-reading figcaption {font:normal .9em/1.4 system-ui,sans-serif; color:#403753; max-width:none; margin:.15em .3em; padding:0}
+#first-reading table {width:100%; min-width:0; margin:.9em 0; font:inherit; font-size:.94em; border-collapse:collapse; table-layout:fixed; color:#231f36}
+#first-reading th,#first-reading td {padding:.45em .55em; border:0; border-bottom:1px solid #ded8ec; background:transparent; text-align:left; white-space:normal; font:inherit; vertical-align:top; color:#231f36}
+#first-reading thead th {border-bottom:2px solid #55369e; color:#55369e; font-weight:650}
+#first-reading tbody th {font-weight:600}
+#first-reading p.sg-limit {border-left:3px solid #8a365c; padding-left:.85em; font-size:.94em}
+#first-reading .sg-links {margin-top:1.1em; font-size:.96em}
+#first-reading .sg-foot {margin-top:1em; border-top:1px solid #d9d3e6; padding-top:.6em; font-size:.8em; color:#504963}
+#first-reading .sg-links a {text-decoration:underline; text-underline-offset:.2em}
+.paths-in .sg-entry {font-weight:650}
+#first-reading .sg-foot a {text-decoration-line:underline;text-underline-offset:.2em}
+@media screen and (max-width:620px) {
+  #first-reading svg text {font-size:21px}
+  #first-reading .sg-meta {font-size:.79rem}
+  #first-reading table {table-layout:auto}
+  #first-reading th {min-width:4em}
+}
+@media screen and (max-width:600px) {
+  #first-reading {margin-inline:0; padding:13px; font-size:1rem}
+  #first-reading th,#first-reading td {padding:.5em .18em; overflow-wrap:anywhere; font-size:.92em}
+  #first-reading figure {margin-inline:-8px; padding-inline:3px}
+  #first-reading figcaption {margin-inline:6px}
+  #first-reading svg text {font-weight:600}
+}
+@media print {
+  #first-reading {break-before:page; break-inside:avoid; border:0; border-top:3px solid #55369e; padding:11pt 0 0; margin:0; font-size:10pt; line-height:1.32; max-width:none}
+  #first-reading h2 {font-size:21pt}
+  #first-reading .sg-links {display:none}
+  #first-reading svg {max-height:99pt}
+  #first-reading .sg-meta {font-size:8pt}
+  #first-reading table {page-break-before:auto; break-inside:avoid}
 }
 /* The masthead and the right-hand index share a baseline. Keep a readable
    index in the space reserved for it, even at high magnification. */
@@ -561,7 +613,7 @@ table.tight td,table.tight th{text-align:center;padding-inline:4px}
    <h1 id="title">Can you trust the same mark?</h1>
    <p class="standfirst">A friend hides one card, A or B. The lamp stays dark for both. You may ask your friend to add the same card in either case and look at the lamp again. Can one look tell you which card was hidden?</p>
    <p class="guide-note">The lamp lights exactly when the whole hand can become a single C. Exchange neighbours freely. Trade A for AC, B for BC or C for AB in either direction. <strong>Predict what happens if you add B.</strong> Start again with the hidden card alone. Try adding C.</p>
-   <div class="paths-in"><a href="#counts">Count by joining</a><a href="#bags">Build a question</a><a href="rules-of-observation-companion.pdf#page=1">Start on paper</a></div>
+   <div class="paths-in"><a href="#counts">Count by joining</a><a href="#bags">Build a question</a><a href="rules-of-observation-companion.pdf#page=1">Start on paper</a><a class="sg-entry" href="#first-reading">The result in pictures</a></div>
   </div>
   <div class="first-instrument">
    <div class="live" data-group="lamp">
@@ -629,6 +681,22 @@ table.tight td,table.tight th{text-align:center;padding-inline:4px}
   </div>
  </details>
  <p class="paper-route"><a href="rules-of-observation.pdf#page=3">Rules for replacing a piece</a> · <a href="rules-of-observation.pdf#page=13">Why making this lamp takes more than splitting on the original sheet</a></p>
+<article class="so-guide" id="first-reading" tabindex="-1" aria-labelledby="first-title">
+ <div class="sg-meta"><span>Splitting and Observation &nbsp; / &nbsp; II</span><span>Rules of observation</span></div>
+ <h2 id="first-title">Can the same plan fit both budgets?</h2>
+ <p class="sg-lead">Two bags hold twelve markers each. One also hides an A. To add or remove AB pairs, a pile must have at least five markers. Pairing can never remove the excess A. Can you tell the bags apart by asking how they split?</p>
+ <p>Ask for two nonempty piles and test each again. To recognise three cards, ask for three parts and rule out four. Checking this costs four <b>places</b>. Each split adds a <b>round</b> to the longer branch. Four rounds give at most 16 end slots. Can we also stay within 15 places?</p>
+ <h3>Pack twelve markers into blocks of fewer than five.</h3>
+ <figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three blocks of four each use eight slots, exceeding sixteen. Four blocks of three each use four slots but cost sixteen places." viewBox="0 0 600 137"><text x="69" y="45" font-size="17" font-weight="500" fill="#231f36" text-anchor="middle">Three fours</text><rect x="146" y="24" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#55369e"/><rect x="164" y="24" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#55369e"/><rect x="182" y="24" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#55369e"/><rect x="200" y="24" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#55369e"/><rect x="218" y="24" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#8a365c"/><text x="225.5" y="45" font-size="16" font-weight="700" fill="white" text-anchor="middle">+</text><rect x="236" y="24" width="15" height="30" rx="1" stroke="#b0a5cc" fill="white"/><path d="M238 49 L249 29" fill="none" stroke="#b0a5cc" stroke-width="1.5"/><rect x="254" y="24" width="15" height="30" rx="1" stroke="#b0a5cc" fill="white"/><path d="M256 49 L267 29" fill="none" stroke="#b0a5cc" stroke-width="1.5"/><rect x="272" y="24" width="15" height="30" rx="1" stroke="#b0a5cc" fill="white"/><path d="M274 49 L285 29" fill="none" stroke="#b0a5cc" stroke-width="1.5"/><path d="M145 59 L287 59" fill="none" stroke="#231f36" stroke-width="2"/><rect x="290" y="24" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#55369e"/><rect x="308" y="24" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#55369e"/><rect x="326" y="24" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#55369e"/><rect x="344" y="24" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#55369e"/><rect x="362" y="24" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#8a365c"/><text x="369.5" y="45" font-size="16" font-weight="700" fill="white" text-anchor="middle">+</text><rect x="380" y="24" width="15" height="30" rx="1" stroke="#b0a5cc" fill="white"/><path d="M382 49 L393 29" fill="none" stroke="#b0a5cc" stroke-width="1.5"/><rect x="398" y="24" width="15" height="30" rx="1" stroke="#b0a5cc" fill="white"/><path d="M400 49 L411 29" fill="none" stroke="#b0a5cc" stroke-width="1.5"/><rect x="416" y="24" width="15" height="30" rx="1" stroke="#b0a5cc" fill="white"/><path d="M418 49 L429 29" fill="none" stroke="#b0a5cc" stroke-width="1.5"/><path d="M289 59 L431 59" fill="none" stroke="#231f36" stroke-width="2"/><rect x="434" y="24" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#55369e"/><rect x="452" y="24" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#55369e"/><rect x="470" y="24" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#55369e"/><rect x="488" y="24" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#55369e"/><rect x="506" y="24" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#8a365c"/><text x="513.5" y="45" font-size="16" font-weight="700" fill="white" text-anchor="middle">+</text><rect x="524" y="24" width="15" height="30" rx="1" stroke="#b0a5cc" fill="white"/><path d="M526 49 L537 29" fill="none" stroke="#b0a5cc" stroke-width="1.5"/><rect x="542" y="24" width="15" height="30" rx="1" stroke="#b0a5cc" fill="white"/><path d="M544 49 L555 29" fill="none" stroke="#b0a5cc" stroke-width="1.5"/><rect x="560" y="24" width="15" height="30" rx="1" stroke="#b0a5cc" fill="white"/><path d="M562 49 L573 29" fill="none" stroke="#b0a5cc" stroke-width="1.5"/><path d="M433 59 L575 59" fill="none" stroke="#231f36" stroke-width="2"/><text x="69" y="106" font-size="17" font-weight="500" fill="#231f36" text-anchor="middle">Four threes</text><rect x="146" y="85" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#55369e"/><rect x="164" y="85" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#55369e"/><rect x="182" y="85" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#55369e"/><rect x="200" y="85" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#8a365c"/><text x="207.5" y="106" font-size="16" font-weight="700" fill="white" text-anchor="middle">+</text><path d="M145 120 L215 120" fill="none" stroke="#231f36" stroke-width="2"/><rect x="218" y="85" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#55369e"/><rect x="236" y="85" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#55369e"/><rect x="254" y="85" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#55369e"/><rect x="272" y="85" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#8a365c"/><text x="279.5" y="106" font-size="16" font-weight="700" fill="white" text-anchor="middle">+</text><path d="M217 120 L287 120" fill="none" stroke="#231f36" stroke-width="2"/><rect x="290" y="85" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#55369e"/><rect x="308" y="85" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#55369e"/><rect x="326" y="85" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#55369e"/><rect x="344" y="85" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#8a365c"/><text x="351.5" y="106" font-size="16" font-weight="700" fill="white" text-anchor="middle">+</text><path d="M289 120 L359 120" fill="none" stroke="#231f36" stroke-width="2"/><rect x="362" y="85" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#55369e"/><rect x="380" y="85" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#55369e"/><rect x="398" y="85" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#55369e"/><rect x="416" y="85" width="15" height="30" rx="1" stroke="#b0a5cc" fill="#8a365c"/><text x="423.5" y="106" font-size="16" font-weight="700" fill="white" text-anchor="middle">+</text><path d="M361 120 L431 120" fill="none" stroke="#231f36" stroke-width="2"/><path d="M432 7 L432 129" fill="none" stroke="#8a365c" stroke-width="2" stroke-dasharray="6 5"/><text x="492" y="94" font-size="17" font-weight="650" fill="#8a365c" text-anchor="middle">16 slots</text><text x="492" y="115" font-size="16" font-weight="500" fill="#8a365c" text-anchor="middle">available</text></svg>
+ <figcaption>Each block has one extra test (+). Its slots round up to a power of two. Slashes mark unused slots. The dashed line is the four-round limit.</figcaption></figure>
+ <table aria-label="What makes a question expensive?"><thead><tr><th scope="col">Blocks</th><th scope="col">Places</th><th scope="col">Slots needed</th></tr></thead><tbody><tr><th scope="row">4 + 4 + 4</th><td>3 × 5 = 15</td><td>3 × 8 = 24</td></tr><tr><th scope="row">3 + 3 + 3 + 3</th><td>4 × 4 = 16</td><td>4 × 4 = 16</td></tr></tbody></table>
+ <p>Exact blocks totalling twelve leave no room for the extra A. Could a different plan fit? Each block costs one more place than its size. With 15 places we have room for at most three blocks. Each holds at most four markers. Only three fours can work, and they need 24 slots. One more place lets four threes fit.</p>
+ <h3>What changes once we know this?</h3>
+ <p>Why does counting blocks settle every possible question? Hold one child pile fixed and put the extra A on the other side. Then switch sides. Both children have to do real work in the same split. The proof turns any successful question into blocks. This makes the failed packing a proof of impossibility.</p>
+ <p class="sg-limit">This result compares two distinct bags at the same active marker count, with unrestricted fixed additions. Recognising every bag with a surplus is a different task.</p>
+ <div class="sg-links"><a href="#budget">Try twelve markers →</a><a href="visualizations/companion-with-guide.pdf">Companion with this guide (PDF)</a></div>
+ <div class="sg-foot"><a href="rules-of-observation-companion.pdf#page=4">Companion · p. 4</a><a href="rules-of-observation.pdf#page=14">Theorem 5.5 · p. 14</a><a href="rules-of-observation.pdf#page=21">Example 11.3 · p. 21</a></div>
+</article>
 </section>
 
 <section id="counts" tabindex="-1" aria-labelledby="countTitle">
@@ -776,6 +844,7 @@ table.tight td,table.tight th{text-align:center;padding-inline:4px}
  </div>
  <p><strong>Hand check.</strong> After removing pairs AB, CC has no excess and CCAA has two unmatched A cards. Only CC fits two indivisible piles. Adding two C cards to both makes both answers no. Adding BB to the packet menu instead would let CCAA take BB and give up AB twice. Then the two objects are equal.</p>
  <h3>Why should both piles cost anything?</h3>
+ <p>Go back to trigger two and four markers. Suppose a question accepts CCCC by splitting it as <b>C | CCC</b>. It must reject CCCCAA. Keeping the right pile gives <b>CAA | CCC</b>, so the left test must notice the change. Keeping the left pile gives <b>C | CCCAA</b>, so the right test must notice it too. The same successful split is charged on both sides. A helper can borrow AB only in a pile with at least two markers.</p>
  <p>In this fixed example the trigger is two and the only packet is AB. Suppose a question accepts the top division of bag I and must reject every division of II. Put both A cards on one side, leaving the other unchanged. Which child of the question must now do the work?</p>
  <div class="live actions" data-group="hold"><button data-set="left">Add AA on the left</button><button data-set="right">Add AA on the right</button><button data-set="both">Compare both</button></div>
  <figure class="hold">
@@ -809,6 +878,12 @@ table.tight td,table.tight th{text-align:center;padding-inline:4px}
   <div id="ordinary" aria-live="polite"></div>
   <div class="actions"><button id="oneWidth">One more place</button><button id="oneDepth">One more round</button><a href="#bags">Change the bags ↑</a></div>
   <div class="tools"></div>
+ </div>
+ <h3>Could a lopsided split rescue the plan?</h3>
+ <p>Keep the twelve-marker challenge fixed at trigger five, 15 places and four rounds. The proof converts any winning question into a tree of blocks. After its first fork each child has three rounds left. That is room for at most eight places on either side.</p>
+ <div class="split">
+  <div><h3>7 or more on one side</h3><p>Even the largest allowed block holds only four markers. Seven markers therefore need at least two blocks. They cost at least 7 + 2 = <b>9 places</b>. The larger child cannot fit.</p></div>
+  <div><h3>6 on each side</h3><p>Six markers still need two blocks. Each child costs at least 6 + 2 = 8 places. Both children fit separately, but together they cost <b>16 places</b>. One more place buys (3 + 3) on each side.</p></div>
  </div>
  <h3>Which fork should we store?</h3>
  <p>Give the left child <i>b</i> markers and <i>j</i> places. Give the right child everything else. Both have one fewer round. Try smaller marker counts first, then smaller widths. A zero allocation cannot work. The first successful fork can use a different list from the one that saves the most slots.</p>

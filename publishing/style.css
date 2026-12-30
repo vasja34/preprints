@@ -47,6 +47,7 @@ small,.terms{display:block;margin-top:9px;color:var(--muted);font-size:14px}
 .classification dd{margin:0}
 i{padding:0 5px}
 .actions{display:flex;align-items:center;gap:7px;align-self:start}
+li .actions:has(.guide){display:grid;grid-template-columns:repeat(2,1fr);text-align:center}
 .action{color:var(--violet);border:1px solid #cec6df;border-radius:6px;font:500 13px/1.3 Arial,sans-serif;padding:10px}
 .action.primary{background:var(--violet);color:white;border-color:var(--violet)}
 .action.primary:hover{background:#38216d}
@@ -105,5 +106,5 @@ nav{gap:9px;font-size:11px;white-space:nowrap}
 }
 @media(max-width:460px){
 li .actions{display:grid;grid-template-columns:auto 1fr;text-align:center}
-li .lab{grid-column:1/-1}
+li .actions:not(:has(.guide)) .lab{grid-column:1/-1}
 }

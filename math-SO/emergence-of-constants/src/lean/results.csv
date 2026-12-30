@@ -1,0 +1,61 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Equation 5.2,5,Integral price on the chosen basis,Observables.norm,definition,src/lean/Observables/Prefix.lean,7,Observables
+Equation 5.2,5,Positive magnitude of the negative discriminant,Observables.disc,definition,src/lean/Observables/Prefix.lean,9,Observables
+Equation 5.2,5,Difference of two prices less the price of the identity,Observables.shift,definition,src/lean/Observables/Prefix.lean,11,Observables
+Equation 5.2,5,Shift gives the horizontal coordinate twice,Observables.trace_shift,theorem,src/lean/Observables/Prefix.lean,13,Observables
+Equation 5.2,5,Sum of the two squared coordinates,Observables.row_identity,theorem,src/lean/Observables/Prefix.lean,17,Observables
+Equation 5.2,5,Two price tests for inclusion,Observables.window,definition,src/lean/Observables/Prefix.lean,23,Observables
+Equation 5.2,5,Equivalent integral row conditions,Observables.window_rows,theorem,src/lean/Observables/Prefix.lean,26,Observables
+Equation 5.2,5,Allowed normalized quadratic parameters,Observables.normalized,definition,src/lean/Observables/Prefix.lean,32,Observables
+Equation 5.2,5,Minimum discriminant magnitude,Observables.positive_disc,theorem,src/lean/Observables/Prefix.lean,34,Observables
+Equation 5.2,5,Every affordable point passes both tests,Observables.disk_in_window,theorem,src/lean/Observables/Prefix.lean,38,Observables
+Theorem 7.1,6,A hidden first excess forces a single row,Observables.unseen_axis,theorem,src/lean/Observables/Prefix.lean,44,Observables
+Theorem 7.1,6,Input hypothesis on the excess over the axis,Observables.firstExcess,definition,src/lean/Observables/Prefix.lean,65,Observables
+Theorem 7.1,6,Agreement fixes the form or hides both first excesses,Observables.same_prefix,theorem,src/lean/Observables/Prefix.lean,68,Observables
+Theorem 7.1,6,Equality of all memberships and all prices inside the square,Observables.recover_window,theorem,src/lean/Observables/Prefix.lean,93,Observables
+Theorem 7.1,6,Witness in one window only and common axis below the cutoff,Observables.endpoint,theorem,src/lean/Observables/Prefix.lean,103,Observables
+Equation 6.1,5,Price list recurrence with allowance remaining,Observables.spend,definition,src/lean/Observables/Lists.lean,8,Observables
+Equation 6.1,5,Labelled choices retaining duplicate prices,Observables.words,definition,src/lean/Observables/Lists.lean,12,Observables
+Equation 6.1,5,Filtered length after splitting by first choice,Observables.flat_size,theorem,src/lean/Observables/Lists.lean,16,Observables
+Equation 6.1,5,Removal of an affordable first ticket,Observables.pay_head,theorem,src/lean/Observables/Lists.lean,23,Observables
+Equation 6.1,5,Recurrence equals literal enumeration at every length,Observables.allowance_count,theorem,src/lean/Observables/Lists.lean,36,Observables
+Equation 5.3,5,All words with unrestricted reuse of the affordable tray,Observables.independent_budgets,theorem,src/lean/Observables/Lists.lean,44,Observables
+Section 12,10,One price per ticket for the first tray,Observables.firstTray,definition,src/lean/Observables/Lists.lean,56,Observables
+Section 12,10,One price per ticket for the second tray,Observables.secondTray,definition,src/lean/Observables/Lists.lean,57,Observables
+Section 12,10,Two trays of equal length with two different answers,Observables.tray_check,theorem,src/lean/Observables/Lists.lean,59,Observables
+Section 12,10,Equal list totals at different prices and budgets,Observables.boundary_check,theorem,src/lean/Observables/Lists.lean,63,Observables
+Equation 6.1,5,Recurrence by price multiplicity,Observables.bills,definition,src/lean/Observables/Bins.lean,10,Observables
+Equation 6.1,5,Regroup one step by price,Observables.group_price,theorem,src/lean/Observables/Bins.lean,14,Observables
+Equation 6.1,5,Histogram recurrence counts the filtered literal words,Observables.histogram_words,theorem,src/lean/Observables/Bins.lean,42,Observables
+Theorem 7.1,6,Higher prices do not affect an allowance,Observables.prefix_bills,theorem,src/lean/Observables/Bins.lean,53,Observables
+Theorem 7.1,6,Unique zero gives a unique free word,Observables.free_only,theorem,src/lean/Observables/Bins.lean,63,Observables
+Theorem 7.1,6,Exact effect of new full-price choices with one free ticket,Observables.last_bin,theorem,src/lean/Observables/Bins.lean,68,Observables
+Theorem 8.1,6,Squeeze between scaled squares,Observables.rescaled_limits,theorem,src/lean/Observables/Windows.lean,8,Observables
+Theorem 8.1,6,Area limit from the cell bounds,Observables.area_limit,theorem,src/lean/Observables/Windows.lean,18,Observables
+Theorem 8.1,6,Diagonal limit from the corner bounds,Observables.corner_limit,theorem,src/lean/Observables/Windows.lean,37,Observables
+Theorem 8.1,6,Strict deficit assuming the trapezoid estimate,Observables.chord_deficit,theorem,src/lean/Observables/Windows.lean,53,Observables
+Theorem 9.1,7,Divergence relative to a positive scale,Observables.outruns,definition,src/lean/Observables/Scale.lean,10,Observables
+Theorem 9.1,7,Equivalent growth from two row estimates,Observables.total_test,theorem,src/lean/Observables/Scale.lean,13,Observables
+Theorem 9.1,7,Normalization of inner and outer row inequalities,Observables.row_bounds,theorem,src/lean/Observables/Scale.lean,24,Observables
+Theorem 10.1,9,Maximum depth suffices for the growth test,Observables.worst_depth,theorem,src/lean/Observables/Scale.lean,35,Observables
+Theorem 10.1,9,Explicit diverging lower comparison in the separating example,Observables.coarse_bound,theorem,src/lean/Observables/Scale.lean,48,Observables
+Equation 9.3,8,Pointwise exponential comparison with positive extra mass,Observables.strict_gap,theorem,src/lean/Observables/Resolution.lean,10,Observables
+Equation 9.1,7,List limit conditional on finite bounds and factorial limit,Observables.resolved_squeeze,theorem,src/lean/Observables/Resolution.lean,17,Observables
+Equation 9.1,7,Finite enclosure assuming the two multiplier estimates,Observables.budget_interval,theorem,src/lean/Observables/Resolution.lean,29,Observables
+Theorem 9.1,7,Divergence of the coarse lower comparison,Observables.coarse_divergence,theorem,src/lean/Observables/Resolution.lean,42,Observables
+Section 3,3,Signed rotation of a pair,Observables.quarter,definition,src/lean/Observables/Turns.lean,10,Observables.All
+Section 3,3,Addition on the pair of registers,Observables.golden,definition,src/lean/Observables/Turns.lean,11,Observables.All
+Section 3,3,Two turns act by negation,Observables.turns,theorem,src/lean/Observables/Turns.lean,13,Observables.All
+Section 3,3,Square of the growing action is the action plus identity,Observables.growth_action,theorem,src/lean/Observables/Turns.lean,15,Observables.All
+Section 3,3,Two coefficient solutions to the square condition,Observables.conjugate_signs,theorem,src/lean/Observables/Turns.lean,19,Observables.All
+Theorem 10.1,9,Entry restrictions for the depth family,Observables.admitted,definition,src/lean/Observables/Turns.lean,32,Observables.All
+Theorem 10.1,9,Four entries of the negative scalar square,Observables.squares,definition,src/lean/Observables/Turns.lean,35,Observables.All
+Theorem 10.1,9,The diagonal entries are opposites,Observables.opposite_diagonal,theorem,src/lean/Observables/Turns.lean,38,Observables.All
+Theorem 10.1,9,Primality in the integer ring,Observables.three_prime,theorem,src/lean/Observables/Turns.lean,47,Observables.All
+Theorem 10.1,9,Divisibility descent for the scalar square equation,Observables.depth_step,theorem,src/lean/Observables/Turns.lean,49,Observables.All
+Theorem 10.1,9,Existence at a given scale exactly by divisibility,Observables.square_test,theorem,src/lean/Observables/Turns.lean,72,Observables.All
+Proposition 3.1,3,Numeric histories on distinct child indices,Observables.legal,definition,src/lean/Observables/Names.lean,11,Observables.All
+Proposition 3.1,3,Upper bound for every earlier name,Observables.distinct_bound,theorem,src/lean/Observables/Names.lean,14,Observables.All
+Proposition 3.1,3,Exact attainable threshold including the optimal witness,Observables.threshold,theorem,src/lean/Observables/Names.lean,28,Observables.All
+Proposition 3.1,3,Two power bounds for the inverse scale,Observables.phi_bounds,theorem,src/lean/Observables/Names.lean,38,Observables.All
+Proposition 3.1,3,Real limit of consecutive Fibonacci ratios,Observables.ratio_limit,theorem,src/lean/Observables/Names.lean,51,Observables.All

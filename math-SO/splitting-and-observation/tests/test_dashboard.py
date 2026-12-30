@@ -250,7 +250,7 @@ def test_failed_pairs_against_direct_search(lab):
         for i, z in enumerate([u, v] if good else [u, v, cards.scan(u+"A")]):
             raw = [cards.trial(d, "A", "A", z, lambda t: cards.screen(u, v, t)) for d in "AB"]
             assert readings[i] == [["U", "V", "UA"][i] + " = " + z] + [
-                item.offered + " " + cards.bit(item.answer) for item in raw
+                item.offered + " → " + cards.difference(u, item.offered) + " " + cards.bit(item.answer) for item in raw
             ]
             assert (raw[0].answer == raw[1].answer) == (i < 2)
         log = []
@@ -453,16 +453,25 @@ def test_touch_reader(browser):
 
 
 
+def test_shifted_lamp(lab):
+    for field, value in [("u", "BBA"), ("v", "AAA"), ("customSide", "BB")]:
+        lab.fill("#" + field, value)
+    lab.click("#check-pair")
+    assert cells(lab, "#pair-detail .twocol > div:first-child")[-1] == [
+        "T = BB", "B → C on", "BBB → BB off"
+    ]
+
+
 def test_try_another_side_and_trace_one_cell(lab):
     lab.fill("#u", "AAA")
     lab.fill("#v", "B")
     lab.click("#check-pair")
     table = "#pair-detail .twocol > div:first-child"
     original = cells(lab, table)
-    assert original[-1] == ["UA = AAAA", "AAAAA off", "AAA on"]
+    assert original[-1] == ["UA = AAAA", "AAAAA → AA off", "AAA → C on"]
     lab.fill("#customSide", "AA")
     amended = cells(lab, table)
-    assert amended == original + [["T = AA", "AAA on", "A off"]]
+    assert amended == original + [["T = AA", "AAA → C on", "A → BB off"]]
     for w, answer in [("AAA", "on"), ("A", "off")]:
         lab.fill("#offered", w)
         assert cells(lab, table) == amended
@@ -479,10 +488,10 @@ def test_try_another_side_and_trace_one_cell(lab):
     assert cells(lab, "#pair-detail .twocol > div:last-child") == [
         ["C", "C", "no"], ["A", "BBBBBB", "no"], ["B", "AAAAAA", "yes"]
     ]
-    assert cells(lab, table)[-1] == ["T = C", "A on", "B off"]
+    assert cells(lab, table)[-1] == ["T = C", "A → C on", "B → BB off"]
     lab.click("[data-preset=near]")
     assert lab.input_value("#customSide") == ""
     lab.fill("#customSide", "ABBA")
     lab.click("#check-pair")
-    assert cells(lab, table)[-1] == ["T = ABBA", "A off", "B off"]
+    assert cells(lab, table)[-1] == ["T = ABBA", "A → A off", "B → B off"]
 

@@ -12,7 +12,7 @@ from xml.etree import ElementTree as ET
 
 import pymupdf
 
-from build import BASE, ROOT, REPO, has_lab, deposit_edition
+from build import BASE, ROOT, REPO, GUIDED_COMPANION, has_lab, deposit_edition
 from subjects import Subjects, label
 
 
@@ -84,7 +84,7 @@ def check(target, live=False):
     by_url = {r['Article']: r for r in records}
     assert len(records) == len(by_url) == len(set(r['DOI'] for r in records))
     primary = Counter()
-    companions = labs = 0
+    companions = guides = labs = 0
     for pdf in papers:
         prefix = pdf.parent.relative_to(ROOT).as_posix() + '/'
         assert index.links.count(prefix) == 1 and BASE + prefix in urls, prefix
@@ -114,10 +114,25 @@ def check(target, live=False):
             assert load(prefix + companion.name) == companion.read_bytes(), prefix
             check_article_links(companion, prefix)
             companions += 1
+        guide = pdf.parent / GUIDED_COMPANION
+        if guide.is_file():
+            assert GUIDED_COMPANION in page.links and prefix + GUIDED_COMPANION in index.links, prefix
+            assert load(prefix + GUIDED_COMPANION) == guide.read_bytes(), prefix
+            with pymupdf.open(guide) as guided, pymupdf.open(companion) as original:
+                assert len(guided) == len(original) + 1, prefix
+                for leaf in guided:
+                    for link in leaf.get_links():
+                        if link.get('file'):
+                            linked = (target / prefix / GUIDED_COMPANION).parent / link['file']
+                            assert linked.resolve().is_relative_to((target / prefix).resolve()), linked
+                            assert linked.is_file(), linked
+            guides += 1
         if has_lab(pdf.parent):
             lab_path = prefix + 'dashboard.html'
             assert 'dashboard.html' in page.links and lab_path in index.links, prefix
             lab = Page(load(lab_path))
+            if guide.is_file():
+                assert GUIDED_COMPANION in lab.links, prefix
             for link in lab.links:
                 path = urlsplit(link).path
                 if link.startswith(REPO + '/blob/main/'):
@@ -150,7 +165,7 @@ def check(target, live=False):
     assert len(index.subjects) == len(papers)
     assert sorted(index.options) == sorted(primary), 'Missing or duplicate primary subject'
     print(f'Checked {len(primary)} primary subjects across {sum(primary.values())} articles.')
-    print(f'Checked {companions} companion PDFs and {labs} dashboards.')
+    print(f'Checked {companions} companion PDFs, {guides} guided editions and {labs} dashboards.')
     print(f'Checked {len(records)} Zenodo records.')
     print(f'Checked {len(papers)} linked articles, metadata records and matching PDFs.')
 

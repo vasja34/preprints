@@ -280,6 +280,30 @@ def table_data(page, caption):
     )
 
 
+def test_add_identity_to_the_same_law(view):
+    choose(view, "plusUnit")
+    assert "First root x = 1" in text(view, "move")
+    assert "Why keep one original card?" in text(view, "move")
+    assert "(22, 13, 6, 21, 10)" in text(view, "move")
+    got = table_data(view, "Tried list after 5 copies of H per input")
+    for i, col in enumerate(zip(*(r[1:] for r in got))):
+        expected = [int(x) for x in rows("five")[i]["positive"].split()]
+        expected[i] += 1
+        assert list(map(int, col)) == expected
+
+
+def test_add_identity_to_the_same_law(view):
+    choose(view, "plusUnit")
+    assert "First root x = 1" in text(view, "move")
+    assert "Why keep one original card?" in text(view, "move")
+    assert "(22, 13, 6, 21, 10)" in text(view, "move")
+    got = table_data(view, "Tried list after 5 copies of H per input")
+    for i, col in enumerate(zip(*(r[1:] for r in got))):
+        expected = [int(x) for x in rows("five")[i]["positive"].split()]
+        expected[i] += 1
+        assert list(map(int, col)) == expected
+
+
 def test_make_a_move(view):
     p = view
     cols = rows("five")

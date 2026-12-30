@@ -7,7 +7,7 @@
 
 [Search the archive](https://vasja34.github.io/preprints/) · [Download Zenodo links and DOIs (CSV)](https://vasja34.github.io/preprints/zenodo.csv) · [Publishing guide](publishing/README.md)
 
-**46 preprints** · [Pure mathematics (38)](#pure-mathematics) · [Mathematical physics (5)](#mathematical-physics) · [Splitting and Observation (3)](#splitting-and-observation) · [Selected results](#selected-results) · [Reproducibility](#research-materials-and-reproducibility)
+**47 preprints** · [Pure mathematics (38)](#pure-mathematics) · [Mathematical physics (5)](#mathematical-physics) · [Splitting and Observation (4)](#splitting-and-observation) · [Selected results](#selected-results) · [Reproducibility](#research-materials-and-reproducibility)
 
 ## Research overview
 
@@ -25,7 +25,7 @@ Select a title for the abstract, keywords and downloadable BibTeX. Each article 
 
 Both PDFs end with two full, clickable URLs after **References**. **GitHub** opens the project folder. **Website** opens the article page.
 
-The [online archive](https://vasja34.github.io/preprints/#archive) includes 46 interactive dashboards, one for each preprint. To try an experiment, select the **Interactive Dashboard** button in the catalogue or on the article page. Try [Best Coupling](https://vasja34.github.io/preprints/math-pure/common-factors/dashboard.html) to see how moving a threshold changes the result.
+The [online archive](https://vasja34.github.io/preprints/#archive) includes 47 interactive dashboards, one for each preprint. To try an experiment, select the **Interactive Dashboard** button in the catalogue or on the article page. Try [Best Coupling](https://vasja34.github.io/preprints/math-pure/common-factors/dashboard.html) to see how moving a threshold changes the result.
 
 On desktop, selecting a paper, companion or dashboard from the archive reuses one reader tab and keeps your search and scroll position. Use Ctrl+Click or Cmd+Click to compare papers in separate tabs.
 
@@ -112,11 +112,16 @@ The series distinguishes equality proved by a sequence of allowed replacements f
 
 The second paper asks when a shared observation can hide a difference. In the [opening experiment](https://vasja34.github.io/preprints/math-SO/rules-of-observation/dashboard.html#question), a lamp stays dark for either of two hidden cards. Which card should you add to tell them apart?
 
+The third paper turns [a walk on a grid](https://vasja34.github.io/preprints/math-SO/arithmetic-laws/dashboard.html#first-reading) into a multiplication rule. The fourth starts with [two trays of eleven tickets](https://vasja34.github.io/preprints/math-SO/emergence-of-constants/dashboard.html#first-reading). With one shared budget, one tray allows 53 ordered pairs and the other allows 33. Follow [seven experiments](https://vasja34.github.io/preprints/math-SO/emergence-of-constants/dashboard.html#birth) from simple trades and turns to the emergence of familiar constants.
+
+Each **Companion + Guide** opens with a one-page illustrated introduction. The original companion follows with its page numbers unchanged.
+
 | Preprint | Primary Subject | PDFs | Reproducibility | Archive |
 |---|---|---|---|---|
-| [Mathematics of Splitting and Observation — Foundations](https://vasja34.github.io/preprints/math-SO/splitting-and-observation/) | [math.RA](https://vasja34.github.io/preprints/?subject=math.RA#archive "Rings and Algebras")<br>[MSC 20M14](math-SO/splitting-and-observation/#subject-classification) | [Paper](math-SO/splitting-and-observation/splitting-and-observation.pdf) · [Companion](math-SO/splitting-and-observation/splitting-and-observation-companion.pdf) | [Project](math-SO/splitting-and-observation/) · [Lean](math-SO/splitting-and-observation/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25772448) |
-| [Splitting and Observation: The Rules of Splitting, Observation and Counting](https://vasja34.github.io/preprints/math-SO/rules-of-observation/) | [math.RA](https://vasja34.github.io/preprints/?subject=math.RA#archive "Rings and Algebras")<br>[MSC 20M14](math-SO/rules-of-observation/#subject-classification) | [Paper](math-SO/rules-of-observation/rules-of-observation.pdf) · [Companion](math-SO/rules-of-observation/rules-of-observation-companion.pdf) | [Project](math-SO/rules-of-observation/) · [Lean](math-SO/rules-of-observation/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25793604) |
-| [Splitting and Observation: Arithmetic Laws Carried by the Same Splitting Rules](https://vasja34.github.io/preprints/math-SO/arithmetic-laws/) | [math.RA](https://vasja34.github.io/preprints/?subject=math.RA#archive "Rings and Algebras")<br>[MSC 16S50](math-SO/arithmetic-laws/#subject-classification) | [Paper](math-SO/arithmetic-laws/arithmetic-laws.pdf) · [Companion](math-SO/arithmetic-laws/arithmetic-laws-companion.pdf) | [Project](math-SO/arithmetic-laws/) · [Lean](math-SO/arithmetic-laws/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25794293) |
+| [Mathematics of Splitting and Observation — Foundations](https://vasja34.github.io/preprints/math-SO/splitting-and-observation/) | [math.RA](https://vasja34.github.io/preprints/?subject=math.RA#archive "Rings and Algebras")<br>[MSC 20M14](math-SO/splitting-and-observation/#subject-classification) | [Paper](math-SO/splitting-and-observation/splitting-and-observation.pdf) · [Companion](math-SO/splitting-and-observation/splitting-and-observation-companion.pdf) · [Companion + Guide](math-SO/splitting-and-observation/visualizations/companion-with-guide.pdf) | [Project](math-SO/splitting-and-observation/) · [Lean](math-SO/splitting-and-observation/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25772448) |
+| [Splitting and Observation: The Rules of Splitting, Observation and Counting](https://vasja34.github.io/preprints/math-SO/rules-of-observation/) | [math.RA](https://vasja34.github.io/preprints/?subject=math.RA#archive "Rings and Algebras")<br>[MSC 20M14](math-SO/rules-of-observation/#subject-classification) | [Paper](math-SO/rules-of-observation/rules-of-observation.pdf) · [Companion](math-SO/rules-of-observation/rules-of-observation-companion.pdf) · [Companion + Guide](math-SO/rules-of-observation/visualizations/companion-with-guide.pdf) | [Project](math-SO/rules-of-observation/) · [Lean](math-SO/rules-of-observation/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25793604) |
+| [Splitting and Observation: Arithmetic Laws Carried by the Same Splitting Rules](https://vasja34.github.io/preprints/math-SO/arithmetic-laws/) | [math.RA](https://vasja34.github.io/preprints/?subject=math.RA#archive "Rings and Algebras")<br>[MSC 16S50](math-SO/arithmetic-laws/#subject-classification) | [Paper](math-SO/arithmetic-laws/arithmetic-laws.pdf) · [Companion](math-SO/arithmetic-laws/arithmetic-laws-companion.pdf) · [Companion + Guide](math-SO/arithmetic-laws/visualizations/companion-with-guide.pdf) | [Project](math-SO/arithmetic-laws/) · [Lean](math-SO/arithmetic-laws/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25794293) |
+| [Splitting and Observation: The Emergence of 0, +1, −1, i, φ, √2, π and e under Compatible Observations](https://vasja34.github.io/preprints/math-SO/emergence-of-constants/) | [math.NT](https://vasja34.github.io/preprints/?subject=math.NT#archive "Number Theory")<br>[MSC 11H06](math-SO/emergence-of-constants/#subject-classification) | [Paper](math-SO/emergence-of-constants/emergence-of-constants.pdf) · [Companion](math-SO/emergence-of-constants/emergence-of-constants-companion.pdf) · [Companion + Guide](math-SO/emergence-of-constants/visualizations/companion-with-guide.pdf) | [Project](math-SO/emergence-of-constants/) · [Lean](math-SO/emergence-of-constants/src/lean/results.csv) | — |
 
 ## Selected results
 
@@ -241,7 +246,7 @@ Quick mode does not certify the Lean proofs. Formal verification concerns the el
 |---|---|
 | [Pure mathematics](math-pure/) | 38 preprints |
 | [Mathematical physics](math-physics/) | 5 preprints |
-| [Splitting and Observation](math-SO/) | 3 preprints |
+| [Splitting and Observation](math-SO/) | 4 preprints |
 | [Mathematical biology](math-biology/) | Reserved for future work |
 | [Mathematical chemistry](math-chemistry/) | Reserved for future work |
 

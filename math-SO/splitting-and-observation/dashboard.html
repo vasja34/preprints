@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SkxwO7JjXf1XwVLkaawidNLkt5zTb7ygXFAgIzWuTQg=' 'sha256-pZP8XQ9ZgubPAOG05mRFwxJAQvnDlNcolu+FCyBvd7Y='; style-src 'sha256-cYDa6s13jmQwX3oDdmANwd4aYgNsNvIB3aMdstR6ipI='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SkxwO7JjXf1XwVLkaawidNLkt5zTb7ygXFAgIzWuTQg=' 'sha256-MNIX/tLflYbD9LGPWaSpAKsEfyiuLqtWGiFI5cza18E='; style-src 'sha256-4juydq7p4T5XKLy5xTAQcrcZzXzFUOEA+w1ihPdlAzk='; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
 <title>A Card That Does Nothing · Reader Lab</title>
 <style>* {box-sizing:border-box}
@@ -239,6 +239,58 @@ button[aria-pressed=true] {background:#55369e;color:white;border-color:#55369e}
   svg [fill="#eef4fa" i] { fill:#f6f4fc }
   svg [fill="#f5ecf4" i] { fill:#f8e8ef }
   svg [fill="#fffefb" i] { fill:#fbfaf8 }
+}
+
+/* A first reading. Same example and diagram as the illustrated companion insert. */
+#first-reading {
+  font:normal 1.06rem/1.58 system-ui,sans-serif; color:#231f36; margin:2.4rem auto 0;
+  padding:clamp(16px,3vw,35px); max-width:49rem; background:#fff;
+  border:1px solid #d9d3e6; border-top:4px solid #55369e; scroll-margin-top:1.1rem;
+  box-sizing:border-box; text-align:left; overflow-wrap:break-word;
+}
+#first-reading * {box-sizing:border-box}
+#first-reading .sg-meta,#first-reading .sg-foot,#first-reading .sg-links {
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.35em 1em;
+  font-size:.83em; font-weight:600; color:#55369e
+}
+#first-reading .sg-meta {text-transform:uppercase; letter-spacing:.055em; font-size:.72em}
+#first-reading h2 {margin:.42em 0 .38em; font:normal clamp(1.76rem,3vw,2.5rem)/1.09 Georgia,serif; color:#231f36; max-width:none; letter-spacing:-.018em}
+#first-reading h3 {margin:.95em 0 .3em; font:600 1.07em/1.32 system-ui,sans-serif; color:#55369e; max-width:none}
+#first-reading p {max-width:none; margin:.5em 0 .7em; font:inherit; color:inherit}
+#first-reading p.sg-lead {font:normal 1.25em/1.36 Georgia,serif}
+#first-reading figure {width:auto; max-width:none; margin:.6em 0; padding:.25em .6em .55em; background:#f6f4fc; color:#231f36; border:0}
+#first-reading svg {display:block; height:auto; width:100%; max-width:595px; margin:0 auto; font-family:system-ui,sans-serif}
+#first-reading figcaption {font:normal .9em/1.4 system-ui,sans-serif; color:#403753; max-width:none; margin:.15em .3em; padding:0}
+#first-reading table {width:100%; min-width:0; margin:.9em 0; font:inherit; font-size:.94em; border-collapse:collapse; table-layout:fixed; color:#231f36}
+#first-reading th,#first-reading td {padding:.45em .55em; border:0; border-bottom:1px solid #ded8ec; background:transparent; text-align:left; white-space:normal; font:inherit; vertical-align:top; color:#231f36}
+#first-reading thead th {border-bottom:2px solid #55369e; color:#55369e; font-weight:650}
+#first-reading tbody th {font-weight:600}
+#first-reading p.sg-limit {border-left:3px solid #8a365c; padding-left:.85em; font-size:.94em}
+#first-reading .sg-links {margin-top:1.1em; font-size:.96em}
+#first-reading .sg-foot {margin-top:1em; border-top:1px solid #d9d3e6; padding-top:.6em; font-size:.8em; color:#504963}
+#first-reading .sg-links a {text-decoration:underline; text-underline-offset:.2em}
+.paths-in .sg-entry {font-weight:650}
+#first-reading .sg-foot a {text-decoration-line:underline;text-underline-offset:.2em}
+@media screen and (max-width:620px) {
+  #first-reading svg text {font-size:21px}
+  #first-reading .sg-meta {font-size:.79rem}
+  #first-reading table {table-layout:auto}
+  #first-reading th {min-width:4em}
+}
+@media screen and (max-width:600px) {
+  #first-reading {margin-inline:0; padding:13px; font-size:1rem}
+  #first-reading th,#first-reading td {padding:.5em .18em; overflow-wrap:anywhere; font-size:.92em}
+  #first-reading figure {margin-inline:-8px; padding-inline:3px}
+  #first-reading figcaption {margin-inline:6px}
+  #first-reading svg text {font-weight:600}
+}
+@media print {
+  #first-reading {break-before:page; break-inside:avoid; border:0; border-top:3px solid #55369e; padding:11pt 0 0; margin:0; font-size:10pt; line-height:1.32; max-width:none}
+  #first-reading h2 {font-size:21pt}
+  #first-reading .sg-links {display:none}
+  #first-reading svg {max-height:99pt}
+  #first-reading .sg-meta {font-size:8pt}
+  #first-reading table {page-break-before:auto; break-inside:avoid}
 }
 /* The masthead and the right-hand index share a baseline. Keep a readable
    index in the space reserved for it, even at high magnification. */
@@ -562,7 +614,7 @@ button[aria-pressed=true] {background:#55369e;color:white;border-color:#55369e}
    <p>You may rearrange the cards. You may also make any of these three trades, in either direction.</p>
    <div class="rules" aria-label="Allowed trades"><span>A ↔ AC</span><span>B ↔ BC</span><span>C ↔ AB</span></div>
    <p class="guide-note">Predict the first move. Every trade that makes the row shorter needs an A or a B. Where can you get one?</p>
-   <div class="paths-in"><a href="#scan">Try your own row</a><a href="#count">Build a number</a><a href="#partners">Find neighbours</a></div>
+   <div class="paths-in"><a href="#scan">Try your own row</a><a href="#count">Build a number</a><a href="#partners">Find neighbours</a><a class="sg-entry" href="#first-reading">The result in pictures</a></div>
   </div>
   <div class="first-instrument">
    <div class="live">
@@ -616,6 +668,22 @@ button[aria-pressed=true] {background:#55369e;color:white;border-color:#55369e}
  </div>
  <p class="insight"><strong>One experiment to come.</strong> I hide which multiplication table a box uses. A light tells you whether the result is zero. It stays dark on A and B. Put B beside the answer before testing and AB lights while BB stays dark. Choosing which additions you may try will let us draw a line.</p>
  <p class="refs"><a href="splitting-and-observation.pdf#page=4">The missing trade</a><a href="splitting-and-observation-companion.pdf#page=1">Play with paper</a><a href="#boxes">Open the box experiment</a></p>
+<article class="so-guide" id="first-reading" tabindex="-1" aria-labelledby="first-title">
+ <div class="sg-meta"><span>Splitting and Observation &nbsp; / &nbsp; I</span><span>Foundations</span></div>
+ <h2 id="first-title">Can two settings reveal a line?</h2>
+ <p class="sg-lead">Trade AB for C. Beside any card, an extra C changes nothing. So A takes you one step, B takes you back and C keeps you still. Joining piles gives a walk. Can an experiment tell which stops are neighbours without being told their order?</p>
+ <p>Two boxes multiply the same two hands. Their answers are opposites. Add the same extra hand, called a <b>setting</b>, to each answer and use one fixed lamp. It must give the same reply to hands related by trades. At each setting compare the replies for <b>every input pair</b>.</p>
+ <h3>If the boxes agree at your settings, must they agree everywhere?</h3>
+ <figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The selected stops C, AA and AAAAA are two and three steps apart. All other stops are hollow." viewBox="0 0 600 127"><path d="M30 78 L570 78" fill="none" stroke="#231f36" stroke-width="2"/><circle cx="48" cy="78" r="5" fill="white" stroke="#55369e" stroke-width="2"/><text x="48" y="110" font-size="16" font-weight="500" fill="#231f36" text-anchor="middle">BB</text><circle cx="120" cy="78" r="5" fill="white" stroke="#55369e" stroke-width="2"/><text x="120" y="110" font-size="16" font-weight="500" fill="#231f36" text-anchor="middle">B</text><circle cx="192" cy="78" r="9" fill="#55369e" stroke="#55369e" stroke-width="2"/><text x="192" y="110" font-size="16" font-weight="650" fill="#55369e" text-anchor="middle">C</text><circle cx="264" cy="78" r="5" fill="white" stroke="#55369e" stroke-width="2"/><text x="264" y="110" font-size="16" font-weight="500" fill="#231f36" text-anchor="middle">A</text><circle cx="336" cy="78" r="9" fill="#55369e" stroke="#55369e" stroke-width="2"/><text x="336" y="110" font-size="16" font-weight="650" fill="#55369e" text-anchor="middle">AA</text><circle cx="408" cy="78" r="5" fill="white" stroke="#55369e" stroke-width="2"/><text x="408" y="110" font-size="16" font-weight="500" fill="#231f36" text-anchor="middle">AAA</text><circle cx="480" cy="78" r="5" fill="white" stroke="#55369e" stroke-width="2"/><text x="480" y="110" font-size="16" font-weight="500" fill="#231f36" text-anchor="middle">AAAA</text><circle cx="552" cy="78" r="9" fill="#55369e" stroke="#55369e" stroke-width="2"/><text x="552" y="110" font-size="16" font-weight="650" fill="#55369e" text-anchor="middle">AAAAA</text><path d="M192 62 L192 43" fill="none" stroke="#8a365c" stroke-width="2"/><path d="M192 43 L336 43" fill="none" stroke="#8a365c" stroke-width="2"/><path d="M336 43 L336 62" fill="none" stroke="#8a365c" stroke-width="2"/><text x="264.0" y="31" font-size="17" font-weight="650" fill="#8a365c" text-anchor="middle">2 steps</text><path d="M336 62 L336 43" fill="none" stroke="#8a365c" stroke-width="2"/><path d="M336 43 L552 43" fill="none" stroke="#8a365c" stroke-width="2"/><path d="M552 43 L552 62" fill="none" stroke="#8a365c" stroke-width="2"/><text x="444.0" y="31" font-size="17" font-weight="650" fill="#8a365c" text-anchor="middle">3 steps</text></svg>
+ <figcaption>Try the three solid stops. Each gap is too long on its own. Walk three steps forward and two back. Together the gaps make one step.</figcaption></figure>
+ <table aria-label="Which settings should we try?"><thead><tr><th scope="col">Settings</th><th scope="col">Available jumps</th><th scope="col">Enough for every lamp?</th></tr></thead><tbody><tr><th scope="row">C and A</th><td>One step</td><td>Yes</td></tr><tr><th scope="row">C and AA</th><td>Even steps only</td><td>No</td></tr><tr><th scope="row">C, AA and AAAAA</th><td>3 − 2 = 1</td><td>Yes, though every pair fails</td></tr></tbody></table>
+ <p>Take the bad pair C and AA. Light up at C and at every fourth step in either direction. Opposites agree at C. Adding two steps to both still gives matching lights. Now add just A to the opposite answers A and B. You get AA and C. Only C lights.</p>
+ <h3>What changes once we know this?</h3>
+ <p>The trades already give the familiar integer line. The extra result recovers its edges from observation alone. Two settings suffice exactly when they are neighbours. For larger families the gaps must combine to make one step. This tells us where to test, even before we know the lamp.</p>
+ <p class="sg-limit">A particular lamp can miss everything. Two isolated trials cannot replace two complete rows of trials.</p>
+ <div class="sg-links"><a href="#partners">Build a light →</a><a href="visualizations/companion-with-guide.pdf">Companion with this guide (PDF)</a></div>
+ <div class="sg-foot"><a href="splitting-and-observation-companion.pdf#page=6">Companion · p. 6</a><a href="splitting-and-observation.pdf#page=13">Theorems 7.7 and 7.8 · p. 13</a></div>
+</article>
 </section>
 <section id="scan" tabindex="-1" aria-labelledby="scan-title">
  <p class="kicker">02 · Legal moves</p>
@@ -720,6 +788,7 @@ button[aria-pressed=true] {background:#55369e;color:white;border-color:#55369e}
   </div>
   <div class="readout" id="pair-out" role="status"></div>
  </div>
+ <p class="help"><b>Why can a lone B light up?</b> Try U = BBA, V = AAA, and an extra setting BB. The starting point U reduces to B. Undo it by adding A. The two finished rows B and BBB now give C and BB. This lamp accepts zero or whole blocks of eight letters in either direction, so the answers are on and off.</p>
  <div class="wide live" id="pair-detail" role="status"></div>
  <p class="fallback">For C and AA the difference is AA. Light on C or complete groups of four after reduction. At both settings the boxes always agree. At the omitted setting A, inputs A,A give AA and C. Only the second lights. For C and A the difference is a single A, so agreement in the two complete rows would force agreement everywhere.</p>
  <div class="twocol">
@@ -1068,10 +1137,12 @@ const splittingData = Object.freeze({
     const settings = [["U",u],["V",v]];
     if (!good) settings.push(["UA",a]);
     if (side) settings.push(["T",side]);
+    // The lamp checks the remainder relative to U, not the finished row by itself.
+    const traceCell=t=>card(t.tested)+" → "+card(scan(t.tested+mirror(u)))+" "+light(t.bit);
     const samples = settings.map(([name,z])=>{
       const l=trial("A","A","A",z,q), t=trial("B","A","A",z,q);
       return [name+" = "+z,
-        card(l.tested)+" "+light(l.bit),card(t.tested)+" "+light(t.bit)];
+        traceCell(l),traceCell(t)];
     });
     const method = k==="C" ? "The only possible output is C." :
       "Look for C or whole blocks of "+k+" in either direction. Try C first. Then take the first letter of the reduced row, its first two letters and so on. Try each piece both as written and with its types swapped. Stop at the first match.";
@@ -1079,7 +1150,7 @@ const splittingData = Object.freeze({
       result(v+" · "+mirror(u)+" → "+d)+result((good ? "Link" : "No link")+" · "+scan(u)+" and "+scan(v))+
       paragraph(judgement+why)+along(u,v));
     show("pair-detail",'<div class="twocol"><div>'+label("One fixed light · A,A in both boxes")+
-      table("The cells show the tested form and its answer.",["Setting","Box A","Box B"],samples)+
+      table("Read each cell as finished row → remainder after undoing U, then the light.",["Setting","Box A","Box B"],samples)+
       paragraph(good ? "Here the doubled-block light is blind everywhere. The pair criterion covers every allowed light." :
       "At the omitted setting UA the boxes differ. The same light misses every input at U and V.")+
       '</div><div>'+label("Inside the light")+

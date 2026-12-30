@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+LSmresBYyPmP55SglvhQ2RutkS9AlRPkFcss7F+yHU=' 'sha256-oEHoXLpe9UxYiwMlsYNwQD0g6KAGuUELZkkywfQKhdw='; style-src 'sha256-dOUAYbQr8GWotOZn/BE2D0oad9w3mMGsz58xM+RA2/o='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+LSmresBYyPmP55SglvhQ2RutkS9AlRPkFcss7F+yHU=' 'sha256-CuAzlEnuW+9ZstUMDRAcKQNNdDE9L3DIssfB/SqSCyE='; style-src 'sha256-28uzpumHqiCVkQrU6eWe582hFKl2rLZQHUuJTRS1Tco='; base-uri 'none'; form-action 'none'">
 <meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
 <title>Can One Piece Reach the Whole Grid? · Reader Lab</title>
 <style>* {box-sizing:border-box}
@@ -164,6 +164,58 @@ footer.frame {padding:20px 0 44px}
   details {margin:7px 0 5px}
   .hand {padding:0 0 0 12px}
   .kicker {font-size:9pt}
+}
+
+/* A first reading. Same example and diagram as the illustrated companion insert. */
+#first-reading {
+  font:normal 1.06rem/1.58 system-ui,sans-serif; color:#231f36; margin:2.4rem auto 0;
+  padding:clamp(16px,3vw,35px); max-width:49rem; background:#fff;
+  border:1px solid #d9d3e6; border-top:4px solid #55369e; scroll-margin-top:1.1rem;
+  box-sizing:border-box; text-align:left; overflow-wrap:break-word;
+}
+#first-reading * {box-sizing:border-box}
+#first-reading .sg-meta,#first-reading .sg-foot,#first-reading .sg-links {
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.35em 1em;
+  font-size:.83em; font-weight:600; color:#55369e
+}
+#first-reading .sg-meta {text-transform:uppercase; letter-spacing:.055em; font-size:.72em}
+#first-reading h2 {margin:.42em 0 .38em; font:normal clamp(1.76rem,3vw,2.5rem)/1.09 Georgia,serif; color:#231f36; max-width:none; letter-spacing:-.018em}
+#first-reading h3 {margin:.95em 0 .3em; font:600 1.07em/1.32 system-ui,sans-serif; color:#55369e; max-width:none}
+#first-reading p {max-width:none; margin:.5em 0 .7em; font:inherit; color:inherit}
+#first-reading p.sg-lead {font:normal 1.25em/1.36 Georgia,serif}
+#first-reading figure {width:auto; max-width:none; margin:.6em 0; padding:.25em .6em .55em; background:#f6f4fc; color:#231f36; border:0}
+#first-reading svg {display:block; height:auto; width:100%; max-width:595px; margin:0 auto; font-family:system-ui,sans-serif}
+#first-reading figcaption {font:normal .9em/1.4 system-ui,sans-serif; color:#403753; max-width:none; margin:.15em .3em; padding:0}
+#first-reading table {width:100%; min-width:0; margin:.9em 0; font:inherit; font-size:.94em; border-collapse:collapse; table-layout:fixed; color:#231f36}
+#first-reading th,#first-reading td {padding:.45em .55em; border:0; border-bottom:1px solid #ded8ec; background:transparent; text-align:left; white-space:normal; font:inherit; vertical-align:top; color:#231f36}
+#first-reading thead th {border-bottom:2px solid #55369e; color:#55369e; font-weight:650}
+#first-reading tbody th {font-weight:600}
+#first-reading p.sg-limit {border-left:3px solid #8a365c; padding-left:.85em; font-size:.94em}
+#first-reading .sg-links {margin-top:1.1em; font-size:.96em}
+#first-reading .sg-foot {margin-top:1em; border-top:1px solid #d9d3e6; padding-top:.6em; font-size:.8em; color:#504963}
+#first-reading .sg-links a {text-decoration:underline; text-underline-offset:.2em}
+.paths-in .sg-entry {font-weight:650}
+#first-reading .sg-foot a {text-decoration-line:underline;text-underline-offset:.2em}
+@media screen and (max-width:620px) {
+  #first-reading svg text {font-size:21px}
+  #first-reading .sg-meta {font-size:.79rem}
+  #first-reading table {table-layout:auto}
+  #first-reading th {min-width:4em}
+}
+@media screen and (max-width:600px) {
+  #first-reading {margin-inline:0; padding:13px; font-size:1rem}
+  #first-reading th,#first-reading td {padding:.5em .18em; overflow-wrap:anywhere; font-size:.92em}
+  #first-reading figure {margin-inline:-8px; padding-inline:3px}
+  #first-reading figcaption {margin-inline:6px}
+  #first-reading svg text {font-weight:600}
+}
+@media print {
+  #first-reading {break-before:page; break-inside:avoid; border:0; border-top:3px solid #55369e; padding:11pt 0 0; margin:0; font-size:10pt; line-height:1.32; max-width:none}
+  #first-reading h2 {font-size:21pt}
+  #first-reading .sg-links {display:none}
+  #first-reading svg {max-height:99pt}
+  #first-reading .sg-meta {font-size:8pt}
+  #first-reading table {page-break-before:auto; break-inside:avoid}
 }
 /* The masthead and the right-hand index share a baseline. Keep a readable
    index in the space reserved for it, even at high magnification. */
@@ -487,7 +539,7 @@ footer.frame {padding:20px 0 44px}
   <h1 id="title-question">Can you reach the dot one step left?</h1>
   <p class="standfirst">Start at O on squared paper. You have an arrow pointing one step up. A friend gives you a second arrow. On board B it goes three steps left. On board P it goes one step left.</p>
   <p class="guide-note">Join as many copies of the two arrows as you like. You can reverse either arrow. You must use whole copies and stay on one board. On which board can you reach the missing dot?</p>
-  <div class="paths-in"><a href="#new-bet">Change the start</a><a href="#trays">Make the arrows from cards</a></div>
+  <div class="paths-in"><a href="#new-bet">Change the start</a><a href="#trays">Make the arrows from cards</a><a class="sg-entry" href="#first-reading">The result in pictures</a></div>
  </div>
  <div class="first-instrument" data-desk="bet" role="group" aria-label="Predict a reachable dot">
   <p class="cap">One step left of O</p>
@@ -753,6 +805,22 @@ footer.frame {padding:20px 0 44px}
 <p class="hand"><b>On paper.</b> For the new bet the second arrow is (2, 18). Copies r and s would have to give r + 2s = 3 and −r + 18s = 15. Adding gives 20s = 18, impossible. Raise the target to (3, 17). Now r = s = 1 works.</p>
 <p>At start (x, y) the two arrows enclose a tile of area h((px)² + y²). Every nonzero start costs at least h, and one step up attains h. Only area one fills the grid. This family can run on our five cards exactly when 3 divides hp². The level of a sheet below measures the spacing of marked rows. It can differ from M.</p>
 <p class="route"><a href="arithmetic-laws.pdf#page=13">Why area counts</a> · <a href="arithmetic-laws-companion.pdf#page=2">Try a new start</a> · <a href="src/python/readings.py">Inspect the calculation</a> · <a href="#starts">Leave the family</a></p>
+<article class="so-guide" id="first-reading" tabindex="-1" aria-labelledby="first-title">
+ <div class="sg-meta"><span>Splitting and Observation &nbsp; / &nbsp; III</span><span>Arithmetic laws</span></div>
+ <h2 id="first-title">Can a walk become multiplication?</h2>
+ <p class="sg-lead">Take one step up. A machine changes this arrow into a second arrow. You can add, repeat or reverse either one. Two uses of the machine send the original arrow nine steps down. Is that enough to know which dots you can reach?</p>
+ <p>On board B, up turns three left and right turns three up. On P, up turns one left and right turns nine up. In either case the second turn sends up nine down. Now try to reach the ring one step left. You may use only the starting arrow and its first image.</p>
+ <h3>Which board gives every dot a recipe?</h3>
+ <figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="On B only every third column is reachable and the ring is missed. On P the one-step arrow lands in the ring and every column is reachable." viewBox="0 0 600 143"><text x="44" y="27" font-size="21" font-weight="700" fill="#55369e" text-anchor="middle">B</text><circle cx="55" cy="100" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="55" cy="80" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="55" cy="60" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="55" cy="40" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="87" cy="100" r="4" fill="white" stroke="#b0a5cc" stroke-width="2"/><circle cx="87" cy="80" r="4" fill="white" stroke="#b0a5cc" stroke-width="2"/><circle cx="87" cy="60" r="4" fill="white" stroke="#b0a5cc" stroke-width="2"/><circle cx="87" cy="40" r="4" fill="white" stroke="#b0a5cc" stroke-width="2"/><circle cx="119" cy="100" r="4" fill="white" stroke="#b0a5cc" stroke-width="2"/><circle cx="119" cy="80" r="4" fill="white" stroke="#b0a5cc" stroke-width="2"/><circle cx="119" cy="60" r="4" fill="white" stroke="#b0a5cc" stroke-width="2"/><circle cx="119" cy="40" r="4" fill="white" stroke="#b0a5cc" stroke-width="2"/><circle cx="151" cy="100" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="151" cy="80" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="151" cy="60" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="151" cy="40" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="183" cy="100" r="4" fill="white" stroke="#b0a5cc" stroke-width="2"/><circle cx="183" cy="80" r="4" fill="white" stroke="#b0a5cc" stroke-width="2"/><circle cx="183" cy="60" r="4" fill="white" stroke="#b0a5cc" stroke-width="2"/><circle cx="183" cy="40" r="4" fill="white" stroke="#b0a5cc" stroke-width="2"/><circle cx="215" cy="100" r="4" fill="white" stroke="#b0a5cc" stroke-width="2"/><circle cx="215" cy="80" r="4" fill="white" stroke="#b0a5cc" stroke-width="2"/><circle cx="215" cy="60" r="4" fill="white" stroke="#b0a5cc" stroke-width="2"/><circle cx="215" cy="40" r="4" fill="white" stroke="#b0a5cc" stroke-width="2"/><circle cx="247" cy="100" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="247" cy="80" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="247" cy="60" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="247" cy="40" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="119" cy="80" r="10" fill="none" stroke="#8a365c" stroke-width="2"/><path d="M151 80 L55 80" fill="none" stroke="#8a365c" stroke-width="2.4"/><path d="M55 80 L64 73" fill="none" stroke="#8a365c" stroke-width="2.4"/><path d="M55 80 L64 87" fill="none" stroke="#8a365c" stroke-width="2.4"/><text x="151" y="128" font-size="17" font-weight="650" fill="#8a365c" text-anchor="middle">Three left</text><text x="346" y="27" font-size="21" font-weight="700" fill="#55369e" text-anchor="middle">P</text><circle cx="357" cy="100" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="357" cy="80" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="357" cy="60" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="357" cy="40" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="389" cy="100" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="389" cy="80" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="389" cy="60" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="389" cy="40" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="421" cy="100" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="421" cy="80" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="421" cy="60" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="421" cy="40" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="453" cy="100" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="453" cy="80" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="453" cy="60" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="453" cy="40" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="485" cy="100" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="485" cy="80" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="485" cy="60" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="485" cy="40" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="517" cy="100" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="517" cy="80" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="517" cy="60" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="517" cy="40" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="549" cy="100" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="549" cy="80" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="549" cy="60" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="549" cy="40" r="5" fill="#55369e" stroke="#55369e" stroke-width="2"/><circle cx="421" cy="80" r="10" fill="none" stroke="#8a365c" stroke-width="2"/><path d="M453 80 L421 80" fill="none" stroke="#8a365c" stroke-width="2.4"/><path d="M421 80 L430 73" fill="none" stroke="#8a365c" stroke-width="2.4"/><path d="M421 80 L430 87" fill="none" stroke="#8a365c" stroke-width="2.4"/><text x="453" y="128" font-size="17" font-weight="650" fill="#8a365c" text-anchor="middle">One left</text><path d="M297 12 L297 121" fill="none" stroke="#b0a5cc" stroke-width="2"/></svg>
+ <figcaption>Filled dots are reachable. The short arrow hits the ring. A recipe records two signed copy counts. Ignore order and cancel opposite steps.</figcaption></figure>
+ <table aria-label="What is missing after two turns?"><thead><tr><th scope="col">Start and image</th><th scope="col">Route to the ring</th><th scope="col">Which dots have recipes?</th></tr></thead><tbody><tr><th scope="row">B · up, three left</th><td>Impossible</td><td>Every third column</td></tr><tr><th scope="row">P · up, one left</th><td>Use the image once</td><td>Every dot, exactly one recipe</td></tr></tbody></table>
+ <p>On P, take two upward steps and one left. Read that dot as an instruction for any arrow. Take two copies of the arrow and one copy of its turn. Applied to one step right, this gives two right and nine up. That is a product. The original upward step means “take one copy”.</p>
+ <h3>What changes once we know this?</h3>
+ <p>A grid can test a move. Which products can the card rules actually carry? Opening a card and replacing it must give the same count of each letter in either order. Fix the unit and a second direction w. Only w × w is undecided. Put cards on two trays. If opening changes each letter count equally on both trays, their difference is stationary. Exactly these differences can fill the empty box. Each choice gives one law on classes.</p>
+ <p class="sg-limit">This assumes a free two-direction grid with a stationary tray difference as the second direction. Missing the ring rules out this start for that move.</p>
+ <div class="sg-links"><a href="#move">Build a replacement list →</a><a href="visualizations/companion-with-guide.pdf">Companion with this guide (PDF)</a></div>
+ <div class="sg-foot"><a href="arithmetic-laws-companion.pdf#page=5">Companion · p. 5</a><a href="arithmetic-laws.pdf#page=5">Theorem 4.5 · p. 5</a><a href="arithmetic-laws.pdf#page=7">Construction · p. 7</a></div>
+</article>
 </section>
 <section tabindex="-1" id="trays" aria-labelledby="title-trays">
 <p class="kicker">02 · Two trays</p>
@@ -798,7 +866,7 @@ footer.frame {padding:20px 0 44px}
  <p>Write a signed list first. For the five names in order a,b,c,o,f the neutral pile H = (2,1,1,2,1) opens to two copies of itself. Add k copies of H to each output. On opening first we use two corrections. On opening last the one correction doubles. Both the literal test and the classes survive.</p></div>
 </div>
 <div class="desk live" id="desk-move" data-desk="move">
-  <div class="choices"><button data-set="triple">Three reversed</button><button data-set="short">Try four piles</button><button data-set="one">One reversed</button><button data-set="other">Change to level five</button><button data-set="split">Zero level</button></div>
+  <div class="choices"><button data-set="triple">Three reversed</button><button data-set="plusUnit">Multiply by e + w</button><button data-set="short">Try four piles</button><button data-set="one">One reversed</button><button data-set="other">Change to level five</button><button data-set="split">Zero level</button></div>
   <p class="hint">Free input · Five names have fixed level three. The second sheet uses a chain of length m, from zero through eight. Try your own trace and determinant. Choose My sheet to edit the rules. The primer below explains the chain.</p>
   <div class="fields"><label>Rules<select id="sheet"><option value="five">Five names</option><option value="ladder">Chain</option><option value="own">My sheet</option></select></label>
    <label>Chain m<input id="lev" type="number" step="1" min="0" max="8" value="5"></label>
@@ -817,6 +885,10 @@ footer.frame {padding:20px 0 44px}
  </div>
 <p class="hand"><b>Check a column.</b> On the five letters f(0) = 3 works. Replace a by the signed tally (1, 3, −4, 0, 0). Four copies of H leave a zero in the c row. Five give (11, 8, 1, 10, 5). It opens to (21, 13, 6, 20, 10), exactly the a and o outputs joined. We ask for every entry positive in this construction. A zero by itself would still be allowed in a nonempty replacement pile.</p>
 <p>For one reversed copy f(x) = x² + 1 has remainders 1, 2, 2. This excludes every list on these five names. At level five the first root is 2. The quarter turn is then multiplication by w − 2e, where w is a step left.</p>
+<details><summary>Check e + w by hand on the five cards</summary>
+ <p>Keep w² = −3e. For multiplication by w the corrected output for a has counts (11, 8, 1, 10, 5) in the order a, b, c, o, f. Keep one extra a to multiply by e + w. Do the same with one extra o in the o column.</p>
+ <p>Now a gives (12, 8, 1, 10, 5) and o gives (10, 5, 5, 11, 5). Open a first to get ao, then add those two columns. You get (22, 13, 6, 21, 10). Opening the new a column gives exactly that tally. Check it with trace 2, determinant 4 and the first positive correction.</p>
+</details>
 <details><summary>How the chain and the signed list work</summary>
 <p>In the chain use A ⇄ AX, B ⇄ BX, C ⇄ CY, D ⇄ DY, X ⇄ AC, Y ⇄ BDₘ and Dⱼ ⇄ DDⱼ₋₁ for j = 1,…,m, with D₀ = D. Take e = D and w = AD. The stationary differences U = C − D and V = A − B + C − D give one right and m up. The proof of the level also excludes intermediate heights. At m = 0 only height zero is marked. Divisibility by zero means equality to zero.</p>
 <p>For rows (a,b), (c,d), send a letter at (x,y) to d copies of itself plus ((a−d)x + by)U + jxV, where j = c/m for positive m and j = 0 at zero. The extra terms stay fixed on opening and their coefficients respect trades. The resulting class is exactly T(x,y). The chain uses a neutral pile with 2ᵐ of each original letter and 2ʲ⁻¹ of Dⱼ.</p>
@@ -975,8 +1047,8 @@ footer.frame {padding:20px 0 44px}
  <li><a href="#box">Why is this a law?</a> One entry makes every partial product strict. The unit and expansion settle all triples. See <a href="arithmetic-laws.pdf#page=9">the sufficiency proof</a>.</li>
  <li><a href="#box">How much can change?</a> There is one law for each marked class. Even up to isomorphism the three seven-card examples differ. See <a href="arithmetic-laws.pdf#page=11">the three outputs</a>.</li>
  <li><a href="#starts">What can area readings miss?</a> The same determinants can hide different least tiles. See <a href="arithmetic-laws.pdf#page=13">the three actions</a>.</li>
- <li><a href="#hidden">Which questions recover a move?</a> With trace and determinant supplied, the shifted questions recover it up to a marked change fixing the unit. Here <a href="#price">four questions</a> both settle the bet and identify the class. The full table has eighteen cells. See <a href="arithmetic-laws.pdf#page=16">the two price theorems</a>.</li>
- <li><a href="#order">What can we measure next?</a> Count elements at each norm or ask which orders a sheet supports. See <a href="arithmetic-laws.pdf#page=25">the recovery arguments</a>.</li>
+ <li><a href="#hidden">Which questions recover a move?</a> With trace and determinant supplied, the shifted questions recover it up to a marked change fixing the unit. Here <a href="#price">four questions</a> both settle the bet and identify the class. The full table has eighteen cells. Compare the costs with <a href="arithmetic-laws.pdf#page=16">the residue known</a> and <a href="arithmetic-laws.pdf#page=17">the residue withheld</a>.</li>
+ <li><a href="#order">What can we measure next?</a> Count elements at each norm or ask which orders a sheet supports. Follow <a href="arithmetic-laws.pdf#page=18">recovery from norm counts</a> or <a href="arithmetic-laws.pdf#page=26">comparison of spectra</a>.</li>
 </ol>
 <h3>Where the hypotheses enter</h3>
 <p><b>Number of names.</b> In a mutually reachable binary sheet, r independent free directions need at least 2r + 1 names. Five attain equality for r = 2. Their tree has root o, then a and f, then b and c under f. Each leaf opens to itself and the root. In a first discovery of two new children at most one new independent direction is available because their sum is already known.</p>
@@ -1460,6 +1532,9 @@ function rawView(r) {
     if(r.impossible) return out+result("<b>No possible move.</b> Every admissible matrix would give a root. No correction could make one.",false)+setup;
     const names=[...r.names];
     out+=result(`<b>First root x = ${num(x)}.</b> Use rows ${T.map(pair).join(" and ")}. The matching box is w² = ${pair(cell)}. This move multiplies by ${pair([-1n,T[1][1]])} in right, up coordinates.`);
+    if(q.sheet==="five" && q.trace===2 && q.norm===4) {
+      out+=para("<b>Why keep one original card?</b> Multiplication by e + w takes e to (−1, 1). Its height is one, so this output cannot come from stationary differences alone. Leave one copy of each input in place and add its w replacement. Opening before or after the unchanged copy gives the same letters.");
+    }
     const h=`<b>First everywhere positive k = ${first}.</b> Tried k = ${k}. Least entry ${num(least)} at output ${names[spot]}, input ${names[column]}.`;
     const valid=least>0n;
     out+=result(h+" "+(valid?"Every output uses every letter.":least<0n?"A debt remains. No pile has a negative count.":"A zero is left. This misses our stronger positivity goal.")+
@@ -1630,6 +1705,7 @@ const presets={
     six:{M:6,h:2,sx:1,sy:-1,tx:3,ty:15},
     mark:{z:"acc",left:"c",right:"b"}, extra:{z:"acc",left:"co",right:"b"},
     up:{z:"c",left:"cb",right:"b"}, zero:{z:"o",left:"a",right:"a"},
+    plusUnit:{sheet:"five",trace:2,norm:4,correction:"auto"},
     triple:{sheet:"five",trace:0,norm:3,correction:"auto"},
     short:{sheet:"five",trace:0,norm:3,correction:"custom",spare:4},
     one:{sheet:"five",trace:0,norm:1,correction:"auto"},
