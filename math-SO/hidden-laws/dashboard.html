@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iGVIX6hkvm1f1E4x5ft46FEqma1ld82bFvZic89d3cw=' 'sha256-mIbgEsdGgfchIMMM94m3cV+cFxCyMP5P5WL+LvNKymo='; style-src 'sha256-WpduLhHXByxXrswiu2Vl3axZ12rFQlzmQQQOI3ZgESU='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Two Arrows, One Rule · Reader Lab</title>
+<style>* {box-sizing:border-box}
+[hidden], html:not(.ready) .live {display:none!important}
+body,h1,h2,p {margin:0}
+body {font:16px/1.55 system-ui,sans-serif; overflow-wrap:anywhere}
+.skip {position:absolute; left:12px; top:-99px; background:white}
+.skip:focus {top:8px}
+:focus-visible {outline:3px solid #55369e; outline-offset:3px}
+section {padding:32px 0; border-bottom:1px solid var(--rule)}
+h2,.cap {font:normal 2rem/1.18 var(--serif)}
+p {max-width:72ch; margin:12px 0}
+.kicker {font-size:.78rem; color:var(--plum); font-weight:700; letter-spacing:.08em; text-transform:uppercase}
+.first-instrument {padding:clamp(14px,2vw,32px)}
+.first-instrument svg {width:100%; display:block}
+.first-instrument :focus-visible {outline-color:#55369e}
+.live {display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+button,input {min-height:44px; max-width:100%; font:inherit; cursor:pointer}
+input {accent-color:#55369e}
+button {background:transparent; color:inherit; border:1px solid #a596c9; padding:6px 12px; border-radius:3px}
+button:hover {background:#ebe6f8}
+#answer {font-variant-numeric:tabular-nums}
+@media print {
+  :root {--ink:#202737; --blue:#55369e; --plum:#8a365c; --serif:Georgia,serif}
+  header,.live,.skip,.paths-in {display:none!important}
+  .first-instrument {break-inside:avoid; padding:0}
+  .first-instrument svg {max-width:280px}
+  body {font:11pt/1.35 Georgia,serif}
+}
+section h2{max-width:34ch;font-size:clamp(1.85rem,3.35vw,2.7rem);text-wrap:balance}
+section h3{font:normal 1.54rem/1.2 var(--serif);margin:1.1em 0 .5em}
+section p{max-width:77ch}
+.cap{font-size:clamp(1.35rem,2.15vw,1.95rem);margin:0 0 .65em}
+.live label{font-size:.91rem;font-weight:620;max-width:100%}
+.live input,.live select{min-height:44px;min-width:48px;max-width:100%;background:white;border:1px solid #87759f;color:#231f36;font:inherit;padding:.36em .5em;border-radius:4px}
+.live input{width:6.1em}
+.live{column-gap:14px;margin:10px 0}
+button:disabled{opacity:.55;cursor:default}
+.result{padding:.8em 1em;border-left:3px solid #55369e;color:#332458;background:#ece7fa;font-weight:520;margin:1em 0 .3em}
+.panel{padding:clamp(12px,2vw,26px);margin-block:24px;background:#f6f4fc;border-top:3px solid #55369e;max-width:820px;break-inside:avoid}
+.panel svg,.first-instrument svg{display:block;max-width:460px;width:100%;margin:auto}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4%;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:white;color:#65304b;padding:.35em .8em;border:1px dashed #8a365c;border-radius:6px;font-variant-numeric:tabular-nums}
+.chips .kept{background:#e7e1fa;color:#392267;border:2px solid #55369e;font-weight:650}
+table{width:100%;max-width:820px;border-collapse:collapse;text-align:left;font-size:.96rem;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #d9d3e6;padding:8px}
+th{background:#eeeafa;color:#3d2878}
+tbody tr:nth-child(even){background:#f6f4fc}
+@media(max-width:920px){.split{display:block}}
+@media(max-width:660px){.live label{display:grid;gap:5px}th,td{padding:6px 3px}table{font-size:.84rem}.panel,.first-instrument{padding:11px}}
+@media print{.live,.rail,.reset{display:none!important}h2,h3{break-after:avoid}section{padding:.6em 0}.panel,table,svg{break-inside:avoid}.panel svg{max-width:290px}.panel{padding:6pt;background:#fff}section h2{font-size:1.55rem}table{font-size:10pt}}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf8; --white:#fff; --ink:#231f36; --mute:#5b556e;
+    --blue:#55369e; --plum:#55369e; --violet:#55369e; --muted:#5b556e; --rule:#d9d3e6;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#eae5f8; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:start; padding:0 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38304f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #9685bc; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #231f3624; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+/* Paper and Indigo. Only the opening instrument changes palette. */
+@media screen {
+  :root { --opening-gap:16px; --opening-line:46px }
+  .rail a:first-of-type { min-height:var(--opening-line); padding-block:2px }
+  main > section[id]:has(> .lab-opening) { margin-top:0; padding-top:var(--opening-gap) !important }
+  main .lab-opening { padding-top:0; margin-top:0; align-items:start }
+  .lab-opening .opening-copy { padding-block:0; margin-block:0 }
+  .lab-opening .opening-copy > .kicker {
+    margin:0 0 4px; min-height:var(--opening-line); align-content:center; font:700 .77rem/20px var(--sans);
+    letter-spacing:.085em; text-transform:uppercase; max-width:none
+  }
+  .lab-opening .opening-copy > h1 { margin-top:0; text-box:trim-start cap alphabetic }
+  .lab-opening .first-instrument {
+    --instrument:#f6f4fc; --edge:#55369e; --ink:#231f36; --mute:#5b556e;
+    --blue:#55369e; --plum:#8a365c; --rule:#c6bcdc;
+    --lab-soft:#e5def8; --lab-rose:#f8e8ef;
+    background:var(--instrument); color:var(--ink); border-top:4px solid var(--edge);
+    color-scheme:light; box-shadow:inset 0 0 0 1px #ded8ec; min-width:0
+  }
+  .lab-opening .first-instrument :is(.caption,.cap,.strap,.eyebrow,output,strong) { color:var(--edge) }
+  .lab-opening .first-instrument :is(label,.cap small,.cap span:last-child,.hint,.tiny) { color:var(--mute) }
+  .lab-opening .first-instrument :is(p,#answer,.strap) { color:var(--ink); border-color:var(--rule) }
+  .lab-opening .first-instrument :is(.warning,.error) { color:var(--plum) }
+  .lab-opening .first-instrument input { accent-color:var(--edge) }
+  .lab-opening .first-instrument :is(button,select,option) {
+    background:#ffffff; color:#38304f; border-color:#c6bcdc
+  }
+  .lab-opening .first-instrument button:enabled:hover { background:#eae5f8; color:#38304f; border-color:var(--edge) }
+  .lab-opening .first-instrument button[aria-pressed=true],
+  .lab-opening .first-instrument button:enabled:active { background:var(--edge); color:#ffffff; border-color:var(--edge) }
+  .lab-opening .first-instrument :focus-visible { outline:2px solid var(--edge); outline-offset:2px }
+  .lab-opening .first-instrument ::selection { background:#d7ccf5; color:var(--ink) }
+}
+@media screen and (min-width:1111px) {
+  /* The single full-width eyebrow precedes two top-aligned columns.
+     Extra height from a tall figure stays below the copy. */
+
+  main .lab-opening { row-gap:0; grid-template-rows:repeat(9,max-content) 1fr }
+  .lab-opening .opening-copy { display:contents }
+  .lab-opening .opening-copy > * { grid-column:1 }
+  .lab-opening .opening-copy > .kicker { grid-column:1/-1; grid-row:1 }
+  .lab-opening .opening-copy > h1 { grid-row:2 }
+  .lab-opening .first-instrument { grid-column:2; grid-row:2/11; align-self:start; margin-block:0 }
+  @supports not (text-box:trim-start cap alphabetic) {
+    .lab-opening .opening-copy > h1 { margin-top:-.18em }
+  }
+}
+
+@media screen and (max-width:760px) {
+  :root { --opening-gap:7px; --opening-line:44px }
+  body:has(.rail .labels:not([hidden])) { --opening-gap:49px }
+}
+@media screen and (max-width:490px) {
+  .lab-opening .opening-copy > .kicker { font-size:.7rem; line-height:14px; letter-spacing:.045em }
+}
+@media screen and (max-width:315px) {
+  :root { --opening-line:56px }
+}
+/* Pages adds an Article link. Keep the masthead height stable offline too. */
+@media screen and (min-width:611px) and (max-width:1050px) {
+  .mast:has(nav a:nth-child(4)) nav { gap:8px; font-size:.81rem }
+  .mast:has(nav a:nth-child(4)) nav span { display:none }
+}
+@media screen and (min-width:611px) and (max-width:675px) {
+  .mast:has(nav a:nth-child(4)) .brand svg { display:none }
+  .mast:has(nav a:nth-child(4)) { min-height:76px }
+}
+@media screen and (max-width:380px) {
+  :root:has(.mast nav a:nth-child(4)) { --mast-height:126px }
+  .mast:has(nav a:nth-child(4)) { min-height:126px }
+  .mast nav:has(a:nth-child(4)) { display:grid; grid-template-columns:1fr 1fr; gap:0 8px }
+  .mast nav:has(a:nth-child(4)) a:nth-child(even) { text-align:right }
+}
+/* Paper and Indigo throughout the experiments and their live controls. */
+@media screen {
+  ::selection{color:#231f36;background:#ded4f7}
+  :focus-visible{outline-color:#55369e}
+  /* Align the controls in each wrapped row, leaving labels above the fields. */
+  main.frame :is(button, select, input:not([type]), input[type=text], input[type=number]) {
+    box-sizing:border-box;
+    min-height:44px;
+  }
+  main.frame select:not([multiple],[size]) {
+    height:44px;
+    padding-block:0;
+  }
+  :where(main .presets) {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  main .live:has(> label > :is(select, input)):has(> button) {
+    align-items:flex-end;
+  }
+  input,select,button,progress{accent-color:#55369e}
+  input[type=range]{accent-color:#55369e;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{accent-color:#55369e}
+  input[type=range]::-moz-range-thumb{background:#55369e;border:2px solid white;box-shadow:0 0 0 1px #55369e}
+  input[type=range]::-moz-range-progress{background:#55369e}
+  input[type=range]::-moz-range-track{background:#ded8ec}
+  .mast .brand span,.rail-title,.rail a span,.kicker,main output,.adjust label output,main label output,.sliderbox output{color:#55369e}
+  .rail a[aria-current]{background:#eee9fb;color:#452a8b;border-color:#55369e}
+  .rail a:hover{color:#452a8b;background:#f4f1fc}
+  .rail .reset,main button,main select,main input:is([type=text],[type=number],:not([type])){background-color:white;color:#43277d;border-color:#a596c9}
+  main select{border:1px solid #a596c9}
+  .rail button:enabled:hover,main button:enabled:hover{background:#eee8fc;color:#38216d;border-color:#55369e}
+  main button:is([aria-pressed=true],[aria-selected=true],.active,.selected),main button:is([aria-pressed=true],[aria-selected=true]):enabled:hover,main button:enabled:active{background:#55369e;color:white;border-color:#55369e}
+  main .note{background:#f1eefb;border-color:#6243ab;color:#231f36}
+  main .note strong,main .note b{color:#3d286d}
+  main .adjust label,main .sliderbox label{color:#302647}
+  main a, .mast nav a{color:#55369e}
+  main a:hover, .mast nav a:hover{color:#37196f}
+  main table :is(th,td){border-color:#d9d3e6}
+  main :is(.error,.warning,.warn){color:#8a365c}
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+
+/* Splitting and Observation keeps the mark beside the full series name. */
+.mast .brand b { font-weight:inherit }
+.mast .brand svg { flex:none }
+@media screen and (max-width:1000px) {
+  .mast .brand { font-size:1.22rem; gap:8px }
+  .mast nav { gap:12px }
+}
+@media screen and (max-width:830px) {
+  .mast .brand { font-size:1.1rem; gap:7px }
+  .mast .brand span { padding-left:8px }
+}
+@media screen and (max-width:610px) {
+  .mast nav { gap:4px }
+}
+@media screen and (max-width:425px) {
+  :root { --mast-height:106px }
+  .mast { min-height:106px }
+  .mast .brand { font-size:clamp(.96rem,5.5vw,1.175rem) }
+}
+/* On Pages, the fourth link takes a second row on narrow phones. */
+@media screen and (max-width:380px) {
+  :root:has(.mast nav a:nth-child(4)) { --mast-height:136px }
+  .mast:has(nav a:nth-child(4)) { min-height:136px }
+}
+@media screen and (min-width:611px) {
+  .mast { min-height:76px }
+}
+/* Stack the subtitle where the index leaves too little room for one line. */
+@media screen and (max-width:425px),
+       screen and (min-width:611px) and (max-width:700px),
+       screen and (min-width:761px) and (max-width:830px) {
+  .mast .brand {
+    display:grid; grid-template-columns:auto 1fr; gap:1px 7px; line-height:1.1
+  }
+  .mast .brand svg, .mast:has(nav a:nth-child(4)) .brand svg {
+    display:block; grid-row:1 / 3; width:32px; height:32px
+  }
+  .mast .brand span { padding:0; border:0; font-size:.92rem; letter-spacing:normal }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg xmlns="http://www.w3.org/2000/svg" width="39" height="39" viewBox="0 0 40 40" aria-hidden="true" fill="none"><path d="M33.6 9.8a17 17 0 1 0 0 20.4M3 20h4c9 0 10-10.2 21-10.2h5.6M7 20c9 0 10 10.2 21 10.2h5.6" stroke="#55369e" stroke-width="2.25" stroke-linecap="round"/><circle cx="24" cy="20" r="4.25" fill="#55369e"/><g fill="#8a365c"><circle cx="33.6" cy="9.8" r="3.35"/><circle cx="33.6" cy="30.2" r="3.35"/></g></svg><b>Splitting and Observation</b> <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="hidden-laws-companion.pdf">Companion <span>PDF</span></a>
+   <a href="hidden-laws.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Four cards"><span aria-hidden="true">01</span><b>Four cards</b></a>
+ <a href="#plane" title="Whole arrows"><span aria-hidden="true">02</span><b>Whole arrows</b></a>
+ <a href="#turn" title="Two presses"><span aria-hidden="true">03</span><b>Two presses</b></a>
+ <a href="#lines" title="Stable lines"><span aria-hidden="true">04</span><b>Stable lines</b></a>
+ <a href="#trees" title="Build a table"><span aria-hidden="true">05</span><b>Build a table</b></a>
+ <a href="#signs" title="Missing signs"><span aria-hidden="true">06</span><b>Missing signs</b></a>
+ <a href="#proof" title="The result"><span aria-hidden="true">07</span><b>The result</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Two Arrows, One Rule</p>
+   <h1 id="title">Can one button do both jobs?</h1>
+   <p class="standfirst">Keep the right arrow fixed. Make the up arrow disappear. You can do each job separately. Can you do both with one press?</p>
+   <p>Call the right arrow East (E) and the up arrow North (N). D is their diagonal sum. Zero means no movement. Each card gives two destinations. A circle answers for East and a square for North. Use one whole card.</p>
+   <p class="guide-note">Cover the answer. Look for E in a circle, then read the square on that same card. Predict what happens if you change the second request to N.</p>
+   <div class="paths-in"><a href="#plane">Try whole arrows</a><a href="#turn">Look for a turn</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Choose both outputs">
+   <p class="cap">One card, two outputs</p>
+   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 145" role="img" aria-labelledby="deckName"><title id="deckName">Four linked output cards. A circle for East, a square for North. Keep gives E and N together. Erase gives zero twice.</title><g text-anchor="middle" font-family="system-ui,sans-serif"><g transform="translate(3 6)"><rect id="card0" x="1" y="1" width="87" height="104" rx="7" stroke="#55369e" fill="#fff" stroke-width="1.5"/><g font-size="13" fill="#231f36"><text x="44" y="23" font-weight="650">Erase</text><text x="23" y="46">E</text><text x="65" y="46">N</text></g><circle cx="23" cy="73" r="17" fill="#eeeafa" stroke="#55369e"/><rect x="48" y="56" width="34" height="34" fill="#f8e8ef" stroke="#8a365c"/><g font-size="18" font-weight="600"><text x="23" y="79" fill="#55369e">0</text><text x="65" y="79" fill="#8a365c">0</text></g></g><g transform="translate(98 6)"><rect id="card1" x="1" y="1" width="87" height="104" rx="7" stroke="#55369e" fill="#fff" stroke-width="1.5"/><g font-size="13" fill="#231f36"><text x="44" y="23" font-weight="650">Keep</text><text x="23" y="46">E</text><text x="65" y="46">N</text></g><circle cx="23" cy="73" r="17" fill="#eeeafa" stroke="#55369e"/><rect x="48" y="56" width="34" height="34" fill="#f8e8ef" stroke="#8a365c"/><g font-size="18" font-weight="600"><text x="23" y="79" fill="#55369e">E</text><text x="65" y="79" fill="#8a365c">N</text></g></g><g transform="translate(193 6)"><rect id="card2" x="1" y="1" width="87" height="104" rx="7" stroke="#55369e" fill="#fff" stroke-width="1.5"/><g font-size="13" fill="#231f36"><text x="44" y="23" font-weight="650">Shift</text><text x="23" y="46">E</text><text x="65" y="46">N</text></g><circle cx="23" cy="73" r="17" fill="#eeeafa" stroke="#55369e"/><rect x="48" y="56" width="34" height="34" fill="#f8e8ef" stroke="#8a365c"/><g font-size="18" font-weight="600"><text x="23" y="79" fill="#55369e">N</text><text x="65" y="79" fill="#8a365c">D</text></g></g><g transform="translate(288 6)"><rect id="card3" x="1" y="1" width="87" height="104" rx="7" stroke="#55369e" fill="#fff" stroke-width="1.5"/><g font-size="13" fill="#231f36"><text x="44" y="23" font-weight="650">Shift twice</text><text x="23" y="46">E</text><text x="65" y="46">N</text></g><circle cx="23" cy="73" r="17" fill="#eeeafa" stroke="#55369e"/><rect x="48" y="56" width="34" height="34" fill="#f8e8ef" stroke="#8a365c"/><g font-size="18" font-weight="600"><text x="23" y="79" fill="#55369e">D</text><text x="65" y="79" fill="#8a365c">E</text></g></g><text x="190" y="135" font-size="13.5" fill="#231f36">One card must meet both requests.</text></g></svg>
+   <div class="live"><label>Send E to <select id="east"><option>0</option><option selected>E</option><option>N</option><option>D</option></select></label>
+   <label>Send N to <select id="north"><option selected>0</option><option>E</option><option>N</option><option>D</option></select></label>
+   <button id="reset" type="button">Reset</button></div>
+   <p id="answer" class="result" aria-live="polite">E → E selects Keep. That card forces N → N. N → 0 is on Erase. No single card works.</p>
+  </div>
+ </div>
+ <h2>What did the two lists forget?</h2>
+ <p>Each column contains all four answers. A machine offering all sixteen combinations has the very same columns when repetitions and card names are forgotten. It accepts every joint request. The four-card machine accepts four. The decisive information is which outputs can occur together.</p>
+ <p>On a two-by-two board, two steps in one direction return you to zero. Check the third possible nonzero input by adding the two outputs on each card. On Shift, N + D = E. The four diagonal outputs are 0, D, E, N. That completes the board. Neither machine ever moves zero.</p>
+</section>
+<section id="plane" tabindex="-1">
+ <p class="kicker">02 · Beyond the board</p><h2>Will a longer arrow give the secret away?</h2>
+ <p>Suppose you can ask for any whole arrow and see every possible destination, with no record of which button produced which answer. Try (2, 3). Can it reach (1, 0)? Then double the starting arrow. Predict before changing it.</p>
+ <p>For rows (a, b) and (c, d), the first column (a, c) sends East and the second (b, d) sends North. The four cards impose two rules. The numbers b and c have the same parity, and d has the parity of a + c. For example (a, c) = (0, 1) forces (b, d) = (1, 1) on the board. This is Shift.</p>
+ <div class="panel"><p class="cap">Draw your own request</p>
+ <div class="live"><label>Start x <input type="number" min="-999" max="999" step="1" value="2" id="x"></label><label>Start y <input type="number" min="-999" max="999" step="1" value="3" id="y"></label><label>End x <input type="number" min="-999" max="999" step="1" value="1" id="u"></label><label>End y <input type="number" min="-999" max="999" step="1" value="0" id="v"></label>
+ <button type="button" id="double">Double start</button></div>
+ <p id="route" class="result" aria-live="polite">gcd(2, 3) = 1. Both machines can reach (1, 0). One allowed matrix has rows (−1, 1) and (3, −2).</p>
+ <p>Hand check for the fixed example. Use the rows (−1, 1) and (3, −2). They give −2 + 3 = 1 and 6 − 6 = 0. The off-diagonal entries have the same parity, and −1 has the parity of 3 − 2. Doubling the start forces both answers even.</p>
+ <p>Free input accepts integers from −999 to 999. That bound belongs to this calculator. The theorem holds for all integer arrows.</p></div>
+ <p>Both machines reach precisely the pairs whose coordinates are multiples of the greatest common divisor of the start coordinates. At (0, 0) only zero works. To build a witness, start with any two rows giving the requested outputs. If the parities fail, add a multiple of the perpendicular row (−y, x), with the start divided by its gcd first. It changes no output. Trying zero or one copy for each row suffices.</p>
+ <p><a href="hidden-laws.pdf#page=5">Why the correction always works</a> · <a href="hidden-laws-companion.pdf#page=2">From tokens to arrows</a></p>
+</section>
+<section id="turn" tabindex="-1">
+ <p class="kicker">03 · A second press</p><h2>Could a turn be hiding on the Keep card?</h2>
+ <p>On paper a quarter turn sends East to North and then West. For us a turn can be any additive operation that reverses every arrow after two presses. West and East coincide on the parity board. Which cards return East to itself after two presses?</p>
+ <div class="split"><div class="panel">
+ <div class="live"><label>Press twice <select id="press"><option>Erase</option><option selected>Keep</option><option>Shift</option><option>Shift twice</option></select></label></div>
+ <svg viewBox="0 0 330 102" role="img" aria-label="Three positions of the East arrow during two presses"><g stroke="#55369e" stroke-width="2" fill="#eeeafa"><circle cx="43" cy="47" r="32"/><circle cx="165" cy="47" r="32"/><circle cx="287" cy="47" r="32"/><path d="M81 47 h45 l-8 -6 m8 6 l-8 6 M203 47 h45 l-8 -6 m8 6 l-8 6" fill="none"/></g><g fill="#231f36" font-size="23" text-anchor="middle"><text x="43" y="55">E</text><text x="165" y="55" id="once">E</text><text x="287" y="55" id="twice">E</text></g></svg>
+ <p id="path" aria-live="polite">Keep returns E. The test modulo two leaves it possible.</p></div>
+ <div><h3>Now count up to four</h3>
+ <p>Erase stays at zero. Shift and Shift twice each need three presses to come home. Only Keep survives. A setting that looks like Keep has form I + 2S. Its square is I + 4S + 4S². The first coordinate of East must come back to 1 modulo four. West would give 3. The last card fails.</p></div></div>
+ <p>In the unrestricted machine (x, y) → (−y, x) works. This difference persists for two real seven-type splitting tables. The extra digit was used on a common setting. Increasing the precision of separate output lists would never reveal it.</p>
+</section>
+<section id="lines" tabindex="-1">
+ <p class="kicker">04 · Make a decision</p><h2>When do separate observations settle the question?</h2>
+ <p>Pick a grid and a fixed exercise. A direction is stable if every setting keeps its points on that line. The record tells you every stable subgroup. “Both” means that two tables with the same complete record give opposite answers. Each individual table still has one answer.</p>
+ <div class="panel"><div class="live"><label>Example <select id="model"><option>Two · four cards</option><option>Two · sixteen cards</option><option>Three · full</option><option>Three · one shear</option><option>Five · full</option><option>z = 0 · 5, 25</option><option>z = y · 5, 25</option><option>All maps · 5, 25</option></select></label></div>
+ <p id="chosen" class="cap">Two · four cards</p>
+ <div id="dots" aria-live="polite"><p>Stable directions modulo 2</p><div class="chips"><span>0 ×</span><span>1 ×</span><span>∞ ×</span></div></div>
+ <p id="verdict" class="result" aria-live="polite">First count 0. Record → both. Chosen ring → no.</p></div>
+ <p>The label t means the line through (1, t). The last line, ∞, is vertical. A tick means stable and × means rejected. Apply a generator to the point and test whether the result lies on the line. A generator that moves it off the line rules it out.</p>
+ <p>The mark is the grid of classes represented by signed piles that stay unchanged under splitting. A label of three means spacing three along both axes. In the shear example try (u, v) → (u + v, v). It keeps the horizontal line, but takes (0, 1) to (1, 1). Only the horizontal line is stable.</p>
+ <h3>Why look twice?</h3>
+ <p>Write the matrix rows as (x, y) and (5z, w). The two restricted models require x and w to agree modulo five. One sets z = 0 and the other z = y modulo five. The third allows every map preserving this grid.</p>
+ <p>At periods 5 and 25 the first line is horizontal. Keep every fifth row and read height 5 as one new step. An invisible vertical movement 5z now reads z. In the first restricted example z vanishes, leaving six stable directions. In the second it follows the horizontal entry y, leaving just the vertical line. All preserving maps share that second record.</p>
+ <table><thead><tr><th>Mark and example</th><th>First / next</th><th>Record</th><th>Ring</th></tr></thead><tbody>
+ <tr><td>2 · four cards</td><td>0 / —</td><td>both</td><td>no</td></tr><tr><td>2 · all</td><td>0 / —</td><td>both</td><td>yes</td></tr><tr><td>3 · all</td><td>0 / —</td><td>yes</td><td>yes</td></tr><tr><td>3 · shear</td><td>1 / 1</td><td>no</td><td>no</td></tr><tr><td>5 · all</td><td>0 / —</td><td>both</td><td>yes</td></tr><tr><td>5, 25 · z = 0</td><td>1 / 6</td><td>no</td><td>no</td></tr><tr><td>5, 25 · z = y</td><td>1 / 1</td><td>both</td><td>no</td></tr><tr><td>5, 25 · all</td><td>1 / 1</td><td>both</td><td>yes</td></tr></tbody></table>
+ <p>In the last row try the matrix with rows (2, 1) and (−5, −2). Its square is −I. In the row above, equal diagonals modulo five together with trace zero would force both diagonal entries to vanish modulo five. Reversal then fails. At three, no square gives −1, so a stable line rules out the turn.</p>
+ <p><a href="hidden-laws.pdf#page=8">Use the general decision table</a> · <a href="hidden-laws-companion.pdf#page=4">See the zoom</a></p>
+</section>
+<section id="trees" tabindex="-1"><p class="kicker">05 · Binary construction</p><h2>Can we build any number of cards?</h2>
+ <p>Suppose East must stay horizontal while North is unrestricted. That makes 2 × 4 = 8 cards. They are closed under adding actions and pressing buttons in succession. Can these be all the cards from a binary table with stationary subgroup twice the plane?</p>
+ <p class="result">No. The ratio 16 ÷ 8 = 2 is not a square. At this mark the only possible totals are 4 and 16. The actual position of a four-card collection matters too.</p>
+ <h3>Where do the four cards come from?</h3>
+ <p>Here the digits name seven types of tokens. The two children of type 0 in Field are 0 and 1. In the group of classes this makes 1 neutral. Cancelling 5 in its own split makes 2 neutral. The split of 1 now makes 3 neutral too. The other types give two pairs of opposites, 0 with 4 and 5 with 6. Use 0 as East and 5 as North.</p>
+ <table><thead><tr><th>Type</th><th>Field children</th><th>Full children</th><th>Replace in Field</th></tr></thead><tbody>
+ <tr><td>0</td><td>01</td><td>01</td><td>05</td></tr><tr><td>1</td><td>23</td><td>02</td><td>12</td></tr><tr><td>2</td><td>04</td><td>34</td><td>23</td></tr><tr><td>3</td><td>56</td><td>25</td><td>04</td></tr><tr><td>4</td><td>14</td><td>26</td><td>46</td></tr><tr><td>5</td><td>25</td><td>03</td><td>01</td></tr><tr><td>6</td><td>26</td><td>04</td><td>14</td></tr></tbody></table>
+ <p>Read the last column as a button. Replace 0 by 05, then split both to get 01 + 25. Now split 0 first and replace 01 to get 05 + 12. The piles match. Check 4 next. You should get 1, 2, 4, 6 either way. This test must pass for every parent.</p>
+ <p>East goes to 05, the diagonal. North goes to 01, East. That gives Shift twice. The <a href="hidden-laws.pdf#page=3">seven-type proof</a> shows why every legal button in Field must respect this cycle on the board. One output fixes the other. With the Full rules all sixteen pairs are possible.</p>
+ <h3>The first construction step</h3>
+ <p>Every split has two children. Count the number of splits above each leaf. Try changing the shape while keeping four leaves. The main construction controls the sum of depths and then two further coefficients without changing the totals of the leaf types.</p>
+ <div class="panel"><div class="live"><button id="swap" type="button">Switch tree</button></div>
+ <svg viewBox="0 0 360 158" role="img" aria-label="Balanced and comb trees with four leaves each"><g fill="none" stroke="#55369e" stroke-width="2"><path d="M82 15 L46 53 L22 91 M46 53L70 91 M82 15 L118 53 L94 91 M118 53 L142 91"/></g>
+ <g fill="#55369e"><circle cx="22" cy="91" r="5"/><circle cx="70" cy="91" r="5"/><circle cx="94" cy="91" r="5"/><circle cx="142" cy="91" r="5"/></g>
+ <path d="M260 15L211 53M260 15L296 53L259 91M296 53L324 91L306 124M324 91L345 124" stroke="#8a365c" stroke-width="2" fill="none"/>
+ <g fill="#8a365c"><rect x="206" y="48" width="10" height="10"/><rect x="254" y="86" width="10" height="10"/><rect x="301" y="119" width="10" height="10"/><rect x="340" y="119" width="10" height="10"/></g>
+ <g text-anchor="middle" font-size="14" fill="#231f36"><text x="82" y="149">Balanced · 2, 2, 2, 2</text><text x="273" y="149">Comb · 1, 2, 3, 3</text></g></svg>
+ <p class="result" id="depth" aria-live="polite">Balanced → 8 steps. Switch to the comb to get 9.</p></div>
+ <p>The switch changes 4z² to z + z² + 2z³, with one power for each depth. The paper groups switches so that division by a common polynomial is exact. A single change of shape illustrates one step and does not certify a whole table. <a href="hidden-laws.pdf#page=9">Follow the construction</a>. For the z = y example at 5 and 25 the <a href="tests/README.md">table generator</a> gives 2,082 types.</p></section>
+<section id="signs" tabindex="-1"><p class="kicker">06 · A different observer</p><h2>Two products of length one. Which sign is hidden?</h2>
+ <p>Take perpendicular unit arrows 1 and u. Both signs of u² have length one. The product (1 + u)² = 1 + 2u + u² sends two contributions to the first coordinate. Predict its squared length before switching the sign.</p>
+ <div class="panel"><div class="live"><button type="button" id="sign">Reverse the sign</button></div><p id="length" class="result" aria-live="polite">u² = +1. The first coordinate is 2. Squared length 2² + 2² = 8.</p></div>
+ <p>When u² = −1 the first coordinate cancels. Squared length drops to 4. At four labels, with the unsigned product and norm fixed, eight chosen yes-or-no readings recover the signs up to basis reversals. Erase three readings that use the same cell and one sign flip escapes detection. Any two lost readings are safe if we started with all twelve.</p>
+ <h3>Which three readings could hide a change?</h3>
+ <p>Write 0, 1, 2, 3 with two bits and add without carries. A reading checks whether an odd number of the four corners of a rectangle carry minus signs. Use the same nonzero step for rows and columns. For step 1 the rectangle through (1, 2) has corners (1, 2), (0, 2), (1, 3), (0, 3). Change only the sign at (1, 2). Which other readings change?</p>
+ <table><thead><tr><th>Step</th><th>Rows</th><th>Columns</th><th>Opposite corner</th></tr></thead><tbody>
+ <tr><td>1</td><td>1, 0</td><td>2, 3</td><td>(0, 3)</td></tr><tr><td>2</td><td>1, 3</td><td>2, 0</td><td>(3, 0)</td></tr><tr><td>3</td><td>1, 2</td><td>2, 1</td><td>(2, 1)</td></tr></tbody></table>
+ <p>Each step gives one affected rectangle. Lose just these three readings and the other nine cannot reveal the change. Lose three from step 1 alone and recovery is possible. Every cell still occurs in steps 2 and 3. The <a href="hidden-laws.pdf#page=19">distance bound</a> rules out all other ways of hiding a change in three missing readings.</p>
+ <p><a href="hidden-laws-companion.pdf#page=5">Try the lost readings on paper</a> · <a href="hidden-laws.pdf#page=18">Read the parity proof</a></p></section>
+<section id="proof" tabindex="-1"><p class="kicker">07 · The result</p><h2>What does the shared button buy?</h2>
+ <p>A class is a pile considered up to splitting and rejoining. A setting replaces each type by a nonempty pile and must commute with one simultaneous split. The mark records signed piles unchanged by splitting, projected to the classes. A complete set of paired outputs on a basis gives both columns of every allowed action. One specific observed pair gives only one matrix.</p>
+ <p>Different orders with equal invariant lattices were already known. The paper determines exactly which labelled rings arise from actual strongly connected binary rules when the class group is free of rank two and the mark has finite index. Counting stable directions at most twice per relevant prime decides what the whole single-input record forces. This lets us distinguish a missing observation from a proof that an operation cannot exist.</p>
+ <p><a href="hidden-laws.pdf#page=2">Earlier work</a> · <a href="hidden-laws.pdf#page=8">Construction Algorithm</a> · <a href="hidden-laws.pdf#page=20">Lean scope</a> · <a href="src/lean/results.csv">Proof index</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>"use strict";
+const deck = Object.freeze(["0", "E", "N", "D"]);
+const presets = Object.freeze([
+  [2,"field","no"], [2,"full","yes"], [3,"full","yes"], [3,"shear","no"],
+  [5,"full","yes"], [5,"zero","no"], [5,"equal","no"], [5,"preserve","yes"]
+]);
+</script>
+<script>"use strict";
+(() => {
+  const el = id => document.getElementById(id);
+  const write = (id,value) => {el(id).textContent = value;};
+  const defaults = {east:1,north:0,press:1,model:0,x:"2",y:"3",u:"1",v:"0",comb:false,neg:false};
+  const numeric = ["x","y","u","v"], selectors = ["east","north","press","model"];
+  let state = {...defaults};
+  function partner(e) {
+    const a = e&1, c = e>>1;
+    return c + 2*(a^c);
+  }
+  function cards() {
+    const {east:e,north:n,press:k} = state, b = partner(e);
+    for(let i=0;i<4;i++) {
+      const card = el("card"+i);
+      card.setAttribute("fill",i===e ? "#e4dcfa":"#ffffff");
+      card.setAttribute("stroke-width",i===e ? "3":"1.5");
+    }
+    const names = ["Erase","Keep","Shift","Shift twice"];
+    write("answer","E → "+deck[e]+" selects "+names[e]+". It forces N → "+deck[b]+". "+
+      (b===n ? "Yes. This card meets both requests." :
+      "N → "+deck[n]+" is on "+names[deck.findIndex((_,i)=>partner(i)===n)]+". No single card works."));
+    const end = (k&1 ? k:0) ^ (k&2 ? partner(k):0);
+    write("once",deck[k]); write("twice",deck[end]);
+    write("path",names[k]+" gives E → "+deck[k]+" → "+deck[end]+". "+
+      (end===1 ? "Still possible modulo two. Check modulo four." : "Rejected. Reversal must return E on this board."));
+  }
+  function bezout(x,y) {
+    if (y===0) return [Math.abs(x),Math.sign(x),0];
+    const [g,r,s] = bezout(y,x%y);
+    return [g,s,r-Math.trunc(x/y)*s];
+  }
+  function whole() {
+    if(numeric.some(k=>!state[k].trim()||!Number.isInteger(+state[k])||Math.abs(+state[k])>999)) {
+      write("route","Enter four integers between −999 and 999. This is a calculator limit.");
+      el("double").disabled=true; return;
+    }
+    const [x,y,u,v]=numeric.map(k=>Number(state[k]));
+    el("double").disabled=Math.max(Math.abs(x),Math.abs(y))>499;
+    const [g,r,s]=bezout(x,y);
+    const line="gcd("+x+", "+y+") = "+g+". ";
+    if(!g) return write("route",line+(u||v?"Neither machine can move zero.":"Both reach zero. Use the zero matrix."));
+    if(u%g||v%g) return write("route",line+"Neither can reach ("+u+", "+v+"). Each output coordinate must be divisible by "+g+".");
+    for (const i of [0,1]) for (const j of [0,1]) {
+      const a=(u*r-i*y)/g, b=(u*s+i*x)/g, c=(v*r-j*y)/g, d=(v*s+j*x)/g;
+      if((b-c)%2 || (a-c-d)%2) continue;
+      write("route",line+"Both can reach ("+u+", "+v+"). Use rows ("+a+", "+b+") and ("+c+", "+d+"). " +
+        "Check both rows. "+a+" × "+x+" + "+b+" × "+y+" = "+(a*x+b*y)+", "+c+" × "+x+" + "+d+" × "+y+" = "+(c*x+d*y)+".");
+      return;
+    }
+    throw Error("Unresolved parity correction");
+  }
+  function lines() {
+    const [p,kind,known]=presets[state.model];
+    const full=[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]];
+    const shear=[[0,1,0,0]], lower=[[0,0,1,0]];
+    const first={field:[[1,1,1,0]],full,shear,zero:shear,equal:shear,preserve:[full[0],full[1],full[3]]};
+    const second={zero:[],equal:lower,shear:lower,preserve:[full[0],full[2],full[3]]};
+    write("chosen",el("model").options[state.model].textContent);
+    const box=el("dots"); box.replaceChildren();
+    function count(generators,label) {
+      const header=document.createElement("p"), chips=document.createElement("div");
+      header.textContent=label+" · modulo "+p; chips.className="chips";box.append(header,chips);
+      let n=0;
+      for(let i=0;i<=p;i++) {
+        let [u,v]=i<p?[1,i]:[0,1];
+        const stable=generators.every(([a,b,c,d])=>((a*u+b*v)*v-(c*u+d*v)*u)%p===0);
+        if(stable) n++;
+        let tag=document.createElement("span");
+        tag.textContent=(i===p?"∞":i)+(stable?" ✓":" ×");tag.className=stable?"kept":"lost";
+        tag.setAttribute("aria-label",(i===p?"vertical":"slope "+i)+(stable?", stable":", rejected"));
+        chips.append(tag);
+      }
+      return n;
+    }
+    const f=count(first[kind],"First plane"), g=f===1?count(second[kind],"Zoomed plane"):null;
+    const possible=f===0?(p===3?"yes":"both"):(p===5&&g===1?"both":"no");
+    write("verdict","First count "+f+(g===null?"":", next count "+g)+". Record → "+possible+". Chosen ring → "+known+".");
+  }
+  function show(s) {
+    state={...s};
+    numeric.forEach(k=>{if(el(k).value!==s[k]) el(k).value=s[k];});
+    selectors.forEach(k=>{el(k).selectedIndex=s[k];});
+    cards();whole();lines();
+    write("depth",s.comb?"Comb → 1 + 2 + 3 + 3 = 9. Four leaves, one extra step.":"Balanced → 2 + 2 + 2 + 2 = 8. Four leaves.");
+    write("length",s.neg?"u² = −1. The first coordinate is 0. Squared length 0² + 2² = 4.":"u² = +1. The first coordinate is 2. Squared length 2² + 2² = 8.");
+    el("sign").setAttribute("aria-pressed",String(s.neg));
+    el("swap").setAttribute("aria-pressed",String(s.comb));
+  }
+  function commit(delta) {
+    const s={...state,...delta};
+    history.pushState({lab:s},"",location.href);show(s);
+  }
+  numeric.forEach(k=>{
+    el(k).oninput=()=>{state[k]=el(k).value;whole();};
+    el(k).onchange=()=>commit({[k]:el(k).value});
+  });
+  selectors.forEach(k=>{el(k).onchange=()=>commit({[k]:el(k).selectedIndex});});
+  el("reset").onclick=()=>commit({east:defaults.east,north:defaults.north});
+  document.querySelector(".reset").onclick=()=>commit(defaults);
+  el("swap").onclick=()=>commit({comb:!state.comb});
+  el("sign").onclick=()=>commit({neg:!state.neg});
+  el("double").onclick=()=>commit({x:String(2*state.x),y:String(2*state.y)});
+  if (!history.state?.lab) history.replaceState({lab:state},"",location.href);
+  addEventListener("popstate", e=>{
+    if (!e.state?.lab) history.replaceState({lab:state},"",location.href);
+    show(e.state?.lab || state);
+  });
+  show(history.state.lab);
+  document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+import Joint.Cells
+import Joint.Peeling
+import Joint.Queries
+import Joint.Shift
+
+#print axioms Joint.Cert
+#print axioms Joint.Complete
+#print axioms Joint.EqualSingles
+#print axioms Joint.Feasible
+#print axioms Joint.Ident
+#print axioms Joint.Lives
+#print axioms Joint.Tie
+#print axioms Joint.ask
+#print axioms Joint.bin_formula
+#print axioms Joint.conflict
+#print axioms Joint.contrast
+#print axioms Joint.current
+#print axioms Joint.exchange
+#print axioms Joint.factor
+#print axioms Joint.fill
+#print axioms Joint.forced
+#print axioms Joint.hist
+#print axioms Joint.individual
+#print axioms Joint.interval
+#print axioms Joint.joint_turn
+#print axioms Joint.leaf
+#print axioms Joint.link
+#print axioms Joint.maximal
+#print axioms Joint.mixed
+#print axioms Joint.obstruction
+#print axioms Joint.one
+#print axioms Joint.opening
+#print axioms Joint.pair_phase
+#print axioms Joint.peels
+#print axioms Joint.persistent
+#print axioms Joint.phase
+#print axioms Joint.pool
+#print axioms Joint.project
+#print axioms Joint.projections
+#print axioms Joint.recover
+#print axioms Joint.reorder
+#print axioms Joint.repeat_ask
+#print axioms Joint.repeat_pair
+#print axioms Joint.residual
+#print axioms Joint.retain
+#print axioms Joint.rotate
+#print axioms Joint.score
+#print axioms Joint.separate
+#print axioms Joint.single_turn
+#print axioms Joint.solve
+#print axioms Joint.spend
+#print axioms Joint.stable
+#print axioms Joint.starts
+#print axioms Joint.together
+#print axioms Joint.totals
+#print axioms Joint.trades
+#print axioms Joint.turn
+#print axioms Joint.two
+#print axioms Joint.unit_sum
+#print axioms Joint.unpack
+#print axioms Joint.validate

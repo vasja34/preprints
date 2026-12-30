@@ -1,0 +1,91 @@
+* {box-sizing:border-box}
+[hidden], html:not(.ready) .live {display:none!important}
+body,h1,h2,p {margin:0}
+body {font:16px/1.55 system-ui,sans-serif; overflow-wrap:anywhere}
+.skip {position:absolute; left:12px; top:-99px; background:white}
+.skip:focus {top:8px}
+:focus-visible {outline:3px solid #55369e; outline-offset:3px}
+section {padding:32px 0; border-bottom:1px solid var(--rule)}
+h2,.cap {font:normal 2rem/1.18 var(--serif)}
+p {max-width:72ch; margin:12px 0}
+.kicker {font-size:.78rem; color:var(--plum); font-weight:700; letter-spacing:.08em; text-transform:uppercase}
+.first-instrument {padding:clamp(14px,2vw,32px)}
+.first-instrument svg {width:100%; display:block}
+.first-instrument :focus-visible {outline-color:#55369e}
+.live {display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+button,input {min-height:44px; max-width:100%; font:inherit; cursor:pointer}
+input {accent-color:#55369e}
+button {background:transparent; color:inherit; border:1px solid #a596c9; padding:6px 12px; border-radius:3px}
+button:hover {background:#ebe6f8}
+#answer {font-variant-numeric:tabular-nums}
+@media print {
+  :root {--ink:#202737; --blue:#55369e; --plum:#8a365c; --serif:Georgia,serif}
+  header,.live,.skip,.paths-in {display:none!important}
+  .first-instrument {break-inside:avoid; padding:0}
+  .first-instrument svg {max-width:280px}
+  svg path:nth-of-type(2) {stroke:#55369e}
+  #tip {stroke:#8a365c}
+  #dot {fill:#8a365c}
+  body {font:11pt/1.35 Georgia,serif}
+}
+h2 {max-width:27ch; font-size:clamp(1.8rem,3.3vw,2.8rem); margin:4px 0 20px; letter-spacing:-.025em}
+h3 {font:600 1.14rem/1.35 var(--sans); margin:24px 0 10px}
+h3+p {margin-top:0}
+h2+p,.standfirst {font-size:1.09rem}
+.first-instrument {padding:clamp(12px,1.8vw,24px)}
+.cap {font-size:1.55rem; margin:0 0 10px}
+.micro {font-size:.88rem; margin-bottom:0}
+#answer {border-top:1px solid #c6bcdc; padding-top:10px}
+svg {max-width:100%}
+#map {max-width:450px;margin:auto}
+#bounds,#bandsPlot,#dots {padding:14px 10px; max-width:760px; background:#f6f4fc; margin:16px 0; border-block:1px solid #d9d3e6}
+#bounds svg,#bandsPlot svg,#dots svg {display:block; width:100%}
+#dots {max-width:850px}
+#dots svg {min-height:100px}
+.metric,.summary {font-weight:600; color:#43277d; font-variant-numeric:tabular-nums; line-height:1.48}
+.summary {font-family:var(--serif);font-size:1.3rem; max-width:none; padding:16px 22px; background:#f6f4fc; border-left:4px solid #55369e; margin:18px 0}
+.split {display:grid;grid-template-columns:1fr 1fr; gap:4%; align-items:center}
+.split>div {min-width:0}
+#result .split {align-items:start}
+#result .split>div {border-top:2px solid #55369e}
+.live {gap:10px 12px;margin:14px 0}
+#entry {align-items:end;padding:18px;background:#f6f4fc}
+#entry label {font-weight:600;font-size:.91rem;display:grid;gap:4px}
+input[type=number] {width:6.2em;border:1px solid #a596c9; border-radius:3px; padding:4px 9px;cursor:text}
+input[type=range] {width:min(215px,100%)}
+button {font-weight:600;font-size:.94rem}
+main.frame #switch,main.frame #entry button,main.frame button[aria-pressed=true] {background:#55369e;color:white}
+main.frame #switch:hover,main.frame #entry button:hover,main.frame button[aria-pressed=true]:hover {background:#36236b}
+table {width:100%;max-width:795px;border-collapse:collapse; font-variant-numeric:tabular-nums; margin:18px 0}
+th,td {text-align:left;padding:10px 14px;border-bottom:1px solid #d9d3e6}
+th {font-size:.91rem;border-block:1px solid #84769e}
+th:last-child,td:last-child {text-align:right}
+.keep {background:#eae5fa;font-weight:650}
+#error {color:#8a365c}
+summary {cursor:pointer;font-weight:600}
+details {border-block:1px solid #d9d3e6;margin:1.6rem 0;padding:1.2rem 0}
+@media(max-width:760px){
+ .split {grid-template-columns:1fr;gap:0}
+ th,td {padding:7px 4px;font-size:.84rem}
+ #counts td:last-child {max-width:94px}
+ .summary {font-size:1.08rem;padding:13px}
+ .cap {font-size:1.36rem}
+ #entry {padding:12px}
+ .live button {font-size:.89rem}
+ #dots,#bandsPlot,#bounds {padding:4px 0}
+}
+@media print {
+ @page {margin:16mm}
+ body {font-size:10pt;color:#231f36}
+ header,.rail,.live,.paths-in,.skip {display:none!important}
+ main>section {break-before:page;padding:0}
+ main>section:first-child {break-before:auto}
+ table,.summary,.split,svg {break-inside:avoid}
+ .first-instrument {padding:8px}
+ .first-instrument svg,#dots svg,#bandsPlot svg {max-height:49mm}
+ #map svg {max-height:57mm}
+ th,td {padding:4px 6px}
+ h1,h2 {font-size:19pt}
+ h3 {margin-top:12pt}
+ p {max-width:none; margin:6pt 0}
+}

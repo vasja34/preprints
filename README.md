@@ -7,11 +7,11 @@
 
 [Search the archive](https://vasja34.github.io/preprints/) · [Download Zenodo links and DOIs (CSV)](https://vasja34.github.io/preprints/zenodo.csv) · [Publishing guide](publishing/README.md)
 
-**47 preprints** · [Pure mathematics (38)](#pure-mathematics) · [Mathematical physics (5)](#mathematical-physics) · [Splitting and Observation (4)](#splitting-and-observation) · [Selected results](#selected-results) · [Reproducibility](#research-materials-and-reproducibility)
+**50 preprints** · [Pure mathematics (38)](#pure-mathematics) · [Mathematical physics (5)](#mathematical-physics) · [Splitting and Observation (6)](#splitting-and-observation) · [Mathematical biology (1)](#mathematical-biology) · [Selected results](#selected-results) · [Reproducibility](#research-materials-and-reproducibility)
 
 ## Research overview
 
-The preprints in pure mathematics, mathematical physics and the Splitting and Observation series share a question. **Which features of a mathematical object can we recover from the observations available to us?**
+The preprints in pure mathematics, mathematical physics, mathematical biology and the Splitting and Observation series share a question. **Which features of a mathematical object can we recover from the observations available to us?**
 
 A central research direction investigates numerical absolute shtukas and their internal arithmetic geometries: how rational, local, and special-fibre structures interact, which observations determine their marked submodule systems, and which information remains inaccessible. Related investigations establish sharp measurement bounds in symplectic tomography, exact harmonic reconstruction of arithmetic objects, and optimal asymptotic costs in quantum information theory.
 
@@ -25,7 +25,7 @@ Select a title for the abstract, keywords and downloadable BibTeX. Each article 
 
 Both PDFs end with two full, clickable URLs after **References**. **GitHub** opens the project folder. **Website** opens the article page.
 
-The [online archive](https://vasja34.github.io/preprints/#archive) includes 47 interactive dashboards, one for each preprint. To try an experiment, select the **Interactive Dashboard** button in the catalogue or on the article page. Try [Best Coupling](https://vasja34.github.io/preprints/math-pure/common-factors/dashboard.html) to see how moving a threshold changes the result.
+The [online archive](https://vasja34.github.io/preprints/#archive) includes 50 interactive dashboards, one for each preprint. To try an experiment, select the **Interactive Dashboard** button in the catalogue or on the article page. Try [Best Coupling](https://vasja34.github.io/preprints/math-pure/common-factors/dashboard.html) to see how moving a threshold changes the result.
 
 On desktop, selecting a paper, companion or dashboard from the archive reuses one reader tab and keeps your search and scroll position. Use Ctrl+Click or Cmd+Click to compare papers in separate tabs.
 
@@ -114,7 +114,11 @@ The second paper asks when a shared observation can hide a difference. In the [o
 
 The third paper turns [a walk on a grid](https://vasja34.github.io/preprints/math-SO/arithmetic-laws/dashboard.html#first-reading) into a multiplication rule. The fourth starts with [two trays of eleven tickets](https://vasja34.github.io/preprints/math-SO/emergence-of-constants/dashboard.html#first-reading). With one shared budget, one tray allows 53 ordered pairs and the other allows 33. Follow [seven experiments](https://vasja34.github.io/preprints/math-SO/emergence-of-constants/dashboard.html#birth) from simple trades and turns to the emergence of familiar constants.
 
-Each **Companion + Guide** opens with a one-page illustrated introduction. The original companion follows with its page numbers unchanged.
+The fifth paper asks [which scale received a budget of two](https://vasja34.github.io/preprints/math-SO/growth-and-matching/dashboard.html#question). The same lists of scales, lengths and budgets can support two different assignments. In one, the observations force a growth law. In the other, a counterexample passes the same tests.
+
+The sixth paper asks whether a system admits a quarter turn. [Try choosing one rule for two arrows](https://vasja34.github.io/preprints/math-SO/hidden-laws/dashboard.html#question). Two systems can agree on every possible output for each input separately, yet only one has a single operation that turns both arrows as required.
+
+For papers I–IV, **Companion + Guide** opens with a one-page illustrated introduction. The original companion follows with its page numbers unchanged.
 
 | Preprint | Primary Subject | PDFs | Reproducibility | Archive |
 |---|---|---|---|---|
@@ -122,6 +126,16 @@ Each **Companion + Guide** opens with a one-page illustrated introduction. The o
 | [Splitting and Observation: The Rules of Splitting, Observation and Counting](https://vasja34.github.io/preprints/math-SO/rules-of-observation/) | [math.RA](https://vasja34.github.io/preprints/?subject=math.RA#archive "Rings and Algebras")<br>[MSC 20M14](math-SO/rules-of-observation/#subject-classification) | [Paper](math-SO/rules-of-observation/rules-of-observation.pdf) · [Companion](math-SO/rules-of-observation/rules-of-observation-companion.pdf) · [Companion + Guide](math-SO/rules-of-observation/visualizations/companion-with-guide.pdf) | [Project](math-SO/rules-of-observation/) · [Lean](math-SO/rules-of-observation/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25793604) |
 | [Splitting and Observation: Arithmetic Laws Carried by the Same Splitting Rules](https://vasja34.github.io/preprints/math-SO/arithmetic-laws/) | [math.RA](https://vasja34.github.io/preprints/?subject=math.RA#archive "Rings and Algebras")<br>[MSC 16S50](math-SO/arithmetic-laws/#subject-classification) | [Paper](math-SO/arithmetic-laws/arithmetic-laws.pdf) · [Companion](math-SO/arithmetic-laws/arithmetic-laws-companion.pdf) · [Companion + Guide](math-SO/arithmetic-laws/visualizations/companion-with-guide.pdf) | [Project](math-SO/arithmetic-laws/) · [Lean](math-SO/arithmetic-laws/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25794293) |
 | [Splitting and Observation: The Emergence of 0, +1, −1, i, φ, √2, π and e under Compatible Observations](https://vasja34.github.io/preprints/math-SO/emergence-of-constants/) | [math.NT](https://vasja34.github.io/preprints/?subject=math.NT#archive "Number Theory")<br>[MSC 11H06](math-SO/emergence-of-constants/#subject-classification) | [Paper](math-SO/emergence-of-constants/emergence-of-constants.pdf) · [Companion](math-SO/emergence-of-constants/emergence-of-constants-companion.pdf) · [Companion + Guide](math-SO/emergence-of-constants/visualizations/companion-with-guide.pdf) | [Project](math-SO/emergence-of-constants/) · [Lean](math-SO/emergence-of-constants/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25799421) |
+| [Splitting and Observation: The Same Scales, Lengths and Budgets Can Reveal or Hide a Growth Law](https://vasja34.github.io/preprints/math-SO/growth-and-matching/) | [math.CA](https://vasja34.github.io/preprints/?subject=math.CA#archive "Classical Analysis and ODEs")<br>[MSC 26A12](math-SO/growth-and-matching/#subject-classification) | [Paper](math-SO/growth-and-matching/growth-and-matching.pdf) · [Companion](math-SO/growth-and-matching/growth-and-matching-companion.pdf) | [Project](math-SO/growth-and-matching/) · [Lean](math-SO/growth-and-matching/src/lean/results.csv) | — |
+| [Splitting and Observation: A Quarter Turn Can Hide from Every Single-Input Test](https://vasja34.github.io/preprints/math-SO/hidden-laws/) | [math.RA](https://vasja34.github.io/preprints/?subject=math.RA#archive "Rings and Algebras")<br>[MSC 16S50](math-SO/hidden-laws/#subject-classification) | [Paper](math-SO/hidden-laws/hidden-laws.pdf) · [Companion](math-SO/hidden-laws/hidden-laws-companion.pdf) | [Project](math-SO/hidden-laws/) · [Lean](math-SO/hidden-laws/src/lean/results.csv) | — |
+
+### Mathematical biology
+
+Two of four cells show a dot. Two show a stroke. How many show both? In [the opening experiment](https://vasja34.github.io/preprints/math-biology/observed-together/dashboard.html#question), move the marks while keeping both totals fixed. Zero, one and two are all possible. The first biology paper asks which observations must stay paired to recover what happened in the same cell. The counts in this example are hypothetical.
+
+| Preprint | Primary Subject | PDFs | Reproducibility | Archive |
+|---|---|---|---|---|
+| [What Must Be Observed Together? A Foundation for Splitting and Observation in Biology](https://vasja34.github.io/preprints/math-biology/observed-together/) | [math.CO](https://vasja34.github.io/preprints/?subject=math.CO#archive "Combinatorics")<br>[MSC 05C50](math-biology/observed-together/#subject-classification) | [Paper](math-biology/observed-together/observed-together.pdf) · [Companion](math-biology/observed-together/observed-together-companion.pdf) | [Project](math-biology/observed-together/) · [Lean](math-biology/observed-together/src/lean/results.csv) | — |
 
 ## Selected results
 
@@ -246,8 +260,8 @@ Quick mode does not certify the Lean proofs. Formal verification concerns the el
 |---|---|
 | [Pure mathematics](math-pure/) | 38 preprints |
 | [Mathematical physics](math-physics/) | 5 preprints |
-| [Splitting and Observation](math-SO/) | 4 preprints |
-| [Mathematical biology](math-biology/) | Reserved for future work |
+| [Splitting and Observation](math-SO/) | 6 preprints |
+| [Mathematical biology](math-biology/) | 1 preprint |
 | [Mathematical chemistry](math-chemistry/) | Reserved for future work |
 
 The [Pages workflow](.github/workflows/pages.yml) rebuilds the [website](publishing/) on each push to `main`. It checks the catalogue, article metadata and downloadable files before deployment. The [publishing guide](publishing/README.md) explains how to add a paper, run the [Zenodo release workflow](publishing/ZENODO.md#default-release-workflow) and preview the site locally.

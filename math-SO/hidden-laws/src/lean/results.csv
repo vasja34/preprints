@@ -1,0 +1,18 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Section 3,2,Every allowed map sends each tuple in the subgroup back into it,Hidden.stable,definition,src/lean/Hidden/Observer.lean,8,Hidden
+Theorem 3.1,3,A single common operation for every slot of each given tuple,Hidden.matching,theorem,src/lean/Hidden/Observer.lean,12,Hidden
+Section 4,3,The inverse image of the four-element field modulo two,Hidden.allowed,definition,src/lean/Hidden/Plane.lean,10,Hidden
+Section 4,3,Two rows acting on an integral column,Hidden.applyRows,definition,src/lean/Hidden/Plane.lean,14,Hidden
+Theorem 4.1,3,Correct both parity defects using rows perpendicular to a primitive input,Hidden.correct,theorem,src/lean/Hidden/Plane.lean,17,Hidden
+Theorem 4.1,3,Every single integral input admits an allowed substitute for any matrix,Hidden.substitute,theorem,src/lean/Hidden/Plane.lean,23,Hidden
+Theorem 4.1,3,The four entries required of a square equal to negative identity,Hidden.turn,definition,src/lean/Hidden/Plane.lean,59,Hidden
+Theorem 4.1,3,The unrestricted plane admits an integral quarter turn,Hidden.positive,theorem,src/lean/Hidden/Plane.lean,63,Hidden
+Theorem 4.1,3,A quarter turn can never satisfy the two binary field constraints,Hidden.negative,theorem,src/lean/Hidden/Plane.lean,66,Hidden
+Section 4,3,A stationary correction lifts every even action,Hidden.even_lift,theorem,src/lean/Hidden/Lift.lean,10,Hidden
+Section 4,3,Evenness of the action commutator after precomposition by the quotient map,Hidden.transfer,theorem,src/lean/Hidden/Lift.lean,19,Hidden
+Section 4,3,Commutation and projection after the exact division by two,Hidden.signed_lift,theorem,src/lean/Hidden/Lift.lean,44,Hidden
+Section 4,3,One column can be fixed by the identity,Hidden.east,theorem,src/lean/Hidden/Example.lean,6,Hidden.All
+Section 4,3,The other column can be erased by the zero action,Hidden.north,theorem,src/lean/Hidden/Example.lean,10,Hidden.All
+Section 4,3,The joint projection is impossible in the restricted ring,Hidden.obstruction,theorem,src/lean/Hidden/Example.lean,14,Hidden.All
+Section 4,3,Reading a common pair of outputs retrieves all four entries,Hidden.columns,theorem,src/lean/Hidden/Example.lean,21,Hidden.All
+Section 4,3,Three integer outputs giving a three-cycle after reduction modulo two,Hidden.three_cycle,theorem,src/lean/Hidden/Example.lean,26,Hidden.All

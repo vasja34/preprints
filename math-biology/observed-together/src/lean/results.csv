@@ -1,0 +1,94 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Theorem 3.1,3,Nonnegative integer counts for the three other cell states,Joint.Feasible,definition,src/lean/Joint/Cells.lean,7,Joint
+Theorem 3.1,3,Exactly the attainable overlap counts,Joint.interval,theorem,src/lean/Joint/Cells.lean,11,Joint
+Theorem 3.1,3,Adding a same-cell intersection forces all remaining counts,Joint.fill,theorem,src/lean/Joint/Cells.lean,20,Joint
+Theorem 3.1,3,"A weighted target for the ordered states both, first, second, neither",Joint.score,definition,src/lean/Joint/Cells.lean,24,Joint
+Theorem 3.1,3,Which scores still agree when the overlap changes,Joint.contrast,theorem,src/lean/Joint/Cells.lean,27,Joint
+Section 1,1,The number of mixed cells follows once the overlap is retained,Joint.mixed,theorem,src/lean/Joint/Cells.lean,34,Joint
+Section 1,1,The opening interval and a changed observation,Joint.opening,theorem,src/lean/Joint/Cells.lean,38,Joint
+Theorem 4.1,4,A target descends to the set of actually observed records,Joint.factor,theorem,src/lean/Joint/Cells.lean,45,Joint
+Theorem 5.1,6,Equality after every indexed action,Joint.Complete,definition,src/lean/Joint/Cells.lean,57,Joint
+Theorem 5.1,6,Complete agreement refines the current comparison,Joint.current,theorem,src/lean/Joint/Cells.lean,61,Joint
+Theorem 5.1,6,Stability under an additional common change,Joint.stable,theorem,src/lean/Joint/Cells.lean,66,Joint
+Theorem 5.1,6,Every stable refinement is included in complete agreement,Joint.maximal,theorem,src/lean/Joint/Cells.lean,73,Joint
+Section 5,5,The net displacement gives a representation of the signed trades,Joint.trades,theorem,src/lean/Joint/Cells.lean,79,Joint
+Section 5,5,Every start is attained on a three-position display,Joint.starts,theorem,src/lean/Joint/Cells.lean,84,Joint
+Section 4,4,A population uses only the stated input addresses,Joint.Lives,definition,src/lean/Joint/Peeling.lean,7,Joint
+Section 4,4,One histogram as a function of the output label,Joint.hist,definition,src/lean/Joint/Peeling.lean,10,Joint
+Section 5,5,Totals of edge weights in each bin,Joint.totals,definition,src/lean/Joint/Peeling.lean,13,Joint
+Section 5,5,Changing the edge order preserves each total,Joint.reorder,theorem,src/lean/Joint/Peeling.lean,17,Joint
+Section 5,5,A point mass contributes once per occurrence in the address list,Joint.unit_sum,theorem,src/lean/Joint/Peeling.lean,23,Joint
+Section 5,5,Counting a list and adding input multiplicities agree,Joint.bin_formula,theorem,src/lean/Joint/Peeling.lean,36,Joint
+Section 6,7,A public check for one remaining input at a label,Joint.leaf,definition,src/lean/Joint/Peeling.lean,54,Joint
+Section 6,7,A list checked in deletion order on two tagged sides,Joint.peels,definition,src/lean/Joint/Peeling.lean,58,Joint
+Section 6,7,Deduct one assigned weight at the chosen endpoint,Joint.spend,definition,src/lean/Joint/Peeling.lean,63,Joint
+Section 6,7,Candidate counts before the compulsory final check,Joint.solve,definition,src/lean/Joint/Peeling.lean,66,Joint
+Theorem 7.1,7,A leaf fixes its input multiplicity,Joint.forced,theorem,src/lean/Joint/Peeling.lean,73,Joint
+Theorem 7.1,7,Subtraction agrees with removal on realizable input,Joint.residual,theorem,src/lean/Joint/Peeling.lean,85,Joint
+Theorem 7.1,7,Recovery of every weight on a certified list,Joint.recover,theorem,src/lean/Joint/Peeling.lean,91,Joint
+Theorem 7.1,7,A certificate covers all addresses and passes the leaf check,Joint.Cert,definition,src/lean/Joint/Peeling.lean,111,Joint
+Theorem 7.1,7,The two released histograms determine the population with multiplicity,Joint.separate,theorem,src/lean/Joint/Peeling.lean,115,Joint
+Section 3,3,Add the counts of disjoint sample parts,Joint.pool,theorem,src/lean/Joint/Peeling.lean,134,Joint
+Section 3,3,A change of listing preserves every histogram,Joint.exchange,theorem,src/lean/Joint/Peeling.lean,139,Joint
+Theorem 7.1,7,Exact re-encoding accepts precisely realizable endpoint pairs,Joint.validate,theorem,src/lean/Joint/Peeling.lean,143,Joint
+Section 4,4,Cyclic shift of the three base-four digits,Joint.rotate,definition,src/lean/Joint/Queries.lean,6,Joint
+Section 4,4,The table is packed in base 32 with address zero at the low end,Joint.ask,definition,src/lean/Joint/Queries.lean,10,Joint
+Section 4,4,A joint lookup keeps both replies on the same input,Joint.link,definition,src/lean/Joint/Queries.lean,13,Joint
+Section 4,4,Packing preserves both marks,Joint.unpack,theorem,src/lean/Joint/Queries.lean,16,Joint
+Section 8,8,Asking from a new start is the same as pushing every input forward,Joint.phase,theorem,src/lean/Joint/Queries.lean,23,Joint
+Section 8,8,Both components change together under a population shift,Joint.pair_phase,theorem,src/lean/Joint/Queries.lean,32,Joint
+Section 4,4,All three labelled single histograms,Joint.EqualSingles,definition,src/lean/Joint/Queries.lean,38,Joint
+Section 4,4,A fixed set of additional paired observations,Joint.Tie,definition,src/lean/Joint/Queries.lean,42,Joint
+Section 4,4,Uniform recovery for any two permitted populations,Joint.Ident,definition,src/lean/Joint/Queries.lean,46,Joint
+Section 4,4,The three single histograms repeat with period three,Joint.repeat_ask,theorem,src/lean/Joint/Queries.lean,50,Joint
+Section 4,4,There are just three ways of keeping an ordered pair,Joint.repeat_pair,theorem,src/lean/Joint/Queries.lean,55,Joint
+Section 7,7,One retained pair and its complementary single suffice on a checked order,Joint.one,theorem,src/lean/Joint/Queries.lean,61,Joint
+Section 7,7,Any design containing the checked consecutive pairs suffices,Joint.two,theorem,src/lean/Joint/Queries.lean,67,Joint
+Section 7,7,A finite obstruction uses projected lists with all multiplicities,Joint.conflict,definition,src/lean/Joint/Queries.lean,75,Joint
+Section 7,7,Translating an explicit exchange into failure of uniform identification,Joint.obstruction,theorem,src/lean/Joint/Queries.lean,81,Joint
+Section 8,8,Histogram equality is preserved by any relabelling,Joint.project,theorem,src/lean/Joint/Shift.lean,6,Joint
+Section 8,8,A retained pair also determines the two singles,Joint.projections,theorem,src/lean/Joint/Shift.lean,14,Joint
+Section 8,8,Applying one common turn to every copy,Joint.turn,definition,src/lean/Joint/Shift.lean,22,Joint
+Section 8,8,The single histograms after a change of start,Joint.single_turn,theorem,src/lean/Joint/Shift.lean,25,Joint
+Section 8,8,The paired histograms after a change of start,Joint.joint_turn,theorem,src/lean/Joint/Shift.lean,34,Joint
+Theorem 8.1,8,No common turn can refine an equality of all single histograms,Joint.persistent,theorem,src/lean/Joint/Shift.lean,43,Joint
+Theorem 8.1,8,One pair at two successive starts resolves the original population,Joint.together,theorem,src/lean/Joint/Shift.lean,49,Joint
+Theorem 7.2,8,Adding panels cannot destroy identifiability,Joint.retain,theorem,src/lean/Joint/Shift.lean,62,Joint
+Theorem 7.2,8,A successful pair design for populations separates individual triplets,Joint.individual,theorem,src/lean/Joint/Shift.lean,68,Joint
+Theorem 7.2,8,"NCBI table 1, lower and upper certificates for every minimal choice",Joint.table1,theorem,src/lean/Joint/Catalogue.lean,9,Joint.All
+Theorem 7.2,8,"NCBI table 2, lower and upper certificates for every minimal choice",Joint.table2,theorem,src/lean/Joint/Catalogue.lean,20,Joint.All
+Theorem 7.2,8,"NCBI table 3, lower and upper certificates for every minimal choice",Joint.table3,theorem,src/lean/Joint/Catalogue.lean,31,Joint.All
+Theorem 7.2,8,"NCBI table 4, lower and upper certificates for every minimal choice",Joint.table4,theorem,src/lean/Joint/Catalogue.lean,42,Joint.All
+Theorem 7.2,8,"NCBI table 5, lower and upper certificates for every minimal choice",Joint.table5,theorem,src/lean/Joint/Catalogue.lean,53,Joint.All
+Theorem 7.2,8,"NCBI table 6, lower and upper certificates for every minimal choice",Joint.table6,theorem,src/lean/Joint/Catalogue.lean,64,Joint.All
+Theorem 7.2,8,"NCBI table 9, lower and upper certificates for every minimal choice",Joint.table9,theorem,src/lean/Joint/Catalogue.lean,78,Joint.All
+Theorem 7.2,8,"NCBI table 10, lower and upper certificates for every minimal choice",Joint.table10,theorem,src/lean/Joint/Catalogue.lean,89,Joint.All
+Theorem 7.2,8,"NCBI table 11, lower and upper certificates for every minimal choice",Joint.table11,theorem,src/lean/Joint/Catalogue.lean,100,Joint.All
+Theorem 7.2,8,"NCBI table 12, lower and upper certificates for every minimal choice",Joint.table12,theorem,src/lean/Joint/Catalogue.lean,111,Joint.All
+Theorem 7.2,8,"NCBI table 13, lower and upper certificates for every minimal choice",Joint.table13,theorem,src/lean/Joint/Catalogue.lean,122,Joint.All
+Theorem 7.2,8,"NCBI table 14, lower and upper certificates for every minimal choice",Joint.table14,theorem,src/lean/Joint/Catalogue.lean,133,Joint.All
+Theorem 7.2,8,"NCBI table 15, lower and upper certificates for every minimal choice",Joint.table15,theorem,src/lean/Joint/Catalogue.lean,144,Joint.All
+Theorem 7.2,8,"NCBI table 16, lower and upper certificates for every minimal choice",Joint.table16,theorem,src/lean/Joint/Catalogue.lean,158,Joint.All
+Theorem 7.2,8,"NCBI table 21, lower and upper certificates for every minimal choice",Joint.table21,theorem,src/lean/Joint/Catalogue.lean,169,Joint.All
+Theorem 7.2,8,"NCBI table 22, lower and upper certificates for every minimal choice",Joint.table22,theorem,src/lean/Joint/Catalogue.lean,180,Joint.All
+Theorem 7.2,8,"NCBI table 23, lower and upper certificates for every minimal choice",Joint.table23,theorem,src/lean/Joint/Catalogue.lean,191,Joint.All
+Theorem 7.2,8,"NCBI table 24, lower and upper certificates for every minimal choice",Joint.table24,theorem,src/lean/Joint/Catalogue.lean,202,Joint.All
+Theorem 7.2,8,"NCBI table 25, lower and upper certificates for every minimal choice",Joint.table25,theorem,src/lean/Joint/Catalogue.lean,213,Joint.All
+Theorem 7.2,8,"NCBI table 26, lower and upper certificates for every minimal choice",Joint.table26,theorem,src/lean/Joint/Catalogue.lean,224,Joint.All
+Theorem 7.2,8,"NCBI table 27, lower and upper certificates for every minimal choice",Joint.table27,theorem,src/lean/Joint/Catalogue.lean,235,Joint.All
+Theorem 7.2,8,"NCBI table 28, lower and upper certificates for every minimal choice",Joint.table28,theorem,src/lean/Joint/Catalogue.lean,249,Joint.All
+Theorem 7.2,8,"NCBI table 29, lower and upper certificates for every minimal choice",Joint.table29,theorem,src/lean/Joint/Catalogue.lean,263,Joint.All
+Theorem 7.2,8,"NCBI table 30, lower and upper certificates for every minimal choice",Joint.table30,theorem,src/lean/Joint/Catalogue.lean,274,Joint.All
+Theorem 7.2,8,"NCBI table 31, lower and upper certificates for every minimal choice",Joint.table31,theorem,src/lean/Joint/Catalogue.lean,285,Joint.All
+Theorem 7.2,8,"NCBI table 32, lower and upper certificates for every minimal choice",Joint.table32,theorem,src/lean/Joint/Catalogue.lean,296,Joint.All
+Theorem 7.2,8,"NCBI table 33, lower and upper certificates for every minimal choice",Joint.table33,theorem,src/lean/Joint/Catalogue.lean,307,Joint.All
+Section 10,9,Base-32 digits of the standard printed function,Joint.standard,definition,src/lean/Joint/Worked.lean,6,Joint.All
+Section 3,3,The replies at the three starts in order,Joint.history,definition,src/lean/Joint/Worked.lean,9,Joint.All
+Section 3,3,TTA and CTA stay together for two readings and split at the third,Joint.synonyms,theorem,src/lean/Joint/Worked.lean,12,Joint.All
+Section 10,9,All answer triples used by the six positive addresses,Joint.six,theorem,src/lean/Joint/Worked.lean,16,Joint.All
+Section 10,9,The only possible inputs at the three observed pair labels,Joint.support,theorem,src/lean/Joint/Worked.lean,20,Joint.All
+Section 10,9,Shared marginal fixes both unresolved contributions,Joint.shared,theorem,src/lean/Joint/Worked.lean,25,Joint.All
+Section 10,9,Changing the third-reply totals exchanges the two LY weights,Joint.changed,theorem,src/lean/Joint/Worked.lean,32,Joint.All
+Section 10,9,Equal grand totals do not make four copies fit in a group of three,Joint.impossible,theorem,src/lean/Joint/Worked.lean,39,Joint.All
+Section 3,3,Changing the association of bases while keeping the two site counts,Joint.haplotypes,theorem,src/lean/Joint/Worked.lean,42,Joint.All
+Theorem 8.1,8,Each of the two four-copy populations is stationary,Joint.stationary,theorem,src/lean/Joint/Worked.lean,49,Joint.All

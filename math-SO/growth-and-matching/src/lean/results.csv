@@ -1,0 +1,21 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Theorem 5.1,3,Length bag for independent scale and length factors,Matching.lengths,theorem,src/lean/Matching/Trade.lean,8,Matching
+Theorem 5.1,3,"Product bag for scales da, db, dc",Matching.products,theorem,src/lean/Matching/Trade.lean,13,Matching
+Theorem 5.1,3,Every selected length changes,Matching.changed,theorem,src/lean/Matching/Trade.lean,20,Matching
+Theorem 5.1,3,Swapping two lengths forces equality,Matching.pair,theorem,src/lean/Matching/Trade.lean,26,Matching
+Theorem 5.1,3,Cross-products imply rational proportionality,Matching.common_factor,theorem,src/lean/Matching/Trade.lean,34,Matching
+Theorem 3.1,3,Local window bound from the last changed row and padding,Matching.interval,theorem,src/lean/Matching/Trade.lean,49,Matching
+Equation 6.1,6,Signed discrepancy on a matched row,Matching.residual,definition,src/lean/Matching/Transfer.lean,8,Matching
+Theorem 7.1,6,Cancellation at the same count even at a jump,Matching.cancel,theorem,src/lean/Matching/Transfer.lean,11,Matching
+Theorem 7.1,6,A vanishing displacement transfers a matched residual,Matching.shift,theorem,src/lean/Matching/Transfer.lean,17,Matching
+Theorem 7.1,6,A zero limit survives bijective reindexing,Matching.reindex,theorem,src/lean/Matching/Transfer.lean,35,Matching
+Theorem 7.1,6,Universal implication for a family of alphabets,Matching.identifies,definition,src/lean/Matching/Transfer.lean,47,Matching
+Theorem 7.1,6,Pointwise equivalence transfers universal recovery,Matching.transport,theorem,src/lean/Matching/Transfer.lean,50,Matching
+Theorem 3.1,3,One bad alphabet refutes identification,Matching.failure,theorem,src/lean/Matching/Transfer.lean,54,Matching
+Equation 10.1,12,One-sided bracketing without continuity of the count,Matching.bracket,theorem,src/lean/Matching/Transfer.lean,58,Matching
+Equation 10.2,12,Pinning a point between two comparison levels,Matching.pin,theorem,src/lean/Matching/Transfer.lean,67,Matching
+Equation 10.2,12,Two pins and an adjacent input compare the levels,Matching.adjacent,theorem,src/lean/Matching/Transfer.lean,78,Matching
+Section 13,14,Budgets in the first assignment,Matching.first,theorem,src/lean/Matching/Example.lean,6,Matching.All
+Section 13,14,Budgets in the second assignment,Matching.second,theorem,src/lean/Matching/Example.lean,9,Matching.All
+Section 13,14,All four binary pairs fit budget two,Matching.affordable,theorem,src/lean/Matching/Example.lean,12,Matching.All
+Section 13,14,A tag separating the middle row distinguishes reports,Matching.separated,theorem,src/lean/Matching/Example.lean,17,Matching.All

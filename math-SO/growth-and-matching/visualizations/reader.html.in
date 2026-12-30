@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Three Lists and a Missing Link · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg xmlns="http://www.w3.org/2000/svg" width="39" height="39" viewBox="0 0 40 40" aria-hidden="true" fill="none"><path d="M33.6 9.8a17 17 0 1 0 0 20.4M3 20h4c9 0 10-10.2 21-10.2h5.6M7 20c9 0 10 10.2 21 10.2h5.6" stroke="#55369e" stroke-width="2.25" stroke-linecap="round"/><circle cx="24" cy="20" r="4.25" fill="#55369e"/><g fill="#8a365c"><circle cx="33.6" cy="9.8" r="3.35"/><circle cx="33.6" cy="30.2" r="3.35"/></g></svg><b>Splitting and Observation</b> <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="growth-and-matching-companion.pdf">Companion <span>PDF</span></a>
+   <a href="growth-and-matching.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Lost links"><span aria-hidden="true">01</span><b>Lost links</b></a>
+ <a href="#orders" title="All six orders"><span aria-hidden="true">02</span><b>All six orders</b></a>
+ <a href="#shop" title="One budget"><span aria-hidden="true">03</span><b>One budget</b></a>
+ <a href="#bracket" title="Enclose a reading"><span aria-hidden="true">04</span><b>Enclose a reading</b></a>
+ <a href="#rare" title="Rare changes"><span aria-hidden="true">05</span><b>Rare changes</b></a>
+ <a href="#samples" title="Crowded scales"><span aria-hidden="true">06</span><b>Crowded scales</b></a>
+ <a href="#result" title="Growth law"><span aria-hidden="true">07</span><b>Growth law</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">Growth and matching · A three-row puzzle</p>
+   <h1 id="title">Who received budget two?</h1>
+   <p class="standfirst">Three scales, three lengths, three budgets. Each scale times its assigned length makes a budget. Someone sorted the lists separately. Can you put the rows back?</p>
+   <p id="prompt" class="guide-note">Mark the middle scale and the smallest budget with squares. On the first page 1 × 2 gives 2. Can you join the squares and still keep all three lists? Predict the other two products before switching.</p>
+   <div class="paths-in"><a href="#orders">Try your own scales</a><a href="#bracket">See the hard step</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Link the same three lists">
+   <p class="cap" id="pageName">First assignment</p>
+   <div id="map"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 218" role="img" aria-label="First assignment. Budget two comes from scale one. One link agrees."><g font-family="system-ui,sans-serif" text-anchor="middle" fill="#231f36" font-size="16"><text x="42" y="21">Scale</text><text x="180" y="21">Length</text><text x="314" y="21">Budget</text><path d="M60 56 H122 L245 56 H295" fill="none" stroke="#8a365c" stroke-dasharray="6 5" stroke-width="2.8"/><path d="M60 120 H122 L245 184 H295" fill="none" stroke="#8a365c" stroke-dasharray="6 5" stroke-width="2.8"/><path d="M60 184 H122 L245 120 H295" fill="none" stroke="#55369e" stroke-width="2.8"/><circle cx="42" cy="56" r="18" fill="white" stroke="#55369e" stroke-width="2"/><text x="42" y="62">1</text><rect x="296" y="38" width="36" height="36" rx="3" fill="#f8e8ef" stroke="#8a365c" stroke-width="2"/><text x="314" y="62">2</text><rect x="75" y="43" width="42" height="26" fill="#f6f4fc"/><text x="96" y="61">× 2</text><rect x="24" y="102" width="36" height="36" rx="3" fill="#f8e8ef" stroke="#8a365c" stroke-width="2"/><text x="42" y="126">2</text><circle cx="314" cy="120" r="18" fill="white" stroke="#55369e" stroke-width="2"/><text x="314" y="126">3</text><rect x="75" y="107" width="42" height="26" fill="#f6f4fc"/><text x="96" y="125">× 3</text><circle cx="42" cy="184" r="18" fill="white" stroke="#55369e" stroke-width="2"/><text x="42" y="190">3</text><circle cx="314" cy="184" r="18" fill="white" stroke="#55369e" stroke-width="2"/><text x="314" y="190">6</text><rect x="75" y="171" width="42" height="26" fill="#f6f4fc"/><text x="96" y="189">× 1</text></g></svg></div>
+   <p id="answer" class="metric" aria-live="polite">1 of 3 agree. Scale 1 receives budget 2.</p>
+   <div class="live"><button type="button" id="switch">Switch assignment</button><button type="button" id="reset">Reset all</button></div>
+   <p class="micro">Solid lines join like shapes. Dashed lines join unlike shapes. Multipliers beside the scales give the assigned lengths.</p>
+  </div>
+ </div>
+ <div class="summary" id="lists">Scales 1, 2, 3 &nbsp; · &nbsp; Lengths 1, 2, 3 &nbsp; · &nbsp; Budgets 2, 3, 6</div>
+ <h3>The puzzle by hand</h3>
+ <p>At scales 1, 2, 3 the first length order 2, 3, 1 gives products 2, 6, 3. The second order 3, 1, 2 gives 3, 2, 6. Budget 2 moves to scale 2. Now all three shapes agree. The marks are a game. The paper asks whether a growth law can be inferred from two measurements. A single switch cannot change a limit. Infinitely many well-placed switches can.</p>
+</section>
+<section id="orders" tabindex="-1">
+ <p class="kicker">02 · Reconstruct a report</p><h2>Try every assignment</h2>
+ <p>Choose three increasing whole numbers from 1 to 12. The experiment uses them as the length list. Multiply all three by the same factor to get the scales. The target budgets are the three pair products times that factor. A useful second trial is 2, 4, 5 with factor 2. Predict which scale will receive 16.</p>
+ <form id="entry" class="live" novalidate>
+ <label>First <input id="a" type="number" min="1" max="10" step="1" value="1" required></label>
+ <label>Middle <input id="b" type="number" min="2" max="11" step="1" value="2" required></label>
+ <label>Last <input id="c" type="number" min="3" max="12" step="1" value="3" required></label>
+ <label>Scale factor <input id="d" type="number" min="1" max="4" step="1" value="1" required></label>
+ <button type="submit">Apply numbers</button>
+ </form>
+ <p id="error" role="alert"></p>
+ <div class="live"><button type="button" id="tag" aria-pressed="false">Tag middle scale</button><button type="button" id="bad" aria-pressed="false">Add 1 to reported maximum</button><button type="button" id="again">Switch assignment</button></div>
+ <p id="query">Compare with the reported budgets 2, 3, 6. No separate tag.</p>
+ <table aria-label="All six assignments"><thead><tr><th>Length order</th><th>Products in order</th><th>Sorted</th><th>Test</th></tr></thead>
+ <tbody id="trials">
+ <tr><td>1, 2, 3</td><td>1, 4, 9</td><td>1, 4, 9</td><td>Reject</td></tr>
+ <tr><td>1, 3, 2</td><td>1, 6, 6</td><td>1, 6, 6</td><td>Reject</td></tr>
+ <tr><td>2, 1, 3</td><td>2, 2, 9</td><td>2, 2, 9</td><td>Reject</td></tr>
+ <tr class="keep"><td>2, 3, 1</td><td>2, 6, 3</td><td>2, 3, 6</td><td>Current</td></tr>
+ <tr class="keep"><td>3, 1, 2</td><td>3, 2, 6</td><td>2, 3, 6</td><td>Keep</td></tr>
+ <tr><td>3, 2, 1</td><td>3, 4, 3</td><td>3, 3, 4</td><td>Reject</td></tr>
+ </tbody></table>
+ <p class="metric" id="outcome" aria-live="polite">2 orders fit this report.</p>
+ <p>A tag stores the middle row’s length and budget separately from the remaining two. That single extra fact distinguishes the pages. Changing the reported maximum instead makes this report impossible. It leaves the actual rows above unchanged. An out-of-range input is only a calculator limit.</p>
+</section>
+<section id="shop" tabindex="-1">
+ <p class="kicker">03 · A real count</p><h2>What can one budget buy?</h2>
+ <p>One object is sold at each whole price from zero upwards. Choose one object per numbered envelope. Repeats are allowed. The prices together must stay within the budget. These rows use the actual assignment, even when you deliberately change its report.</p>
+ <table aria-label="Counts under the actual assignment"><thead><tr><th>Scale</th><th>Picks</th><th>Budget</th><th>Affordable lists</th></tr></thead>
+ <tbody id="counts"><tr><td>1</td><td>2</td><td>2</td><td>6</td></tr><tr><td>2</td><td>3</td><td>6</td><td>84</td></tr><tr><td>3</td><td>1</td><td>3</td><td>4</td></tr></tbody></table>
+ <p class="metric" id="purchase">Budget 2 buys 6 lists with 2 picks or 3 with 1 pick.</p>
+ <div class="live"><button type="button" id="swapShop">Switch assignment</button></div>
+ <h3>Count the six yourself</h3>
+ <p>At the starting values, write (0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (2, 0). Reject (1, 2) since it costs three. With one pick at budget two, only 0, 1 and 2 fit. With k picks and budget m, the leftover amount is an extra slot. Placing k dividers among m + k positions gives exactly (m + k choose k) lists.</p>
+ <p>One shop gives two different measured counts. The theorem preserves only the input lists. This particular shop grows regularly, since increasing the allowance from y to 2y changes the count from y + 1 to 2y + 1 at whole y. The ratio tends to two. For every fixed c &gt; 0 the ratio (⌊cy⌋ + 1)/(⌊y⌋ + 1) approaches c as y grows. Doubling is just one check.</p>
+</section>
+<section id="bracket" tabindex="-1">
+ <p class="kicker">04 · The crucial comparison</p><h2>How two readings trap a third</h2>
+ <h3>An elementary example</h3>
+ <p>Imagine a reading that may jump up but can fall at most one unit per step to the right. Both ends read 5. Shrink the distance between them. Could a reading of 5.08 at the midpoint still get back to 5 in time?</p>
+ <div class="live"><label for="gap">Distance between readings</label><input id="gap" type="range" value="20" min="2" max="40" step="2"><button id="shrink" type="button">Try 0.02</button></div>
+ <div class="split"><div id="bounds"><svg viewBox="0 0 400 229" role="img" aria-label="At distance 0.2 the midpoint can range from 4.9 to 5.1.">
+ <polygon points="32,105 32,25 368,105 368,185" fill="#eae5fa" stroke="#55369e" stroke-width="2"/><path d="M32 105H368" stroke="#605678" stroke-dasharray="4 3"/><path d="M200 65V145" stroke="#8a365c" stroke-width="5"/><g font-size="15" text-anchor="middle"><text x="200" y="54">5.10</text><text x="200" y="163">4.90</text><text x="32" y="127">5</text><text x="368" y="95">5</text><text x="200" y="218">Distance 0.20</text></g></svg></div>
+ <div><p id="boundText" aria-live="polite" class="metric">At 0.20 the midpoint can range from 4.90 to 5.10. A reading of 5.08 fits.</p>
+ <p>Start on the left. You cannot fall more than half the gap before reaching the middle. Now work from the right. A reading more than half the gap above 5 would never get back down in time. At 0.02 only 4.99 to 5.01 survives.</p></div></div>
+ <p>The figure stretches each horizontal gap to fit. The vertical segment shows the allowed midpoint values. In the proof the reading is log count minus predicted log growth. Counts only increase, so this adjusted quantity has a bound on how fast it can fall. The calculation here uses growth index one.</p>
+ <h3>Why the first assignment forces agreement</h3>
+ <p>Divide the two readings. Their common count of affordable lists cancels. If both approach e, the ratio approaches one. On the log scale this forces the smoothed reading at each input to agree ever more closely with the adjusted count at its own budget. That is the <a href="growth-and-matching.pdf#page=6">endpoint test</a>.</p>
+ <p>Put the first input of a triple beside the integer just below it. This neighbor keeps its budget in both designs. These nearby inputs have almost equal smoothed readings. On the first page they lead to two different reference levels. Two budgets enclose each target, so both references must lie close together for any shop passing the tests. A chain of such comparisons rules out a persistent wave. On the second page a switch sends both nearby inputs to the low level. The missing comparison lets a wave survive. The <a href="growth-and-matching.pdf#page=12">proof of this step</a> also works at jumps.</p>
+</section>
+
+<section id="rare" tabindex="-1">
+ <p class="kicker">05 · A limit versus an average</p><h2>Rare changes can still matter</h2>
+ <p>Put a two at rows 4, 16, 64, 256 and every later power of four. Put ones elsewhere. Can the average approach one while the terms never settle?</p>
+ <div class="live"><label for="rows">Rows shown</label><input type="range" id="rows" min="4" max="256" step="1" value="64"><button type="button" id="finite" aria-pressed="false">Stop after row 16</button></div>
+ <div id="dots"><svg viewBox="0 0 660 126" role="img" aria-label="64 rows. Twos only at 4, 16 and 64."><g font-size="16" fill="#231f36" text-anchor="middle"><text x="15" y="34">2</text><text x="15" y="87">1</text><circle cx="38.0" cy="81" r="3" fill="#55369e"/><circle cx="47.4" cy="81" r="3" fill="#55369e"/><circle cx="56.79" cy="81" r="3" fill="#55369e"/><path stroke="#8a365c" stroke-dasharray="4 4" d="M66.19 26V92"/><rect fill="#8a365c" x="61.19" y="23" width="10" height="10"/><text x="66.19" y="112">4</text><circle cx="75.59" cy="81" r="3" fill="#55369e"/><circle cx="84.98" cy="81" r="3" fill="#55369e"/><circle cx="94.38" cy="81" r="3" fill="#55369e"/><circle cx="103.78" cy="81" r="3" fill="#55369e"/><circle cx="113.17" cy="81" r="3" fill="#55369e"/><circle cx="122.57" cy="81" r="3" fill="#55369e"/><circle cx="131.97" cy="81" r="3" fill="#55369e"/><circle cx="141.37" cy="81" r="3" fill="#55369e"/><circle cx="150.76" cy="81" r="3" fill="#55369e"/><circle cx="160.16" cy="81" r="3" fill="#55369e"/><circle cx="169.56" cy="81" r="3" fill="#55369e"/><path stroke="#8a365c" stroke-dasharray="4 4" d="M178.95 26V92"/><rect fill="#8a365c" x="173.95" y="23" width="10" height="10"/><text x="178.95" y="112">16</text><circle cx="188.35" cy="81" r="3" fill="#55369e"/><circle cx="197.75" cy="81" r="3" fill="#55369e"/><circle cx="207.14" cy="81" r="3" fill="#55369e"/><circle cx="216.54" cy="81" r="3" fill="#55369e"/><circle cx="225.94" cy="81" r="3" fill="#55369e"/><circle cx="235.33" cy="81" r="3" fill="#55369e"/><circle cx="244.73" cy="81" r="3" fill="#55369e"/><circle cx="254.13" cy="81" r="3" fill="#55369e"/><circle cx="263.52" cy="81" r="3" fill="#55369e"/><circle cx="272.92" cy="81" r="3" fill="#55369e"/><circle cx="282.32" cy="81" r="3" fill="#55369e"/><circle cx="291.71" cy="81" r="3" fill="#55369e"/><circle cx="301.11" cy="81" r="3" fill="#55369e"/><circle cx="310.51" cy="81" r="3" fill="#55369e"/><circle cx="319.9" cy="81" r="3" fill="#55369e"/><circle cx="329.3" cy="81" r="3" fill="#55369e"/><circle cx="338.7" cy="81" r="3" fill="#55369e"/><circle cx="348.1" cy="81" r="3" fill="#55369e"/><circle cx="357.49" cy="81" r="3" fill="#55369e"/><circle cx="366.89" cy="81" r="3" fill="#55369e"/><circle cx="376.29" cy="81" r="3" fill="#55369e"/><circle cx="385.68" cy="81" r="3" fill="#55369e"/><circle cx="395.08" cy="81" r="3" fill="#55369e"/><circle cx="404.48" cy="81" r="3" fill="#55369e"/><circle cx="413.87" cy="81" r="3" fill="#55369e"/><circle cx="423.27" cy="81" r="3" fill="#55369e"/><circle cx="432.67" cy="81" r="3" fill="#55369e"/><circle cx="442.06" cy="81" r="3" fill="#55369e"/><circle cx="451.46" cy="81" r="3" fill="#55369e"/><circle cx="460.86" cy="81" r="3" fill="#55369e"/><circle cx="470.25" cy="81" r="3" fill="#55369e"/><circle cx="479.65" cy="81" r="3" fill="#55369e"/><circle cx="489.05" cy="81" r="3" fill="#55369e"/><circle cx="498.44" cy="81" r="3" fill="#55369e"/><circle cx="507.84" cy="81" r="3" fill="#55369e"/><circle cx="517.24" cy="81" r="3" fill="#55369e"/><circle cx="526.63" cy="81" r="3" fill="#55369e"/><circle cx="536.03" cy="81" r="3" fill="#55369e"/><circle cx="545.43" cy="81" r="3" fill="#55369e"/><circle cx="554.83" cy="81" r="3" fill="#55369e"/><circle cx="564.22" cy="81" r="3" fill="#55369e"/><circle cx="573.62" cy="81" r="3" fill="#55369e"/><circle cx="583.02" cy="81" r="3" fill="#55369e"/><circle cx="592.41" cy="81" r="3" fill="#55369e"/><circle cx="601.81" cy="81" r="3" fill="#55369e"/><circle cx="611.21" cy="81" r="3" fill="#55369e"/><circle cx="620.6" cy="81" r="3" fill="#55369e"/><path stroke="#8a365c" stroke-dasharray="4 4" d="M630.0 26V92"/><rect fill="#8a365c" x="625.00" y="23" width="10" height="10"/><text x="630.0" y="112">64</text></g></svg></div>
+ <p class="metric" id="mean" aria-live="polite">64 rows · 3 twos · average 67/64 = 1.046875. More twos will come.</p>
+ <p>Circles give 1 and squares give 2. At row 256 the continuing rule gives 260/256 and the stopped rule gives 258/256. The proportion of twos tends to zero, but another two always lies ahead. Stop adding twos after row 16 and even the terms approach one. A finite prefix ending at row 16 fits both rules.</p>
+ <p>This analogy explains why rarity need not protect a limit. The <a href="growth-and-matching.pdf#page=3">schedule theorem</a> has to do more. It controls changes in every window of consecutive rows, and builds every response from a single shop with nonnegative integer prices.</p>
+</section>
+<section id="samples" tabindex="-1">
+ <p class="kicker">06 · Sampling without the second reading</p><h2>When eight positions count as one</h2>
+ <p>Make a band every time the scale doubles. Place n dots evenly in it or squeeze them into the first 1/n of the band. The counts agree. Predict the limiting shapes as n grows.</p>
+ <div class="live"><label for="bands">Points per band</label><input type="range" min="2" max="36" value="8" id="bands"></div>
+ <div id="bandsPlot"><svg viewBox="0 0 540 124" role="img" aria-label="Eight circles spread across the band. Eight squares occupy the first eighth."><g font-size="16" fill="#231f36" text-anchor="middle"><path stroke="#605678" d="M100 32H515 M100 92H515"/><text x="46" y="38">Spread</text><text x="46" y="98">Crowded</text><circle cx="100.0" cy="32" r="4.1" fill="#55369e"/><rect x="97.0" y="88" width="6" height="8" fill="#8a365c"/><circle cx="151.875" cy="32" r="4.1" fill="#55369e"/><rect x="103.484375" y="88" width="6" height="8" fill="#8a365c"/><circle cx="203.75" cy="32" r="4.1" fill="#55369e"/><rect x="109.96875" y="88" width="6" height="8" fill="#8a365c"/><circle cx="255.625" cy="32" r="4.1" fill="#55369e"/><rect x="116.453125" y="88" width="6" height="8" fill="#8a365c"/><circle cx="307.5" cy="32" r="4.1" fill="#55369e"/><rect x="122.9375" y="88" width="6" height="8" fill="#8a365c"/><circle cx="359.375" cy="32" r="4.1" fill="#55369e"/><rect x="129.421875" y="88" width="6" height="8" fill="#8a365c"/><circle cx="411.25" cy="32" r="4.1" fill="#55369e"/><rect x="135.90625" y="88" width="6" height="8" fill="#8a365c"/><circle cx="463.125" cy="32" r="4.1" fill="#55369e"/><rect x="142.390625" y="88" width="6" height="8" fill="#8a365c"/><path stroke="#8a365c" stroke-width="2" d="M100 108h51.875"/></g></svg></div>
+ <p id="resolution" class="metric" aria-live="polite">8 points in each band. The crowded group uses the first 1/8.</p>
+ <p>Distinct limiting positions count once each. The top band approaches an interval. The bottom group becomes a single point. At j doublings away the weight per surviving position is comparable to 2⁻ʲ. One per band gives the finite sum 1 + 1/2 + 1/4 + … on one side. With 2ʲ distinct surviving positions per band, each band contributes about one. The sum diverges.</p>
+ <p>A heat comparison uses the weighted count P<sub>k</sub>(x) = Σ max(0, 1 − w/(kx))ᵏ, one term per object at price w. Keep length k fixed within the comparison. For each chosen factor v &gt; 0, ask whether H<sub>v</sub> = v<sup>ν</sup>P<sub>k</sub>(x/v)/P<sub>k</sub>(x) approaches 1 as the rows grow.</p>
+ <p>The <a href="growth-and-matching.pdf#page=15">input criterion</a> asks for infinite weight in every limiting view. It addresses the test at the input alone, or two fixed comparisons at factors 2 and 3. Comparing every power of 2 and 3 is stronger. Their logarithmic steps have irrational ratio, so differences can approximate any shift. With bounded log input gaps, those families force the law.</p>
+</section>
+<section id="result" tabindex="-1">
+ <p class="kicker">07 · The inverse problem</p><h2>Which conclusion belongs to the design?</h2>
+ <p>Suppose you have never seen the shop. Your first reading compares the count of lists per pick with a weighted count of objects at the scale. The second uses all objects affordable under the shared budget. Both readings approach e, about 2.71828. Does that force the number of affordable objects to grow by the predicted factor whenever the allowance is multiplied?</p>
+ <div class="split"><div><h3>First assignment</h3><p>On the first infinite schedule, every shop satisfying the assumptions and passing both tests follows the growth law. The shop built for the second schedule fails the budget test here.</p></div>
+ <div><h3>Second assignment</h3><p>On the second, one fixed shop passes both tests and any finite collection of heat comparisons specified before building it. Its growth ratio keeps fluctuating. One such shop defeats the inference.</p></div></div>
+ <p class="summary">Same scales. Same lengths. Same budgets. Different links, potentially different readings, opposite answers to the question of recovery.</p>
+ <h3>What a careful observer can save</h3>
+ <p>Store a shared row identifier, or tag groups of at most two scales. These preserve all pairings. Five scales in two groups force a group of three. The observer can tag the entire scale list before lengths are assigned. Any fixed number of input tags per fixed log width can still be defeated. If the maximum log width of ambiguous groups tends to zero, success transfers under bounded log input gaps. Dense log budgets with bounded deviation from a line of slope greater than one also protect the inference.</p>
+ <details open><summary>Exact statement and scope</summary><p>Fix ν &gt; 0 and one countable alphabet with nonnegative costs, a free choice, finite counts N(y) below every finite ceiling, unbounded N and finite exponential sums at all scales. In a row, B counts ordered k-tuples under budget νkx. Put P = Σ max(0, 1 − w/(kx))ᵏ, summing over objects.</p>
+ <p>J<sup>ν</sup> = B<sup>1/k</sup> / P &nbsp; · &nbsp; E<sup>ν</sup> = (νk)<sup>ν</sup>B<sup>1/k</sup> / (Γ(1+ν)N(νkx)). The implication means that for every such alphabet joint convergence J, E → e forces N(cy)/N(y) → c<sup>ν</sup> for every c &gt; 0 as y grows without bound. The scales and lengths are positive integers. Scales strictly increase and lengths tend to infinity.</p></details>
+ <p>Equal projections are familiar in discrete tomography. The further result is a loss of that universal implication, even for rare changes with precise restrictions on both ends of every row. Three rows cannot verify an infinite implication.</p>
+ <p><a href="growth-and-matching-companion.pdf#page=2">Pictures and a hand calculation</a> · <a href="growth-and-matching.pdf#page=9">Construction Algorithm</a> · <a href="growth-and-matching.pdf#page=14">Formal scope</a> · <a href="src/lean/results.csv">Proof index</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>
