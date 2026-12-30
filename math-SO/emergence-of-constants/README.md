@@ -98,12 +98,14 @@ Each run prints its directory. Read `formal-verification.txt` beside `stages.tsv
 ## Citation and corrections
 
 **GitHub** <https://github.com/vasja34/preprints/tree/main/math-SO/emergence-of-constants>\
-**Website** <https://vasja34.github.io/preprints/math-SO/emergence-of-constants/>
+**Website** <https://vasja34.github.io/preprints/math-SO/emergence-of-constants/>\
+**DOI** <https://doi.org/10.5281/zenodo.25799421>
 
 Vadim Moldavsky and Codex GPT-6.3 Astra Max, *Splitting and Observation*, fourth paper, 30 December 2026. Correspondence and corrections to [Vadim Moldavsky](mailto:vajsa34@gmail.com). AI assistance included drafting, computation and proof checking.
 
 ```bibtex
 @misc{MoldavskyObservations2026,
+  doi = {10.5281/zenodo.25799421},
   author = {Moldavsky, Vadim and {Codex GPT-6.3 Astra Max}},
   title = {Splitting and Observation: The Emergence of {0}, {+1}, {-1}, {$i$}, {$\varphi$}, {$\sqrt{2}$}, {$\pi$} and {$e$} under Compatible Observations},
   year = {2026},
