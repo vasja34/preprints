@@ -1,6 +1,8 @@
 """Build the static preprint catalogue from the public manuscript packages."""
 from datetime import datetime
 from html import escape as esc
+import csv
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -87,11 +89,19 @@ def read(folder):
     doi = overrides.get('doi', '')
     if doi and not re.fullmatch(r'10\.\d{4,9}/[^\s]+', doi):
         raise ValueError(f'{path}: use a bare DOI')
+    expected = overrides.get('doi_pdf_sha256')
+    if expected and hashlib.sha256(source.read_bytes()).hexdigest() != expected:
+        print(f'::warning::{path}: PDF changed. Withholding DOI until the Zenodo version is checked.')
+        doi = ''
+    zenodo = ''
+    record = re.fullmatch(r'10\.5281/zenodo\.(\d+)', doi)
+    if record:
+        zenodo = 'https://zenodo.org/records/' + record[1]
     if not title or not isinstance(authors, list) or not authors or not all(authors) or not body:
         raise ValueError(f'{path}: missing title, authors or abstract')
     area = AREAS.get(folder.parent.name, folder.parent.name[5:].replace('-', ' ').title())
     return dict(folder=folder, path=path, name=name, source=source, date=datetime.strptime(date,'%Y-%m-%d'),
-                title=title, authors=authors, keywords=keywords, doi=doi, body=body, pages=pages, area=area)
+                title=title, authors=authors, keywords=keywords, doi=doi, zenodo=zenodo, body=body, pages=pages, area=area)
 
 
 def frame(title, path, content, metadata='', script=''):
@@ -127,6 +137,8 @@ def paper(p, target):
             ('citation_keywords', p['keywords']), ('keywords', p['keywords']),
             ('description', 'Research preprint. ' + p['title'])]
     links = []
+    if p['zenodo']:
+        links.append(('View on Zenodo', p['zenodo']))
     companion = name + '-companion.pdf'
     if (folder / companion).exists():
         links.append(('Illustrated companion', f'{REPO}/blob/main/{path}/{companion}'))
@@ -145,9 +157,19 @@ def paper(p, target):
     if readme.exists():
         bib = re.search(r'^@\w+\{.*?^\}', readme.read_text(), re.M | re.S)
         if bib:
-            (dest / 'citation.bib').write_text(bib[0] + '\n')
+            entry = bib[0]
+            if p['doi']:
+                if not re.fullmatch(r'[A-Za-z0-9./_:()+;-]+', p['doi']):
+                    raise ValueError(f'{path}: check DOI before BibTeX export')
+                field = '  doi = {' + p['doi'] + '},'
+                existing = re.search(r'(?im)^\s*doi\s*=.*$', entry)
+                if existing:
+                    entry = entry[:existing.start()] + field + entry[existing.end():]
+                else:
+                    entry = entry.replace('\n', '\n' + field + '\n', 1)
+            (dest / 'citation.bib').write_text(entry + '\n')
             citation = f'''<details><summary>Cite this preprint · BibTeX</summary>
-<pre>{esc(bib[0])}</pre><a download href="citation.bib">Download BibTeX ↓</a></details>'''
+<pre>{esc(entry)}</pre><a download href="citation.bib">Download BibTeX ↓</a></details>'''
     content = f'''<article>
 <a class="back" href="../../">← All preprints</a>
 <div class="label">{esc(p['area'])} &nbsp; / &nbsp; {date:%d %B %Y}</div>
@@ -167,9 +189,12 @@ def catalogue(papers):
     for p in papers:
         href = p['path'] + '/'
         date = p['date']
+        record = ''
+        if p['zenodo']:
+            record = f'<i>·</i> <a class="zenodo" href="{p["zenodo"]}">Zenodo ↗</a>'
         rows.append(f'''<li data-area="{esc(p['area'])}" data-keywords="{esc(p['keywords'])}">
 <time datetime="{date:%Y-%m-%d}">{date:%d %b %Y}</time>
-<div><a class="title" href="{href}">{esc(p['title'])}</a><small>{esc(p['area'])} <i>·</i> {p['pages']} pages</small></div>
+<div><a class="title" href="{href}">{esc(p['title'])}</a><small>{esc(p['area'])} <i>·</i> {p['pages']} pages {record}</small></div>
 <a class="pdf" href="{href}{p['name']}.pdf" aria-label="PDF of {esc(p['title'])}">PDF ↗</a></li>''')
     options = ''.join(f'<option>{esc(area)}</option>' for area in sorted({p['area'] for p in papers}))
     content = f'''<div class="hero">
@@ -184,6 +209,8 @@ def catalogue(papers):
 <ul>{''.join(rows)}</ul>
 <p hidden id="empty">No matching preprints. <button>Clear filters</button></p>
 </section>'''
+    if any(p['zenodo'] for p in papers):
+        content += '<p><a class="zenodo" download href="zenodo.csv">Download Zenodo links and DOIs (CSV) ↓</a></p>'
     return frame('Mathematical Preprints · Vadim Moldavsky', '', content,
                  script='<script src="filter.js"></script>')
 
@@ -207,6 +234,12 @@ def build(target):
     if not papers:
         raise ValueError('No manuscripts found')
     papers.sort(key=lambda p: (-p['date'].toordinal(), p['title']))
+    with (target / 'zenodo.csv').open('w', encoding='utf-8-sig', newline='') as stream:
+        writer = csv.writer(stream, lineterminator='\n')
+        writer.writerow(['Title', 'Zenodo', 'DOI', 'Article'])
+        for p in papers:
+            if p['zenodo']:
+                writer.writerow([p['title'], p['zenodo'], p['doi'], BASE + p['path'] + '/'])
     (target / 'index.html').write_text(catalogue(papers))
     for asset in ['style.css', 'filter.js', 'mark.svg', 'orbit.svg']:
         shutil.copyfile(HERE / asset, target / asset)

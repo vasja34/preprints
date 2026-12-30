@@ -18,6 +18,14 @@ The generator links `slug-companion.pdf` and `src/lean/results.csv` when present
 
 Use the optional `doi` key for the paper's own bare DOI. Never copy identifiers from its references. The site does not register DOIs.
 
+## Linking a Zenodo release
+
+After publishing a version on Zenodo, copy its **version DOI** into the paper's `site.json`. [Example for Common Factors](../math-pure/common-factors/site.json). Use the record containing this PDF, not the DOI for all versions. Check the deposited PDF against the local file. To pin the link to that exact file, set `doi_pdf_sha256` to the first column of `sha256sum slug.pdf`. The build omits a pinned DOI if the PDF changes and logs a warning. When replacing the PDF, update the hash only after checking the new Zenodo record.
+
+The build adds the Zenodo record link to the catalogue and article, sets `citation_doi`, and includes the DOI in the displayed and downloadable BibTeX from the project README. The [CSV index](https://vasja34.github.io/preprints/zenodo.csv) lists linked versions. A new paper without a DOI still appears on the site.
+
+## Local preview
+
 Run from the repository root in a Python 3.12 virtual environment.
 
 ```bash

@@ -1,5 +1,9 @@
 """Check a Pages build locally, or compare its article URLs and PDFs with the live site."""
 from html.parser import HTMLParser
+import csv
+import io
+import json
+import hashlib
 from pathlib import Path
 import sys
 from urllib.parse import urljoin
@@ -39,6 +43,9 @@ def check(target, live=False):
     urls = [e.text for e in ET.fromstring(load('sitemap.xml')).findall('./{*}url/{*}loc')]
     papers = [f for f in ROOT.glob('math-*/*/*.pdf') if f.stem == f.parent.name]
     assert len(urls) == len(papers) + 1 and len(set(urls)) == len(urls)
+    records = list(csv.DictReader(io.StringIO(load('zenodo.csv').decode('utf-8-sig'))))
+    by_url = {r['Article']: r for r in records}
+    assert len(records) == len(by_url) == len(set(r['DOI'] for r in records))
     for pdf in papers:
         prefix = pdf.parent.relative_to(ROOT).as_posix() + '/'
         assert index.links.count(prefix) == 1 and BASE + prefix in urls, prefix
@@ -49,10 +56,26 @@ def check(target, live=False):
             assert all(page.tags[key]), prefix
         assert page.tags['citation_pdf_url'] == [BASE + prefix + pdf.name]
         assert pdf.name in page.links and load(prefix + pdf.name) == pdf.read_bytes()
+        config = pdf.parent / 'site.json'
+        fields = json.loads(config.read_text()) if config.exists() else {}
+        doi = fields.get('doi')
+        if fields.get('doi_pdf_sha256') and fields['doi_pdf_sha256'] != hashlib.sha256(pdf.read_bytes()).hexdigest():
+            doi = None
+        assert page.tags.get('citation_doi') == ([doi] if doi else None), prefix
+        if doi and doi.startswith('10.5281/zenodo.'):
+            record = 'https://zenodo.org/records/' + doi.split('.')[-1]
+            assert index.links.count(record) == 1 and record in page.links, prefix
+            row = by_url.pop(page.canonical)
+            assert row['Zenodo'] == record and row['DOI'] == doi, prefix
+            if 'citation.bib' in page.links:
+                field = ('doi = {' + doi + '}').encode()
+                assert field in html and field in load(prefix + 'citation.bib'), prefix
         for link in page.links:
             url = urljoin(page.canonical, link)
             if url.startswith(BASE):
                 assert (target / url[len(BASE):]).exists(), url
+    assert not by_url
+    print(f'Checked {len(records)} Zenodo records.')
     print(f'Checked {len(papers)} linked articles, metadata records and matching PDFs.')
 
 
