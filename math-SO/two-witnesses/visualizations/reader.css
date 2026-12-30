@@ -1,0 +1,58 @@
+*{box-sizing:border-box}
+[hidden],html:not(.ready) .live{display:none!important}
+body,h1,h2,h3,p{margin:0}
+body{font:16px/1.57 system-ui,sans-serif;overflow-wrap:anywhere}
+.skip{position:absolute;left:12px;top:-99px;background:white}.skip:focus{top:8px;z-index:30}
+:focus-visible{outline:3px solid #55369e;outline-offset:3px}
+section{padding:38px 0;border-bottom:1px solid var(--rule)}
+h2,.cap{font:normal clamp(1.65rem,3vw,2.65rem)/1.12 var(--serif);letter-spacing:-.025em;max-width:36ch}
+h3{font:normal 1.4rem/1.22 var(--serif);color:#55369e;margin:1em 0 .25em}
+p{max-width:77ch;margin:12px 0}
+.kicker{font-size:.78rem;color:#55369e;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.first-instrument,.bench{padding:clamp(14px,2vw,28px)}
+.first-instrument svg,.bench svg{width:100%;display:block;text-anchor:middle;font:17px system-ui,sans-serif;max-width:430px;margin:10px auto}
+.bench svg{max-width:540px}
+.tiny{font-size:.91rem}
+.first-instrument .cap{font-size:1.85rem;margin-top:0}
+.live{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.picks{align-items:flex-end;gap:10px;margin-bottom:12px}
+button,select{min-height:44px;max-width:100%;font:inherit;cursor:pointer;background:white;color:#392574;border:1px solid #9887bf;padding:5px 11px;border-radius:4px}
+select{min-width:78px;display:block;font:600 1rem/1.3 var(--sans);margin-top:4px}
+label{font-size:.87rem;font-weight:550}
+button:hover,select:hover{background:#eae5f8}
+button[aria-pressed=true]{background:#55369e;color:white}
+button.back{background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+#answer,.bench{font-variant-numeric:tabular-nums}
+#answer{font-weight:620}
+.bench{margin:24px 0 18px;max-width:840px;background:#f6f4fc;border-top:3px solid #55369e}
+.bench p:first-child{margin-top:0}
+.bench p:last-child{margin-bottom:0}
+table{width:100%;max-width:720px;text-align:left;border-collapse:collapse;margin:14px 0}
+td,th{border-bottom:1px solid #cec5e5;padding:7px 6px}
+th{font-size:.88rem;color:#46337c}
+.em{color:#8a365c;font-weight:650}
+footer{font-size:.9rem;padding:25px 0}
+@media screen and (max-width:560px){
+ .bench{padding-inline:9px}
+ table,th{font-size:clamp(.73rem,3.15vw,.92rem)}
+ td,th{padding:6px 3px}
+ button{padding:6px 9px}
+ 
+}
+@media print{
+ :root{--ink:#231f36;--blue:#55369e;--plum:#8a365c;--serif:Georgia,serif;--sans:system-ui,sans-serif}
+ header,.live,.skip,.paths-in,.rail{display:none!important}
+ body{font:11pt/1.35 Georgia,serif;color:#231f36}
+ main section{padding:0;break-before:page;border:0}
+ main section:first-of-type{break-before:auto}
+ .first-instrument,.bench{break-inside:avoid;padding:5pt;margin:5pt 0}
+ .first-instrument svg,.bench svg{max-width:280px}
+ h2{font-size:21pt}
+ h2,h3{break-after:avoid}
+ p{margin:6pt 0;max-width:none}
+ a{color:#55369e}
+}
+.eq{font-size:1.12rem;font-family:Georgia,serif;color:#392574}
+.val{font-weight:650;color:#55369e}
+td, th{font-variant-numeric:tabular-nums} .bench strong{color:#46337c} #plot svg{max-width:360px} @media screen and (max-width:485px){.bench table{table-layout:fixed} .live.picks select{padding-inline:5px}} @media print{#plot svg{max-width:220px} table{font-size:9pt} }
+.static-grid{text-align:center}.static-grid td{font-size:1.4em;color:#55369e}

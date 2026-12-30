@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Fg6wE0spa00JD9o+i0O9nJTJRLvuZDAhlw+O8KXfV60=' 'sha256-EhfjRVaCLqR7bMTlTC2izaMSGygEraBmZLoS386g43w='; style-src 'sha256-JuqaUkPfwE5ROzY8epmuR2JlTwrwfRPvalkFh1UGRk8='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Two Stamps in One Workshop · Reader Lab</title>
+<style>*{box-sizing:border-box}
+[hidden],html:not(.ready) .live{display:none!important}
+body,h1,h2,h3,p{margin:0}
+body{font:16px/1.57 system-ui,sans-serif;overflow-wrap:anywhere}
+.skip{position:absolute;left:12px;top:-99px;background:white}.skip:focus{top:8px;z-index:30}
+:focus-visible{outline:3px solid #55369e;outline-offset:3px}
+section{padding:38px 0;border-bottom:1px solid var(--rule)}
+h2,.cap{font:normal clamp(1.65rem,3vw,2.65rem)/1.12 var(--serif);letter-spacing:-.025em;max-width:36ch}
+h3{font:normal 1.4rem/1.22 var(--serif);color:#55369e;margin:1em 0 .25em}
+p{max-width:77ch;margin:12px 0}
+.kicker{font-size:.78rem;color:#55369e;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.first-instrument,.bench{padding:clamp(14px,2vw,28px)}
+.first-instrument svg,.bench svg{width:100%;display:block;text-anchor:middle;font:17px system-ui,sans-serif;max-width:430px;margin:10px auto}
+.bench svg{max-width:540px}
+.tiny{font-size:.91rem}
+.first-instrument .cap{font-size:1.85rem;margin-top:0}
+.live{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.picks{align-items:flex-end;gap:10px;margin-bottom:12px}
+button,select{min-height:44px;max-width:100%;font:inherit;cursor:pointer;background:white;color:#392574;border:1px solid #9887bf;padding:5px 11px;border-radius:4px}
+select{min-width:78px;display:block;font:600 1rem/1.3 var(--sans);margin-top:4px}
+label{font-size:.87rem;font-weight:550}
+button:hover,select:hover{background:#eae5f8}
+button[aria-pressed=true]{background:#55369e;color:white}
+button.back{background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+#answer,.bench{font-variant-numeric:tabular-nums}
+#answer{font-weight:620}
+.bench{margin:24px 0 18px;max-width:840px;background:#f6f4fc;border-top:3px solid #55369e}
+.bench p:first-child{margin-top:0}
+.bench p:last-child{margin-bottom:0}
+table{width:100%;max-width:720px;text-align:left;border-collapse:collapse;margin:14px 0}
+td,th{border-bottom:1px solid #cec5e5;padding:7px 6px}
+th{font-size:.88rem;color:#46337c}
+.em{color:#8a365c;font-weight:650}
+footer{font-size:.9rem;padding:25px 0}
+@media screen and (max-width:560px){
+ .bench{padding-inline:9px}
+ table,th{font-size:clamp(.73rem,3.15vw,.92rem)}
+ td,th{padding:6px 3px}
+ button{padding:6px 9px}
+ 
+}
+@media print{
+ :root{--ink:#231f36;--blue:#55369e;--plum:#8a365c;--serif:Georgia,serif;--sans:system-ui,sans-serif}
+ header,.live,.skip,.paths-in,.rail{display:none!important}
+ body{font:11pt/1.35 Georgia,serif;color:#231f36}
+ main section{padding:0;break-before:page;border:0}
+ main section:first-of-type{break-before:auto}
+ .first-instrument,.bench{break-inside:avoid;padding:5pt;margin:5pt 0}
+ .first-instrument svg,.bench svg{max-width:280px}
+ h2{font-size:21pt}
+ h2,h3{break-after:avoid}
+ p{margin:6pt 0;max-width:none}
+ a{color:#55369e}
+}
+.eq{font-size:1.12rem;font-family:Georgia,serif;color:#392574}
+.val{font-weight:650;color:#55369e}
+td, th{font-variant-numeric:tabular-nums} .bench strong{color:#46337c} #plot svg{max-width:360px} @media screen and (max-width:485px){.bench table{table-layout:fixed} .live.picks select{padding-inline:5px}} @media print{#plot svg{max-width:220px} table{font-size:9pt} }
+.static-grid{text-align:center}.static-grid td{font-size:1.4em;color:#55369e}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf8; --white:#fff; --ink:#231f36; --mute:#5b556e;
+    --blue:#55369e; --plum:#55369e; --violet:#55369e; --muted:#5b556e; --rule:#d9d3e6;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#eae5f8; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:start; padding:0 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38304f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #9685bc; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #231f3624; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+/* Paper and Indigo. Only the opening instrument changes palette. */
+@media screen {
+  :root { --opening-gap:16px; --opening-line:46px }
+  .rail a:first-of-type { min-height:var(--opening-line); padding-block:2px }
+  main > section[id]:has(> .lab-opening) { margin-top:0; padding-top:var(--opening-gap) !important }
+  main .lab-opening { padding-top:0; margin-top:0; align-items:start }
+  .lab-opening .opening-copy { padding-block:0; margin-block:0 }
+  .lab-opening .opening-copy > .kicker {
+    margin:0 0 4px; min-height:var(--opening-line); align-content:center; font:700 .77rem/20px var(--sans);
+    letter-spacing:.085em; text-transform:uppercase; max-width:none
+  }
+  .lab-opening .opening-copy > h1 { margin-top:0; text-box:trim-start cap alphabetic }
+  .lab-opening .first-instrument {
+    --instrument:#f6f4fc; --edge:#55369e; --ink:#231f36; --mute:#5b556e;
+    --blue:#55369e; --plum:#8a365c; --rule:#c6bcdc;
+    --lab-soft:#e5def8; --lab-rose:#f8e8ef;
+    background:var(--instrument); color:var(--ink); border-top:4px solid var(--edge);
+    color-scheme:light; box-shadow:inset 0 0 0 1px #ded8ec; min-width:0
+  }
+  .lab-opening .first-instrument :is(.caption,.cap,.strap,.eyebrow,output,strong) { color:var(--edge) }
+  .lab-opening .first-instrument :is(label,.cap small,.cap span:last-child,.hint,.tiny) { color:var(--mute) }
+  .lab-opening .first-instrument :is(p,#answer,.strap) { color:var(--ink); border-color:var(--rule) }
+  .lab-opening .first-instrument :is(.warning,.error) { color:var(--plum) }
+  .lab-opening .first-instrument input { accent-color:var(--edge) }
+  .lab-opening .first-instrument :is(button,select,option) {
+    background:#ffffff; color:#38304f; border-color:#c6bcdc
+  }
+  .lab-opening .first-instrument button:enabled:hover { background:#eae5f8; color:#38304f; border-color:var(--edge) }
+  .lab-opening .first-instrument button[aria-pressed=true],
+  .lab-opening .first-instrument button:enabled:active { background:var(--edge); color:#ffffff; border-color:var(--edge) }
+  .lab-opening .first-instrument :focus-visible { outline:2px solid var(--edge); outline-offset:2px }
+  .lab-opening .first-instrument ::selection { background:#d7ccf5; color:var(--ink) }
+}
+@media screen and (min-width:1111px) {
+  /* The single full-width eyebrow precedes two top-aligned columns.
+     Extra height from a tall figure stays below the copy. */
+
+  main .lab-opening { row-gap:0; grid-template-rows:repeat(9,max-content) 1fr }
+  .lab-opening .opening-copy { display:contents }
+  .lab-opening .opening-copy > * { grid-column:1 }
+  .lab-opening .opening-copy > .kicker { grid-column:1/-1; grid-row:1 }
+  .lab-opening .opening-copy > h1 { grid-row:2 }
+  .lab-opening .first-instrument { grid-column:2; grid-row:2/11; align-self:start; margin-block:0 }
+  @supports not (text-box:trim-start cap alphabetic) {
+    .lab-opening .opening-copy > h1 { margin-top:-.18em }
+  }
+}
+
+@media screen and (max-width:760px) {
+  :root { --opening-gap:7px; --opening-line:44px }
+  body:has(.rail .labels:not([hidden])) { --opening-gap:49px }
+}
+@media screen and (max-width:490px) {
+  .lab-opening .opening-copy > .kicker { font-size:.7rem; line-height:14px; letter-spacing:.045em }
+}
+@media screen and (max-width:315px) {
+  :root { --opening-line:56px }
+}
+/* Pages adds an Article link. Keep the masthead height stable offline too. */
+@media screen and (min-width:611px) and (max-width:1050px) {
+  .mast:has(nav a:nth-child(4)) nav { gap:8px; font-size:.81rem }
+  .mast:has(nav a:nth-child(4)) nav span { display:none }
+}
+@media screen and (min-width:611px) and (max-width:675px) {
+  .mast:has(nav a:nth-child(4)) .brand svg { display:none }
+  .mast:has(nav a:nth-child(4)) { min-height:76px }
+}
+@media screen and (max-width:380px) {
+  :root:has(.mast nav a:nth-child(4)) { --mast-height:126px }
+  .mast:has(nav a:nth-child(4)) { min-height:126px }
+  .mast nav:has(a:nth-child(4)) { display:grid; grid-template-columns:1fr 1fr; gap:0 8px }
+  .mast nav:has(a:nth-child(4)) a:nth-child(even) { text-align:right }
+}
+/* Paper and Indigo throughout the experiments and their live controls. */
+@media screen {
+  ::selection{color:#231f36;background:#ded4f7}
+  :focus-visible{outline-color:#55369e}
+  /* Align the controls in each wrapped row, leaving labels above the fields. */
+  main.frame :is(button, select, input:not([type]), input[type=text], input[type=number]) {
+    box-sizing:border-box;
+    min-height:44px;
+  }
+  main.frame select:not([multiple],[size]) {
+    height:44px;
+    padding-block:0;
+  }
+  :where(main .presets) {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  main .live:has(> label > :is(select, input)):has(> button) {
+    align-items:flex-end;
+  }
+  input,select,button,progress{accent-color:#55369e}
+  input[type=range]{accent-color:#55369e;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{accent-color:#55369e}
+  input[type=range]::-moz-range-thumb{background:#55369e;border:2px solid white;box-shadow:0 0 0 1px #55369e}
+  input[type=range]::-moz-range-progress{background:#55369e}
+  input[type=range]::-moz-range-track{background:#ded8ec}
+  .mast .brand span,.rail-title,.rail a span,.kicker,main output,.adjust label output,main label output,.sliderbox output{color:#55369e}
+  .rail a[aria-current]{background:#eee9fb;color:#452a8b;border-color:#55369e}
+  .rail a:hover{color:#452a8b;background:#f4f1fc}
+  .rail .reset,main button,main select,main input:is([type=text],[type=number],:not([type])){background-color:white;color:#43277d;border-color:#a596c9}
+  main select{border:1px solid #a596c9}
+  .rail button:enabled:hover,main button:enabled:hover{background:#eee8fc;color:#38216d;border-color:#55369e}
+  main button:is([aria-pressed=true],[aria-selected=true],.active,.selected),main button:is([aria-pressed=true],[aria-selected=true]):enabled:hover,main button:enabled:active{background:#55369e;color:white;border-color:#55369e}
+  main .note{background:#f1eefb;border-color:#6243ab;color:#231f36}
+  main .note strong,main .note b{color:#3d286d}
+  main .adjust label,main .sliderbox label{color:#302647}
+  main a, .mast nav a{color:#55369e}
+  main a:hover, .mast nav a:hover{color:#37196f}
+  main table :is(th,td){border-color:#d9d3e6}
+  main :is(.error,.warning,.warn){color:#8a365c}
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+
+/* Splitting and Observation keeps the mark beside the full series name. */
+.mast .brand b { font-weight:inherit }
+.mast .brand svg { flex:none }
+@media screen and (max-width:1000px) {
+  .mast .brand { font-size:1.22rem; gap:8px }
+  .mast nav { gap:12px }
+}
+@media screen and (max-width:830px) {
+  .mast .brand { font-size:1.1rem; gap:7px }
+  .mast .brand span { padding-left:8px }
+}
+@media screen and (max-width:610px) {
+  .mast nav { gap:4px }
+}
+@media screen and (max-width:425px) {
+  :root { --mast-height:106px }
+  .mast { min-height:106px }
+  .mast .brand { font-size:clamp(.96rem,5.5vw,1.175rem) }
+}
+/* On Pages, the fourth link takes a second row on narrow phones. */
+@media screen and (max-width:380px) {
+  :root:has(.mast nav a:nth-child(4)) { --mast-height:136px }
+  .mast:has(nav a:nth-child(4)) { min-height:136px }
+}
+@media screen and (min-width:611px) {
+  .mast { min-height:76px }
+}
+/* Stack the subtitle where the index leaves too little room for one line. */
+@media screen and (max-width:425px),
+       screen and (min-width:611px) and (max-width:700px),
+       screen and (min-width:761px) and (max-width:830px) {
+  .mast .brand {
+    display:grid; grid-template-columns:auto 1fr; gap:1px 7px; line-height:1.1
+  }
+  .mast .brand svg, .mast:has(nav a:nth-child(4)) .brand svg {
+    display:block; grid-row:1 / 3; width:32px; height:32px
+  }
+  .mast .brand span { padding:0; border:0; font-size:.92rem; letter-spacing:normal }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg xmlns="http://www.w3.org/2000/svg" width="39" height="39" viewBox="0 0 40 40" aria-hidden="true" fill="none"><path d="M33.6 9.8a17 17 0 1 0 0 20.4M3 20h4c9 0 10-10.2 21-10.2h5.6M7 20c9 0 10 10.2 21 10.2h5.6" stroke="#55369e" stroke-width="2.25" stroke-linecap="round"/><circle cx="24" cy="20" r="4.25" fill="#55369e"/><g fill="#8a365c"><circle cx="33.6" cy="9.8" r="3.35"/><circle cx="33.6" cy="30.2" r="3.35"/></g></svg><b>Splitting and Observation</b> <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="two-witnesses-companion.pdf">Companion <span>PDF</span></a>
+   <a href="two-witnesses.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Two requests"><span aria-hidden="true">01</span><b>Two requests</b></a>
+ <a href="#cards" title="One input"><span aria-hidden="true">02</span><b>One input</b></a>
+ <a href="#move" title="Rename a stamp"><span aria-hidden="true">03</span><b>Rename a stamp</b></a>
+ <a href="#prove" title="Two refusals"><span aria-hidden="true">04</span><b>Two refusals</b></a>
+ <a href="#grid" title="Build a test"><span aria-hidden="true">05</span><b>Build a test</b></a>
+ <a href="#compare" title="Four transfers"><span aria-hidden="true">06</span><b>Four transfers</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" aria-labelledby="title" tabindex="-1">
+<div class="lab-opening"><div class="opening-copy">
+<p class="kicker">01 · Two requests</p>
+<h1 id="title">Can one workshop do both jobs?</h1>
+<p class="standfirst">Put two numbers on a card. Three workshops give you the same list of possible outputs for every card. They hide which stamp made which output.</p>
+<p class="guide-note">Ask for a stamp that used twice gives three reversed copies of every card. Then ask for 81 reversed copies. If the rivals can meet each request somewhere, can one rival meet both?</p>
+<div class="paths-in"><a href="#cards">Try a card</a><a href="#move">Challenge the rivals</a></div>
+</div>
+<div class="first-instrument" role="group" aria-label="Compare the three workshops">
+<p class="cap">Choose the guarantee</p>
+<div class="live picks"><label>After two uses<select id="order"><option value="1">−3 only</option><option value="2">−81 only</option><option value="3" selected>Both in one workshop</option></select></label><button type="button" class="back" data-reset="0">Reset</button></div>
+<div id="drawing"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 416 187" role="img" aria-label="Workshops meeting both requests"><rect width="416" height="187" rx="9" fill="#f6f4fc"/><g text-anchor="middle" font-family="sans-serif" font-size="17" fill="#231f36"><rect x="11" y="9" width="122" height="166" rx="10" fill="#fff" stroke="#8a365c" stroke-width="2" stroke-dasharray="6 4"/><text x="72" y="38" font-weight="bold">Left</text><text x="72" y="78" fill="#8a365c">−3 no</text><text x="72" y="110" fill="#55369e">−81 yes</text><text x="72" y="153" font-weight="bold">Out</text><rect x="147" y="9" width="122" height="166" rx="10" fill="#e9e3fa" stroke="#55369e" stroke-width="2" stroke-dasharray="none"/><text x="208" y="38" font-weight="bold">Source</text><text x="208" y="78" fill="#55369e">−3 yes</text><text x="208" y="110" fill="#55369e">−81 yes</text><text x="208" y="153" font-weight="bold">Pass</text><rect x="283" y="9" width="122" height="166" rx="10" fill="#fff" stroke="#8a365c" stroke-width="2" stroke-dasharray="6 4"/><text x="344" y="38" font-weight="bold">Right</text><text x="344" y="78" fill="#55369e">−3 yes</text><text x="344" y="110" fill="#8a365c">−81 no</text><text x="344" y="153" font-weight="bold">Out</text></g></svg></div>
+<p id="answer" aria-live="polite">Both in one workshop. Only the source passes.</p>
+<p class="tiny">A solid frame passes the selected request. The two rows show what each workshop can guarantee on every card.</p>
+</div></div>
+<h3>The puzzle in plain language</h3>
+<p>Start with (1, 0). Stamp U sends it to (0, 1), then (−3, 0). Stamp V sends it to (0, 9), then (−81, 0). Try the two requests separately, then together. A workshop may choose a different stamp for each row. It must use that same stamp twice within the row.</p>
+<p>A single stamp could never make both final cards. Could a cleverer test of <em>one</em> stamp rule out both rivals? The hard part is that a rival can relabel every card. In <a href="#move">experiment 3</a> you will move a stamp that appears to fit neither rival.</p>
+</section>
+<section id="cards" tabindex="-1"><p class="kicker">02 · One input</p><h2>Can every one-step answer really agree?</h2>
+<p>Let a stamp act on (r, t) by returning (xr + yt, zr + wt). Its four numbers make a table with rows [x, y] and [z, w]. For U these rows are [0, −3] and [1, 0]. For V they are [0, −9] and [9, 0]. Try (2, −1) and predict the second output for each stamp.</p>
+<div class="bench"><div class="live picks"><label>First number r<select id="first"><option>-9</option><option>-8</option><option>-7</option><option>-6</option><option>-5</option><option>-4</option><option>-3</option><option>-2</option><option>-1</option><option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label><label>Second number t<select id="second"><option>-9</option><option>-8</option><option>-7</option><option>-6</option><option>-5</option><option>-4</option><option>-3</option><option>-2</option><option>-1</option><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label><button type="button" id="double">Try (0, 2)</button><button type="button" class="back" data-reset="1">Reset</button></div>
+<div id="paths" aria-live="polite" aria-atomic="true"><p>Card (1, 0). U gives (0, 1) then (−3, 0). V gives (0, 9) then (−81, 0). Any pair is possible in one step at each workshop.</p></div>
+</div>
+<p>For a nonzero card divide both entries by their greatest common factor g. Normally both outputs can be any multiples of g. When the reduced first entry is divisible by 3, the first output must be a multiple of 3g instead. At (0, 2) try (6, 2) and reject (3, 2). No workshop can move (0, 0).</p>
+<p>The whole list agrees. The list never tells you which stamp was used twice. See <a href="two-witnesses.pdf#page=7">the proof for all inputs</a>.</p></section>
+<section id="move" tabindex="-1"><p class="kicker">03 · Rename a stamp</p><h2>Can a rival rename your stamp?</h2>
+<p>Pick a source stamp using x = w + 9g and y = 9q − 3z. The source requires x − w and y + 3z to divide evenly by 9. Left replaces 3z by 6z. Right keeps 3z and replaces 9 by 27. Predict which rival will match the stamp. First try the table exactly as written.</p>
+<div class="bench"><div class="live picks"><label>Offset w<select id="shift"><option>-3</option><option>-2</option><option>-1</option><option selected>0</option><option>1</option><option>2</option><option>3</option></select></label><label>Gap g<select id="gap"><option>-2</option><option>-1</option><option selected>0</option><option>1</option><option>2</option></select></label><label>Block q<select id="block"><option>-3</option><option>-2</option><option>-1</option><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label><label>Entry z<select id="low"><option>-5</option><option>-4</option><option>-3</option><option>-2</option><option>-1</option><option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<button type="button" id="plain">Try z = 3</button><button type="button" id="claim">Try a new gap</button><button type="button" class="back" data-reset="2">Reset</button></div>
+<div id="transport" aria-live="polite" aria-atomic="true"><p>T = [0, 6] [1, 0]. Source accepts 0 and 9. Left rejects 12. Right rejects 9. Use P = [7, 3] [2, 1], determinant 1, and its inverse [1, −3] [−2, 7]. PT = [3, 42] [1, 12]. PTP⁻¹ = [−81, 285] [−23, 81]. Right accepts −162 and 216, both multiples of 27. Try z = 3, q = 1 instead. Left takes the original table.</p></div>
+</div>
+<h3>Why the change is allowed</h3>
+<p>Build requests only from the chosen stamp and zero by adding, reversing and composing, then compare the results. No request can name an axis, a particular input or the entries of the stamp. This is why literal failure in both lists is inconclusive.</p>
+<p>On a new card undo the labels with P⁻¹, use T, then restore the labels with P. In two uses the middle P⁻¹P cancels. Addition, reversal and comparison survive too. A stamp matching every such request can look different on the page. Doubling every label would fail because odd cards have no inverse.</p>
+<p id="method">If 3 divides z, Left always works directly. Otherwise search reversible changes for Right. The controls sample source stamps. The separate certificate file covers every residue up to a scalar shift. At arbitrary heights the <a href="two-witnesses.pdf#page=9">proof constructs the change</a>. No one rival needs to take every stamp.</p>
+<p><a href="two-witnesses-companion.pdf#page=4">Multiply the tables by hand</a> · <a href="src/data/cover.csv">243 change certificates</a></p></section>
+<section id="prove" tabindex="-1"><p class="kicker">04 · Two refusals</p><h2>How can we rule out every stamp?</h2>
+<p>A missing U or V leaves open the possibility of another stamp. Any stamp whose square gives −K copies of the input requires w = −x, x divisible by the workshop divisor and K = −x² − yz. Predict which request fails, then check the reasons.</p>
+<div class="bench"><div class="live picks"><label>Magnitude K<select id="req"><option value="3" selected>3</option><option value="81">81</option></select></label><label>Workshop<select id="side"><option value="0">Source</option><option value="1" selected>Left</option><option value="2">Right</option></select></label><button type="button" class="back" data-reset="3">Reset</button></div>
+<div id="refusal" aria-live="polite" aria-atomic="true"><p>Left cannot give −3. Its second rule forces K to leave remainder 6z² on division by 9. The only possible remainders are 0 and 6. Right cannot give −81 since the number of factors of three must be 1, 3 or at least 5. The source gives both.</p></div>
+</div>
+<p>The paper encodes a square without naming the identity. Ask for T different from zero with T³ + KT = 0. On any nonzero output v this forces T²v = −Kv. The cards v and Tv cannot be proportional, because a real number squared cannot be negative. They span the plane, so the square works everywhere.</p>
+<p><a href="two-witnesses-companion.pdf#page=5">Check the two impossibility proofs</a></p></section>
+<section id="grid" tabindex="-1"><p class="kicker">05 · Build a test</p><h2>How many independent choices are needed?</h2>
+<p>Use primes p leaving remainder 3 on division by 4. Imagine two ladders with a shared first rung. The scale is the divisor pᵇ at rung b, identical on both ladders. Each rung is a workshop. Going up one rung multiplies the divisor by p. At depth b use x − w and y + paz with divisor pᵇ. Ladder A uses a = 1 and ladder B uses a = p − 1. At p = 3 the source is A2, Left is B2 and Right is A3.</p>
+<p>Ask whether some choice of stamps works, an existential test. Choose the last passing rung on each ladder. Predict whether one stamp suffices. At height four try cutoffs (2, 3). Then lower the height to three. Values above the new top are clipped to the top.</p>
+<div class="bench"><div class="live picks"><label>Prime p<select id="prime"><option selected>3</option><option>7</option><option>11</option></select></label><label>Height<select id="height"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label><label>A cutoff<select id="right"><option>1</option><option selected>2</option><option>3</option></select></label><label>B cutoff<select id="left"><option selected>1</option><option>2</option><option>3</option></select></label>
+<button type="button" id="try4">Try (2, 3) at 4</button><button type="button" class="back" data-reset="4">Reset</button></div>
+<div id="plot" aria-live="polite" aria-atomic="true"><p>At p = 3 and height three, (2, 1) needs a stop at 2 on both sides using 81 and a stop at 1 on B using 3. Intersect (2, 2) and (3, 1). At height two the same (2, 1) needs 3 alone. At height four, (2, 3) needs 54 and 729.</p><table class="static-grid"><caption>Height 3. Cutoff A across and B up</caption><tr><th>B / A</th><th>1</th><th>2</th><th>3</th></tr><tr><th>3</th><td>■</td><td>■</td><td>○</td></tr><tr><th>2</th><td>×</td><td>○</td><td>■</td></tr><tr><th>1</th><td>○</td><td>×</td><td>■</td></tr></table></div>
+</div>
+<h3>Read the grid as a list of possible laws</h3>
+<p>A circle has equal cutoffs, a square reaches the top on just one side, and a cross needs two independent choices. If a lone stamp goes farther on A than B, it cannot move to B at that depth. The other route must take it all the way up A. This excludes every cross for a lone stamp.</p>
+<p>Each cell describes a nonempty set of workshops. Add the always-false test to count the empty set. For height h the counts are h + 1 from scale, 3h − 1 from one action, h² + 1 from two. An existential test cannot accept rung 3 while rejecting rung 2 on the same ladder. Higher workshops have fewer stamps. A universal test can. At p = 3 the statement that no stamp squares to minus 81 times the identity passes at rung 3 and fails at rung 2.</p>
+<p><a href="two-witnesses.pdf#page=8">Construct the tests</a> · <a href="two-witnesses.pdf#page=10">Read the count</a></p></section>
+<section id="compare" tabindex="-1"><p class="kicker">06 · Four transfers</p><h2>Which promises travel to a new list?</h2>
+<p>Use the five workshops at 27. B is the shared base, S the source, L the left rival, H the right rival and T the other top. Choose two nonempty lists. For each type of law, do all promises of that kind on the first list hold on the second?</p>
+<div class="bench"><div class="live picks"><label>First list<select id="source"><option value="1">B</option><option value="2" selected>S</option><option value="3">B, S</option><option value="4">L</option><option value="5">B, L</option><option value="6">S, L</option><option value="7">B, S, L</option><option value="8">H</option><option value="9">B, H</option><option value="10">S, H</option><option value="11">B, S, H</option><option value="12">L, H</option><option value="13">B, L, H</option><option value="14">S, L, H</option><option value="15">B, S, L, H</option><option value="16">T</option><option value="17">B, T</option><option value="18">S, T</option><option value="19">B, S, T</option><option value="20">L, T</option><option value="21">B, L, T</option><option value="22">S, L, T</option><option value="23">B, S, L, T</option><option value="24">H, T</option><option value="25">B, H, T</option><option value="26">S, H, T</option><option value="27">B, S, H, T</option><option value="28">L, H, T</option><option value="29">B, L, H, T</option><option value="30">S, L, H, T</option><option value="31">B, S, L, H, T</option></select></label><label>Second list<select id="rivals"><option value="1">B</option><option value="2">S</option><option value="3">B, S</option><option value="4">L</option><option value="5">B, L</option><option value="6">S, L</option><option value="7">B, S, L</option><option value="8">H</option><option value="9">B, H</option><option value="10">S, H</option><option value="11">B, S, H</option><option value="12" selected>L, H</option><option value="13">B, L, H</option><option value="14">S, L, H</option><option value="15">B, S, L, H</option><option value="16">T</option><option value="17">B, T</option><option value="18">S, T</option><option value="19">B, S, T</option><option value="20">L, T</option><option value="21">B, L, T</option><option value="22">S, L, T</option><option value="23">B, S, L, T</option><option value="24">H, T</option><option value="25">B, H, T</option><option value="26">S, H, T</option><option value="27">B, S, H, T</option><option value="28">L, H, T</option><option value="29">B, L, H, T</option><option value="30">S, L, H, T</option><option value="31">B, S, L, H, T</option></select></label><button type="button" id="swap">Swap lists</button><button type="button" class="back" data-reset="5">Reset</button></div>
+<div id="orders" aria-live="polite" aria-atomic="true"><p>S to L, H. In the order common existential, common universal, possible existential, possible universal, scale gives 0111, one action 0011 and two 0001. A one means transfer.</p></div>
+</div>
+<p>Common means every workshop in the list. Possible means at least one. Existential asks for some choice and universal tests all choices. For each column the calculator checks every permitted truth set. A universal truth set is the complement of an existential one.</p>
+<h3>Read the third bit</h3>
+<p>For S to L, H the third row asks whether every possible existential request at S can succeed somewhere on the second list. A single stamp always finds a home. With two stamps, the joint request for −3 and −81 fails at L and at H. That changes the third bit from 1 to 0. <a href="two-witnesses.pdf#page=11">Check the worked example</a>.</p>
+<h3>What the extra choice buys</h3>
+<p>An earlier <a href="https://doi.org/10.5281/zenodo.25804788">quarter-turn example</a> showed that one-input reports can hide a rule. Here every single rule at the source has a match somewhere among the rivals. Yet the pair of guarantees has no common home there. A report that records two separate possibilities loses this distinction.</p>
+<p>These counts concern one block of choices on the two ladders. They say nothing about the cost of buying observations. The general three-slot bound for other fixed marks may not be sharp.</p>
+<p><a href="two-witnesses.pdf#page=4">Four transfer conditions</a> · <a href="two-witnesses.pdf#page=14">Formal scope</a> · <a href="src/lean/results.csv">Proof index</a></p></section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>"use strict";
+const initial = Object.freeze({order:3, first:1, second:0, shift:0, gap:0, block:1, low:1, req:3, side:1, prime:3, height:3, right:2, left:1, source:2, rivals:12});
+const groups = [["order"],["first","second"],["shift","gap","block","low"],["req","side"],["prime","height","right","left"],["source","rivals"]];
+const names = ["Base","Source","Left","Right","Other top"];
+const worlds = [[1,1],[1,2],[2,2],[1,3],[2,3]];
+</script>
+<script>"use strict";
+(() => {
+  const get=id=>document.getElementById(id);
+  const text=(k,v)=>{if(get(k).textContent!==v) get(k).textContent=v;};
+  const html=(k,v)=>{if(get(k).innerHTML!==v) get(k).innerHTML=v;};
+  const table=(h,rows)=>"<table><thead><tr>"+h.map(x=>'<th scope="col">'+x+'</th>').join("")+
+    "</tr></thead><tbody>"+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
+  const yn=x=>x?'<span class="val">yes</span>':'<span class="em">no</span>';
+  const fmt=x=>String(x).replace("-","−");
+  const list=a=>a.map(fmt).join(", ");
+  let state={...initial};
+  const pair=v=>"("+list(v)+")";
+  const showM=p=>"["+list(p.slice(0,2))+"] ["+list(p.slice(2))+"]";
+  const mul=([x,y,z,w],[a,b,c,d])=>[x*a+y*c,x*b+y*d,z*a+w*c,z*b+w*d];
+  const inv=([a,b,c,d])=>[d,-b,-c,a];
+  const divides=(v,d)=>v%d===0;
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+  function intro({order}){
+    const outcomes=["","Source and Right pass. Left is out.","Source and Left pass. Right is out.","Only the source passes."];
+    const task=["","−3 alone","−81 alone","Both in one workshop"];
+    let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 416 187" role="img" aria-label="'+task[order]+'. '+outcomes[order]+'"><g text-anchor="middle" font-family="sans-serif" font-size="17" fill="#231f36">';
+    for(const [x,name,mask] of [[72,"Left",2],[208,"Source",3],[344,"Right",1]]){
+      const pass=(mask&order)===order;
+      s+='<rect x="'+(x-61)+'" y="9" width="122" height="166" rx="10" fill="'+(pass?"#e9e3fa":"#fff")+'" stroke="'+(pass?"#55369e":"#8a365c")+'" stroke-width="2" stroke-dasharray="'+(pass?"none":"6 4")+'"/>';
+      const line=(y,v,color,bold)=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-weight="'+(bold?"bold":"normal")+'">'+v+'</text>';
+      s+=line(38,name,"#231f36",true);
+      [3,81].forEach((n,j)=>{const yes=mask&(1<<j);s+=line(78+32*j,"−"+n+(yes?" yes":" no"),yes?"#55369e":"#8a365c");});
+      s+=line(153,pass?"Pass":"Out","#231f36",true);
+    }
+    html("drawing",s+"</g></svg>");
+    text("answer",task[order]+". "+outcomes[order]);
+  }
+  function inputs({first:r,second:t}){
+    const g=gcd(r,t);
+    const rows=[["U",pair([-3*t,r]),pair([-3*r,-3*t])],["V",pair([-9*t,9*r]),pair([-81*r,-81*t])]];
+    html("paths","<strong>Card "+pair([r,t])+"</strong>"+table(["Stamp","Once","Twice"],rows)+"<p>All three one-step lists agree. "+
+       (g?"g = "+g+". Reduced input "+pair([r/g,t/g])+". Every combination of multiples of "+(r/g%3?g:3*g)+" in the first place and "+g+" in the second is allowed.":"Only (0, 0) is possible.")+"</p>");
+  }
+  function match({shift:w,gap:g,block:q,low:z}){
+    const T=[w+9*g,9*q-3*z,z,w], y=T[1];
+    const rows=[["Source",3,9],["Left",6,9],["Right",3,27]].map(([name,a,d])=>
+      [name,fmt(9*g),fmt(y+a*z),d,yn(divides(9*g,d)&&divides(y+a*z,d))]);
+    let s="<strong>T = "+showM(T)+"</strong>"+table(["Rule","x − w","Sum","Block","Fits"],rows);
+    if(z%3===0){
+      s+="<p><strong>Left takes T unchanged.</strong> The change in the second sum is 3z = "+fmt(3*z)+", divisible by 9. This includes zero.</p>";
+    }else{
+      const changes=[[1,0,0,1],[7,3,2,1]];
+      for(const r of [1,4,7]){
+        let v=1;while(v<27&&r*v%27!==1) v++;
+        for(const k of [0,9,18])changes.push(mul([1,k,0,1],[r*(2-r*v),r*v-1,1-r*v,v]));
+      }
+      const good=([a,b,c,d])=>divides(a-d,27)&&divides(b+3*c,27);
+      const P=changes.find(p=>good(mul(mul(p,T),inv(p))));
+      if(!P)throw Error("Missing determinant-one change");
+      const A=mul(P,T), B=mul(A,inv(P)), d=B[0]-B[3],e=B[1]+3*B[2];
+      s+="<p><strong>Right takes "+(good(T)?"the original stamp":"a relabelled stamp")+".</strong> Left fails. The change may depend on T.</p>"+
+        table(["Step","Two rows"],[["P, det = "+(P[0]*P[3]-P[1]*P[2]),showM(P)],["Inverse",showM(inv(P))],["PT",showM(A)],["PTP⁻¹",showM(B)]])+
+        "<p>Right checks x − w = "+fmt(d)+" = "+fmt(d/27)+" × 27 and y + 3z = "+fmt(e)+" = "+fmt(e/27)+" × 27. Both pass.</p>";
+    }
+    html("transport",s);
+  }
+  function test({req:n,side:i}){
+    const name=["Source","Left","Right"][i];
+    const proof=n===3&&i===1?"No. Left requires K ≡ 6z² modulo 9. A square modulo 3 is 0 or 1, so only 0 or 6 can occur. Neither is 3.":
+      n===81&&i===2?"No. Right requires K = 3z² − 27qz − x² with x divisible by 27. If z is prime to 3, K has one factor of 3. A single factor in z gives three in K. If 9 divides z, K has at least five. But 81 has four.":
+      "Yes. "+(n===3?"U = [0, −3] [1, 0]":"V = [0, −9] [9, 0]")+" has zero diagonal difference. Its second sum is "+(n===3?0:i===1?45:18)+", divisible by "+(i===2?27:9)+". The product of the off-diagonal entries is −"+n+".";
+    text("refusal",name+" at −"+n+". "+proof);
+  }
+  function construct({height:h,right:r,left:l,prime:p}){
+    const m=Math.max(r,l),d=Math.min(r,l),A=p**(2*m),B=(r>l?1:p-1)*p**(2*d-1);
+    const depth=r===l||m<h, direction=r!==l;
+    const recipe=[];
+    if(direction)recipe.push("K = "+(r>l?1:p-1)+" × "+p+"^"+(2*d-1)+" = <strong>"+B+"</strong> gives "+pair(r>l?[h,l]:[r,h]));
+    if(depth)recipe.push("K = "+p+"^"+(2*m)+" = <strong>"+A+"</strong> gives "+pair([m,m]));
+    let svg='<svg role="img" aria-label="Cutoffs '+r+' and '+l+' at height '+h+', requiring '+recipe.length+' choice'+(recipe.length>1?'s':'')+'" viewBox="0 0 330 306">';
+    const label=(x,y,v)=>'<text x="'+x+'" y="'+y+'" fill="#231f36">'+v+'</text>';
+    for(let a=1;a<=h;a++){
+      const x=60+(a-.5)*252/h,y=256-(a-.5)*246/h;
+      svg+=label(x,278,a)+label(38,y+6,a);
+      for(let b=1;b<=h;b++){
+        const cy=256-(b-.5)*246/h;
+        svg+='<g transform="translate('+x+' '+cy+')">';
+        if(a===r&&b===l)svg+='<rect x="-18" y="-18" width="36" height="36" rx="4" stroke="#231f36" fill="#e9e3fa" stroke-width="2"/>';
+        svg+=a===b?'<circle r="9" fill="white" stroke="#55369e" stroke-width="3"/>':
+             Math.max(a,b)===h?'<rect x="-8" y="-8" width="16" height="16" fill="#55369e"/>':
+             '<path d="M-8 -8l16 16m-16 0l16-16" fill="none" stroke="#8a365c" stroke-width="4"/>';
+        svg+='</g>';
+      }
+    }
+    svg+=label(14,23,"B")+label(185,300,"A cutoff")+"</svg>";
+    html("plot","<p><strong>"+pair([r,l])+" at height "+h+" needs "+recipe.length+" stamp"+(recipe.length===1?"":"s")+".</strong> Ask for stamps whose second use gives −K copies of the input.</p><p>"+recipe.join(".<br>")+
+      (recipe.length>1?". Keep the intersection.":".")+"</p>"+svg+"<p>The outline marks your choice. Including empty, scale gives "+(h+1)+", one gives "+(3*h-1)+", two give "+(h*h+1)+".</p>");
+  }
+  function classes({source:s,rivals:t}){
+    const supports=[[],[],[]];
+    for(let r=0;r<=3;r++)for(let l=0;l<=3;l++){
+      if((r===0)!==(l===0))continue;
+      const mask=worlds.reduce((v,[a,b],i)=>v|(b<=(a===1?r:l)?1<<i:0),0);
+      if(r===l)supports[0].push(mask);
+      if(r===l||Math.max(r,l)===3)supports[1].push(mask);
+      supports[2].push(mask);
+    }
+    const labels=["Common ∃","Common ∀","Possible ∃","Possible ∀"];
+    const columns=supports.map(menu=>labels.map((_,i)=>menu.every(mask=>{
+      const good=i%2?31-mask:mask;
+      const holds=x=>i<2?(good&x)===x:!!(good&x);
+      return !holds(s)||holds(t);
+    })));
+    const nick=x=>names.filter((_,i)=>x&(1<<i)).join(", ");
+    html("orders","<p>"+nick(s)+" → "+nick(t)+"</p>"+table(["Promise","Scale","One","Two"],labels.map((v,i)=>[v,...columns.map(c=>yn(c[i]))]))+
+      "<p>In row order, yes = 1. "+columns.map(c=>c.map(Number).join("")).join(" · ")+".</p>");
+  }
+  function show(next){
+    state={...next};
+    for(const id of ["right","left"]){
+      if(get(id).options.length!==state.height){
+        get(id).replaceChildren(...Array.from({length:state.height},(_,i)=>new Option(i+1,i+1)));
+      }
+    }
+    for(const [k,v] of Object.entries(state))get(k).value=String(v);
+    for(const f of [intro,inputs,match,test,construct,classes])f(state);
+  }
+  function update(diff){
+    const s={...state,...diff};
+    for(const k of ["right","left"])s[k]=Math.min(s[k],s.height);
+    if(JSON.stringify(s)===JSON.stringify(state)) return;
+    history.pushState({lab:s},"",location.href); show(s);
+  }
+  const bind=(key,fn)=>{get(key).onclick=()=>update(fn());};
+  bind("double",()=>({first:0,second:2}));
+  bind("plain",()=>({shift:0,gap:0,block:1,low:3}));
+  bind("claim",()=>({shift:-1,gap:2,block:-2,low:4}));
+  bind("try4",()=>({prime:3,height:4,right:2,left:3}));
+  bind("swap",()=>({source:state.rivals,rivals:state.source}));
+  for(const el of document.querySelectorAll("select")) el.onchange=()=>update({[el.id]:Number(el.value)});
+  for(const el of document.querySelectorAll("[data-reset]")) el.onclick=()=>update(Object.fromEntries(groups[+el.dataset.reset].map(k=>[k,initial[k]])));
+  document.querySelector(".reset").onclick=()=>update(initial);
+  history.replaceState({lab:history.state?.lab||state},"",location.href);
+  addEventListener("popstate",e=>{
+    if(!e.state?.lab) history.replaceState({lab:state},"",location.href);
+    show(history.state.lab);
+  });
+  show(history.state.lab);
+  document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

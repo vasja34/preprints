@@ -7,7 +7,7 @@
 
 [Search the archive](https://vasja34.github.io/preprints/) · [Download Zenodo links and DOIs (CSV)](https://vasja34.github.io/preprints/zenodo.csv) · [Publishing guide](publishing/README.md)
 
-**54 preprints** · [Pure mathematics (38)](#pure-mathematics) · [Mathematical physics (5)](#mathematical-physics) · [Splitting and Observation (8)](#splitting-and-observation) · [Mathematical biology (3)](#mathematical-biology) · [Selected results](#selected-results) · [Reproducibility](#research-materials-and-reproducibility)
+**55 preprints** · [Pure mathematics (38)](#pure-mathematics) · [Mathematical physics (5)](#mathematical-physics) · [Splitting and Observation (9)](#splitting-and-observation) · [Mathematical biology (3)](#mathematical-biology) · [Selected results](#selected-results) · [Reproducibility](#research-materials-and-reproducibility)
 
 ## Research overview
 
@@ -25,7 +25,7 @@ Select a title for the abstract, keywords and downloadable BibTeX. Each article 
 
 Both PDFs end with two full, clickable URLs after **References**. **GitHub** opens the project folder. **Website** opens the article page.
 
-The [online archive](https://vasja34.github.io/preprints/#archive) includes 54 interactive dashboards, one for each preprint. To try an experiment, select the **Interactive Dashboard** button in the catalogue or on the article page. Try [Best Coupling](https://vasja34.github.io/preprints/math-pure/common-factors/dashboard.html) to see how moving a threshold changes the result.
+The [online archive](https://vasja34.github.io/preprints/#archive) includes 55 interactive dashboards, one for each preprint. To try an experiment, select the **Interactive Dashboard** button in the catalogue or on the article page. Try [Best Coupling](https://vasja34.github.io/preprints/math-pure/common-factors/dashboard.html) to see how moving a threshold changes the result.
 
 On desktop, selecting a paper, companion or dashboard from the archive reuses one reader tab and keeps your search and scroll position. Use Ctrl+Click or Cmd+Click to compare papers in separate tabs.
 
@@ -122,6 +122,8 @@ The sixth paper asks whether a system admits a quarter turn. [Try choosing one r
 
 [Would you bet on seven?](https://vasja34.github.io/preprints/math-SO/shared-laws/dashboard.html#question) Both odd numbers and divisors of 15 give the same answers from 1 through 5. The paper asks whether one fixed question can recognize every odd setting of a hidden multiplication. Two unknowns suffice. One cannot do it, even across several equations.
 
+[Can one workshop do both jobs?](https://vasja34.github.io/preprints/math-SO/two-witnesses/dashboard.html#question) Three workshops offer the same possible outputs after one stamp. For every test that one stamp passes in the first workshop, at least one rival can match it. Ask for two guarantees at once, allowing a different stamp for each, and only the first workshop can deliver both.
+
 For papers I–IV, **Companion + Guide** opens with a one-page illustrated introduction. The original companion follows with its page numbers unchanged.
 
 | Preprint | Primary Subject | PDFs | Reproducibility | Archive |
@@ -134,6 +136,7 @@ For papers I–IV, **Companion + Guide** opens with a one-page illustrated intro
 | [Splitting and Observation: A Quarter Turn Can Hide from Every Single-Input Test](https://vasja34.github.io/preprints/math-SO/hidden-laws/) | [math.RA](https://vasja34.github.io/preprints/?subject=math.RA#archive "Rings and Algebras")<br>[MSC 16S50](math-SO/hidden-laws/#subject-classification) | [Paper](math-SO/hidden-laws/hidden-laws.pdf) · [Companion](math-SO/hidden-laws/hidden-laws-companion.pdf) | [Project](math-SO/hidden-laws/) · [Lean](math-SO/hidden-laws/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25804788) |
 | [Splitting and Observation: Parity on Row Triples Reveals Which Multiplications Fit](https://vasja34.github.io/preprints/math-SO/possible-products/) | [math.CO](https://vasja34.github.io/preprints/?subject=math.CO#archive "Combinatorics")<br>[MSC 05C22](math-SO/possible-products/#subject-classification) | [Paper](math-SO/possible-products/possible-products.pdf) · [Companion](math-SO/possible-products/possible-products-companion.pdf) | [Project](math-SO/possible-products/) · [Lean](math-SO/possible-products/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25808241) |
 | [Splitting and Observation: One Finite Sentence Can Rule Out Infinitely Many Arithmetics](https://vasja34.github.io/preprints/math-SO/shared-laws/) | [math.LO](https://vasja34.github.io/preprints/?subject=math.LO#archive "Logic")<br>[MSC 03C60](math-SO/shared-laws/#subject-classification) | [Paper](math-SO/shared-laws/shared-laws.pdf) · [Companion](math-SO/shared-laws/shared-laws-companion.pdf) | [Project](math-SO/shared-laws/) · [Lean](math-SO/shared-laws/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25809979) |
+| [Splitting and Observation: Two Witnesses Together Can Rule Out Both Rivals](https://vasja34.github.io/preprints/math-SO/two-witnesses/) | [math.LO](https://vasja34.github.io/preprints/?subject=math.LO#archive "Logic")<br>[MSC 03C60](math-SO/two-witnesses/#subject-classification) | [Paper](math-SO/two-witnesses/two-witnesses.pdf) · [Companion](math-SO/two-witnesses/two-witnesses-companion.pdf) | [Project](math-SO/two-witnesses/) · [Lean](math-SO/two-witnesses/src/lean/results.csv) | — |
 
 ### Mathematical biology
 
@@ -272,7 +275,7 @@ Quick mode does not certify the Lean proofs. Formal verification concerns the el
 |---|---|
 | [Pure mathematics](math-pure/) | 38 preprints |
 | [Mathematical physics](math-physics/) | 5 preprints |
-| [Splitting and Observation](math-SO/) | 8 preprints |
+| [Splitting and Observation](math-SO/) | 9 preprints |
 | [Mathematical biology](math-biology/) | 3 preprints |
 | [Mathematical chemistry](math-chemistry/) | Reserved for future work |
 
