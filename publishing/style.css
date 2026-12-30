@@ -28,15 +28,14 @@ label,select,#filters button{border:1px solid #c8c4c9;border-radius:6px;height:4
 label{gap:8px;width:275px;color:var(--muted)}
 input{border:none;width:100%;padding:0;color:var(--ink);height:100%}
 input:focus{outline:none}
-label:focus-within,select:focus,#filters button:focus{outline:2px solid var(--violet);outline-offset:0}
-#filters:has(:popover-open) button{outline:2px solid var(--violet);outline-offset:0}
+label:focus-within,#filters button:focus,#filters button[aria-expanded="true"]{outline:2px solid var(--violet);outline-offset:0}
 input::placeholder{color:var(--muted)}
 select,#filters button{width:310px;cursor:pointer;text-overflow:ellipsis}
 #filters button{position:relative;text-align:left;padding-right:24px;white-space:nowrap;overflow:hidden}
 #filters button::after{content:"";position:absolute;right:10px;top:16px;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
-select[popover]{position:fixed;inset:auto;margin:0;height:auto;padding:4px;background:white;outline:none}
-select[popover] option{padding-block:4px}
-select[popover] option:hover{background:#eee9fb;color:var(--ink)}
+#subject-list{position:fixed;z-index:11;inset:auto;margin:0;height:auto;padding:4px;background:white;outline:none}
+#subject-list option{padding-block:4px}
+#subject-list option:hover{background:#eee9fb;color:var(--ink)}
 ul{list-style:none;margin:0;padding:0}
 li{display:grid;grid-template-columns:13% 1fr auto;gap:2%;padding:26px 0;border-bottom:1px solid var(--rule)}
 time{color:var(--muted);padding-top:6px}

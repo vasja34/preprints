@@ -11,12 +11,46 @@ from subjects import Subjects
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def check_focus(browser, base, *, touch=False, legacy=False):
+    page = browser.new_page(has_touch=touch, viewport={'width': 390 if touch else 1280, 'height': 800})
+    if legacy:
+        page.add_init_script('delete HTMLElement.prototype.showPopover')
+    page.goto(base.rstrip('/') + '/#archive')
+    trigger = page.locator('#filters button')
+    select = page.get_by_label('Primary Subject', exact=True)
+    search = page.locator('#filters input')
+    assert trigger.count() == 1, 'Native dropdowns capture the first outside click'
+    open_list = trigger.tap if touch else trigger.click
+    press = page.touchscreen.tap if touch else page.mouse.click
+    for target in (search, page.locator('#filters svg')):
+        open_list()
+        assert select.is_visible()
+        # One physical action at the target coordinates. No retries or focus helpers.
+        rect = target.bounding_box()
+        press(rect['x'] + rect['width'] / 2, rect['y'] + rect['height'] / 2)
+        page.keyboard.type('coupling')
+        assert search.input_value() == 'coupling' and not select.is_visible()
+        assert search.evaluate('input => input === document.activeElement')
+        assert trigger.get_attribute('aria-expanded') == 'false'
+        search.clear()
+    open_list()
+    page.keyboard.press('Shift+Tab')
+    assert not select.is_visible() and search.evaluate('input => input === document.activeElement')
+    open_list()
+    page.keyboard.press('Escape')
+    assert not select.is_visible() and trigger.evaluate('button => button === document.activeElement')
+    page.close()
+
+
 def check(base):
     entries = {f.parent.relative_to(ROOT).as_posix() + '/': Subjects.read(f.parent / 'README.md')
                for f in ROOT.glob('math-*/*/*.pdf') if f.parent.name == f.stem}
     primaries = {entry.primary for entry in entries.values()}
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
+        check_focus(browser, base)
+        check_focus(browser, base, legacy=True)
+        check_focus(browser, base, touch=True)
         page = browser.new_page()
         page.goto(base.rstrip('/') + '/#archive')
         select = page.get_by_label('Primary Subject', exact=True)
@@ -35,17 +69,6 @@ def check(base):
             assert page.locator('#count').inner_text() == str(len(actual))
 
         expect(entries)
-        # A second click or search.fill() would hide regressions in focus transfer.
-        for target in (search, page.locator('#filters svg')):
-            trigger.click()
-            assert select.is_visible()
-            target.click()
-            page.keyboard.type('coupling')
-            assert search.input_value() == 'coupling' and not select.is_visible()
-            search.clear()
-        trigger.click()
-        page.keyboard.press('Escape')
-        assert not select.is_visible()
         for code in sorted(primaries):
             choose(code)
             assert parse_qs(urlsplit(page.url).query)['subject'] == [code]

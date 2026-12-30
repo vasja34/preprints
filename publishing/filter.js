@@ -23,47 +23,78 @@ function filter() {
   empty.hidden = count !== 0;
 }
 
-// A system dropdown can swallow the click that should focus Search. Use a
-// single-select list inside the page so light dismissal leaves that click intact.
-if ('showPopover' in subject && !matchMedia('(pointer: coarse)').matches) {
-  subject.popover = 'auto';
-  subject.size = subject.options.length + subject.querySelectorAll('optgroup').length;
-  subject.autofocus = true;
-  subjectButton.type = 'button';
-  subjectButton.setAttribute('aria-haspopup', 'listbox');
-  subjectButton.popoverTargetElement = subject;
-  subject.before(subjectButton);
+// Keep the list on the page even on touch screens and browsers without
+// Popover support. A system dropdown consumes the first click outside it.
+subject.id = 'subject-list';
+subject.size = Math.max(2, subject.options.length + subject.querySelectorAll('optgroup').length);
+subject.hidden = true;
+subjectButton.type = 'button';
+subjectButton.setAttribute('aria-haspopup', 'listbox');
+subjectButton.setAttribute('aria-controls', subject.id);
+subjectButton.setAttribute('aria-expanded', 'false');
+subject.before(subjectButton);
 
-  function placeList() {
-    const rect = subjectButton.getBoundingClientRect();
-    const below = innerHeight - rect.bottom;
-    const above = rect.top - document.querySelector('header').getBoundingClientRect().bottom;
-    const up = above > below;
-    Object.assign(subject.style, {
-      left: rect.left + 'px', width: rect.width + 'px',
-      top: up ? 'auto' : rect.bottom + 4 + 'px',
-      bottom: up ? innerHeight - rect.top + 4 + 'px' : 'auto',
-      maxHeight: Math.max(80, (up ? above : below) - 12) + 'px'
-    });
-  }
-  subject.addEventListener('beforetoggle', event => {
-    if (event.newState === 'open') placeList();
+function placeList() {
+  if (subject.hidden) return;
+  const rect = subjectButton.getBoundingClientRect();
+  // On narrow screens Search sits above the button. Keep both controls clear.
+  const top = filters.getBoundingClientRect().top;
+  const below = innerHeight - rect.bottom;
+  const above = top - document.querySelector('header').getBoundingClientRect().bottom;
+  const up = above > below;
+  Object.assign(subject.style, {
+    left: rect.left + 'px', width: rect.width + 'px',
+    top: up ? 'auto' : rect.bottom + 4 + 'px',
+    bottom: up ? innerHeight - top + 4 + 'px' : 'auto',
+    maxHeight: Math.max(80, (up ? above : below) - 12) + 'px'
   });
-  subject.addEventListener('click', event => {
-    if (event.target.matches('option')) subject.hidePopover();
-  });
-  subject.addEventListener('keydown', event => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      subject.hidePopover();
-    }
-  });
-  subject.addEventListener('blur', event => {
-    if (event.relatedTarget !== subjectButton) subject.hidePopover();
-  });
-  window.addEventListener('resize', () => { if (subject.matches(':popover-open')) placeList(); });
-  window.addEventListener('scroll', () => { if (subject.matches(':popover-open')) placeList(); });
 }
+
+function closeList(restoreFocus = false) {
+  subject.hidden = true;
+  subjectButton.setAttribute('aria-expanded', 'false');
+  if (restoreFocus) subjectButton.focus({preventScroll: true});
+}
+
+subjectButton.addEventListener('click', () => {
+  if (!subject.hidden) return closeList();
+  subject.hidden = false;
+  subjectButton.setAttribute('aria-expanded', 'true');
+  placeList();
+  subject.focus({preventScroll: true});
+});
+
+// Dismiss before the browser places the caret. Leave the original click and
+// its focus destination intact, including clicks on the Search label or icon.
+function dismissOutside(event) {
+  if (!subject.hidden && !subject.contains(event.target) && !subjectButton.contains(event.target)) {
+    closeList();
+  }
+}
+document.addEventListener('pointerdown', dismissOutside, true);
+document.addEventListener('focusin', dismissOutside);
+
+// A tap may change the selection without firing a click on the option.
+// Keep the list open while navigating with arrow keys or typeahead.
+let touchSelection = false;
+subject.addEventListener('pointerdown', event => {
+  touchSelection = event.pointerType === 'touch';
+});
+subject.addEventListener('click', event => {
+  if (event.target.matches('option')) closeList(true);
+});
+subject.addEventListener('keydown', event => {
+  touchSelection = false;
+  if (event.key === 'Tab' && event.shiftKey) {
+    event.preventDefault();
+    search.focus();
+  } else if (['Escape', 'Enter', ' '].includes(event.key)) {
+    event.preventDefault();
+    closeList(true);
+  }
+});
+window.addEventListener('resize', placeList);
+window.addEventListener('scroll', placeList);
 
 function updateSubject() {
   filter();
@@ -76,7 +107,10 @@ function updateSubject() {
 
 filters.hidden = false;
 search.addEventListener('input', filter);
-subject.addEventListener('change', updateSubject);
+subject.addEventListener('change', () => {
+  updateSubject();
+  if (touchSelection) closeList(true);
+});
 empty.querySelector('button').onclick = () => {
   subject.value = search.value = '';
   updateSubject();
