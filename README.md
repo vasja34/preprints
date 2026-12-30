@@ -19,9 +19,11 @@ The programme combines mathematical constructions, proofs, explicit counterexamp
 
 ## Preprint catalogue
 
-Select a title for the abstract, keywords and downloadable BibTeX. **Zenodo** opens the archived version. **Project** contains the examples, code and verification instructions. **Lean** lists the formal declarations.
+Select a title for the abstract, keywords and downloadable BibTeX. Each article page offers **Main Paper** for the research PDF and **Illustrated Companion** for a worked introduction. **Zenodo** opens the archived version. **Project** contains the examples, code and verification instructions. **Lean** lists the formal declarations.
 
-The [online archive](https://vasja34.github.io/preprints/#archive) includes 39 interactive dashboards. On desktop, selecting a paper, companion or dashboard from the archive reuses one reader tab and keeps your search and scroll position. Use Ctrl+Click or Cmd+Click to compare papers in separate tabs.
+The [online archive](https://vasja34.github.io/preprints/#archive) includes 39 interactive dashboards. To try an experiment, select the green **Interactive Dashboard** button in the catalogue or on the article page. Try [Best Coupling](https://vasja34.github.io/preprints/math-pure/common-factors/dashboard.html) to see how moving a threshold changes the result.
+
+On desktop, selecting a paper, companion or dashboard from the archive reuses one reader tab and keeps your search and scroll position. Use Ctrl+Click or Cmd+Click to compare papers in separate tabs.
 
 ### Pure mathematics
 
