@@ -7,7 +7,7 @@
 
 [Search the archive](https://vasja34.github.io/preprints/) · [Download Zenodo links and DOIs (CSV)](https://vasja34.github.io/preprints/zenodo.csv) · [Publishing guide](publishing/README.md)
 
-**52 preprints** · [Pure mathematics (38)](#pure-mathematics) · [Mathematical physics (5)](#mathematical-physics) · [Splitting and Observation (7)](#splitting-and-observation) · [Mathematical biology (2)](#mathematical-biology) · [Selected results](#selected-results) · [Reproducibility](#research-materials-and-reproducibility)
+**54 preprints** · [Pure mathematics (38)](#pure-mathematics) · [Mathematical physics (5)](#mathematical-physics) · [Splitting and Observation (8)](#splitting-and-observation) · [Mathematical biology (3)](#mathematical-biology) · [Selected results](#selected-results) · [Reproducibility](#research-materials-and-reproducibility)
 
 ## Research overview
 
@@ -25,7 +25,7 @@ Select a title for the abstract, keywords and downloadable BibTeX. Each article 
 
 Both PDFs end with two full, clickable URLs after **References**. **GitHub** opens the project folder. **Website** opens the article page.
 
-The [online archive](https://vasja34.github.io/preprints/#archive) includes 52 interactive dashboards, one for each preprint. To try an experiment, select the **Interactive Dashboard** button in the catalogue or on the article page. Try [Best Coupling](https://vasja34.github.io/preprints/math-pure/common-factors/dashboard.html) to see how moving a threshold changes the result.
+The [online archive](https://vasja34.github.io/preprints/#archive) includes 54 interactive dashboards, one for each preprint. To try an experiment, select the **Interactive Dashboard** button in the catalogue or on the article page. Try [Best Coupling](https://vasja34.github.io/preprints/math-pure/common-factors/dashboard.html) to see how moving a threshold changes the result.
 
 On desktop, selecting a paper, companion or dashboard from the archive reuses one reader tab and keeps your search and scroll position. Use Ctrl+Click or Cmd+Click to compare papers in separate tabs.
 
@@ -120,6 +120,8 @@ The sixth paper asks whether a system admits a quarter turn. [Try choosing one r
 
 [Flip one of three lamps](https://vasja34.github.io/preprints/math-SO/possible-products/dashboard.html#question). Two of the three pairwise comparisons change. The seventh paper uses triples whose sum stays even under every lighting to determine which multiplications fit the observations.
 
+[Would you bet on seven?](https://vasja34.github.io/preprints/math-SO/shared-laws/dashboard.html#question) Both odd numbers and divisors of 15 give the same answers from 1 through 5. The paper asks whether one fixed question can recognize every odd setting of a hidden multiplication. Two unknowns suffice. One cannot do it, even across several equations.
+
 For papers I–IV, **Companion + Guide** opens with a one-page illustrated introduction. The original companion follows with its page numbers unchanged.
 
 | Preprint | Primary Subject | PDFs | Reproducibility | Archive |
@@ -131,17 +133,21 @@ For papers I–IV, **Companion + Guide** opens with a one-page illustrated intro
 | [Splitting and Observation: The Same Scales, Lengths and Budgets Can Reveal or Hide a Growth Law](https://vasja34.github.io/preprints/math-SO/growth-and-matching/) | [math.CA](https://vasja34.github.io/preprints/?subject=math.CA#archive "Classical Analysis and ODEs")<br>[MSC 26A12](math-SO/growth-and-matching/#subject-classification) | [Paper](math-SO/growth-and-matching/growth-and-matching.pdf) · [Companion](math-SO/growth-and-matching/growth-and-matching-companion.pdf) | [Project](math-SO/growth-and-matching/) · [Lean](math-SO/growth-and-matching/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25804784) |
 | [Splitting and Observation: A Quarter Turn Can Hide from Every Single-Input Test](https://vasja34.github.io/preprints/math-SO/hidden-laws/) | [math.RA](https://vasja34.github.io/preprints/?subject=math.RA#archive "Rings and Algebras")<br>[MSC 16S50](math-SO/hidden-laws/#subject-classification) | [Paper](math-SO/hidden-laws/hidden-laws.pdf) · [Companion](math-SO/hidden-laws/hidden-laws-companion.pdf) | [Project](math-SO/hidden-laws/) · [Lean](math-SO/hidden-laws/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25804788) |
 | [Splitting and Observation: Parity on Row Triples Reveals Which Multiplications Fit](https://vasja34.github.io/preprints/math-SO/possible-products/) | [math.CO](https://vasja34.github.io/preprints/?subject=math.CO#archive "Combinatorics")<br>[MSC 05C22](math-SO/possible-products/#subject-classification) | [Paper](math-SO/possible-products/possible-products.pdf) · [Companion](math-SO/possible-products/possible-products-companion.pdf) | [Project](math-SO/possible-products/) · [Lean](math-SO/possible-products/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25808241) |
+| [Splitting and Observation: One Finite Sentence Can Rule Out Infinitely Many Arithmetics](https://vasja34.github.io/preprints/math-SO/shared-laws/) | [math.LO](https://vasja34.github.io/preprints/?subject=math.LO#archive "Logic")<br>[MSC 03C60](math-SO/shared-laws/#subject-classification) | [Paper](math-SO/shared-laws/shared-laws.pdf) · [Companion](math-SO/shared-laws/shared-laws-companion.pdf) | [Project](math-SO/shared-laws/) · [Lean](math-SO/shared-laws/src/lean/results.csv) | — |
 
 ### Mathematical biology
 
 Two of four cells show a dot. Two show a stroke. How many show both? In [the opening experiment](https://vasja34.github.io/preprints/math-biology/observed-together/dashboard.html#question), move the marks while keeping both totals fixed. Zero, one and two are all possible. The first biology paper asks which observations must stay paired to recover what happened in the same cell. The counts in this example are hypothetical.
 
-The second paper asks how much a string of [overlapping table lookups](https://vasja34.github.io/preprints/math-biology/overlapping-lookups/dashboard.html#question) reveals. Each lookup starts one letter after the previous one. With the standard genetic code, at most eight DNA sequences of the given length fit the complete list of replies.
+The second paper asks how much a string of [overlapping table lookups](https://vasja34.github.io/preprints/math-biology/overlapping-lookups/dashboard.html#question) reveals. Each lookup starts one letter after the previous one. With the standard genetic code, at most eight DNA sequences of the given length fit the complete list of replies. The revised example holds six positions fixed and shows how the order of the lookups changes when the last ambiguity disappears.
+
+The third paper asks how to [identify a table when its labels are hidden](https://vasja34.github.io/preprints/math-biology/codon-comparisons/dashboard.html#question). Each comparison tells you only whether two entries agree. Among 25 possible groupings, six rows of comparisons suffice if selected in advance. Choosing each row in light of earlier answers brings the number down to four.
 
 | Preprint | Primary Subject | PDFs | Reproducibility | Archive |
 |---|---|---|---|---|
 | [What Must Be Observed Together? A Foundation for Splitting and Observation in Biology](https://vasja34.github.io/preprints/math-biology/observed-together/) | [math.CO](https://vasja34.github.io/preprints/?subject=math.CO#archive "Combinatorics")<br>[MSC 05C50](math-biology/observed-together/#subject-classification) | [Paper](math-biology/observed-together/observed-together.pdf) · [Companion](math-biology/observed-together/observed-together-companion.pdf) | [Project](math-biology/observed-together/) · [Lean](math-biology/observed-together/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25804796) |
-| [Splitting and Observation: Overlapping Lookups in the Standard Genetic Code Leave at Most Eight Possible DNA Sequences](https://vasja34.github.io/preprints/math-biology/overlapping-lookups/) | [math.IT](https://vasja34.github.io/preprints/?subject=math.IT#archive "Information Theory")<br>[MSC 94A17](math-biology/overlapping-lookups/#subject-classification) | [Paper](math-biology/overlapping-lookups/overlapping-lookups.pdf) · [Companion](math-biology/overlapping-lookups/overlapping-lookups-companion.pdf) | [Project](math-biology/overlapping-lookups/) · [Lean](math-biology/overlapping-lookups/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25808246) |
+| [Splitting and Observation: Overlapping Lookups in the Standard Genetic Code Leave at Most Eight Possible DNA Sequences](https://vasja34.github.io/preprints/math-biology/overlapping-lookups/) | [math.IT](https://vasja34.github.io/preprints/?subject=math.IT#archive "Information Theory")<br>[MSC 94A17](math-biology/overlapping-lookups/#subject-classification) | [Paper](math-biology/overlapping-lookups/overlapping-lookups.pdf) · [Companion](math-biology/overlapping-lookups/overlapping-lookups-companion.pdf) | [Project](math-biology/overlapping-lookups/) · [Lean](math-biology/overlapping-lookups/src/lean/results.csv) | — |
+| [Splitting and Observation: Four Adaptive Comparison Rows Identify the Genetic Code Partition in a Catalogue of 25](https://vasja34.github.io/preprints/math-biology/codon-comparisons/) | [math.CO](https://vasja34.github.io/preprints/?subject=math.CO#archive "Combinatorics")<br>[MSC 05C15](math-biology/codon-comparisons/#subject-classification) | [Paper](math-biology/codon-comparisons/codon-comparisons.pdf) · [Companion](math-biology/codon-comparisons/codon-comparisons-companion.pdf) | [Project](math-biology/codon-comparisons/) · [Lean](math-biology/codon-comparisons/src/lean/results.csv) | — |
 
 ## Selected results
 
@@ -266,8 +272,8 @@ Quick mode does not certify the Lean proofs. Formal verification concerns the el
 |---|---|
 | [Pure mathematics](math-pure/) | 38 preprints |
 | [Mathematical physics](math-physics/) | 5 preprints |
-| [Splitting and Observation](math-SO/) | 7 preprints |
-| [Mathematical biology](math-biology/) | 2 preprints |
+| [Splitting and Observation](math-SO/) | 8 preprints |
+| [Mathematical biology](math-biology/) | 3 preprints |
 | [Mathematical chemistry](math-chemistry/) | Reserved for future work |
 
 The [Pages workflow](.github/workflows/pages.yml) rebuilds the [website](publishing/) on each push to `main`. It checks the catalogue, article metadata and downloadable files before deployment. The [publishing guide](publishing/README.md) explains how to add a paper, run the [Zenodo release workflow](publishing/ZENODO.md#default-release-workflow) and preview the site locally.

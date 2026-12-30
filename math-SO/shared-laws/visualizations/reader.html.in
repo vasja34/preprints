@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>The Five Answers That Fooled Us · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg xmlns="http://www.w3.org/2000/svg" width="39" height="39" viewBox="0 0 40 40" aria-hidden="true" fill="none"><path d="M33.6 9.8a17 17 0 1 0 0 20.4M3 20h4c9 0 10-10.2 21-10.2h5.6M7 20c9 0 10 10.2 21 10.2h5.6" stroke="#55369e" stroke-width="2.25" stroke-linecap="round"/><circle cx="24" cy="20" r="4.25" fill="#55369e"/><g fill="#8a365c"><circle cx="33.6" cy="9.8" r="3.35"/><circle cx="33.6" cy="30.2" r="3.35"/></g></svg><b>Splitting and Observation</b> <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="shared-laws-companion.pdf">Companion <span>PDF</span></a>
+   <a href="shared-laws.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Five answers"><span aria-hidden="true">01</span><b>Five answers</b></a>
+ <a href="#plane" title="Hidden square"><span aria-hidden="true">02</span><b>Hidden square</b></a>
+ <a href="#turn" title="Moving mark"><span aria-hidden="true">03</span><b>Moving mark</b></a>
+ <a href="#lines" title="Why three twos"><span aria-hidden="true">04</span><b>Why three twos</b></a>
+ <a href="#trees" title="Three prices"><span aria-hidden="true">05</span><b>Three prices</b></a>
+ <a href="#signs" title="One world"><span aria-hidden="true">06</span><b>One world</b></a>
+ <a href="#proof" title="Which laws travel"><span aria-hidden="true">07</span><b>Which laws travel</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+<div class="lab-opening"><div class="opening-copy">
+ <p class="kicker">01 · Five answers</p>
+ <h1 id="title">Would you bet on seven?</h1>
+ <p class="standfirst">A rule accepts 1, 3 and 5. It rejects 2 and 4. You might guess it accepts every odd number. Can a strip of fifteen squares fool you?</p>
+ <p class="guide-note">Try pieces of length 5. Predict what length 7 will do. A perfect fit counts as yes. Count the squares left after the last cut.</p>
+ <div class="paths-in"><a href="#plane">Hide the setting</a><a href="#turn">Try two unknowns</a></div>
+</div>
+<div class="first-instrument" role="group" aria-label="Cut a strip of fifteen">
+ <p class="cap">Cut the strip</p>
+ <div id="strip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 100" role="img" aria-label="Fifteen squares cut into groups of 5, with 0 left over"><rect x="15" y="12" width="24" height="36" fill="#e6dff9" stroke="#9887bf"/><rect x="39" y="12" width="24" height="36" fill="#e6dff9" stroke="#9887bf"/><rect x="63" y="12" width="24" height="36" fill="#e6dff9" stroke="#9887bf"/><rect x="87" y="12" width="24" height="36" fill="#e6dff9" stroke="#9887bf"/><rect x="111" y="12" width="24" height="36" fill="#e6dff9" stroke="#9887bf"/><path stroke="#55369e" stroke-width="3" d="M135 6v48"/><rect x="135" y="12" width="24" height="36" fill="#ffffff" stroke="#9887bf"/><rect x="159" y="12" width="24" height="36" fill="#ffffff" stroke="#9887bf"/><rect x="183" y="12" width="24" height="36" fill="#ffffff" stroke="#9887bf"/><rect x="207" y="12" width="24" height="36" fill="#ffffff" stroke="#9887bf"/><rect x="231" y="12" width="24" height="36" fill="#ffffff" stroke="#9887bf"/><path stroke="#55369e" stroke-width="3" d="M255 6v48"/><rect x="255" y="12" width="24" height="36" fill="#e6dff9" stroke="#9887bf"/><rect x="279" y="12" width="24" height="36" fill="#e6dff9" stroke="#9887bf"/><rect x="303" y="12" width="24" height="36" fill="#e6dff9" stroke="#9887bf"/><rect x="327" y="12" width="24" height="36" fill="#e6dff9" stroke="#9887bf"/><rect x="351" y="12" width="24" height="36" fill="#e6dff9" stroke="#9887bf"/><path stroke="#55369e" stroke-width="3" d="M375 6v48"/><text x="195" y="83" text-anchor="middle" font-family="sans-serif" font-size="19" fill="#231f36">15 = 3 × 5 + 0</text></svg></div>
+ <div class="live picks"><label>Piece length<select id="piece"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option></select></label><button type="button" id="seven">Try 7</button><button type="button" id="fifteen">Try 15</button><button type="button" class="back" data-reset="0">Reset</button></div>
+ <p id="answer" aria-live="polite">Three fives fit. Both rules say yes.</p>
+ <p class="tiny">Dark edges end a piece. Crosses mark spare squares.</p>
+</div></div>
+<h3>Same start, different futures</h3>
+<p>Two sevens leave one square. The strip says no, oddness says yes. At 15 the two rules agree again. A third rule, “divides 3 or 5”, rejects 15. All three fit the first five answers.</p>
+<p>Replace the strip by one 105 squares long. Now 7 fits too. With enough squares we can imitate any finite run of odd answers. Our harder question is how to get every answer right with a single rule, even when the machine hides the number from us.</p>
+</section>
+<section id="plane" tabindex="-1"><p class="kicker">02 · Hidden square</p><h2>Can a square tell us the setting?</h2>
+<p>Join arrows end to end. Opposite arrows cancel. For a machine square, replace each arrow by the whole strip, then stretch by the hidden setting. Here we open the lid and choose a forward setting. The question inside the machine can ask only whether the result equals a chosen number of copies of the original.</p>
+<p>Try setting 3, five arrows and fifteen copies. Then change the setting to 5. Does a failed trial mean every trial must fail?</p>
+<div class="bench">
+<div class="live picks"><label>Setting<select id="d"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option></select></label><label>Arrows<select id="u"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option></select></label><label>Copies<select id="h"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option selected>15</option></select></label><button type="button" id="solve">Find a trial</button><button type="button" class="back" data-reset="1">Reset</button></div>
+<div id="square" aria-live="polite" aria-atomic="true"><p>3 × 5 × 5 = 75. The 15 copies give 75 too. Cancelling one trial leaves 3 × 5 = 15.</p></div>
+</div>
+<h3>One unknown gives a fixed mark</h3>
+<p>Call this question P<sub>h</sub>, where h counts the copies. We require a nonempty run of arrows after cancellation. Otherwise zero always passes. Cancel the trial length to get setting × trial = h. The possible settings are exactly the divisors of h. Reversing the setting reverses the successful trial.</p>
+<p>Even a complicated equation with one unknown has only finitely many special marks unless it always holds. Stretch every trial by the setting first. Now each equation compares polynomials in that one stretched value. Away from their finitely many exceptional roots, all comparisons have settled. If that settled answer or zero works, every setting works. Otherwise only divisors of finitely many marks work. Oddness keeps changing.</p>
+<p><a href="shared-laws-companion.pdf#page=3">See the marks on a ruler</a> · <a href="shared-laws.pdf#page=8">Prove the finite bound</a></p></section>
+<section id="turn" tabindex="-1"><p class="kicker">03 · Moving mark</p><h2>A second unknown lets the mark move</h2>
+<p>We must supply two stretched values x and y made of whole blocks of the setting. Let y be t copies of x. Square t, subtract each of the five cards and multiply the answers. Divide by 8 to get x. Try t = 0 at length 3, change the length to 7, then try t = 4. Predict which marks can be reached.</p>
+<div class="bench">
+<div class="live picks"><label>Setting<select id="length"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option></select></label><label>Copies t<select id="slope"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option><option>32</option><option>33</option><option>34</option><option>35</option><option>36</option><option>37</option><option>38</option><option>39</option><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option><option>45</option><option>46</option><option>47</option><option>48</option><option>49</option><option>50</option><option>51</option><option>52</option><option>53</option><option>54</option><option>55</option><option>56</option><option>57</option><option>58</option><option>59</option><option>60</option><option>61</option></select></label><button type="button" id="fresh">Set 7 and t = 0</button><button type="button" id="find">Find first fit</button><button type="button" class="back" data-reset="2">Reset</button></div>
+<div id="moving" aria-live="polite" aria-atomic="true"><p>At 3 with t = 0 the five differences are −2, −3, −6, −5, −10. Their product is −1800. Divide by 8 to get −225. It gives 75 backward blocks and a neutral second input.</p></div>
+</div>
+<h3>Why a failed trial can mislead</h3>
+<p>At 7 the first two even choices of t miss. At t = 4, the first card gives 16 − 2 = 14. The product is 120120 and x is 15015. Split x and 4x into sevens to get the two inputs 2145 and 8580. At 2 no trial works. The next experiment explains the difference.</p>
+<p>“Find first fit” scans whole t from 0 upward. For an odd setting d, the proof guarantees a fit before 2d. Settings run from 1 to 31. You can try t from 0 to 61. At 7 this search finds t = 3 and x = −63 before the even-only scan in the paper finds t = 4. The arithmetic uses exact whole numbers.</p>
+</section>
+<section id="lines" tabindex="-1"><p class="kicker">04 · Why three twos</p><h2>Where did the fourth factor of two go?</h2>
+<p>Give a card one dot each time its difference can be divided exactly by 2. Predict the total for odd t. Try 1 and then 4. Do the dots stay on the same cards?</p>
+<div class="bench">
+<div class="live picks"><label>Copies t<select id="factor"><option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option></select></label><button type="button" id="even">Try 4</button><button type="button" class="back" data-reset="3">Reset</button></div>
+<div id="dots" aria-live="polite" aria-atomic="true"><p>At t = 1 the differences are −1, −2, −5, −4, −9. Card 3 gives one dot and card 5 gives two. The others give none.</p></div>
+</div>
+<h3>One equation rules out every even setting</h3>
+<p>Even squares leave remainder 0 on division by 4, so cards 2, 6 and 10 give one dot each. Odd squares leave remainder 1 on division by 8, so cards 3 and 5 supply one and two. Exactly three dots in either case. Dividing by 8 uses all three. The mark x is always odd.</p>
+<p>The machine has no division key. In stretched values it asks for x different from zero and the following equality.</p>
+<p class="eq">(y² − 2x²)(y² − 3x²)(y² − 6x²)(y² − 5x²)(y² − 10x²) = 8x¹¹</p>
+<p>At y = tx each bracket contributes a factor x². Cancel x¹⁰ to obtain the five-card product equal to 8x. Could a fraction y/x escape? Try x = 6 and y = 9. Cancel ten factors of 3. Each bracket becomes 3² minus a multiple of 2², always odd. The right still has a 2. More generally a prime left in the reduced denominator divides the right side and none of the brackets. So y really is a whole number of signed copies of x.</p>
+<p>Every odd setting works. At 63, try t = 10. One difference, 98, supplies 7. Another, 90, supplies 9. The proof finds a square for each prime power and combines the choices. This is the step beyond counting dots.</p>
+<h3>Keep 6 and exclude 12</h3>
+<p>To exclude multiples of 4 instead, square the five-card product and divide by 32. Six factors of two lose five, leaving one. Set t to 0. Can 6 divide the new mark? Can 12?</p>
+<div class="bench"><div id="four" aria-live="polite" aria-atomic="true"><p>At t = 1, the product −360 gives 4050 after squaring and dividing by 32. Six fits, twelve does not.</p></div></div>
+<p>To exclude multiples of 12, accept a setting that misses either 4 or 3. Use the cards for the corresponding prime in each branch, sharing the two slots. See the <a href="shared-laws.pdf#page=5">uniform exclusion theorem</a>.</p>
+<p><a href="shared-laws.pdf#page=6">How the choices combine</a> · <a href="shared-laws-companion.pdf#page=4">The five-card calculation</a></p></section>
+<section id="trees" tabindex="-1"><p class="kicker">05 · Three prices</p><h2>How much did the five answers cost?</h2>
+<p>Count written products. A square costs one, joining any number of copies is free here. Change the last tested length. Predict whether one square can still match every answer you have seen.</p>
+<div class="bench">
+<div class="live picks"><label>Last length<select id="end"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option></select></label><button type="button" id="extend">Try 9</button><button type="button" class="back" data-reset="4">Reset</button></div>
+<div id="price" aria-live="polite" aria-atomic="true"><p>Through 5 the odd lengths are 1, 3 and 5. A mark at 15 fits them all and misses every even step. If every later answer must be no, use the two marks 3 and 5. If oddness must continue forever, no single unknown suffices.</p></div>
+</div>
+<p>On a sample, one mark at the least common multiple of the odd lengths is enough. If every later answer must be no, a larger odd multiple can cover a smaller mark only when at least three times the smaller length still fits. Each surviving mark needs a separate product. Allowing oddness to continue forever instead takes two unknowns.</p>
+<p>These are three distinct specifications. A small count of products can hide a very long instruction to join copies.</p>
+<p><a href="shared-laws.pdf#page=9">Exact global cost</a> · <a href="shared-laws.pdf#page=10">Answers left free</a></p></section>
+<section id="signs" tabindex="-1"><p class="kicker">06 · One world</p><h2>Can three yes answers share a world?</h2>
+<p>A detector gives each object a mark. Each row has a different starting position U. At input u and setting d the row compares the marks at U − du and U + du. Keep every record but forget who produced it. Four unconstrained rows with distinct settings allow all lengths from 2 up. Here a free row still agrees on opposite inputs and gives zero at the neutral object.</p>
+<p>Choose three different prime labels a, b, c. Question I asks whether the setting divides a or b. Question II uses a or c. Question III uses b or c. Predict the setting that answers both I and II. Now ask for all three.</p>
+<div class="bench">
+<div class="live picks"><label>First allowed<select id="minimum"><option selected>2</option><option>1</option></select></label><label>Label a<select id="a"><option selected>2</option><option>3</option><option>5</option><option>7</option><option>11</option></select></label><label>Label b<select id="b"><option>2</option><option selected>3</option><option>5</option><option>7</option><option>11</option></select></label><label>Label c<select id="c"><option>2</option><option>3</option><option selected>5</option><option>7</option><option>11</option></select></label><button type="button" id="unit">Allow 1</button><button type="button" class="back" data-reset="5">Reset</button></div>
+<div id="joint" aria-live="polite" aria-atomic="true"><p>With labels 2, 3, 5 and first length 2, the profiles are yes-yes-no, yes-no-yes, no-yes-yes and no-no-no. At 1 all three answers would be yes.</p></div>
+</div>
+<p>Each row of this answer table holds the world fixed. Each question may use its own trial strips. Moving to another world between questions loses the distinction between separate and simultaneous possibility. Allowing 1 gives a different compatible class. The original four free rows exclude it.</p>
+<p><a href="shared-laws.pdf#page=8">Which families of answer patterns can occur?</a></p></section>
+<section id="proof" tabindex="-1"><p class="kicker">07 · Which laws travel</p><h2>Which laws travel?</h2>
+<p>A stretched strip made of sixes is also made of twos. The same holds for any number of strips. So an example that works at 6 travels to 2. A statement about every trial travels the other way. Try the classes below and then exchange them. Predict which verdicts will change.</p>
+<div class="bench">
+<div class="live picks"><label>First source<select id="s"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label><label>Second source<select id="v"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option selected>10</option><option>11</option><option>12</option></select></label><label>First target<select id="t"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label><label>Second target<select id="w"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label><button type="button" id="swap">Exchange lists</button><button type="button" class="back" data-reset="6">Reset</button></div>
+<div id="orders" aria-live="polite" aria-atomic="true"><p>Source 6, 10. Target 2. Both existential transfers work since 2 divides 6 and 10. Both universal transfers fail since neither divides 2.</p></div>
+</div>
+<h3>How to read the verdicts</h3>
+<p>For common laws check every target. For possible laws check every source. For ∃ the target must divide its source partner. For ∀ the source must divide its target partner.</p>
+<p>Repeated entries count once. Common means in every world on the list. Possible means in at least one. Existential asks for some trial, universal for all trials. A failed transfer names a sentence in the source collection missing from the target. P(h) accepts divisors of h. N(h) accepts settings that are not multiples of h. Negating a sentence switches the quantifier.</p>
+<p>The old square question P distinguishes individuals. N lets one fixed sentence exclude an infinite family. Two variables suffice to witness failed transfer. The theorem gives no procedure to decide every sentence and makes no claim that every sentence can be rewritten with two variables.</p>
+<p><a href="shared-laws.pdf#page=7">All four directions</a> · <a href="shared-laws.pdf#page=4">Build the sentence</a> · <a href="shared-laws-companion.pdf#page=5">Return to the observations</a> · <a href="src/lean/results.csv">Proof index</a></p></section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

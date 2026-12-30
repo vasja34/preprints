@@ -67,17 +67,34 @@
   </div>
  </div>
  <h2>Shared positions connect the two triplets</h2>
- <p>The first paper asked what we lose if we count replies separately. Here the two windows share addresses. The letter under your finger has to satisfy both replies. This is the part of Splitting and Observation we use throughout the experiment.</p>
- <p>In the human gene <i>CDKN2A</i>, transcripts for two proteins share exon 2 and use it in different frames. Our exercise goes further by asking for a table entry at every start. <a href="overlapping-lookups.pdf#page=1">Read the biological example and its source</a>.</p>
+ <p>The two triplets share DNA positions. The letter under your finger has to fit both replies. This is the test from Splitting and Observation. List every word that fits the record and compare the letters in one space. When they all agree, we know that letter even if the whole word is still uncertain.</p>
+ <p>In the human gene <i>CDKN2A</i>, transcripts for two proteins share exon 2 and use it in different frames. Our exercise goes further by asking for a table entry at every start. <a href="overlapping-lookups.pdf#page=2">Read the biological example and its source</a>.</p>
 </section>
 <section id="recover" tabindex="-1">
  <h2>At most eight DNA sequences fit the replies</h2>
  <p>S stands for serine, A for alanine and P for proline. A star means stop. Keep writing replies after a star in this table exercise. A reply is a name. In a DNA spelling, A means adenine.</p>
  <p>All alanine spellings begin with GC. For SA only AGC fits the first three spaces and the last base is free. That gives four ways to fill four spaces. If you saw two independent codons in a peptide instead, you would have six times four ways to fill six spaces.</p>
+ <h3>The same six positions can leave six, two or one spelling</h3>
+ <p>Keep serine at start 1 and methionine at start 4. These two triplets occupy one frame. Methionine has a single spelling, ATG. Any of the six serine spellings can precede it. The two other starts cross the boundary between the codons.</p>
+ <div class="instrument">
+  <div class="cap">Add the missing observations</div>
+  <p>First reveal histidine at start 3. Predict which serine spellings survive. Then choose alanine or proline at start 2. Each column in the record has its own start. A dot means that the answer is hidden.</p>
+  <div class="live"><label><input type="checkbox" id="seeH">Start 3 gives histidine (H)</label>
+  <label>Start 2 <select id="middleReply"><option value=".">Hidden</option><option value="A">Alanine (A)</option><option value="P">Proline (P)</option></select></label>
+  <button id="clearEvidence">Cover both</button></div>
+  <div role="status"><p class="result" id="evidenceCount">S · · M gives six possible words.</p>
+  <div id="evidenceWords" class="tracks">TCTATG · TCCATG · TCAATG · TCGATG · AGTATG · AGCATG</div>
+  <p id="forced">Only the last three letters, ATG, are fixed.</p></div>
+ </div>
+ <p>Histidine requires CAT or CAC. The third letter of the serine codon must therefore be C. The two survivors are AGCATG and TCCATG. Only their second lookup differs. GCA gives alanine and CCA gives proline. A protein sequence from the original frame alone cannot make this choice.</p>
+ <p>Now cover both and choose alanine first. The choice of AGC is already settled. With ATG in place the third triplet has to be CAT. Reveal histidine to check your prediction. Both orders use the same two extra starts, but only one of them needs a second step to identify the DNA.</p>
+ <p><a href="overlapping-lookups-companion.pdf#page=7">Work through the six positions on paper</a> · <a href="overlapping-lookups.pdf#page=2">Compare the two hidden words</a></p>
+ <h3>All starts are now present</h3>
+ <p>For the next experiment each symbol occupies a consecutive start. SAHM therefore means four overlapping lookups on six bases. Here an empty list is a possible result. It tells us that the proposed replies cannot come from one word.</p>
  <div class="instrument">
   <div class="cap">One start at a time</div>
   <div class="live"><label>Standard table replies <input id="record" maxlength="40" value="SA" spellcheck="false"></label><button id="read">Find all</button></div>
-  <div class="live"><button data-report="SA">SA</button><button data-report="RGGG">RGGG</button><button data-report="*D">*D</button><button data-report="*K">*K</button><button data-report="ERA">ERA</button></div>
+  <div class="live"><button data-report="SA">SA</button><button data-report="SAHM">SAHM</button><button data-report="SPHM">SPHM</button><button data-report="RGGG">RGGG</button><button data-report="RGGGGGGGGG">R and nine Gs</button><button data-report="*D">*D</button><button data-report="*K">*K</button><button data-report="ERA">ERA</button></div>
   <p>Use 1 to 40 symbols from ACDEFGHIKLMNPQRSTVWY or *. This limit keeps the display short.</p>
   <div role="status"><p class="result" id="found">SA has 4 spellings.</p><div class="tracks" id="steps">SA → G in space 2</div>
   <div class="tracks" id="ends">A + G + CT, CC, CA or CG</div><div id="solutions" class="tracks">AGCT · AGCC · AGCA · AGCG</div></div>
@@ -87,6 +104,16 @@
  <table><thead><tr><th>First reply</th><th>Second base</th></tr></thead><tbody>
  <tr><td>F I L M V</td><td>T</td></tr><tr><td>A P T</td><td>C</td></tr><tr><td>D E H K N Q Y</td><td>A</td></tr><tr><td>C G R W</td><td>G</td></tr><tr><td>S</td><td>G if yes, C otherwise</td></tr><tr><td>*</td><td>G if yes, A otherwise</td></tr></tbody></table>
  <p>For RGGG, trace the three pairs RG, GG and GG. They fix GGG in spaces 2 to 4. Choose A or C before it and GT, GC, GA or GG after it. Eight words work. Each further G keeps eight choices. One extra start on the left and two on the right would move the entire original word inside the known part.</p>
+ <h3>One strand, two observation rules</h3>
+ <p>Keep the length at twelve bases. The four starts in the first frame are 1, 4, 7 and 10. Arginine followed by three glycines admits 6 × 4 × 4 × 4 = 384 spellings. Supply glycine at all six intervening starts. The ten replies now consist of R and nine Gs. Try that button above. Every word has G in spaces 2 through 11. The two possible beginnings and four endings leave just eight words.</p>
+ <h3>Three longer words agree on the original twelve letters</h3>
+ <p>Add lysine (K) immediately before the ten replies and append valine (V) and stop (*). Predict which of the eight original spellings will survive.</p>
+ <div class="live"><button data-report="KRGGGGGGGGGV*">Add K on the left and V* on the right</button></div>
+ <p class="result" id="extendedWords" aria-live="polite">Cross off the first base and the final two in each answer.</p>
+ <p>Compare the three ways to finish the longer word. Brackets mark the original fragment.</p>
+ <div class="tracks">A [AGGGGGGGGGGT] AA<br>A [AGGGGGGGGGGT] AG<br>A [AGGGGGGGGGGT] GA</div>
+ <p>The original fragment is always A, ten Gs and T. Lysine fixes its first letter and valine fixes its last. The two new bases at the right complete one of three stop codons. All the old positions are now interior positions. <a href="overlapping-lookups-companion.pdf#page=8">Check the three extra starts on paper</a>.</p>
+ <h3>A complete record can still be impossible</h3>
  <p>Try ERA. ER can use GAGA or GAGG. RA needs CGC followed by any base. The shared arginine would need AGA or AGG on the left and CGC on the right. Every pair exists and the triple fails. <a href="overlapping-lookups.pdf#page=5">Read the algorithm</a>.</p>
 </section>
 <section id="join" tabindex="-1">
@@ -105,7 +132,7 @@
  </div>
  <h3>The one step that needs proof</h3>
  <p>Keep the prefix through the second space of the shared pair. Copy the rest from the new piece. An earlier start still sees its original letters. The first shared reply now mixes the two pieces. The full grid guarantees it still works. All 90 attained pairs in the standard table have complete grids. So each new triple adds one reply, however long the word becomes.</p>
- <p>Table 12 moves CTG from leucine to serine. All 97 attained pairs still determine the second space. Yet SL* forces the C row and L*D forces the GA column. The missing corner rules out the whole record. Try another corner. That corner can work for L* alone while the full record still fails. <a href="overlapping-lookups-companion.pdf#page=3">Follow the join on paper</a>.</p>
+ <p>Table 12 moves CTG from leucine to serine. All 97 attained pairs still determine the second space. Yet SL* forces the C row and L*D forces the GA column. The missing corner rules out the whole record. Try another corner. That corner can work for L* alone while the full record still fails. <a href="overlapping-lookups-companion.pdf#page=4">Follow the join on paper</a>.</p>
 </section>
 <section id="gap" tabindex="-1">
  <h2>Distant starts can leave a gap unresolved</h2>
@@ -116,7 +143,7 @@
   <p class="result" role="status" id="gapOut">The visible replies agree. Space 3 may hold T or C.</p>
  </div>
  <p>The missing start gives ATT or ACT, hence isoleucine (I) or threonine (T). Only three starts touch the changed base. The other two already agree. Any common flanks preserve the collision. A missing address can matter even when many others are available.</p>
- <p>Try a different convention on one triplet. If you repeat it, three indexed cyclic starts separate all 64 spellings under the standard table. Forget which start was first and only 24 rotation classes survive. This separate experiment wraps the ends together. <a href="overlapping-lookups.pdf#page=2">Compare all three records</a>.</p>
+ <p>Try a different convention on one triplet. If you repeat it, three indexed cyclic starts separate all 64 spellings under the standard table. Forget which start was first and only 24 rotation classes survive. This separate experiment wraps the ends together. <a href="overlapping-lookups.pdf#page=3">Compare all three records</a>.</p>
 </section>
 <section id="loss" tabindex="-1">
  <h2>The worst case costs three bits</h2>
@@ -130,7 +157,7 @@
  </div>
  <h3>Two thresholds</h3>
  <p>Multiply each bar's fraction of the inputs by log₂ of its size and add. For independent uniform bases the mean is constant from two replies on. At three replies the first three bases suffice for the left count and the last four for the right count. Their logarithms add even where these stretches overlap. The direct count at two replies gives the same mean. From five replies the two stretches no longer overlap, and the entire distribution stays fixed.</p>
- <p>Now select a random start in repeated TTAACTGA. TTAA and CTGA both give L*. The next reply separates them. The mean loss falls from 0.25 bits at two replies to zero at three. Under a stationary first-order source, knowing the present base suffices for predicting the next one given the past. Then the two ends have separate probability weights and the loss stays constant, though its value can change. The repeating example needs a longer memory. <a href="overlapping-lookups.pdf#page=6">Check the counts and the source assumptions</a>.</p>
+ <p>Now select a random start in repeated TTAACTGA. TTAA and CTGA both give L*. The next reply separates them. The mean loss falls from 0.25 bits at two replies to zero at three. Under a stationary first-order source, knowing the present base suffices for predicting the next one given the past. Then the two ends have separate probability weights and the loss stays constant, though its value can change. The repeating example needs a longer memory. <a href="overlapping-lookups.pdf#page=7">Check the counts and the source assumptions</a>.</p>
 </section>
 <section id="groups" tabindex="-1">
  <h2>Shorter records require more groups</h2>
@@ -161,7 +188,11 @@
   <div class="tracks" role="status" id="cycle">CTGAA → 02203<br>CAAAA → 02203</div>
   <p id="period">Space 2 differs. Repeating both records hides the difference at any length.</p>
  </div>
- <p>Shift a disagreement to the proposed target. No group reader can resolve it. To test every width for any grouping, follow two rival spellings one letter at a time, keeping only steps giving equal replies. The two last letters of each spelling define one of 256 states. Cross out any state with no way in or out. Repeat. A surviving disagreement can be extended in both directions forever. <a href="overlapping-lookups.pdf#page=10">Inspect the graph proof and the 27 rows</a>.</p>
+ <p>Shift a disagreement to the proposed target. No group reader can resolve it. To test every width for any grouping, follow two rival spellings one letter at a time, keeping only steps giving equal replies. The two last letters of each spelling define one of 256 states. Cross out any state with no way in or out. Repeat. A surviving disagreement can be extended in both directions forever. <a href="overlapping-lookups.pdf#page=11">Inspect the graph proof and the 27 rows</a>.</p>
+ <h3>The evidence a record must retain</h3>
+ <p>At the beginning we could tell G from C in the middle of a serine codon because we knew which triplet started there. A complete record repeats this advantage along the strand. Even when eight words survive, every one of them agrees throughout the interior. A missing reply can instead hide a difference that no amount of common flanking DNA will reveal.</p>
+ <p>Lèbre and Gascuel studied constraints between proteins in two overlapping frames. Here we assume replies at every start. This additional information lets us list every compatible DNA sequence and prove that even the longest feasible record has at most eight spellings under the standard table. <a href="overlapping-lookups.pdf#page=2">Compare the two observation rules</a>.</p>
+ <p>For a new record first check that at least one spelling fits. Compare the alternatives at the position that matters. Two different letters at that position show exactly what was lost. Agreement across every alternative gives a definite answer without requiring the entire DNA sequence. <a href="overlapping-lookups.pdf#page=13">Research conclusions</a></p>
  <p>These groups test the preservation of a letter. They do not establish chemical equivalence or explain the origin of the genetic code. <a href="src/lean/results.csv">Proof index</a> · <a href="#question">Return to serine</a></p>
 </section>
 </main>

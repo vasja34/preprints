@@ -115,3 +115,44 @@ def test_period_five_rejections_and_group_witnesses():
     with pytest.raises(ValueError,match="partition"):
         ref["project"](q,"AA")
 
+
+
+def test_same_frame_different_intervening_starts():
+    triplets = lambda a: [x for x, label in codons.items() if label == a]
+    words = {s+m for s, m in product(triplets("S"), triplets("M"))}
+    assert len(words) == 6
+    # Read each overlapping triplet directly, including the unobserved starts.
+    records = {x: "".join(codons[x[i:i+3]] for i in range(4)) for x in words}
+    assert {x for x, y in records.items() if y[2] == "H"} == {"AGCATG", "TCCATG"}
+    for label, spelling in [("A", "AGCATG"), ("P", "TCCATG")]:
+        assert {x for x, y in records.items() if y[1] == label} == {spelling}
+        assert records[spelling] == "S"+label+"HM"
+        assert ref["recover"](records[spelling]) == [spelling]
+
+
+@pytest.mark.parametrize("k", [2, 3, 4, 5])
+def test_disjoint_and_overlapping_on_the_same_fragment(k):
+    groups = [[x for x, a in codons.items() if a == label] for label in "R"+"G"*(k-1)]
+    frame = {"".join(parts) for parts in product(*groups)}
+    assert len(frame) == 6*4**(k-1)
+    if k == 4:
+        assert len(frame) == 384
+    keep = {x for x in frame if all(codons[x[i:i+3]] == "G"
+                                     for i in range(1, len(x)-2) if i % 3)}
+    assert keep == {a+"G"*(3*k-2)+d for a in "AC" for d in "TCAG"}
+    assert sorted(keep) == ref["recover"]("R"+"G"*(3*k-3))
+
+
+
+def test_unique_interval_inside_three_distinct_extensions():
+    old = "R" + "G"*9
+    report = "K"+old+"V*"
+    # All 8 possible old words times the 64 choices of the three outside bases.
+    extended = {a+x+b+c for x in spellings(old) for a,b,c in product(bases,repeat=3)}
+    assert len(extended) == 512
+    keep = {x for x in extended if
+            "".join(codons[x[i:i+3]] for i in range(13)) == report}
+    assert keep == {"AA"+"G"*10+stop for stop in ("TAA", "TAG", "TGA")}
+    assert {x[1:-2] for x in keep} == {"A"+"G"*10+"T"}
+    assert sorted(keep) == ref["recover"](report)
+

@@ -1,0 +1,43 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Section 3,3,All equivalences reproducing each recorded comparison,Codon.Fits,definition,src/lean/Codon/Certificate.lean,7,Codon
+Section 3,3,Exact recovery against arbitrary equivalences,Codon.Exact,definition,src/lean/Codon/Certificate.lean,11,Codon
+Theorem 7.1,4,Every predicate respecting observed equalities is uniform within each class,Codon.Linked,definition,src/lean/Codon/Certificate.lean,14,Codon
+Theorem 7.1,4,Both possible orders of an observed separation between two classes,Codon.Apart,definition,src/lean/Codon/Certificate.lean,18,Codon
+Theorem 7.1,4,A missed cut gives an admissible refinement,Codon.split_refines,theorem,src/lean/Codon/Certificate.lean,22,Codon
+Theorem 7.1,4,Identify the two blocks containing the chosen representatives,Codon.Fuse,definition,src/lean/Codon/Certificate.lean,30,Codon
+Theorem 7.1,4,Merging the two blocks yields another equivalence,Codon.fusion,theorem,src/lean/Codon/Certificate.lean,33,Codon
+Theorem 7.1,4,A certificate is exact precisely when it hits all cuts and all pairs of classes,Codon.certificate,theorem,src/lean/Codon/Certificate.lean,53,Codon
+Theorem 9.2,7,Two distinct members of a five-element family escape three exclusions,Codon.five_survive,theorem,src/lean/Codon/Feedback.lean,8,Codon
+Theorem 9.2,7,"The three successive observed rows, with choices depending on earlier observations",Codon.Trace,definition,src/lean/Codon/Feedback.lean,14,Codon
+Theorem 9.2,7,If every row has at most one exception then no adaptive three-row strategy separates all five,Codon.three_fail,theorem,src/lean/Codon/Feedback.lean,20,Codon
+Theorem 9.2,7,The 25 frozen representatives in increasing ID order excluding 11 and 28,Codon.book,definition,src/lean/Codon/Catalogue.lean,8,Codon
+Section 9,6,"The reply digit at a codon address, least significant first",Codon.digit,definition,src/lean/Codon/Catalogue.lean,36,Codon
+Section 9,6,"One indexed equality bit of a complete row, with a redundant copy at the opposite endpoint",Codon.row,definition,src/lean/Codon/Catalogue.lean,39,Codon
+Theorem 9.2,7,Lookup by branching on selected coordinates of at most four distinct rows per path,Codon.identify,definition,src/lean/Codon/Catalogue.lean,42,Codon
+Theorem 9.2,7,The displayed procedure returns each representative on its actual row answers,Codon.read_all,theorem,src/lean/Codon/Catalogue.lean,94,Codon
+Theorem 9.2,7,The 25 literal choices have distinct equality transcripts,Codon.distinct_records,theorem,src/lean/Codon/Catalogue.lean,97,Codon
+Theorem 9.2,7,"Indices of the five hard representatives with catalogue IDs 1, 4, 6, 10, 25",Codon.hard,definition,src/lean/Codon/Catalogue.lean,102,Codon
+Theorem 9.2,7,The five representatives are distinct,Codon.hard_injective,theorem,src/lean/Codon/Catalogue.lean,106,Codon
+Theorem 9.2,7,"A possible exceptional index for each mask, with a harmless choice on uninformative rows",Codon.exceptAt,definition,src/lean/Codon/Catalogue.lean,109,Codon
+Theorem 9.2,7,All row bits supplied by a hard representative,Codon.hardRows,definition,src/lean/Codon/Catalogue.lean,115,Codon
+Theorem 9.2,7,A majority reply on the five hard possibilities,Codon.usual,definition,src/lean/Codon/Catalogue.lean,118,Codon
+Theorem 9.2,7,All nonexceptional members agree at every indexed coordinate of every mask,Codon.one_exception,theorem,src/lean/Codon/Catalogue.lean,121,Codon
+Theorem 9.2,7,Any three adaptive choices leave two different hard representatives with the same transcript,Codon.obstruction,theorem,src/lean/Codon/Catalogue.lean,125,Codon
+Theorem 10.1,8,An ordered pair of the present and partner responses,Codon.Both,definition,src/lean/Codon/Partner.lean,7,Codon.All
+Theorem 10.1,8,A sufficient report permits evaluation of the response and of the partner report,Codon.Enough,definition,src/lean/Codon/Partner.lean,10,Codon.All
+Theorem 10.1,8,The supplied involution acts by reversing the ordered pair,Codon.reverse_pair,theorem,src/lean/Codon/Partner.lean,14,Codon.All
+Theorem 10.1,8,The ordered pair is itself an admissible report,Codon.enough_pair,theorem,src/lean/Codon/Partner.lean,18,Codon.All
+Theorem 10.1,8,All sufficient reports refine the pair on the attained values,Codon.coarsest,theorem,src/lean/Codon/Partner.lean,24,Codon.All
+Theorem 10.1,8,Partners giving different responses force a split,Codon.forced_split,theorem,src/lean/Codon/Partner.lean,28,Codon.All
+Theorem 10.1,8,A two-edge path permits precisely these four directions as an upper list,Codon.path_list,theorem,src/lean/Codon/Partner.lean,33,Codon.All
+Theorem 10.1,8,Both reverse orientations of the two witnessed edges are attained,Codon.path_back,theorem,src/lean/Codon/Partner.lean,40,Codon.All
+Theorem 10.1,8,The four endpoint pairs are distinct when the vertices are distinct,Codon.path_distinct,theorem,src/lean/Codon/Partner.lean,47,Codon.All
+Section 1,1,TGT TGC and GAA GAG give two equalities and one cross-block disagreement,Codon.opening,theorem,src/lean/Codon/Examples.lean,8,Codon.All
+Section 1,1,Each of the four cross pairs differs in all three nucleotide positions,Codon.distant,theorem,src/lean/Codon/Examples.lean,13,Codon.All
+Section 10,8,The supplied base partner on TCAG,Codon.mate,definition,src/lean/Codon/Examples.lean,19,Codon.All
+Section 10,8,The supplied partner is its own inverse,Codon.partner_twice,theorem,src/lean/Codon/Examples.lean,22,Codon.All
+Section 10,8,Vary only the third nucleotide in one context,Codon.lastSite,definition,src/lean/Codon/Examples.lean,25,Codon.All
+Section 10,8,The standard TG context alone distinguishes four partner types,Codon.one_context,theorem,src/lean/Codon/Examples.lean,28,Codon.All
+Section 10,8,In table four every individual context loses a distinction,Codon.singleton_fails,theorem,src/lean/Codon/Examples.lean,32,Codon.All
+Section 10,8,In table four TT and AT jointly distinguish the four partner types,Codon.two_contexts,theorem,src/lean/Codon/Examples.lean,36,Codon.All
+Section 10,8,The alternative TG context in table four keeps T and C together,Codon.changed,theorem,src/lean/Codon/Examples.lean,40,Codon.All

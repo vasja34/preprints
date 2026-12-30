@@ -3,7 +3,7 @@
   const at = id=>document.getElementById(id);
   const say = (id,text)=>{at(id).textContent=text;};
   const unique = a=>[...new Set(a)];
-  const initial = {second:"A",guess:"",record:"SA",table:"1",start:"C",tail:"GA",missing:true,
+  const initial = {seeH:false,middleReply:".",second:"A",guess:"",record:"SA",table:"1",start:"C",tail:"GA",missing:true,
     flanks:false,width:"2",law:"uniform",dna:"TCTGAT",count:"4",policy:"keep",shift:0};
   let state=history.state?.windowLab || initial;
   const letters="TCAG", cache=[[""]];
@@ -41,8 +41,21 @@
       " requires "+x.slice(1,3)+". Only "+x.slice(0,3)+" fits serine. Space 2 is "+x[1]+". The last letter is free."):
       "The middle of serine can be C or G. The same base must start the "+name+" codon.");
   }
+  function partialRecord() {
+    // The first frame is fixed. Compare both intervening starts only when visible.
+    const marks="S"+state.middleReply+(state.seeH?"H":".")+"M";
+    const xs=possible("S").flatMap(a=>possible("M").map(b=>a+b)).filter(x=>{
+      const y=report(x);
+      return [...marks].every((v,i)=>v==="." || y[i]===v);
+    });
+    const common=[...xs[0]].map((c,i)=>xs.every(x=>x[i]===c)?c:"·").join("");
+    say("evidenceCount",[...marks].join(" ")+" · "+xs.length+(xs.length===1?" possible word":" possible words"));
+    say("evidenceWords",xs.join(" · "));
+    say("forced","Shared letters in spaces 1 to 6 · "+common+(xs.length===1?". Every letter is fixed.":". A dot marks a position that can vary."));
+  }
   function solve() {
     const y=state.record;
+    say("extendedWords","Cross off the first base and the final two in each answer.");
     for(const id of ["steps","ends","solutions"]) say(id,"");
     if (!/^[ACDEFGHIKLMNPQRSTVWY*]{1,40}$/.test(y)) {
       say("found","Enter 1 to 40 printed reply symbols. Use * for stop."); return;
@@ -74,6 +87,11 @@
     if(!xs.every(x=>report(x)===y)) throw Error("A proposed spelling disagrees with its record");
     say("found",y+" has "+xs.length+(xs.length===1?" spelling.":" spellings."));
     say("solutions",xs.join(" · "));
+    if (y==="KRGGGGGGGGGV*") {
+      const inside=unique(xs.map(x=>x.slice(1,-2)));
+      say("extendedWords",xs.length+" extended words · "+inside.length+
+        " original fragment · "+inside.join(" · ")+". Compare the complete list above.");
+    }
   }
   function pieces() {
     const {table,start,tail}=state, word=start+"T"+tail;
@@ -185,7 +203,7 @@
     say("cycle",pair.map(x=>x+" → "+mark(report(x+x.slice(0,2),"2"),"FHLNQ MPRS DEIKVWY ACGT","0123")).join("\n"));
     say("period","Space "+(1+(6-state.shift)%5)+" differs. Repeating both records hides the difference at any length.");
   }
-  const inputs=["second","table","start","tail","missing","flanks","width","law","count","policy"];
+  const inputs=["seeH","middleReply","second","table","start","tail","missing","flanks","width","law","count","policy"];
   function change(delta,replace=false){
     state={...state,...delta};
     for(const id of [...inputs,"dna","record"]){
@@ -193,7 +211,7 @@
       if(el.type==="checkbox") el.checked=state[id];
       else el.value=state[id];
     }
-    opening();solve();pieces();gap();histogram();decoder();audit();periodic();
+    opening();partialRecord();solve();pieces();gap();histogram();decoder();audit();periodic();
     history[replace?"replaceState":"pushState"]({windowLab:state},"",location.href);
   }
   for(const id of inputs) at(id).onchange=()=>{
@@ -211,6 +229,7 @@
     change({dna:/^[TCAG]{6}$/.test(x)?x.slice(0,3)+(x[3]==="G"?"A":"G")+x.slice(4):x});
   };
   for(const k of ["C","G"]) at("guess"+k).onclick=()=>change({guess:k});
+  at("clearEvidence").onclick=()=>change({seeH:false,middleReply:"."});
   at("clearGuess").onclick=()=>change({guess:""});
   at("shift").onclick=()=>change({shift:(state.shift+1)%5});
   at("origin").onclick=()=>change({shift:0});

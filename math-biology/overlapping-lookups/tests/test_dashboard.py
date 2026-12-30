@@ -192,3 +192,58 @@ def test_static_and_print(browser):
         p.emulate_media(media="print")
         assert p.locator("button:visible").count()==0
         assert p.locator("#corner").is_visible()
+
+
+def test_reveal_intervening_starts_in_either_order(browser):
+    with browser.new_context(offline=True) as ctx:
+        page = ctx.new_page()
+        page.set_default_timeout(3000)
+        page.goto((ROOT/"dashboard.html").as_uri())
+        def candidates(count, sequence):
+            assert str(count)+" possible word" in page.inner_text("#evidenceCount")
+            assert sequence in page.inner_text("#forced")
+            return set(page.inner_text("#evidenceWords").split(" · "))
+        assert len(candidates(6, "···ATG")) == 6
+        page.check("#seeH")
+        assert candidates(2, "··CATG") == {"TCCATG", "AGCATG"}
+        page.select_option("#middleReply", "A")
+        assert candidates(1, "AGCATG") == {"AGCATG"}
+        page.select_option("#middleReply", "P")
+        assert candidates(1, "TCCATG") == {"TCCATG"}
+        page.go_back()
+        assert candidates(1, "AGCATG") == {"AGCATG"}
+        page.click("#clearEvidence")
+        assert len(candidates(6, "···ATG")) == 6
+        for reply, dna in (("A", "AGCATG"), ("P", "TCCATG")):
+            page.select_option("#middleReply", reply)
+            assert not page.is_checked("#seeH")
+            assert candidates(1, dna) == {dna}
+            page.click('[data-report="S'+reply+'HM"]')
+            assert page.inner_text("#solutions") == dna
+        page.click('[data-report="R'+"G"*9+'"]')
+        assert set(page.inner_text("#solutions").split(" · ")) == {
+            a+"G"*10+d for a in "AC" for d in "TCAG"}
+        page.click(".reset")
+        assert len(candidates(6, "···ATG")) == 6
+
+
+
+def test_extended_interval_and_reset(browser):
+    with browser.new_context(offline=True, viewport={"width": 360, "height": 800}) as ctx:
+        page = ctx.new_page()
+        page.set_default_timeout(3000)
+        page.goto((ROOT/"dashboard.html").as_uri())
+        page.click('[data-report="KR'+"G"*9+'V*"]')
+        core = "A"+"G"*10+"T"
+        assert "3 extended words · 1 original fragment · "+core in page.inner_text("#extendedWords")
+        assert set(page.inner_text("#solutions").split(" · ")) == {
+            "A"+core+tail for tail in ("AA", "AG", "GA")}
+        for tail in ("AA", "AG", "GA"):
+            assert "A ["+core+"] "+tail in page.inner_text("#recover")
+        page.go_back()
+        assert "Cross off" in page.inner_text("#extendedWords")
+        page.go_forward()
+        assert core in page.inner_text("#extendedWords")
+        page.click(".reset")
+        assert "Cross off" in page.inner_text("#extendedWords")
+
