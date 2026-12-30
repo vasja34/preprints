@@ -104,6 +104,9 @@ def read(folder):
                 title=title, authors=authors, keywords=keywords, doi=doi, zenodo=zenodo, body=body, pages=pages, area=area)
 
 
+STYLE_VERSION = hashlib.sha256((HERE / 'style.css').read_bytes()).hexdigest()[:12]
+
+
 def frame(title, path, content, metadata='', script=''):
     prefix = '../../' if path else './'
     return f'''<!doctype html>
@@ -112,7 +115,7 @@ def frame(title, path, content, metadata='', script=''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <link rel="canonical" href="{BASE}{path}">
-<link rel="stylesheet" href="{prefix}style.css">
+<link rel="stylesheet" href="{prefix}style.css?v={STYLE_VERSION}">
 <link rel="icon" href="{prefix}mark.svg">
 {metadata}
 </head><body>
@@ -150,10 +153,10 @@ def publish_resources(p, dest):
 def buttons(p, catalogue=False):
     prefix = p['path'] + '/' if catalogue else ''
     title = esc(p['title'])
-    items = [('primary', p['name'] + '.pdf', 'Paper PDF', 'Read paper', 'PDF ↗')]
+    items = [('primary', p['name'] + '.pdf', 'Main Paper PDF', 'Main Paper', 'PDF ↗')]
     companion = p['name'] + '-companion.pdf'
     if (p['folder'] / companion).is_file():
-        items.append(('companion', companion, 'Companion Paper PDF', 'Companion Paper', 'PDF ↗'))
+        items.append(('companion', companion, 'Companion Paper PDF', 'Illustrated Companion', 'PDF ↗'))
     if has_lab(p['folder']):
         items.append(('lab', 'dashboard.html', 'Interactive Dashboard', 'Interactive Dashboard', '↗'))
     links = []
