@@ -95,12 +95,14 @@ The first pair returns X = 2145, Y = 8580 and then a blocked verdict. These exam
 ## Citation and corrections
 
 **GitHub** <https://github.com/vasja34/preprints/tree/main/math-SO/shared-laws>\
-**Website** <https://vasja34.github.io/preprints/math-SO/shared-laws/>
+**Website** <https://vasja34.github.io/preprints/math-SO/shared-laws/>\
+**DOI** <https://doi.org/10.5281/zenodo.25809979>
 
 Vadim Moldavsky & Codex GPT-6.3 Astra Max. *Splitting and Observation: One Finite Sentence Can Rule Out Infinitely Many Arithmetics*. Research preprint, 2026. Codex provided AI assistance. Corrections to [Vadim Moldavsky](mailto:vajsa34@gmail.com), [ORCID 0009-0003-6223-4785](https://orcid.org/0009-0003-6223-4785).
 
 ```bibtex
 @misc{MoldavskySharedLaws2026,
+  doi = {10.5281/zenodo.25809979},
   author = {Moldavsky, Vadim and {Codex GPT-6.3 Astra Max}},
   orcid = {https://orcid.org/0009-0003-6223-4785},
   title = {{Splitting and Observation: One Finite Sentence Can Rule Out Infinitely Many Arithmetics}},

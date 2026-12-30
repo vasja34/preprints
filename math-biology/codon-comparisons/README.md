@@ -96,12 +96,14 @@ The first command skips proof compilation and replay. The second runs all stages
 ## Citation and corrections
 
 **GitHub** <https://github.com/vasja34/preprints/tree/main/math-biology/codon-comparisons>\
-**Website** <https://vasja34.github.io/preprints/math-biology/codon-comparisons/>
+**Website** <https://vasja34.github.io/preprints/math-biology/codon-comparisons/>\
+**DOI** <https://doi.org/10.5281/zenodo.25809991>
 
 Moldavsky, Vadim, with Codex GPT-6.3 Astra Max. *Splitting and Observation: Four Adaptive Comparison Rows Identify the Genetic Code Partition in a Catalogue of 25*. Research preprint, 2026. Codex provided AI assistance.
 
 ```bibtex
 @misc{moldavsky2026comparisons,
+  doi = {10.5281/zenodo.25809991},
   author = {Moldavsky, Vadim and {Codex GPT-6.3 Astra Max}},
   orcid = {https://orcid.org/0009-0003-6223-4785},
   title = {Splitting and Observation: Four Adaptive Comparison Rows Identify the Genetic Code Partition in a Catalogue of 25},
