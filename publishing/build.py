@@ -123,6 +123,46 @@ def frame(title, path, content, metadata='', script=''):
 {script}</body></html>'''
 
 
+# These projects are published as reading material only.
+READING_ONLY = {'binomial-predicates', 'cache-barriers', 'density-barriers',
+                'shorter-not-faster', 'two-beacons'}
+
+
+def has_lab(folder):
+    return folder.name not in READING_ONLY and (folder / 'dashboard.html').is_file()
+
+
+def publish_resources(p, dest):
+    folder = p['folder']
+    companion = folder / (p['name'] + '-companion.pdf')
+    if companion.is_file():
+        shutil.copyfile(companion, dest / companion.name)
+    if has_lab(folder):
+        # Keep the lab's inline scripts, styles and CSP hashes intact.
+        html = (folder / 'dashboard.html').read_text()
+        nav = '<nav aria-label="Reading">'
+        html = html.replace(nav, nav + '<a href="./">← Article</a>', 1)
+        html = re.sub(r'(<a\s+[^>]*?href=")(?=README\.md|src/|tests/|visualizations/)',
+                      rf'\1{REPO}/blob/main/{p["path"]}/', html)
+        (dest / 'dashboard.html').write_text(html)
+
+
+def buttons(p, catalogue=False):
+    prefix = p['path'] + '/' if catalogue else ''
+    title = esc(p['title'])
+    items = [('primary', p['name'] + '.pdf', 'Paper PDF', 'Read paper', 'PDF ↗')]
+    companion = p['name'] + '-companion.pdf'
+    if (p['folder'] / companion).is_file():
+        items.append(('companion', companion, 'Companion PDF', 'Illustrated companion', 'PDF ↗'))
+    if has_lab(p['folder']):
+        items.append(('lab', 'dashboard.html', 'Dashboard', 'Interactive dashboard', '↗'))
+    links = []
+    for kind, filename, short, label, suffix in items:
+        text = short if catalogue else f'{label} <span>{suffix}</span>'
+        links.append(f'<a class="action {kind}" href="{prefix}{filename}" aria-label="{short if catalogue else label} · {title}">{text}</a>')
+    return '<div class="actions">' + ''.join(links) + '</div>'
+
+
 def paper(p, target):
     folder, name, path = p['folder'], p['name'], p['path']
     url = BASE + path + '/'
@@ -130,6 +170,7 @@ def paper(p, target):
     dest = target / path
     dest.mkdir(parents=True)
     shutil.copyfile(p['source'], dest / pdf)
+    publish_resources(p, dest)
     date = p['date']
     tags = [('citation_title', p['title']), *[('citation_author', a) for a in p['authors']],
             ('citation_publication_date', date.strftime('%Y/%m/%d')),
@@ -139,9 +180,6 @@ def paper(p, target):
     links = []
     if p['zenodo']:
         links.append(('View on Zenodo', p['zenodo']))
-    companion = name + '-companion.pdf'
-    if (folder / companion).exists():
-        links.append(('Illustrated companion', f'{REPO}/blob/main/{path}/{companion}'))
     if (folder / 'src/lean/results.csv').exists():
         links.append(('Lean proof index', f'{REPO}/blob/main/{path}/src/lean/results.csv'))
     links.append(('Project files', f'{REPO}/tree/main/{path}'))
@@ -176,7 +214,7 @@ def paper(p, target):
 <h1>{esc(p['title'])}</h1>
 <div class="byline">{authors}</div>{credit}
 <div class="columns"><aside>
-<a class="primary" href="{pdf}">Read paper <span>PDF ↗</span></a>
+{buttons(p)}
 {resources}</aside>
 <section><h2>Abstract</h2><p>{p['body']}</p>
 <div class="terms"><b>Keywords</b> &nbsp; {esc(p['keywords'])}</div>
@@ -195,7 +233,7 @@ def catalogue(papers):
         rows.append(f'''<li data-area="{esc(p['area'])}" data-keywords="{esc(p['keywords'])}">
 <time datetime="{date:%Y-%m-%d}">{date:%d %b %Y}</time>
 <div><a class="title" href="{href}">{esc(p['title'])}</a><small>{esc(p['area'])} <i>·</i> {p['pages']} pages {record}</small></div>
-<a class="pdf" href="{href}{p['name']}.pdf" aria-label="PDF of {esc(p['title'])}">PDF ↗</a></li>''')
+{buttons(p, catalogue=True)}</li>''')
     options = ''.join(f'<option>{esc(area)}</option>' for area in sorted({p['area'] for p in papers}))
     content = f'''<div class="hero">
 <div><div class="label">Independent research</div>

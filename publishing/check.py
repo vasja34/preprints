@@ -6,11 +6,11 @@ import json
 import hashlib
 from pathlib import Path
 import sys
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 from urllib.request import urlopen
 from xml.etree import ElementTree as ET
 
-from build import BASE, ROOT
+from build import BASE, ROOT, REPO, has_lab
 
 
 class Page(HTMLParser):
@@ -46,6 +46,7 @@ def check(target, live=False):
     records = list(csv.DictReader(io.StringIO(load('zenodo.csv').decode('utf-8-sig'))))
     by_url = {r['Article']: r for r in records}
     assert len(records) == len(by_url) == len(set(r['DOI'] for r in records))
+    companions = labs = 0
     for pdf in papers:
         prefix = pdf.parent.relative_to(ROOT).as_posix() + '/'
         assert index.links.count(prefix) == 1 and BASE + prefix in urls, prefix
@@ -56,6 +57,22 @@ def check(target, live=False):
             assert all(page.tags[key]), prefix
         assert page.tags['citation_pdf_url'] == [BASE + prefix + pdf.name]
         assert pdf.name in page.links and load(prefix + pdf.name) == pdf.read_bytes()
+        companion = pdf.with_name(pdf.stem + '-companion.pdf')
+        if companion.is_file():
+            assert companion.name in page.links and prefix + companion.name in index.links
+            assert load(prefix + companion.name) == companion.read_bytes(), prefix
+            companions += 1
+        if has_lab(pdf.parent):
+            lab_path = prefix + 'dashboard.html'
+            assert 'dashboard.html' in page.links and lab_path in index.links, prefix
+            lab = Page(load(lab_path))
+            for link in lab.links:
+                path = urlsplit(link).path
+                if link.startswith(REPO + '/blob/main/'):
+                    assert (ROOT / path.split('/blob/main/', 1)[1]).is_file(), link
+                elif path and not urlsplit(link).scheme:
+                    assert (target / prefix / path).exists(), (prefix, link)
+            labs += 1
         config = pdf.parent / 'site.json'
         fields = json.loads(config.read_text()) if config.exists() else {}
         doi = fields.get('doi')
@@ -75,6 +92,7 @@ def check(target, live=False):
             if url.startswith(BASE):
                 assert (target / url[len(BASE):]).exists(), url
     assert not by_url
+    print(f'Checked {companions} companion PDFs and {labs} dashboards.')
     print(f'Checked {len(records)} Zenodo records.')
     print(f'Checked {len(papers)} linked articles, metadata records and matching PDFs.')
 

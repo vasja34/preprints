@@ -4,7 +4,7 @@ Every push to `main` rebuilds [the archive](https://vasja34.github.io/preprints/
 
 Add `math-AREA/slug/slug.pdf` using the existing article layout. Keep the path stable after publication. The generator reads the title, author line (separated by ` & `) and keywords from PDF metadata, the preprint date from the first-page footer and the abstract between ABSTRACT and Contents. Check the rendered mathematics against the PDF, especially fractions, stacked indices and radicals. The original PDF is served unchanged beside the HTML page.
 
-The generator links `slug-companion.pdf` and `src/lean/results.csv` when present. A BibTeX entry in the project README provides a downloadable citation. To supply a registered DOI or override a field, add a UTF-8 `site.json` beside the PDF. All fields are optional for standard papers. Use plain text for the abstract. For a different layout, provide the abstract and date explicitly.
+The catalogue and the article page link directly to the main PDF, optional `slug-companion.pdf` and optional self-contained `dashboard.html`. The five reading-only projects in `READING_ONLY` publish PDFs only. The main paper remains the sole `citation_pdf_url`. Dashboard links to source files open on GitHub. The article page also links to `src/lean/results.csv` when present. A BibTeX entry in the project README provides a downloadable citation. To supply a registered DOI or override a field, add a UTF-8 `site.json` beside the PDF. All fields are optional for standard papers. Use plain text for the abstract. For a different layout, provide the abstract and date explicitly.
 
 ```json
 {
