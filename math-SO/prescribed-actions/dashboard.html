@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2bLeiGfDL4wQP0NeJAXQPeXWUp8i5Hg/hr14GMuNbHA=' 'sha256-BIum3wIgFzQCACnWVa50VOhfsf/RZ983LnPhFxeiYnA='; style-src 'sha256-3/adIFh9EGbaruTTEh0P2FmJhrJ5YleAhY4lZxH1ATQ='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>How Many Rules Does a Hidden Arithmetic Need? · Reader Lab</title>
+<style>* {box-sizing:border-box}
+[hidden], html:not(.ready) .live {display:none!important}
+body,h1,h2,p {margin:0}
+body {font:16px/1.55 system-ui,sans-serif; overflow-wrap:anywhere}
+.skip {position:absolute; left:12px; top:-99px; background:white}
+.skip:focus {top:8px}
+:focus-visible {outline:3px solid #55369e; outline-offset:3px}
+section {padding:32px 0; border-bottom:1px solid var(--rule)}
+h2,.cap {font:normal 2rem/1.18 var(--serif)}
+p {max-width:72ch; margin:12px 0}
+.kicker {font-size:.78rem; color:var(--plum); font-weight:700; letter-spacing:.08em; text-transform:uppercase}
+.first-instrument {padding:clamp(14px,2vw,32px)}
+.first-instrument svg {width:100%; display:block}
+.first-instrument :focus-visible {outline-color:#55369e}
+.live {display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+button,input {min-height:44px; max-width:100%; font:inherit; cursor:pointer}
+input {accent-color:#55369e}
+button {background:transparent; color:inherit; border:1px solid #a596c9; padding:6px 12px; border-radius:3px}
+button:hover {background:#ebe6f8}
+#answer {font-variant-numeric:tabular-nums}
+h3 {font:normal 1.45rem/1.2 var(--serif);color:var(--blue);margin:1.2em 0 .5em}
+h2 {max-width:28ch}
+.small,caption {font-size:.92rem;color:var(--mute)}
+p.cap {font-size:1.5rem;margin:0 0 14px}
+.live {gap:12px;align-items:flex-end}
+label {display:flex;flex-direction:column;max-width:100%;font-size:.84rem;gap:5px;font-weight:600}
+select {font:400 1rem system-ui,sans-serif;max-width:100%;min-width:4.2em;border:1px solid #a596c9;border-radius:3px;padding:0 .6rem;cursor:pointer}
+.first-instrument svg {margin:6px auto;max-height:222px}
+#answer,.experiment {border-top:2px solid var(--blue);padding-top:14px;margin:18px 0 0}
+.experiment {background:#f6f4fc;padding:clamp(12px,2vw,24px);max-width:76ch;font-variant-numeric:tabular-nums}
+.experiment p:last-child {margin-bottom:0}
+.matrices,.tiles {display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.matrices > div {text-align:center;min-width:5em;flex:1 1 auto}
+.matrix {display:grid;grid-template-columns:1fr 1fr;width:4em;margin:8px auto;border-inline:2px solid #55369e;border-radius:6px;font:1.23rem/1.4 var(--serif)}
+.tiles span {background:#e5def8;padding:7px 12px;border-bottom:2px solid #55369e}
+table {border-collapse:collapse;width:100%;text-align:center;margin:10px auto;table-layout:fixed}
+th,td {border-bottom:1px solid #c6bcdc;padding:5px 1px}
+caption {text-align:left}
+progress {width:100%;height:18px;display:block;margin:2px 0 6px}
+footer {padding:18px 0;font-size:.95rem}
+@media (max-width:480px) {table {font-size:.81rem} .first-instrument svg {margin:12px auto} .live {gap:8px}}
+@media print {
+  :root {--ink:#231f36;--mute:#38304f;--blue:#55369e;--plum:#8a365c;--serif:Georgia,serif}
+  @page {margin:16mm;size:A4}
+  header,.rail,.live,.skip,.paths-in {display:none!important}
+  .first-instrument {padding:0;break-inside:avoid}
+  .first-instrument svg {width:245px}
+  h1,h2,h3,.cap {break-after:avoid;font-weight:normal}
+  .experiment,table,.matrices {break-inside:avoid}
+  section {break-before:page;padding:0;border:none}
+  section:first-child {break-before:auto}
+  body {font:11pt/1.35 Georgia,serif}
+  .experiment {padding:10px}
+  p {max-width:none;margin:8px 0}
+  a {color:#55369e}
+  .matrix {font-size:1rem}
+  footer {padding:8px 0}
+}
+#ruler progress:last-child {accent-color:#8a365c}
+#survive {accent-color:#8a365c}
+
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf8; --white:#fff; --ink:#231f36; --mute:#5b556e;
+    --blue:#55369e; --plum:#55369e; --violet:#55369e; --muted:#5b556e; --rule:#d9d3e6;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#eae5f8; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:start; padding:0 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38304f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #9685bc; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #231f3624; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+/* Paper and Indigo. Only the opening instrument changes palette. */
+@media screen {
+  :root { --opening-gap:16px; --opening-line:46px }
+  .rail a:first-of-type { min-height:var(--opening-line); padding-block:2px }
+  main > section[id]:has(> .lab-opening) { margin-top:0; padding-top:var(--opening-gap) !important }
+  main .lab-opening { padding-top:0; margin-top:0; align-items:start }
+  .lab-opening .opening-copy { padding-block:0; margin-block:0 }
+  .lab-opening .opening-copy > .kicker {
+    margin:0 0 4px; min-height:var(--opening-line); align-content:center; font:700 .77rem/20px var(--sans);
+    letter-spacing:.085em; text-transform:uppercase; max-width:none
+  }
+  .lab-opening .opening-copy > h1 { margin-top:0; text-box:trim-start cap alphabetic }
+  .lab-opening .first-instrument {
+    --instrument:#f6f4fc; --edge:#55369e; --ink:#231f36; --mute:#5b556e;
+    --blue:#55369e; --plum:#8a365c; --rule:#c6bcdc;
+    --lab-soft:#e5def8; --lab-rose:#f8e8ef;
+    background:var(--instrument); color:var(--ink); border-top:4px solid var(--edge);
+    color-scheme:light; box-shadow:inset 0 0 0 1px #ded8ec; min-width:0
+  }
+  .lab-opening .first-instrument :is(.caption,.cap,.strap,.eyebrow,output,strong) { color:var(--edge) }
+  .lab-opening .first-instrument :is(label,.cap small,.cap span:last-child,.hint,.tiny) { color:var(--mute) }
+  .lab-opening .first-instrument :is(p,#answer,.strap) { color:var(--ink); border-color:var(--rule) }
+  .lab-opening .first-instrument :is(.warning,.error) { color:var(--plum) }
+  .lab-opening .first-instrument input { accent-color:var(--edge) }
+  .lab-opening .first-instrument :is(button,select,option) {
+    background:#ffffff; color:#38304f; border-color:#c6bcdc
+  }
+  .lab-opening .first-instrument button:enabled:hover { background:#eae5f8; color:#38304f; border-color:var(--edge) }
+  .lab-opening .first-instrument button[aria-pressed=true],
+  .lab-opening .first-instrument button:enabled:active { background:var(--edge); color:#ffffff; border-color:var(--edge) }
+  .lab-opening .first-instrument :focus-visible { outline:2px solid var(--edge); outline-offset:2px }
+  .lab-opening .first-instrument ::selection { background:#d7ccf5; color:var(--ink) }
+}
+@media screen and (min-width:1111px) {
+  /* The single full-width eyebrow precedes two top-aligned columns.
+     Extra height from a tall figure stays below the copy. */
+
+  main .lab-opening { row-gap:0; grid-template-rows:repeat(9,max-content) 1fr }
+  .lab-opening .opening-copy { display:contents }
+  .lab-opening .opening-copy > * { grid-column:1 }
+  .lab-opening .opening-copy > .kicker { grid-column:1/-1; grid-row:1 }
+  .lab-opening .opening-copy > h1 { grid-row:2 }
+  .lab-opening .first-instrument { grid-column:2; grid-row:2/11; align-self:start; margin-block:0 }
+  @supports not (text-box:trim-start cap alphabetic) {
+    .lab-opening .opening-copy > h1 { margin-top:-.18em }
+  }
+}
+
+@media screen and (max-width:760px) {
+  :root { --opening-gap:7px; --opening-line:44px }
+  body:has(.rail .labels:not([hidden])) { --opening-gap:49px }
+}
+@media screen and (max-width:490px) {
+  .lab-opening .opening-copy > .kicker { font-size:.7rem; line-height:14px; letter-spacing:.045em }
+}
+@media screen and (max-width:315px) {
+  :root { --opening-line:56px }
+}
+/* Pages adds an Article link. Keep the masthead height stable offline too. */
+@media screen and (min-width:611px) and (max-width:1050px) {
+  .mast:has(nav a:nth-child(4)) nav { gap:8px; font-size:.81rem }
+  .mast:has(nav a:nth-child(4)) nav span { display:none }
+}
+@media screen and (min-width:611px) and (max-width:675px) {
+  .mast:has(nav a:nth-child(4)) .brand svg { display:none }
+  .mast:has(nav a:nth-child(4)) { min-height:76px }
+}
+@media screen and (max-width:380px) {
+  :root:has(.mast nav a:nth-child(4)) { --mast-height:126px }
+  .mast:has(nav a:nth-child(4)) { min-height:126px }
+  .mast nav:has(a:nth-child(4)) { display:grid; grid-template-columns:1fr 1fr; gap:0 8px }
+  .mast nav:has(a:nth-child(4)) a:nth-child(even) { text-align:right }
+}
+/* Paper and Indigo throughout the experiments and their live controls. */
+@media screen {
+  ::selection{color:#231f36;background:#ded4f7}
+  :focus-visible{outline-color:#55369e}
+  /* Align the controls in each wrapped row, leaving labels above the fields. */
+  main.frame :is(button, select, input:not([type]), input[type=text], input[type=number]) {
+    box-sizing:border-box;
+    min-height:44px;
+  }
+  main.frame select:not([multiple],[size]) {
+    height:44px;
+    padding-block:0;
+  }
+  :where(main .presets) {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  main .live:has(> label > :is(select, input)):has(> button) {
+    align-items:flex-end;
+  }
+  input,select,button,progress{accent-color:#55369e}
+  input[type=range]{accent-color:#55369e;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{accent-color:#55369e}
+  input[type=range]::-moz-range-thumb{background:#55369e;border:2px solid white;box-shadow:0 0 0 1px #55369e}
+  input[type=range]::-moz-range-progress{background:#55369e}
+  input[type=range]::-moz-range-track{background:#ded8ec}
+  .mast .brand span,.rail-title,.rail a span,.kicker,main output,.adjust label output,main label output,.sliderbox output{color:#55369e}
+  .rail a[aria-current]{background:#eee9fb;color:#452a8b;border-color:#55369e}
+  .rail a:hover{color:#452a8b;background:#f4f1fc}
+  .rail .reset,main button,main select,main input:is([type=text],[type=number],:not([type])){background-color:white;color:#43277d;border-color:#a596c9}
+  main select{border:1px solid #a596c9}
+  .rail button:enabled:hover,main button:enabled:hover{background:#eee8fc;color:#38216d;border-color:#55369e}
+  main button:is([aria-pressed=true],[aria-selected=true],.active,.selected),main button:is([aria-pressed=true],[aria-selected=true]):enabled:hover,main button:enabled:active{background:#55369e;color:white;border-color:#55369e}
+  main .note{background:#f1eefb;border-color:#6243ab;color:#231f36}
+  main .note strong,main .note b{color:#3d286d}
+  main .adjust label,main .sliderbox label{color:#302647}
+  main a, .mast nav a{color:#55369e}
+  main a:hover, .mast nav a:hover{color:#37196f}
+  main table :is(th,td){border-color:#d9d3e6}
+  main :is(.error,.warning,.warn){color:#8a365c}
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+
+/* Splitting and Observation keeps the mark beside the full series name. */
+.mast .brand b { font-weight:inherit }
+.mast .brand svg { flex:none }
+@media screen and (max-width:1000px) {
+  .mast .brand { font-size:1.22rem; gap:8px }
+  .mast nav { gap:12px }
+}
+@media screen and (max-width:830px) {
+  .mast .brand { font-size:1.1rem; gap:7px }
+  .mast .brand span { padding-left:8px }
+}
+@media screen and (max-width:610px) {
+  .mast nav { gap:4px }
+}
+@media screen and (max-width:425px) {
+  :root { --mast-height:106px }
+  .mast { min-height:106px }
+  .mast .brand { font-size:clamp(.96rem,5.5vw,1.175rem) }
+}
+/* On Pages, the fourth link takes a second row on narrow phones. */
+@media screen and (max-width:380px) {
+  :root:has(.mast nav a:nth-child(4)) { --mast-height:136px }
+  .mast:has(nav a:nth-child(4)) { min-height:136px }
+}
+@media screen and (min-width:611px) {
+  .mast { min-height:76px }
+}
+/* Stack the subtitle where the index leaves too little room for one line. */
+@media screen and (max-width:425px),
+       screen and (min-width:611px) and (max-width:700px),
+       screen and (min-width:761px) and (max-width:830px) {
+  .mast .brand {
+    display:grid; grid-template-columns:auto 1fr; gap:1px 7px; line-height:1.1
+  }
+  .mast .brand svg, .mast:has(nav a:nth-child(4)) .brand svg {
+    display:block; grid-row:1 / 3; width:32px; height:32px
+  }
+  .mast .brand span { padding:0; border:0; font-size:.92rem; letter-spacing:normal }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg xmlns="http://www.w3.org/2000/svg" width="39" height="39" viewBox="0 0 40 40" aria-hidden="true" fill="none"><path d="M33.6 9.8a17 17 0 1 0 0 20.4M3 20h4c9 0 10-10.2 21-10.2h5.6M7 20c9 0 10 10.2 21 10.2h5.6" stroke="#55369e" stroke-width="2.25" stroke-linecap="round"/><circle cx="24" cy="20" r="4.25" fill="#55369e"/><g fill="#8a365c"><circle cx="33.6" cy="9.8" r="3.35"/><circle cx="33.6" cy="30.2" r="3.35"/></g></svg><b>Splitting and Observation</b> <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="prescribed-actions-companion.pdf">Companion <span>PDF</span></a>
+   <a href="prescribed-actions.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Trade places"><span aria-hidden="true">01</span><b>Trade places</b></a>
+ <a href="#code" title="Test a rule"><span aria-hidden="true">02</span><b>Test a rule</b></a>
+ <a href="#blocks" title="Count lines"><span aria-hidden="true">03</span><b>Count lines</b></a>
+ <a href="#factor" title="Keep the depths"><span aria-hidden="true">04</span><b>Keep the depths</b></a>
+ <a href="#switch" title="Tune one entry"><span aria-hidden="true">05</span><b>Tune one entry</b></a>
+ <a href="#check" title="Check the order"><span aria-hidden="true">06</span><b>Check the order</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">01 · Trade places</p>
+   <h1 id="title">Can four leaves decide a swap?</h1>
+   <p class="standfirst">A machine splits each name into two. We want to trade circles for squares and squares for circles. A name can be traded for a list of pieces. Splitting before or after the trade must give equal counts of each name before any cancellations. The resulting values must exchange A and B.</p>
+   <p class="guide-note">Two machines each have twelve lines. Only this tree changes. Both shapes have two circles and two squares. Predict whether they both allow the trade. Count a step for each edge from the top dot.</p>
+   <div class="paths-in"><a href="#code">Why it works</a><a href="#switch">Build a switch</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Choose the first tree">
+   <p class="cap">Where are the leaves?</p>
+   <div class="live"><label>Shape<select id="shape"><option>Balanced</option><option selected>Comb</option></select></label><label>Left to right<select id="order"><option>AABB</option><option selected>ABAB</option><option>ABBA</option><option>BAAB</option><option>BABA</option><option>BBAA</option></select></label></div>
+   <div id="sketch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 237" role="img" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle" fill="#231f36" stroke-width="2"><title>Four leaves under one root</title><desc>Comb. A at one step, B at two, A prime and B prime at three.</desc><g transform="translate(0 0)"><path d="M40 85L160 24L220 85L130 146 M220 85L265 146L210 207 M265 146L295 207" stroke="#5b556e" fill="none" stroke-width="2.5"/><circle cx="160" cy="24" r="6" fill="#231f36"/><g class="leaf" transform="translate(40 85)"><circle r="21" fill="#e5def8" stroke="#55369e"/><text y="7" font-size="21">A</text></g><g class="leaf" transform="translate(130 146)"><rect x="-20" y="-20" width="40" height="40" fill="#f8e8ef" stroke="#8a365c"/><text y="7" font-size="21">B</text></g><g class="leaf" transform="translate(210 207)"><circle r="21" fill="#e5def8" stroke="#55369e"/><text y="7" font-size="21">A′</text></g><g class="leaf" transform="translate(295 207)"><rect x="-20" y="-20" width="40" height="40" fill="#f8e8ef" stroke="#8a365c"/><text y="7" font-size="21">B′</text></g></g></svg></div>
+   <p class="small">A is a circle, B a square. A prime marks the second name of that colour.</p>
+   <div aria-live="polite" id="answer"><strong id="totals">Comb · Circles 1 + 3 = 4 · Squares 2 + 3 = 5</strong><p id="trade">Swap allowed. The first total is even, the second odd.</p></div>
+   <div class="live"><button class="back" type="button">Reset this step</button></div>
+  </div>
+ </div>
+ <h3>The idea in plain words</h3>
+ <p>For these machines an exchange works exactly when the circles travel an even total and the squares an odd one. With all four leaves at depth two, both totals are four. The swap fails. Put both circles first on the comb. Now 1 + 2 = 3, and 3 + 3 = 6. It fails again.</p>
+ <p>A rule costs one line, however many times we use it. Suppose a customer orders the entire list of allowed changes. Shortening the book carelessly can lose a permission. The paper shows how to keep every permission and still use the same leading number of lines as for the underlying marked arithmetic. Forbidding identical children does change that leading number.</p>
+ <p><a href="prescribed-actions-companion.pdf#page=1">Draw the two trees</a> · <a href="prescribed-actions.pdf#page=2">Read the uniform cost theorem</a></p>
+</section>
+<section id="code" tabindex="-1"><p class="kicker">02 · Test a rule</p><h2>Can you split before or after?</h2>
+<p>Both A names each produce themselves and the tree above. Each B name produces itself and a fixed tree ((A,A′),((B,B′),(B,B′))). Each pair of parentheses is one line. This gives 4 + 3 + 5 lines. The two copies of (B,B′) get separate names.</p>
+<p>The two trees have zero value by cancellation in the return rules. Subtract their leaf sums to obtain B′ = −B and then A′ = −A. The differences A − A′ and B − B′ reproduce themselves at every round. Their values mark the even pairs. The four bins left by this mark remember only parity.</p>
+<p>Here is the test for this family. Keep 0 for even and 1 for odd. The depth matrix C has first column (0, 1). Its second column is the two depth totals plus one each, reduced to parity. The extra ones come from the returns after undoing the mixing of the two trees.</p>
+<div class="live"><label>Requested map T<select id="map"><option selected>Swap</option><option>Identity</option><option>Erase B</option><option>Add B to A</option><option>Custom</option></select></label><div class="live" id="bits" hidden><label>Top left<select id="m0"><option selected>0</option><option>1</option></select></label><label>Top right<select id="m1"><option>0</option><option selected>1</option></select></label><label>Bottom left<select id="m2"><option>0</option><option selected>1</option></select></label><label>Bottom right<select id="m3"><option selected>0</option><option>1</option></select></label></div><button class="back" type="button">Reset this step</button></div>
+<div class="experiment"><div class="matrices"><div><b>Depth C</b><span class="matrix" id="C"><span>0</span><span>1</span><span>1</span><span>0</span></span></div><div><b>Request T</b><span class="matrix" id="T"><span>0</span><span>1</span><span>1</span><span>0</span></span></div><div><b>T after C</b><span class="matrix" id="TC"><span>1</span><span>0</span><span>0</span><span>1</span></span></div><div><b>C after T</b><span class="matrix" id="CT"><span>1</span><span>0</span><span>0</span><span>1</span></span></div></div>
+<p id="commute" aria-live="polite">Comb · ABAB · Swap. Both products are the identity. This request lifts.</p></div>
+<p>A request lifts when some substitution on the names has that effect on the four bins. Each column tells where one input goes. On the balanced tree a swap sends the first output to (1, 0), but swapping first gives (1, 1). These disagree. For these particular tables the commuting test is sufficient as well. The proof constructs actual substitutions for all four surviving matrices. A parity test alone will not settle the larger order below.</p>
+<p><a href="prescribed-actions-companion.pdf#page=2">Derive the test</a> · <a href="prescribed-actions.pdf#page=12">Check both inclusions</a></p>
+</section>
+<section id="blocks" tabindex="-1"><p class="kicker">03 · Count lines</p><h2>How much can one new line buy?</h2>
+<p>Start with one piece. Each new line can double the last pile if it may point twice to one name. Otherwise start with two names for one piece and add the last two different names each time. The steps below exclude the cost of a second seed.</p>
+<div class="live"><label>Steps<select id="steps"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label><label>First period<select id="p"><option>2</option><option>4</option><option>8</option><option selected>16</option><option>32</option><option>64</option></select></label><label>Ratio of periods<select id="h"><option>1</option><option>2</option><option selected>4</option><option>8</option><option>16</option></select></label><button class="back" type="button">Reset this step</button></div>
+<div class="experiment">
+<p class="cap" id="stage">6 steps · expanded pieces</p>
+<div class="ruler" id="ruler"><div>Double · 32 + 32 = 64</div><progress value="64" max="64" aria-label="Double"></progress><div>Distinct · 8 + 13 = 21</div><progress value="21" max="64" aria-label="Distinct"></progress></div>
+<p class="small">Both bars start at zero. The top count sets the common scale for this step.</p>
+<p id="bins" aria-live="polite">Periods 16 and 64 give 1024 bins. Leading terms in lines · 10.00 for doubling and 14.40 for distinct siblings.</p></div>
+<h3>Can feedback do better?</h3>
+<p>One step of the lower chain adds the two previous terms. Its limiting multiplier solves x² = x + 1, giving the golden ratio φ. A logarithm counts multiplication steps. The two prices above use bases 2 and φ. They describe growth as the number of bins increases. They need not give a usable table of that size.</p>
+<p>A line can send a piece back to itself. Simply unfolding such a machine can go on forever. To count bins even then, write each name minus its children in a column. In rank two, delete any two labels from both rows and columns, sum the signed determinants over all such choices, then take the absolute value. Bounding this sum limits the possible savings even with feedback. For distinct siblings the delicate part is controlling columns whose overlap cancels.</p>
+<p><a href="prescribed-actions.pdf#page=5">Why the determinant counts bins</a> · <a href="prescribed-actions.pdf#page=5">The golden-ratio bound</a></p>
+</section>
+<section id="factor" tabindex="-1"><p class="kicker">04 · Keep the depths</p><h2>Why equal counts can still fail</h2>
+<p>Build both trees from a small pattern. At matching sites, split a leaf into itself and a copy. Each edge carries weight y. For a site at depth d the extra factor on the relation is y to the power d + 1. The extra step is the new split.</p>
+<div class="live"><label>First depth<select id="depth"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label><label>Second site<select id="offset"><option selected>Same level</option><option>One step lower</option></select></label><label>Edge weight<select id="weight"><option>1</option><option selected>1/2</option><option>2/3</option></select></label><button class="back" type="button">Reset this step</button></div>
+<div class="experiment"><p class="cap">One insertion on each side</p>
+<p id="depths">Depths 3 and 3, y = 1/2. Multipliers 1 + 1/16 and 1 + 1/16.</p>
+<p id="same" aria-live="polite">The factors agree for every weight because the depths match.</p></div>
+<p>Put the second site one step lower. Counting at y = 1 gives 2 on both sides, but at y = 1/2 we get 1 + 1/16 and 1 + 1/32 for depths three and four. Equal counts can hide a broken factor. The proof keeps both functions equal through every insertion.</p>
+<h3>Build the multiplier</h3>
+<p>Keep one original, add d single copies and a block of B groups of size v′. Divide v − 1 by B to find the remainder d and quotient v′. When the quotient is zero, leave the recursive arm alone.</p>
+<div class="live"><label>Block size<select id="base"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label><label>Copies v<select id="copies"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option><option>32</option></select></label></div>
+<div class="experiment"><div id="chain"><p>8 = 1 + 1 + 3 × 2</p><p>2 = 1 + 1 + 3 × 0</p><p>Filling the last empty arm with originals would give 5 instead of 2.</p></div></div>
+<p><a href="prescribed-actions-companion.pdf#page=5">Hand calculation</a> · <a href="prescribed-actions.pdf#page=10">Exact multiplication identity</a></p>
+</section>
+<section id="switch" tabindex="-1"><p class="kicker">05 · Tune one entry</p><h2>Can you correct just one entry?</h2>
+<p>Take four leaves of one colour. Changing a balanced tree to a comb adds one to their total depth. The change in weight is J = y + 2y³ − 3y². To keep that total unchanged, pair this move with a reversed one a step lower. The change becomes J(1 − y). Repeat with a reversed pair for J(1 − y)².</p>
+<p>Follow the addresses below, left for 0 and right for 1. Each marked site holds a four-leaf tree. Add single leaves at 1001, 101 and 11. Each device has 19 leaves. A plus changes balanced to comb, a minus reverses it and a dot stays balanced.</p>
+<div class="live"><label>Order<select id="degree"><option>1</option><option selected>2</option><option>3</option></select></label><label>Extra edges<select id="extra"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>Block size<select id="radix"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label><label>Modulus<select id="mod"><option>2</option><option>4</option><option>5</option><option selected>8</option><option>9</option><option>16</option></select></label><label>Current entry<select id="actual"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option selected>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option></select></label><label>Wanted entry<select id="want"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option></select></label><button class="back" type="button">Reset this step</button></div>
+<div class="experiment"><p id="device" class="cap">Order 2 · 0 extra edges</p>
+<table><thead><tr><th>00</th><th>010</th><th>011</th><th>1000</th></tr></thead><tbody><tr id="marks"><td>+</td><td>−</td><td>·</td><td>·</td></tr></tbody></table>
+<table><caption>Change from one device</caption><thead><tr><th>Count</th><th>First</th><th>Second</th><th>Third</th></tr></thead><tbody><tr id="coeff"><td>0</td><td>0</td><td>−1</td><td>7</td></tr></tbody></table>
+<p id="formula">Change y²J(1 − y). The first nonzero coefficient is −1 at order 2.</p>
+<p id="digits">7 − 0 modulo 8 gives 7. Base 3 choices from the outside · 1 × 1 + 2 × 3 = 7.</p>
+<div class="tiles" id="tiles"><span>1 switch × 1</span><span>2 switches × 3</span></div>
+<p id="new" aria-live="polite">7 − 7 ≡ 0 modulo 8. Earlier entries stay fixed. Measure later entries again.</p></div>
+<p>For the coefficient table, substitute y = 1/(1 + t). Read the constant and the coefficients of t, t² and t³ from left to right. Each factor 1 − y shifts the first change one place right. An extra edge preserves its value but may alter the later ones. The tile row counts how often each choice is reused. Deeper stages can have different later changes.</p>
+<p>A single chain can hold three sets of switches. Correct the first entry, recalculate and move right. Two-by-two maps have three coordinates left after scalar maps are set aside. A separate local argument proves which three corrections realize a requested ring. The arithmetic above tunes one entry in that construction.</p>
+<p><a href="prescribed-actions-companion.pdf#page=4">Build all three switches</a> · <a href="prescribed-actions.pdf#page=4">Local test</a> · <a href="prescribed-actions.pdf#page=10">Capacity proof</a></p>
+</section>
+<section id="check" tabindex="-1"><p class="kicker">06 · Check the order</p><h2>Have we excluded every extra answer?</h2>
+<p>Fix periods 16 and 64. Order all maps (x,y) ↦ ((w + 4a)x + 4by, 16cx + wy) with integer parameters. Read the first result modulo 16 and the second modulo 64. On the bins there are 64 choices for w and four for each of a,b,c. That makes 4096 distinct actions.</p>
+<p>Adding 4y to x works. Adding 4x to y fails because 4 is not a multiple of 16. Can incomplete equations still accept too much? Choose a stored calculation. Bits u means working modulo 2<sup>u</sup>. The constant is the first of the terms kept.</p>
+<div class="live"><label>Rule book<select id="sample"><option>256 · Double</option><option selected>973 · Distinct</option></select></label><label>Bits / terms<select id="profile"><option>14 / 3</option><option>7 / 4</option><option selected>8 / 4</option><option>14 / 9</option></select></label><button class="back" type="button">Reset this step</button></div>
+<div class="experiment">
+<p id="which" class="cap">973 · 237 + 68 copies = 305 lines</p>
+<p id="precision">8 bits · 4 terms · 4096 candidates</p>
+<div class="ruler"><div>Constructed actions</div><progress aria-label="Constructed" max="16384" value="4096"></progress><div>Survivors of the necessary equations</div><progress id="survive" aria-label="Survivors" max="16384" value="4096"></progress></div>
+<p class="small">The scale runs from 0 to 16384 matrices. Values come from the two complete tables, checked by the supplied Python program.</p>
+<p id="verdict" aria-live="polite">The two sets coincide with the target. The check compares every matrix.</p></div>
+<p>With 14 bits and just three terms 16384 survive, including 12288 extras. Seven bits and four terms leave 8192. Even a very accurate short expansion can miss a restriction. For the second book the calculation uses the original graph and verifies the transfer to distinct siblings. There is no universal precision rule here.</p>
+<h3>What has been saved?</h3>
+<p>The earlier range theorem classified possible requests. The new result gives a uniform cost for building them. With periods ks and ksh there are M = k²s²h bins. At this order k = 2, s = 8 and h = 4. Two outer chains encode k, two corrected interiors encode s and one shared piece handles h. Their leading costs add to log<sub>ρ</sub> M. The correction libraries take a vanishing fraction of that many lines as M grows.</p>
+<p><strong>For any admissible request</strong> in free abelian rank two with finite index, the minimum is log<sub>ρ</sub> M + O(log M / log log M), uniformly for strongly connected binary tables. Here ρ is 2 with repetitions or φ with distinct siblings. We can choose the entire action up front. The finite examples are witnesses. The minimum and the exact extra cost at a given index remain unknown in general.</p>
+<p><a href="prescribed-actions.pdf#page=2">Earlier results</a> · <a href="prescribed-actions.pdf#page=8">Build a table</a> · <a href="prescribed-actions.pdf#page=11">Prove the cost</a> · <a href="prescribed-actions.pdf#page=12">See the finite tables</a> · <a href="src/python/actions.py">Calculation</a> · <a href="src/lean/results.csv">Lean scope</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>// Reproduced from both graphs by src/python/actions.py.
+const precisionCounts = Object.freeze({"14 / 3": 16384, "7 / 4":8192, "8 / 4":4096, "14 / 9":4096});
+</script>
+<script>"use strict";
+(() => {
+  const el = id => document.getElementById(id);
+  const show = (id, value) => {el(id).textContent = value;};
+  const val = id => el(id).value;
+  const num = id => Number(val(id));
+  const controls = [...document.querySelectorAll("main select")];
+  const defaults = controls.map(s => [...s.options].findIndex(o => o.defaultSelected));
+  if (defaults.includes(-1) || Object.keys(precisionCounts).length !== 4) return;
+  const times = ([a,b,c,d],[e,f,g,h]) => [a*e+b*g,a*f+b*h,c*e+d*g,c*f+d*h].map(x => x%2);
+  const row = (id,items) => [...el(id).children].forEach((item,i) => {item.textContent=items[i];});
+  function exchange() {
+    const comb = val("shape") === "Comb";
+    const seq = val("order");
+    const depth = comb ? [1,2,3,3] : [2,2,2,2];
+    const x = comb ? [40,130,210,295] : [40,120,210,295];
+    const packet = {A:[],B:[]};
+    const svg = el("sketch").querySelector("svg");
+    svg.querySelector("path").setAttribute("d",comb ?
+      "M40 85L160 24L220 85L130 146 M220 85L265 146L210 207 M265 146L295 207" :
+      "M40 146L85 85L160 24L235 85L295 146 M85 85L120 146 M235 85L210 146");
+    const leaves = [...svg.querySelectorAll(".leaf")];
+    const names = [...seq].map((c,i) => {
+      const j = 2*packet[c].length + Number(c==="B");
+      leaves[j].setAttribute("transform","translate("+x[i]+" "+(24+61*depth[i])+")");
+      packet[c].push(depth[i]);
+      return leaves[j].querySelector("text").textContent + " at depth " + depth[i];
+    });
+    svg.querySelector("desc").textContent=val("shape")+". "+names.join(", ")+".";
+    const a=packet.A[0]+packet.A[1], b=packet.B[0]+packet.B[1];
+    show("totals",val("shape")+" · Circles "+packet.A.join(" + ")+" = "+a+" · Squares "+packet.B.join(" + ")+" = "+b);
+    const parity = n => n%2 ? "odd" : "even";
+    show("trade", (a%2===0 && b%2 ? "Swap allowed. " : "Swap blocked. ")+"The first total is "+parity(a)+", the second "+parity(b)+".");
+    const C=[0,(a+1)%2,1,(b+1)%2];
+    const T = [[0,1,1,0],[1,0,0,1],[1,0,0,0],[1,1,0,1]][el("map").selectedIndex] || [0,1,2,3].map(i => num("m"+i));
+    el("bits").hidden=val("map")!=="Custom";
+    const TC=times(T,C), CT=times(C,T);
+    for (const [k,m] of Object.entries({C,T,TC,CT})) row(k,m);
+    const first=TC.findIndex((t,i)=>t!==CT[i]);
+    show("commute",val("shape")+" · "+seq+" · "+val("map")+". "+(first<0 ?
+      "Both products agree. This request lifts." :
+      "The products differ at row "+(1+Math.floor(first/2))+", column "+(1+first%2)+". This request fails."));
+  }
+  function growth() {
+    const steps=num("steps"), m=num("p"), n=m*num("h"), l=Math.log(n*m);
+    let a=1,b=1;
+    for (let i=1;i<steps;i++) [a,b]=[b,a+b];
+    const q=2**(steps-1);
+    show("stage", steps+(steps===1?" step":" steps")+" · expanded pieces");
+    const [r,x,s,y]=el("ruler").children;
+    x.max=y.max=q*2;
+    x.value=q*2;
+    y.value=a+b;
+    r.textContent="Double · "+q+" + "+q+" = "+(q+q);
+    s.textContent="Distinct · "+a+" + "+b+" = "+(a+b);
+    show("bins","Periods "+m+" and "+n+" give "+m*n+" bins. Leading terms in lines · "+
+      (l/Math.LN2).toFixed(2)+" for doubling and "+(l/Math.log((1+Math.sqrt(5))/2)).toFixed(2)+" for distinct siblings.");
+  }
+  function factor() {
+    const d=num("depth"), e=d+el("offset").selectedIndex;
+    const [x,y=1]=val("weight").split("/").map(Number);
+    const power = n => y===1 ? "1" : x**(n+1)+"/"+y**(n+1);
+    show("depths","Depths "+d+" and "+e+", y = "+val("weight")+". Multipliers 1 + "+power(d)+" and 1 + "+power(e)+".");
+    show("same",d===e?"The factors agree for every weight because the depths match." :
+      y===1?"The counts agree at one. The depth factors differ. Test a smaller weight.":"The factors disagree even though the counts match.");
+    const base=num("base"),rows=[];
+    let v=num("copies");
+    while(v) {
+      const r=(v-1)%base, q=Math.floor((v-1)/base);
+      rows.push(v+" = 1 + "+r+" + "+base+" × "+q);
+      if(!q) rows.push("Filling the last empty arm with originals would give "+(v+base)+" instead of "+v+".");
+      v=q;
+    }
+    lines("chain","p",rows);
+  }
+  function lines(id,tag,values) {
+    el(id).replaceChildren(...values.map(s=>{const v=document.createElement(tag);v.textContent=s;return v;}));
+  }
+  function correct() {
+    const r=num("degree"),extra=num("extra"),base=num("radix"),m=num("mod");
+    const a=num("actual"), b=num("want"), c=((a-b)%m+m)%m;
+    const signs=[[1,0,0,0],[1,-1,0,0],[1,-1,-1,1]][r-1];
+    row("marks",signs.map(x=>["−","·","+"][1+x]));
+    // For each changed leaf, expand (1+t)^(-depth) through t^3.
+    const delta=[0,0,0,0];
+    signs.forEach((s,i)=>{
+      for (const [offset,count] of [[1,1],[2,-3],[3,2]]) {
+        const d=extra+[2,3,3,4][i]+offset;
+        [1,-d,d*(d+1)/2,-d*(d+1)*(d+2)/6].forEach((v,j)=>{delta[j]+=s*count*v;});
+      }
+    });
+    row("coeff",delta.map(x=>String(x).replace("-","−")));
+    show("device","Order "+r+" · "+extra+" extra "+(extra===1?"edge":"edges"));
+    show("formula","Change y"+["²","³","⁴","⁵","⁶"][extra]+"J"+["","(1 − y)","(1 − y)²"][r-1]+". The first nonzero coefficient is −1 at order "+r+".");
+    const parts=[], tiles=[];
+    for(let w=1;w<m;w*=base){
+      const d=Math.floor(c/w)%base;
+      parts.push(d+" × "+w);
+      tiles.push(d+(d===1?" switch":" switches")+" × "+w);
+    }
+    lines("tiles","span",tiles);
+    show("digits",a+" − "+b+" modulo "+m+" gives "+c+". Base "+base+" choices from the outside · "+parts.join(" + ")+" = "+c+".");
+    show("new",a+" − "+c+" ≡ "+(b%m)+" modulo "+m+". Earlier entries stay fixed. "+(c?"Measure later entries again.":"No switch is needed."));
+  }
+  function check() {
+    const [bits,terms]=val("profile").split(" / "), count=precisionCounts[val("profile")];
+    show("which",el("sample").selectedIndex ? "973 · 237 + 68 copies = 305 lines" : "256 · 248 lines without copies");
+    show("precision",bits+" bits · "+terms+" terms · "+count+" candidates");
+    el("survive").value=count;
+    show("verdict",count===4096 ? "The two sets coincide with the target. The check compares every matrix." :
+      (count-4096)+" extra matrices survive. The necessary test alone is too weak.");
+  }
+  const draw = () => {exchange();growth();factor();correct();check();};
+  const capture = () => ({choices:controls.map(s=>s.selectedIndex)});
+  function restore(state) {
+    const choices=state?.choices || defaults;
+    controls.forEach((s,i)=>{s.selectedIndex=choices[i] ?? defaults[i];});
+    draw();
+  }
+  function remember() {draw();history.pushState(capture(),"",location.href);}
+  for (const item of controls) item.addEventListener("change",remember);
+  for (const button of document.querySelectorAll(".back,.rail .reset")) button.addEventListener("click",()=>{
+    const root=button.closest("section") || document;
+    controls.forEach((s,i)=>{if(root.contains(s))s.selectedIndex=defaults[i];});
+    remember();
+  });
+  window.addEventListener("popstate",e=>{if(e.state?.choices)restore(e.state);});
+  window.addEventListener("hashchange",()=>{if(!history.state?.choices)history.replaceState(capture(),"",location.href);});
+  restore(history.state);
+  history.replaceState(capture(),"",location.href);
+  document.documentElement.classList.add("ready");
+})();
+
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

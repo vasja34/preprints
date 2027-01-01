@@ -5,9 +5,9 @@
 **Vadim Moldavsky** · Independent Researcher  
 [ORCID 0009-0003-6223-4785](https://orcid.org/0009-0003-6223-4785) · [Contact](mailto:vajsa34@gmail.com)
 
-[Search the archive](https://vasja34.github.io/preprints/) · [Download Zenodo links and DOIs (CSV)](https://vasja34.github.io/preprints/zenodo.csv) · [Publishing guide](publishing/README.md)
+[Search the archive](https://vasja34.github.io/preprints/) · [Zenodo links and DOIs (CSV for LibreOffice)](https://vasja34.github.io/preprints/zenodo.csv) · [Comma-separated CSV](https://vasja34.github.io/preprints/zenodo-comma.csv) · [Publishing guide](publishing/README.md)
 
-**55 preprints** · [Pure mathematics (38)](#pure-mathematics) · [Mathematical physics (5)](#mathematical-physics) · [Splitting and Observation (9)](#splitting-and-observation) · [Mathematical biology (3)](#mathematical-biology) · [Selected results](#selected-results) · [Reproducibility](#research-materials-and-reproducibility)
+**56 preprints** · [Pure mathematics (38)](#pure-mathematics) · [Mathematical physics (5)](#mathematical-physics) · [Splitting and Observation (10)](#splitting-and-observation) · [Mathematical biology (3)](#mathematical-biology) · [Selected results](#selected-results) · [Reproducibility](#research-materials-and-reproducibility)
 
 ## Research overview
 
@@ -25,7 +25,7 @@ Select a title for the abstract, keywords and downloadable BibTeX. Each article 
 
 Both PDFs end with two full, clickable URLs after **References**. **GitHub** opens the project folder. **Website** opens the article page.
 
-The [online archive](https://vasja34.github.io/preprints/#archive) includes 55 interactive dashboards, one for each preprint. To try an experiment, select the **Interactive Dashboard** button in the catalogue or on the article page. Try [Best Coupling](https://vasja34.github.io/preprints/math-pure/common-factors/dashboard.html) to see how moving a threshold changes the result.
+The [online archive](https://vasja34.github.io/preprints/#archive) includes 56 interactive dashboards, one for each preprint. To try an experiment, select the **Interactive Dashboard** button in the catalogue or on the article page. Try [Best Coupling](https://vasja34.github.io/preprints/math-pure/common-factors/dashboard.html) to see how moving a threshold changes the result.
 
 On desktop, selecting a paper, companion or dashboard from the archive reuses one reader tab and keeps your search and scroll position. Use Ctrl+Click or Cmd+Click to compare papers in separate tabs.
 
@@ -124,6 +124,8 @@ The sixth paper asks whether a system admits a quarter turn. [Try choosing one r
 
 [Can one workshop do both jobs?](https://vasja34.github.io/preprints/math-SO/two-witnesses/dashboard.html#question) Three workshops offer the same possible outputs after one stamp. For every test that one stamp passes in the first workshop, at least one rival can match it. Ask for two guarantees at once, allowing a different stamp for each, and only the first workshop can deliver both.
 
+[Can the shape of a tree prevent a swap?](https://vasja34.github.io/preprints/math-SO/prescribed-actions/dashboard.html#question) Rearrange four leaves and count how far each colour travels. The same marked group can allow the swap on one tree and forbid it on another. The paper shows how to prescribe the full action while keeping the leading construction cost unchanged.
+
 For papers I–IV, **Companion + Guide** opens with a one-page illustrated introduction. The original companion follows with its page numbers unchanged.
 
 | Preprint | Primary Subject | PDFs | Reproducibility | Archive |
@@ -137,6 +139,7 @@ For papers I–IV, **Companion + Guide** opens with a one-page illustrated intro
 | [Splitting and Observation: Parity on Row Triples Reveals Which Multiplications Fit](https://vasja34.github.io/preprints/math-SO/possible-products/) | [math.CO](https://vasja34.github.io/preprints/?subject=math.CO#archive "Combinatorics")<br>[MSC 05C22](math-SO/possible-products/#subject-classification) | [Paper](math-SO/possible-products/possible-products.pdf) · [Companion](math-SO/possible-products/possible-products-companion.pdf) | [Project](math-SO/possible-products/) · [Lean](math-SO/possible-products/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25808241) |
 | [Splitting and Observation: One Finite Sentence Can Rule Out Infinitely Many Arithmetics](https://vasja34.github.io/preprints/math-SO/shared-laws/) | [math.LO](https://vasja34.github.io/preprints/?subject=math.LO#archive "Logic")<br>[MSC 03C60](math-SO/shared-laws/#subject-classification) | [Paper](math-SO/shared-laws/shared-laws.pdf) · [Companion](math-SO/shared-laws/shared-laws-companion.pdf) | [Project](math-SO/shared-laws/) · [Lean](math-SO/shared-laws/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25809979) |
 | [Splitting and Observation: Two Witnesses Together Can Rule Out Both Rivals](https://vasja34.github.io/preprints/math-SO/two-witnesses/) | [math.LO](https://vasja34.github.io/preprints/?subject=math.LO#archive "Logic")<br>[MSC 03C60](math-SO/two-witnesses/#subject-classification) | [Paper](math-SO/two-witnesses/two-witnesses.pdf) · [Companion](math-SO/two-witnesses/two-witnesses-companion.pdf) | [Project](math-SO/two-witnesses/) · [Lean](math-SO/two-witnesses/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25810588) |
+| [Splitting and Observation: Prescribing the Whole Action Leaves the Leading Cost Unchanged](https://vasja34.github.io/preprints/math-SO/prescribed-actions/) | [math.CO](https://vasja34.github.io/preprints/?subject=math.CO#archive "Combinatorics")<br>[MSC 05C50](math-SO/prescribed-actions/#subject-classification) | [Paper](math-SO/prescribed-actions/prescribed-actions.pdf) · [Companion](math-SO/prescribed-actions/prescribed-actions-companion.pdf) | [Project](math-SO/prescribed-actions/) · [Lean](math-SO/prescribed-actions/src/lean/results.csv) | — |
 
 ### Mathematical biology
 
@@ -275,7 +278,7 @@ Quick mode does not certify the Lean proofs. Formal verification concerns the el
 |---|---|
 | [Pure mathematics](math-pure/) | 38 preprints |
 | [Mathematical physics](math-physics/) | 5 preprints |
-| [Splitting and Observation](math-SO/) | 9 preprints |
+| [Splitting and Observation](math-SO/) | 10 preprints |
 | [Mathematical biology](math-biology/) | 3 preprints |
 | [Mathematical chemistry](math-chemistry/) | Reserved for future work |
 

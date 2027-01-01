@@ -331,6 +331,17 @@ def catalogue(papers):
                  script=f'<script src="filter.js?v={FILTER_VERSION}"></script>')
 
 
+def write_zenodo_csv(target, papers):
+    rows = [('Title', 'Zenodo', 'DOI', 'Article')]
+    rows.extend((p['title'], p['zenodo'], p['doi'], BASE + p['path'] + '/')
+                for p in papers if p['zenodo'])
+    # Calc can import with its string delimiter disabled. Keep commas in titles
+    # separate from the field delimiter and retain the original format for scripts.
+    for name, delimiter, ending in [('zenodo.csv', ';', '\r\n'), ('zenodo-comma.csv', ',', '\n')]:
+        with (target / name).open('w', encoding='utf-8-sig', newline='') as stream:
+            csv.writer(stream, delimiter=delimiter, lineterminator=ending).writerows(rows)
+
+
 def build(target):
     if target.exists() and any(target.iterdir()):
         raise ValueError('Use an empty output directory')
@@ -350,12 +361,7 @@ def build(target):
     if not papers:
         raise ValueError('No manuscripts found')
     papers.sort(key=lambda p: (-p['date'].toordinal(), p['title']))
-    with (target / 'zenodo.csv').open('w', encoding='utf-8-sig', newline='') as stream:
-        writer = csv.writer(stream, lineterminator='\n')
-        writer.writerow(['Title', 'Zenodo', 'DOI', 'Article'])
-        for p in papers:
-            if p['zenodo']:
-                writer.writerow([p['title'], p['zenodo'], p['doi'], BASE + p['path'] + '/'])
+    write_zenodo_csv(target, papers)
     (target / 'index.html').write_text(catalogue(papers))
     for asset in ['style.css', 'filter.js', 'mark.svg', 'orbit.svg']:
         shutil.copyfile(HERE / asset, target / asset)

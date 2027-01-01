@@ -1,0 +1,61 @@
+import Splitting.Coefficients
+import Splitting.Factor
+import Splitting.Digits
+import Splitting.Transport
+
+#print axioms Splitting.Coefficients.Table
+#print axioms Splitting.Coefficients.adj
+#print axioms Splitting.Coefficients.commutation
+#print axioms Splitting.Coefficients.coordinates
+#print axioms Splitting.Coefficients.cross_terms
+#print axioms Splitting.Coefficients.det
+#print axioms Splitting.Coefficients.direction
+#print axioms Splitting.Coefficients.factorial_loss
+#print axioms Splitting.Coefficients.mul
+#print axioms Splitting.Coefficients.plus
+#print axioms Splitting.Coefficients.principal
+#print axioms Splitting.Coefficients.projection
+#print axioms Splitting.Coefficients.reverse
+#print axioms Splitting.Coefficients.scalar
+#print axioms Splitting.Coefficients.sides
+#print axioms Splitting.Digits.Jet
+#print axioms Splitting.Digits.bounded
+#print axioms Splitting.Digits.code
+#print axioms Splitting.Digits.count_split
+#print axioms Splitting.Digits.decode
+#print axioms Splitting.Digits.diff
+#print axioms Splitting.Digits.first
+#print axioms Splitting.Digits.four
+#print axioms Splitting.Digits.frame
+#print axioms Splitting.Digits.leaf
+#print axioms Splitting.Digits.product
+#print axioms Splitting.Digits.second
+#print axioms Splitting.Digits.split
+#print axioms Splitting.Digits.switch_digits
+#print axioms Splitting.Digits.switches
+#print axioms Splitting.Digits.third
+#print axioms Splitting.Digits.value
+#print axioms Splitting.Factor.Stage
+#print axioms Splitting.Factor.block_factor
+#print axioms Splitting.Factor.comb_switch
+#print axioms Splitting.Factor.copies
+#print axioms Splitting.Factor.expand
+#print axioms Splitting.Factor.factor
+#print axioms Splitting.Factor.factor_mass
+#print axioms Splitting.Factor.first_arm_empty
+#print axioms Splitting.Factor.index_product
+#print axioms Splitting.Factor.inserted
+#print axioms Splitting.Factor.inverse_frame
+#print axioms Splitting.Factor.recursive_slot
+#print axioms Splitting.Factor.relation
+#print axioms Splitting.Factor.right_normalization
+#print axioms Splitting.Factor.stages
+#print axioms Splitting.Factor.template_total
+#print axioms Splitting.Factor.weight
+#print axioms Splitting.Factor.weight_mass
+#print axioms Splitting.Transport.Commutes
+#print axioms Splitting.Transport.Realizes
+#print axioms Splitting.Transport.move
+#print axioms Splitting.Transport.same_actions
+#print axioms Splitting.Transport.same_mark
+#print axioms Splitting.Transport.stationary

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>How Many Rules Does a Hidden Arithmetic Need? · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg xmlns="http://www.w3.org/2000/svg" width="39" height="39" viewBox="0 0 40 40" aria-hidden="true" fill="none"><path d="M33.6 9.8a17 17 0 1 0 0 20.4M3 20h4c9 0 10-10.2 21-10.2h5.6M7 20c9 0 10 10.2 21 10.2h5.6" stroke="#55369e" stroke-width="2.25" stroke-linecap="round"/><circle cx="24" cy="20" r="4.25" fill="#55369e"/><g fill="#8a365c"><circle cx="33.6" cy="9.8" r="3.35"/><circle cx="33.6" cy="30.2" r="3.35"/></g></svg><b>Splitting and Observation</b> <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="prescribed-actions-companion.pdf">Companion <span>PDF</span></a>
+   <a href="prescribed-actions.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Trade places"><span aria-hidden="true">01</span><b>Trade places</b></a>
+ <a href="#code" title="Test a rule"><span aria-hidden="true">02</span><b>Test a rule</b></a>
+ <a href="#blocks" title="Count lines"><span aria-hidden="true">03</span><b>Count lines</b></a>
+ <a href="#factor" title="Keep the depths"><span aria-hidden="true">04</span><b>Keep the depths</b></a>
+ <a href="#switch" title="Tune one entry"><span aria-hidden="true">05</span><b>Tune one entry</b></a>
+ <a href="#check" title="Check the order"><span aria-hidden="true">06</span><b>Check the order</b></a>
+ <button type="button" class="live reset" aria-label="Reset all experiments" title="Reset all experiments">↺ <span>Reset all</span></button>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">01 · Trade places</p>
+   <h1 id="title">Can four leaves decide a swap?</h1>
+   <p class="standfirst">A machine splits each name into two. We want to trade circles for squares and squares for circles. A name can be traded for a list of pieces. Splitting before or after the trade must give equal counts of each name before any cancellations. The resulting values must exchange A and B.</p>
+   <p class="guide-note">Two machines each have twelve lines. Only this tree changes. Both shapes have two circles and two squares. Predict whether they both allow the trade. Count a step for each edge from the top dot.</p>
+   <div class="paths-in"><a href="#code">Why it works</a><a href="#switch">Build a switch</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Choose the first tree">
+   <p class="cap">Where are the leaves?</p>
+   <div class="live"><label>Shape<select id="shape"><option>Balanced</option><option selected>Comb</option></select></label><label>Left to right<select id="order"><option>AABB</option><option selected>ABAB</option><option>ABBA</option><option>BAAB</option><option>BABA</option><option>BBAA</option></select></label></div>
+   <div id="sketch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 336 237" role="img" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle" fill="#231f36" stroke-width="2"><title>Four leaves under one root</title><desc>Comb. A at one step, B at two, A prime and B prime at three.</desc><g transform="translate(0 0)"><path d="M40 85L160 24L220 85L130 146 M220 85L265 146L210 207 M265 146L295 207" stroke="#5b556e" fill="none" stroke-width="2.5"/><circle cx="160" cy="24" r="6" fill="#231f36"/><g class="leaf" transform="translate(40 85)"><circle r="21" fill="#e5def8" stroke="#55369e"/><text y="7" font-size="21">A</text></g><g class="leaf" transform="translate(130 146)"><rect x="-20" y="-20" width="40" height="40" fill="#f8e8ef" stroke="#8a365c"/><text y="7" font-size="21">B</text></g><g class="leaf" transform="translate(210 207)"><circle r="21" fill="#e5def8" stroke="#55369e"/><text y="7" font-size="21">A′</text></g><g class="leaf" transform="translate(295 207)"><rect x="-20" y="-20" width="40" height="40" fill="#f8e8ef" stroke="#8a365c"/><text y="7" font-size="21">B′</text></g></g></svg></div>
+   <p class="small">A is a circle, B a square. A prime marks the second name of that colour.</p>
+   <div aria-live="polite" id="answer"><strong id="totals">Comb · Circles 1 + 3 = 4 · Squares 2 + 3 = 5</strong><p id="trade">Swap allowed. The first total is even, the second odd.</p></div>
+   <div class="live"><button class="back" type="button">Reset this step</button></div>
+  </div>
+ </div>
+ <h3>The idea in plain words</h3>
+ <p>For these machines an exchange works exactly when the circles travel an even total and the squares an odd one. With all four leaves at depth two, both totals are four. The swap fails. Put both circles first on the comb. Now 1 + 2 = 3, and 3 + 3 = 6. It fails again.</p>
+ <p>A rule costs one line, however many times we use it. Suppose a customer orders the entire list of allowed changes. Shortening the book carelessly can lose a permission. The paper shows how to keep every permission and still use the same leading number of lines as for the underlying marked arithmetic. Forbidding identical children does change that leading number.</p>
+ <p><a href="prescribed-actions-companion.pdf#page=1">Draw the two trees</a> · <a href="prescribed-actions.pdf#page=2">Read the uniform cost theorem</a></p>
+</section>
+<section id="code" tabindex="-1"><p class="kicker">02 · Test a rule</p><h2>Can you split before or after?</h2>
+<p>Both A names each produce themselves and the tree above. Each B name produces itself and a fixed tree ((A,A′),((B,B′),(B,B′))). Each pair of parentheses is one line. This gives 4 + 3 + 5 lines. The two copies of (B,B′) get separate names.</p>
+<p>The two trees have zero value by cancellation in the return rules. Subtract their leaf sums to obtain B′ = −B and then A′ = −A. The differences A − A′ and B − B′ reproduce themselves at every round. Their values mark the even pairs. The four bins left by this mark remember only parity.</p>
+<p>Here is the test for this family. Keep 0 for even and 1 for odd. The depth matrix C has first column (0, 1). Its second column is the two depth totals plus one each, reduced to parity. The extra ones come from the returns after undoing the mixing of the two trees.</p>
+<div class="live"><label>Requested map T<select id="map"><option selected>Swap</option><option>Identity</option><option>Erase B</option><option>Add B to A</option><option>Custom</option></select></label><div class="live" id="bits" hidden><label>Top left<select id="m0"><option selected>0</option><option>1</option></select></label><label>Top right<select id="m1"><option>0</option><option selected>1</option></select></label><label>Bottom left<select id="m2"><option>0</option><option selected>1</option></select></label><label>Bottom right<select id="m3"><option selected>0</option><option>1</option></select></label></div><button class="back" type="button">Reset this step</button></div>
+<div class="experiment"><div class="matrices"><div><b>Depth C</b><span class="matrix" id="C"><span>0</span><span>1</span><span>1</span><span>0</span></span></div><div><b>Request T</b><span class="matrix" id="T"><span>0</span><span>1</span><span>1</span><span>0</span></span></div><div><b>T after C</b><span class="matrix" id="TC"><span>1</span><span>0</span><span>0</span><span>1</span></span></div><div><b>C after T</b><span class="matrix" id="CT"><span>1</span><span>0</span><span>0</span><span>1</span></span></div></div>
+<p id="commute" aria-live="polite">Comb · ABAB · Swap. Both products are the identity. This request lifts.</p></div>
+<p>A request lifts when some substitution on the names has that effect on the four bins. Each column tells where one input goes. On the balanced tree a swap sends the first output to (1, 0), but swapping first gives (1, 1). These disagree. For these particular tables the commuting test is sufficient as well. The proof constructs actual substitutions for all four surviving matrices. A parity test alone will not settle the larger order below.</p>
+<p><a href="prescribed-actions-companion.pdf#page=2">Derive the test</a> · <a href="prescribed-actions.pdf#page=12">Check both inclusions</a></p>
+</section>
+<section id="blocks" tabindex="-1"><p class="kicker">03 · Count lines</p><h2>How much can one new line buy?</h2>
+<p>Start with one piece. Each new line can double the last pile if it may point twice to one name. Otherwise start with two names for one piece and add the last two different names each time. The steps below exclude the cost of a second seed.</p>
+<div class="live"><label>Steps<select id="steps"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label><label>First period<select id="p"><option>2</option><option>4</option><option>8</option><option selected>16</option><option>32</option><option>64</option></select></label><label>Ratio of periods<select id="h"><option>1</option><option>2</option><option selected>4</option><option>8</option><option>16</option></select></label><button class="back" type="button">Reset this step</button></div>
+<div class="experiment">
+<p class="cap" id="stage">6 steps · expanded pieces</p>
+<div class="ruler" id="ruler"><div>Double · 32 + 32 = 64</div><progress value="64" max="64" aria-label="Double"></progress><div>Distinct · 8 + 13 = 21</div><progress value="21" max="64" aria-label="Distinct"></progress></div>
+<p class="small">Both bars start at zero. The top count sets the common scale for this step.</p>
+<p id="bins" aria-live="polite">Periods 16 and 64 give 1024 bins. Leading terms in lines · 10.00 for doubling and 14.40 for distinct siblings.</p></div>
+<h3>Can feedback do better?</h3>
+<p>One step of the lower chain adds the two previous terms. Its limiting multiplier solves x² = x + 1, giving the golden ratio φ. A logarithm counts multiplication steps. The two prices above use bases 2 and φ. They describe growth as the number of bins increases. They need not give a usable table of that size.</p>
+<p>A line can send a piece back to itself. Simply unfolding such a machine can go on forever. To count bins even then, write each name minus its children in a column. In rank two, delete any two labels from both rows and columns, sum the signed determinants over all such choices, then take the absolute value. Bounding this sum limits the possible savings even with feedback. For distinct siblings the delicate part is controlling columns whose overlap cancels.</p>
+<p><a href="prescribed-actions.pdf#page=5">Why the determinant counts bins</a> · <a href="prescribed-actions.pdf#page=5">The golden-ratio bound</a></p>
+</section>
+<section id="factor" tabindex="-1"><p class="kicker">04 · Keep the depths</p><h2>Why equal counts can still fail</h2>
+<p>Build both trees from a small pattern. At matching sites, split a leaf into itself and a copy. Each edge carries weight y. For a site at depth d the extra factor on the relation is y to the power d + 1. The extra step is the new split.</p>
+<div class="live"><label>First depth<select id="depth"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label><label>Second site<select id="offset"><option selected>Same level</option><option>One step lower</option></select></label><label>Edge weight<select id="weight"><option>1</option><option selected>1/2</option><option>2/3</option></select></label><button class="back" type="button">Reset this step</button></div>
+<div class="experiment"><p class="cap">One insertion on each side</p>
+<p id="depths">Depths 3 and 3, y = 1/2. Multipliers 1 + 1/16 and 1 + 1/16.</p>
+<p id="same" aria-live="polite">The factors agree for every weight because the depths match.</p></div>
+<p>Put the second site one step lower. Counting at y = 1 gives 2 on both sides, but at y = 1/2 we get 1 + 1/16 and 1 + 1/32 for depths three and four. Equal counts can hide a broken factor. The proof keeps both functions equal through every insertion.</p>
+<h3>Build the multiplier</h3>
+<p>Keep one original, add d single copies and a block of B groups of size v′. Divide v − 1 by B to find the remainder d and quotient v′. When the quotient is zero, leave the recursive arm alone.</p>
+<div class="live"><label>Block size<select id="base"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label><label>Copies v<select id="copies"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option><option>32</option></select></label></div>
+<div class="experiment"><div id="chain"><p>8 = 1 + 1 + 3 × 2</p><p>2 = 1 + 1 + 3 × 0</p><p>Filling the last empty arm with originals would give 5 instead of 2.</p></div></div>
+<p><a href="prescribed-actions-companion.pdf#page=5">Hand calculation</a> · <a href="prescribed-actions.pdf#page=10">Exact multiplication identity</a></p>
+</section>
+<section id="switch" tabindex="-1"><p class="kicker">05 · Tune one entry</p><h2>Can you correct just one entry?</h2>
+<p>Take four leaves of one colour. Changing a balanced tree to a comb adds one to their total depth. The change in weight is J = y + 2y³ − 3y². To keep that total unchanged, pair this move with a reversed one a step lower. The change becomes J(1 − y). Repeat with a reversed pair for J(1 − y)².</p>
+<p>Follow the addresses below, left for 0 and right for 1. Each marked site holds a four-leaf tree. Add single leaves at 1001, 101 and 11. Each device has 19 leaves. A plus changes balanced to comb, a minus reverses it and a dot stays balanced.</p>
+<div class="live"><label>Order<select id="degree"><option>1</option><option selected>2</option><option>3</option></select></label><label>Extra edges<select id="extra"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>Block size<select id="radix"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label><label>Modulus<select id="mod"><option>2</option><option>4</option><option>5</option><option selected>8</option><option>9</option><option>16</option></select></label><label>Current entry<select id="actual"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option selected>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option></select></label><label>Wanted entry<select id="want"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option></select></label><button class="back" type="button">Reset this step</button></div>
+<div class="experiment"><p id="device" class="cap">Order 2 · 0 extra edges</p>
+<table><thead><tr><th>00</th><th>010</th><th>011</th><th>1000</th></tr></thead><tbody><tr id="marks"><td>+</td><td>−</td><td>·</td><td>·</td></tr></tbody></table>
+<table><caption>Change from one device</caption><thead><tr><th>Count</th><th>First</th><th>Second</th><th>Third</th></tr></thead><tbody><tr id="coeff"><td>0</td><td>0</td><td>−1</td><td>7</td></tr></tbody></table>
+<p id="formula">Change y²J(1 − y). The first nonzero coefficient is −1 at order 2.</p>
+<p id="digits">7 − 0 modulo 8 gives 7. Base 3 choices from the outside · 1 × 1 + 2 × 3 = 7.</p>
+<div class="tiles" id="tiles"><span>1 switch × 1</span><span>2 switches × 3</span></div>
+<p id="new" aria-live="polite">7 − 7 ≡ 0 modulo 8. Earlier entries stay fixed. Measure later entries again.</p></div>
+<p>For the coefficient table, substitute y = 1/(1 + t). Read the constant and the coefficients of t, t² and t³ from left to right. Each factor 1 − y shifts the first change one place right. An extra edge preserves its value but may alter the later ones. The tile row counts how often each choice is reused. Deeper stages can have different later changes.</p>
+<p>A single chain can hold three sets of switches. Correct the first entry, recalculate and move right. Two-by-two maps have three coordinates left after scalar maps are set aside. A separate local argument proves which three corrections realize a requested ring. The arithmetic above tunes one entry in that construction.</p>
+<p><a href="prescribed-actions-companion.pdf#page=4">Build all three switches</a> · <a href="prescribed-actions.pdf#page=4">Local test</a> · <a href="prescribed-actions.pdf#page=10">Capacity proof</a></p>
+</section>
+<section id="check" tabindex="-1"><p class="kicker">06 · Check the order</p><h2>Have we excluded every extra answer?</h2>
+<p>Fix periods 16 and 64. Order all maps (x,y) ↦ ((w + 4a)x + 4by, 16cx + wy) with integer parameters. Read the first result modulo 16 and the second modulo 64. On the bins there are 64 choices for w and four for each of a,b,c. That makes 4096 distinct actions.</p>
+<p>Adding 4y to x works. Adding 4x to y fails because 4 is not a multiple of 16. Can incomplete equations still accept too much? Choose a stored calculation. Bits u means working modulo 2<sup>u</sup>. The constant is the first of the terms kept.</p>
+<div class="live"><label>Rule book<select id="sample"><option>256 · Double</option><option selected>973 · Distinct</option></select></label><label>Bits / terms<select id="profile"><option>14 / 3</option><option>7 / 4</option><option selected>8 / 4</option><option>14 / 9</option></select></label><button class="back" type="button">Reset this step</button></div>
+<div class="experiment">
+<p id="which" class="cap">973 · 237 + 68 copies = 305 lines</p>
+<p id="precision">8 bits · 4 terms · 4096 candidates</p>
+<div class="ruler"><div>Constructed actions</div><progress aria-label="Constructed" max="16384" value="4096"></progress><div>Survivors of the necessary equations</div><progress id="survive" aria-label="Survivors" max="16384" value="4096"></progress></div>
+<p class="small">The scale runs from 0 to 16384 matrices. Values come from the two complete tables, checked by the supplied Python program.</p>
+<p id="verdict" aria-live="polite">The two sets coincide with the target. The check compares every matrix.</p></div>
+<p>With 14 bits and just three terms 16384 survive, including 12288 extras. Seven bits and four terms leave 8192. Even a very accurate short expansion can miss a restriction. For the second book the calculation uses the original graph and verifies the transfer to distinct siblings. There is no universal precision rule here.</p>
+<h3>What has been saved?</h3>
+<p>The earlier range theorem classified possible requests. The new result gives a uniform cost for building them. With periods ks and ksh there are M = k²s²h bins. At this order k = 2, s = 8 and h = 4. Two outer chains encode k, two corrected interiors encode s and one shared piece handles h. Their leading costs add to log<sub>ρ</sub> M. The correction libraries take a vanishing fraction of that many lines as M grows.</p>
+<p><strong>For any admissible request</strong> in free abelian rank two with finite index, the minimum is log<sub>ρ</sub> M + O(log M / log log M), uniformly for strongly connected binary tables. Here ρ is 2 with repetitions or φ with distinct siblings. We can choose the entire action up front. The finite examples are witnesses. The minimum and the exact extra cost at a given index remain unknown in general.</p>
+<p><a href="prescribed-actions.pdf#page=2">Earlier results</a> · <a href="prescribed-actions.pdf#page=8">Build a table</a> · <a href="prescribed-actions.pdf#page=11">Prove the cost</a> · <a href="prescribed-actions.pdf#page=12">See the finite tables</a> · <a href="src/python/actions.py">Calculation</a> · <a href="src/lean/results.csv">Lean scope</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

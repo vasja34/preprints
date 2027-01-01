@@ -1,5 +1,6 @@
 """Offline lifecycle tests. No external requests, credentials or changes to this checkout."""
 from copy import deepcopy
+import csv
 from hashlib import md5
 import json
 from pathlib import Path
@@ -9,7 +10,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
-from build import bibtex_doi, deposit_edition, ROOT
+from build import bibtex_doi, deposit_edition, ROOT, write_zenodo_csv
 from zenodo import release_options, run, save, site_fields, push_site, write_site
 from zenodo_api import API, APIError, HOSTS, credential, verify_metadata
 from zenodo_description import article_links, digest, prepare, render
@@ -111,6 +112,17 @@ class Pipeline(unittest.TestCase):
 
     def send(self, action, files=None, publish=True):
         return run(self.api, self.state, action, self.meta, files or self.old, self.old, publish=publish)
+
+    def test_csv_without_string_delimiter(self):
+        paper = dict(title='Constants 0, +1, −1, φ, √2 and π', path='math-pure/common-factors',
+                     zenodo='https://zenodo.org/records/123', doi='10.5281/zenodo.123')
+        write_zenodo_csv(self.root, [paper, {'zenodo': ''}])
+        expected = [['Title', 'Zenodo', 'DOI', 'Article'],
+                    [paper['title'], paper['zenodo'], paper['doi'], self.site]]
+        with (self.root/'zenodo.csv').open(encoding='utf-8-sig', newline='') as stream:
+            self.assertEqual(list(csv.reader(stream, delimiter=';', quotechar=None)), expected)
+        with (self.root/'zenodo-comma.csv').open(encoding='utf-8-sig', newline='') as stream:
+            self.assertEqual(list(csv.reader(stream)), expected)
 
     def test_article_fields_on_edit_and_version(self):
         self.send('create')

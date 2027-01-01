@@ -1,4 +1,5 @@
 """Check a Pages build locally, or compare its article URLs and PDFs with the live site."""
+from codecs import BOM_UTF8
 from collections import Counter
 from html.parser import HTMLParser
 import csv
@@ -90,6 +91,16 @@ def check_readme_links(papers):
     print(f'Checked website links in {len(paths)} READMEs.')
 
 
+def read_zenodo_csv(data, delimiter):
+    assert data.startswith(BOM_UTF8), 'Missing UTF-8 marker in Zenodo CSV'
+    stream = io.StringIO(data.decode('utf-8-sig'), newline='')
+    reader = csv.DictReader(stream, delimiter=delimiter, strict=True)
+    assert reader.fieldnames == ['Title', 'Zenodo', 'DOI', 'Article'], reader.fieldnames
+    records = list(reader)
+    assert all(None not in row and all(row.values()) for row in records), 'Malformed Zenodo row'
+    return records
+
+
 def check(target, live=False):
     def load(path):
         data = (target / path).read_bytes()
@@ -104,7 +115,8 @@ def check(target, live=False):
     papers = [f for f in ROOT.glob('math-*/*/*.pdf') if f.stem == f.parent.name]
     check_readme_links(papers)
     assert len(urls) == len(papers) + 1 and len(set(urls)) == len(urls)
-    records = list(csv.DictReader(io.StringIO(load('zenodo.csv').decode('utf-8-sig'))))
+    records = read_zenodo_csv(load('zenodo.csv'), ';')
+    assert records == read_zenodo_csv(load('zenodo-comma.csv'), ','), 'Zenodo exports differ'
     by_url = {r['Article']: r for r in records}
     assert len(records) == len(by_url) == len(set(r['DOI'] for r in records))
     primary = Counter()
@@ -177,6 +189,7 @@ def check(target, live=False):
             record = 'https://zenodo.org/records/' + doi.split('.')[-1]
             assert index.links.count(record) == 1 and record in page.links, prefix
             row = by_url.pop(page.canonical)
+            assert page.tags['citation_title'] == [row['Title']], prefix
             assert row['Zenodo'] == record and row['DOI'] == doi, prefix
             if 'citation.bib' in page.links:
                 field = ('doi = {' + doi + '}').encode()

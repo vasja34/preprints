@@ -67,7 +67,9 @@ After publishing a version on Zenodo, copy its **version DOI** into the paper's 
 
 For the existing deposits, [linked-pdfs.json](linked-pdfs.json) records the original byte length and the full SHA-256 of each reviewed reading copy. These copies add project links and use indigo accents in links and diagrams. Paper, body text and equations retain their original colors. The original bytes must still be present as a prefix matching the deposit hash in `site.json`. Both checks must pass for a modified copy to retain its DOI. Its article page explains the difference. New PDFs should include the links before deposit and use the ordinary exact hash. Remove the old entry when replacing a deposit.
 
-The build adds the Zenodo record link to the catalogue and article, sets `citation_doi`, and includes the DOI in the displayed and downloadable BibTeX from the project README. The [CSV index](https://vasja34.github.io/preprints/zenodo.csv) lists linked versions. A new paper without a DOI still appears on the site.
+The build adds the Zenodo record link to the catalogue and article, sets `citation_doi`, and includes the DOI in the displayed and downloadable BibTeX from the project README. A new paper without a DOI still appears on the site.
+
+The [Zenodo CSV index](https://vasja34.github.io/preprints/zenodo.csv) uses semicolons so commas in titles stay in one cell in LibreOffice Calc. If you select import options manually, choose UTF-8, only **Semicolon** as the separator and `"` as the string delimiter. Scripts that expect commas can use the [comma-separated index](https://vasja34.github.io/preprints/zenodo-comma.csv). Both files list the same linked versions in the same order with the columns `Title`, `Zenodo`, `DOI` and `Article`.
 
 ## Local preview
 
