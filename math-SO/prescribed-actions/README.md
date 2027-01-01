@@ -84,12 +84,14 @@ The first command compares actions for the two large examples and the two small 
 ## Citation and corrections
 
 **GitHub** <https://github.com/vasja34/preprints/tree/main/math-SO/prescribed-actions>\
-**Website** <https://vasja34.github.io/preprints/math-SO/prescribed-actions/>
+**Website** <https://vasja34.github.io/preprints/math-SO/prescribed-actions/>\
+**DOI** <https://doi.org/10.5281/zenodo.25854757>
 
 Vadim Moldavsky and Codex GPT-6.3 Astra Max. *Splitting and Observation: Prescribing the Whole Action Leaves the Leading Cost Unchanged*. Preprint, 2026. Codex provided AI assistance in the mathematical exposition, code and checks. Send corrections with the page or example to [Vadim Moldavsky](mailto:vajsa34@gmail.com).
 
 ```bibtex
 @misc{MoldavskyCodexPrescribed2026,
+  doi = {10.5281/zenodo.25854757},
   author = {Moldavsky, Vadim and {Codex GPT-6.3 Astra Max}},
   title = {Splitting and Observation: Prescribing the Whole Action Leaves the Leading Cost Unchanged},
   year = {2026},
