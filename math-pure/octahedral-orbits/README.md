@@ -95,12 +95,14 @@ The quick mode checks sources, Python and the offline page and reports formal ve
 ## Citation and corrections
 
 **GitHub** <https://github.com/vasja34/preprints/tree/main/math-pure/octahedral-orbits>\
-**Website** <https://vasja34.github.io/preprints/math-pure/octahedral-orbits/>
+**Website** <https://vasja34.github.io/preprints/math-pure/octahedral-orbits/>\
+**DOI** <https://doi.org/10.5281/zenodo.25875597>
 
 Moldavsky, Vadim and Codex GPT-6.3 Astra Max (2027). *Three Square Tests Determine Relational Complexity in the Octahedral Actions of PGL₂(p).* Research preprint. Codex provided AI assistance. Please send corrections to [Vadim Moldavsky](mailto:vajsa34@gmail.com) with the theorem or the failing input.
 
 ```bibtex
 @misc{Moldavsky2027Octahedral,
+  doi = {10.5281/zenodo.25875597},
   author = {Moldavsky, Vadim and {Codex GPT-6.3 Astra Max}},
   title = {Three Square Tests Determine Relational Complexity in the Octahedral Actions of {PGL}$_2$(p)},
   year = {2027},

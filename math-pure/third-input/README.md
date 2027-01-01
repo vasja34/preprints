@@ -57,6 +57,7 @@ Moldavsky, Vadim (2027). *Pair Tests Identify Strict Rank-Three Action Rings Mod
 
 ```bibtex
 @misc{MoldavskyThirdInput2027,
+  doi = {10.5281/zenodo.25875591},
   author = {Moldavsky, Vadim},
   orcid = {https://orcid.org/0009-0003-6223-4785},
   title = {Pair Tests Identify Strict Rank-Three Action Rings Modulo Four Yet Admit a Spurious Operator},
@@ -68,4 +69,5 @@ Moldavsky, Vadim (2027). *Pair Tests Identify Strict Rank-Three Action Rings Mod
 Series addresses for the online edition upon deposit
 
 **GitHub** <https://github.com/vasja34/preprints/tree/main/math-pure/third-input>\
-**Website** <https://vasja34.github.io/preprints/math-pure/third-input/>
+**Website** <https://vasja34.github.io/preprints/math-pure/third-input/>\
+**DOI** <https://doi.org/10.5281/zenodo.25875591>

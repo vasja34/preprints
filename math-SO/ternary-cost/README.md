@@ -56,6 +56,7 @@ Moldavsky, Vadim (2027). *Exactly Three Parents per Name Preserve the Leading Co
 
 ```bibtex
 @misc{MoldavskyTernaryCost2027,
+  doi = {10.5281/zenodo.25875583},
   author = {Moldavsky, Vadim},
   orcid = {https://orcid.org/0009-0003-6223-4785},
   title = {Exactly Three Parents per Name Preserve the Leading Cost of Ternary Tables with Distinct Children},
@@ -67,4 +68,5 @@ Moldavsky, Vadim (2027). *Exactly Three Parents per Name Preserve the Leading Co
 Series addresses for the online edition upon deposit
 
 **GitHub** <https://github.com/vasja34/preprints/tree/main/math-SO/ternary-cost>\
-**Website** <https://vasja34.github.io/preprints/math-SO/ternary-cost/>
+**Website** <https://vasja34.github.io/preprints/math-SO/ternary-cost/>\
+**DOI** <https://doi.org/10.5281/zenodo.25875583>

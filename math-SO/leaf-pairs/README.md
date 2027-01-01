@@ -93,6 +93,7 @@ Moldavsky, Vadim (2027). *A Sharp Weight Test Determines Which Leaf Pairs Distin
 
 ```bibtex
 @misc{MoldavskyLeafPairs2027,
+  doi = {10.5281/zenodo.25875556},
   author = {Moldavsky, Vadim},
   orcid = {https://orcid.org/0009-0003-6223-4785},
   title = {A Sharp Weight Test Determines Which Leaf Pairs Distinguish All Binary Trees with Prescribed Leaf Depths},
@@ -104,4 +105,5 @@ Moldavsky, Vadim (2027). *A Sharp Weight Test Determines Which Leaf Pairs Distin
 Series addresses for the online edition upon deposit
 
 **GitHub** <https://github.com/vasja34/preprints/tree/main/math-SO/leaf-pairs>\
-**Website** <https://vasja34.github.io/preprints/math-SO/leaf-pairs/>
+**Website** <https://vasja34.github.io/preprints/math-SO/leaf-pairs/>\
+**DOI** <https://doi.org/10.5281/zenodo.25875556>
