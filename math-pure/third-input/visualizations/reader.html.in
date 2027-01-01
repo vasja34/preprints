@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Seven Matches for a Matrix That Does Not Belong · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg xmlns="http://www.w3.org/2000/svg" width="39" height="39" viewBox="0 0 40 40" aria-hidden="true" fill="none"><path d="M33.6 9.8a17 17 0 1 0 0 20.4M3 20h4c9 0 10-10.2 21-10.2h5.6M7 20c9 0 10 10.2 21 10.2h5.6" stroke="#55369e" stroke-width="2.25" stroke-linecap="round"/><circle cx="24" cy="20" r="4.25" fill="#55369e"/><g fill="#8a365c"><circle cx="33.6" cy="9.8" r="3.35"/><circle cx="33.6" cy="30.2" r="3.35"/></g></svg><b>Splitting and Observation</b> <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="third-input-companion.pdf">Companion <span>PDF</span></a>
+   <a href="third-input.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Repair"><span aria-hidden="true">01</span><b>Repair</b></a>
+ <a href="#calculation" title="Strips"><span aria-hidden="true">02</span><b>Strips</b></a>
+ <a href="#limits" title="At eight"><span aria-hidden="true">03</span><b>At eight</b></a>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">01 · The two-card test</p>
+   <h1 id="title">Seven matches for a matrix that does not belong</h1>
+   <p class="standfirst">Two cards go in together. You may change the machine after you see them. Can you give both right answers using only permitted rules?</p>
+   <p class="guide-note">A card is a column, read from top to bottom. Keep remainders after division by four. Try the cards 110 and 011. Each selects two columns. Predict what happens if you add 202 to every column.</p>
+   <div class="paths-in"><a href="#calculation">Build a rule</a><a href="#limits">Compare two lists</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Repair a matrix">
+   <p class="cap">Two answers at once</p>
+   <div class="live">
+    <label>Target <select id="target"><option value="320">Original</option><option value="1">Corner</option><option value="0">Zero</option></select></label>
+    <label>Mask <select id="mask"></select></label>
+    <label>Add <select id="repair"></select></label>
+   </div>
+   <div id="matrix" class="matrix">
+    <div>Proposed<b>002</b><b>000</b><b>002</b></div>
+    <div>Change<b>202</b><b>202</b><b>202</b></div>
+    <div>Trial<b>200</b><b>202</b><b>200</b></div>
+   </div>
+   <p class="hint">Each three-digit group is one column. The mask selects which columns change.</p>
+   <p id="answer" aria-live="polite">Cards 110 and 011 both give 002 before and after the change. The strips B, D, E permit this trial. Card 001 gives 200 instead of 002.</p>
+   <div class="live"><button id="solve">Find a repair</button><button id="rotate">Next mask</button><button id="reset">Reset lab</button></div>
+  </div>
+ </div>
+ <details><summary>Why seven masks cover all pairs</summary>
+ <p>A mask is a row of three binary digits. It must select an even number of active positions on each card. Two equations on three digits always admit a nonzero solution. There are seven nonzero rows to try. A correction doubled on each selected column is then invisible modulo four.</p>
+ <p>For mask 111 try adding 202 to each column. Card 110 gets 404 extra, which reduces to 000. So does 011. The proposed matrix still fails the three-card test. See the <a href="third-input-companion.pdf#page=2">seven repairs</a> or the <a href="third-input.pdf#page=3">proof over the integers</a>.</p>
+ </details>
+</section>
+<section id="calculation" tabindex="-1">
+ <p class="kicker">02 · The permission check</p>
+ <h2>Build a rule from five strips</h2>
+ <p>Toggle strips to add their rows. Two ones cancel. Double what remains, then read down the three columns. This builds the even rules. The other permitted rules have odd diagonal entries and cannot reproduce three even columns.</p>
+ <div class="live" id="strips" role="group" aria-label="Choose binary strips"></div>
+ <div class="live"><button id="copy">Copy current repair</button><button id="clear">Clear strips</button></div>
+ <p id="built" class="receipt" aria-live="polite">B, D, E give rows 111, 000, 010. Doubling gives columns 200, 202, 200. The two cards agree. A third card exposes the change.</p>
+ <p>The machine proposed in the opening has undoubled rows 000, 000, 101. Sum positions 11, 21, 31, 12, 22 and 23 in binary. Every strip gives zero. The proposal gives one. That is why no subset can match all three columns.</p>
+ <p>Switch to Corner and mask 010. No permitted correction works. Adding the four visible corner digits before doubling always gives even parity for the strips. The new target has a single corner mark. Zero makes a useful control because it belongs to the list already.</p>
+ <h3>Check every plane</h3>
+ <div class="scroll"><table>
+  <thead><tr><th>Mask</th><th>Cards</th><th>Repairs</th><th>One choice</th></tr></thead>
+  <tbody id="rows"><tr><td>100</td><td>010, 001</td><td>1</td><td>C, D, E</td></tr><tr><td>010</td><td>100, 001</td><td>1</td><td>A, C</td></tr><tr><td>110</td><td>110, 001</td><td>1</td><td>D, E</td></tr><tr><td>001</td><td>100, 010</td><td>1</td><td>A, B, E</td></tr><tr><td>101</td><td>010, 101</td><td>4</td><td>None</td></tr><tr><td>011</td><td>100, 011</td><td>1</td><td>D</td></tr><tr><td>111</td><td>110, 011</td><td>1</td><td>B, D, E</td></tr></tbody>
+ </table></div>
+ <p id="summary">The original target passes on seven planes and lies outside the list.</p>
+ <details><summary>Paper worksheet and strips</summary>
+ <p>A = 100 010 001 · B = 001 110 001 · C = 110 010 110 · D = 011 011 110 · E = 101 101 101. Each block is a row. For mask 001 change only the third column by 020. The permitted result comes from A, B, E. For 101 change the first and last columns by 002. No strips are needed.</p>
+ </details>
+</section>
+<section id="limits" tabindex="-1">
+ <p class="kicker">03 · One fixed rival</p>
+ <h2>At eight, two lists survive</h2>
+ <p>At four the original 64 actions grow to 128 passing operators. A strict action ring at this mark has size two to an even power. This excludes 128. Ruling out another smaller list requires more work. Among 203,632 rings passing the necessary filters, 168 have larger hulls and no two have the same hull. Inspect the <a href="tests/fixtures/exhaustive.csv">counts by size</a> and the <a href="third-input.pdf#page=9">argument for completeness</a>.</p>
+ <p>At eight use the last digit again. Each list is generated by seven binary strips before multiplication by four and the addition of scalars. Choose a mask. Can either list produce a new pair of answers? Then ask for three coordinate cards together.</p>
+ <div class="live"><label>Plane <select id="eight"></select></label><button id="basis" aria-pressed="false">Use all three cards</button><button id="restart">Reset comparison</button></div>
+ <p id="compare" class="receipt" aria-live="polite">On every plane the two sets of last-digit outputs agree. The first list alone contains the undoubled rows 000, 000, 110. With three cards the sets differ.</p>
+ <p>These counts refer to the last digit before adding common scalars. Each complete ring has 512 images modulo eight. The <a href="third-input.pdf#page=9">printed matrices</a> also separate the integral rings up to isomorphism.</p>
+ <p><a href="third-input-companion.pdf#page=3">Compare entire lists</a> · <a href="src/lean/results.csv">Proof index</a> · <a href="tests/README.md">Reproduce the counts</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

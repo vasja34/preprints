@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Two Loops That Return the Same Value · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg xmlns="http://www.w3.org/2000/svg" width="39" height="39" viewBox="0 0 40 40" aria-hidden="true" fill="none"><path d="M33.6 9.8a17 17 0 1 0 0 20.4M3 20h4c9 0 10-10.2 21-10.2h5.6M7 20c9 0 10 10.2 21 10.2h5.6" stroke="#55369e" stroke-width="2.25" stroke-linecap="round"/><circle cx="24" cy="20" r="4.25" fill="#55369e"/><g fill="#8a365c"><circle cx="33.6" cy="9.8" r="3.35"/><circle cx="33.6" cy="30.2" r="3.35"/></g></svg><b>Splitting and Observation</b> <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="ternary-cost-companion.pdf">Companion <span>PDF</span></a>
+   <a href="ternary-cost.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="One lap"><span aria-hidden="true">01</span><b>One lap</b></a>
+ <a href="#calculation" title="Strip"><span aria-hidden="true">02</span><b>Strip</b></a>
+ <a href="#limits" title="Parity"><span aria-hidden="true">03</span><b>Parity</b></a>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">01 · Two columns of arithmetic</p>
+   <h1 id="title">The number returns. What changed?</h1>
+   <p class="standfirst">Carry a value and a margin once around a loop. The margin starts at zero. A plain box keeps both numbers. A plus box adds twice the value to the margin. Both return the original value.</p>
+   <p class="guide-note">Keep the first box plain. Start at three. Predict the final margin for each choice of second box. Then vary the starting integer. Which margins can you reach?</p>
+   <div class="paths-in"><a href="#calculation">Close a strip</a><a href="#limits">Repair a grid</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="One lap">
+   <p class="cap">Value and margin</p>
+   <div class="live"><label for="start">Start</label><input id="start" type="number" min="-99" max="99" step="1" value="3" required>
+   <label for="second">Second box</label><select id="second"><option value="0">Plain</option><option value="2">Plus</option><option value="-2">Minus</option></select></div>
+   <svg viewBox="0 0 352 173" role="img" aria-label="A plain first box followed by a selectable second box">
+    <path d="M44 78V51Q44 40 55 40H299Q310 40 310 51V125H44V82" fill="none" stroke="#8775af" stroke-width="2"/>
+    <path d="M167 34L180 40L167 46M182 119L169 125L182 131" fill="none" stroke="#55369e" stroke-width="2"/>
+    <g fill="white" stroke="#55369e"><rect x="5" y="57" width="80" height="42" rx="6"/><rect x="266" y="57" width="80" height="42" rx="6"/></g>
+    <g text-anchor="middle" fill="#231f36" font-size="15"><text x="45" y="83">Plain</text><text id="box" x="306" y="83">Plain</text><text x="176" y="26" id="before">3 / 0</text><text x="176" y="151" fill="#8a365c" id="after">3 / 0</text><text x="176" y="83" font-size="13">One lap</text></g>
+   </svg>
+   <p id="answer" aria-live="polite">With two plain boxes the margin stays at zero.</p>
+   <div class="live"><button id="change" type="button">Change box</button><button id="reset" type="button">Reset lab</button></div>
+  </div>
+ </div>
+ <details><summary>Compare your prediction</summary><p>At three, a plain box gives zero, plus gives six and minus gives −6. For all integer starts the last two options give the same whole mark, the even integers. At zero all three agree. A single reading cannot certify equality of the rules.</p></details>
+</section>
+<section id="calculation" tabindex="-1">
+ <p class="kicker">02 · Feedback</p>
+ <h2>Make the last entry come back</h2>
+ <p>Start at (X, z, z, y). Each step takes (a, p, b, q) to (p, b − q − p, a − p − b, b). Make the first entry at the end equal to y. Will any y work at three steps if X = z = 1? Try X = 3 and z = 1 before changing to eight steps.</p>
+ <div class="live">
+  <label for="x">X</label><input id="x" type="number" min="-99" max="99" value="3" required>
+  <label for="z">z</label><input id="z" type="number" min="-99" max="99" value="1" required>
+  <label for="n">Steps</label><select id="n"><option>2</option><option>3</option><option selected>8</option><option>16</option><option>24</option><option>64</option></select>
+ </div>
+ <div class="receipt" id="strip" aria-live="polite">Eight steps give y = 41X − 112z. For X = 3 and z = 1 the return is 11. The last entry becomes 451. Add 2912 to get 3363.</div>
+ <details><summary>Follow the four entries</summary><p>The final two columns track the response of the first entry to a unit in the starting y position, first at value level and then in the margin. Watch the zero and −38 in row eight.</p>
+ <div class="scroll" tabindex="0" role="region" aria-label="Step table"><table><thead><tr><th>Step</th><th>a</th><th>p</th><th>b</th><th>q</th><th>Response</th><th>Change</th></tr></thead><tbody id="trace"></tbody></table></div></details>
+ <p>At two steps the rule gives 2y = 0. In a group with an element of order two this does not pin down y. At three steps it requires X = 3z. The eight-step family solves for y over every abelian group. Only odd inputs X and z model length-one names. Even inputs test the arithmetic alone.</p>
+</section>
+<section id="limits" tabindex="-1">
+ <p class="kicker">03 · The wiring test</p>
+ <h2>One odd cell forces three partners</h2>
+ <p>Keep the value transfer equal to the identity on two wires. Every value row and column sums to one, so every requested change must have even row and column sums. Try asking for a single unit. Keeping that cell fixed, change as few other cells as possible.</p>
+ <div class="live"><div id="grid">
+   <input type="number" id="aa" aria-label="Row 1 column 1" min="-20" max="20" value="1" required><input type="number" id="ab" aria-label="Row 1 column 2" min="-20" max="20" value="0" required>
+   <input type="number" id="ba" aria-label="Row 2 column 1" min="-20" max="20" value="0" required><input type="number" id="bb" aria-label="Row 2 column 2" min="-20" max="20" value="0" required>
+ </div><button id="square" type="button">Try four corners</button><button id="even" type="button">Try signed entries</button></div>
+ <p class="receipt" id="check" aria-live="polite">The first row and first column are odd. Adding one unit in each other cell gives four ones. Now both row sums and both column sums are two.</p>
+ <p>The lab decomposes a valid request into a rectangle of ones and signed pairs of units. The paper implements a directed rectangle with two three-wire components and even corrections. A failed request cannot be silently replaced by an allowed one.</p>
+ <p><a href="ternary-cost.pdf#page=5">Completion proof</a> · <a href="ternary-cost-companion.pdf#page=2">Check the margin</a> · <a href="src/lean/results.csv">Proof index</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

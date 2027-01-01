@@ -1,0 +1,61 @@
+* {box-sizing:border-box}
+[hidden], html:not(.ready) .live {display:none!important}
+body,h1,h2,p {margin:0}
+body {font:16px/1.55 system-ui,sans-serif; overflow-wrap:anywhere}
+.skip {position:absolute; left:12px; top:-99px; background:white}
+.skip:focus {top:8px}
+:focus-visible {outline:3px solid #55369e; outline-offset:3px}
+section {padding:32px 0; border-bottom:1px solid var(--rule)}
+h2,.cap {font:normal 2rem/1.18 var(--serif)}
+p {max-width:72ch; margin:12px 0}
+.kicker {font-size:.78rem; color:var(--plum); font-weight:700; letter-spacing:.08em; text-transform:uppercase}
+.first-instrument {padding:clamp(14px,2vw,32px)}
+.first-instrument svg {width:100%; display:block}
+.first-instrument :focus-visible {outline-color:#55369e}
+.live {display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+button,input {min-height:44px; max-width:100%; font:inherit; cursor:pointer}
+input {accent-color:#55369e}
+button {background:transparent; color:inherit; border:1px solid #a596c9; padding:6px 12px; border-radius:3px}
+button:hover {background:#ebe6f8}
+#answer {font-variant-numeric:tabular-nums}
+h2 {margin:12px 0}
+h3 {font:normal 1.5rem/1.2 var(--serif); margin:1.4em 0 .5em}
+section>p {max-width:76ch}
+#question h2 {margin-top:1.2em}
+p.cap {font-size:1.42rem; margin-top:0}
+#answer {font-weight:600; min-height:3em}
+.first-instrument svg {margin:18px auto; max-width:600px}
+.tiny,caption {font-size:.91rem; color:var(--mute)}
+table {border-collapse:collapse; font-variant-numeric:tabular-nums; width:min(100%,720px); margin:20px 0; text-align:left}
+caption {text-align:left; margin:0 0 8px}
+td,th {padding:9px 12px; border-bottom:1px solid var(--rule)}
+thead {background:#ede8f8}
+.fail {background:#faeef3;color:#77274c}
+#outcome,.result {max-width:780px; margin:1.25em 0; padding:12px 20px; border-left:3px solid #55369e; background:#f1edf8}
+#outcome p,.result p {margin:.45em 0}
+#outcome strong {font:normal 1.65rem/1.2 var(--serif)}
+.controls {margin:24px 0 16px}
+button[aria-pressed=true],button.primary {background:#55369e; color:white}
+button.primary:hover,button[aria-pressed=true]:hover {background:#452589}
+input {display:block; width:100%; border:1px solid #9c90b8; padding:.4em .6em; margin-top:5px; background:#fff; color:#231f36; cursor:text}
+input[type=number] {width:6em}
+.form {align-items:end; max-width:780px}
+.form label {flex:1 1 220px; min-width:0}
+#choices {max-width:780px}
+#choices button {font-size:.93rem; min-width:3.5em; font-variant-numeric:tabular-nums}
+#prices .live {align-items:end}
+.strip {display:flex; max-width:630px; min-height:36px; margin:.6rem 0; gap:0}
+.strip span {display:grid; place-items:center; background:#55369e; color:white; border-radius:2px; min-width:0; overflow:hidden}
+.strip span:nth-child(even) {background:#8a365c}
+code {white-space:normal; overflow-wrap:anywhere}
+@media(max-width:580px){th,td{padding:6px 3px;font-size:.84rem}#witness,#outcome,#bill{padding:8px}.first-instrument{padding:12px}}
+@media print {
+  :root {--ink:#202737; --blue:#55369e; --plum:#8a365c; --serif:Georgia,serif; --rule:#bbb}
+  header,.live,.skip,.paths-in,.rail {display:none!important}
+  .first-instrument,table,.result {break-inside:avoid}
+  .first-instrument {padding:0}
+  .first-instrument svg {max-width:380px}
+  body {font:11pt/1.35 Georgia,serif}
+  section {padding:10px 0}
+  .strip span {background:white!important;color:black;border:1px solid}
+}

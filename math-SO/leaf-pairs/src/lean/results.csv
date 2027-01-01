@@ -1,0 +1,95 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+Theorem 8.1,5,weighted minima,Canopy.hit,definition,src/lean/Canopy/All.lean,7,Canopy.All
+Theorem 8.1,5,weighted minima,Canopy.Prices,definition,src/lean/Canopy/All.lean,8,Canopy.All
+Theorem 8.1,5,weighted minima,Canopy.cost,definition,src/lean/Canopy/All.lean,9,Canopy.All
+Theorem 8.1,5,weighted minima,Canopy.rectangle,definition,src/lean/Canopy/All.lean,11,Canopy.All
+Theorem 8.1,5,weighted minima,Canopy.hamming,definition,src/lean/Canopy/All.lean,13,Canopy.All
+Theorem 8.1,5,weighted minima,Canopy.absolute,definition,src/lean/Canopy/All.lean,14,Canopy.All
+Theorem 8.1,5,weighted minima,Canopy.cost_mono,theorem,src/lean/Canopy/All.lean,19,Canopy.All
+Theorem 8.1,5,weighted minima,Canopy.lower,theorem,src/lean/Canopy/All.lean,24,Canopy.All
+Theorem 8.1,5,weighted minima,Canopy.exact_prices,theorem,src/lean/Canopy/All.lean,41,Canopy.All
+Theorem 8.1,5,weighted minima,Canopy.minima,theorem,src/lean/Canopy/All.lean,58,Canopy.All
+§10,6,finite examples,Canopy.five,definition,src/lean/Canopy/All.lean,81,Canopy.All
+§10,6,finite examples,Canopy.depthFive,definition,src/lean/Canopy/All.lean,82,Canopy.All
+§10,6,finite examples,Canopy.link,definition,src/lean/Canopy/All.lean,83,Canopy.All
+§10,6,finite examples,Canopy.wide,definition,src/lean/Canopy/All.lean,84,Canopy.All
+§10,6,finite examples,Canopy.close,definition,src/lean/Canopy/All.lean,85,Canopy.All
+§10,6,finite examples,Canopy.six,definition,src/lean/Canopy/All.lean,86,Canopy.All
+§10,6,finite examples,Canopy.depthSix,definition,src/lean/Canopy/All.lean,87,Canopy.All
+§10,6,finite examples,Canopy.trio,definition,src/lean/Canopy/All.lean,88,Canopy.All
+§10,6,finite examples,Canopy.repaired,definition,src/lean/Canopy/All.lean,89,Canopy.All
+§10,6,finite examples,Canopy.five_mass,theorem,src/lean/Canopy/All.lean,91,Canopy.All
+§10,6,finite examples,Canopy.five_fails,theorem,src/lean/Canopy/All.lean,92,Canopy.All
+§10,6,finite examples,Canopy.five_works,theorem,src/lean/Canopy/All.lean,93,Canopy.All
+§10,6,finite examples,Canopy.six_mass,theorem,src/lean/Canopy/All.lean,94,Canopy.All
+§10,6,finite examples,Canopy.six_fails,theorem,src/lean/Canopy/All.lean,95,Canopy.All
+§10,6,finite examples,Canopy.six_works,theorem,src/lean/Canopy/All.lean,96,Canopy.All
+§10,6,finite examples,Canopy.comb,theorem,src/lean/Canopy/All.lean,97,Canopy.All
+Theorem 4.1,3,uniform criterion,Canopy.Rect.diff,theorem,src/lean/Canopy/Core.lean,7,Canopy
+Theorem 4.1,3,uniform criterion,Canopy.Graph,definition,src/lean/Canopy/Core.lean,13,Canopy
+Theorem 4.1,3,uniform criterion,Canopy.Separates,definition,src/lean/Canopy/Core.lean,14,Canopy
+Theorem 4.1,3,uniform criterion,Canopy.pool,definition,src/lean/Canopy/Core.lean,19,Canopy
+Theorem 4.1,3,uniform criterion,Canopy.mem_pool,theorem,src/lean/Canopy/Core.lean,22,Canopy
+Theorem 4.1,3,uniform criterion,Canopy.separating_iff,theorem,src/lean/Canopy/Core.lean,26,Canopy
+Theorem 7.1,4,minimality,Canopy.mass_ext,theorem,src/lean/Canopy/Core.lean,59,Canopy
+Theorem 7.1,4,minimality,Canopy.Rect.two,theorem,src/lean/Canopy/Core.lean,67,Canopy
+Theorem 7.1,4,minimality,Canopy.pair_mass,theorem,src/lean/Canopy/Core.lean,74,Canopy
+Theorem 7.1,4,minimality,Canopy.minimal,theorem,src/lean/Canopy/Core.lean,78,Canopy
+Theorem 7.1,4,necessity,Canopy.Diff,definition,src/lean/Canopy/Cut.lean,6,Canopy
+Theorem 7.1,4,necessity,Canopy.Contains,definition,src/lean/Canopy/Cut.lean,9,Canopy
+Theorem 7.1,4,necessity,Canopy.Contains.up,theorem,src/lean/Canopy/Cut.lean,12,Canopy
+Theorem 7.1,4,necessity,Canopy.Balanced,definition,src/lean/Canopy/Cut.lean,17,Canopy
+Theorem 7.1,4,necessity,Canopy.even_units,theorem,src/lean/Canopy/Cut.lean,20,Canopy
+Theorem 7.1,4,necessity,Canopy.extract,theorem,src/lean/Canopy/Cut.lean,26,Canopy
+Theorem 7.1,4,necessity,Canopy.from_cut,theorem,src/lean/Canopy/Cut.lean,51,Canopy
+Theorem 7.1,4,necessity,Canopy.parts,theorem,src/lean/Canopy/Cut.lean,62,Canopy
+Theorem 7.1,4,necessity,Canopy.Tree.view,theorem,src/lean/Canopy/Cut.lean,83,Canopy
+Theorem 7.1,4,necessity,Canopy.side_change,theorem,src/lean/Canopy/Cut.lean,92,Canopy
+Theorem 7.1,4,necessity,Canopy.descend,theorem,src/lean/Canopy/Cut.lean,111,Canopy
+Theorem 7.1,4,necessity,Canopy.containment,theorem,src/lean/Canopy/Cut.lean,122,Canopy
+Lemma 5.1,3,dyadic selection,Canopy.Names,definition,src/lean/Canopy/Dyadic.lean,12,Canopy
+Lemma 5.1,3,dyadic selection,Canopy.Profile,definition,src/lean/Canopy/Dyadic.lean,13,Canopy
+Lemma 5.1,3,dyadic selection,Canopy.Reading,definition,src/lean/Canopy/Dyadic.lean,14,Canopy
+Lemma 5.1,3,dyadic selection,Canopy.mass,definition,src/lean/Canopy/Dyadic.lean,15,Canopy
+Lemma 5.1,3,dyadic selection,Canopy.atom_le,theorem,src/lean/Canopy/Dyadic.lean,20,Canopy
+Lemma 5.1,3,dyadic selection,Canopy.positive,theorem,src/lean/Canopy/Dyadic.lean,23,Canopy
+Lemma 5.1,3,dyadic selection,Canopy.nonempty,theorem,src/lean/Canopy/Dyadic.lean,27,Canopy
+Lemma 5.1,3,dyadic selection,Canopy.add_mass,theorem,src/lean/Canopy/Dyadic.lean,31,Canopy
+Lemma 5.1,3,dyadic selection,Canopy.tail_mass,theorem,src/lean/Canopy/Dyadic.lean,34,Canopy
+Lemma 5.1,3,dyadic selection,Canopy.units,theorem,src/lean/Canopy/Dyadic.lean,37,Canopy
+Lemma 5.1,3,dyadic selection,Canopy.twice,theorem,src/lean/Canopy/Dyadic.lean,45,Canopy
+Lemma 5.1,3,dyadic selection,Canopy.fill,theorem,src/lean/Canopy/Dyadic.lean,48,Canopy
+Lemma 5.1,3,dyadic selection,Canopy.residue,theorem,src/lean/Canopy/Dyadic.lean,67,Canopy
+Lemma 5.1,3,dyadic selection,Canopy.repeat_min,theorem,src/lean/Canopy/Dyadic.lean,77,Canopy
+Lemma 5.2,3,profile realization,Canopy.Tree,inductive,src/lean/Canopy/Trees.lean,7,Canopy
+Lemma 5.2,3,profile realization,Canopy.Tree.total,theorem,src/lean/Canopy/Trees.lean,15,Canopy
+Lemma 5.2,3,profile realization,Canopy.Tree.inhabited,theorem,src/lean/Canopy/Trees.lean,20,Canopy
+Lemma 5.2,3,profile realization,Canopy.Tree.bound,theorem,src/lean/Canopy/Trees.lean,23,Canopy
+Lemma 5.2,3,profile realization,Canopy.Tree.copy,theorem,src/lean/Canopy/Trees.lean,34,Canopy
+Lemma 5.2,3,profile realization,Canopy.join,definition,src/lean/Canopy/Trees.lean,46,Canopy
+Lemma 5.2,3,profile realization,Canopy.join_tree,theorem,src/lean/Canopy/Trees.lean,49,Canopy
+Lemma 5.2,3,profile realization,Canopy.split_mass,theorem,src/lean/Canopy/Trees.lean,56,Canopy
+Lemma 5.2,3,profile realization,Canopy.strict_atom,theorem,src/lean/Canopy/Trees.lean,64,Canopy
+Lemma 5.2,3,profile realization,Canopy.realize,theorem,src/lean/Canopy/Trees.lean,74,Canopy
+Theorem 7.1,4,attainment,Canopy.Rect,definition,src/lean/Canopy/Witness.lean,6,Canopy
+Theorem 7.1,4,attainment,Canopy.Edge,definition,src/lean/Canopy/Witness.lean,10,Canopy
+Theorem 7.1,4,attainment,Canopy.Exact,definition,src/lean/Canopy/Witness.lean,13,Canopy
+Theorem 7.1,4,attainment,Canopy.sibling,theorem,src/lean/Canopy/Witness.lean,20,Canopy
+Theorem 7.1,4,attainment,Canopy.enlarge,theorem,src/lean/Canopy/Witness.lean,40,Canopy
+Theorem 7.1,4,attainment,Canopy.fork,definition,src/lean/Canopy/Witness.lean,75,Canopy
+Theorem 7.1,4,attainment,Canopy.fork_tree,theorem,src/lean/Canopy/Witness.lean,78,Canopy
+Theorem 7.1,4,attainment,Canopy.switch,theorem,src/lean/Canopy/Witness.lean,88,Canopy
+Theorem 7.1,4,attainment,Canopy.attain,theorem,src/lean/Canopy/Witness.lean,103,Canopy
+§3,2,representation,Canopy.Tree.symmetry,theorem,src/lean/Canopy.lean,7,Canopy
+§3,2,representation,Canopy.child_block,theorem,src/lean/Canopy.lean,18,Canopy
+§3,2,representation,Canopy.Tree.depth,theorem,src/lean/Canopy.lean,32,Canopy
+§3,2,representation,Canopy.Tree.span,theorem,src/lean/Canopy.lean,35,Canopy
+§3,2,path length conversion,Canopy.gap,definition,src/lean/Canopy.lean,46,Canopy
+§3,2,path length conversion,Canopy.path,definition,src/lean/Canopy.lean,47,Canopy
+§3,2,path length conversion,Canopy.units_bridge,theorem,src/lean/Canopy.lean,49,Canopy
+§6,4,decision procedure,Canopy.scan,definition,src/lean/Canopy.lean,61,Canopy
+§6,4,decision procedure,Canopy.scan_correct,theorem,src/lean/Canopy.lean,65,Canopy
+Theorem 7.1,4,minimality,Canopy.Inside,definition,src/lean/Canopy.lean,96,Canopy
+Theorem 7.1,4,minimality,Canopy.Minimal,definition,src/lean/Canopy.lean,99,Canopy
+Theorem 7.1,4,minimality,Canopy.Rect.domain,theorem,src/lean/Canopy.lean,103,Canopy
+Theorem 7.1,4,minimality,Canopy.minimal_iff,theorem,src/lean/Canopy.lean,112,Canopy

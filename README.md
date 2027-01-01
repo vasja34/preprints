@@ -7,7 +7,7 @@
 
 [Search the archive](https://vasja34.github.io/preprints/) · [Zenodo links and DOIs (CSV for LibreOffice)](https://vasja34.github.io/preprints/zenodo.csv) · [Comma-separated CSV](https://vasja34.github.io/preprints/zenodo-comma.csv) · [Publishing guide](publishing/README.md)
 
-**56 preprints** · [Pure mathematics (38)](#pure-mathematics) · [Mathematical physics (5)](#mathematical-physics) · [Splitting and Observation (10)](#splitting-and-observation) · [Mathematical biology (3)](#mathematical-biology) · [Selected results](#selected-results) · [Reproducibility](#research-materials-and-reproducibility)
+**60 preprints** · [Pure mathematics (40)](#pure-mathematics) · [Mathematical physics (5)](#mathematical-physics) · [Splitting and Observation (12)](#splitting-and-observation) · [Mathematical biology (3)](#mathematical-biology) · [Selected results](#selected-results) · [Reproducibility](#research-materials-and-reproducibility)
 
 ## Research overview
 
@@ -25,7 +25,7 @@ Select a title for the abstract, keywords and downloadable BibTeX. Each article 
 
 Both PDFs end with two full, clickable URLs after **References**. **GitHub** opens the project folder. **Website** opens the article page.
 
-The [online archive](https://vasja34.github.io/preprints/#archive) includes 56 interactive dashboards, one for each preprint. To try an experiment, select the **Interactive Dashboard** button in the catalogue or on the article page. Try [Best Coupling](https://vasja34.github.io/preprints/math-pure/common-factors/dashboard.html) to see how moving a threshold changes the result.
+The [online archive](https://vasja34.github.io/preprints/#archive) includes 60 interactive dashboards, one for each preprint. To try an experiment, select the **Interactive Dashboard** button in the catalogue or on the article page. Try [Best Coupling](https://vasja34.github.io/preprints/math-pure/common-factors/dashboard.html) to see how moving a threshold changes the result.
 
 On desktop, selecting a paper, companion or dashboard from the archive reuses one reader tab and keeps your search and scroll position. Use Ctrl+Click or Cmd+Click to compare papers in separate tabs.
 
@@ -44,6 +44,13 @@ On desktop, selecting a paper, companion or dashboard from the archive reuses on
 | [Recovering Rank Distance from Residues — Factorization of Depth Profiles in the Absolute Shtuka Ω′](https://vasja34.github.io/preprints/math-pure/three-marks/) | [math.NT](https://vasja34.github.io/preprints/?subject=math.NT#archive "Number Theory")<br>[MSC 11S99](math-pure/three-marks/#subject-classification) | [Paper](math-pure/three-marks/three-marks.pdf) · [Companion](math-pure/three-marks/three-marks-companion.pdf) | [Project](math-pure/three-marks/) · [Lean](math-pure/three-marks/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25721204) |
 | [Smith Forms of Weighted Boolean Cuts and Sharp Local Lengths in Absolute Shtukas](https://vasja34.github.io/preprints/math-pure/smith-layers/) | [math.CO](https://vasja34.github.io/preprints/?subject=math.CO#archive "Combinatorics")<br>[MSC 05B20](math-pure/smith-layers/#subject-classification) | [Paper](math-pure/smith-layers/smith-layers.pdf) · [Companion](math-pure/smith-layers/smith-layers-companion.pdf) | [Project](math-pure/smith-layers/) · [Lean](math-pure/smith-layers/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25663466) |
 | [Entropy and Hidden Smith Length on a Complementary Pair — A Diagonal Test for the Product Inequality of Absolute Shtukas](https://vasja34.github.io/preprints/math-pure/smith-entropy/) | [math.NT](https://vasja34.github.io/preprints/?subject=math.NT#archive "Number Theory")<br>[MSC 11H06](math-pure/smith-entropy/#subject-classification) | [Paper](math-pure/smith-entropy/smith-entropy.pdf) · [Companion](math-pure/smith-entropy/smith-entropy-companion.pdf) | [Project](math-pure/smith-entropy/) · [Lean](math-pure/smith-entropy/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25682869) |
+
+#### Group actions and rings
+
+| Preprint | Primary Subject | PDFs | Reproducibility | Archive |
+|---|---|---|---|---|
+| [Pair Tests Identify Strict Rank-Three Action Rings Modulo Four Yet Admit a Spurious Operator](https://vasja34.github.io/preprints/math-pure/third-input/) | [math.RA](https://vasja34.github.io/preprints/?subject=math.RA#archive "Rings and Algebras")<br>[MSC 16S50](math-pure/third-input/#subject-classification) | [Paper](math-pure/third-input/third-input.pdf) · [Companion](math-pure/third-input/third-input-companion.pdf) | [Project](math-pure/third-input/) · [Lean](math-pure/third-input/src/lean/results.csv) | — |
+| [Three Square Tests Determine Relational Complexity in the Octahedral Actions of PGL₂(p)](https://vasja34.github.io/preprints/math-pure/octahedral-orbits/) | [math.GR](https://vasja34.github.io/preprints/?subject=math.GR#archive "Group Theory")<br>[MSC 20B15](math-pure/octahedral-orbits/#subject-classification) | [Paper](math-pure/octahedral-orbits/octahedral-orbits.pdf) · [Companion](math-pure/octahedral-orbits/octahedral-orbits-companion.pdf) | [Project](math-pure/octahedral-orbits/) · [Lean](math-pure/octahedral-orbits/src/lean/results.csv) | — |
 
 #### Tomography and rank reconstruction
 
@@ -140,6 +147,8 @@ For papers I–IV, **Companion + Guide** opens with a one-page illustrated intro
 | [Splitting and Observation: One Finite Sentence Can Rule Out Infinitely Many Arithmetics](https://vasja34.github.io/preprints/math-SO/shared-laws/) | [math.LO](https://vasja34.github.io/preprints/?subject=math.LO#archive "Logic")<br>[MSC 03C60](math-SO/shared-laws/#subject-classification) | [Paper](math-SO/shared-laws/shared-laws.pdf) · [Companion](math-SO/shared-laws/shared-laws-companion.pdf) | [Project](math-SO/shared-laws/) · [Lean](math-SO/shared-laws/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25809979) |
 | [Splitting and Observation: Two Witnesses Together Can Rule Out Both Rivals](https://vasja34.github.io/preprints/math-SO/two-witnesses/) | [math.LO](https://vasja34.github.io/preprints/?subject=math.LO#archive "Logic")<br>[MSC 03C60](math-SO/two-witnesses/#subject-classification) | [Paper](math-SO/two-witnesses/two-witnesses.pdf) · [Companion](math-SO/two-witnesses/two-witnesses-companion.pdf) | [Project](math-SO/two-witnesses/) · [Lean](math-SO/two-witnesses/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25810588) |
 | [Splitting and Observation: Prescribing the Whole Action Leaves the Leading Cost Unchanged](https://vasja34.github.io/preprints/math-SO/prescribed-actions/) | [math.CO](https://vasja34.github.io/preprints/?subject=math.CO#archive "Combinatorics")<br>[MSC 05C50](math-SO/prescribed-actions/#subject-classification) | [Paper](math-SO/prescribed-actions/prescribed-actions.pdf) · [Companion](math-SO/prescribed-actions/prescribed-actions-companion.pdf) | [Project](math-SO/prescribed-actions/) · [Lean](math-SO/prescribed-actions/src/lean/results.csv) | [Zenodo](https://zenodo.org/records/25854757) |
+| [A Sharp Weight Test Determines Which Leaf Pairs Distinguish All Binary Trees with Prescribed Leaf Depths](https://vasja34.github.io/preprints/math-SO/leaf-pairs/) | [math.CO](https://vasja34.github.io/preprints/?subject=math.CO#archive "Combinatorics")<br>[MSC 05C05](math-SO/leaf-pairs/#subject-classification) | [Paper](math-SO/leaf-pairs/leaf-pairs.pdf) · [Companion](math-SO/leaf-pairs/leaf-pairs-companion.pdf) | [Project](math-SO/leaf-pairs/) · [Lean](math-SO/leaf-pairs/src/lean/results.csv) | — |
+| [Exactly Three Parents per Name Preserve the Leading Cost of Ternary Tables with Distinct Children](https://vasja34.github.io/preprints/math-SO/ternary-cost/) | [math.CO](https://vasja34.github.io/preprints/?subject=math.CO#archive "Combinatorics")<br>[MSC 05C50](math-SO/ternary-cost/#subject-classification) | [Paper](math-SO/ternary-cost/ternary-cost.pdf) · [Companion](math-SO/ternary-cost/ternary-cost-companion.pdf) | [Project](math-SO/ternary-cost/) · [Lean](math-SO/ternary-cost/src/lean/results.csv) | — |
 
 ### Mathematical biology
 
@@ -276,9 +285,9 @@ Quick mode does not certify the Lean proofs. Formal verification concerns the el
 
 | Area | Contents |
 |---|---|
-| [Pure mathematics](math-pure/) | 38 preprints |
+| [Pure mathematics](math-pure/) | 40 preprints |
 | [Mathematical physics](math-physics/) | 5 preprints |
-| [Splitting and Observation](math-SO/) | 10 preprints |
+| [Splitting and Observation](math-SO/) | 12 preprints |
 | [Mathematical biology](math-biology/) | 3 preprints |
 | [Mathematical chemistry](math-chemistry/) | Reserved for future work |
 

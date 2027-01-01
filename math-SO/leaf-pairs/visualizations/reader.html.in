@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Two Measurements, Three Trees · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg xmlns="http://www.w3.org/2000/svg" width="39" height="39" viewBox="0 0 40 40" aria-hidden="true" fill="none"><path d="M33.6 9.8a17 17 0 1 0 0 20.4M3 20h4c9 0 10-10.2 21-10.2h5.6M7 20c9 0 10 10.2 21 10.2h5.6" stroke="#55369e" stroke-width="2.25" stroke-linecap="round"/><circle cx="24" cy="20" r="4.25" fill="#55369e"/><g fill="#8a365c"><circle cx="33.6" cy="9.8" r="3.35"/><circle cx="33.6" cy="30.2" r="3.35"/></g></svg><b>Splitting and Observation</b> <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="leaf-pairs-companion.pdf">Companion <span>PDF</span></a>
+   <a href="leaf-pairs.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Choose a pair"><span aria-hidden="true">01</span><b>Choose a pair</b></a>
+ <a href="#bench" title="Test a plan"><span aria-hidden="true">02</span><b>Test a plan</b></a>
+ <a href="#exchange" title="Build a tie"><span aria-hidden="true">03</span><b>Build a tie</b></a>
+ <a href="#prices" title="Price the errors"><span aria-hidden="true">04</span><b>Price the errors</b></a>
+ <a href="#limits" title="Scope and proof"><span aria-hidden="true">05</span><b>Scope and proof</b></a>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">01 &nbsp; / &nbsp; Leaf distances</p>
+   <h1 id="title">Two measurements, three trees</h1>
+   <p class="standfirst">You know how far five tips lie below the root. You can measure AB and one more distance. Would you spend it on DE or AC?</p>
+   <p class="guide-note">Every fork has two children. Each edge counts as one step. A, B and C are two steps down. D and E are three steps down. A plan must work for every possible wiring.</p>
+   <div class="paths-in"><a href="#bench">Test a plan</a><a href="#exchange">Build a tie</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Try two measurement plans on three trees">
+   <p class="cap">An exchange in two drawings</p>
+   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 415 147" role="img" aria-labelledby="trees-title trees-desc">
+<title id="trees-title">Two arrangements of the five named tips</title>
+<desc id="trees-desc">Left, A and C share a parent. Right, B and C share a parent. D and E remain siblings throughout. Each row adds one edge.</desc>
+<text x="11" y="38.3" font-family="sans-serif" font-size="10" text-anchor="middle" fill="#202737">0</text>
+<text x="11" y="70.3" font-family="sans-serif" font-size="10" text-anchor="middle" fill="#202737">1</text>
+<text x="11" y="102.3" font-family="sans-serif" font-size="10" text-anchor="middle" fill="#202737">2</text>
+<text x="11" y="134.3" font-family="sans-serif" font-size="10" text-anchor="middle" fill="#202737">3</text>
+<text x="16" y="13.3" font-family="sans-serif" font-size="10" text-anchor="middle" fill="#202737">Level</text>
+<line x1="218" y1="5" x2="218" y2="143" stroke="#605678" stroke-width="1.1" stroke-dasharray="3 3"/>
+<text x="116" y="13.3" font-family="sans-serif" font-size="10" text-anchor="middle" fill="#55369E">I   A pairs with C</text>
+<line x1="117" y1="35" x2="74" y2="67" stroke="#605678" stroke-width="1.1"/>
+<line x1="117" y1="35" x2="162" y2="67" stroke="#605678" stroke-width="1.1"/>
+<line x1="74" y1="67" x2="51" y2="99" stroke="#55369E" stroke-width="1.1"/>
+<line x1="74" y1="67" x2="97" y2="99" stroke="#8A365C" stroke-width="1.1"/>
+<line x1="162" y1="67" x2="139" y2="99" stroke="#55369E" stroke-width="1.1"/>
+<line x1="162" y1="67" x2="185" y2="99" stroke="#8A365C" stroke-width="1.1"/>
+<line x1="185" y1="99" x2="151" y2="131" stroke="#8A365C" stroke-width="1.1"/>
+<line x1="185" y1="99" x2="173" y2="131" stroke="#8A365C" stroke-width="1.1"/>
+<circle cx="117" cy="35" r="2" fill="#202737"/>
+<circle cx="74" cy="67" r="2" fill="#202737"/>
+<circle cx="162" cy="67" r="2" fill="#202737"/>
+<circle cx="51" cy="99" r="8" fill="white" stroke="#55369E"/>
+<text x="51" y="102.3" font-family="sans-serif" font-size="10" text-anchor="middle" fill="#55369E">A</text>
+<rect x="89" y="91" width="16" height="16" fill="white" stroke="#8A365C"/>
+<text x="97" y="102.3" font-family="sans-serif" font-size="10" text-anchor="middle" fill="#8A365C">C</text>
+<circle cx="139" cy="99" r="8" fill="white" stroke="#55369E"/>
+<text x="139" y="102.3" font-family="sans-serif" font-size="10" text-anchor="middle" fill="#55369E">B</text>
+<circle cx="185" cy="99" r="2" fill="#202737"/>
+<rect x="143" y="123" width="16" height="16" fill="white" stroke="#8A365C"/>
+<text x="151" y="134.3" font-family="sans-serif" font-size="10" text-anchor="middle" fill="#8A365C">D</text>
+<rect x="165" y="123" width="16" height="16" fill="white" stroke="#8A365C"/>
+<text x="173" y="134.3" font-family="sans-serif" font-size="10" text-anchor="middle" fill="#8A365C">E</text>
+<text x="316" y="13.3" font-family="sans-serif" font-size="10" text-anchor="middle" fill="#8A365C">II   B pairs with C</text>
+<line x1="317" y1="35" x2="274" y2="67" stroke="#605678" stroke-width="1.1"/>
+<line x1="317" y1="35" x2="362" y2="67" stroke="#605678" stroke-width="1.1"/>
+<line x1="274" y1="67" x2="251" y2="99" stroke="#55369E" stroke-width="1.1"/>
+<line x1="274" y1="67" x2="297" y2="99" stroke="#8A365C" stroke-width="1.1"/>
+<line x1="362" y1="67" x2="339" y2="99" stroke="#55369E" stroke-width="1.1"/>
+<line x1="362" y1="67" x2="385" y2="99" stroke="#8A365C" stroke-width="1.1"/>
+<line x1="297" y1="99" x2="263" y2="131" stroke="#8A365C" stroke-width="1.1"/>
+<line x1="297" y1="99" x2="285" y2="131" stroke="#8A365C" stroke-width="1.1"/>
+<circle cx="317" cy="35" r="2" fill="#202737"/>
+<circle cx="274" cy="67" r="2" fill="#202737"/>
+<circle cx="362" cy="67" r="2" fill="#202737"/>
+<circle cx="251" cy="99" r="8" fill="white" stroke="#55369E"/>
+<text x="251" y="102.3" font-family="sans-serif" font-size="10" text-anchor="middle" fill="#55369E">A</text>
+<circle cx="297" cy="99" r="2" fill="#202737"/>
+<circle cx="339" cy="99" r="8" fill="white" stroke="#55369E"/>
+<text x="339" y="102.3" font-family="sans-serif" font-size="10" text-anchor="middle" fill="#55369E">B</text>
+<rect x="377" y="91" width="16" height="16" fill="white" stroke="#8A365C"/>
+<text x="385" y="102.3" font-family="sans-serif" font-size="10" text-anchor="middle" fill="#8A365C">C</text>
+<rect x="255" y="123" width="16" height="16" fill="white" stroke="#8A365C"/>
+<text x="263" y="134.3" font-family="sans-serif" font-size="10" text-anchor="middle" fill="#8A365C">D</text>
+<rect x="277" y="123" width="16" height="16" fill="white" stroke="#8A365C"/>
+<text x="285" y="134.3" font-family="sans-serif" font-size="10" text-anchor="middle" fill="#8A365C">E</text>
+</svg>
+
+   <div class="live"><button type="button" id="wide">AB + DE</button><button type="button" id="close">AB + AC</button><button type="button" id="reset">Reset all</button></div>
+   <p id="answer" aria-live="polite">I and II give the same distances on AB and DE, 4 and 2 edges. AC changes from 2 to 4.</p>
+   <p class="tiny">The circles stay put. C and the entire DE fork trade places. The third tree has A beside B. Only level numbers count.</p>
+  </div>
+ </div>
+ <h2>More names can tell you less</h2>
+ <p>D and E have to be siblings. Any fork beside D would require a fourth level. So DE costs a measurement to learn something already fixed. Of AB, AC and BC exactly one is a sibling pair. Reading AB and AC distinguishes all three trees, even without touching D or E.</p>
+ <table><caption>All three possibilities · exact lengths in edges</caption><thead><tr><th>Siblings</th><th>AB</th><th>DE</th><th>AC</th></tr></thead>
+ <tbody><tr><th>I · AC</th><td>4</td><td>2</td><td>2</td></tr><tr><th>II · BC</th><td>4</td><td>2</td><td>4</td></tr><tr><th>III · AB</th><td>2</td><td>2</td><td>4</td></tr></tbody></table>
+</section>
+<section id="bench" tabindex="-1">
+ <p class="kicker">02 &nbsp; / &nbsp; Before measuring</p><h2>Test a plan of your own</h2>
+ <p>Halve a strip at each fork. A leaf at depth d owns 1/2<sup>d</sup> of it. Choose two names of equal depth as anchors. Keep only the other leaves small enough to fit beside an anchor and missed by both anchors. Can they fill two such spaces?</p>
+ <div class="live controls"><button id="five">Five tips</button><button id="six">Six tips</button><button id="unique">One possible tree</button><button id="empty">Clear pairs</button></div>
+ <div class="live form"><label>Depths in name order<input id="depths" type="text" maxlength="100" spellcheck="false" value="2 2 2 3 3"></label>
+ <label>Pairs, or leave blank<input id="pairs" type="text" maxlength="300" spellcheck="false" value="AB DE"></label>
+ <button class="primary" id="run">Test list</button></div>
+ <p class="tiny">Use 1–12 leaves A through L. Separate whole depths and pairs with spaces or commas. The profile must fill one strip. A single leaf has depth zero. Click a pair below to toggle it.</p>
+ <div id="choices" class="live" role="group" aria-label="Measured pairs"></div>
+ <div id="outcome" role="status"><p>With AB and DE, A and B miss C, D and E. In eighths this gives 2 + 1 + 1 = 4. Two spaces need 4. At equality a tie is possible.</p></div>
+ <div id="pools"></div>
+ <p>Check every equal-depth pair, even an unmeasured one. Each total must fall strictly below the two-space threshold. Measuring the anchors against one another cannot remove a leaf from their own pool.</p>
+ <p class="worksheet"><strong>Worksheet.</strong> For AB and DE the four pool totals are AB 4/4, AC 2/4, BC 2/4, DE 0/2 in eighths of the strip, shown as total/threshold. Replace DE with AC. The first total falls to 2/4. All four rows pass.</p>
+</section>
+<section id="exchange" tabindex="-1">
+ <p class="kicker">03 &nbsp; / &nbsp; The hard step</p><h2>Build two matching answers</h2>
+ <p>Take the largest remaining pieces first. At each step both the original space and every earlier piece are multiples of the next piece. Any positive gap can take it. Fill two spaces and leave the excess outside.</p>
+ <div class="result" id="witness"><p>For AB and DE put C in one space and D with E in the other. The two drawings above keep both measured distances fixed.</p></div>
+ <p><a href="#bench">Change a pair and test again</a></p>
+ <p>Each pair of parentheses joins two branches. To complete the outside, keep joining the two smallest equal pieces. While more than one piece remains, the smallest size occurs an even number of times. This follows because the total and all larger pieces are even multiples of that size.</p>
+ <h3>Why does every failure look like this?</h3>
+ <p>At the first fork where two trees disagree, make a two-by-two table. A leaf’s row gives its side in the first tree and its column gives its side in the second. Opposite cells have equal weight. Each name on one diagonal changes its shared path with every name on the other.</p>
+ <table><caption>Opening trees I and II · names and weights in eighths</caption><thead><tr><th>I ↓ / II →</th><th>A, D, E</th><th>B, C</th></tr></thead><tbody><tr><th>A, C</th><td>A · 2</td><td>C · 2</td></tr><tr><th>B, D, E</th><td>D, E · 1 + 1</td><td>B · 2</td></tr></tbody></table>
+ <p>The A, B diagonal has smallest piece 2. On the other diagonal it is 1. Choose A and B. They both miss C, D and E, just enough for two spaces of size 2.</p>
+ <p>Pick the diagonal with the larger smallest piece, breaking ties either way. Its smallest pieces come in even number, because opposite cells balance and larger pieces count in twos. Choose two as anchors. The other diagonal has at least one piece small enough. Its total is a multiple of two anchor weights, and discarding oversized pieces preserves this multiple. Enough remains for both spaces.</p>
+ <a href="leaf-pairs.pdf#page=4">Follow the proof of the exchange</a>
+</section>
+<section id="prices" tabindex="-1">
+ <p class="kicker">04 &nbsp; / &nbsp; Exact levels</p><h2>Price a disagreement</h2>
+ <p>A shared level counts one common step from the root. Charge a pair once if its level changes, or once for each level moved. Every difference contains an exchange. Each exchange can move every affected entry by just one level. So the minimum bill is the same under both rules for nonnegative prices.</p>
+ <div class="live"><label>Price per selected pair <input id="price" type="number" value="1" min="0" max="99"></label><label>Per omitted pair <input id="other" type="number" value="0" min="0" max="99"></label><button id="quote">Calculate</button></div>
+ <p id="bill" class="result" aria-live="polite">On five tips with every price set to one, the minimum is six. With only AB and DE priced at one it is zero.</p>
+ <p class="tiny">The calculator enumerates eligible subsets for every anchor pair. Use integer prices from 0 to 99. Absolute changes measured in ordinary path lengths cost twice as much because one shared step saves two edges.</p>
+</section>
+<section id="limits" tabindex="-1">
+ <p class="kicker">05 &nbsp; / &nbsp; What follows</p><h2>Check the list before you commit</h2>
+ <p>A complete table of shared levels and depths determines the tree. The weight test tells you which gaps you can safely leave in that table. A failed design can still give one decisive answer. AB equal to two edges settles the five-tip puzzle by itself. AB equal to four leaves a tie.</p>
+ <p>These statements use fixed named depths, unordered binary forks and unit edges. All pairs are selected in advance. The least price of a disagreement does not tell you the cheapest list to buy.</p>
+ <p><a href="leaf-pairs.pdf#page=4">Construction Algorithm</a> · <a href="leaf-pairs-companion.pdf#page=3">Try six tags</a> · <a href="src/lean/results.csv">Proof index</a> · <a href="tests/fixtures/profiles.csv">Small profiles</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>

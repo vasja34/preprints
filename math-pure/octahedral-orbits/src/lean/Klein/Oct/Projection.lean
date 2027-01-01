@@ -1,0 +1,75 @@
+import Klein.Oct.Space
+
+namespace Klein.Oct
+open Matrix
+open scoped MatrixGroups
+open V
+
+/-- A representative is always nonsingular. -/
+def Rep (g : G) (x : V) := ∃ b : L, b.val = x.mat ∧ ProjGenLinGroup.mk b = g
+
+variable {a b : V} {g h : G}
+
+theorem gl_mat (A : L) : A.val.det ≠ 0 :=
+  (GeneralLinearGroup.val_det_apply A) ▸ (GeneralLinearGroup.det A).ne_zero
+
+theorem Rep.ne (r : Rep g a) : a.N ≠ 0 := by
+  obtain ⟨B,hb,_⟩ := r
+  rw [← a.det,← hb]
+  exact gl_mat B
+
+theorem rep_all (g : G) : ∃ x, Rep g x := by
+  obtain ⟨B,rfl⟩ := ProjGenLinGroup.mk_surjective g
+  exact ⟨V.vec B.val,B,(V.mat_vec _).symm,rfl⟩
+
+def project (a : V) (ha : a.N ≠ 0) : G :=
+  ProjGenLinGroup.mk (GeneralLinearGroup.mkOfDetNeZero a.mat (by rwa [V.det]))
+
+theorem rep_project (a : V) (ha : a.N ≠ 0) : Rep (project a ha) a :=
+  ⟨GeneralLinearGroup.mkOfDetNeZero a.mat (by rwa [V.det]),rfl,rfl⟩
+
+theorem Rep.unique (r : Rep g a) (s : Rep h a) : g = h := by
+  obtain ⟨A,ha,rfl⟩ := r
+  obtain ⟨B,hb,rfl⟩ := s
+  rw [show A = B from Units.ext (ha.trans hb.symm)]
+
+theorem Rep.mul (r : Rep g a) (s : Rep h b) : Rep (g*h) (a.prod b) := by
+  obtain ⟨A,ha,rfl⟩ := r
+  obtain ⟨B,hb,rfl⟩ := s
+  exact ⟨A*B,by rw [Units.val_mul,ha,hb,V.mat_prod],map_mul _ _ _⟩
+
+theorem scalar_mul (B : L) (t : Fˣ) :
+    (B * GeneralLinearGroup.scalar _ t).val = t.val • B.val := by
+  rw [Units.val_mul,GeneralLinearGroup.coe_scalar,Matrix.scalar_apply,
+    ← Matrix.smul_one_eq_diagonal,Matrix.mul_smul,mul_one]
+
+theorem Rep.scale (r : Rep g a) {t : F} (nt : t ≠ 0) : Rep g (sc t a) := by
+  obtain ⟨A,ha,rfl⟩ := r
+  let u : Fˣ := Units.mk0 t nt
+  exact ⟨A * GeneralLinearGroup.scalar _ u,by rw [scalar_mul,ha,V.mat_sc]; rfl,
+    by rw [map_mul,ProjGenLinGroup.mk_scalar,mul_one]⟩
+
+theorem Rep.rescale (r : Rep g a) (s : Rep g b) : ∃ t : F, t ≠ 0 ∧ b = sc t a := by
+  obtain ⟨A,ha,rfl⟩ := r
+  obtain ⟨B,hb,eq⟩ := s
+  obtain ⟨u,rfl⟩ := ProjGenLinGroup.mk_eq_mk_iff.mp eq.symm
+  exact ⟨u.val,u.ne_zero,V.mat_inj (by rw [← hb,scalar_mul,ha,V.mat_sc])⟩
+
+theorem Rep.unscale {s : F} (r : Rep g (sc s a)) (hs : s ≠ 0) : Rep g a := by
+  simpa only [sc_mul,inv_mul_cancel₀ hs,sc_one] using r.scale (inv_ne_zero hs)
+
+theorem rep_one : Rep 1 e := ⟨1,V.mat_e.symm,rfl⟩
+theorem rep_E : Rep 1 E := rep_one.scale V.two
+
+theorem Rep.inv (r : Rep g a) : Rep g⁻¹ a.cj := by
+  have h : a.cj.N ≠ 0 := by simpa [V.N,V.dot,V.cj] using r.ne
+  have u := (rep_project a.cj h).mul r
+  rw [V.cj_prod] at u
+  have eq := u.unique (rep_one.scale r.ne)
+  rw [show g⁻¹ = project a.cj h from (eq_inv_of_mul_eq_one_left eq).symm]
+  exact rep_project a.cj h
+
+theorem Rep.change {u v : G} {x y : V} (r : Rep g a) (s : Rep u x) (t : Rep v y) :
+    Rep (u * g * v) ((x.prod a).prod y) := (s.mul r).mul t
+
+end Klein.Oct

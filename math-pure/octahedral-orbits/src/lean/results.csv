@@ -1,0 +1,654 @@
+research_label,page,role,lean_declaration,kind,source,line,audit_target
+§4,3,Transfer and interpolation,Klein.Step,definition,src/lean/Klein/Action.lean,13,Klein
+§3,2,Tuple orbits and transport,Klein.RCLe,definition,src/lean/Klein/Action.lean,16,Klein
+§3,2,Tuple orbits and transport,Klein.ExactThree,definition,src/lean/Klein/Action.lean,22,Klein
+§4,3,Transfer and interpolation,Klein.rc_iff_sufficient,theorem,src/lean/Klein/Action.lean,25,Klein
+§4,3,Transfer and interpolation,Klein.PairRule,definition,src/lean/Klein/Action.lean,30,Klein
+§4,3,Transfer and interpolation,Klein.TripleRule,definition,src/lean/Klein/Action.lean,34,Klein
+§4,3,Transfer and interpolation,Klein.pair_rule,theorem,src/lean/Klein/Action.lean,40,Klein
+§4,3,Transfer and interpolation,Klein.triple_rule,theorem,src/lean/Klein/Action.lean,66,Klein
+§4,3,Transfer and interpolation,Klein.exact_three_iff,theorem,src/lean/Klein/Action.lean,98,Klein
+§5,3,Minimal inconsistent restrictions,Klein.failure_iff_circuit,theorem,src/lean/Klein/Circuit.lean,15,Klein
+§5,3,Minimal inconsistent restrictions,Klein.Circuit.miss,theorem,src/lean/Klein/Circuit.lean,65,Klein
+§5,3,Minimal inconsistent restrictions,Klein.Circuit.two_outside,theorem,src/lean/Klein/Circuit.lean,74,Klein
+§5,3,Minimal inconsistent restrictions,Klein.Circuit.x_inj,theorem,src/lean/Klein/Circuit.lean,85,Klein
+§5,3,Minimal inconsistent restrictions,Klein.Circuit.star,definition,src/lean/Klein/Circuit.lean,111,Klein
+§5,3,Minimal inconsistent restrictions,Klein.Star.circuit,definition,src/lean/Klein/Circuit.lean,145,Klein
+§5,3,Minimal inconsistent restrictions,Klein.failure_iff_star,theorem,src/lean/Klein/Circuit.lean,160,Klein
+§3,2,Tuple orbits and transport,Klein.conjugate,definition,src/lean/Klein/Conjugates.lean,11,Klein
+§3,2,Tuple orbits and transport,Klein.mem_conjugate,theorem,src/lean/Klein/Conjugates.lean,14,Klein
+§3,2,Tuple orbits and transport,Klein.conjugate_one,theorem,src/lean/Klein/Conjugates.lean,19,Klein
+§3,2,Tuple orbits and transport,Klein.conjugate_mul,theorem,src/lean/Klein/Conjugates.lean,23,Klein
+§3,2,Tuple orbits and transport,Klein.Conjugates,definition,src/lean/Klein/Conjugates.lean,28,Klein
+§3,2,Tuple orbits and transport,Klein.Conjugates.origin,definition,src/lean/Klein/Conjugates.lean,40,Klein
+§3,2,Tuple orbits and transport,Klein.Conjugates.stated_action,theorem,src/lean/Klein/Conjugates.lean,42,Klein
+§3,2,Tuple orbits and transport,Klein.Conjugates.stabilizer_origin,theorem,src/lean/Klein/Conjugates.lean,50,Klein
+§3,2,Tuple orbits and transport,Klein.Conjugates.coset_equivalent,theorem,src/lean/Klein/Conjugates.lean,64,Klein
+§3,2,Tuple orbits and transport,Klein.Inside,definition,src/lean/Klein/Factor.lean,10,Klein
+§3,2,Tuple orbits and transport,Klein.hull,definition,src/lean/Klein/Factor.lean,14,Klein
+§3,2,Tuple orbits and transport,Klein.Factors,definition,src/lean/Klein/Factor.lean,25,Klein
+§3,2,Tuple orbits and transport,Klein.factors_iff_product,theorem,src/lean/Klein/Factor.lean,27,Klein
+§3,2,Tuple orbits and transport,Klein.DoubleFactor,definition,src/lean/Klein/Factor.lean,35,Klein
+§3,2,Tuple orbits and transport,Klein.TripleFactor,definition,src/lean/Klein/Factor.lean,38,Klein
+§3,2,Tuple orbits and transport,Klein.Parameter,definition,src/lean/Klein/Factor.lean,43,Klein
+§3,2,Tuple orbits and transport,Klein.inside_stab,theorem,src/lean/Klein/Factor.lean,48,Klein
+§3,2,Tuple orbits and transport,Klein.diff_fix,theorem,src/lean/Klein/Factor.lean,52,Klein
+§3,2,Tuple orbits and transport,Klein.mem_hull,theorem,src/lean/Klein/Factor.lean,57,Klein
+§3,2,Tuple orbits and transport,Klein.double_iff_pair,theorem,src/lean/Klein/Factor.lean,68,Klein
+§3,2,Tuple orbits and transport,Klein.triple_iff_rule,theorem,src/lean/Klein/Factor.lean,81,Klein
+§3,2,Tuple orbits and transport,Klein.core_iff_faithful,theorem,src/lean/Klein/Factor.lean,96,Klein
+§3,2,Tuple orbits and transport,Klein.primitive_test,theorem,src/lean/Klein/Factor.lean,119,Klein
+§3,2,Tuple orbits and transport,Klein.coset_test,theorem,src/lean/Klein/Factor.lean,125,Klein
+§3.1,2,Classification for every S4 stabilizer,Klein.pgl_s4,theorem,src/lean/Klein/Family.lean,14,Klein
+§3.1,2,Existence at one exact arity on the conjugacy class,Klein.Realized,definition,src/lean/Klein/Family.lean,42,Klein
+§3.1,2,Existence and both alternatives,Klein.octahedral_exists,theorem,src/lean/Klein/Family.lean,48,Klein
+§1,1,Least exceptional prime,Klein.least_exception,theorem,src/lean/Klein/Family.lean,64,Klein
+§8.1,11,Primes in every exceptional class,Klein.unbounded_exceptions,theorem,src/lean/Klein/Family.lean,72,Klein
+§8.1,11,An unbounded family with complexity four,Klein.unbounded_four,theorem,src/lean/Klein/Family.lean,82,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.card_group,theorem,src/lean/Klein/Family/BigIndex.lean,12,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.comm1,theorem,src/lean/Klein/Family/BigIndex.lean,34,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.comm2,theorem,src/lean/Klein/Family/BigIndex.lean,38,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.central_exponent,theorem,src/lean/Klein/Family/BigIndex.lean,42,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.no_large_normal,theorem,src/lean/Klein/Family/BigIndex.lean,49,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.small_index,theorem,src/lean/Klein/Family/BigIndex.lean,56,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.torsion_in,theorem,src/lean/Klein/Family/BigIndex.lean,102,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.three,definition,src/lean/Klein/Family/Boundary.lean,8,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.five,definition,src/lean/Klein/Family/Boundary.lean,16,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.minus_seven,definition,src/lean/Klein/Family/Boundary.lean,24,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.three_ok,theorem,src/lean/Klein/Family/Boundary.lean,32,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.five_ok,theorem,src/lean/Klein/Family/Boundary.lean,33,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.minus_seven_ok,theorem,src/lean/Klein/Family/Boundary.lean,34,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.lift_configuration,theorem,src/lean/Klein/Family/Boundary.lean,38,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.square_obstruction,theorem,src/lean/Klein/Family/Boundary.lean,43,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.not_three_if_square,theorem,src/lean/Klein/Family/Boundary.lean,50,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.criterion,theorem,src/lean/Klein/Family/Boundary.lean,53,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.values,definition,src/lean/Klein/Family/Check.lean,10,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.maybeEq,definition,src/lean/Klein/Family/Check.lean,15,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.admissible,definition,src/lean/Klein/Family/Check.lean,17,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.maybeSix,definition,src/lean/Klein/Family/Check.lean,22,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.special,definition,src/lean/Klein/Family/Check.lean,24,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.eligible,definition,src/lean/Klein/Family/Check.lean,28,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.excluded,definition,src/lean/Klein/Family/Check.lean,38,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.candidate,definition,src/lean/Klein/Family/Check.lean,41,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.cert,definition,src/lean/Klein/Family/Check.lean,44,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.verify,definition,src/lean/Klein/Family/Check.lean,51,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.batch,definition,src/lean/Klein/Family/Check.lean,58,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.table,theorem,src/lean/Klein/Family/Check.lean,62,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.atPoint,definition,src/lean/Klein/Family/Configurations.lean,17,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.obstruction,definition,src/lean/Klein/Family/Configurations.lean,19,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.valid,definition,src/lean/Klein/Family/Configurations.lean,24,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.rep_at,theorem,src/lean/Klein/Family/Configurations.lean,38,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.fix_at,theorem,src/lean/Klein/Family/Configurations.lean,42,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.agree_at,theorem,src/lean/Klein/Family/Configurations.lean,46,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.config_circuit,theorem,src/lean/Klein/Family/Configurations.lean,54,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.normalized_embedding,theorem,src/lean/Klein/Family/Conjugacy.lean,9,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.conjugacy,theorem,src/lean/Klein/Family/Conjugacy.lean,27,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.same_cosets,theorem,src/lean/Klein/Family/Conjugacy.lean,42,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.normalizer_s4,theorem,src/lean/Klein/Family/Conjugacy.lean,52,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.family_bounds,theorem,src/lean/Klein/Family/Conjugacy.lean,63,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.factor_step,theorem,src/lean/Klein/Family/Count.lean,9,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.special_size,theorem,src/lean/Klein/Family/Count.lean,14,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.two_sizes,theorem,src/lean/Klein/Family/Count.lean,29,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.three_sizes,theorem,src/lean/Klein/Family/Count.lean,42,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.sum_sizes,theorem,src/lean/Klein/Family/Count.lean,61,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.count_two,theorem,src/lean/Klein/Family/Count.lean,89,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.Q.tail,definition,src/lean/Klein/Family/Directions.lean,11,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.Q.tail_self,theorem,src/lean/Klein/Family/Directions.lean,12,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.Q.tail_sc,theorem,src/lean/Klein/Family/Directions.lean,13,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.Q.tail_norm,theorem,src/lean/Klein/Family/Directions.lean,14,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.Q.prod_sc,theorem,src/lean/Klein/Family/Directions.lean,15,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.Q.sc_prod,theorem,src/lean/Klein/Family/Directions.lean,17,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.Q.prod_cj,theorem,src/lean/Klein/Family/Directions.lean,19,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.Q.trace_swap,theorem,src/lean/Klein/Family/Directions.lean,21,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.Direction.ne,theorem,src/lean/Klein/Family/Directions.lean,44,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.Direction.rotate,definition,src/lean/Klein/Family/Directions.lean,53,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.Direction.rotate_spec,theorem,src/lean/Klein/Family/Directions.lean,65,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.Direction.unique,theorem,src/lean/Klein/Family/Directions.lean,71,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.Direction.move,definition,src/lean/Klein/Family/Directions.lean,76,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.Direction.move_spec,theorem,src/lean/Klein/Family/Directions.lean,78,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.Direction.fixed,theorem,src/lean/Klein/Family/Directions.lean,97,Klein
+§5,3,Minimal inconsistent restrictions,Klein.Family.Meet,definition,src/lean/Klein/Family/Faces.lean,9,Klein
+§5,3,Minimal inconsistent restrictions,Klein.Family.Meet.swap,theorem,src/lean/Klein/Family/Faces.lean,20,Klein
+§5,3,Minimal inconsistent restrictions,Klein.Family.Meet.last,theorem,src/lean/Klein/Family/Faces.lean,24,Klein
+§5,3,Minimal inconsistent restrictions,Klein.Family.Quad.swap_last,theorem,src/lean/Klein/Family/Faces.lean,28,Klein
+§5,3,Minimal inconsistent restrictions,Klein.Family.Quad.move_b,theorem,src/lean/Klein/Family/Faces.lean,31,Klein
+§5,3,Minimal inconsistent restrictions,Klein.Family.Quad.move_a,theorem,src/lean/Klein/Family/Faces.lean,34,Klein
+§5,3,Minimal inconsistent restrictions,Klein.Family.Meet.shift,theorem,src/lean/Klein/Family/Faces.lean,37,Klein
+§5,3,Minimal inconsistent restrictions,Klein.Family.Quad.shift,theorem,src/lean/Klein/Family/Faces.lean,45,Klein
+§5,3,Minimal inconsistent restrictions,Klein.Family.Quad.normal,theorem,src/lean/Klein/Family/Faces.lean,49,Klein
+§5,3,Minimal inconsistent restrictions,Klein.Family.Quad.pair,theorem,src/lean/Klein/Family/Faces.lean,65,Klein
+§5,3,Minimal inconsistent restrictions,Klein.Family.Quad.geometry,theorem,src/lean/Klein/Family/Faces.lean,90,Klein
+§5,3,Minimal inconsistent restrictions,Klein.Family.hole_quad,theorem,src/lean/Klein/Family/Faces.lean,104,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.unip,definition,src/lean/Klein/Family/Fixed.lean,9,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.line_mul,theorem,src/lean/Klein/Family/Fixed.lean,11,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.isotropic_order,theorem,src/lean/Klein/Family/Fixed.lean,17,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.tail_comm,theorem,src/lean/Klein/Family/Fixed.lean,40,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.parallel,theorem,src/lean/Klein/Family/Fixed.lean,58,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.Direction.opposite,definition,src/lean/Klein/Family/Fixed.lean,77,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.Direction.distinct,theorem,src/lean/Klein/Family/Fixed.lean,80,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.normalize_tail,theorem,src/lean/Klein/Family/Fixed.lean,90,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.norm_sign,theorem,src/lean/Klein/Family/Fixed.lean,103,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.two_fixed_directions,theorem,src/lean/Klein/Family/Fixed.lean,115,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.forbidden_common,theorem,src/lean/Klein/Family/Four.lean,8,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.upper_four,theorem,src/lean/Klein/Family/Four.lean,23,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.criterion_four,theorem,src/lean/Klein/Family/Four.lean,36,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.perp,definition,src/lean/Klein/Family/Geometry.lean,9,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.vecDot,definition,src/lean/Klein/Family/Geometry.lean,11,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.plane,definition,src/lean/Klein/Family/Geometry.lean,12,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.D,definition,src/lean/Klein/Family/Geometry.lean,16,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.vol,definition,src/lean/Klein/Family/Geometry.lean,22,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.recover,definition,src/lean/Klein/Family/Geometry.lean,24,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.recovers,theorem,src/lean/Klein/Family/Geometry.lean,32,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.discriminant,theorem,src/lean/Klein/Family/Geometry.lean,36,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.cast_plane,theorem,src/lean/Klein/Family/Geometry.lean,43,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.cast_D,theorem,src/lean/Klein/Family/Geometry.lean,45,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.cast_recover,theorem,src/lean/Klein/Family/Geometry.lean,49,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.tiny,definition,src/lean/Klein/Family/Geometry.lean,53,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.small,definition,src/lean/Klein/Family/Geometry.lean,56,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.entries,definition,src/lean/Klein/Family/Geometry.lean,58,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.std,definition,src/lean/Klein/Family/Geometry.lean,59,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.tiny_down,theorem,src/lean/Klein/Family/Geometry.lean,62,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.onList,definition,src/lean/Klein/Family/Geometry.lean,72,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.entry_table,theorem,src/lean/Klein/Family/Geometry.lean,74,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.small_mem,theorem,src/lean/Klein/Family/Geometry.lean,87,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.maybe_of_eq,theorem,src/lean/Klein/Family/Interpret.lean,9,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.Record.maybe,theorem,src/lean/Klein/Family/Interpret.lean,27,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.Record.maybe_six,theorem,src/lean/Klein/Family/Interpret.lean,33,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.Record.admiss,theorem,src/lean/Klein/Family/Interpret.lean,36,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.consequence,theorem,src/lean/Klein/Family/Interpret.lean,51,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.checked,theorem,src/lean/Klein/Family/Interpret.lean,74,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.Q.plus,definition,src/lean/Klein/Family/Intertwine.lean,11,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.Q.plus_prod,theorem,src/lean/Klein/Family/Intertwine.lean,12,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.Q.prod_plus,theorem,src/lean/Klein/Family/Intertwine.lean,14,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.Q.prod_assoc,theorem,src/lean/Klein/Family/Intertwine.lean,16,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.Q.plus_comm,theorem,src/lean/Klein/Family/Intertwine.lean,18,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.Q.parallelogram,theorem,src/lean/Klein/Family/Intertwine.lean,20,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.Q.pure_square,theorem,src/lean/Klein/Family/Intertwine.lean,24,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.Q.anticommute,theorem,src/lean/Klein/Family/Intertwine.lean,26,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.pure_lift,theorem,src/lean/Klein/Family/Intertwine.lean,36,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.UnitAxis,definition,src/lean/Klein/Family/Intertwine.lean,50,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.axis_of_product,theorem,src/lean/Klein/Family/Intertwine.lean,52,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.UnitAxis.conj,theorem,src/lean/Klein/Family/Intertwine.lean,66,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.choose_reflection,theorem,src/lean/Klein/Family/Intertwine.lean,74,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.reflect,theorem,src/lean/Klein/Family/Intertwine.lean,90,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.preserve,theorem,src/lean/Klein/Family/Intertwine.lean,97,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.align,theorem,src/lean/Klein/Family/Intertwine.lean,110,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.align_embedding,theorem,src/lean/Klein/Family/Intertwine.lean,136,Klein
+§7.1,5,The projective quaternion model,Klein.Family.root,definition,src/lean/Klein/Family/Labels.lean,9,Klein
+§7.1,5,The projective quaternion model,Klein.Family.rootPair,definition,src/lean/Klein/Family/Labels.lean,36,Klein
+§7.1,5,The projective quaternion model,Klein.Family.root_norm,theorem,src/lean/Klein/Family/Labels.lean,44,Klein
+§7.1,5,The projective quaternion model,Klein.Family.root_ne,theorem,src/lean/Klein/Family/Labels.lean,52,Klein
+§7.1,5,The projective quaternion model,Klein.Family.el,definition,src/lean/Klein/Family/Labels.lean,60,Klein
+§7.1,5,The projective quaternion model,Klein.Family.rep_el,theorem,src/lean/Klein/Family/Labels.lean,61,Klein
+§7.1,5,The projective quaternion model,Klein.Family.el_zero,theorem,src/lean/Klein/Family/Labels.lean,63,Klein
+§7.1,5,The projective quaternion model,Klein.Family.el_inj,theorem,src/lean/Klein/Family/Labels.lean,68,Klein
+§7.1,5,The projective quaternion model,Klein.Family.times_ok,theorem,src/lean/Klein/Family/Labels.lean,76,Klein
+§7.1,5,The projective quaternion model,Klein.Family.inv_ok,theorem,src/lean/Klein/Family/Labels.lean,83,Klein
+§7.1,5,The projective quaternion model,Klein.Family.H,definition,src/lean/Klein/Family/Labels.lean,89,Klein
+§7.1,5,The projective quaternion model,Klein.Family.label,definition,src/lean/Klein/Family/Labels.lean,95,Klein
+§7.1,5,The projective quaternion model,Klein.Family.label_bij,theorem,src/lean/Klein/Family/Labels.lean,97,Klein
+§7.1,5,The projective quaternion model,Klein.Family.card_H,theorem,src/lean/Klein/Family/Labels.lean,104,Klein
+§7.1,5,The projective quaternion model,Klein.Family.octahedral,definition,src/lean/Klein/Family/Labels.lean,107,Klein
+§7.1,5,The projective quaternion model,Klein.Family.X,definition,src/lean/Klein/Family/Labels.lean,120,Klein
+§7.1,5,The projective quaternion model,Klein.Family.away,definition,src/lean/Klein/Family/Labels.lean,122,Klein
+§7.1,5,The projective quaternion model,Klein.Family.outside,theorem,src/lean/Klein/Family/Labels.lean,124,Klein
+§7.1,5,The projective quaternion model,Klein.Family.pick,definition,src/lean/Klein/Family/Lines.lean,8,Klein
+§7.1,5,The projective quaternion model,Klein.Family.matchLine,definition,src/lean/Klein/Family/Lines.lean,11,Klein
+§7.1,5,The projective quaternion model,Klein.Family.minorList,definition,src/lean/Klein/Family/Lines.lean,14,Klein
+§7.1,5,The projective quaternion model,Klein.Family.gcdList,definition,src/lean/Klein/Family/Lines.lean,18,Klein
+§7.1,5,The projective quaternion model,Klein.Family.apart,definition,src/lean/Klein/Family/Lines.lean,20,Klein
+§7.1,5,The projective quaternion model,Klein.Family.matched,theorem,src/lean/Klein/Family/Lines.lean,25,Klein
+§7.1,5,The projective quaternion model,Klein.Family.cast_gcd_zero,theorem,src/lean/Klein/Family/Lines.lean,35,Klein
+§7.1,5,The projective quaternion model,Klein.Family.different,theorem,src/lean/Klein/Family/Lines.lean,46,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.base,definition,src/lean/Klein/Family/Lower.lean,14,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.T,definition,src/lean/Klein/Family/Lower.lean,15,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.U,definition,src/lean/Klein/Family/Lower.lean,16,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.rep_from_norm,theorem,src/lean/Klein/Family/Lower.lean,18,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.t,definition,src/lean/Klein/Family/Lower.lean,22,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.u,definition,src/lean/Klein/Family/Lower.lean,24,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.rt,theorem,src/lean/Klein/Family/Lower.lean,27,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.ru,theorem,src/lean/Klein/Family/Lower.lean,28,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.mem_base,theorem,src/lean/Klein/Family/Lower.lean,30,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.fix_base,theorem,src/lean/Klein/Family/Lower.lean,34,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.two_fixed,theorem,src/lean/Klein/Family/Lower.lean,37,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.faithful,theorem,src/lean/Klein/Family/Lower.lean,49,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.alt,definition,src/lean/Klein/Family/Lower.lean,55,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.overlap,theorem,src/lean/Klein/Family/Lower.lean,56,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.moves,theorem,src/lean/Klein/Family/Lower.lean,62,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.lower,theorem,src/lean/Klein/Family/Lower.lean,68,Klein
+§7.1,5,The projective quaternion model,Klein.Family.G,definition,src/lean/Klein/Family/Matrix.lean,8,Klein
+§7.1,5,The projective quaternion model,Klein.Family.M,definition,src/lean/Klein/Family/Matrix.lean,9,Klein
+§7.1,5,The projective quaternion model,Klein.Family.L,definition,src/lean/Klein/Family/Matrix.lean,10,Klein
+§7.1,5,The projective quaternion model,Klein.Family.A,definition,src/lean/Klein/Family/Matrix.lean,15,Klein
+§7.1,5,The projective quaternion model,Klein.Family.B,definition,src/lean/Klein/Family/Matrix.lean,16,Klein
+§7.1,5,The projective quaternion model,Klein.Family.basis_sq,theorem,src/lean/Klein/Family/Matrix.lean,19,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.mat,definition,src/lean/Klein/Family/Matrix.lean,24,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.vec,definition,src/lean/Klein/Family/Matrix.lean,28,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.mat_vec,theorem,src/lean/Klein/Family/Matrix.lean,33,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.vec_mat,theorem,src/lean/Klein/Family/Matrix.lean,42,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.mat_inj,theorem,src/lean/Klein/Family/Matrix.lean,50,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.mat_prod,theorem,src/lean/Klein/Family/Matrix.lean,53,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.mat_sc,theorem,src/lean/Klein/Family/Matrix.lean,62,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.mat_e,theorem,src/lean/Klein/Family/Matrix.lean,66,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.det,theorem,src/lean/Klein/Family/Matrix.lean,70,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.edge,definition,src/lean/Klein/Family/Metric.lean,9,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.tri,definition,src/lean/Klein/Family/Metric.lean,11,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.minor,definition,src/lean/Klein/Family/Metric.lean,14,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.shortEdge,definition,src/lean/Klein/Family/Metric.lean,17,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.FaceOK,definition,src/lean/Klein/Family/Metric.lean,19,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.lift,definition,src/lean/Klein/Family/Metric.lean,24,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.lift_dot,theorem,src/lean/Klein/Family/Metric.lean,26,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.lift_N,theorem,src/lean/Klein/Family/Metric.lean,28,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.edge_covariant,theorem,src/lean/Klein/Family/Metric.lean,32,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.minor_covariant,theorem,src/lean/Klein/Family/Metric.lean,42,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.stamp,definition,src/lean/Klein/Family/Metric.lean,56,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.intEdge,definition,src/lean/Klein/Family/Metric.lean,61,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.intMinor,definition,src/lean/Klein/Family/Metric.lean,64,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.intStamp,definition,src/lean/Klein/Family/Metric.lean,67,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.integer_table,theorem,src/lean/Klein/Family/Metric.lean,76,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.cast_edge,theorem,src/lean/Klein/Family/Metric.lean,81,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.cast_minor,theorem,src/lean/Klein/Family/Metric.lean,92,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.local_table,theorem,src/lean/Klein/Family/Metric.lean,101,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.unequal_norm,theorem,src/lean/Klein/Family/Metric.lean,134,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.stamp.lift_ok,theorem,src/lean/Klein/Family/Metric.lean,147,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.qi,definition,src/lean/Klein/Family/Normalizer.lean,10,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.qj,definition,src/lean/Klein/Family/Normalizer.lean,11,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.qk,definition,src/lean/Klein/Family/Normalizer.lean,12,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.ri,theorem,src/lean/Klein/Family/Normalizer.lean,14,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.rj,theorem,src/lean/Klein/Family/Normalizer.lean,20,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.rk,theorem,src/lean/Klein/Family/Normalizer.lean,26,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.sign_of_commute,theorem,src/lean/Klein/Family/Normalizer.lean,32,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.neg_eq_imp,theorem,src/lean/Klein/Family/Normalizer.lean,45,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.Rep.prop,theorem,src/lean/Klein/Family/Normalizer.lean,49,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.central,theorem,src/lean/Klein/Family/Normalizer.lean,58,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.Axis,definition,src/lean/Klein/Family/Normalizer.lean,83,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.act,definition,src/lean/Klein/Family/Normalizer.lean,86,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.act_ok,theorem,src/lean/Klein/Family/Normalizer.lean,87,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.act_axis,theorem,src/lean/Klein/Family/Normalizer.lean,90,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.move_axes,theorem,src/lean/Klein/Family/Normalizer.lean,95,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.axes_normalizer,theorem,src/lean/Klein/Family/Normalizer.lean,104,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.axis_info,theorem,src/lean/Klein/Family/Normalizer.lean,125,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.axis_square,theorem,src/lean/Klein/Family/Normalizer.lean,128,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.axis_nontrivial,theorem,src/lean/Klein/Family/Normalizer.lean,131,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.Axis.of_info,theorem,src/lean/Klein/Family/Normalizer.lean,135,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.norm_conj,theorem,src/lean/Klein/Family/Normalizer.lean,142,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.image_axis,theorem,src/lean/Klein/Family/Normalizer.lean,151,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.rigid,theorem,src/lean/Klein/Family/Normalizer.lean,173,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.self_normalizing,theorem,src/lean/Klein/Family/Normalizer.lean,177,Klein
+§7.2,6,"Rigidity, conjugacy and degree",Klein.Family.unique_axes,theorem,src/lean/Klein/Family/Normalizer.lean,184,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.no_small_orbit,theorem,src/lean/Klein/Family/Primitive.lean,12,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.char_free,theorem,src/lean/Klein/Family/Primitive.lean,41,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.maximal,theorem,src/lean/Klein/Family/Primitive.lean,58,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.nontrivialX,theorem,src/lean/Klein/Family/Primitive.lean,73,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.primitive,theorem,src/lean/Klein/Family/Primitive.lean,75,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.primitivity,theorem,src/lean/Klein/Family/Primitive.lean,80,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Rep,definition,src/lean/Klein/Family/Projection.lean,11,Klein
+§7.1,5,The projective quaternion model,Klein.Family.gl_mat,theorem,src/lean/Klein/Family/Projection.lean,15,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Rep.ne,theorem,src/lean/Klein/Family/Projection.lean,18,Klein
+§7.1,5,The projective quaternion model,Klein.Family.rep_all,theorem,src/lean/Klein/Family/Projection.lean,23,Klein
+§7.1,5,The projective quaternion model,Klein.Family.project,definition,src/lean/Klein/Family/Projection.lean,27,Klein
+§7.1,5,The projective quaternion model,Klein.Family.rep_project,theorem,src/lean/Klein/Family/Projection.lean,30,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Rep.unique,theorem,src/lean/Klein/Family/Projection.lean,33,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Rep.mul,theorem,src/lean/Klein/Family/Projection.lean,38,Klein
+§7.1,5,The projective quaternion model,Klein.Family.scalar_mul,theorem,src/lean/Klein/Family/Projection.lean,43,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Rep.scale,theorem,src/lean/Klein/Family/Projection.lean,48,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Rep.rescale,theorem,src/lean/Klein/Family/Projection.lean,54,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Rep.unscale,theorem,src/lean/Klein/Family/Projection.lean,60,Klein
+§7.1,5,The projective quaternion model,Klein.Family.rep_one,theorem,src/lean/Klein/Family/Projection.lean,63,Klein
+§7.1,5,The projective quaternion model,Klein.Family.rep_E,theorem,src/lean/Klein/Family/Projection.lean,64,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Rep.inv,theorem,src/lean/Klein/Family/Projection.lean,69,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Rep.change,theorem,src/lean/Klein/Family/Projection.lean,77,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.Z,definition,src/lean/Klein/Family/Quadratic.lean,9,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.W,definition,src/lean/Klein/Family/Quadratic.lean,10,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.zroot,definition,src/lean/Klein/Family/Quadratic.lean,12,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.zpick,definition,src/lean/Klein/Family/Quadratic.lean,16,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.zmatch,definition,src/lean/Klein/Family/Quadratic.lean,19,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.zminors,definition,src/lean/Klein/Family/Quadratic.lean,23,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.zapart,definition,src/lean/Klein/Family/Quadratic.lean,27,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.zin,definition,src/lean/Klein/Family/Quadratic.lean,30,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.zout,definition,src/lean/Klein/Family/Quadratic.lean,31,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.ev,definition,src/lean/Klein/Family/Quadratic.lean,35,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.ev_N,theorem,src/lean/Klein/Family/Quadratic.lean,37,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.ev_prod,theorem,src/lean/Klein/Family/Quadratic.lean,38,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.ev_sc,theorem,src/lean/Klein/Family/Quadratic.lean,40,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.ev_cj,theorem,src/lean/Klein/Family/Quadratic.lean,42,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.ev_root,theorem,src/lean/Klein/Family/Quadratic.lean,44,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.norm_zero_eval,theorem,src/lean/Klein/Family/Quadratic.lean,47,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.eval_nonzero,theorem,src/lean/Klein/Family/Quadratic.lean,52,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.zmatched,theorem,src/lean/Klein/Family/Quadratic.lean,55,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.zdifferent,theorem,src/lean/Klein/Family/Quadratic.lean,64,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.rep_zroot,theorem,src/lean/Klein/Family/Quadratic.lean,82,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.zin_mem,theorem,src/lean/Klein/Family/Quadratic.lean,86,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.zout_not,theorem,src/lean/Klein/Family/Quadratic.lean,90,Klein
+§7.7,9,Quadratic certificates and specialization,Klein.Family.rep_exists,theorem,src/lean/Klein/Family/Quadratic.lean,94,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.SquareCase,definition,src/lean/Klein/Family/Reduction.lean,8,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.root_from_multiple,theorem,src/lean/Klein/Family/Reduction.lean,13,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.no_two,theorem,src/lean/Klein/Family/Reduction.lean,17,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.no_excluded,theorem,src/lean/Klein/Family/Reduction.lean,22,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.standard_ne,theorem,src/lean/Klein/Family/Reduction.lean,36,Klein
+§7.4,7,Face invariants and integer reconstruction,Klein.Family.possible_dot,theorem,src/lean/Klein/Family/Reduction.lean,41,Klein
+§8.1,11,"Reciprocity, progressions and sharpness",Klein.Family.classes,definition,src/lean/Klein/Family/Residues.lean,8,Klein
+§8.1,11,"Reciprocity, progressions and sharpness",Klein.Family.passes,definition,src/lean/Klein/Family/Residues.lean,10,Klein
+§8.1,11,"Reciprocity, progressions and sharpness",Klein.Family.residue_table,theorem,src/lean/Klein/Family/Residues.lean,16,Klein
+§8.1,11,"Reciprocity, progressions and sharpness",Klein.Family.residue_three,theorem,src/lean/Klein/Family/Residues.lean,27,Klein
+§8.1,11,"Reciprocity, progressions and sharpness",Klein.Family.residue_five,theorem,src/lean/Klein/Family/Residues.lean,50,Klein
+§8.1,11,"Reciprocity, progressions and sharpness",Klein.Family.residue_minus_seven,theorem,src/lean/Klein/Family/Residues.lean,59,Klein
+§8.1,11,"Reciprocity, progressions and sharpness",Klein.Family.prime_classes,theorem,src/lean/Klein/Family/Residues.lean,75,Klein
+§8.1,11,"Reciprocity, progressions and sharpness",Klein.Family.first_possible,theorem,src/lean/Klein/Family/Residues.lean,79,Klein
+§8.1,11,"Reciprocity, progressions and sharpness",Klein.Family.congruence,theorem,src/lean/Klein/Family/Residues.lean,84,Klein
+§7.1,5,The projective quaternion model,Klein.Family.smooth,definition,src/lean/Klein/Family/Ring.lean,18,Klein
+§7.1,5,The projective quaternion model,Klein.Family.smooth_mul,theorem,src/lean/Klein/Family/Ring.lean,20,Klein
+§7.1,5,The projective quaternion model,Klein.Family.F,definition,src/lean/Klein/Family/Ring.lean,25,Klein
+§7.1,5,The projective quaternion model,Klein.Family.smooth_ne,theorem,src/lean/Klein/Family/Ring.lean,27,Klein
+§7.1,5,The projective quaternion model,Klein.Family.int_eq,theorem,src/lean/Klein/Family/Ring.lean,38,Klein
+§7.1,5,The projective quaternion model,Klein.Family.two,theorem,src/lean/Klein/Family/Ring.lean,48,Klein
+§7.1,5,The projective quaternion model,Klein.Family.four,theorem,src/lean/Klein/Family/Ring.lean,50,Klein
+§7.1,5,The projective quaternion model,Klein.Family.eight,theorem,src/lean/Klein/Family/Ring.lean,52,Klein
+§7.1,5,The projective quaternion model,Klein.Family.neq48,theorem,src/lean/Klein/Family/Ring.lean,54,Klein
+§7.1,5,The projective quaternion model,Klein.Family.nonsquare_two,theorem,src/lean/Klein/Family/Ring.lean,59,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.dot,definition,src/lean/Klein/Family/Ring.lean,77,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.N,definition,src/lean/Klein/Family/Ring.lean,78,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.sc,definition,src/lean/Klein/Family/Ring.lean,79,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.cj,definition,src/lean/Klein/Family/Ring.lean,80,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.prod,definition,src/lean/Klein/Family/Ring.lean,81,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.e,definition,src/lean/Klein/Family/Ring.lean,86,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.E,definition,src/lean/Klein/Family/Ring.lean,87,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.red,definition,src/lean/Klein/Family/Ring.lean,89,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.red_dot,theorem,src/lean/Klein/Family/Ring.lean,91,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.red_N,theorem,src/lean/Klein/Family/Ring.lean,93,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.red_sc,theorem,src/lean/Klein/Family/Ring.lean,95,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.red_cj,theorem,src/lean/Klein/Family/Ring.lean,97,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.red_prod,theorem,src/lean/Klein/Family/Ring.lean,99,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.red_e,theorem,src/lean/Klein/Family/Ring.lean,101,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.red_E,theorem,src/lean/Klein/Family/Ring.lean,102,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.dot_comm,theorem,src/lean/Klein/Family/Ring.lean,104,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.dot_sc,theorem,src/lean/Klein/Family/Ring.lean,105,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.N_sc,theorem,src/lean/Klein/Family/Ring.lean,107,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.dot_prod_l,theorem,src/lean/Klein/Family/Ring.lean,109,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.dot_prod_r,theorem,src/lean/Klein/Family/Ring.lean,112,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.N_prod,theorem,src/lean/Klein/Family/Ring.lean,115,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.sc_mul,theorem,src/lean/Klein/Family/Ring.lean,116,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.sc_one,theorem,src/lean/Klein/Family/Ring.lean,118,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.prod_e,theorem,src/lean/Klein/Family/Ring.lean,119,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.e_prod,theorem,src/lean/Klein/Family/Ring.lean,120,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.N_E,theorem,src/lean/Klein/Family/Ring.lean,121,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.N_cj,theorem,src/lean/Klein/Family/Ring.lean,122,Klein
+§7.1,5,The projective quaternion model,Klein.Family.Q.cj_prod,theorem,src/lean/Klein/Family/Ring.lean,123,Klein
+§7.1,5,The projective quaternion model,Klein.Family.V,definition,src/lean/Klein/Family/Ring.lean,127,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.covered,definition,src/lean/Klein/Family/Shears.lean,9,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.covered.mul,theorem,src/lean/Klein/Family/Shears.lean,14,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.covered_of_pow,theorem,src/lean/Klein/Family/Shears.lean,19,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.up,definition,src/lean/Klein/Family/Shears.lean,25,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.lo,definition,src/lean/Klein/Family/Shears.lean,26,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.up_add,theorem,src/lean/Klein/Family/Shears.lean,28,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.lo_add,theorem,src/lean/Klein/Family/Shears.lean,29,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.up_zero,theorem,src/lean/Klein/Family/Shears.lean,30,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.lo_zero,theorem,src/lean/Klein/Family/Shears.lean,32,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.cov_up,theorem,src/lean/Klein/Family/Shears.lean,35,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.cov_lo,theorem,src/lean/Klein/Family/Shears.lean,43,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.decomposition,theorem,src/lean/Klein/Family/Shears.lean,51,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.cov_open,theorem,src/lean/Klein/Family/Shears.lean,57,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.cov_sl,theorem,src/lean/Klein/Family/Shears.lean,63,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.cov_square,theorem,src/lean/Klein/Family/Shears.lean,75,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.two_nonsquares,theorem,src/lean/Klein/Family/Shears.lean,87,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.two_not_square,theorem,src/lean/Klein/Family/Shears.lean,95,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.eight_not_square,theorem,src/lean/Klein/Family/Shears.lean,98,Klein
+§8,10,Overgroups and primitive actions,Klein.Family.top_of_char,theorem,src/lean/Klein/Family/Shears.lean,106,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.standard_of_quad,theorem,src/lean/Klein/Family/Upper.lean,7,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.Six,definition,src/lean/Klein/Family/Upper.lean,23,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.six_rep,theorem,src/lean/Klein/Family/Upper.lean,26,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.six_shift,theorem,src/lean/Klein/Family/Upper.lean,36,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.illegal_choice,theorem,src/lean/Klein/Family/Upper.lean,49,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.must_be_six,theorem,src/lean/Klein/Family/Upper.lean,65,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.no_quad,theorem,src/lean/Klein/Family/Upper.lean,69,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.upper,theorem,src/lean/Klein/Family/Upper.lean,74,Klein
+§7.6,8,Uniform exclusion over prime fields,Klein.Family.exact_three_of_no_roots,theorem,src/lean/Klein/Family/Upper.lean,79,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.reachable,definition,src/lean/Klein/Family/Word.lean,8,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.mask,definition,src/lean/Klein/Family/Word.lean,16,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.allow,definition,src/lean/Klein/Family/Word.lean,20,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.pair_table,theorem,src/lean/Klein/Family/Word.lean,22,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.face_table,theorem,src/lean/Klein/Family/Word.lean,26,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.reachable_fixes,theorem,src/lean/Klein/Family/Word.lean,33,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.possible_pair,theorem,src/lean/Klein/Family/Word.lean,49,Klein
+§7.3,6,Two endpoints and the finite word test,Klein.Family.forbidden_in_H,theorem,src/lean/Klein/Family/Word.lean,59,Klein
+§5,3,Minimal inconsistent restrictions,Klein.hole_of_failure,theorem,src/lean/Klein/Hole.lean,18,Klein
+§5,3,Minimal inconsistent restrictions,Klein.Hole.g_inj,theorem,src/lean/Klein/Hole.lean,34,Klein
+§5,3,Minimal inconsistent restrictions,Klein.Hole.spare,theorem,src/lean/Klein/Hole.lean,39,Klein
+§5,3,Minimal inconsistent restrictions,Klein.Hole.outside,theorem,src/lean/Klein/Hole.lean,43,Klein
+§5,3,Minimal inconsistent restrictions,Klein.Hole.x_inj,theorem,src/lean/Klein/Hole.lean,48,Klein
+§5,3,Minimal inconsistent restrictions,Klein.Hole.y_inj,theorem,src/lean/Klein/Hole.lean,55,Klein
+§5,3,Minimal inconsistent restrictions,Klein.Hole.two_matches,theorem,src/lean/Klein/Hole.lean,61,Klein
+§5,3,Minimal inconsistent restrictions,Klein.TwoRigid,definition,src/lean/Klein/Hole.lean,68,Klein
+§5,3,Minimal inconsistent restrictions,Klein.upper_of_layers,theorem,src/lean/Klein/Hole.lean,71,Klein
+§5,3,Minimal inconsistent restrictions,Klein.TwoRigid.upper,theorem,src/lean/Klein/Hole.lean,84,Klein
+§3,2,Strict upper endpoint,Klein.ExactFour,definition,src/lean/Klein/Hudson.lean,13,Klein
+§10.2,12,The first counterexample,Klein.Hudson742,definition,src/lean/Klein/Hudson.lean,16,Klein
+§10.2,12,The first counterexample,Klein.Oct.self_normalizing,theorem,src/lean/Klein/Hudson.lean,23,Klein
+§10.2,12,The first counterexample,Klein.Oct.conjugacy_bridge,theorem,src/lean/Klein/Hudson.lean,32,Klein
+§10.2,12,The first counterexample,Klein.Oct.conjugate_exact,theorem,src/lean/Klein/Hudson.lean,35,Klein
+§10.2,12,The first counterexample,Klein.Oct.full_statement,theorem,src/lean/Klein/Hudson.lean,38,Klein
+§10.2,12,The first counterexample,Klein.not_hudson742,theorem,src/lean/Klein/Hudson.lean,56,Klein
+§3,2,Tuple orbits and transport,Klein.ActionIso,definition,src/lean/Klein/Isomorphism.lean,10,Klein
+§3,2,Tuple orbits and transport,Klein.PairIso,definition,src/lean/Klein/Isomorphism.lean,15,Klein
+§3,2,Tuple orbits and transport,Klein.ActionIso.symm,theorem,src/lean/Klein/Isomorphism.lean,18,Klein
+§3,2,Tuple orbits and transport,Klein.ActionIso.rc,theorem,src/lean/Klein/Isomorphism.lean,23,Klein
+§3,2,Tuple orbits and transport,Klein.ActionIso.exact,theorem,src/lean/Klein/Isomorphism.lean,36,Klein
+§3,2,Tuple orbits and transport,Klein.ActionIso.faithful,theorem,src/lean/Klein/Isomorphism.lean,39,Klein
+§3,2,Tuple orbits and transport,Klein.ActionIso.primitive,theorem,src/lean/Klein/Isomorphism.lean,50,Klein
+§3,2,Tuple orbits and transport,Klein.ActionIso.pair,theorem,src/lean/Klein/Isomorphism.lean,56,Klein
+§3,2,Tuple orbits and transport,Klein.PairIso.action,theorem,src/lean/Klein/Isomorphism.lean,65,Klein
+§3,2,Tuple orbits and transport,Klein.cosets_iso,theorem,src/lean/Klein/Isomorphism.lean,87,Klein
+§3,2,Tuple orbits and transport,Klein.standard_cosets,theorem,src/lean/Klein/Isomorphism.lean,96,Klein
+§3,2,Tuple orbits and transport,Klein.parametrization,theorem,src/lean/Klein/Isomorphism.lean,104,Klein
+§4,3,Transfer and interpolation,Klein.Realizes,definition,src/lean/Klein/Observation.lean,14,Klein
+§4,3,Transfer and interpolation,Klein.Local,definition,src/lean/Klein/Observation.lean,17,Klein
+§4,3,Transfer and interpolation,Klein.Sufficient,definition,src/lean/Klein/Observation.lean,20,Klein
+§4,3,Transfer and interpolation,Klein.Popular,definition,src/lean/Klein/Observation.lean,24,Klein
+§4,3,Transfer and interpolation,Klein.Interpolates,definition,src/lean/Klein/Observation.lean,27,Klein
+§4,3,Transfer and interpolation,Klein.Local.smaller,theorem,src/lean/Klein/Observation.lean,32,Klein
+§4,3,Transfer and interpolation,Klein.Sufficient.mono,theorem,src/lean/Klein/Observation.lean,38,Klein
+§4,3,Transfer and interpolation,Klein.Interpolates.sufficient,theorem,src/lean/Klein/Observation.lean,44,Klein
+§4,3,Transfer and interpolation,Klein.small_popular,theorem,src/lean/Klein/Observation.lean,71,Klein
+§4,3,Transfer and interpolation,Klein.Sufficient.interpolate,theorem,src/lean/Klein/Observation.lean,82,Klein
+§4,3,Transfer and interpolation,Klein.sufficient_iff_interpolates,theorem,src/lean/Klein/Observation.lean,104,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.comm1,theorem,src/lean/Klein/Oct/Central.lean,10,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.comm2,theorem,src/lean/Klein/Oct/Central.lean,14,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.sign_of_commute,theorem,src/lean/Klein/Oct/Central.lean,18,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.neg_eq_imp,theorem,src/lean/Klein/Oct/Central.lean,31,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.central_square,theorem,src/lean/Klein/Oct/Central.lean,34,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.comm_cyclic,theorem,src/lean/Klein/Oct/Central.lean,58,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.no_large_normal,theorem,src/lean/Klein/Oct/Central.lean,72,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.values,definition,src/lean/Klein/Oct/Check.lean,10,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.admissible,definition,src/lean/Klein/Oct/Check.lean,13,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.special,definition,src/lean/Klein/Oct/Check.lean,18,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.eligible,definition,src/lean/Klein/Oct/Check.lean,22,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.excluded,definition,src/lean/Klein/Oct/Check.lean,32,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.candidate,definition,src/lean/Klein/Oct/Check.lean,35,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.cert,definition,src/lean/Klein/Oct/Check.lean,38,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.verify,definition,src/lean/Klein/Oct/Check.lean,45,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.batch,definition,src/lean/Klein/Oct/Check.lean,52,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.table,theorem,src/lean/Klein/Oct/Check.lean,56,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.X,definition,src/lean/Klein/Oct/Faces.lean,8,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.base,definition,src/lean/Klein/Oct/Faces.lean,9,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.Meet,definition,src/lean/Klein/Oct/Faces.lean,11,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.Meet.swap,theorem,src/lean/Klein/Oct/Faces.lean,22,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.Meet.last,theorem,src/lean/Klein/Oct/Faces.lean,26,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.Quad.swap_last,theorem,src/lean/Klein/Oct/Faces.lean,30,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.Quad.move_b,theorem,src/lean/Klein/Oct/Faces.lean,33,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.Quad.move_a,theorem,src/lean/Klein/Oct/Faces.lean,36,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.Meet.shift,theorem,src/lean/Klein/Oct/Faces.lean,39,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.Quad.shift,theorem,src/lean/Klein/Oct/Faces.lean,47,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.Quad.normal,theorem,src/lean/Klein/Oct/Faces.lean,51,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.Quad.pair,theorem,src/lean/Klein/Oct/Faces.lean,67,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.Quad.geometry,theorem,src/lean/Klein/Oct/Faces.lean,92,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.hole_quad,theorem,src/lean/Klein/Oct/Faces.lean,106,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.value_list,theorem,src/lean/Klein/Oct/Interpret.lean,8,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.shortEdge.values_exist,theorem,src/lean/Klein/Oct/Interpret.lean,19,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.admissible_of_face,theorem,src/lean/Klein/Oct/Interpret.lean,25,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.six_iff,theorem,src/lean/Klein/Oct/Interpret.lean,38,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.no_excluded,theorem,src/lean/Klein/Oct/Interpret.lean,42,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.sound,theorem,src/lean/Klein/Oct/Interpret.lean,47,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.checked,theorem,src/lean/Klein/Oct/Interpret.lean,61,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.card_group,theorem,src/lean/Klein/Oct/Lower.lean,10,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.degree,theorem,src/lean/Klein/Oct/Lower.lean,24,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.T,definition,src/lean/Klein/Oct/Lower.lean,31,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.U,definition,src/lean/Klein/Oct/Lower.lean,32,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.t,definition,src/lean/Klein/Oct/Lower.lean,33,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.u,definition,src/lean/Klein/Oct/Lower.lean,34,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.rt,theorem,src/lean/Klein/Oct/Lower.lean,35,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.ru,theorem,src/lean/Klein/Oct/Lower.lean,36,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.mem_base,theorem,src/lean/Klein/Oct/Lower.lean,38,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.fix_base,theorem,src/lean/Klein/Oct/Lower.lean,42,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.two_fixed,theorem,src/lean/Klein/Oct/Lower.lean,45,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.faithful,theorem,src/lean/Klein/Oct/Lower.lean,53,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.alt,definition,src/lean/Klein/Oct/Lower.lean,59,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.overlap,theorem,src/lean/Klein/Oct/Lower.lean,61,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.moves,theorem,src/lean/Klein/Oct/Lower.lean,66,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.lower,theorem,src/lean/Klein/Oct/Lower.lean,71,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.exact_three,theorem,src/lean/Klein/Oct/Lower.lean,86,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.edge,definition,src/lean/Klein/Oct/Metric.lean,9,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.tri,definition,src/lean/Klein/Oct/Metric.lean,11,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.minor,definition,src/lean/Klein/Oct/Metric.lean,14,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.shortEdge,definition,src/lean/Klein/Oct/Metric.lean,17,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.FaceOK,definition,src/lean/Klein/Oct/Metric.lean,19,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.lift,definition,src/lean/Klein/Oct/Metric.lean,24,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.lift_dot,theorem,src/lean/Klein/Oct/Metric.lean,26,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.lift_N,theorem,src/lean/Klein/Oct/Metric.lean,28,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.edge_covariant,theorem,src/lean/Klein/Oct/Metric.lean,32,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.minor_covariant,theorem,src/lean/Klein/Oct/Metric.lean,42,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.rootPair,definition,src/lean/Klein/Oct/Metric.lean,55,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.stamp,definition,src/lean/Klein/Oct/Metric.lean,60,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.local_table,theorem,src/lean/Klein/Oct/Metric.lean,69,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.nonsquare_two,theorem,src/lean/Klein/Oct/Metric.lean,74,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.unequal_norm,theorem,src/lean/Klein/Oct/Metric.lean,82,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.stamp.lift_ok,theorem,src/lean/Klein/Oct/Metric.lean,95,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.uniqueCount,definition,src/lean/Klein/Oct/Primitive.lean,9,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.exclude,theorem,src/lean/Klein/Oct/Primitive.lean,12,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.split_factor,theorem,src/lean/Klein/Oct/Primitive.lean,40,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.possible,theorem,src/lean/Klein/Oct/Primitive.lean,47,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.maximal,theorem,src/lean/Klein/Oct/Primitive.lean,62,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.primitive,theorem,src/lean/Klein/Oct/Primitive.lean,86,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.Rep,definition,src/lean/Klein/Oct/Projection.lean,9,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.gl_mat,theorem,src/lean/Klein/Oct/Projection.lean,13,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.Rep.ne,theorem,src/lean/Klein/Oct/Projection.lean,16,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.rep_all,theorem,src/lean/Klein/Oct/Projection.lean,21,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.project,definition,src/lean/Klein/Oct/Projection.lean,25,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.rep_project,theorem,src/lean/Klein/Oct/Projection.lean,28,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.Rep.unique,theorem,src/lean/Klein/Oct/Projection.lean,31,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.Rep.mul,theorem,src/lean/Klein/Oct/Projection.lean,36,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.scalar_mul,theorem,src/lean/Klein/Oct/Projection.lean,41,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.Rep.scale,theorem,src/lean/Klein/Oct/Projection.lean,46,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.Rep.rescale,theorem,src/lean/Klein/Oct/Projection.lean,52,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.Rep.unscale,theorem,src/lean/Klein/Oct/Projection.lean,58,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.rep_one,theorem,src/lean/Klein/Oct/Projection.lean,61,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.rep_E,theorem,src/lean/Klein/Oct/Projection.lean,62,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.Rep.inv,theorem,src/lean/Klein/Oct/Projection.lean,64,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.Rep.change,theorem,src/lean/Klein/Oct/Projection.lean,72,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.perp,definition,src/lean/Klein/Oct/Reconstruction.lean,10,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.vecDot,definition,src/lean/Klein/Oct/Reconstruction.lean,12,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.plane,definition,src/lean/Klein/Oct/Reconstruction.lean,13,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.D,definition,src/lean/Klein/Oct/Reconstruction.lean,17,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.vol,definition,src/lean/Klein/Oct/Reconstruction.lean,23,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.recover,definition,src/lean/Klein/Oct/Reconstruction.lean,25,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.recovers,theorem,src/lean/Klein/Oct/Reconstruction.lean,33,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.discriminant,theorem,src/lean/Klein/Oct/Reconstruction.lean,37,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.tiny,definition,src/lean/Klein/Oct/Reconstruction.lean,42,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.small,definition,src/lean/Klein/Oct/Reconstruction.lean,45,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.entries,definition,src/lean/Klein/Oct/Reconstruction.lean,48,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.tiny_down,theorem,src/lean/Klein/Oct/Reconstruction.lean,50,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.onList,definition,src/lean/Klein/Oct/Reconstruction.lean,60,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.standard,definition,src/lean/Klein/Oct/Reconstruction.lean,61,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.onList_iff,theorem,src/lean/Klein/Oct/Reconstruction.lean,64,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.small_mem,theorem,src/lean/Klein/Oct/Reconstruction.lean,72,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.I,definition,src/lean/Klein/Oct/Roots.lean,5,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.S,definition,src/lean/Klein/Oct/Roots.lean,6,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.root,definition,src/lean/Klein/Oct/Roots.lean,8,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.perm,definition,src/lean/Klein/Oct/Roots.lean,34,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.times,definition,src/lean/Klein/Oct/Roots.lean,60,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.invI,definition,src/lean/Klein/Oct/Roots.lean,86,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.F,definition,src/lean/Klein/Oct/Space.lean,18,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.G,definition,src/lean/Klein/Oct/Space.lean,20,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.M,definition,src/lean/Klein/Oct/Space.lean,21,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.L,definition,src/lean/Klein/Oct/Space.lean,22,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.dot,definition,src/lean/Klein/Oct/Space.lean,32,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.N,definition,src/lean/Klein/Oct/Space.lean,33,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.sc,definition,src/lean/Klein/Oct/Space.lean,34,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.add,definition,src/lean/Klein/Oct/Space.lean,35,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.cj,definition,src/lean/Klein/Oct/Space.lean,36,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.prod,definition,src/lean/Klein/Oct/Space.lean,37,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.e,definition,src/lean/Klein/Oct/Space.lean,43,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.E,definition,src/lean/Klein/Oct/Space.lean,44,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.dot_comm,theorem,src/lean/Klein/Oct/Space.lean,46,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.dot_sc,theorem,src/lean/Klein/Oct/Space.lean,47,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.N_sc,theorem,src/lean/Klein/Oct/Space.lean,49,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.dot_prod_l,theorem,src/lean/Klein/Oct/Space.lean,51,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.dot_prod_r,theorem,src/lean/Klein/Oct/Space.lean,54,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.N_prod,theorem,src/lean/Klein/Oct/Space.lean,57,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.sc_mul,theorem,src/lean/Klein/Oct/Space.lean,58,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.sc_one,theorem,src/lean/Klein/Oct/Space.lean,60,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.prod_e,theorem,src/lean/Klein/Oct/Space.lean,61,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.e_prod,theorem,src/lean/Klein/Oct/Space.lean,62,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.mat,definition,src/lean/Klein/Oct/Space.lean,65,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.vec,definition,src/lean/Klein/Oct/Space.lean,66,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.two,theorem,src/lean/Klein/Oct/Space.lean,69,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.eighty,theorem,src/lean/Klein/Oct/Space.lean,70,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.omega_sq,theorem,src/lean/Klein/Oct/Space.lean,71,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.mat_vec,theorem,src/lean/Klein/Oct/Space.lean,73,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.vec_mat,theorem,src/lean/Klein/Oct/Space.lean,79,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.mat_inj,theorem,src/lean/Klein/Oct/Space.lean,84,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.mat_prod,theorem,src/lean/Klein/Oct/Space.lean,86,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.mat_sc,theorem,src/lean/Klein/Oct/Space.lean,94,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.mat_e,theorem,src/lean/Klein/Oct/Space.lean,98,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.det,theorem,src/lean/Klein/Oct/Space.lean,102,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.V.cj_prod,theorem,src/lean/Klein/Oct/Space.lean,106,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.allI,definition,src/lean/Klein/Oct/Subgroup.lean,8,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.all_iff,theorem,src/lean/Klein/Oct/Subgroup.lean,10,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.pick,definition,src/lean/Klein/Oct/Subgroup.lean,15,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.same,definition,src/lean/Klein/Oct/Subgroup.lean,18,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.pick_nonzero,theorem,src/lean/Klein/Oct/Subgroup.lean,20,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.same_iff,theorem,src/lean/Klein/Oct/Subgroup.lean,31,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.root_norm,theorem,src/lean/Klein/Oct/Subgroup.lean,48,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.root_ne,theorem,src/lean/Klein/Oct/Subgroup.lean,53,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.el,definition,src/lean/Klein/Oct/Subgroup.lean,56,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.rep_el,theorem,src/lean/Klein/Oct/Subgroup.lean,57,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.el_zero,theorem,src/lean/Klein/Oct/Subgroup.lean,59,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.el_inj,theorem,src/lean/Klein/Oct/Subgroup.lean,61,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.times_ok,theorem,src/lean/Klein/Oct/Subgroup.lean,68,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.inv_ok,theorem,src/lean/Klein/Oct/Subgroup.lean,73,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.H,definition,src/lean/Klein/Oct/Subgroup.lean,77,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.label,definition,src/lean/Klein/Oct/Subgroup.lean,83,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.label_bij,theorem,src/lean/Klein/Oct/Subgroup.lean,85,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.card_H,theorem,src/lean/Klein/Oct/Subgroup.lean,92,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.left_inv,theorem,src/lean/Klein/Oct/Subgroup.lean,95,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.P,definition,src/lean/Klein/Oct/Subgroup.lean,100,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.P_bij,theorem,src/lean/Klein/Oct/Subgroup.lean,110,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.P_mul,theorem,src/lean/Klein/Oct/Subgroup.lean,119,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.octahedral,definition,src/lean/Klein/Oct/Subgroup.lean,125,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.standard_of_quad,theorem,src/lean/Klein/Oct/Upper.lean,7,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.Six,definition,src/lean/Klein/Oct/Upper.lean,23,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.six_rep,theorem,src/lean/Klein/Oct/Upper.lean,26,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.six_shift,theorem,src/lean/Klein/Oct/Upper.lean,36,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.illegal_choice,theorem,src/lean/Klein/Oct/Upper.lean,47,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.must_be_six,theorem,src/lean/Klein/Oct/Upper.lean,63,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.no_quad,theorem,src/lean/Klein/Oct/Upper.lean,67,Klein
+§10.2,12,Specialized proof at 173 and shared permutation labels,Klein.Oct.upper,theorem,src/lean/Klein/Oct/Upper.lean,72,Klein
+§6,4,Remainder invariant,Klein.Reader.stream,theorem,src/lean/Klein/Reader.lean,7,Klein.All
+§10.1,11,Worked primes and rejected inputs,Klein.Reader.first,theorem,src/lean/Klein/Reader.lean,10,Klein.All
+§10.1,11,Worked primes and rejected inputs,Klein.Reader.remainder,theorem,src/lean/Klein/Reader.lean,12,Klein.All
+§10.1,11,Worked primes and rejected inputs,Klein.Reader.changed,theorem,src/lean/Klein/Reader.lean,15,Klein.All
+§10.1,11,Worked primes and rejected inputs,Klein.Reader.root_three,theorem,src/lean/Klein/Reader.lean,18,Klein.All
+§10.1,11,Worked primes and rejected inputs,Klein.Reader.composite,theorem,src/lean/Klein/Reader.lean,20,Klein.All
+§10.1,11,Worked primes and rejected inputs,Klein.Reader.next,theorem,src/lean/Klein/Reader.lean,22,Klein.All
+§10.1,11,Worked primes and rejected inputs,Klein.Reader.another,theorem,src/lean/Klein/Reader.lean,25,Klein.All
+§10.1,11,Worked primes and rejected inputs,Klein.Reader.sign_matters,theorem,src/lean/Klein/Reader.lean,28,Klein.All
+§10.1,11,Worked primes and rejected inputs,Klein.Reader.isolated,theorem,src/lean/Klein/Reader.lean,39,Klein.All
+§10.1,11,Worked primes and rejected inputs,Klein.Reader.powers,theorem,src/lean/Klein/Reader.lean,46,Klein.All
+§10.1,11,Worked primes and rejected inputs,Klein.Reader.two_records,theorem,src/lean/Klein/Reader.lean,52,Klein.All
+§10.1,11,Worked primes and rejected inputs,Klein.Reader.onLine,definition,src/lean/Klein/Reader.lean,57,Klein.All
+§10.1,11,Worked primes and rejected inputs,Klein.Reader.testAt,definition,src/lean/Klein/Reader.lean,60,Klein.All
+§10.1,11,Worked primes and rejected inputs,Klein.Reader.flags,definition,src/lean/Klein/Reader.lean,62,Klein.All
+§10.1,11,Worked primes and rejected inputs,Klein.Reader.masks,theorem,src/lean/Klein/Reader.lean,66,Klein.All
+§10.1,11,Worked primes and rejected inputs,Klein.Reader.survivors,definition,src/lean/Klein/Reader.lean,71,Klein.All
+§10.1,11,Worked primes and rejected inputs,Klein.Reader.filters,theorem,src/lean/Klein/Reader.lean,74,Klein.All
+§7.2,6,Explicit equivariant map,Klein.Conjugates.coset_map,theorem,src/lean/Klein/Reader.lean,84,Klein.All
+§7.7,9,Specialized lists and witnesses,Klein.Family.explicit_config,theorem,src/lean/Klein/Reader.lean,109,Klein.All

@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+nEG0OobKb+UO0prpDHweVwvvINGZf2lvPAv8ieqEOs=' 'sha256-l+sW05kmoKrWFX2GBfjtwKU7weDwuVuce4i8lLkR/iM='; style-src 'sha256-V+5Ra15hh35lDkZT3+HDuxS+VinaUVb2tHnA5w8tYAk='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Two Loops That Return the Same Value · Reader Lab</title>
+<style>* {box-sizing:border-box}
+[hidden], html:not(.ready) .live {display:none!important}
+body,h1,h2,p {margin:0}
+body {font:16px/1.55 system-ui,sans-serif; overflow-wrap:anywhere}
+.skip {position:absolute; left:12px; top:-99px; background:white}
+.skip:focus {top:8px}
+:focus-visible {outline:3px solid #55369e; outline-offset:3px}
+section {padding:32px 0; border-bottom:1px solid var(--rule)}
+h2,.cap {font:normal 2rem/1.18 var(--serif)}
+p {max-width:72ch; margin:12px 0}
+.kicker {font-size:.78rem; color:var(--plum); font-weight:700; letter-spacing:.08em; text-transform:uppercase}
+.first-instrument {padding:clamp(14px,2vw,32px)}
+.first-instrument svg {width:100%; display:block}
+.first-instrument :focus-visible {outline-color:#55369e}
+.live {display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+button,input {min-height:44px; max-width:100%; font:inherit; cursor:pointer}
+input {accent-color:#55369e}
+button {background:transparent; color:inherit; border:1px solid #a596c9; padding:6px 12px; border-radius:3px}
+button:hover {background:#ebe6f8}
+#answer {font-variant-numeric:tabular-nums}
+@media print {
+  :root {--ink:#202737; --blue:#55369e; --plum:#8a365c; --serif:Georgia,serif}
+  header,.live,.skip,.paths-in {display:none!important}
+  .first-instrument {break-inside:avoid; padding:0}
+  .first-instrument svg {max-width:280px}
+  svg path:nth-of-type(2) {stroke:#55369e}
+  #tip {stroke:#8a365c}
+  #dot {fill:#8a365c}
+  body {font:11pt/1.35 Georgia,serif}
+}
+input[type=number],select {font:inherit;color:#231f36;border:1px solid #796b93;background:#fff;border-radius:5px;padding:.4rem;min-height:44px}
+input[type=number] {width:5.4rem}
+select {max-width:100%}
+#grid {display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.receipt,#answer {font-variant-numeric:tabular-nums;color:#352159;line-height:1.55}
+.receipt {border-left:3px solid #8a365c;background:#f6f4fc;padding:1em;margin:1em 0;max-width:72ch}
+details {margin-top:1.2em}
+summary {color:#55369e;cursor:pointer;font-weight:600;padding:.5rem 0}
+.scroll {max-width:100%;overflow:auto;max-height:320px}
+td,th {padding:.3em .8em;border-bottom:1px solid #d8cfe6;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th {position:sticky;top:0;background:#f6f4fc}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf8; --white:#fff; --ink:#231f36; --mute:#5b556e;
+    --blue:#55369e; --plum:#55369e; --violet:#55369e; --muted:#5b556e; --rule:#d9d3e6;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#eae5f8; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:start; padding:0 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38304f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #9685bc; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #231f3624; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+/* Paper and Indigo. Only the opening instrument changes palette. */
+@media screen {
+  :root { --opening-gap:16px; --opening-line:46px }
+  .rail a:first-of-type { min-height:var(--opening-line); padding-block:2px }
+  main > section[id]:has(> .lab-opening) { margin-top:0; padding-top:var(--opening-gap) !important }
+  main .lab-opening { padding-top:0; margin-top:0; align-items:start }
+  .lab-opening .opening-copy { padding-block:0; margin-block:0 }
+  .lab-opening .opening-copy > .kicker {
+    margin:0 0 4px; min-height:var(--opening-line); align-content:center; font:700 .77rem/20px var(--sans);
+    letter-spacing:.085em; text-transform:uppercase; max-width:none
+  }
+  .lab-opening .opening-copy > h1 { margin-top:0; text-box:trim-start cap alphabetic }
+  .lab-opening .first-instrument {
+    --instrument:#f6f4fc; --edge:#55369e; --ink:#231f36; --mute:#5b556e;
+    --blue:#55369e; --plum:#8a365c; --rule:#c6bcdc;
+    --lab-soft:#e5def8; --lab-rose:#f8e8ef;
+    background:var(--instrument); color:var(--ink); border-top:4px solid var(--edge);
+    color-scheme:light; box-shadow:inset 0 0 0 1px #ded8ec; min-width:0
+  }
+  .lab-opening .first-instrument :is(.caption,.cap,.strap,.eyebrow,output,strong) { color:var(--edge) }
+  .lab-opening .first-instrument :is(label,.cap small,.cap span:last-child,.hint,.tiny) { color:var(--mute) }
+  .lab-opening .first-instrument :is(p,#answer,.strap) { color:var(--ink); border-color:var(--rule) }
+  .lab-opening .first-instrument :is(.warning,.error) { color:var(--plum) }
+  .lab-opening .first-instrument input { accent-color:var(--edge) }
+  .lab-opening .first-instrument :is(button,select,option) {
+    background:#ffffff; color:#38304f; border-color:#c6bcdc
+  }
+  .lab-opening .first-instrument button:enabled:hover { background:#eae5f8; color:#38304f; border-color:var(--edge) }
+  .lab-opening .first-instrument button[aria-pressed=true],
+  .lab-opening .first-instrument button:enabled:active { background:var(--edge); color:#ffffff; border-color:var(--edge) }
+  .lab-opening .first-instrument :focus-visible { outline:2px solid var(--edge); outline-offset:2px }
+  .lab-opening .first-instrument ::selection { background:#d7ccf5; color:var(--ink) }
+}
+@media screen and (min-width:1111px) {
+  /* The single full-width eyebrow precedes two top-aligned columns.
+     Extra height from a tall figure stays below the copy. */
+
+  main .lab-opening { row-gap:0; grid-template-rows:repeat(9,max-content) 1fr }
+  .lab-opening .opening-copy { display:contents }
+  .lab-opening .opening-copy > * { grid-column:1 }
+  .lab-opening .opening-copy > .kicker { grid-column:1/-1; grid-row:1 }
+  .lab-opening .opening-copy > h1 { grid-row:2 }
+  .lab-opening .first-instrument { grid-column:2; grid-row:2/11; align-self:start; margin-block:0 }
+  @supports not (text-box:trim-start cap alphabetic) {
+    .lab-opening .opening-copy > h1 { margin-top:-.18em }
+  }
+}
+
+@media screen and (max-width:760px) {
+  :root { --opening-gap:7px; --opening-line:44px }
+  body:has(.rail .labels:not([hidden])) { --opening-gap:49px }
+}
+@media screen and (max-width:490px) {
+  .lab-opening .opening-copy > .kicker { font-size:.7rem; line-height:14px; letter-spacing:.045em }
+}
+@media screen and (max-width:315px) {
+  :root { --opening-line:56px }
+}
+/* Pages adds an Article link. Keep the masthead height stable offline too. */
+@media screen and (min-width:611px) and (max-width:1050px) {
+  .mast:has(nav a:nth-child(4)) nav { gap:8px; font-size:.81rem }
+  .mast:has(nav a:nth-child(4)) nav span { display:none }
+}
+@media screen and (min-width:611px) and (max-width:675px) {
+  .mast:has(nav a:nth-child(4)) .brand svg { display:none }
+  .mast:has(nav a:nth-child(4)) { min-height:76px }
+}
+@media screen and (max-width:380px) {
+  :root:has(.mast nav a:nth-child(4)) { --mast-height:126px }
+  .mast:has(nav a:nth-child(4)) { min-height:126px }
+  .mast nav:has(a:nth-child(4)) { display:grid; grid-template-columns:1fr 1fr; gap:0 8px }
+  .mast nav:has(a:nth-child(4)) a:nth-child(even) { text-align:right }
+}
+/* Paper and Indigo throughout the experiments and their live controls. */
+@media screen {
+  ::selection{color:#231f36;background:#ded4f7}
+  :focus-visible{outline-color:#55369e}
+  /* Align the controls in each wrapped row, leaving labels above the fields. */
+  main.frame :is(button, select, input:not([type]), input[type=text], input[type=number]) {
+    box-sizing:border-box;
+    min-height:44px;
+  }
+  main.frame select:not([multiple],[size]) {
+    height:44px;
+    padding-block:0;
+  }
+  :where(main .presets) {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  main .live:has(> label > :is(select, input)):has(> button) {
+    align-items:flex-end;
+  }
+  input,select,button,progress{accent-color:#55369e}
+  input[type=range]{accent-color:#55369e;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{accent-color:#55369e}
+  input[type=range]::-moz-range-thumb{background:#55369e;border:2px solid white;box-shadow:0 0 0 1px #55369e}
+  input[type=range]::-moz-range-progress{background:#55369e}
+  input[type=range]::-moz-range-track{background:#ded8ec}
+  .mast .brand span,.rail-title,.rail a span,.kicker,main output,.adjust label output,main label output,.sliderbox output{color:#55369e}
+  .rail a[aria-current]{background:#eee9fb;color:#452a8b;border-color:#55369e}
+  .rail a:hover{color:#452a8b;background:#f4f1fc}
+  .rail .reset,main button,main select,main input:is([type=text],[type=number],:not([type])){background-color:white;color:#43277d;border-color:#a596c9}
+  main select{border:1px solid #a596c9}
+  .rail button:enabled:hover,main button:enabled:hover{background:#eee8fc;color:#38216d;border-color:#55369e}
+  main button:is([aria-pressed=true],[aria-selected=true],.active,.selected),main button:is([aria-pressed=true],[aria-selected=true]):enabled:hover,main button:enabled:active{background:#55369e;color:white;border-color:#55369e}
+  main .note{background:#f1eefb;border-color:#6243ab;color:#231f36}
+  main .note strong,main .note b{color:#3d286d}
+  main .adjust label,main .sliderbox label{color:#302647}
+  main a, .mast nav a{color:#55369e}
+  main a:hover, .mast nav a:hover{color:#37196f}
+  main table :is(th,td){border-color:#d9d3e6}
+  main :is(.error,.warning,.warn){color:#8a365c}
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+
+/* Splitting and Observation keeps the mark beside the full series name. */
+.mast .brand b { font-weight:inherit }
+.mast .brand svg { flex:none }
+@media screen and (max-width:1000px) {
+  .mast .brand { font-size:1.22rem; gap:8px }
+  .mast nav { gap:12px }
+}
+@media screen and (max-width:830px) {
+  .mast .brand { font-size:1.1rem; gap:7px }
+  .mast .brand span { padding-left:8px }
+}
+@media screen and (max-width:610px) {
+  .mast nav { gap:4px }
+}
+@media screen and (max-width:425px) {
+  :root { --mast-height:106px }
+  .mast { min-height:106px }
+  .mast .brand { font-size:clamp(.96rem,5.5vw,1.175rem) }
+}
+/* On Pages, the fourth link takes a second row on narrow phones. */
+@media screen and (max-width:380px) {
+  :root:has(.mast nav a:nth-child(4)) { --mast-height:136px }
+  .mast:has(nav a:nth-child(4)) { min-height:136px }
+}
+@media screen and (min-width:611px) {
+  .mast { min-height:76px }
+}
+/* Stack the subtitle where the index leaves too little room for one line. */
+@media screen and (max-width:425px),
+       screen and (min-width:611px) and (max-width:700px),
+       screen and (min-width:761px) and (max-width:830px) {
+  .mast .brand {
+    display:grid; grid-template-columns:auto 1fr; gap:1px 7px; line-height:1.1
+  }
+  .mast .brand svg, .mast:has(nav a:nth-child(4)) .brand svg {
+    display:block; grid-row:1 / 3; width:32px; height:32px
+  }
+  .mast .brand span { padding:0; border:0; font-size:.92rem; letter-spacing:normal }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg xmlns="http://www.w3.org/2000/svg" width="39" height="39" viewBox="0 0 40 40" aria-hidden="true" fill="none"><path d="M33.6 9.8a17 17 0 1 0 0 20.4M3 20h4c9 0 10-10.2 21-10.2h5.6M7 20c9 0 10 10.2 21 10.2h5.6" stroke="#55369e" stroke-width="2.25" stroke-linecap="round"/><circle cx="24" cy="20" r="4.25" fill="#55369e"/><g fill="#8a365c"><circle cx="33.6" cy="9.8" r="3.35"/><circle cx="33.6" cy="30.2" r="3.35"/></g></svg><b>Splitting and Observation</b> <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="ternary-cost-companion.pdf">Companion <span>PDF</span></a>
+   <a href="ternary-cost.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="One lap"><span aria-hidden="true">01</span><b>One lap</b></a>
+ <a href="#calculation" title="Strip"><span aria-hidden="true">02</span><b>Strip</b></a>
+ <a href="#limits" title="Parity"><span aria-hidden="true">03</span><b>Parity</b></a>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">01 · Two columns of arithmetic</p>
+   <h1 id="title">The number returns. What changed?</h1>
+   <p class="standfirst">Carry a value and a margin once around a loop. The margin starts at zero. A plain box keeps both numbers. A plus box adds twice the value to the margin. Both return the original value.</p>
+   <p class="guide-note">Keep the first box plain. Start at three. Predict the final margin for each choice of second box. Then vary the starting integer. Which margins can you reach?</p>
+   <div class="paths-in"><a href="#calculation">Close a strip</a><a href="#limits">Repair a grid</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="One lap">
+   <p class="cap">Value and margin</p>
+   <div class="live"><label for="start">Start</label><input id="start" type="number" min="-99" max="99" step="1" value="3" required>
+   <label for="second">Second box</label><select id="second"><option value="0">Plain</option><option value="2">Plus</option><option value="-2">Minus</option></select></div>
+   <svg viewBox="0 0 352 173" role="img" aria-label="A plain first box followed by a selectable second box">
+    <path d="M44 78V51Q44 40 55 40H299Q310 40 310 51V125H44V82" fill="none" stroke="#8775af" stroke-width="2"/>
+    <path d="M167 34L180 40L167 46M182 119L169 125L182 131" fill="none" stroke="#55369e" stroke-width="2"/>
+    <g fill="white" stroke="#55369e"><rect x="5" y="57" width="80" height="42" rx="6"/><rect x="266" y="57" width="80" height="42" rx="6"/></g>
+    <g text-anchor="middle" fill="#231f36" font-size="15"><text x="45" y="83">Plain</text><text id="box" x="306" y="83">Plain</text><text x="176" y="26" id="before">3 / 0</text><text x="176" y="151" fill="#8a365c" id="after">3 / 0</text><text x="176" y="83" font-size="13">One lap</text></g>
+   </svg>
+   <p id="answer" aria-live="polite">With two plain boxes the margin stays at zero.</p>
+   <div class="live"><button id="change" type="button">Change box</button><button id="reset" type="button">Reset lab</button></div>
+  </div>
+ </div>
+ <details><summary>Compare your prediction</summary><p>At three, a plain box gives zero, plus gives six and minus gives −6. For all integer starts the last two options give the same whole mark, the even integers. At zero all three agree. A single reading cannot certify equality of the rules.</p></details>
+</section>
+<section id="calculation" tabindex="-1">
+ <p class="kicker">02 · Feedback</p>
+ <h2>Make the last entry come back</h2>
+ <p>Start at (X, z, z, y). Each step takes (a, p, b, q) to (p, b − q − p, a − p − b, b). Make the first entry at the end equal to y. Will any y work at three steps if X = z = 1? Try X = 3 and z = 1 before changing to eight steps.</p>
+ <div class="live">
+  <label for="x">X</label><input id="x" type="number" min="-99" max="99" value="3" required>
+  <label for="z">z</label><input id="z" type="number" min="-99" max="99" value="1" required>
+  <label for="n">Steps</label><select id="n"><option>2</option><option>3</option><option selected>8</option><option>16</option><option>24</option><option>64</option></select>
+ </div>
+ <div class="receipt" id="strip" aria-live="polite">Eight steps give y = 41X − 112z. For X = 3 and z = 1 the return is 11. The last entry becomes 451. Add 2912 to get 3363.</div>
+ <details><summary>Follow the four entries</summary><p>The final two columns track the response of the first entry to a unit in the starting y position, first at value level and then in the margin. Watch the zero and −38 in row eight.</p>
+ <div class="scroll" tabindex="0" role="region" aria-label="Step table"><table><thead><tr><th>Step</th><th>a</th><th>p</th><th>b</th><th>q</th><th>Response</th><th>Change</th></tr></thead><tbody id="trace"></tbody></table></div></details>
+ <p>At two steps the rule gives 2y = 0. In a group with an element of order two this does not pin down y. At three steps it requires X = 3z. The eight-step family solves for y over every abelian group. Only odd inputs X and z model length-one names. Even inputs test the arithmetic alone.</p>
+</section>
+<section id="limits" tabindex="-1">
+ <p class="kicker">03 · The wiring test</p>
+ <h2>One odd cell forces three partners</h2>
+ <p>Keep the value transfer equal to the identity on two wires. Every value row and column sums to one, so every requested change must have even row and column sums. Try asking for a single unit. Keeping that cell fixed, change as few other cells as possible.</p>
+ <div class="live"><div id="grid">
+   <input type="number" id="aa" aria-label="Row 1 column 1" min="-20" max="20" value="1" required><input type="number" id="ab" aria-label="Row 1 column 2" min="-20" max="20" value="0" required>
+   <input type="number" id="ba" aria-label="Row 2 column 1" min="-20" max="20" value="0" required><input type="number" id="bb" aria-label="Row 2 column 2" min="-20" max="20" value="0" required>
+ </div><button id="square" type="button">Try four corners</button><button id="even" type="button">Try signed entries</button></div>
+ <p class="receipt" id="check" aria-live="polite">The first row and first column are odd. Adding one unit in each other cell gives four ones. Now both row sums and both column sums are two.</p>
+ <p>The lab decomposes a valid request into a rectangle of ones and signed pairs of units. The paper implements a directed rectangle with two three-wire components and even corrections. A failed request cannot be silently replaced by an allowed one.</p>
+ <p><a href="ternary-cost.pdf#page=5">Completion proof</a> · <a href="ternary-cost-companion.pdf#page=2">Check the margin</a> · <a href="src/lean/results.csv">Proof index</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>"use strict";
+const defaults = Object.freeze({start:3,second:0,x:3,z:1,n:8,aa:1,ab:0,ba:0,bb:0});
+</script>
+<script>"use strict";
+(() => {
+ const el = id => document.getElementById(id);
+ const put = (id, msg) => { el(id).textContent = msg; };
+ const read = id => Number(el(id).value);
+ const bad = (...ids) => ids.some(id => !el(id).validity.valid);
+ function lap() {
+   const d = read("second"), x = read("start");
+   put("box",el("second").selectedOptions[0].text);
+   if (bad("start")) {
+     put("before","—"); put("after","—");
+     return put("answer","Enter an integer from −99 to 99.");
+   }
+   put("before", x+" / 0"); put("after", x+" / "+d*x);
+   put("answer","Value "+x+". Margin 0 + ("+d+") × ("+x+") = "+d*x+
+     (d===0?". The whole mark is zero.":". The whole mark consists of all even integers."));
+ }
+ const step = ([a,p,b,q]) => [p,b-q-p,a-p-b,b];
+ function run(v,n) { for(let i=0;i<n;++i) v=step(v); return v; }
+ function strip() {
+   el("trace").replaceChildren();
+   if (bad("x","z")) return put("strip","Use integers from −99 to 99 in both boxes.");
+   const x=BigInt(read("x")), z=BigInt(read("z")), n=read("n");
+   const f=run([x,z,z,0n],n)[0], response=run([0n,0n,0n,1n],n)[0];
+   let y=0n;
+   if(response===1n) {
+     put("strip", f===0n?"Every y works. The feedback is undetermined. Showing y = 0.":
+       "Impossible. The equation y = y + ("+f+") would require "+f+" = 0. Showing y = 0.");
+   } else if(response===-1n) {
+     put("strip","2y = 0. The integer solution is zero, but the pivot is not a unit.");
+   } else {
+     if(response!==0n) throw Error("Unexpected closure");
+     y=f;
+     const a=run([1n,0n,0n,0n],n)[0], shift=run([0n,1n,1n,0n],n)[0];
+     const q=run([x,z,z,y],n)[3], c=(1n-a*a-a*shift)*z;
+     if(q+c!==a*a*(x-z)+z) throw Error("Inconsistent correction");
+     put("strip","Unique y = "+y+". Last entry "+q+". Add "+c+" to get "+(q+c)+
+       ". Multiplier "+a*a+" on X − z, then add z."+
+       ((x%2n===0n || z%2n===0n)?" Even input. Arithmetic only.":" Both names have odd length."));
+   }
+   let v=[x,z,z,y], w=[0n,0n,0n,1n], j=[0n,0n,0n,0n];
+   for(let i=0;i<=n;++i) {
+     const row=el("trace").insertRow();
+     for(const t of [i,...v,w[0],j[0]]) row.insertCell().textContent=String(t);
+     j=step(j); j[1]+=w[2]; j[2]+=w[0]; w=step(w); v=step(v);
+   }
+ }
+ const grid=["aa","ab","ba","bb"];
+ function parity() {
+   if(bad(...grid))return put("check","Enter four integers between −20 and 20.");
+   const v=grid.map(read),[a,b,c,d]=v, sums=[a+b,c+d,a+c,b+d];
+   const errors=["row 1","row 2","column 1","column 2"].filter((_,i)=>sums[i]%2);
+   const r=Math.abs(a%2);
+   put("check","Rows "+sums.slice(0,2).join(", ")+". Columns "+sums.slice(2).join(", ")+". "+
+     (errors.length?"Rejected. Odd totals in "+errors.join(" and ")+".":"Accepted. Use "+r+
+      " rectangle"+(r===1?"":"s")+". Signed counts of two-unit corrections in row order are "+
+      v.map(x=>(x-r)/2).join(", ")+"."));
+ }
+ const ids=Object.keys(defaults);
+ function render(){lap();strip();parity();}
+ function save(){
+   if(!bad(...ids))history.pushState({lab:Object.fromEntries(ids.map(k=>[k,read(k)]))},"",location.href);
+ }
+ function set(obj){for(const [k,v] of Object.entries(obj))el(k).value=v;render();}
+ function choose(obj){set(obj);save();}
+ for(const id of ids){el(id).oninput=render;el(id).onchange=()=>{render();save();};}
+ el("reset").onclick=()=>choose(defaults);
+ el("change").onclick=()=>choose({second:read("second")===0?2:0});
+ el("square").onclick=()=>choose({aa:1,ab:1,ba:1,bb:1});
+ el("even").onclick=()=>choose({aa:-1,ab:3,ba:1,bb:-3});
+ if(!history.state?.lab)history.replaceState({lab:defaults},"",location.href);
+ addEventListener("popstate",e=>{if(e.state?.lab)set(e.state.lab);else history.replaceState({lab:Object.fromEntries(ids.map(k=>[k,read(k)]))},"",location.href);});
+ set(history.state.lab);document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

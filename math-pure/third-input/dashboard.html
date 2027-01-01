@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VpFAe5Oesttq16LB5/EEV2NHZM9//qiSzpi0qZyPu0M=' 'sha256-Pit9j/gvgvdjLUyPRvO15MRSrCkBViT02j2/dorIiDU='; style-src 'sha256-ONAD3JeUsp7c82HqUQCs2uZrAWUdMGAAoSt0/4tHb90='; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Seven Matches for a Matrix That Does Not Belong · Reader Lab</title>
+<style>* {box-sizing:border-box}
+[hidden], html:not(.ready) .live {display:none!important}
+body,h1,h2,p {margin:0}
+body {font:16px/1.55 system-ui,sans-serif; overflow-wrap:anywhere}
+.skip {position:absolute; left:12px; top:-99px; background:white}
+.skip:focus {top:8px}
+:focus-visible {outline:3px solid #55369e; outline-offset:3px}
+section {padding:32px 0; border-bottom:1px solid var(--rule)}
+h2,.cap {font:normal 2rem/1.18 var(--serif)}
+p {max-width:72ch; margin:12px 0}
+.kicker {font-size:.78rem; color:var(--plum); font-weight:700; letter-spacing:.08em; text-transform:uppercase}
+.first-instrument {padding:clamp(14px,2vw,32px)}
+.first-instrument svg {width:100%; display:block}
+.first-instrument :focus-visible {outline-color:#55369e}
+.live {display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+button,input {min-height:44px; max-width:100%; font:inherit; cursor:pointer}
+input {accent-color:#55369e}
+button {background:transparent; color:inherit; border:1px solid #a596c9; padding:6px 12px; border-radius:3px}
+button:hover {background:#ebe6f8}
+#answer {font-variant-numeric:tabular-nums}
+@media print {
+  :root {--ink:#202737; --blue:#55369e; --plum:#8a365c; --serif:Georgia,serif}
+  header,.live,.skip,.paths-in {display:none!important}
+  .first-instrument {break-inside:avoid; padding:0}
+  .first-instrument svg {max-width:280px}
+  svg path:nth-of-type(2) {stroke:#55369e}
+  #tip {stroke:#8a365c}
+  #dot {fill:#8a365c}
+  body {font:11pt/1.35 Georgia,serif}
+}
+input[type=number],select {font:inherit;color:#231f36;border:1px solid #796b93;background:#fff;border-radius:5px;padding:.4rem;min-height:44px}
+input[type=number] {width:5.4rem}
+select {max-width:100%}
+#grid {display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.receipt,#answer {font-variant-numeric:tabular-nums;color:#352159;line-height:1.55}
+.receipt {border-left:3px solid #8a365c;background:#f6f4fc;padding:1em;margin:1em 0;max-width:72ch}
+details {margin-top:1.2em}
+summary {color:#55369e;cursor:pointer;font-weight:600;padding:.5rem 0}
+.scroll {max-width:100%;overflow:auto;max-height:320px}
+td,th {padding:.3em .8em;border-bottom:1px solid #d8cfe6;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th {position:sticky;top:0;background:#f6f4fc}
+.matrix {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:22px auto;font-size:clamp(.76rem,1.15vw,1rem);text-align:center}
+.matrix b {display:block;font:600 1.28rem/1.55 ui-monospace,monospace;letter-spacing:.16em;background:white;border:1px solid #d8ceed;border-radius:5px;margin:5px 0;color:#55369e}
+.matrix div:nth-child(2) b {color:#88374c;background:#fbeef2}
+.matrix div:last-child b {border:1px solid #55369e}
+.live label {display:grid;font-size:.9rem;gap:3px}
+select {min-width:4.1em;font-size:1rem}
+.hint {font-size:.92rem}
+#strips {margin:1.3em 0}
+#strips button {flex:1 1 83px;min-height:108px;font:bold 1rem/1.4 ui-monospace,monospace;color:#55369e;white-space:pre-line}
+#strips button[aria-pressed=true],#basis[aria-pressed=true]{background:#55369e;color:white}
+#strips button[aria-pressed=true]::first-line{text-decoration:underline}
+table {border-collapse:collapse}
+@media(max-width:600px){th,td{padding:6px 4px;font-size:.8rem}.first-instrument{padding:15px 12px}.live{gap:6px}}
+@media print{.scroll{overflow:visible;max-height:unset}.receipt{break-inside:avoid}.matrix{max-width:420px}details>p{display:block!important}}
+/* The masthead and the right-hand index share a baseline. Keep a readable
+   index in the space reserved for it, even at high magnification. */
+@media screen {
+  :root {
+    --paper:#fbfaf8; --white:#fff; --ink:#231f36; --mute:#5b556e;
+    --blue:#55369e; --plum:#55369e; --violet:#55369e; --muted:#5b556e; --rule:#d9d3e6;
+    --serif:Georgia,"Liberation Serif",serif; --sans:system-ui,sans-serif;
+    --rail:clamp(182px,16vw,226px); --gutter:clamp(19px,3.4vw,56px);
+    --column:min(1140px,calc(100vw - var(--rail) - 3 * var(--gutter)));
+    --margin:max(var(--gutter),calc((100vw - var(--column) - var(--rail) - var(--gutter)) / 2));
+    --index-top:28px; --mast-height:76px;
+  }
+  body { width:auto; margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 var(--sans) }
+  body>.frame,body>header>.frame,body.catalogue>header,body.catalogue>main,body.catalogue>footer {
+    width:var(--column); margin-inline-start:var(--margin); margin-inline-end:0
+  }
+  a { color:var(--blue); text-underline-offset:4px }
+  .mast,.mast .brand,.mast nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+  .mast { padding:19px 0 17px; justify-content:space-between; border-bottom:1px solid var(--ink) }
+  .mast .brand { font:normal 1.45rem var(--serif); letter-spacing:-.03em; text-decoration:none; color:var(--ink) }
+  .mast .brand span { color:var(--plum); border-left:1px solid var(--rule); padding-left:13px; font-style:italic }
+  .mast nav { font-size:.87rem; gap:18px }
+  .mast nav a { font-weight:400; text-decoration-thickness:1px }
+  .rail {
+    position:fixed; right:var(--margin); top:var(--index-top); width:var(--rail); z-index:4;
+    color:var(--ink); background:var(--paper); max-height:calc(100vh - var(--index-top) - 14px);
+    max-height:calc(100dvh - var(--index-top) - 14px); overflow:auto; overscroll-behavior:contain;
+    padding:0 3px 8px; scrollbar-width:thin; font-family:var(--sans)
+  }
+  .rail-title {
+    display:block; color:var(--plum); text-transform:uppercase; font:690 .72rem/1.4 var(--sans);
+    letter-spacing:.13em; margin:0; padding:0 0 4px 12px; border-bottom:1px solid var(--ink);
+    min-height:calc(var(--mast-height) - var(--index-top)); max-width:none
+  }
+  .rail a {
+    display:flex; align-items:center; border-left:2px solid var(--rule); color:var(--mute);
+    font-size:.875rem; text-decoration:none; line-height:1.35; min-height:46px; gap:10px; padding:9px 7px 9px 11px
+  }
+  .rail a:first-of-type { margin-top:16px }
+  .rail a[aria-current] { border-color:var(--blue); background:#eae5f8; color:var(--blue); text-shadow:.35px 0 currentColor }
+  .rail a:hover { color:var(--blue); text-decoration:underline }
+  .rail a:focus-visible,.rail button:focus-visible { outline-offset:-3px }
+  .rail a span { font:italic 1.02rem var(--serif); min-width:19px; color:var(--plum) }
+  .rail a b { font-weight:inherit; overflow-wrap:anywhere }
+  .rail .labels,body.catalogue .rail button { display:none }
+  .rail .reset { display:flex; align-items:center; justify-content:center; gap:6px; padding:6px 9px; min-height:40px; margin-top:12px; font:500 .86rem/1.35 var(--sans) }
+  [id] { scroll-margin-top:18px }
+  .lab-opening { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:5%; align-items:start; padding:0 0 12px }
+  .lab-opening h1 { font:normal clamp(2.25rem,4.5vw,4.15rem)/1.02 var(--serif); margin:.24em 0 .28em; letter-spacing:-.038em; text-wrap:pretty; max-width:32ch }
+  .opening-copy .standfirst { font:normal clamp(1.16rem,1.55vw,1.46rem)/1.38 var(--serif); color:#38304f }
+  .guide-note { margin-top:1.2em; font-size:.97rem; color:var(--mute) }
+  .paths-in { display:flex; flex-wrap:wrap; column-gap:17px; margin-top:16px; font-size:.88rem; font-weight:620 }
+  .paths-in a { padding:5px 0 }
+  .paper-route { font-size:.89rem; padding:10px 0 22px; border-bottom:1px solid var(--rule) }
+  .skip:focus { z-index:6 }
+}
+@media screen and (max-width:1140px) {
+  :root { --gutter:20px; --rail:171px }
+  .rail a { font-size:.83rem; padding-left:8px; gap:7px }
+}
+@media screen and (max-width:1110px) {
+  .lab-opening { grid-template-columns:1fr; gap:20px }
+}
+@media screen and (max-width:959px) {
+  :root { --rail:152px; --gutter:16px }
+  body.catalogue .panel { grid-template-columns:1fr }
+  body.catalogue .panel>div+div { border:0; border-top:1px solid var(--rule) }
+  .mast { gap:9px }
+  .rail-title { padding-left:7px }
+  .rail a { padding-left:6px; gap:6px; font-size:.81rem }
+}
+@media screen and (max-width:900px) {
+  .mast .brand { font-size:1.24rem; gap:8px }
+  .mast nav span { display:none }
+}
+@media screen and (max-width:760px) {
+  :root { --rail:49px; --gutter:clamp(9px,2.6vw,17px); --margin:var(--gutter); --index-top:10px }
+  .rail {
+    right:3px; max-height:calc(100dvh - var(--index-top) - 8px);
+    padding:0 2px 4px; border-left:1px solid var(--rule)
+  }
+  .rail-title { font-size:.64rem; letter-spacing:.04em; text-align:center; padding:6px 0 5px }
+  .rail a { justify-content:center; padding:3px; min-height:44px }
+  .rail a:first-of-type { margin-top:7px }
+  .rail a b,.rail:not(.expanded) .reset span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rail a span { text-align:center; font-size:1rem }
+  .rail .labels,body.catalogue .rail button { display:block; padding:0; min-height:36px; width:100%; color:var(--blue); font:500 .7rem/1.2 var(--sans); margin-top:6px }
+  .rail .reset { width:100%; padding:5px 0; margin-top:5px; font-size:1rem }
+  .rail { scroll-padding-top:46px }
+  .rail .labels,body.catalogue .rail button { position:sticky; top:0; z-index:2; background:var(--white); border:1px solid #9685bc; border-radius:3px }
+  .rail .labels:hover,body.catalogue .rail button:hover { color:var(--white); background:var(--blue) }
+  .rail.expanded {
+    width:min(230px,84vw); border:1px solid var(--ink); padding:7px;
+    box-shadow:0 4px 18px #231f3624; background:var(--white)
+  }
+  .rail.expanded a { justify-content:start; padding-left:8px }
+  .rail.expanded a b { position:static; width:auto; height:auto; clip-path:none }
+  .rail.expanded button,.rail.expanded .rail-title { font-size:.86rem }
+  .rail.expanded .rail-title { min-height:0 }
+  .mast nav { flex-wrap:wrap }
+  .mast nav a { font-size:.8rem }
+  .mast .brand { flex-wrap:nowrap; font-size:1.12rem }
+}
+@media screen and (max-width:610px) {
+  :root { --mast-height:94px }
+  .mast { padding:14px 0 9px; gap:9px; min-height:94px }
+  .mast .brand svg { width:29px; height:29px }
+  .mast nav { width:100%; justify-content:space-between; font-size:.86rem; gap:4px }
+  .mast nav a { padding:6px 0 }
+}
+@media screen and (max-width:520px) {
+  .lab-opening h1 { font-size:clamp(1.92rem,9.2vw,2.7rem) }
+  .opening-copy .kicker { letter-spacing:.075em }
+}
+@media screen and (max-width:420px) {
+  :root { --mast-height:85px }
+  .mast { min-height:85px }
+  .mast .brand svg,body.catalogue .brand svg { display:none }
+  .mast .brand,body.catalogue .brand { font-size:1.07rem; gap:6px }
+  .mast .brand span,.catalogue .brand span { padding-left:6px }
+  .mast nav { font-size:.8rem; gap:5px }
+}
+@media screen and (max-height:420px) {
+  :root { --index-top:6px }
+  .rail { max-height:calc(100dvh - 10px) }
+  .rail a { min-height:34px; padding-block:4px }
+  .rail button { min-height:31px }
+}
+/* Paper and Indigo. Only the opening instrument changes palette. */
+@media screen {
+  :root { --opening-gap:16px; --opening-line:46px }
+  .rail a:first-of-type { min-height:var(--opening-line); padding-block:2px }
+  main > section[id]:has(> .lab-opening) { margin-top:0; padding-top:var(--opening-gap) !important }
+  main .lab-opening { padding-top:0; margin-top:0; align-items:start }
+  .lab-opening .opening-copy { padding-block:0; margin-block:0 }
+  .lab-opening .opening-copy > .kicker {
+    margin:0 0 4px; min-height:var(--opening-line); align-content:center; font:700 .77rem/20px var(--sans);
+    letter-spacing:.085em; text-transform:uppercase; max-width:none
+  }
+  .lab-opening .opening-copy > h1 { margin-top:0; text-box:trim-start cap alphabetic }
+  .lab-opening .first-instrument {
+    --instrument:#f6f4fc; --edge:#55369e; --ink:#231f36; --mute:#5b556e;
+    --blue:#55369e; --plum:#8a365c; --rule:#c6bcdc;
+    --lab-soft:#e5def8; --lab-rose:#f8e8ef;
+    background:var(--instrument); color:var(--ink); border-top:4px solid var(--edge);
+    color-scheme:light; box-shadow:inset 0 0 0 1px #ded8ec; min-width:0
+  }
+  .lab-opening .first-instrument :is(.caption,.cap,.strap,.eyebrow,output,strong) { color:var(--edge) }
+  .lab-opening .first-instrument :is(label,.cap small,.cap span:last-child,.hint,.tiny) { color:var(--mute) }
+  .lab-opening .first-instrument :is(p,#answer,.strap) { color:var(--ink); border-color:var(--rule) }
+  .lab-opening .first-instrument :is(.warning,.error) { color:var(--plum) }
+  .lab-opening .first-instrument input { accent-color:var(--edge) }
+  .lab-opening .first-instrument :is(button,select,option) {
+    background:#ffffff; color:#38304f; border-color:#c6bcdc
+  }
+  .lab-opening .first-instrument button:enabled:hover { background:#eae5f8; color:#38304f; border-color:var(--edge) }
+  .lab-opening .first-instrument button[aria-pressed=true],
+  .lab-opening .first-instrument button:enabled:active { background:var(--edge); color:#ffffff; border-color:var(--edge) }
+  .lab-opening .first-instrument :focus-visible { outline:2px solid var(--edge); outline-offset:2px }
+  .lab-opening .first-instrument ::selection { background:#d7ccf5; color:var(--ink) }
+}
+@media screen and (min-width:1111px) {
+  /* The single full-width eyebrow precedes two top-aligned columns.
+     Extra height from a tall figure stays below the copy. */
+
+  main .lab-opening { row-gap:0; grid-template-rows:repeat(9,max-content) 1fr }
+  .lab-opening .opening-copy { display:contents }
+  .lab-opening .opening-copy > * { grid-column:1 }
+  .lab-opening .opening-copy > .kicker { grid-column:1/-1; grid-row:1 }
+  .lab-opening .opening-copy > h1 { grid-row:2 }
+  .lab-opening .first-instrument { grid-column:2; grid-row:2/11; align-self:start; margin-block:0 }
+  @supports not (text-box:trim-start cap alphabetic) {
+    .lab-opening .opening-copy > h1 { margin-top:-.18em }
+  }
+}
+
+@media screen and (max-width:760px) {
+  :root { --opening-gap:7px; --opening-line:44px }
+  body:has(.rail .labels:not([hidden])) { --opening-gap:49px }
+}
+@media screen and (max-width:490px) {
+  .lab-opening .opening-copy > .kicker { font-size:.7rem; line-height:14px; letter-spacing:.045em }
+}
+@media screen and (max-width:315px) {
+  :root { --opening-line:56px }
+}
+/* Pages adds an Article link. Keep the masthead height stable offline too. */
+@media screen and (min-width:611px) and (max-width:1050px) {
+  .mast:has(nav a:nth-child(4)) nav { gap:8px; font-size:.81rem }
+  .mast:has(nav a:nth-child(4)) nav span { display:none }
+}
+@media screen and (min-width:611px) and (max-width:675px) {
+  .mast:has(nav a:nth-child(4)) .brand svg { display:none }
+  .mast:has(nav a:nth-child(4)) { min-height:76px }
+}
+@media screen and (max-width:380px) {
+  :root:has(.mast nav a:nth-child(4)) { --mast-height:126px }
+  .mast:has(nav a:nth-child(4)) { min-height:126px }
+  .mast nav:has(a:nth-child(4)) { display:grid; grid-template-columns:1fr 1fr; gap:0 8px }
+  .mast nav:has(a:nth-child(4)) a:nth-child(even) { text-align:right }
+}
+/* Paper and Indigo throughout the experiments and their live controls. */
+@media screen {
+  ::selection{color:#231f36;background:#ded4f7}
+  :focus-visible{outline-color:#55369e}
+  /* Align the controls in each wrapped row, leaving labels above the fields. */
+  main.frame :is(button, select, input:not([type]), input[type=text], input[type=number]) {
+    box-sizing:border-box;
+    min-height:44px;
+  }
+  main.frame select:not([multiple],[size]) {
+    height:44px;
+    padding-block:0;
+  }
+  :where(main .presets) {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  main .live:has(> label > :is(select, input)):has(> button) {
+    align-items:flex-end;
+  }
+  input,select,button,progress{accent-color:#55369e}
+  input[type=range]{accent-color:#55369e;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{accent-color:#55369e}
+  input[type=range]::-moz-range-thumb{background:#55369e;border:2px solid white;box-shadow:0 0 0 1px #55369e}
+  input[type=range]::-moz-range-progress{background:#55369e}
+  input[type=range]::-moz-range-track{background:#ded8ec}
+  .mast .brand span,.rail-title,.rail a span,.kicker,main output,.adjust label output,main label output,.sliderbox output{color:#55369e}
+  .rail a[aria-current]{background:#eee9fb;color:#452a8b;border-color:#55369e}
+  .rail a:hover{color:#452a8b;background:#f4f1fc}
+  .rail .reset,main button,main select,main input:is([type=text],[type=number],:not([type])){background-color:white;color:#43277d;border-color:#a596c9}
+  main select{border:1px solid #a596c9}
+  .rail button:enabled:hover,main button:enabled:hover{background:#eee8fc;color:#38216d;border-color:#55369e}
+  main button:is([aria-pressed=true],[aria-selected=true],.active,.selected),main button:is([aria-pressed=true],[aria-selected=true]):enabled:hover,main button:enabled:active{background:#55369e;color:white;border-color:#55369e}
+  main .note{background:#f1eefb;border-color:#6243ab;color:#231f36}
+  main .note strong,main .note b{color:#3d286d}
+  main .adjust label,main .sliderbox label{color:#302647}
+  main a, .mast nav a{color:#55369e}
+  main a:hover, .mast nav a:hover{color:#37196f}
+  main table :is(th,td){border-color:#d9d3e6}
+  main :is(.error,.warning,.warn){color:#8a365c}
+}
+@media (forced-colors:active) {
+  .rail [aria-current],button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-3px }
+}
+@media print { .rail { display:none!important } }
+
+/* Splitting and Observation keeps the mark beside the full series name. */
+.mast .brand b { font-weight:inherit }
+.mast .brand svg { flex:none }
+@media screen and (max-width:1000px) {
+  .mast .brand { font-size:1.22rem; gap:8px }
+  .mast nav { gap:12px }
+}
+@media screen and (max-width:830px) {
+  .mast .brand { font-size:1.1rem; gap:7px }
+  .mast .brand span { padding-left:8px }
+}
+@media screen and (max-width:610px) {
+  .mast nav { gap:4px }
+}
+@media screen and (max-width:425px) {
+  :root { --mast-height:106px }
+  .mast { min-height:106px }
+  .mast .brand { font-size:clamp(.96rem,5.5vw,1.175rem) }
+}
+/* On Pages, the fourth link takes a second row on narrow phones. */
+@media screen and (max-width:380px) {
+  :root:has(.mast nav a:nth-child(4)) { --mast-height:136px }
+  .mast:has(nav a:nth-child(4)) { min-height:136px }
+}
+@media screen and (min-width:611px) {
+  .mast { min-height:76px }
+}
+/* Stack the subtitle where the index leaves too little room for one line. */
+@media screen and (max-width:425px),
+       screen and (min-width:611px) and (max-width:700px),
+       screen and (min-width:761px) and (max-width:830px) {
+  .mast .brand {
+    display:grid; grid-template-columns:auto 1fr; gap:1px 7px; line-height:1.1
+  }
+  .mast .brand svg, .mast:has(nav a:nth-child(4)) .brand svg {
+    display:block; grid-row:1 / 3; width:32px; height:32px
+  }
+  .mast .brand span { padding:0; border:0; font-size:.92rem; letter-spacing:normal }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg xmlns="http://www.w3.org/2000/svg" width="39" height="39" viewBox="0 0 40 40" aria-hidden="true" fill="none"><path d="M33.6 9.8a17 17 0 1 0 0 20.4M3 20h4c9 0 10-10.2 21-10.2h5.6M7 20c9 0 10 10.2 21 10.2h5.6" stroke="#55369e" stroke-width="2.25" stroke-linecap="round"/><circle cx="24" cy="20" r="4.25" fill="#55369e"/><g fill="#8a365c"><circle cx="33.6" cy="9.8" r="3.35"/><circle cx="33.6" cy="30.2" r="3.35"/></g></svg><b>Splitting and Observation</b> <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="third-input-companion.pdf">Companion <span>PDF</span></a>
+   <a href="third-input.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Repair"><span aria-hidden="true">01</span><b>Repair</b></a>
+ <a href="#calculation" title="Strips"><span aria-hidden="true">02</span><b>Strips</b></a>
+ <a href="#limits" title="At eight"><span aria-hidden="true">03</span><b>At eight</b></a>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">01 · The two-card test</p>
+   <h1 id="title">Seven matches for a matrix that does not belong</h1>
+   <p class="standfirst">Two cards go in together. You may change the machine after you see them. Can you give both right answers using only permitted rules?</p>
+   <p class="guide-note">A card is a column, read from top to bottom. Keep remainders after division by four. Try the cards 110 and 011. Each selects two columns. Predict what happens if you add 202 to every column.</p>
+   <div class="paths-in"><a href="#calculation">Build a rule</a><a href="#limits">Compare two lists</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Repair a matrix">
+   <p class="cap">Two answers at once</p>
+   <div class="live">
+    <label>Target <select id="target"><option value="320">Original</option><option value="1">Corner</option><option value="0">Zero</option></select></label>
+    <label>Mask <select id="mask"></select></label>
+    <label>Add <select id="repair"></select></label>
+   </div>
+   <div id="matrix" class="matrix">
+    <div>Proposed<b>002</b><b>000</b><b>002</b></div>
+    <div>Change<b>202</b><b>202</b><b>202</b></div>
+    <div>Trial<b>200</b><b>202</b><b>200</b></div>
+   </div>
+   <p class="hint">Each three-digit group is one column. The mask selects which columns change.</p>
+   <p id="answer" aria-live="polite">Cards 110 and 011 both give 002 before and after the change. The strips B, D, E permit this trial. Card 001 gives 200 instead of 002.</p>
+   <div class="live"><button id="solve">Find a repair</button><button id="rotate">Next mask</button><button id="reset">Reset lab</button></div>
+  </div>
+ </div>
+ <details><summary>Why seven masks cover all pairs</summary>
+ <p>A mask is a row of three binary digits. It must select an even number of active positions on each card. Two equations on three digits always admit a nonzero solution. There are seven nonzero rows to try. A correction doubled on each selected column is then invisible modulo four.</p>
+ <p>For mask 111 try adding 202 to each column. Card 110 gets 404 extra, which reduces to 000. So does 011. The proposed matrix still fails the three-card test. See the <a href="third-input-companion.pdf#page=2">seven repairs</a> or the <a href="third-input.pdf#page=3">proof over the integers</a>.</p>
+ </details>
+</section>
+<section id="calculation" tabindex="-1">
+ <p class="kicker">02 · The permission check</p>
+ <h2>Build a rule from five strips</h2>
+ <p>Toggle strips to add their rows. Two ones cancel. Double what remains, then read down the three columns. This builds the even rules. The other permitted rules have odd diagonal entries and cannot reproduce three even columns.</p>
+ <div class="live" id="strips" role="group" aria-label="Choose binary strips"></div>
+ <div class="live"><button id="copy">Copy current repair</button><button id="clear">Clear strips</button></div>
+ <p id="built" class="receipt" aria-live="polite">B, D, E give rows 111, 000, 010. Doubling gives columns 200, 202, 200. The two cards agree. A third card exposes the change.</p>
+ <p>The machine proposed in the opening has undoubled rows 000, 000, 101. Sum positions 11, 21, 31, 12, 22 and 23 in binary. Every strip gives zero. The proposal gives one. That is why no subset can match all three columns.</p>
+ <p>Switch to Corner and mask 010. No permitted correction works. Adding the four visible corner digits before doubling always gives even parity for the strips. The new target has a single corner mark. Zero makes a useful control because it belongs to the list already.</p>
+ <h3>Check every plane</h3>
+ <div class="scroll"><table>
+  <thead><tr><th>Mask</th><th>Cards</th><th>Repairs</th><th>One choice</th></tr></thead>
+  <tbody id="rows"><tr><td>100</td><td>010, 001</td><td>1</td><td>C, D, E</td></tr><tr><td>010</td><td>100, 001</td><td>1</td><td>A, C</td></tr><tr><td>110</td><td>110, 001</td><td>1</td><td>D, E</td></tr><tr><td>001</td><td>100, 010</td><td>1</td><td>A, B, E</td></tr><tr><td>101</td><td>010, 101</td><td>4</td><td>None</td></tr><tr><td>011</td><td>100, 011</td><td>1</td><td>D</td></tr><tr><td>111</td><td>110, 011</td><td>1</td><td>B, D, E</td></tr></tbody>
+ </table></div>
+ <p id="summary">The original target passes on seven planes and lies outside the list.</p>
+ <details><summary>Paper worksheet and strips</summary>
+ <p>A = 100 010 001 · B = 001 110 001 · C = 110 010 110 · D = 011 011 110 · E = 101 101 101. Each block is a row. For mask 001 change only the third column by 020. The permitted result comes from A, B, E. For 101 change the first and last columns by 002. No strips are needed.</p>
+ </details>
+</section>
+<section id="limits" tabindex="-1">
+ <p class="kicker">03 · One fixed rival</p>
+ <h2>At eight, two lists survive</h2>
+ <p>At four the original 64 actions grow to 128 passing operators. A strict action ring at this mark has size two to an even power. This excludes 128. Ruling out another smaller list requires more work. Among 203,632 rings passing the necessary filters, 168 have larger hulls and no two have the same hull. Inspect the <a href="tests/fixtures/exhaustive.csv">counts by size</a> and the <a href="third-input.pdf#page=9">argument for completeness</a>.</p>
+ <p>At eight use the last digit again. Each list is generated by seven binary strips before multiplication by four and the addition of scalars. Choose a mask. Can either list produce a new pair of answers? Then ask for three coordinate cards together.</p>
+ <div class="live"><label>Plane <select id="eight"></select></label><button id="basis" aria-pressed="false">Use all three cards</button><button id="restart">Reset comparison</button></div>
+ <p id="compare" class="receipt" aria-live="polite">On every plane the two sets of last-digit outputs agree. The first list alone contains the undoubled rows 000, 000, 110. With three cards the sets differ.</p>
+ <p>These counts refer to the last digit before adding common scalars. Each complete ring has 512 images modulo eight. The <a href="third-input.pdf#page=9">printed matrices</a> also separate the integral rings up to isomorphism.</p>
+ <p><a href="third-input-companion.pdf#page=3">Compare entire lists</a> · <a href="src/lean/results.csv">Proof index</a> · <a href="tests/README.md">Reproduce the counts</a></p>
+</section>
+</main>
+<footer class="frame"><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>"use strict";
+const strips = [273,284,211,246,365];
+const eightA = [273,367,192,346,65,313,288];
+const eightB = [273,206,270,253,357,288,260];
+</script>
+<script>"use strict";
+(() => {
+  const $ = id => document.getElementById(id);
+  const range = n => Array.from({length:n},(_,i)=>i);
+  const cards=range(8), masks=cards.slice(1);
+  const bit=(n,i)=>(n>>i)&1;
+  const word=(n,m=1)=>range(3).map(i=>m*bit(n,i)).join("");
+  const rows=n=>range(3).map(i=>word(n>>(i*3)));
+  const cols=n=>range(3).map(i=>range(3).map(j=>2*bit(n,i+3*j)).join(""));
+  const dot=(a,b)=>range(3).reduce((s,i)=>s^(bit(a,i)&bit(b,i)),0);
+  const act=(n,x)=>range(3).map(i=>dot(n>>(i*3),x)).join("");
+  const double=(n,x)=>act(n,x).replaceAll("1","2");
+  const family=gs=>gs.reduce((b,g)=>b.concat(b.map(x=>x^g)),[0]);
+  const names=n=>n===-1?"Unavailable":n===0?"None":range(5).filter(i=>bit(n,i)).map(i=>"ABCDE"[i]).join(", ");
+  const list=family(strips), left=family(eightA), right=family(eightB);
+  const pair=l=>l===7?[3,6]:masks.filter(x=>!dot(l,x)).slice(0,2);
+  const repair=(y,l,v)=>range(3).reduce((t,i)=>t^(bit(v,i)?l<<(3*i):0),y);
+  const repairs=(y,l)=>cards.filter(v=>list.includes(repair(y,l,v)));
+  const text=(k,s)=>$(k).textContent=s;
+  const initial=()=>({target:320,mask:7,repair:5,selection:26,eight:7,triple:false});
+  let state=initial();
+  history.replaceState({experiment:state},"");
+  window.addEventListener("popstate",event=>{
+    if (event.state && event.state.experiment) {
+      state=event.state.experiment;
+      draw(false);
+    }
+  });
+  const draw=(save=true)=>{
+    if (save) history.pushState({experiment:state},"");
+    const {target:y,mask:l,repair:v,selection:n,eight:e,triple}=state;
+    for(const id of ["target","mask","repair","eight"]) $(id).value=String(state[id]);
+    const z=repair(y,l,v), i=list.indexOf(z), p=pair(l);
+    $("matrix").innerHTML=[y,z^y,z].map((m,j)=>"<div>"+["Proposed","Change","Trial"][j]+cols(m).map(x=>"<b>"+x+"</b>").join("")+"</div>").join("");
+    const card=p.map(x=>word(x)+" gives "+double(z,x)).join(" and ");
+    const different=[1,2,4].find(x=>act(y,x)!==act(z,x));
+    const permitted=i===-1?"This trial is outside the allowed list.":(i?"Permitted by "+names(i)+".":"Permitted by the empty choice.");
+    const changed=different?" Card "+word(different)+" gets "+double(z,different)+" instead of "+double(y,different)+".":" All three columns agree.";
+    text("answer",card+" for both matrices. "+permitted+changed+(repairs(y,l).length?"":" No repair works on this plane."));
+    $("solve").disabled=!repairs(y,l).length;
+    $("copy").disabled=i<0;
+    $("strips").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",String(!!bit(n,j))));
+    const a=list[n], ok=p.every(x=>act(y,x)===act(a,x));
+    text("built",names(n)+" · Rows "+rows(a).join(", ")+" · Doubled columns "+cols(a).join(", ")+". "+(ok?"Both cards match.":"At least one card fails.")+(a===y?" The triple matches.":" The triple fails."));
+    const answers=masks.map(m=>repairs(y,m));
+    $("rows").innerHTML=masks.map((m,j)=>{
+      const a=answers[j];
+      return "<tr>"+[word(m),pair(m).map(x=>word(x)).join(", "),a.length,a.length?names(list.indexOf(repair(y,m,a[0]))):"Impossible"].map(t=>"<td>"+t+"</td>").join("")+"</tr>";
+    }).join("");
+    text("summary",rows(y).join(" ")+" passes on "+answers.filter(x=>x.length).length+" of 7 planes. "+(list.includes(y)?"It belongs to the list.":"It lies outside the list."));
+    const test=triple?[1,2,4]:pair(e);
+    const projections=arr=>new Set(arr.map(m=>test.map(x=>act(m,x)).join(" ")));
+    const L=projections(left), R=projections(right), common=[...L].filter(x=>R.has(x)).length;
+    $("basis").setAttribute("aria-pressed",String(triple));
+    text("basis",triple?"Use a pair":"Use all three cards");
+    $("eight").disabled=triple;
+    text("compare","Cards "+test.map(x=>word(x)).join(", ")+" · "+L.size+" outputs on the first list, "+R.size+" on the second, "+common+" in common. "+(L.size===common && common===R.size?"Both sets agree.":"The sets differ. Only the first list contains 000 000 110."));
+  };
+  for (const k of ["mask","repair","eight"]) {
+    for (const m of (k==="repair"?cards:masks)) $(k).add(new Option(word(m,k==="repair"?2:1),String(m)));
+  }
+  for (const k of ["target","mask","repair","eight"]) $(k).onchange=()=>{state[k]=Number($(k).value);draw();};
+  strips.forEach((s,i)=>{
+    const b=document.createElement("button");b.type="button";
+    b.textContent="ABCDE"[i]+"\n"+rows(s).join("\n");
+    b.onclick=()=>{state.selection^=1<<i;draw();};$("strips").append(b);
+  });
+  $("solve").onclick=()=>{state.repair=repairs(state.target,state.mask)[0];draw();};
+  $("rotate").onclick=()=>{state.mask=state.mask%7+1;draw();};
+  $("copy").onclick=()=>{state.selection=list.indexOf(repair(state.target,state.mask,state.repair));draw();};
+  $("clear").onclick=()=>{state.selection=0;draw();};
+  $("basis").onclick=()=>{state.triple=!state.triple;draw();};
+  $("restart").onclick=()=>{state.eight=7;state.triple=false;draw();};
+  $("reset").onclick=()=>{state=initial();draw();};
+  draw(false);
+  document.documentElement.classList.add("ready");
+})();
+"use strict";
+(() => {
+  const nav = document.querySelector(".rail");
+  const links = [...nav.querySelectorAll("a")];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  if (!sections.every(Boolean)) throw Error("Missing reading destination");
+  const toggle = nav.querySelector(".labels") || nav.querySelector("button");
+  const mast = document.querySelector("header .mast, body.catalogue > header");
+  if (mast) {
+    function align() {
+      const height = mast.getBoundingClientRect().height;
+      if (height > 0) document.documentElement.style.setProperty("--mast-height", height + "px");
+    }
+    new ResizeObserver(align).observe(mast);
+    align();
+  }
+  toggle.hidden = false;
+  function expand(isOpen) {
+    nav.classList.toggle("expanded", isOpen);
+    toggle.setAttribute("aria-expanded", isOpen);
+    toggle.textContent = isOpen ? "Close" : "Labels";
+  }
+  toggle.onclick = () => expand(!nav.classList.contains("expanded"));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("expanded")) {
+      expand(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!nav.contains(event.target)) expand(false);
+  });
+  for (const link of links) link.addEventListener("click", () => expand(false));
+  nav.addEventListener("focusout", event => {
+    if (!nav.contains(event.relatedTarget)) expand(false);
+  });
+  let current = -1;
+  function mark() {
+    const readingLine = Math.min(140, innerHeight * 0.2);
+    const requested = sections.findIndex(node => "#" + node.id === location.hash);
+    const bounds = sections.map(node => node.getBoundingClientRect());
+    let index = Math.max(0, bounds.findLastIndex(rect => rect.top <= readingLine));
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      const target = bounds[requested];
+      index = target && target.top >= -1 && target.top < innerHeight ? requested : sections.length - 1;
+    }
+    if (index !== current && !nav.contains(document.activeElement)) {
+      const item = links[index], panel = nav.getBoundingClientRect(), box = item.getBoundingClientRect();
+      const inset = toggle.getBoundingClientRect().height ? toggle.getBoundingClientRect().height + 8 : 0;
+      if (index === 0) nav.scrollTop = 0;
+      else if (box.bottom > panel.bottom) nav.scrollTop += box.bottom - panel.bottom + 5;
+      else if (box.top < panel.top + inset) nav.scrollTop += box.top - panel.top - inset - 5;
+    }
+    current = index;
+    links.forEach((link, i) => {
+      if (index === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  for (const event of ["scroll", "resize", "pageshow", "hashchange"]) window.addEventListener(event, mark, {passive:true});
+  document.addEventListener("toggle", mark, true);
+  new ResizeObserver(mark).observe(document.querySelector("main"));
+  mark();
+})();
+</script>
+</body>
+</html>

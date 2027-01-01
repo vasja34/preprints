@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src SCRIPT_HASHES; style-src STYLE_HASH; base-uri 'none'; form-action 'none'">
+<meta name="author" content="Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max">
+<title>Four Witnesses and a Missing Symmetry · Reader Lab</title>
+<style>READER_CSS</style>
+</head>
+<body>
+<a class="skip" href="#question">Skip to the question</a>
+<header>
+ <div class="mast frame">
+  <a class="brand" href="#question"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="20" cy="20" r="17" stroke="#55369e"/><ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-35 20 20)" stroke="#8a365c"/><path d="M20 3v34" stroke="#55369e"/></g><circle cx="34" cy="10" r="3.4" fill="#8a365c"/></svg>Absolute Shtuka <span>Reader Lab</span></a>
+  <nav aria-label="Reading"><a href="octahedral-orbits-companion.pdf">Companion <span>PDF</span></a>
+   <a href="octahedral-orbits.pdf">Research <span>PDF</span></a>
+   <a href="README.md">Reproduce</a></nav>
+ </div>
+</header>
+<nav class="rail" aria-label="On this page">
+ <p class="rail-title">On this page</p>
+ <button type="button" class="labels" aria-expanded="false" aria-label="Show or hide section names" hidden>Labels</button>
+ <a href="#question" title="Four cards"><span aria-hidden="true">01</span><b>Four cards</b></a>
+ <a href="#filter" title="Last candidate"><span aria-hidden="true">02</span><b>Last candidate</b></a>
+ <a href="#prime" title="Change prime"><span aria-hidden="true">03</span><b>Change prime</b></a>
+ <a href="#joint" title="Joint requests"><span aria-hidden="true">04</span><b>Joint requests</b></a>
+ <a href="#geometry" title="Missing coordinate"><span aria-hidden="true">05</span><b>Missing coordinate</b></a>
+ <a href="#proof" title="Proof and limits"><span aria-hidden="true">06</span><b>Proof and limits</b></a>
+</nav>
+<main class="frame">
+<section id="question" tabindex="-1" aria-labelledby="title">
+ <div class="lab-opening">
+  <div class="opening-copy">
+   <p class="kicker">One motion · Four requests</p>
+   <h1 id="title">Can you trust all four witnesses?</h1>
+   <p class="standfirst">Lay out four cards. Each asks you to move one point to a target. Hide any card and someone can show you a single motion that works on the other three. Could everyone be right even if the four cards together are impossible?</p>
+   <p class="guide-note">Pick a card to hide. A row wins if it has a tick in every visible column. Predict which row wins when you hide card 2. Then show all four. Is the search over?</p>
+   <div class="paths-in"><a href="#filter">Check every candidate</a><a href="#prime">Try another prime</a></div>
+  </div>
+  <div class="first-instrument" role="group" aria-label="Card experiment for prime 13">
+   <p class="cap">Which card is hidden?</p>
+   <div class="live" id="cards"><button data-card="1">1</button><button data-card="2">2</button><button data-card="3">3</button><button data-card="4">4</button><button data-card="0">Show all</button></div>
+   <table id="matches"><caption>At 13 · ✓ meets the request, × misses it</caption><thead><tr><th>Motion</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+   <tbody><tr><th scope="row">1</th><td>×</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><th scope="row">a</th><td>✓</td><td>×</td><td>✓</td><td>✓</td></tr><tr><th scope="row">b</th><td>✓</td><td>✓</td><td>×</td><td>✓</td></tr><tr><th scope="row">c</th><td>✓</td><td>✓</td><td>✓</td><td>×</td></tr></tbody></table>
+   <p id="answer" aria-live="polite">Each row misses just its own card. Hiding 2 lets a win. Another motion could still be missing from our table.</p>
+   <div class="live"><button id="reset">Reset all</button></div>
+  </div>
+ </div>
+</section>
+<section id="filter" tabindex="-1">
+ <p class="kicker">The fixed example · prime 13</p>
+ <h2>Who else could do the job?</h2>
+ <p>Imagine an unmarked cube. Choose its upper face in six ways and its front in four. Those 6 × 4 = 24 rotations model the motions that keep one chosen point fixed. Card 4 asks for exactly that. Call the fixed point H. The other starting points are tH, uH and vH, named after motions that carry H to them.</p>
+ <figure tabindex="0" aria-label="Illustration, scroll sideways on small screens"><svg xmlns="http://www.w3.org/2000/svg" width="850" height="262" viewBox="0 0 850 262" role="img" aria-labelledby="witnesses-title witnesses-desc">
+<title id="witnesses-title">Local matches and the global search at 13</title><desc id="witnesses-desc">Each row misses a different position. The pool of all candidates shrinks from 24 to 4 to 1 to 0.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="16" y="27" text-anchor="start" fill="#55369E" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700">A   Four deletion witnesses</text>
+<text x="427" y="27" text-anchor="start" fill="#55369E" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700">B   All possible matches</text>
+<path d="M394 10 L394 249" stroke="#C6BCDC" stroke-width="1.6" stroke-dasharray="none" fill="none"/>
+<text x="114" y="63" text-anchor="middle" fill="#605678" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700">1</text>
+<text x="45" y="98" text-anchor="middle" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700">1</text>
+<rect x="87" y="73" width="54" height="36" rx="6" fill="#F7E8F2"/>
+<path d="M107 84 L121 98" stroke="#8A365C" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<path d="M107 98 L121 84" stroke="#8A365C" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<rect x="154" y="73" width="54" height="36" rx="6" fill="#EAE5FA"/>
+<circle cx="181" cy="91" r="7" fill="#55369E"/>
+<rect x="221" y="73" width="54" height="36" rx="6" fill="#EAE5FA"/>
+<circle cx="248" cy="91" r="7" fill="#55369E"/>
+<rect x="288" y="73" width="54" height="36" rx="6" fill="#EAE5FA"/>
+<circle cx="315" cy="91" r="7" fill="#55369E"/>
+<text x="181" y="63" text-anchor="middle" fill="#605678" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700">2</text>
+<text x="45" y="141" text-anchor="middle" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700">a</text>
+<rect x="87" y="116" width="54" height="36" rx="6" fill="#EAE5FA"/>
+<circle cx="114" cy="134" r="7" fill="#55369E"/>
+<rect x="154" y="116" width="54" height="36" rx="6" fill="#F7E8F2"/>
+<path d="M174 127 L188 141" stroke="#8A365C" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<path d="M174 141 L188 127" stroke="#8A365C" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<rect x="221" y="116" width="54" height="36" rx="6" fill="#EAE5FA"/>
+<circle cx="248" cy="134" r="7" fill="#55369E"/>
+<rect x="288" y="116" width="54" height="36" rx="6" fill="#EAE5FA"/>
+<circle cx="315" cy="134" r="7" fill="#55369E"/>
+<text x="248" y="63" text-anchor="middle" fill="#605678" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700">3</text>
+<text x="45" y="184" text-anchor="middle" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700">b</text>
+<rect x="87" y="159" width="54" height="36" rx="6" fill="#EAE5FA"/>
+<circle cx="114" cy="177" r="7" fill="#55369E"/>
+<rect x="154" y="159" width="54" height="36" rx="6" fill="#EAE5FA"/>
+<circle cx="181" cy="177" r="7" fill="#55369E"/>
+<rect x="221" y="159" width="54" height="36" rx="6" fill="#F7E8F2"/>
+<path d="M241 170 L255 184" stroke="#8A365C" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<path d="M241 184 L255 170" stroke="#8A365C" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<rect x="288" y="159" width="54" height="36" rx="6" fill="#EAE5FA"/>
+<circle cx="315" cy="177" r="7" fill="#55369E"/>
+<text x="315" y="63" text-anchor="middle" fill="#605678" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700">4</text>
+<text x="45" y="227" text-anchor="middle" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700">c</text>
+<rect x="87" y="202" width="54" height="36" rx="6" fill="#EAE5FA"/>
+<circle cx="114" cy="220" r="7" fill="#55369E"/>
+<rect x="154" y="202" width="54" height="36" rx="6" fill="#EAE5FA"/>
+<circle cx="181" cy="220" r="7" fill="#55369E"/>
+<rect x="221" y="202" width="54" height="36" rx="6" fill="#EAE5FA"/>
+<circle cx="248" cy="220" r="7" fill="#55369E"/>
+<rect x="288" y="202" width="54" height="36" rx="6" fill="#F7E8F2"/>
+<path d="M308 213 L322 227" stroke="#8A365C" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<path d="M308 227 L322 213" stroke="#8A365C" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<text x="427" y="79" text-anchor="start" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">Fix H</text>
+<circle cx="602" cy="66" r="5" fill="#55369E"/>
+<circle cx="616" cy="66" r="5" fill="#55369E"/>
+<circle cx="630" cy="66" r="5" fill="#55369E"/>
+<circle cx="644" cy="66" r="5" fill="#55369E"/>
+<circle cx="658" cy="66" r="5" fill="#55369E"/>
+<circle cx="672" cy="66" r="5" fill="#55369E"/>
+<circle cx="686" cy="66" r="5" fill="#55369E"/>
+<circle cx="700" cy="66" r="5" fill="#55369E"/>
+<circle cx="714" cy="66" r="5" fill="#55369E"/>
+<circle cx="728" cy="66" r="5" fill="#55369E"/>
+<circle cx="742" cy="66" r="5" fill="#55369E"/>
+<circle cx="756" cy="66" r="5" fill="#55369E"/>
+<circle cx="602" cy="80" r="5" fill="#55369E"/>
+<circle cx="616" cy="80" r="5" fill="#55369E"/>
+<circle cx="630" cy="80" r="5" fill="#55369E"/>
+<circle cx="644" cy="80" r="5" fill="#55369E"/>
+<circle cx="658" cy="80" r="5" fill="#55369E"/>
+<circle cx="672" cy="80" r="5" fill="#55369E"/>
+<circle cx="686" cy="80" r="5" fill="#55369E"/>
+<circle cx="700" cy="80" r="5" fill="#55369E"/>
+<circle cx="714" cy="80" r="5" fill="#55369E"/>
+<circle cx="728" cy="80" r="5" fill="#55369E"/>
+<circle cx="742" cy="80" r="5" fill="#55369E"/>
+<circle cx="756" cy="80" r="5" fill="#55369E"/>
+<text x="811" y="80" text-anchor="middle" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700">24</text>
+<text x="427" y="128" text-anchor="start" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">Also fix tH</text>
+<circle cx="602" cy="122" r="5" fill="#55369E"/>
+<circle cx="616" cy="122" r="5" fill="#55369E"/>
+<circle cx="630" cy="122" r="5" fill="#55369E"/>
+<circle cx="644" cy="122" r="5" fill="#55369E"/>
+<text x="811" y="129" text-anchor="middle" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700">4</text>
+<text x="427" y="177" text-anchor="start" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">Also fix uH</text>
+<circle cx="602" cy="171" r="5" fill="#55369E"/>
+<text x="811" y="178" text-anchor="middle" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700">1</text>
+<text x="427" y="226" text-anchor="start" fill="#8A365C" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">Send vH to avH</text>
+<path d="M598 220 L759 220" stroke="#8A365C" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+<text x="811" y="227" text-anchor="middle" fill="#8A365C" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700">0</text>
+</svg>
+</figure>
+ <p>Read the right side from card 4 back to card 1. Keeping the next point fixed leaves four motions. Keeping one more fixed leaves only the identity, the motion that changes nothing. Card 1 requires a change. Nobody can do the job.</p>
+ <p>The four counts come from testing positions in a particular example. The drawing on the left alone cannot give these counts. The <a href="octahedral-orbits-companion.pdf#page=4">worked multiplication</a> checks why the identity fails, and the <a href="src/python/reference.py">short calculation</a> tries every candidate.</p>
+</section>
+<section id="prime" tabindex="-1">
+ <p class="kicker">A prediction you can check</p>
+ <h2>Will the same trick work at 173?</h2>
+ <p>The prime p sets the arithmetic of the motions. Divide each square by p and keep its remainder. Which of 3, 5 and −7 occur? At 13, −7 means 6. Try squaring just 0 through 6. The other inputs give the same answers in reverse order.</p>
+ <figure tabindex="0" aria-label="Illustration, scroll sideways on small screens"><svg xmlns="http://www.w3.org/2000/svg" width="850" height="208" viewBox="0 0 850 208" role="img" aria-labelledby="squares-title squares-desc">
+<title id="squares-title">Squaring modulo 13</title><desc id="squares-desc">Input 4 squares to remainder 3. The targets 5 and 6 are absent. The second half of the inputs repeats these squares.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="18" y="26" text-anchor="start" fill="#55369E" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700">Square the inputs</text>
+<text x="828" y="26" text-anchor="end" fill="#605678" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400">13 − x gives the same remainder</text>
+<text x="18" y="72" text-anchor="start" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">Input x</text>
+<text x="18" y="121" text-anchor="start" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">Square</text>
+<text x="18" y="170" text-anchor="start" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">Remainder</text>
+<text x="195" y="72" text-anchor="middle" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400">0</text>
+<text x="195" y="121" text-anchor="middle" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400">0</text>
+<text x="195" y="170" text-anchor="middle" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700">0</text>
+<text x="291" y="72" text-anchor="middle" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400">1</text>
+<text x="291" y="121" text-anchor="middle" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400">1</text>
+<text x="291" y="170" text-anchor="middle" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700">1</text>
+<text x="387" y="72" text-anchor="middle" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400">2</text>
+<text x="387" y="121" text-anchor="middle" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400">4</text>
+<text x="387" y="170" text-anchor="middle" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700">4</text>
+<text x="483" y="72" text-anchor="middle" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400">3</text>
+<text x="483" y="121" text-anchor="middle" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400">9</text>
+<text x="483" y="170" text-anchor="middle" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700">9</text>
+<rect x="538" y="44" width="82" height="144" rx="6" fill="#EAE5FA"/>
+<text x="579" y="72" text-anchor="middle" fill="#55369E" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700">4</text>
+<text x="579" y="121" text-anchor="middle" fill="#55369E" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700">16</text>
+<text x="579" y="170" text-anchor="middle" fill="#55369E" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700">3</text>
+<text x="675" y="72" text-anchor="middle" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400">5</text>
+<text x="675" y="121" text-anchor="middle" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400">25</text>
+<text x="675" y="170" text-anchor="middle" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700">12</text>
+<text x="771" y="72" text-anchor="middle" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400">6</text>
+<text x="771" y="121" text-anchor="middle" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400">36</text>
+<text x="771" y="170" text-anchor="middle" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700">10</text>
+<path d="M16 134 L833 134" stroke="#C6BCDC" stroke-width="1.4" stroke-dasharray="none" fill="none"/>
+<path d="M548 187 L611 187" stroke="#55369E" stroke-width="4" stroke-dasharray="none" fill="none"/>
+</svg>
+</figure>
+ <p>At 13, 4² = 16 leaves 3. A single hit gives an example requiring four positions. If all three numbers are missing, three positions always suffice. This rule applies to primes above seven with remainder 3 or 5 on division by eight.</p>
+ <div class="work">
+ <p class="cap">Choose a prime</p>
+ <p>Predict three or four before checking. Try 43 to see what the last test adds. Try 11 to compare the three roots, then 187 to test the input rule. For each root shown, the calculator checks the four deletion matches and filters all 24 candidates using the <a href="octahedral-orbits.pdf#page=9">verified constructions</a>.</p>
+ <div class="live"><label for="value">p</label><input type="text" inputmode="numeric" id="value" size="9" maxlength="12" value="13" aria-describedby="range"><button id="check">Check</button><button id="again">Reset all</button></div>
+ <p id="range">This calculator accepts integers from 8 through 1,000,000. The theorem has no upper limit. The card table stays at 13. The calculator uses your prime.</p>
+ <div id="samples" class="live"><button data-prime="13">13</button><button data-prime="173">173</button><button data-prime="19">19</button><button data-prime="43">43</button><button data-prime="11">11</button><button data-prime="283">283</button><button data-prime="187">187</button></div>
+ <div id="result" role="status" aria-live="polite"><p>At 173 the remainders modulo 12, 5 and 7 are 5, 3 and 5. All three pass the absence tests below. Triples suffice.</p></div>
+ </div>
+ <h3>A shortcut for pencil and paper</h3>
+ <p>Divide p by 12, 5 and 7. The remainders for a missing 3 must be 5 or 7 modulo 12. For a missing 5 look for 2 or 3 modulo 5. For a missing −7 look for 3, 5 or 6 modulo 7. The calculator checks this shortcut against direct squaring.</p>
+ <p>At 43 you get 7, 3 and 1. Only the last test fails, with 6² = 36 ≡ −7. At 173 you get 5, 3 and 5, so all three numbers are missing. At 283 the number 7 occurs (63² leaves 7) but −7 does not. Dropping that minus sign changes the prediction. Finally, 187 passes the remainder tests but equals 11 × 17.</p>
+</section>
+<section id="joint" tabindex="-1">
+ <h2>Why one witness matters</h2>
+ <p>Take five numbered counters. Ask that counters 1 through 4 stay put. If you hide card 2, swapping counters 2 and 5 works. The other three swaps work in just the same way when you hide their cards. Every row of the opening table is reproduced. Yet leaving all five counters alone meets every request. To rule out a fifth solution in our example we test all 24 candidates.</p>
+ <p>Suppose a long list passes every triple but fails as a whole. Remove cards while the remainder is still impossible. At least four are left. Choose four. For each one find a motion meeting every remaining request except that one. Each column now has three ticks. There may be more cards outside the four. Working with four motions makes the next calculation possible even if the list is very long.</p>
+ <p>The four selected motions must be different. A repeated motion would work on every request. More generally, if one motion can always realize everything that any three of four motions agree on, the long list cannot fail. See the <a href="octahedral-orbits.pdf#page=3">transfer theorem</a>.</p>
+</section>
+<section id="geometry" tabindex="-1">
+ <h2>Where could a fourth motion hide?</h2>
+ <p>If g takes rH to uH, then u⁻¹gr belongs to H. Use the same change of coordinates for all four motions. It puts three of them inside the set of 24. The dissenter must stay outside. Think of distances to three non-collinear landmarks on a table. They determine a shadow and the square of a height. The two possible heights explain why checking only one sign would be risky.</p>
+ <figure tabindex="0" aria-label="Illustration, scroll sideways on small screens"><svg xmlns="http://www.w3.org/2000/svg" width="850" height="253" viewBox="0 0 850 253" role="img" aria-labelledby="geometry-title geometry-desc">
+<title id="geometry-title">What two dot products leave open</title><desc id="geometry-desc">Schematic Euclidean section. The in-plane part is fixed. Opposite choices of the last coordinate have equal squares.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M20 167 L259 167 L370 85 L131 85 Z" fill="#EAE5FA" stroke="#605678" stroke-width="1.4"/>
+<path d="M71 151 L222 125" stroke="#55369E" stroke-width="3" stroke-dasharray="none" fill="none"/>
+<path d="M222 34 L222 216" stroke="#8A365C" stroke-width="2.8" stroke-dasharray="7 4" fill="none"/>
+<path d="M71 151 L222 34" stroke="#55369E" stroke-width="2.3" stroke-dasharray="none" fill="none"/>
+<path d="M71 151 L222 216" stroke="#55369E" stroke-width="2.3" stroke-dasharray="none" fill="none"/>
+<circle cx="71" cy="151" r="4" fill="#202737"/>
+<circle cx="222" cy="125" r="5" fill="#55369E"/>
+<circle cx="222" cy="34" r="6" fill="#8A365C"/>
+<circle cx="222" cy="216" r="6" fill="#8A365C"/>
+<text x="246" y="40" text-anchor="start" fill="#8A365C" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700">+s</text>
+<text x="246" y="224" text-anchor="start" fill="#8A365C" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700">−s</text>
+<text x="234" y="121" text-anchor="start" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">fixed part</text>
+<text x="82" y="189" text-anchor="middle" fill="#605678" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">origin</text>
+<text x="414" y="36" text-anchor="start" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700">Which signs survive?</text>
+<path d="M414 50 L832 50" stroke="#C6BCDC" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<text x="414" y="84" text-anchor="start" fill="#55369E" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700">D = 64</text>
+<text x="523" y="84" text-anchor="start" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400">s = 8 or −8</text>
+<text x="414" y="114" text-anchor="start" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">Both choices return to the 24 lines.</text>
+<text x="414" y="160" text-anchor="start" fill="#8A365C" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700">D = 80</text>
+<text x="523" y="160" text-anchor="start" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400">(s / 4)² = 5</text>
+<text x="414" y="190" text-anchor="start" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">A square root of 5 is required.</text>
+<text x="414" y="221" text-anchor="start" fill="#202737" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">It exists at 19 and is absent at 173.</text>
+</svg>
+</figure>
+ <p>Our coordinates use remainders. There is no up or down, but the missing coordinate still has a prescribed square D. In the illustrated case the two signs at 64 both force the fourth motion back inside the 24. At 80 dividing a root by four would give a root of 5. That works at 19 and fails at 173.</p>
+ <p>The <a href="octahedral-orbits.pdf#page=8">integer calculation</a> checks every permitted pattern. After using the restriction on p just three square tests remain. Existence of a root alone does not check all four cards. Each hit has its own <a href="octahedral-orbits.pdf#page=9">construction</a> excluding every global match.</p>
+</section>
+<section id="proof" tabindex="-1">
+ <h2>What the answer measures</h2>
+ <p>Use invertible two by two matrices over the prime field, identifying scalar multiples. Choose a subgroup H isomorphic to the 24 permutations of four letters. A point tH is the set of motions th for h in H. A motion g takes it to gtH. The same conclusion holds if points are conjugates of H.</p>
+ <p>Two lists are in the same orbit if one motion matches them position by position. Relational complexity is the least test size k starting at two that detects this for every length at least k. Entries may repeat. It counts positions per test. The calculator does not find the matching motion for an arbitrary pair of lists.</p>
+ <p>Hudson proved that three or four positions suffice in this family and conjectured that four are always needed. At 173 triples recognize every orbit on lists of length at least three, even though the action has 215,731 points. Pairs still fail. No conclusion follows here for a different group or a nonprime field.</p>
+ <p><a href="octahedral-orbits.pdf#page=2">Earlier work</a> · <a href="octahedral-orbits.pdf#page=4">Algorithm</a> · <a href="octahedral-orbits.pdf#page=2">Classification</a> · <a href="src/lean/results.csv">Proof index</a> · <a href="tests/README.md">Run the checks</a></p>
+</section>
+</main>
+<footer class="frame"><p><a href="octahedral-orbits.pdf">Three Square Tests Determine Relational Complexity in the Octahedral Actions of PGL₂(p)</a></p><p>Vadim Moldavsky &amp; Codex GPT-6.3 Astra Max · <a href="mailto:vajsa34@gmail.com">vajsa34@gmail.com</a> · <a href="https://orcid.org/0009-0003-6223-4785">ORCID 0009-0003-6223-4785</a> · Codex provided AI assistance.</p></footer>
+<script>READER_DATA</script>
+<script>READER_JS</script>
+</body>
+</html>
