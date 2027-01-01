@@ -47,6 +47,8 @@ On desktop, selecting a paper, companion or dashboard from the archive reuses on
 
 #### Group actions and rings
 
+[Try changing all three columns of a matrix](https://vasja34.github.io/preprints/math-pure/third-input/dashboard.html#question). Two test inputs can give exactly the same answers after the change. A third exposes it. In [the four-card experiment](https://vasja34.github.io/preprints/math-pure/octahedral-orbits/dashboard.html#question), every three requests admit a single motion. Try to satisfy all four at once, then change the prime from 13 to 173.
+
 | Preprint | Primary Subject | PDFs | Reproducibility | Archive |
 |---|---|---|---|---|
 | [Pair Tests Identify Strict Rank-Three Action Rings Modulo Four Yet Admit a Spurious Operator](https://vasja34.github.io/preprints/math-pure/third-input/) | [math.RA](https://vasja34.github.io/preprints/?subject=math.RA#archive "Rings and Algebras")<br>[MSC 16S50](math-pure/third-input/#subject-classification) | [Paper](math-pure/third-input/third-input.pdf) · [Companion](math-pure/third-input/third-input-companion.pdf) | [Project](math-pure/third-input/) · [Lean](math-pure/third-input/src/lean/results.csv) | — |
@@ -132,6 +134,8 @@ The sixth paper asks whether a system admits a quarter turn. [Try choosing one r
 [Can one workshop do both jobs?](https://vasja34.github.io/preprints/math-SO/two-witnesses/dashboard.html#question) Three workshops offer the same possible outputs after one stamp. For every test that one stamp passes in the first workshop, at least one rival can match it. Ask for two guarantees at once, allowing a different stamp for each, and only the first workshop can deliver both.
 
 [Can the shape of a tree prevent a swap?](https://vasja34.github.io/preprints/math-SO/prescribed-actions/dashboard.html#question) Rearrange four leaves and count how far each colour travels. The same marked group can allow the swap on one tree and forbid it on another. The paper shows how to prescribe the full action while keeping the leading construction cost unchanged.
+
+[Which distances reveal a hidden tree?](https://vasja34.github.io/preprints/math-SO/leaf-pairs/dashboard.html) Given the depth of each leaf, test whether a set of pairs will distinguish every possible tree before measuring a single distance. [Can every name appear exactly three times?](https://vasja34.github.io/preprints/math-SO/ternary-cost/dashboard.html) Explore how to redistribute the work among rules with three distinct children while preserving the leading cost.
 
 For papers I–IV, **Companion + Guide** opens with a one-page illustrated introduction. The original companion follows with its page numbers unchanged.
 
